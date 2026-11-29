@@ -543,6 +543,33 @@ class ReleaseBuilderTest(unittest.TestCase):
             self.assertRegex(summary, r'<tr class="ours">.*?<sup class="benchmark-note-mark">')
             self.assertIn(verdict_text, summary)
 
+    def test_top_legend_is_one_line_with_its_text_collapsed(self):
+        for lang in builder.T:
+            output = published_page(lang)
+            head = output.split('class="reader-access-legend reader-access-compact"', 1)[1].split("</details></div>", 1)[0]
+            line, boxed = head.split('<details class="benchmark-notes benchmark-notes-legend">', 1)
+            self.assertIn(f"<summary>{reader_access.SUMMARY_TITLE[lang]}</summary>", boxed)
+            self.assertEqual(line.count("<li>"), 5)
+            for key in ("best", "best_open"):
+                explanation = reader_access.NEUTRAL[lang][key]
+                self.assertNotIn(explanation, line)
+                self.assertIn(explanation, boxed)
+            for kind in reader_access.KINDS:
+                self.assertIn(reader_access.LEGEND[lang][kind], boxed)
+                self.assertNotIn(reader_access.LEGEND[lang][kind], line)
+            self.assertEqual(PageText(output).open_notes, [])
+
+    def test_unified_v4_adds_no_visible_per_set_cell(self):
+        import build_benchmarks as site
+        unified = release.load_unified(site.UNIFIED, site.UNIFIED_SHA256)
+        added = [row for row in unified["readers"] if "cell_note" in row]      # the four rows v4 changed
+        self.assertEqual(len(added), 4)
+        for lang in builder.T:
+            block = published_page(lang).split('id="unified"', 1)[1].split("</section>", 1)[0]
+            for row in added:
+                self.assertNotIn(f'{row["modern_print_cer"] * 100:.2f}%', block)
+                self.assertNotIn(builder.e(row["cell_note"]["modern print"]), block)
+
     def test_unified_loader_refuses_figures_out_of_order(self):
         import build_benchmarks as site
         import hashlib, tempfile

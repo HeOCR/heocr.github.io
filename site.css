@@ -682,6 +682,11 @@ pre code { background: none; padding: 0; white-space: pre; }
 .benchmark-selector.is-enhanced .benchmark-view-caption { display: none; }
 .benchmark-flag-tag { display: block; color: var(--muted); font-size: 0.66rem; font-weight: 600; line-height: 1.25; white-space: normal; }
 .benchmark-column-note { display: block; font-weight: 400; color: var(--muted); font-size: 0.66rem; }
+/* The top legend: one line of tags; the explanations are collapsed under it. */
+.reader-access-compact ul { align-items: center; gap: 6px 10px; }
+.reader-access-compact .benchmark-notes { margin-block: 2px 0; }
+.reader-access-compact .reader-access-legend { margin-block: 0; }
+.reader-access-compact .reader-access-legend-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* Collapsed notes: one quiet line until opened. */
 .benchmark-notes { margin-block: 2px 8px; }
 .benchmark-notes > summary { cursor: pointer; width: fit-content; padding-block: 5px; font-size: var(--fs-small); color: var(--accent); }

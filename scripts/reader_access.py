@@ -83,6 +83,23 @@ def legend(lang, *, highlights=True, neutral=False):
             f'<ul>{"".join(items)}</ul></div>')
 
 
+# Benchmarks page (lead, 2026-11-29): one short line of the tags themselves; the explanations open on request.
+SUMMARY_TITLE = {"en": "Reader types and marks", "he": "סוגי מנועים וסימונים"}
+
+
+def compact_legend(lang):
+    """The neutral legend as one line of tags, with its full text collapsed under SUMMARY_TITLE."""
+    tags = "".join(f'<li><span class="reader-access reader-access-{k.replace("_", "-")}">{LABEL[lang][k]}</span></li>'
+                   for k in KINDS)
+    first, second = NEUTRAL[lang]["swatch"]
+    tags += (f'<li><span class="benchmark-best">{first}</span></li>'
+             f'<li><span class="benchmark-best-open">{second}</span></li>')
+    full = legend(lang, neutral=True)
+    return (f'<div class="reader-access-legend reader-access-compact"><ul>{tags}</ul>'
+            f'<details class="benchmark-notes benchmark-notes-legend"><summary>{SUMMARY_TITLE[lang]}</summary>'
+            f'<div class="benchmark-notes-body">{full}</div></details></div>')
+
+
 def check_classified(html_text):
     if 'data-access="unknown"' in html_text:
         raise ValueError("A benchmark reader has no access classification; add it to reader_access.RULES")
