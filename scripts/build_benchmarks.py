@@ -42,6 +42,9 @@ HISTORICAL_V01 = ROOT / "benchmarks" / "phist-open-v0.1-scores.json"
 # Receipts cb8ce168, ed96179e and 723180b1. The C2 registered verdict
 # stays bound to the original comparator set.
 HISTORICAL_V01_SHA256 = "24d136103135a0a9f3e85a3b4480e3047caa0553d8ca7f6e2233290f906b11dc"
+# Scorer's unified unpointed-print summary, byte for byte (restricted-eval #2147).
+UNIFIED = ROOT / "benchmarks" / "unified-unpointed-v3.json"
+UNIFIED_SHA256 = "54c8cad39ab20676c56374572b1dff47c5cf4d7d54543c4dc2868d0fc0a4d367"
 LEADERBOARD = ROOT / "leaderboard" / "results.json"
 
 
@@ -61,12 +64,13 @@ def main():
         pbyh = benchmark_release_data.load_pbyh_v1(PBYH_V1, PBYH_V1_SHA256)
         pointed = benchmark_release_data.load_pbyh_pointed(PBYH_POINTED, PBYH_POINTED_SHA256)
         hosted = benchmark_release_data.load_hosted(HOSTED_56, HOSTED_56_SHA256)
+        unified = benchmark_release_data.load_unified(UNIFIED, UNIFIED_SHA256)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     api_rows = tuple(row for row in leaderboard["rows"] if "diagnostic" in row)
     stale = build_release_benchmark.write_pages(
         ROOT, data, public_pages=31, check=args.check, historical=historical, api_rows=api_rows, pbyh=pbyh, hosted=hosted,
-        strict=True, pointed=pointed, pbyh_v0=pbyh_v0,
+        strict=True, pointed=pointed, pbyh_v0=pbyh_v0, unified=unified,
     )
     if stale:
         parser.error("Out of date: " + ", ".join(stale) + ". Run python3 scripts/build_benchmarks.py.")
