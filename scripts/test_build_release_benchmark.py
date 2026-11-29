@@ -51,8 +51,10 @@ def table_block(output, table_id):
     """One table with the notes that travel with it."""
     rest = output.split(f'id="{table_id}"', 1)[1]
     table, after = rest.split("</table></div>", 1)
+    claim = re.match(r'(?:<p class="benchmark-claim">.*?</p>)?', after).group(0)
+    after = after[len(claim):]
     notes = after.split("</details></div>", 1)[0] if after.startswith('<details class="benchmark-notes ') else ""
-    return table + notes
+    return table + claim + notes
 
 
 class PageText(HTMLParser):
@@ -63,6 +65,8 @@ class PageText(HTMLParser):
     def __init__(self, markup):
         super().__init__()
         self.stack, self.visible, self.ids, self.marks, self.open_notes = [], [], [], [], []
+        # Text outside every notes box and explainer (it may still sit in a history block the reader opens).
+        self.unboxed = []
         self.feed(markup)
 
     def handle_starttag(self, tag, attrs):
@@ -86,6 +90,8 @@ class PageText(HTMLParser):
         hidden = "details" in tags and "summary" not in tags[tags.index("details"):]
         if not hidden and not {"script", "style", "head"} & set(tags):
             self.visible.append(data)
+        if not any({"benchmark-notes", "benchmark-info"} & set(classes) for _, classes in self.stack):
+            self.unboxed.append(data)
 
 
 def published_page(lang):
@@ -193,7 +199,7 @@ class ReleaseBuilderTest(unittest.TestCase):
             for name in ("Claude Haiku 5.5", "Gemini 3.8 Flash (Vertex), flagged diagnostic", "Google Cloud Vision",
                          "Google Document AI OCR"):
                 self.assertIn(f"<bdi>{name}", table)
-            self.assertEqual(len(re.findall(r"<bdi>HeOCR [^<]*</bdi>", table)), 1)
+            self.assertEqual(len(re.findall(r"<bdi>HeOCR [^<]*</bdi>", table.split("</tbody>")[0])), 1)
             rows = re.findall(r'<tr(?: class="ours")?><th scope="row">.*?</tr>', table)
             gemini = next(row for row in rows if "flagged diagnostic" in row)
             self.assertNotIn("benchmark-best", gemini)
@@ -468,12 +474,74 @@ class ReleaseBuilderTest(unittest.TestCase):
                 self.assertTrue(mark["title"])
             # Before anything is opened: no caveat, explainer or set introduction.
             visible = " ".join(parsed.visible)
-            for key in ("c1_reference_note", "modern_notes", "view_explain", "primary_cer", "modern_intro",
+            for key in ("c1_reference_note", "modern_notes", "view_explain", "modern_intro",
                         "historical_intro", "historical_caveat", "cloud_note", "pbyh_v1_intro", "pbyh_v1_runs",
                         "pointed_intro", "pointed_caveat"):
                 self.assertNotIn(builder.T[lang][key], visible, (lang, key))
             for key in ("open_result", "pbyh_v1_title", "pointed_title"):
                 self.assertIn(builder.T[lang][key], visible)
+
+    def test_what_eval_requires_stays_visible(self):
+        """Eval's binding constraints on the collapsed page (relayed by lead, 2026-11-29)."""
+        notes = site_row_notes()
+        import build_benchmarks as site
+        unified = release.load_unified(site.UNIFIED, site.UNIFIED_SHA256)
+        verdict, kept = builder.split_table_notes(notes)
+        with self.assertRaisesRegex(ValueError, "ranking sentence"):
+            builder.split_table_notes({"table": [verdict, *kept]})
+        for lang, t in builder.T.items():
+            output = published_page(lang)
+            full = builder.e(builder.page_text(lang, builder.RANKING_NOTE, builder.C1_HE))
+            first = full.split(". ", 1)[0] + "."
+            self.assertNotEqual(first, full)
+            # 1. The flagged reader: its name, a tag in every figure cell, and never a mark.
+            gemini = [row for row in re.findall(r'<tr(?: class="ours")?><th scope="row">.*?</tr>', output)
+                      if "flagged diagnostic</bdi>" in row.split("</th>")[0]]
+            self.assertGreater(len(gemini), 5)
+            for row in gemini:
+                self.assertNotIn("benchmark-best", row)
+                figures = [cell for cell in re.findall(r'<td class="num">.*?</td>', row) if "benchmark-score" in cell]
+                for cell in figures:
+                    self.assertIn(f'<small class="benchmark-flag-tag">{builder.e(t["flag_tag"])}</small>', cell)
+            # 2. What a number is: primary metric, view, kept vowel points, PBY-H v0's not-comparable sentence.
+            unboxed = " ".join(PageText(output).unboxed)
+            for key in ("primary_cer", "pointed_primary", "pbyh_v0_note", "api_original", "api_masked"):
+                self.assertIn(t[key], unboxed, (lang, key))
+            self.assertEqual(unboxed.count(t["primary_cer"]), 4)
+            summary = output.split('id="summary"', 1)[1].split("</section>", 1)[0]
+            heads = summary.split("<thead>", 1)[1].split("</thead>", 1)[0]
+            self.assertEqual(heads.count(builder.e(t["modern_views"][0][1])), 2)
+            self.assertIn(t["kept_vowels"], heads)
+            for panel_id, views in (("p-mod-open", t["modern_views"]), ("p-hist-open-scores", t["historical_views"])):
+                for view, label, _ in views:
+                    block = table_block(output, f"{panel_id}-{view}-pooled")
+                    self.assertIn(f'benchmark-view-caption">{builder.e(label)}</p>',
+                                  output.split(f'id="{panel_id}-{view}-pooled"', 1)[1].split("<table>", 1)[0])
+            # 3. The unified table's two sentences.
+            block = output.split('id="unified"', 1)[1].split("</section>", 1)[0]
+            self.assertIn(builder.e(builder.page_text(lang, unified["note"], builder.UNIFIED_HE)),
+                          block.split("<table>", 1)[0])
+            # 4. Every ordered table carries the ranking sentence; with per-reader intervals, its first sentence.
+            tables = re.findall(r'<div id="([^"]+)" class="benchmark-table(?: [^"]*)?">', output)
+            self.assertGreaterEqual(len(tables), 20)
+            for table_id in tables:
+                claim = re.search(r'<p class="benchmark-claim">(.*?)</p>', table_block(output, table_id)).group(1)
+                self.assertEqual(claim, first if table_id.startswith("pby-h-open-scores") else full, table_id)
+            self.assertIn(f'<p class="benchmark-claim">{full}</p>', summary)
+            self.assertIn(f'<p class="benchmark-claim">{first}</p>', block)
+            self.assertNotIn(full, block)
+            # 5 is covered by api_original / api_masked above. Markers: the C1 heading and HeOCR's modern row.
+            heading = output.split('id="p-mod-open"', 1)[1].split("</h3>", 1)[0]
+            self.assertIn('href="#p-mod-open-reference-note"', heading)
+            self.assertIn(f'id="p-mod-open-reference-note">{builder.e(t["c1_reference_note"])}</p>', output)
+            verdict_text = builder.e(builder.page_text(lang, verdict, builder.C1_HE))
+            for table_id in (i for i in tables if re.match(r"p-mod-open-(all|filtered)-", i)):
+                block = table_block(output, table_id)
+                ours = re.search(r'<tr class="ours"><th scope="row">.*?</th>', block).group(0)
+                mark = re.search(r'href="#([^"]+)"', ours.split("</a>", 1)[1]).group(1)
+                self.assertIn(verdict_text, block.split(f'<li id="{mark}" class="note">', 1)[1].split("</li>", 1)[0])
+            self.assertRegex(summary, r'<tr class="ours">.*?<sup class="benchmark-note-mark">')
+            self.assertIn(verdict_text, summary)
 
     def test_unified_loader_refuses_figures_out_of_order(self):
         import build_benchmarks as site

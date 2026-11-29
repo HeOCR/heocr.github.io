@@ -73,6 +73,7 @@ T = {
         "numbers": "Numbers missed",
         "summary_title": "Combined results by test set",
         "table_notes": "Table notes ({count})", "set_notes": "Notes",
+        "flag_tag": "flagged diagnostic", "kept_vowels": "vowel points kept",
         "summary_line": "Character error rate per test set; lower is better. Full detail in the tables below.",
         "summary_heocr": "HeOCR (model named in each cell)",
         "modern_intro": "Official gazettes, legal notices and other public documents in modern unpointed Hebrew.",
@@ -188,6 +189,7 @@ T = {
         "numbers": "מספרים שלא זוהו",
         "summary_title": "תוצאות מאוחדות לפי מערך מבחן",
         "table_notes": "הערות לטבלה ({count})", "set_notes": "הערות",
+        "flag_tag": "בדיקה אבחונית מסומנת", "kept_vowels": "כולל ניקוד",
         "summary_line": "שיעור שגיאות תווים לכל מערך מבחן; נמוך יותר טוב יותר. פירוט מלא בטבלאות שלמטה.",
         "summary_heocr": "HeOCR (המודל ששמו מופיע בכל תא)",
         "modern_intro": "רשומות, הודעות משפטיות ומסמכים ציבוריים נוספים בדפוס עברי מודרני ללא ניקוד.",
@@ -347,11 +349,38 @@ def set_notes(t, content):
     return notes_details(t["set_notes"], content, "set")
 
 
+# Eval, 2026-11-29 (binding): wherever a table highlights or orders readers, this stays visible. A table that
+# prints per-reader intervals shows the first sentence only: "No per-reader interval is registered" isn't true there.
+RANKING_NOTE = "A table in the order of a figure isn't a ranking claim. No per-reader interval is registered."
+# The registered-verdict note stays collapsed, with a mark on HeOCR's modern row.
+VERDICT_START = "The registered verdict for HeOCR's modern model (#1916"
+
+
+def ranking_line(lang, claim):
+    if claim is None:
+        return ""
+    text = page_text(lang, RANKING_NOTE, C1_HE)
+    if claim == "first":
+        text = text.split(". ", 1)[0] + "."
+    return f'<p class="benchmark-claim">{e(text)}</p>'
+
+
+def split_table_notes(row_notes):
+    """The C1 file's table-wide notes: the registered-verdict note, and those that stay in the table's notes. The
+    ranking sentence is shown as its own visible line. A changed or missing sentence fails the build."""
+    notes = list(row_notes["table"])
+    verdict = [note for note in notes if note.startswith(VERDICT_START)]
+    if len(verdict) != 1 or notes.count(RANKING_NOTE) != 1:
+        raise ValueError("C1 table notes: expected one ranking sentence and one registered-verdict note")
+    return verdict[0], [note for note in notes if note not in (verdict[0], RANKING_NOTE)]
+
+
 def note_paragraphs(notes):
     return "".join(f'<p class="note">{e(note)}</p>' for note in notes)
 
 
-def result_table(t, table_id, caption, columns, rows, *, highlight=True, general_notes=()):
+def result_table(t, table_id, caption, columns, rows, *, highlight=True, general_notes=(), claim="full",
+                 view_caption=None, image_caption=None):
     # Use exact ratios so display rounding cannot change the order or winners.
     def order(row):
         value = row["cells"][0][0]
@@ -416,19 +445,27 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True, general
                 score = (f'<span class="benchmark-best-open">{score}<span class="benchmark-sr-only"> '
                          f'({e(open_label)})</span></span>')
             small = f'<small class="benchmark-fraction">{fraction}</small>' if fraction else ""
+            if row.get("flagged") or row["name"] == GEMINI_NAME:
+                small += f'<small class="benchmark-flag-tag">{e(t["flag_tag"])}</small>'
             cells.append(f'<td class="num"><strong class="benchmark-score">{score}</strong>{small}</td>')
         row_class = ' class="ours"' if ours else ""
         body.append(f'<tr{row_class}><th scope="row">{label}</th>{"".join(cells)}</tr>')
+    # What the figures are. A view's name is also on its pill; without the script the caption is the only label.
+    heading = ""
+    if view_caption:
+        heading += f'<p class="benchmark-table-caption benchmark-view-caption">{e(view_caption)}</p>'
+    if image_caption:
+        heading += f'<p class="benchmark-table-caption">{e(image_caption)}</p>'
     return (
         f'<div id="{table_id}" class="benchmark-table{" benchmark-table-wide" if len(columns) > 3 else ""}">'
-        f'<div class="tablewrap"><table><caption class="benchmark-sr-only">{e(caption)}</caption>'
+        f'{heading}<div class="tablewrap"><table><caption class="benchmark-sr-only">{e(caption)}</caption>'
         f'<thead><tr><th scope="col">{e(t["reader"])}</th>{"".join(headers)}</tr></thead>'
         f'<tbody>{"".join(body)}</tbody></table></div>'
-        f'{table_notes(t, table_id, row_notes, general_notes)}</div>\n'
+        f'{ranking_line(t["lang"], claim)}{table_notes(t, table_id, row_notes, general_notes)}</div>\n'
     )
 
 
-def heocr_table(t, table_id, caption, columns, rows, role):
+def heocr_table(t, table_id, caption, columns, rows, role, *, claim="full"):
     """A score table that shows one HeOCR row (owner, 2026-11-28): the set's registered candidate (HEOCR_ROLE,
     2026-11-29), never the row with the lowest held-out error.
 
@@ -437,10 +474,11 @@ def heocr_table(t, table_id, caption, columns, rows, role):
     chosen = registered([row for row in rows if row.get("heocr")], role)
     shown = [row for row in rows if not row.get("heocr") or row is chosen]
     earlier = [{**row, "ours": False} for row in rows if row.get("heocr") and row is not chosen]
-    out = result_table(t, table_id, caption, columns, shown)
+    out = result_table(t, table_id, caption, columns, shown, claim=claim)
     if earlier:
         out += disclosure(t["earlier"], f'<p class="note">{e(t["earlier_note"])}</p>'
-                          + result_table(t, f"{table_id}-earlier", t["earlier"], columns, earlier, highlight=False),
+                          + result_table(t, f"{table_id}-earlier", t["earlier"], columns, earlier, highlight=False,
+                                         claim=claim),
                           identifier=f"{table_id}-earlier-models")
     return out
 
@@ -532,7 +570,7 @@ def text_score_cells(row):
     ]
 
 
-def modern_rows(t, group, notes):
+def modern_rows(t, group, notes, verdict=None):
     rows = []
     for row in group["readers"]:
         reader = row["reader_id"]
@@ -551,6 +589,8 @@ def modern_rows(t, group, notes):
         if ours:
             result.update(name="HeOCR modern MEASURED v1.0", model_url=MODERN_MODEL, ours=True,
                           note=t["modern_model_note"])
+            if verdict:
+                result["detail"] = verdict
         rows.append(result)
     registered(group["readers"], "p-mod-open", "reader_id")
     return rows
@@ -567,7 +607,8 @@ def modern_api_results(t, api_rows, hosted=None):
         if scope == "original" and hosted is not None:
             by_view = {view: {r["reader_id"]: r for r in hosted["views"][view]} for view in ("all", "filtered")}
             for reader_id, row in by_view["all"].items():
-                rows.append({"name": GEMINI_NAME if reader_id == GEMINI_ID else row["reader"], "cells": [
+                rows.append({"name": GEMINI_NAME if reader_id == GEMINI_ID else row["reader"],
+                             "flagged": reader_id == GEMINI_ID, "cells": [
                     error_rate(by_view[view][reader_id]["edits"], by_view[view][reader_id]["chars"])
                     for view in ("all", "filtered")]})
         else:
@@ -577,7 +618,7 @@ def modern_api_results(t, api_rows, hosted=None):
                 rows.append({"name": GEMINI_NAME if row.get("version") == GEMINI_VERSION else row["reader"],
                              "cells": [error_rate(count["edits"], count["chars"]) for count in counts]})
         tables[scope, "pooled"] = result_table(t, f"{panel_id}-{scope}-pooled", title, columns, rows,
-                                               highlight=False)
+                                               highlight=False, image_caption=title)
     # History, collapsed (lead, 2026-11-29): the hosted readers on the full set are in the table above.
     return disclosure(t["commercial"], "".join([
         f'<p>{e(t["commercial_note"])}</p>',
@@ -616,11 +657,15 @@ def open_results(t, data, public_pages, api_rows, hosted=None, row_notes=None):
     intro = t["modern_intro"]
     if "matched_pages" in data:
         intro += " " + t["modern_capture_design"].format(matched=data["matched_pages"])
+    reference_id = "p-mod-open-reference-note"
+    marker = (f'<sup class="benchmark-note-mark"><a href="#{reference_id}" title="{e(t["c1_reference_note"])}" '
+              f'aria-describedby="{reference_id}">†</a></sup>')
     out = [
-        f'<article class="benchmark-result" id="p-mod-open"><h3><bdi>{e(t["open_result"])}</bdi></h3>',
+        f'<article class="benchmark-result" id="p-mod-open"><h3><bdi>{e(t["open_result"])}</bdi>{marker}</h3>',
         benchmark_metadata(t, counts, links),
+        note_paragraphs([t["primary_cer"]]),
     ]
-    about = [f'<p class="benchmark-intro">{e(intro)}</p>', note_paragraphs([t["primary_cer"]])]
+    about = [f'<p class="benchmark-intro">{e(intro)}</p>']
     if public_pages is None:
         about.append(note_paragraphs([t["scope_pending"]]))
     elif public_pages != data["pages"]:
@@ -639,20 +684,24 @@ def open_results(t, data, public_pages, api_rows, hosted=None, row_notes=None):
             captures.append((key, f"{label} ({count})", capture_notes[key]))
     # No verdict boxes on this page (owner, 2026-11-28): the tables and their highlights speak for themselves.
     notes = (row_notes or {}).get("rows", {})
-    general = [e(page_text(t["lang"], note, C1_HE)) for note in (row_notes or {}).get("table", ())]
+    verdict, kept = split_table_notes(row_notes) if row_notes else (None, [])
+    general = [e(page_text(t["lang"], note, C1_HE)) for note in kept]
     columns = ("cer", "wer", "numbers")
     panel_id = "p-mod-open"
     tables = {
         (view, capture): result_table(t, f"{panel_id}-{view}-{capture}", f"{label} · {title}", columns,
-                                      modern_rows(t, views[view][capture], notes), general_notes=general)
-        for view, label, _ in t["modern_views"]
+                                      modern_rows(t, views[view][capture], notes, verdict),
+                                      general_notes=general, view_caption=view_label)
+        for view, view_label, _ in t["modern_views"]
+        for label in (view_label,)
         for capture, title, _ in captures
     }
     moved = []
     out.append(score_panel(t, panel_id, t["modern_views"], captures, tables,
                            view_label=t["evaluation_view"], alternatives=t["alternatives"], notes_out=moved))
     out.append(set_notes(t, "".join(about + moved)
-                         + note_paragraphs([t["c1_reference_note"], t["modern_notes"]])))
+                         + f'<p class="note" id="{reference_id}">{e(t["c1_reference_note"])}</p>'
+                         + note_paragraphs([t["modern_notes"]])))
     if api_rows:
         out.append(modern_api_results(t, api_rows, hosted))
     out.append("</article>\n")
@@ -676,17 +725,19 @@ def historical_results(t, data):
             model_url = HISTORICAL_MODEL if row["id"] == "heocr-p-hist-v1-1" else None
             rows.append({"name": MODEL_NAMES.get(row["id"], row["name"]), "ours": ours, "model_url": model_url,
                          "note": note, "cells": text_score_cells(row[view])})
-        tables[view, "pooled"] = result_table(t, f"{panel_id}-{view}-pooled", label, columns, rows)
+        tables[view, "pooled"] = result_table(t, f"{panel_id}-{view}-pooled", label, columns, rows,
+                                              view_caption=label)
 
     moved = []
     return "".join([
         f'<article class="benchmark-result" id="p-hist-open"><h3><bdi>{e(data["dataset"])}</bdi></h3>',
         benchmark_metadata(t, [("page_count", data["leaves"]), ("region_count", data["regions"]),
                                ("reference_count", data["reference_lines"])]),
+        note_paragraphs([t["primary_cer"]]),
         score_panel(t, panel_id, views, (("pooled", "", ""),), tables, view_label=t["evaluation_view"],
                     alternatives=views[1][1], notes_out=moved),
         set_notes(t, f'<p class="benchmark-intro">{e(t["historical_intro"])}</p>'
-                  + note_paragraphs([t["primary_cer"]]) + "".join(moved)
+                  + "".join(moved)
                   + note_paragraphs([t["historical_numbers_note"], t["cloud_note"], t["historical_caveat"]])),
         "</article>\n",
     ])
@@ -709,7 +760,7 @@ def pbyh_v1_results(t, data):
         rows.append({"id": row["id"], "name": name, "ours": row["id"] == HEOCR_ROLE["pby-h-open"], "model_url": url,
                      "heocr": row["heocr"],
                      "cells": [(Fraction(row["cer_b"]) / 100, interval), (Fraction(row["cer_a"]) / 100, first)]})
-    table = heocr_table(t, f"{panel_id}-pooled", t["pbyh_v1_title"], columns, rows, "pby-h-open")
+    table = heocr_table(t, f"{panel_id}-pooled", t["pbyh_v1_title"], columns, rows, "pby-h-open", claim="first")
     notes = [t["pbyh_v1_runs"], t["pbyh_v1_intervals"], t["pbyh_masked"].format(masked=data["masked_lines"]),
              t["pbyh_refs"]]
     if any(row["status"] == "not_run" for row in data["readers"]):
@@ -720,9 +771,10 @@ def pbyh_v1_results(t, data):
         benchmark_metadata(t, [("page_count", data["pages"]), ("work_count", data["works"]),
                                ("book_count", data["books"]),
                                ("scored_lines", data["lines"] - data["masked_lines"])]),
+        note_paragraphs([t["primary_cer"]]),
         table,
         set_notes(t, f'<p class="benchmark-intro">{e(t["pbyh_v1_intro"])}</p>'
-                  + note_paragraphs([t["primary_cer"], *notes])
+                  + note_paragraphs(notes)
                   + f'<div class="note benchmark-footnotes"><p><strong>{e(t["pbyh_v1_notes_title"])}</strong></p>'
                     f'<ol>{footnotes}</ol></div>'),
         "</article>\n",
@@ -742,7 +794,7 @@ def pbyh_results(t, data):
         rows.append({"id": row["id"], "name": name or row["label"], "ours": candidate, "model_url": url,
                      "heocr": row["id"].startswith("heocr-"), "cells": text_score_cells(row)})
     table = heocr_table(t, f"{panel_id}-pooled", t["pbyh_title"], ("cer", "wer"), rows, "pby-h-v0")
-    notes = [t["pbyh_v0_note"], t["pbyh_masked"].format(masked=data["masked_lines"]), t["pbyh_refs"], t["pbyh_paired"]]
+    notes = [t["pbyh_masked"].format(masked=data["masked_lines"]), t["pbyh_refs"], t["pbyh_paired"]]
     if any(row["status"] == "not_run" for row in data["readers"]):
         notes.append(t["not_run_reason"])
     notes.append(t["pbyh_caveat"])
@@ -750,9 +802,10 @@ def pbyh_results(t, data):
         f'<article class="benchmark-result" id="pby-h-v0"><h3><bdi>{e(t["pbyh_title"])}</bdi></h3>',
         benchmark_metadata(t, [("page_count", data["pages"]), ("work_count", data["works"]),
                                ("scored_lines", data["scored_lines"])]),
+        note_paragraphs([t["primary_cer"], t["pbyh_v0_note"]]),
         table,
         set_notes(t, f'<p class="benchmark-intro">{e(t["pbyh_intro"])}</p>'
-                  + note_paragraphs([t["primary_cer"], *notes])),
+                  + note_paragraphs(notes)),
         "</article>\n",
     ])
 
@@ -778,9 +831,10 @@ def pointed_results(t, data):
         f'<article class="benchmark-result" id="pby-h-pointed"><h3><bdi>{e(t["pointed_title"])}</bdi></h3>',
         benchmark_metadata(t, [("page_count", data["pages"]), ("work_count", data["works"]),
                                ("scored_lines", data["lines"] - data["masked_lines"])]),
+        note_paragraphs([t["pointed_primary"]]),
         table,
         set_notes(t, f'<p class="benchmark-intro">{e(t["pointed_intro"])}</p>'
-                  + note_paragraphs([t["pointed_primary"], *notes])),
+                  + note_paragraphs(notes)),
         "</article>\n",
     ])
 
@@ -932,13 +986,14 @@ def unified_table(t, unified):
     # Owner (2026-11-29): the combined table stays the page's top table; this summary sits below it, collapsed.
     inner = (
         f'<p class="benchmark-summary-line">{e(copy["line"])}</p>'
+        + note_paragraphs([page_text(lang, unified["note"], UNIFIED_HE)]) +
         '<div class="benchmark-table benchmark-summary benchmark-unified">'
         f'<div class="tablewrap"><table><caption class="benchmark-sr-only">{e(copy["title"])}</caption>'
         f'<thead><tr><th scope="col">{e(t["reader"])}</th><th scope="col">{e(copy["figure"])}</th>'
         f'<th scope="col">{heading}</th></tr></thead>'
-        f'<tbody>{"".join(body)}</tbody></table></div>{table_notes(t, "unified", row_notes)}</div>'
-        + set_notes(t, note_paragraphs(page_text(lang, unified[key], UNIFIED_HE)
-                                       for key in ("note", "settings_note")))
+        f'<tbody>{"".join(body)}</tbody></table></div>{ranking_line(lang, "first")}'
+        f'{table_notes(t, "unified", row_notes)}</div>'
+        + set_notes(t, note_paragraphs([page_text(lang, unified["settings_note"], UNIFIED_HE)]))
     )
     return ('<section id="unified" class="wrap domain">' + disclosure(copy["title"], inner) + "</section>\n")
 
@@ -966,6 +1021,8 @@ def summary_sets(data, historical, pbyh, pointed, row_notes=None):
                 details[name] = note["note"]
                 if note.get("flagged_diagnostic"):
                     flagged.add(name)
+        if row_notes:
+            details["HeOCR"] = split_table_notes(row_notes)[0]
         sets["modern"] = (rows, heocr, flagged, details)
     if historical is not None:
         rows, heocr = [], None
@@ -1040,7 +1097,7 @@ def summary_table(t, sets):
         mark = ""
         if key == "modern" and name in details:
             text = page_text(t["lang"], details[name], C1_HE)
-            footnotes.append(f'<bdi>P-mod-open v0 · {e(name)}</bdi>: {e(text)}')
+            footnotes.append(f'<bdi>P-mod-open v0 · {e(model or name)}</bdi>: {e(text)}')
             mark = note_mark("summary", len(footnotes), text)
         if key == "modern" and len(sets["modern"]) > 2 and name in sets["modern"][2]:
             pass
@@ -1053,8 +1110,13 @@ def summary_table(t, sets):
         small = f'<small class="benchmark-fraction"><bdi>{e(model)}</bdi></small>' if model else ""
         return f'<td class="num"><strong class="benchmark-score">{score}</strong>{mark}{small}</td>'
 
+    # What each column's figures are: the view for the sets that have two, and kept vowel points for the pointed set.
+    measured = {"modern": t["modern_views"][0][1], "historical": t["historical_views"][0][1],
+                "pointed": t["kept_vowels"]}
     heads = "".join(
-        f'<th scope="col"><a href="#{anchor}"><bdi>{e(label)}</bdi></a></th>' for _, anchor, label in columns)
+        f'<th scope="col"><a href="#{anchor}"><bdi>{e(label)}</bdi></a>'
+        + (f'<small class="benchmark-column-note">{e(measured[key])}</small>' if key in measured else "")
+        + "</th>" for key, anchor, label in columns)
     own = "".join(cell(key, "HeOCR", heocr[key][1] if key in heocr else None,
                        heocr[key][0] if key in heocr else None) for key, *_ in columns)
     body = [f'<tr class="ours"><th scope="row"><bdi>{e(t["summary_heocr"])}</bdi>'
@@ -1068,7 +1130,8 @@ def summary_table(t, sets):
         '<div class="benchmark-table benchmark-summary">'
         f'<div class="tablewrap"><table><caption class="benchmark-sr-only">{e(t["summary_title"])}</caption>'
         f'<thead><tr><th scope="col">{e(t["reader"])}</th>{heads}</tr></thead>'
-        f'<tbody>{"".join(body)}</tbody></table></div>{table_notes(t, "summary", footnotes)}</div>'
+        f'<tbody>{"".join(body)}</tbody></table></div>{ranking_line(t["lang"], "full")}'
+        f'{table_notes(t, "summary", footnotes)}</div>'
         "</section>\n"
     )
 
