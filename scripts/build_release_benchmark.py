@@ -882,8 +882,8 @@ def unified_table(t, unified):
         if text is not None:
             body.append('<tr class="benchmark-row-note"><td colspan="3">'
                         + unified_text(lang, text, "div") + "</td></tr>")
-    return (
-        '<section id="unified" class="wrap domain">'
+    # Owner (2026-11-29): the combined table stays the page's top table; this summary sits below it, collapsed.
+    inner = (
         f'<p class="benchmark-summary-line">{e(copy["line"])}</p>'
         '<div class="tablewrap benchmark-table benchmark-summary benchmark-unified">'
         f'<table><caption class="benchmark-sr-only">{e(copy["title"])}</caption>'
@@ -891,8 +891,8 @@ def unified_table(t, unified):
         f'<th scope="col">{heading}</th></tr></thead>'
         f'<tbody>{"".join(body)}</tbody></table></div>'
         + unified_text(lang, unified["note"]) + unified_text(lang, unified["settings_note"])
-        + "</section>\n"
     )
+    return ('<section id="unified" class="wrap domain">' + disclosure(copy["title"], inner) + "</section>\n")
 
 
 def summary_sets(data, historical, pbyh, pointed, row_notes=None):
@@ -1064,8 +1064,8 @@ def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=No
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p><p>{e(t["reading"])} {link("methodology.html", t["method"])}</p>{preview_note}'
                         + reader_access.legend(lang, neutral=True)),
         shell.toc(lang, toc),
-        unified_table(t, unified),
         summary_table(t, summary_sets(data, historical, pbyh, pointed, row_notes)),
+        unified_table(t, unified),
         f'<section id="open" class="wrap domain"><h2 class="benchmark-sr-only">{e(t["open"])}</h2>',
         "".join(open_panels),
         "</section>\n",
