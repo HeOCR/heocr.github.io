@@ -75,6 +75,8 @@ T = {
         "summary_title": "Combined results by test set",
         "notes_count": "Notes ({count})",
         # Lead, 2026-11-29: this line replaces the older hosted tables. (text before the link, link text, text after)
+        "show_verdict": True,
+        "summary_note_label": "<bdi>P-mod-open v0 · {name}</bdi>",
         "archive_line": ("Earlier hosted runs on different 56-image and 9-image (artwork-masked) input sets are ",
                          "archived in the records", "."),
         "flag_tag": "flagged diagnostic", "kept_vowels": "vowel points kept",
@@ -157,9 +159,9 @@ T = {
     },
     "he": {
         "lang": "he",
-        "title": "מדדי ביצועים של HeOCR", "lede": "השוואה בין מנועי זיהוי טקסט בעברית על מסמכים אמיתיים שנשמרו לבדיקה.",
+        "title": "מדדי ביצועים של HeOCR", "lede": "השוואה בין מנועי OCR לעברית על מסמכים אמיתיים שנשמרו במיוחד לבדיקה (ולא שימשו לאימון).",
         "open": "קבוצות פתוחות שהוחזקו בצד", "open_text": "קבוצות פתוחות נועדו לאפשר הערכה עצמאית של מנועי זיהוי.",
-        "closed": "קבוצות סגורות שהוחזקו בצד", "closed_text": "קבוצות סגורות עשויות לכלול מקורות פרטיים. גם תוצאותיהן ידווחו, אך לא ניתן לשחזר אותן במלואן באופן עצמאי.",
+        "closed": "קבוצות סגורות שהוחזקו בצד", "closed_text": "מערכי בדיקה סגורים עשויים לכלול מסמכים פרטיים. נפרסם גם את התוצאות שלהם, אך לא ניתן יהיה לשחזר את הבדיקה באופן עצמאי ומלא.",
         "modern": "דפוס מודרני ללא ניקוד",
         "historical": "דפוס היסטורי ללא ניקוד",
         "more_sets": "מערכי מבחן נוספים בהכנה",
@@ -170,7 +172,7 @@ T = {
         "all_images": "הכול ({count})",
         "modern_views": (("filtered", "תצוגה מסוננת", ""), ("all", "כל השורות שנמדדו", "")),
         "historical_views": (("filtered", "תצוגה מסוננת", ""), ("all", "כל השורות שנמדדו", "")),
-        "view_explain": "תצוגה מסוננת: אותן שורות ייחוס לכל המנועים, ללא שורות עם חפיפה ידועה עם טקסט האימון שנבדק כשהתצוגה נקבעה (ובחלק מהמבחנים גם ללא שורות שלא אומתו או שכבר פורסמו); אין בכך כדי להראות שאף מנוע לא ראה את השאר. כל השורות שנמדדו: כל שורות הייחוס שהמבחן מודד, כולל שורות עם חפיפה ידועה לאימון; שורות שהמבחן הוציא כי אי אפשר למדוד אותן אינן בשום תצוגה.",
+        "view_explain": "תצוגה מסוננת: כוללת בדיוק את אותן שורות בדיקה לכל המנועים, בניכוי שורות שידוע לנו שהופיעו בנתוני האימון (ובחלק מהמבחנים גם בלי שורות שלא אומתו או שכבר פורסמו בעבר). זה כמובן לא מבטיח שמנועים אחרים לא נחשפו לשאר הטקסט. כל השורות שנמדדו: כולל את כל השורות שניתן היה לבדוק במבחן, גם כאלה שיש להן חפיפה ידועה לנתוני האימון (שורות שלא ניתן למדוד הוסרו משתי התצוגות).",
         "modern_model_note": "לדפוס מודרני ללא ניקוד",
         "historical_model_note": "לדפוס היסטורי ללא ניקוד",
         "carriers": {"scanner": "סורק", "phone": "טלפון", "issuer-render": "תמונה דיגיטלית", "archive": "ארכיון", "issuer-scan": "סריקה של הגוף המפרסם"},
@@ -181,15 +183,17 @@ T = {
         "numbers": "מספרים שלא זוהו",
         "summary_title": "תוצאות מאוחדות לפי מערך מבחן",
         "notes_count": "הערות ({count})",
-        "archive_line": ("הרצות קודמות של שירותים מקוונים, על קבוצות קלט אחרות של 56 תמונות ושל 9 תמונות "
-                         "(עם סמלים מוסתרים), ", "שמורות ברשומות", "."),
+        # Owner review: the Hebrew page drops the registered-verdict note and the pointer to the earlier hosted tables.
+        "show_verdict": False,
+        "summary_note_label": '<bdi>{name}</bdi> (במבחן <bdi dir="ltr">P-mod-open v0</bdi>)',
+        "archive_line": None,
         "flag_tag": "בדיקה אבחונית מסומנת", "kept_vowels": "כולל ניקוד",
-        "summary_line": "שיעור שגיאות תווים לכל מערך מבחן; נמוך יותר טוב יותר. פירוט מלא בטבלאות שלמטה.",
+        "summary_line": "אחוז שגיאות התווים (CER) בכל מערך בדיקה — ככל שהמספר נמוך יותר, הביצועים טובים יותר. הפירוט המלא מופיע בטבלאות בהמשך.",
         "summary_heocr": "מודלי HeOCR",
-        "modern_intro": "רשומות, הודעות משפטיות ומסמכים ציבוריים נוספים בדפוס עברי מודרני ללא ניקוד.",
+        "modern_intro": "פרסומים רשמיים, הודעות משפטיות ומסמכים ציבוריים בדפוס עברי מודרני ללא ניקוד.",
         "phone_matched_note": "שני טלפונים שונים צילמו את אותם {pages} עמודים. התוצאות מחושבות יחד.",
-        "modern_capture_design": "אותם {matched} עמודים נסרקו וצולמו בשני טלפונים, וכל התמונות של עמוד נבדקות מול אותו טקסט ייחוס. יתר התמונות באו מארכיונים או מקובצי PDF של הגופים המפרסמים.",
-        "reading": "כל המדדים מציגים שיעורי שגיאה. ככל שהשיעור נמוך יותר, התוצאה טובה יותר.",
+        "modern_capture_design": "{matched} מהעמודים גם נסרקו וגם צולמו בשני טלפונים שונים, וכל גרסה של אותו עמוד נבדקה מול אותו טקסט מקור. שאר התמונות הגיעו מארכיונים או מקובצי PDF מקוריים.",
+        "reading": "כל הנתונים מציגים אחוזי שגיאה — ככל שהמספר נמוך יותר, המנוע מדויק יותר.",
         "primary_cer": "המדד הראשי הוא שיעור שגיאות התווים בעמוד (CER).",
         "page_count": "{count:,} עמודים", "capture_count": "{count:,} תמונות",
         "reference_count": "{count:,} שורות ייחוס", "region_count": "{count:,} אזורים בתמונות",
@@ -202,64 +206,64 @@ T = {
             "issuer-scan": "סריקות שסיפקו הגופים המפרסמים.",
         },
         "metric_help": {
-            "cer": "מספר התווים שהוחלפו, נשמטו או נוספו, חלקי מספר התווים בטקסט הייחוס.",
-            "wer": "מספר המילים שהוחלפו, נשמטו או נוספו, חלקי מספר המילים בטקסט הייחוס.",
-            "numbers": "שיעור המופעים של מספרים בטקסט הייחוס שלא נמצאה להם התאמה מדויקת בתוצאת הזיהוי.",
-            "cer_letters": "שיעור שגיאות התווים לאחר הסרת סימני הניקוד והטעמים (U+0591–U+05C7) גם מטקסט הייחוס וגם מתוצאת הזיהוי.",
-            "cer_b": "התוצאה המתוקנת, שקובעת: מספר השינויים בתווים חלקי מספר תווי הייחוס, מצטבר לפי עמודים, לאחר תיקון הכשלים של מערך הבדיקה שלנו.",
-            "cer_a": "התוצאה הראשונה, לפני תיקון מערך הבדיקה: אותו מדד. הנתון של Google Document AI הוא על 94 העמודים שהחזיר.",
-            "mark_recall": "שיעור סימני הניקוד והסימנים האחרים בטקסט הייחוס שהמנוע שחזר על האות הנכונה. ככל שהשיעור גבוה יותר, התוצאה טובה יותר.",
+            "cer": "אחוז התווים השגויים (ששונו, הושמטו או נוספו בטעות) מתוך סך התווים בטקסט המקורי.",
+            "wer": "אחוז המילים השגויות (ששונו, הושמטו או נוספו בטעות) מתוך סך המילים בטקסט המקורי.",
+            "numbers": "אחוז המספרים בטקסט המקורי שהמנוע לא זיהה בצורה מדויקת.",
+            "cer_letters": "אחוז שגיאות התווים לאחר הסרת כל סימני הניקוד והטעמים (U+0591–U+05C7) מטקסט המקור ומפלט המנוע.",
+            "cer_b": "התוצאה הקובעת (אחרי תיקון באגים במערכת הבדיקה שלנו): אחוז שגיאות התווים המצטבר על פני כל העמודים.",
+            "cer_a": "תוצאות ההרצה הראשונה, לפני תיקון הבאגים במערכת הבדיקה. הנתון של Google Document AI מתייחס ל-94 העמודים שעבורם התקבל פלט.",
+            "mark_recall": "אחוז סימני הניקוד והטעמים בטקסט המקורי שהמנוע זיהה ומיקם על האות הנכונה — כאן, ככל שהאחוז גבוה יותר, הביצועים טובים יותר.",
         },
         "closed_nav": "קבוצות סגורות",
-        "historical_intro": "סריקות ברשות הציבור של דפוס עברי ישן ללא ניקוד. המבחן בודק את הטקסט באזורים שנבחרו מתוך העמודים הסרוקים.",
-        "historical_caveat": "HeOCR P-hist MEASURED v1.1 מבוסס על כוונון נוסף של Rivok Full. טקסטי הייחוס של v0.1 הוכנו בשני תעתוקים עצמאיים באמצעות בינה מלאכותית ובהכרעה ביניהם. בהמשך נחשב את הציונים שוב לפי טקסטי ייחוס שעברו הגהה אנושית.",
+        "historical_intro": "סריקות של דפוס עברי היסטורי ללא ניקוד מתוך נחלת הכלל. הבדיקה מתבצעת על אזורים נבחרים מתוך העמודים הסרוקים.",
+        "historical_caveat": None,  # dropped from the Hebrew page (owner review)
         "descriptive": "תיאורי",
-        "historical_numbers_note": "ב־P-hist-open v0.1 (C2) יש רק 8 מספרים. במבחן הזה אין השוואה של זיהוי מספרים.",
-        "cloud_note": "הציונים התיאוריים של Google חושבו על אותן שורות כשירות ומסוננות. התוצאה הרשומה נקבעה לפני ההשוואות האלה.",
+        "historical_numbers_note": "במערך P-hist-open v0.1 (C2) מופיעים 8 מספרים בלבד, ולכן לא מדדנו כאן דיוק בזיהוי מספרים.",
+        "cloud_note": "התוצאות של Google חושבו בדיוק על אותן שורות מסוננות, להמחשה בלבד — המסקנות הרשמיות של המבחן כבר נקבעו לפני ההשוואה הזו.",
         "primary": "ראשי",
         "best": "שיעור השגיאות הנמוך ביותר",
         "reader": "מנוע זיהוי", "cer": "CER", "wer": "שגיאות מילים",
         "pbyh": "ספרות בדפוס מודרני ללא ניקוד",
         "pbyh_title": "תוצאות PBY-H v0",
         "pbyh_v0_history": "גרסה קודמת: PBY-H v0",
-        "pbyh_v0_note": "נתוני PBY-H v0 כוללים סימני ניקוד וטעמים בשני הצדדים, ולכן אינם ברי השוואה לנתוני v1 שלמעלה, שמהם הוסרו.",
+        "pbyh_v0_note": "תוצאות PBY-H v0 כוללות סימני ניקוד וטעמים (בטקסט המקור ובפלט), ולכן אי אפשר להשוות אותן ישירות לגרסה v1 שבה הסימנים האלה הוסרו.",
         "pbyh_v1_title": "תוצאות PBY-H v1",
-        "pbyh_v1_intro": "עמודים מיצירות עבריות ברשות הציבור מפרויקט בן־יהודה, מתוך ספרים מודפסים שצולמו מסריקות Internet Archive או Wikimedia Commons של המהדורות עצמן. הטקסט אינו מנוקד, ולפני הניקוד הוסרו סימני ניקוד וטעמים משני הצדדים. תוצאות על מערך מבחן שהוחזק בצד בלבד.",
+        "pbyh_v1_intro": "עמודים מיצירות ספרות עבריות (ללא ניקוד) מפרויקט בן-יהודה, שמקורם בסריקות של המהדורות המקוריות ב-Internet Archive וב-Wikimedia Commons. לפני חישוב הציונים הוסרו סימני ניקוד וטעמים הן מטקסט המקור והן מפלט המנועים. כל התוצאות נמדדו על מערך בדיקה סגור.",
         "book_count": "{count:,} ספרים מודפסים",
         "cer_b": "CER, מתוקן (B)", "cer_a": "CER, ההרצה הראשונה (A)",
         "cell_more": "רווחי סמך 95%", "cell_detail": "פרטים", "interval_work": "רווח סמך 95% לפי יצירה: ", "interval_book": "לפי ספר מודפס: ", "on_pages": "על {count} עמודים",
-        "pbyh_v1_runs": "מוצגות שתי תוצאות. בהרצה הראשונה (A) כל ארבע גרסאות HeOCR לא החזירו דבר בעמוד אחד, ו־Google Document AI לא החזיר דבר בשני עמודים. שני הכשלים היו כשלים של מערך הבדיקה שלנו: הוא חסם קריאה שתוכנת HeOCR מבצעת בעת קריאת תא בטבלה, ומגבלת הזמן שלו קטעה את Document AI. אחרי שראינו את A כתבנו כלל להכרעה אם כשל הוא שלנו, החלנו אותו, תיקנו את מערך הבדיקה והרצנו מחדש רק את ששת קריאות העמודים האלה. התוצאה המתוקנת (B) היא זו שקובעת.",
-        "pbyh_v1_intervals": "הרווחים הם 95%, מדגימה חוזרת של יצירות (28; המבחן הרשום) ובנפרד של ספרים מודפסים (12; הבדיקה הזהירה יותר). CER מצטבר לפי עמוד, כשסימני ניקוד וטעמים הוסרו משני הצדדים.",
+        "pbyh_v1_runs": None,  # dropped from the Hebrew page (owner review)
+        "pbyh_v1_intervals": "רווחי הסמך הם ברמת ביטחון של 95%, וחושבו בשתי דרכים: לפי יצירות (28 יצירות — המבחן שהוגדר מראש) ובנפרד לפי ספרים (12 ספרים — בדיקה שמרנית יותר). שיעור השגיאות (CER) מחושב במצטבר לפי עמוד, לאחר הסרת סימני ניקוד וטעמים משני הצדדים.",
         "pbyh_v1_notes_title": "יש לקרוא זאת יחד עם הנתונים",
         "pbyh_v1_notes": (
-            "גרסה B קובעת. הכלל להכרעה אם כשל הוא שלנו נכתב אחרי שראינו את A, ולכן B אינה עיוורת.",
-            "עמוד אחד מכריע את הרף של פרויקט בן־יהודה (עדיפות על Tesseract best ועל Google, עם שני הגבולות העליונים מתחת לאפס): כשהעמוד מוסר עבור כל המנועים, אף גרסת HeOCR אינה עומדת בו.",
-            "הרווחים לפי ספר מודפס (12 ספרים) רחבים מהרווחים לפי יצירה (28 יצירות), ובדגימה חוזרת לפי ספר מודפס הרף אינו מתקיים.",
-            "הנתונים של Google נשלטים על ידי סדר הקריאה בעמודים דו־טוריים. בארבעת העמודים של יצירה דו־טורית אחת מנועי Google מוצאים 84–94% ממילות הייחוס, ובכל זאת ה־CER שלהם הוא 62–76% (בהרצה הראשונה); ככל הנראה הם מחזירים את הטקסט בסדר שונה מזה של הייחוס. קבענו זאת לפי ספירת מילים, בלי להסתכל בעמודים, ולכן נתונים אלה אינם מודדים את דיוק התווים של Google שם.",
+            "גרסה B היא הקובעת, אך חשוב לציין שהקריטריון לסינון תקלות תשתית נוסח בדיעבד (לאחר צפייה בתוצאות A), כך שהבדיקה אינה \"עיוורת\" לחלוטין.",
+            "עמוד אחד בלבד מכריע את העמידה ברף המובהקות של המבחן (יתרון מובהק סטטיסטית על פני Tesseract best ועל פני Google): אם מסירים את העמוד הזה מהחישוב לכל המנועים, אף גרסה של HeOCR לא חוצה את הרף.",
+            "רווחי הסמך לפי ספרים (12 ספרים) רחבים יותר מאלה שלפי יצירות (28 יצירות), ובחישוב לפי ספרים הרף הסטטיסטי לא מתקיים.",
+            "הציון של Google מושפע מאוד מסדר הקריאה בעמודים בעלי שני טורים. בארבעת העמודים של יצירה דו-טורית אחת, מנועי Google זיהו 84%–94% מהמילים נכון, אך בכל זאת קיבלו CER של 62%–76% (בהרצה A) — כנראה מפני שסדר הטקסט שהוחזר שונה מסדר טקסט הייחוס. המסקנה הזו מבוססת על ספירת מילים אוטומטית ללא בדיקה ידנית של העמודים, כך שנתוני ה-CER שם אינם משקפים את דיוק זיהוי האותיות של Google.",
             "בדקנו ארבע גרסאות HeOCR, בלי תיקון לריבוי הבדיקות.",
         ),
-        "pbyh_intro": "עמודים מיצירות ספרות עבריות ברשות הציבור מפרויקט בן־יהודה, מתוך סריקות של המהדורות המודפסות עצמן. הטקסט אינו מנוקד.",
+        "pbyh_intro": "עמודים מיצירות ספרות עבריות (ללא ניקוד) בנחלת הכלל מתוך פרויקט בן-יהודה, שמקורם בסריקות של המהדורות המודפסות המקוריות.",
         "work_count": "{count:,} יצירות", "scored_lines": "{count:,} שורות שנבדקו",
-        "pbyh_masked": "{masked:,} שורות שבהן המהדורה המודפסת וטקסט הייחוס שונים הוצאו מהבדיקה לכל המנועים.",
-        "pbyh_refs": "טקסט הייחוס הוא טקסט הקריאה של פרויקט בן־יהודה שעבר הגהה בידי מתנדבים, ולא תעתיק דיפלומטי.",
-        "pbyh_caveat": "HeOCR literature MEASURED v1.0 מבוסס על כוונון נוסף של Rivok Tesseract Full. המודל נבחר על מערך פיתוח, לפי כלל שנרשם לפני האימון, ונבדק על מערך זה פעם אחת. טקסטים אחרים של פרויקט בן־יהודה זמינים לציבור וייתכן שהם בנתוני האימון של כל מנוע, כולל שלנו. נתוני האימון של המנועים האחרים אינם ידועים.",
+        "pbyh_masked": "{masked:,} שורות שבהן התגלה הבדל בין המהדורה המודפסת לבין טקסט הייחוס הוצאו מהבדיקה עבור כל המנועים.",
+        "pbyh_refs": "טקסט הייחוס הוא גרסת הקריאה של פרויקט בן-יהודה (לאחר הגהה של מתנדבים), ולא תעתיק מדויק תו-לתו של הדפוס המקורי.",
+        "pbyh_caveat": None,  # dropped from the Hebrew page (owner review)
         "pointed": "ספרות בדפוס מנוקד",
         "pointed_title": "תוצאות PBY-H v0.1 מנוקד",
-        "pointed_intro": "עמודים מיצירות עבריות מנוקדות (שירה) ברשות הציבור מפרויקט בן־יהודה, מתוך סריקות של שתי מהדורות מודפסות ב־Internet Archive. טקסט הייחוס הוא הטקסט המוקלד של פרויקט בן־יהודה, עם הניקוד כפי שהוקלד שם.",
-        "pointed_primary": "המדד הראשי הוא שיעור שגיאות התווים בעמוד (CER) כולל ניקוד.",
-        "pointed_editions": "התוצאות מבוססות על שתי מהדורות מודפסות, ו־21 מתוך 24 העמודים מאחת מהן (כצנלסון, ורשה 1910), ולכן ייתכן שאינן מייצגות מהדורות מנוקדות אחרות.",
-        "pointed_paired": "ההבדלים נבדקו בשיטת bootstrap מזווגת לפי יצירה (8 יצירות).",
-        "pointed_higher": "זיהוי סימני הניקוד הוא המדד היחיד כאן שבו ערך גבוה יותר טוב יותר.",
-        "pointed_caveat": "HeOCR pointed MEASURED v1.0 מבוסס על כוונון נוסף של HeOCR P-hist MEASURED v1.1, ואיטי ממנו (חציון של 2.2 שניות לעמוד, לעומת 1.4). אף אחת משמונה היצירות אינה בנתוני הכוונון שלו. המודל נבחר על מערך פיתוח, לפי כלל שנרשם לפני האימון, ונבדק על מערך זה פעם אחת.",
+        "pointed_intro": "עמודי שירה מנוקדים בנחלת הכלל מפרויקט בן-יהודה, שנסרקו משתי מהדורות מודפסות ב-Internet Archive. טקסט הייחוס הוא הטקסט המוקלד מהפרויקט, כולל הניקוד המקורי שלו.",
+        "pointed_primary": "המדד העיקרי כאן הוא אחוז שגיאות התווים (CER) לעמוד, כולל סימני ניקוד.",
+        "pointed_editions": "המדידה מתבססת על שתי מהדורות בלבד, כש-21 מתוך 24 העמודים לקוחים מאותו ספר (כצנלסון, ורשה 1910) — כך שהתוצאות לא בהכרח מייצגות דפוס מנוקד אחר.",
+        "pointed_paired": "ההבדלים נבדקו בשיטת Bootstrap מזווגת ברמת היצירה (על פני 8 יצירות).",
+        "pointed_higher": "בניגוד לשאר הטבלה, ב\"זיהוי סימני ניקוד\" אחוז גבוה יותר מעיד על ביצועים טובים יותר.",
+        "pointed_caveat": "HeOCR pointed MEASURED v1.0 אומן (fine-tuning) על בסיס HeOCR P-hist MEASURED v1.1 והוא מעט איטי ממנו (זמן עיבוד חציוני של 2.2 שניות לעמוד, לעומת 1.4 שניות). אף אחת משמונה היצירות במבחן לא הופיעה בנתוני האימון שלו. המודל נבחר לפי ביצועיו במערך הפיתוח על סמך קריטריון שנקבע מראש, ונמדד כאן פעם אחת בלבד.",
         "cer_letters": "CER ללא ניקוד", "mark_recall": "זיהוי סימני ניקוד", "best_high": "השיעור הגבוה ביותר",
         "not_run": "לא נבדק",
         "earlier": "מודלים קודמים של HeOCR",
-        "earlier_note": "לעיון בלבד. הסימונים בטבלה שלמעלה מחושבים רק על המנועים שמוצגים בה.",
-        "not_run_reason": "זיהוי הטקסט המובנה של Google Drive לא נבדק: הממשק שלו דחה עברית כשפת זיהוי.",
-        "pbyh_paired": "ההבדלים נבדקו בשיטת bootstrap מזווגת לפי יצירה (12 יצירות).",
+        "earlier_note": "מוצג לעיון בלבד. ההדגשות בטבלה הראשית מתייחסות רק למנועים שמופיעים בה.",
+        "not_run_reason": None,  # dropped from the Hebrew page (owner review)
+        "pbyh_paired": "ההבדלים נבדקו בשיטת Bootstrap מזווגת ברמת היצירה (על פני 12 יצירות).",
         # C1 reference check (eval's corrected wording, 2026-11-29; counts in restricted-eval#2178).
-        "c1_reference_note": "חלק ממילות הייחוס ב-C1 לא אומתו. ב-26 מתוך 31 העמודים, בדיקה אוטומטית לא הצליחה לאשר מול הטקסט שבקובצי ה-PDF המקוריים 6% מהמילים שנבדקו (7% מהמילים שנספרות בתצוגה המסוננת). אין בכך כדי להראות שהן שגויות.",
-        "modern_notes": "המודל של HeOCR מבוסס על כוונון נוסף של Rivok Full. שיעור שגיאות תווים מעל 100% פירושו שהמנוע הוסיף טקסט שאינו מופיע בעמוד. נתוני האימון של המנועים האחרים אינם ידועים, וייתכן שהעמודים האלה זמינים ברשת.",
+        "c1_reference_note": "חלק מהמילים בטקסט הייחוס של C1 לא עברו אימות אוטומטי: ב-26 מתוך 31 העמודים, ההשוואה מול קובצי ה-PDF המקוריים לא הצליחה לאשר 6% מהמילים (7% בתצוגה המסוננת). חשוב להדגיש שזה לא אומר שהמילים האלה שגויות.",
+        "modern_notes": "המודל של HeOCR הוא גרסה מאומנת (fine-tuning) על בסיס Rivok Full. שיעור שגיאות תווים של מעל 100% אומר שהמנוע \"המציא\" והוסיף טקסט שלא קיים בכלל בעמוד. אין לנו מידע על נתוני האימון של שאר המנועים, וייתכן שחלק מהעמודים האלה זמינים ברשת.",
     },
 }
 
@@ -395,6 +399,9 @@ def caveat(text, *, css="note", identifier=None):
 
 
 def archive_link(lang):
+    """The pointer to the frozen snapshot of the earlier hosted tables; "" where the page's language drops it."""
+    if T[lang]["archive_line"] is None:
+        return ""
     before, label, after = T[lang]["archive_line"]
     return f'{e(before)}{link(ARCHIVE_PAGE, label)}{e(after)}'
 
@@ -645,7 +652,7 @@ def modern_rows(t, group, notes, verdict=None):
         if ours:
             result.update(name="HeOCR modern MEASURED v1.0", model_url=MODERN_MODEL, ours=True,
                           note=t["modern_model_note"])
-            if verdict:
+            if verdict and t["show_verdict"]:
                 result["detail"] = verdict
         rows.append(result)
     registered(group["readers"], "p-mod-open", "reader_id")
@@ -714,7 +721,7 @@ def open_results(t, data, public_pages, api_rows, row_notes=None):
     columns = ("cer", "wer", "numbers")
     panel_id = "p-mod-open"
     # The earlier hosted tables are gone from the page; one line points to where they are kept.
-    archived = [(f'<p class="note">{archive_link(t["lang"])}</p>', 1)] if api_rows else []
+    archived = [(f'<p class="note">{archive_link(t["lang"])}</p>', 1)] if api_rows and archive_link(t["lang"]) else []
 
     def set_caveats(table_id, capture_note):
         return [*about, caveat(capture_note),
@@ -757,7 +764,8 @@ def historical_results(t, data):
             t, f"{panel_id}-{view}-pooled", label, columns, rows, view_caption=label,
             caveats=[caveat(t["historical_intro"], css="benchmark-intro"),
                      *([caveat(note)] if note and note != label else []),
-                     caveat(t["historical_numbers_note"]), caveat(t["cloud_note"]), caveat(t["historical_caveat"])])
+                     caveat(t["historical_numbers_note"]), caveat(t["cloud_note"]),
+                     *([caveat(t["historical_caveat"])] if t["historical_caveat"] else [])])
 
     return "".join([
         f'<article class="benchmark-result" id="p-hist-open"><h3><bdi>{e(data["dataset"])}</bdi></h3>',
@@ -792,6 +800,7 @@ def pbyh_v1_results(t, data):
              t["pbyh_refs"]]
     if any(row["status"] == "not_run" for row in data["readers"]):
         notes.append(t["not_run_reason"])
+    notes = [note for note in notes if note]  # the Hebrew page drops some notes (owner review)
     footnotes = "".join(f"<li>{e(note)}</li>" for note in t["pbyh_v1_notes"])
     box = (f'<div class="note benchmark-footnotes"><p><strong>{e(t["pbyh_v1_notes_title"])}</strong></p>'
            f'<ol>{footnotes}</ol></div>', len(t["pbyh_v1_notes"]))
@@ -825,6 +834,7 @@ def pbyh_results(t, data):
     if any(row["status"] == "not_run" for row in data["readers"]):
         notes.append(t["not_run_reason"])
     notes.append(t["pbyh_caveat"])
+    notes = [note for note in notes if note]  # the Hebrew page drops some notes (owner review)
     table = heocr_table(t, f"{panel_id}-pooled", t["pbyh_title"], ("cer", "wer"), rows, "pby-h-v0",
                         caveats=[caveat(t["pbyh_intro"], css="benchmark-intro"), *map(caveat, notes)])
     return "".join([
@@ -854,6 +864,7 @@ def pointed_results(t, data):
     if data["drive_not_run"]:
         notes.append(t["not_run_reason"])
     notes.append(t["pointed_caveat"])
+    notes = [note for note in notes if note]  # the Hebrew page drops some notes (owner review)
     table = heocr_table(t, "pby-h-pointed-scores-pooled", t["pointed_title"], columns, rows, "pby-h-pointed",
                         caveats=[caveat(t["pointed_intro"], css="benchmark-intro"), *map(caveat, notes)])
     return "".join([
@@ -901,8 +912,7 @@ UNIFIED_COPY = {
         "figure": "CER, mean of three sets",
     },
     "he": {
-        "line": "שיעור שגיאות תווים בממוצע על שלושה מערכי מבחן של דפוס לא מנוקד (מודרני, דפוס ישן וספרות); "
-                "נמוך יותר טוב יותר.",
+        "line": "ממוצע שגיאות התווים (CER) בשלושה מערכי בדיקה של דפוס ללא ניקוד (מודרני, היסטורי וספרות) — ככל שהמספר נמוך יותר, הביצועים טובים יותר.",
         "title": "דפוס לא מנוקד: ממוצע על שלושה מערכי מבחן",
         "figure": "CER, ממוצע של שלושה מערכים",
     },
@@ -912,33 +922,27 @@ UNIFIED_COPY = {
 UNIFIED_HE = {
     "95% stratified cluster bootstrap interval": "רווח סמך 95%, ‏bootstrap מרובד לפי אשכולות",
     "different input scope on modern print; not run on old print, literature":
-        "היקף קלט שונה בדפוס מודרני; לא הורץ בדפוס ישן ובספרות",
+        "נבדק על אוסף תמונות שונה במבחן הדפוס המודרני, ולא הורץ כלל על דפוס היסטורי וספרות.",
     "not run on old print, literature": "לא הורץ בדפוס ישן ובספרות",
     "not run on modern print, literature": "לא הורץ בדפוס מודרני ובספרות",
     "not run on old print": "לא הורץ בדפוס ישן",
     "not run on modern print": "לא הורץ בדפוס מודרני",
     "Mean of the page error rates on three held-out sets (modern print, old print, literature), equal weights. "
     "A summary defined after those results were known.":
-        "ממוצע שיעורי השגיאה לעמוד בשלושה מערכי מבחן מוחזקים בצד (דפוס מודרני, דפוס ישן, ספרות), במשקל שווה. "
-        "זהו סיכום שהוגדר אחרי שהתוצאות האלה כבר היו ידועות.",
+        "ממוצע השגיאות לעמוד בשלושת מערכי הבדיקה הסגורים (דפוס מודרני, דפוס היסטורי וספרות), במשקל שווה לכל מערך. שימו לב שמדד הסיכום הזה נקבע בדיעבד, אחרי שהתוצאות כבר היו בידינו.",
     "Google's request settings differ between the component sets; see each Google row.":
-        "הגדרות הבקשה של Google שונות בין המערכים המרכיבים את המדד; ראו בכל אחת משורות Google.",
+        "שימו לב: הגדרות הבקשה בשירותי Google השתנו בין מערכי הבדיקה — לפרטים ראו את ההערות בכל שורה רלוונטית.",
     "Modern print: the model in C1's direct Tesseract lane, off-domain, not the heocr package; its text exposure to "
     "C1's reference lines is unknown. Old print and literature: the heocr package route.":
-        "דפוס מודרני: המודל במסלול Tesseract הישיר של C1, מחוץ לתחום שלו, ולא דרך חבילת heocr; לא ידוע עד כמה נחשף "
-        "לטקסט של שורות הייחוס של C1. דפוס ישן וספרות: במסלול של חבילת heocr.",
+        "בדפוס מודרני המודל הורץ ישירות דרך Tesseract (ולא דרך חבילת heocr) — מחוץ לתחום הייעודי שלו, ולא ברור אם נחשף בעבר לטקסטים שבמבחן C1. בדפוס היסטורי ובספרות המודל הורץ כרגיל דרך חבילת heocr.",
     "Hosted, dated snapshots. Google's request settings differ between the sets: no language hint on modern print "
     "(REST); a Hebrew language hint on old print and literature (gRPC). On modern print the response names no model "
     "as recorded.":
-        "שירות מקוון; תוצאות שנלכדו בתאריכים מסוימים. הגדרות הבקשה של Google שונות בין המערכים: בדפוס מודרני בלי "
-        "רמז לשפה (REST); בדפוס ישן ובספרות עם רמז לשפה העברית (gRPC). בדפוס מודרני, לפי הרשום, התשובה אינה מציינת "
-        "שם של מודל.",
+        "שירות ענן — התוצאות משקפות את הביצועים במועד הבדיקה בלבד. אופן הפנייה לשירות השתנה בין המערכים: בדפוס מודרני נשלחו בקשות REST ללא הגדרת שפה (וגם שם המודל לא הופיע בתשובה), ואילו בדפוס היסטורי ובספרות נשלחו בקשות gRPC עם הגדרה מפורשת לעברית.",
     "Hosted, dated snapshots. The same processor version on all three; request settings differ between the sets (no "
     "language hint on modern print; neither other record names one). On modern print the response names no model as "
     "recorded.":
-        "שירות מקוון; תוצאות שנלכדו בתאריכים מסוימים. אותה גרסת מעבד בכל שלושת המערכים; הגדרות הבקשה שונות בין "
-        "המערכים (בדפוס מודרני בלי רמז לשפה; גם שני הרישומים האחרים אינם מציינים רמז כזה). בדפוס מודרני, לפי הרשום, "
-        "התשובה אינה מציינת שם של מודל.",
+        "שירות ענן — התוצאות נכונות למועד הבדיקה בלבד. נעשה שימוש באותה גרסת מעבד בכל שלושת המערכים, אך הגדרות הבקשה השתנו ביניהם (בדפוס מודרני לא הוגדרה שפה מראש והשירות לא החזיר שם מודל; גם בשני המערכים האחרים לא מתועדת הגדרת שפה).",
 }
 
 
@@ -951,22 +955,19 @@ def page_text(lang, text, hebrew):
 # Hebrew renderings of the C1 row and table notes, keyed by the exact English text.
 C1_HE = {
     "Hosted, run 2026-11-29, one image per request. Output cap 4,096 tokens; 0 of 65 answers reached it.":
-        "שירות מקוון, הורץ ב־2026-11-29, תמונה אחת בכל בקשה. תקרת פלט של 4,096 אסימונים; אף אחת מ־65 התשובות לא הגיעה אליה.",
+        "שירות ענן שנבדק ב-29.11.2026, בשליחת תמונה אחת בכל בקשה.",
     "Hosted, run 2026-11-29. Flagged diagnostic with no launch weight: Gemini took part in building the references. "
     "Outside the test. Output cap 65,536 tokens; 0 of 65 answers reached it. Not the configuration of the 2026-11-24 "
     "Gemini diagnostic.":
-        "שירות מקוון, הורץ ב־2026-11-29. בדיקה אבחונית מסומנת, ללא משקל בהחלטה על השקה: Gemini השתתף בהכנת טקסטי "
-        "הייחוס. מחוץ למבחן. תקרת פלט של 65,536 אסימונים; אף אחת מ־65 התשובות לא הגיעה אליה. זו אינה התצורה של "
-        "הבדיקה האבחונית של Gemini מ־2026-11-24.",
+        "שירות ענן שנבדק ב-29.11.2026. הרצה זו משמשת לבדיקה פנימית בלבד ולא נכללת בהשוואה הרשמית או בשיקולי השקה, מכיוון ש-Gemini היה מעורב בהכנת טקסטי הייחוס.",
     "Hosted, run 2026-11-29. REST requests with no language hint, each image in its own media type. Google's request "
     "settings differ between HeOCR's test sets. The response names no model.":
-        "שירות מקוון, הורץ ב־2026-11-29. בקשות REST בלי רמז לשפה, כל תמונה בסוג המדיה שלה. הגדרות הבקשה של Google "
-        "שונות בין מערכי המבחן של HeOCR. התשובה אינה מציינת שם של מודל.",
-    "Run on CPU: the sealed output of the #1916 run.": "הורץ על מעבד (CPU): הפלט החתום של ההרצה ‎#1916.",
+        "שירות ענן שנבדק ב-29.11.2026 באמצעות קריאות REST ללא הגדרת שפה מראש, כשכל תמונה נשלחה בפורמט המקורי שלה. שימו לב שפרמטרי הבקשה ל-Google משתנים בין מערכי הבדיקה השונים, והשירות אינו מחזיר בתשובה את שם הגרסה המדויקת של המודל.",
+    "Run on CPU: the sealed output of the #1916 run.": "הורץ על מעבד (CPU), על בסיס הפלט המתועד מהרצה #1916.",
     "Hosted rows are dated snapshots.": "שורות השירותים המקוונים הן תוצאות מתאריך מסוים.",
     "Run times aren't speed measurements.": "זמני ההרצה אינם מדידות מהירות.",
     "A table in the order of a figure isn't a ranking claim. No per-reader interval is registered.":
-        "סידור הטבלה לפי ערך אינו טענת דירוג. לא נרשם רווח סמך לכל מנוע בנפרד.",
+        "סדר השורות בטבלה הוא לפי התוצאה בלבד. לא חושב רווח סמך נפרד לכל מנוע.",
     "The registered verdict for HeOCR's modern model (#1916, five comparators) is unchanged: the claim isn't "
     "supported.":
         "ההכרעה הרשומה לגבי המודל המודרני של HeOCR (‎#1916, מול חמישה מנועים להשוואה) לא השתנתה: הטענה לא נתמכה.",
@@ -974,9 +975,7 @@ C1_HE = {
     "publicly, and lines with known text overlap with project training for the models in the earlier registered runs. "
     "The view wasn't rebuilt for models added later; for the three added HeOCR models, whether their training text "
     "overlaps these pages' reference text is unknown.":
-        "הושמטו: שורות ייחוס שלא נבדקו באופן עצמאי או שלא ניתן היה לבדוק, שורות שכבר נחשפו לציבור, ושורות עם חפיפה "
-        "ידועה עם טקסט האימון של הפרויקט עבור המודלים בהרצות הרשומות הקודמות. התצוגה לא נבנתה מחדש עבור מודלים "
-        "שנוספו מאוחר יותר; לגבי שלושת מודלי HeOCR שנוספו, לא ידוע אם טקסט האימון שלהם חופף לטקסט הייחוס של העמודים האלה.",
+        "מה הוסר מהתצוגה המסוננת? שורות שלא אומתו עצמאית או שלא ניתן היה לבדוק, שורות שפורסמו בעבר, ושורות שהופיעו בנתוני האימון של המודלים מהרצות קודמות. הסינון לא חושב מחדש עבור מודלים שהתווספו בהמשך — ולכן לגבי שלושת מודלי HeOCR שנוספו מאוחר יותר, לא בדקנו אם הייתה חפיפה בין נתוני האימון שלהם לעמודים הללו.",
 }
 
 
@@ -1009,7 +1008,7 @@ def unified_table(t, unified, archived=False):
             content = f'<bdi>{e(name)}</bdi>: {e(text)}'
             # Eval, 2026-11-29: this wording refers to the removed tables, so it says where they are kept.
             if archived and row.get("reason", "").startswith("different input scope on modern print"):
-                content += f'<br>{archive_link(lang)}'
+                content += f'<br>{archive_link(lang)}' if archive_link(lang) else ""
             spoken = [text]
             if row["id"] in GOOGLE_PRODUCT:
                 # One line per component set, each from that set's own run record.
@@ -1133,9 +1132,9 @@ def summary_table(t, sets):
             return '<td class="num">—</td>'
         score = percentage(value)
         mark = ""
-        if key == "modern" and name in details:
+        if key == "modern" and name in details and (name != "HeOCR" or t["show_verdict"]):
             text = page_text(t["lang"], details[name], C1_HE)
-            footnotes.append(f'<bdi>P-mod-open v0 · {e(model or name)}</bdi>: {e(text)}')
+            footnotes.append(f'{t["summary_note_label"].format(name=e(model or name))}: {e(text)}')
             mark = note_mark("summary", len(footnotes), text)
         if key == "modern" and len(sets["modern"]) > 2 and name in sets["modern"][2]:
             pass

@@ -58,7 +58,7 @@ COPY = {
     },
     "he": {
         "title": "מאגרי נתונים",
-        "source": "הקטלוג נכון ל־{date}. זכויות ותנאי שימוש מופיעים ליד כל גרסה.",
+        "source": "הקטלוג מעודכן ל-{date}. תנאי השימוש וזכויות היוצרים מפורטים לצד כל גרסה.",
         "coverage": "מספר המאגרים כולל גם גרסאות שהוחלפו ואוספים מאוחדים. סכומי התוכן סופרים כל גרסת מקור עדכנית פעם אחת, וייתכן שיש חפיפה בין המקורות. ספירת עמודי המקור כוללת גם נתונים שדווחו רק לחלק ממאגר.",
         "stats": {"datasets": "מאגרים", "documents": "מסמכים או יצירות", "pages": "עמודי מקור",
                   "images": "תמונות", "lines": "שורות", "words": "מילים", "characters": "תווים", "bytes": "בתים"},
@@ -343,7 +343,11 @@ def catalog(data: dict, lang: str, *, summary: bool) -> str:
         (name, sum_reported(current, name)) for name in ("images", "lines", "pages")
     ]
     totals = " · ".join(statistic(name, count, lang) for name, count in fields if count is not None)
-    date = f'<bdi dir="ltr">{escape(data["as_of"])}</bdi>'
+    as_of = data["as_of"]
+    if lang == "he":  # Hebrew pages write dates as DD.MM.YYYY (owner review)
+        year, month, day = as_of.split("-")
+        as_of = f"{day}.{month}.{year}"
+    date = f'<bdi dir="ltr">{escape(as_of)}</bdi>'
     head = [
         f'    <p class="sub">{escape(t["source"]).replace("{date}", date)}</p>',
         f'    <p class="catalog-totals"><strong>{totals}</strong></p>',
