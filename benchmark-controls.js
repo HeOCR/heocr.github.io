@@ -53,6 +53,7 @@ for (const panel of document.querySelectorAll("[data-score-panel]")) {
   window.addEventListener("hashchange", followLink);
   fallback.remove();
   controls.hidden = false;
+  panel.classList.add("is-enhanced");
   followLink();
 }
 
