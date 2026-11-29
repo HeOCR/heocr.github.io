@@ -692,6 +692,7 @@ pre code { background: none; padding: 0; white-space: pre; }
 .benchmark-notes > summary { cursor: pointer; width: fit-content; padding-block: 5px; font-size: var(--fs-small); color: var(--accent); }
 .benchmark-notes-body { padding-block: 6px 2px; padding-inline: 12px; border-inline-start: 2px solid var(--line-strong); max-width: 76ch; }
 .benchmark-notes-body > :is(p, div):last-child { margin-block-end: 0; }
+.benchmark-notes-body .benchmark-intro { font-size: var(--fs-small); color: var(--muted); }
 .benchmark-notes-body :is(ol, ul) { margin: 0 0 6px; padding-inline-start: 1.5rem; }
 .benchmark-notes-body li { margin-block-end: 4px; scroll-margin-block: 24px; }
 .benchmark-notes li:target { background: var(--accent-soft); }

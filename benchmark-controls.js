@@ -14,8 +14,6 @@ for (const panel of document.querySelectorAll("[data-score-panel]")) {
   const active = panel.querySelector("[data-score-active]");
   const fallback = panel.querySelector(":scope > details");
   const status = panel.querySelector("[data-score-status]");
-  const notes = document.querySelectorAll(`[data-score-owner="${prefix}"][data-score-note]`);
-  const captureNotes = document.querySelectorAll(`[data-score-owner="${prefix}"][data-score-capture-note]`);
   const tables = new Map([...panel.querySelectorAll(".benchmark-table")].map(table => [table.id, table]));
 
   function render() {
@@ -24,14 +22,12 @@ for (const panel of document.querySelectorAll("[data-score-panel]")) {
     const table = tables.get(`${prefix}-${view}-${capture}`);
     if (!table) return;
     if (active.firstElementChild !== table) active.replaceChildren(table);
-    for (const note of notes) note.hidden = note.dataset.scoreNote !== view;
-    for (const note of captureNotes) note.hidden = note.dataset.scoreCaptureNote !== capture;
     status.textContent = table.querySelector("caption").textContent;
   }
 
   function followLink() {
     const requested = window.location.hash.slice(1);
-    const note = requested.match(/^(.*)-note-\d+$/);
+    const note = requested.match(/^(.*)-(?:note-\d+|reference-note)$/);
     const fragment = (note ? note[1] : requested)
       .replace(/^(p-mod-open-(?:all|filtered)-phone)-[ab]$/, "$1");
     const table = tables.get(fragment) || tables.get(`${fragment}-pooled`);
@@ -59,11 +55,16 @@ for (const panel of document.querySelectorAll("[data-score-panel]")) {
 
 document.addEventListener("click", event => {
   const link = event.target.closest(".benchmark-note-mark a");
-  if (link) reveal(link.getAttribute("href").slice(1));
+  if (!link) return;
+  // A heading's mark leads to the note in whichever view is on screen.
+  const panel = link.dataset.notePanel;
+  const shown = panel && document.querySelector(`[data-score-panel="${panel}"] [data-score-active] .benchmark-table`);
+  if (shown) link.setAttribute("href", `#${shown.id}-reference-note`);
+  reveal(link.getAttribute("href").slice(1));
 });
 const revealHash = () => {
   const id = window.location.hash.slice(1);
-  if (/-note-\d+$/.test(id)) reveal(id)?.scrollIntoView({ block: "center" });
+  if (/-(?:note-\d+|reference-note)$/.test(id)) reveal(id)?.scrollIntoView({ block: "center" });
 };
 window.addEventListener("hashchange", revealHash);
 revealHash();
