@@ -645,6 +645,56 @@ class ReleaseBuilderTest(unittest.TestCase):
             self.assertTrue(((root / live).parent / builder.ARCHIVE_PAGE).is_file())
             self.assertNotIn("archive/", markup.split("<main", 1)[0])
 
+    def test_google_rows_say_how_each_set_ran_them(self):
+        """Lead and eval, 2026-11-29: the vendor rows carry what is needed to replicate each set's run."""
+        version = "pretrained-ocr-v2.1-2024-08-07"
+        for lang in builder.T:
+            output = published_page(lang)
+            # Google's project and processor ids are never published.
+            for secret in ("projects/", "processors/", "processorVersions", "heocr-eval", "restricted"):
+                self.assertNotIn(secret, output, secret)
+            text = builder.GOOGLE_TEXT[lang]
+            expected = {"p-mod-open-filtered-pooled": "c1", "p-mod-open-all-pooled": "c1",
+                        "p-hist-open-scores-filtered-pooled": "c2", "p-hist-open-scores-all-pooled": "c2",
+                        "pby-h-open-scores-pooled": "pbyh_v1", "pby-h-v0-scores-pooled": "pbyh_v0",
+                        "pby-h-pointed-scores-pooled": "pointed"}
+            ids = re.findall(r'<div id="([^"]+)" class="benchmark-table(?: [^"]*)?">', output)
+            expected.update({i: "c1" for i in ids if re.match(r"p-mod-open-(all|filtered)-", i)})
+            for table_id, set_key in expected.items():
+                block = table_block(output, table_id)
+                shown, noted = block.split("</thead>", 1)[1].split("</tbody>", 1)
+                for row in re.findall(r'<tr(?: class="ours")?><th scope="row">.*?</th>', shown):
+                    for name, product in (("<bdi>Google Cloud Vision</bdi>", "vision"),
+                                          ("<bdi>Google Document AI", "docai")):
+                        if name not in row:
+                            continue
+                        mark = re.search(r'href="#([^"]+-note-\d+)"', row)
+                        self.assertIsNotNone(mark, (table_id, product))
+                        item = noted.split(f'<li id="{mark.group(1)}" class="note">', 1)[1].split("</li>", 1)[0]
+                        self.assertIn(builder.google_run(lang, set_key, product), item, (table_id, product))
+                for product in ("vision", "docai"):
+                    self.assertIn(builder.google_run(lang, set_key, product), noted, (table_id, product))
+            # The modern set sent Vision over REST with no hint; the others over gRPC with a Hebrew hint.
+            modern = builder.google_run(lang, "c1", "vision", markup=False)
+            self.assertIn("REST (images:annotate)", modern)
+            self.assertIn(text["no_hint"], modern)
+            for set_key in ("c2", "pbyh_v1", "pbyh_v0", "pointed"):
+                line = builder.google_run(lang, set_key, "vision", markup=False)
+                self.assertIn("gRPC (Vision v1)", line)
+                self.assertIn(text["hint"].format(hint="he"), line)
+            for set_key in builder.GOOGLE_RUNS:
+                self.assertIn("DOCUMENT_TEXT_DETECTION", builder.google_run(lang, set_key, "vision", markup=False))
+                self.assertIn(version, builder.google_run(lang, set_key, "docai", markup=False))
+            # The old-print run record doesn't state the imageless or human-review options, so the page doesn't either.
+            self.assertNotIn("imageless", builder.google_run(lang, "c2", "docai", markup=False))
+            # The unified table's two Google rows carry one line per component set.
+            unified = output.split('id="unified"', 1)[1].split("</section>", 1)[0]
+            for product in ("vision", "docai"):
+                lines = [builder.google_run(lang, key, product) for _, key in builder.UNIFIED_RUN_SETS]
+                holders = [item for item in re.findall(r'<li id="unified-note-\d+" class="note">.*?</li>', unified)
+                           if all(line in item for line in lines)]
+                self.assertEqual(len(holders), 1, product)
+
     def test_unified_loader_refuses_figures_out_of_order(self):
         import build_benchmarks as site
         import hashlib, tempfile
