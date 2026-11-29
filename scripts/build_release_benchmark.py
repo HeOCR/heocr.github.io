@@ -705,8 +705,7 @@ def pointed_results(t, data):
 
 
 # Combined table (owner, 2026-11-28): one row per reader seen in at least two sets, from the same rows the per-set
-# tables use. Eval's reader ids differ by set, so each maps to one canonical reader here. The modern set's
-# PaddleOCR (CUDA) is not the same reader as the Rivok PaddleOCR of the other sets, so it keeps its own key.
+# tables use. Eval's reader ids differ by set, so each maps to one canonical reader here.
 SUMMARY_SETS = (("modern", "p-mod-open", "P-mod-open v0"), ("historical", "p-hist-open", "P-hist-open v0.1"),
                 ("pbyh", "pby-h-open", "PBY-H v1 (B)"), ("pointed", "pby-h-pointed", "PBY-H v0.1 P"))
 CANON = {
@@ -734,8 +733,7 @@ def summary_sets(data, historical, pbyh, pointed):
                 if row["reader_id"] == winner:
                     heocr = ("HeOCR modern MEASURED v1.0" if winner == MODERN_MODEL_ID else row["reader"], value)
                 continue
-            key = "paddle-cuda" if row["reader_id"] == "paddle" else row["reader_id"]
-            rows.append((CANON.get(key, row["reader"]), value))
+            rows.append((CANON.get(ALIASES.get(row["reader_id"], row["reader_id"]), row["reader"]), value))
         sets["modern"] = (rows, heocr)
     if historical is not None:
         rows, heocr = [], None

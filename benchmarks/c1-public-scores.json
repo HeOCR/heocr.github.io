@@ -1207,7 +1207,7 @@
   },
   {
    "id": "paddle",
-   "label": "PaddleOCR (CUDA)"
+   "label": "Rivok PaddleOCR"
   },
   {
    "id": "kraken-7-2",

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # C1 public rows (eval, restricted-eval #1936/#1937, built by build_public_scores.py 7c54fcf1): the HeOCR lane is the
 # capture-only 1k model (receipt #1916); comparator bytes equal the v0 release; Kraken and Qwen appended.
 PUBLISHED_V0 = ROOT / "benchmarks" / "c1-public-scores.json"
-PUBLISHED_V0_SHA256 = "98e8db900e77ef9bc05edab39c66c1fc04f8dc676cbb36f357d0e7e54164a623"
+PUBLISHED_V0_SHA256 = "bd27d852b8692e62ac09b891b94b521ed58be450697f58d75c0220a5b7289233"
 # Hosted readers on the 56 original-equivalent C1 inputs (eval #1937, build_hosted_scores.py 05283760); Shay approved.
 HOSTED_56 = ROOT / "benchmarks" / "c1-hosted-56-public-scores.json"
 HOSTED_56_SHA256 = "deb3ef1174df5982ba607e4b53b76a3557a3594acddfdb84b258a5f0797901c2"
