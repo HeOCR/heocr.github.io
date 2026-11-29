@@ -6,6 +6,7 @@ import json
 import re
 import tempfile
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 import benchmark_release_data as release
@@ -44,6 +45,62 @@ def example():
             "readers": [{"reader": "example-1", "hits": 9, "field_recall_pct": 90, "ci95": [70, 100]}],
         },
     }
+
+
+def table_block(output, table_id):
+    """One table with the notes that travel with it."""
+    rest = output.split(f'id="{table_id}"', 1)[1]
+    table, after = rest.split("</table></div>", 1)
+    notes = after.split("</details></div>", 1)[0] if after.startswith('<details class="benchmark-notes ') else ""
+    return table + notes
+
+
+class PageText(HTMLParser):
+    """The text a reader sees before opening anything, and every id and note link."""
+
+    VOID = {"br", "img", "input", "meta", "link", "hr", "source"}
+
+    def __init__(self, markup):
+        super().__init__()
+        self.stack, self.visible, self.ids, self.marks, self.open_notes = [], [], [], [], []
+        self.feed(markup)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.append(attrs["id"])
+        classes = attrs.get("class", "").split()
+        if tag == "a" and self.stack and "benchmark-note-mark" in self.stack[-1][1]:
+            self.marks.append(attrs)
+        if tag == "details" and {"benchmark-notes", "benchmark-info"} & set(classes) and "open" in attrs:
+            self.open_notes.append(attrs)
+        if tag not in self.VOID:
+            self.stack.append((tag, classes))
+
+    def handle_endtag(self, tag):
+        while self.stack and self.stack.pop()[0] != tag:
+            pass
+
+    def handle_data(self, data):
+        tags = [tag for tag, _ in self.stack]
+        hidden = "details" in tags and "summary" not in tags[tags.index("details"):]
+        if not hidden and not {"script", "style", "head"} & set(tags):
+            self.visible.append(data)
+
+
+def published_page(lang):
+    """The page as the site publishes it."""
+    import build_benchmarks as site
+    data = release.load(site.PUBLISHED_V0, site.PUBLISHED_V0_SHA256)
+    data["open"].update(reference_lines=site.MODERN_REFERENCE_LINES, matched_pages=site.MODERN_MATCHED_PAGES)
+    return builder.page(
+        lang, data, 31, historical=json.loads(site.HISTORICAL_V01.read_bytes()),
+        api_rows=tuple(r for r in json.loads(site.LEADERBOARD.read_bytes())["rows"] if "diagnostic" in r),
+        hosted=release.load_hosted(site.HOSTED_56, site.HOSTED_56_SHA256),
+        pbyh=release.load_pbyh_v1(site.PBYH_V1, site.PBYH_V1_SHA256),
+        pbyh_v0=release.load_pbyh(site.PBYH_V0, site.PBYH_V0_SHA256),
+        pointed=release.load_pbyh_pointed(site.PBYH_POINTED, site.PBYH_POINTED_SHA256),
+        unified=release.load_unified(site.UNIFIED, site.UNIFIED_SHA256), row_notes=site_row_notes())
 
 
 def site_row_notes():
@@ -132,7 +189,7 @@ class ReleaseBuilderTest(unittest.TestCase):
             output = builder.page(lang, data, hosted=hosted, api_rows=api_rows, row_notes=notes)
             article = output.split('id="p-mod-open"', 1)[1].split("</article>", 1)[0]
             main, history = article.split('id="p-mod-open-api"', 1)
-            table = main.split('id="p-mod-open-filtered-pooled"', 1)[1].split("</table>", 1)[0]
+            table = table_block(main, "p-mod-open-filtered-pooled")
             for name in ("Claude Haiku 5.5", "Gemini 3.8 Flash (Vertex), flagged diagnostic", "Google Cloud Vision",
                          "Google Document AI OCR"):
                 self.assertIn(f"<bdi>{name}", table)
@@ -151,13 +208,21 @@ class ReleaseBuilderTest(unittest.TestCase):
                 self.assertTrue(marked, column)
             # One name for Gemini across the page.
             self.assertEqual(set(re.findall(r"<bdi>(Gemini[^<]*)</bdi>", output)), {builder.GEMINI_NAME})
+            # Every table, in every view and capture, carries the notes of its own rows and the table-wide notes.
+            table_ids = re.findall(r'<div id="(p-mod-open-(?:all|filtered)-[a-z-]+?)" class="benchmark-table', main)
+            self.assertGreater(len(table_ids), 5)
+            for table_id in table_ids:
+                block = table_block(main, table_id)
+                shown, noted = block.split("</thead>", 1)[1].split("</tbody>", 1)
+                for key, row_note in notes["rows"].items():
+                    name = builder.CANON.get(key, "Rivok PaddleOCR" if key == "paddle" else key)
+                    if f"<bdi>{builder.e(name)}</bdi>" in shown:
+                        self.assertIn(builder.e(builder.page_text(lang, row_note["note"], builder.C1_HE)), noted,
+                                      (table_id, key))
+                for note in notes["table"]:
+                    self.assertIn(builder.e(builder.page_text(lang, note, builder.C1_HE)), noted, table_id)
             for key in ("claude-haiku-5-5", "gemini-3-8-flash", "google-vision", "google-docai", "paddle"):
-                note = notes["rows"][key]["note"]
-                self.assertIn(builder.e(note), table)
-                if lang == "he":
-                    self.assertIn(builder.e(builder.C1_HE[note]), table)
-            for note in notes["table"]:
-                self.assertIn(builder.e(note), main)
+                self.assertIn(builder.e(builder.page_text(lang, notes["rows"][key]["note"], builder.C1_HE)), table)
             # The 56-input hosted rows stay as collapsed history, without highlights.
             self.assertIn(t["commercial"], history)
             self.assertNotRegex(history, 'class="benchmark-best')
@@ -317,11 +382,11 @@ class ReleaseBuilderTest(unittest.TestCase):
             self.assertIn(f'<bdi dir="ltr">{float(Fraction(modern["edits"], modern["chars"])) * 100:.2f}%</bdi>', paddle[0])
             google = next(row for row in rows if "Google Cloud Vision" in row)
             # Google's modern cell is filled, with its C1 row note as a numbered footnote.
-            self.assertRegex(google.split("</td>")[0], r"<sup>\d</sup>")
+            self.assertRegex(google.split("</td>")[0], r'<sup class="benchmark-note-mark"><a href="#summary-note-\d"')
             self.assertNotIn("<sup>*</sup>", summary)
             notes = site_row_notes()["rows"]
             for key in ("google-vision", "google-docai", "paddle"):
-                self.assertIn(builder.e(notes[key]["note"]), summary)
+                self.assertIn(builder.e(builder.page_text(lang, notes[key]["note"], builder.C1_HE)), summary)
             self.assertNotIn("flagged diagnostic", summary)
             # Every number is one the per-set tables show.
             tables = output.split('</section>', 1)[1]
@@ -340,32 +405,75 @@ class ReleaseBuilderTest(unittest.TestCase):
             self.assertIn(builder.e(builder.UNIFIED_COPY[lang]["line"]), table)
             for text in [unified["note"], unified["settings_note"], unified["interval"],
                          *(row["note"] for row in unified["readers"] if "note" in row)]:
-                self.assertIn(builder.e(text), table)
-                if lang == "he":
-                    self.assertIn(builder.e(builder.UNIFIED_HE[text]), table)
+                self.assertIn(builder.e(builder.page_text(lang, text, builder.UNIFIED_HE)), table)
             for absent in ("benchmark-best", 'class="ours"', "Lowest", "winner", "significan"):
                 self.assertNotIn(absent, table)
-            rows = re.findall(r'<tr><th scope="row">.*?</tr>(?:<tr class="benchmark-row-note">.*?</tr>)?', table)
+            rows = re.findall(r'<tr><th scope="row">.*?</tr>', table)
             self.assertEqual(len(rows), len(unified["readers"]))
             self.assertNotIn("old-print MEASURED", output)
             heocr = [row for row in rows if "<bdi>HeOCR " in row]
             self.assertEqual(len(heocr), 5)
-            self.assertEqual([row for row in heocr if "—" not in row.split("</tr>")[0]], [rows[0]])
+            self.assertEqual([row for row in heocr if "—" not in row], [rows[0]])
             self.assertIn("HeOCR P-hist MEASURED v1.1", rows[0])
             reasons = {row["reason"] for row in unified["readers"] if row["unified_cer"] is None}
             site_wording = table
             for reason in sorted(reasons, key=len, reverse=True):
-                site_wording = site_wording.replace(f'>{builder.e(reason)}</bdi>', "></bdi>")
+                site_wording = site_wording.replace(builder.e(builder.page_text(lang, reason, builder.UNIFIED_HE)), "")
             self.assertNotIn("not run", site_wording)
             for row, html_row in zip(unified["readers"], rows):
                 self.assertIn(builder.e(builder.unified_name(row)), html_row)
+                text = row["reason"] if row["unified_cer"] is None else row.get("note")
+                if text is not None:
+                    # The row's number leads to its own note.
+                    mark = re.search(r'href="#(unified-note-\d+)"', html_row).group(1)
+                    note = table.split(f'<li id="{mark}" class="note">', 1)[1].split("</li>", 1)[0]
+                    self.assertIn(builder.e(builder.page_text(lang, text, builder.UNIFIED_HE)), note)
+                    self.assertIn(builder.e(builder.unified_name(row)), note)
                 if row["unified_cer"] is None:
                     self.assertEqual(html_row.count('<td class="num">—</td>'), 2)
-                    self.assertIn(f'>{builder.e(row["reason"])}</bdi>', html_row)
-                    if lang == "he":
-                        self.assertIn(builder.e(builder.UNIFIED_HE[row["reason"]]), html_row)
                 else:
                     self.assertIn(f'<bdi dir="ltr">{row["unified_cer"] * 100:.2f}%</bdi>', html_row)
+
+    def test_each_page_uses_one_language_and_keeps_notes_collapsed(self):
+        notes = site_row_notes()
+        import build_benchmarks as site
+        unified = release.load_unified(site.UNIFIED, site.UNIFIED_SHA256)
+        pinned = {*builder.C1_HE, *builder.UNIFIED_HE}
+        for lang, other in (("he", "en"), ("en", "he")):
+            output = published_page(lang)
+            # No note of the other language, anywhere on the page.
+            for key, text in builder.T[other].items():
+                if key.endswith(("_note", "_notes", "_caveat", "_intro", "_explain")):
+                    lines = text.values() if isinstance(text, dict) else text if isinstance(text, tuple) else (text,)
+                    for line in lines:
+                        if line not in str(builder.T[lang].get(key)):
+                            self.assertNotIn(builder.e(line), output, (lang, key))
+            for english in pinned:
+                shown, hidden = ((builder.C1_HE | builder.UNIFIED_HE)[english], english)
+                if lang == "en":
+                    shown, hidden = hidden, shown
+                self.assertNotIn(builder.e(hidden), output, (lang, english))
+            # The notes of the rows the page shows (the other HeOCR rows, and their notes, are not on it).
+            for text in [*(notes["rows"][key]["note"] for key in (*builder.C1_HOSTED, "paddle")), *notes["table"]]:
+                self.assertIn(builder.e(builder.page_text(lang, text, builder.C1_HE)), output)
+            for text in (unified["note"], unified["settings_note"]):
+                self.assertIn(builder.e(builder.page_text(lang, text, builder.UNIFIED_HE)), output)
+            parsed = PageText(output)
+            self.assertEqual(parsed.open_notes, [])
+            self.assertEqual(len(parsed.ids), len(set(parsed.ids)), "duplicate ids")
+            self.assertGreater(len(parsed.marks), 20)
+            for mark in parsed.marks:
+                self.assertIn(mark["href"][1:], parsed.ids)
+                self.assertEqual(mark["aria-describedby"], mark["href"][1:])
+                self.assertTrue(mark["title"])
+            # Before anything is opened: no caveat, explainer or set introduction.
+            visible = " ".join(parsed.visible)
+            for key in ("c1_reference_note", "modern_notes", "view_explain", "primary_cer", "modern_intro",
+                        "historical_intro", "historical_caveat", "cloud_note", "pbyh_v1_intro", "pbyh_v1_runs",
+                        "pointed_intro", "pointed_caveat"):
+                self.assertNotIn(builder.T[lang][key], visible, (lang, key))
+            for key in ("open_result", "pbyh_v1_title", "pointed_title"):
+                self.assertIn(builder.T[lang][key], visible)
 
     def test_unified_loader_refuses_figures_out_of_order(self):
         import build_benchmarks as site
