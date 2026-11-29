@@ -17,6 +17,8 @@ UNKNOWN = '<span class="reader-access" data-access="unknown"></span>'
 
 def example():
     names = [{"id": f"example-{index}", "label": f"Example Reader {index}"} for index in range(1, 11)]
+    # The modern table requires its registered HeOCR candidate.
+    names.append({"id": builder.HEOCR_ROLE["p-mod-open"], "label": "Fixture registered model"})
     rows = [
         {"reader": name["id"], "cer": 0, "chars": 100, "edits": 0, "wer": 0, "words": 50,
          "word_edits": 0, "missed_numbers": 0, "ref_numbers": 2}
@@ -42,6 +44,11 @@ def example():
             "readers": [{"reader": "example-1", "hits": 9, "field_recall_pct": 90, "ci95": [70, 100]}],
         },
     }
+
+
+def site_row_notes():
+    import build_benchmarks as site
+    return release.load_row_notes(site.ROW_NOTES, site.ROW_NOTES_SHA256, site.PUBLISHED_V0_SHA256)
 
 
 class ReleaseBuilderTest(unittest.TestCase):
@@ -77,12 +84,11 @@ class ReleaseBuilderTest(unittest.TestCase):
             self.assertNotIn("launch conditions", output.lower())
             self.assertIn(builder.DATASET, opened)
 
-    def test_one_model_selected_by_pooled_cer_for_every_view(self):
+    def test_the_registered_model_is_shown_even_when_another_heocr_row_scores_lower(self):
         raw = example()
         names = raw["readers"]
         for index, (key, label) in enumerate((
-            ("heocr-slower", "Example slower model"),
-            ("heocr-winner", "Example best model"),
+            ("heocr-lower", "Example lower-error model"),
             ("heocr-stock", "Example stock pipeline"),
         )):
             old_id = names[index]["id"]
@@ -91,18 +97,67 @@ class ReleaseBuilderTest(unittest.TestCase):
                 for carrier, group in groups.items():
                     for row in group["readers"]:
                         if row["reader"] == old_id:
-                            edits = (40, 20, 10)[index] if (view, carrier) == ("filtered", "pooled") else (10, 20, 5)[index]
-                            row.update(reader=key, edits=edits, cer=release.Decimal(edits) / 100)
+                            row.update(reader=key, edits=0, cer=release.Decimal(0))
+                        if row["reader"] == builder.HEOCR_ROLE["p-mod-open"]:
+                            row.update(edits=40, cer=release.Decimal("0.4"))
         raw["welfare_reports"]["readers"][0]["reader"] = names[0]["id"]
         for lang in builder.T:
             output = builder.page(lang, release.validate(raw))
             self.assertEqual(output.count('<tr class="ours">'), 10)
-            note = builder.T[lang]["modern_model_note"]
-            self.assertEqual(output.count(f'<th scope="row"><bdi>Example best model</bdi>{UNKNOWN}'
-                                          f'<small class="benchmark-reader-note">{note}</small></th>'), 10)
+            self.assertEqual(output.count("<bdi>HeOCR modern MEASURED v1.0</bdi>"), 10)
+            self.assertNotIn("Example lower-error model", output)
             self.assertNotIn("Example stock pipeline", output)
-            self.assertNotIn("Example slower model", output)
-            self.assertEqual(output.count("Example Reader 4"), 10)
+        missing = example()
+        missing["readers"][-1]["id"] = "heocr-other"
+        for groups in missing["modern_print"]["views"].values():
+            for group in groups.values():
+                for row in group["readers"]:
+                    if row["reader"] == builder.HEOCR_ROLE["p-mod-open"]:
+                        row["reader"] = "heocr-other"
+        with self.assertRaisesRegex(ValueError, "registered HeOCR row"):
+            builder.page("en", release.validate(missing))
+
+    def test_c1_table_takes_hosted_rows_with_their_notes_and_never_highlights_the_flagged_one(self):
+        import build_benchmarks as site
+        import html as htmllib
+        data = release.load(site.PUBLISHED_V0, site.PUBLISHED_V0_SHA256)
+        hosted = release.load_hosted(site.HOSTED_56, site.HOSTED_56_SHA256)
+        notes = site_row_notes()
+        with self.assertRaisesRegex(ValueError, "No required row note"):
+            builder.page("en", data)
+        with self.assertRaisesRegex(ValueError, "another scores file"):
+            release.load_row_notes(site.ROW_NOTES, site.ROW_NOTES_SHA256, "0" * 64)
+        api_rows = tuple(r for r in json.loads(site.LEADERBOARD.read_bytes())["rows"] if "diagnostic" in r)
+        for lang, t in builder.T.items():
+            output = builder.page(lang, data, hosted=hosted, api_rows=api_rows, row_notes=notes)
+            article = output.split('id="p-mod-open"', 1)[1].split("</article>", 1)[0]
+            main, history = article.split('id="p-mod-open-api"', 1)
+            table = main.split('id="p-mod-open-filtered-pooled"', 1)[1].split("</table>", 1)[0]
+            for name in ("Claude Haiku 5.5", "Gemini 3.8 Flash (Vertex), flagged diagnostic", "Google Cloud Vision",
+                         "Google Document AI OCR"):
+                self.assertIn(f"<bdi>{name}", table)
+            self.assertEqual(len(re.findall(r"<bdi>HeOCR [^<]*</bdi>", table)), 1)
+            rows = re.findall(r'<tr(?: class="ours")?><th scope="row">.*?</tr>', table)
+            gemini = next(row for row in rows if "flagged diagnostic" in row)
+            self.assertNotIn("benchmark-best", gemini)
+            # A column mark is only ever on its lowest shown figure; the flagged row's lower figure leaves it unmarked.
+            values = [[float(v) for v in re.findall(r'<strong class="benchmark-score">(?:<span[^>]*>)?<bdi dir="ltr">([\d.]+)%', row)]
+                      for row in rows]
+            for column in range(3):
+                lowest = min(v[column] for v in values)
+                marked = [v[column] for v, row in zip(values, rows)
+                          if 'class="benchmark-best"' in re.findall(r'<td class="num">.*?</td>', row)[column]]
+                self.assertTrue(all(value == lowest for value in marked), column)
+            for key in ("claude-haiku-5-5", "gemini-3-8-flash", "google-vision", "google-docai", "paddle"):
+                note = notes["rows"][key]["note"]
+                self.assertIn(builder.e(note), table)
+                if lang == "he":
+                    self.assertIn(builder.e(builder.C1_HE[note]), table)
+            for note in notes["table"]:
+                self.assertIn(builder.e(note), main)
+            # The 56-input hosted rows stay as collapsed history, without highlights.
+            self.assertIn(t["commercial"], history)
+            self.assertNotRegex(history, 'class="benchmark-best')
 
     def test_primary_order_and_independent_minima(self):
         rows = [
@@ -218,7 +273,7 @@ class ReleaseBuilderTest(unittest.TestCase):
         data = release.load(site.PUBLISHED_V0, site.PUBLISHED_V0_SHA256)
         historical = json.loads(site.HISTORICAL_V01.read_bytes())
         for lang in builder.T:
-            output = builder.page(lang, data, historical=historical, pbyh=pbyh)
+            output = builder.page(lang, data, historical=historical, pbyh=pbyh, row_notes=site_row_notes())
             summary = output.split('id="summary"', 1)[1].split("</section>", 1)[0]
             rows = re.findall(r"<tr[^>]*><th scope=\"row\">.*?</tr>", summary)
             self.assertIn("PBY-H v1 (B)", summary)
@@ -237,17 +292,20 @@ class ReleaseBuilderTest(unittest.TestCase):
         pointed = release.load_pbyh_pointed(site.PBYH_POINTED, site.PBYH_POINTED_SHA256)
         data = release.load(site.PUBLISHED_V0, site.PUBLISHED_V0_SHA256)
         for lang, t in builder.T.items():
-            output = builder.page(lang, data, historical=historical, pbyh=pbyh, pointed=pointed, pbyh_v0=pbyh_v0)
+            output = builder.page(lang, data, historical=historical, pbyh=pbyh, pointed=pointed, pbyh_v0=pbyh_v0,
+                                  row_notes=site_row_notes())
             self.assertLess(output.index('id="summary"'), output.index('id="open"'))
             summary = output.split('id="summary"', 1)[1].split("</section>", 1)[0]
             self.assertIn(t["summary_line"], summary)
-            self.assertIn(t["summary_hosted"], summary)
             for anchor in ("p-mod-open", "p-hist-open", "pby-h-open", "pby-h-pointed"):
                 self.assertIn(f'<a href="#{anchor}">', summary)
             for absent in ("Kraken", "Qwen", "Google Drive", "PaddleOCR (CUDA)"):
                 self.assertNotIn(absent, summary)
             rows = re.findall(r"<tr[^>]*><th scope=\"row\">.*?</tr>", summary)
             self.assertIn("HeOCR", rows[0])
+            self.assertIn(t["summary_heocr"].replace("'", "&#x27;"), rows[0])
+            # A hosted reader the table doesn't list has the lowest modern figure, so HeOCR's isn't marked lowest.
+            self.assertIn('class="benchmark-best-open"', rows[0].split("</td>")[0])
             # The modern set's Paddle lane is the same CPU reader as the other sets' Rivok PaddleOCR: one row.
             paddle = [row for row in rows if "PaddleOCR" in row]
             self.assertEqual(len(paddle), 1)
@@ -255,7 +313,13 @@ class ReleaseBuilderTest(unittest.TestCase):
             modern = next(r for r in data["open"]["views"]["filtered"]["pooled"]["readers"] if r["reader_id"] == "paddle")
             self.assertIn(f'<bdi dir="ltr">{float(Fraction(modern["edits"], modern["chars"])) * 100:.2f}%</bdi>', paddle[0])
             google = next(row for row in rows if "Google Cloud Vision" in row)
-            self.assertIn("—<sup>*</sup>", google)
+            # Google's modern cell is filled, with its C1 row note as a numbered footnote.
+            self.assertRegex(google.split("</td>")[0], r"<sup>\d</sup>")
+            self.assertNotIn("<sup>*</sup>", summary)
+            notes = site_row_notes()["rows"]
+            for key in ("google-vision", "google-docai", "paddle"):
+                self.assertIn(builder.e(notes[key]["note"]), summary)
+            self.assertNotIn("flagged diagnostic", summary)
             # Every number is one the per-set tables show.
             tables = output.split('</section>', 1)[1]
             for value in re.findall(r"<bdi dir=\"ltr\">([\d.]+%)</bdi>", summary):
@@ -267,7 +331,7 @@ class ReleaseBuilderTest(unittest.TestCase):
         data = release.load(site.PUBLISHED_V0, site.PUBLISHED_V0_SHA256)
         historical = json.loads(site.HISTORICAL_V01.read_bytes())
         for lang in builder.T:
-            output = builder.page(lang, data, historical=historical, unified=unified)
+            output = builder.page(lang, data, historical=historical, unified=unified, row_notes=site_row_notes())
             self.assertLess(output.index('id="unified"'), output.index('id="summary"'))
             table = output.split('id="unified"', 1)[1].split("</section>", 1)[0]
             self.assertIn(builder.e(builder.UNIFIED_COPY[lang]["line"]), table)

@@ -218,6 +218,24 @@ def load(path: Path, sha256: str):
     return validate(data)
 
 
+ROW_NOTES_SCHEMA = "heocr.benchmark.c1.row_notes.v1"
+
+
+def load_row_notes(path: Path, sha256: str, scores_sha256: str):
+    """Eval-passed notes that must render with the C1 rows. They name the exact scores file they apply to."""
+    raw = path.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == sha256, "row notes SHA-256")
+    data = json.loads(raw, parse_float=Decimal, parse_constant=reject_constant, object_pairs_hook=unique_keys)
+    require(isinstance(data, dict) and data.get("schema") == ROW_NOTES_SCHEMA, "row notes schema")
+    require(data.get("applies_to_sha256") == scores_sha256, "row notes apply to another scores file")
+    rows, table = data.get("rows"), data.get("table")
+    require(isinstance(rows, dict) and all(isinstance(row, dict) and isinstance(row.get("note"), str)
+                                           and row["note"].strip() for row in rows.values()), "row notes rows")
+    require(isinstance(table, list) and bool(table) and all(isinstance(note, str) and note.strip() for note in table),
+            "row notes table")
+    return {"rows": rows, "table": table}
+
+
 UNIFIED_SCHEMA = "heocr.unified_unpointed_print.v1.public"
 
 
