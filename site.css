@@ -727,3 +727,11 @@ pre code { background: none; padding: 0; white-space: pre; }
 /* Owner 2026-11-29: a note marker sits on the score's line, never on a line of its own. */
 td .benchmark-score { display: inline-block; }
 td .benchmark-note-mark { display: inline; margin-inline-start: 2px; vertical-align: super; line-height: 0; }
+
+/* Owner 2026-11-29: per-cell detail behind a small grey icon on the score's line; opens in the same cell, no frame. */
+td details.cell-more { display: inline; }
+td details.cell-more > summary { display: inline; list-style: none; cursor: pointer; color: var(--muted); font-size: 0.72rem; margin-inline-start: 4px; vertical-align: super; line-height: 0; }
+td details.cell-more > summary::-webkit-details-marker { display: none; }
+td details.cell-more > summary::before { content: "\24D8"; }
+td details.cell-more[open] > summary { color: var(--text); }
+td details.cell-more > .benchmark-fraction { display: block; }
