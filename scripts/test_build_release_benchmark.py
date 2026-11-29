@@ -102,7 +102,6 @@ def published_page(lang):
     return builder.page(
         lang, data, 31, historical=json.loads(site.HISTORICAL_V01.read_bytes()),
         api_rows=tuple(r for r in json.loads(site.LEADERBOARD.read_bytes())["rows"] if "diagnostic" in r),
-        hosted=release.load_hosted(site.HOSTED_56, site.HOSTED_56_SHA256),
         pbyh=release.load_pbyh_v1(site.PBYH_V1, site.PBYH_V1_SHA256),
         pbyh_v0=release.load_pbyh(site.PBYH_V0, site.PBYH_V0_SHA256),
         pointed=release.load_pbyh_pointed(site.PBYH_POINTED, site.PBYH_POINTED_SHA256),
@@ -129,7 +128,6 @@ class ReleaseBuilderTest(unittest.TestCase):
             self.assertNotIn('value="issuer-scan"', opened)
             self.assertNotIn('id="p-mod-open-all-issuer-scan"', opened)
             self.assertIn('<details class="method benchmark-details" id="p-mod-open-alternatives">', opened)
-            self.assertIn('data-score-capture-note="phone" hidden', opened)
             self.assertIn(t["capture_notes"]["phone"], opened)
             self.assertIn(f'{t["carriers"]["phone"]} (13)', opened)
             self.assertNotIn('data-score-capture value="phone-a"', opened)
@@ -184,7 +182,6 @@ class ReleaseBuilderTest(unittest.TestCase):
         import build_benchmarks as site
         import html as htmllib
         data = release.load(site.PUBLISHED_V0, site.PUBLISHED_V0_SHA256)
-        hosted = release.load_hosted(site.HOSTED_56, site.HOSTED_56_SHA256)
         notes = site_row_notes()
         with self.assertRaisesRegex(ValueError, "No required row note"):
             builder.page("en", data)
@@ -192,9 +189,8 @@ class ReleaseBuilderTest(unittest.TestCase):
             release.load_row_notes(site.ROW_NOTES, site.ROW_NOTES_SHA256, "0" * 64)
         api_rows = tuple(r for r in json.loads(site.LEADERBOARD.read_bytes())["rows"] if "diagnostic" in r)
         for lang, t in builder.T.items():
-            output = builder.page(lang, data, hosted=hosted, api_rows=api_rows, row_notes=notes)
-            article = output.split('id="p-mod-open"', 1)[1].split("</article>", 1)[0]
-            main, history = article.split('id="p-mod-open-api"', 1)
+            output = builder.page(lang, data, api_rows=api_rows, row_notes=notes)
+            main = output.split('id="p-mod-open"', 1)[1].split("</article>", 1)[0]
             table = table_block(main, "p-mod-open-filtered-pooled")
             for name in ("Claude Haiku 5.5", "Gemini 3.8 Flash (Vertex), flagged diagnostic", "Google Cloud Vision",
                          "Google Document AI OCR"):
@@ -229,9 +225,6 @@ class ReleaseBuilderTest(unittest.TestCase):
                     self.assertIn(builder.e(builder.page_text(lang, note, builder.C1_HE)), noted, table_id)
             for key in ("claude-haiku-5-5", "gemini-3-8-flash", "google-vision", "google-docai", "paddle"):
                 self.assertIn(builder.e(builder.page_text(lang, notes["rows"][key]["note"], builder.C1_HE)), table)
-            # The 56-input hosted rows stay as collapsed history, without highlights.
-            self.assertIn(t["commercial"], history)
-            self.assertNotRegex(history, 'class="benchmark-best')
 
     def test_primary_order_and_independent_minima(self):
         rows = [
@@ -505,7 +498,7 @@ class ReleaseBuilderTest(unittest.TestCase):
                     self.assertIn(f'<small class="benchmark-flag-tag">{builder.e(t["flag_tag"])}</small>', cell)
             # 2. What a number is: primary metric, view, kept vowel points, PBY-H v0's not-comparable sentence.
             unboxed = " ".join(PageText(output).unboxed)
-            for key in ("primary_cer", "pointed_primary", "pbyh_v0_note", "api_original", "api_masked"):
+            for key in ("primary_cer", "pointed_primary", "pbyh_v0_note"):
                 self.assertIn(t[key], unboxed, (lang, key))
             self.assertEqual(unboxed.count(t["primary_cer"]), 4)
             summary = output.split('id="summary"', 1)[1].split("</section>", 1)[0]
@@ -523,17 +516,20 @@ class ReleaseBuilderTest(unittest.TestCase):
                           block.split("<table>", 1)[0])
             # 4. Every ordered table carries the ranking sentence; with per-reader intervals, its first sentence.
             tables = re.findall(r'<div id="([^"]+)" class="benchmark-table(?: [^"]*)?">', output)
-            self.assertGreaterEqual(len(tables), 20)
+            self.assertGreaterEqual(len(tables), 18)
             for table_id in tables:
                 claim = re.search(r'<p class="benchmark-claim">(.*?)</p>', table_block(output, table_id)).group(1)
                 self.assertEqual(claim, first if table_id.startswith("pby-h-open-scores") else full, table_id)
             self.assertIn(f'<p class="benchmark-claim">{full}</p>', summary)
             self.assertIn(f'<p class="benchmark-claim">{first}</p>', block)
             self.assertNotIn(full, block)
-            # 5 is covered by api_original / api_masked above. Markers: the C1 heading and HeOCR's modern row.
+            # 5 (the older hosted tables' captions) lapsed with the tables. Markers: the C1 heading and HeOCR's row.
             heading = output.split('id="p-mod-open"', 1)[1].split("</h3>", 1)[0]
-            self.assertIn('href="#p-mod-open-reference-note"', heading)
-            self.assertIn(f'id="p-mod-open-reference-note">{builder.e(t["c1_reference_note"])}</p>', output)
+            self.assertIn('href="#p-mod-open-filtered-pooled-reference-note"', heading)
+            self.assertIn('data-note-panel="p-mod-open"', heading)
+            for table_id in (i for i in tables if re.match(r"p-mod-open-(all|filtered)-", i)):
+                self.assertIn(f'id="{table_id}-reference-note">{builder.e(t["c1_reference_note"])}</p>',
+                              table_block(output, table_id))
             verdict_text = builder.e(builder.page_text(lang, verdict, builder.C1_HE))
             for table_id in (i for i in tables if re.match(r"p-mod-open-(all|filtered)-", i)):
                 block = table_block(output, table_id)
@@ -569,6 +565,61 @@ class ReleaseBuilderTest(unittest.TestCase):
             for row in added:
                 self.assertNotIn(f'{row["modern_print_cer"] * 100:.2f}%', block)
                 self.assertNotIn(builder.e(row["cell_note"]["modern print"]), block)
+
+    def test_one_notes_box_per_set_counting_its_notes(self):
+        """Lead, 2026-11-29: one expander per set, row notes first and then the set's caveats."""
+        notes = site_row_notes()
+        verdict, kept = builder.split_table_notes(notes)
+        for lang, t in builder.T.items():
+            output = published_page(lang)
+            self.assertNotIn("benchmark-notes-set", output)
+            label = t["notes_count"].split(" (")[0]
+            tables = re.findall(r'<div id="([^"]+)" class="benchmark-table(?: [^"]*)?">', output)
+            seen = 0
+            for table_id in tables:
+                block = table_block(output, table_id)
+                if "<details class=\"benchmark-notes " not in block:
+                    continue
+                seen += 1
+                self.assertEqual(block.count('<details class="benchmark-notes '), 1, table_id)
+                count = int(re.search(f"<summary>{re.escape(label)} \\((\\d+)\\)</summary>", block).group(1))
+                body = block.split('class="benchmark-notes-body">', 1)[1]
+                listed = len(re.findall(r"<li[ >]", body))
+                paragraphs = len(re.findall(r'<p class="(?:note|benchmark-intro)"[ >]', body))
+                self.assertEqual(count, listed + paragraphs, table_id)
+                row_note = body.find(f'<li id="{table_id}-note-1"')
+                if row_note >= 0:              # numbered row notes come before any caveat
+                    first_caveat = re.search(r'<p class="(?:note|benchmark-intro)"', body)
+                    if first_caveat:
+                        self.assertLess(row_note, first_caveat.start(), table_id)
+            self.assertGreaterEqual(seen, 14)
+            # Between a set's table and the next set there's no second box.
+            for article in re.findall(r'<article class="benchmark-result".*?</article>', output, re.S):
+                shown = article.split("<div data-score-active>", 1)
+                if len(shown) == 2:
+                    active = shown[1].split('<details class="method benchmark-details"', 1)[0]
+                    self.assertEqual(active.count('<details class="benchmark-notes '), 1)
+
+    def test_older_hosted_tables_are_replaced_by_one_archive_line(self):
+        for lang, t in builder.T.items():
+            output = published_page(lang)
+            for gone in ('id="p-mod-open-api', "56 images with the original scored pixels",
+                         "9 images with artwork masked", "56 תמונות עם הפיקסלים המקוריים", "Haiku 4.5 hit its output",
+                         "were measured separately on 56 images"):
+                self.assertNotIn(gone, output)
+            link = builder.ARCHIVE_PAGE[lang]
+            self.assertRegex(link, r"^https://github\.com/HeOCR/heocr\.github\.io/blob/[0-9a-f]{40}/")
+            self.assertNotIn("restricted", link)
+            line = builder.archive_link(lang)
+            self.assertIn(link, line)
+            for table_id in re.findall(r'<div id="(p-mod-open-[^"]+)" class="benchmark-table', output):
+                self.assertEqual(table_block(output, table_id).count(line), 1, table_id)
+            # The unified row whose reason speaks of another input scope says where those runs are kept.
+            unified = output.split('id="unified"', 1)[1].split("</section>", 1)[0]
+            boxed = [item for item in re.findall(r'<li id="unified-note-\d+" class="note">.*?</li>', unified)
+                     if line in item]
+            self.assertEqual(len(boxed), 1)
+            self.assertIn("Claude Haiku 4.5", boxed[0])
 
     def test_unified_loader_refuses_figures_out_of_order(self):
         import build_benchmarks as site

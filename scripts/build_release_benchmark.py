@@ -21,6 +21,11 @@ MODERN_MODEL = "https://huggingface.co/HeOCR/heocr-modern-measured/tree/v1.0"
 MODERN_MODEL_ID = "heocr-modern-capture-1k"
 LITERATURE_MODEL = "https://huggingface.co/HeOCR/heocr-literature-measured/tree/v1.0"
 POINTED_MODEL = "https://huggingface.co/HeOCR/heocr-pointed-measured/tree/v1.0"
+# The last published page that shows the earlier hosted tables (56 images; 9 artwork-masked), pinned to its commit.
+# Eval, 2026-11-29: the archive line's link must be public and really show those rows. GitHub shows it as source.
+ARCHIVE_COMMIT = "b8e8f423c056a6e03888d8080b3635462790820f"
+ARCHIVE_PAGE = {lang: f"https://github.com/HeOCR/heocr.github.io/blob/{ARCHIVE_COMMIT}/{path}"
+                for lang, path in (("en", "en/benchmarks.html"), ("he", "benchmarks.html"))}
 # Public names for eval's PBY-H lanes (restricted-eval#1969 public rows).
 # One public name per model (site review 2, FIX-05 / COPY-11), keyed by eval's reader id or lane, so
 # eval's score files stay as eval wrote them. The form matches the download page and the HF repos.
@@ -63,8 +68,6 @@ T = {
         "view_explain": "Filtered view: the same reference lines for every reader, leaving out lines with known overlap with the training text checked when the view was fixed (on some sets, also unverified or already public lines); this doesn’t show that no reader saw the rest. All scored lines: every reference line the set scores, including lines with known training overlap; lines a set leaves out as unscorable are in neither view.",
         "modern_model_note": "Modern unpointed print",
         "historical_model_note": "Historical unpointed print",
-        "api_capture": "Images scored",
-        "api_alternatives": "Results for artwork-masked images",
         "carriers": {"scanner": "Scanner", "phone": "Phone", "issuer-render": "Digital render", "archive": "Archive", "issuer-scan": "Publisher scan"},
         "method": "Read the benchmark methodology", "preview": "Layout preview. Release figures are pending.",
         "open_result": "P-mod-open v0 results", "dataset": "Download the benchmark dataset", "doi": "Cite the dataset (Zenodo DOI)", "closed_missing": "No figure published here",
@@ -72,7 +75,9 @@ T = {
         "published": "The public dataset includes {public} of the {registered} scored pages. The figures use the registered scope.",
         "numbers": "Numbers missed",
         "summary_title": "Combined results by test set",
-        "table_notes": "Table notes ({count})", "set_notes": "Notes",
+        "notes_count": "Notes ({count})",
+        # Lead, 2026-11-29: this line replaces the older hosted tables. (text before the link, link text, text after)
+        "archive_line": ("Earlier hosted runs on a different 56-image input set are ", "archived in the records", "."),
         "flag_tag": "flagged diagnostic", "kept_vowels": "vowel points kept",
         "summary_line": "Character error rate per test set; lower is better. Full detail in the tables below.",
         "summary_heocr": "HeOCR (model named in each cell)",
@@ -95,23 +100,13 @@ T = {
             "cer": "Character replacements, omissions and insertions divided by the number of reference characters.",
             "wer": "Word replacements, omissions and insertions divided by the number of reference words.",
             "numbers": "Share of number occurrences in the reference with no exact match in the OCR output.",
-            "api_all": "Character edits divided by the number of reference characters in all reference text.",
-            "api_filtered": "Character edits divided by the number of reference characters kept after filtering.",
             "cer_letters": "Character error rate after removing vowel points and cantillation marks (U+0591–U+05C7) from both the reference and the output.",
             "cer_b": "Corrected result, the one that decides: character edits divided by reference characters, pooled over pages, after the failures of our own test harness were fixed.",
             "cer_a": "First result, before the harness was fixed: same measure. Google Document AI’s figure is on the 94 pages it returned.",
             "mark_recall": "Share of the reference’s vowel points and other marks that the reader reproduces on the right letter. Higher is better.",
         },
         "closed_nav": "Closed sets",
-        "commercial": "Earlier hosted results on a different 56-image scope (history)",
-        "commercial_note": "The hosted readers were measured separately on 56 images with the original scored pixels and nine with artwork masked for public release. Tesseract and Rivok are re-scored on the same 56 images for comparison. HeOCR was not scored on this scope, so compare it only in the table above.",
-        "api_original": "56 images with the original scored pixels",
-        "api_masked": "9 images with artwork masked",
-        "gemini_note": "Gemini’s model family helped build the v0 references and may have an advantage.",
-        "haiku_note": "Haiku 4.5 hit its output limit on 11 images.",
         "historical_intro": "Public-domain scans of pre-modern Hebrew print without vowel marks. The benchmark scores selected regions of the scanned pages.",
-        "all_positions": "All positions",
-        "historical_filtered": "Filtered",
         "historical_caveat": "HeOCR P-hist MEASURED v1.1 is a fine-tune of Rivok Full. The v0.1 references came from two independent AI transcriptions and adjudication. A re-score with human-proofread references is coming.",
         "descriptive": "Descriptive",
         "historical_numbers_note": "P-hist-open v0.1 (C2) contains only 8 numbers; number recall is not compared on this set.",
@@ -179,8 +174,6 @@ T = {
         "view_explain": "תצוגה מסוננת: אותן שורות ייחוס לכל המנועים, ללא שורות עם חפיפה ידועה עם טקסט האימון שנבדק כשהתצוגה נקבעה (ובחלק מהמבחנים גם ללא שורות שלא אומתו או שכבר פורסמו); אין בכך כדי להראות שאף מנוע לא ראה את השאר. כל השורות שנמדדו: כל שורות הייחוס שהמבחן מודד, כולל שורות עם חפיפה ידועה לאימון; שורות שהמבחן הוציא כי אי אפשר למדוד אותן אינן בשום תצוגה.",
         "modern_model_note": "לדפוס מודרני ללא ניקוד",
         "historical_model_note": "לדפוס היסטורי ללא ניקוד",
-        "api_capture": "תמונות שנבדקו",
-        "api_alternatives": "תוצאות לתמונות שבהן הוסתרו סמלים",
         "carriers": {"scanner": "סורק", "phone": "טלפון", "issuer-render": "תמונה דיגיטלית", "archive": "ארכיון", "issuer-scan": "סריקה של הגוף המפרסם"},
         "method": "לשיטת בניית המבחנים", "preview": "תצוגה מקדימה של המבנה. נתוני ההערכה יתווספו לקראת הפרסום.",
         "open_result": "תוצאות P-mod-open v0", "dataset": "להורדת מערך המבחן", "doi": "ציטוט מערך הנתונים (Zenodo DOI)", "closed_missing": "אין כאן תוצאה שפורסמה",
@@ -188,7 +181,8 @@ T = {
         "published": "מערך הנתונים הציבורי כולל {public} מתוך {registered} העמודים שהוערכו. התוצאות מחושבות לפי הקבוצה הרשומה.",
         "numbers": "מספרים שלא זוהו",
         "summary_title": "תוצאות מאוחדות לפי מערך מבחן",
-        "table_notes": "הערות לטבלה ({count})", "set_notes": "הערות",
+        "notes_count": "הערות ({count})",
+        "archive_line": ("הרצות קודמות של שירותים מקוונים, על קבוצת קלט אחרת של 56 תמונות, ", "שמורות ברשומות", "."),
         "flag_tag": "בדיקה אבחונית מסומנת", "kept_vowels": "כולל ניקוד",
         "summary_line": "שיעור שגיאות תווים לכל מערך מבחן; נמוך יותר טוב יותר. פירוט מלא בטבלאות שלמטה.",
         "summary_heocr": "HeOCR (המודל ששמו מופיע בכל תא)",
@@ -211,23 +205,13 @@ T = {
             "cer": "מספר התווים שהוחלפו, נשמטו או נוספו, חלקי מספר התווים בטקסט הייחוס.",
             "wer": "מספר המילים שהוחלפו, נשמטו או נוספו, חלקי מספר המילים בטקסט הייחוס.",
             "numbers": "שיעור המופעים של מספרים בטקסט הייחוס שלא נמצאה להם התאמה מדויקת בתוצאת הזיהוי.",
-            "api_all": "מספר השינויים בתווים, חלקי מספר התווים בכל טקסט הייחוס.",
-            "api_filtered": "מספר השינויים בתווים, חלקי מספר התווים בטקסט הייחוס שנותר לאחר סינון.",
             "cer_letters": "שיעור שגיאות התווים לאחר הסרת סימני הניקוד והטעמים (U+0591–U+05C7) גם מטקסט הייחוס וגם מתוצאת הזיהוי.",
             "cer_b": "התוצאה המתוקנת, שקובעת: מספר השינויים בתווים חלקי מספר תווי הייחוס, מצטבר לפי עמודים, לאחר תיקון הכשלים של מערך הבדיקה שלנו.",
             "cer_a": "התוצאה הראשונה, לפני תיקון מערך הבדיקה: אותו מדד. הנתון של Google Document AI הוא על 94 העמודים שהחזיר.",
             "mark_recall": "שיעור סימני הניקוד והסימנים האחרים בטקסט הייחוס שהמנוע שחזר על האות הנכונה. ככל שהשיעור גבוה יותר, התוצאה טובה יותר.",
         },
         "closed_nav": "קבוצות סגורות",
-        "commercial": "תוצאות קודמות של שירותים מקוונים על קבוצה אחרת של 56 תמונות (היסטוריה)",
-        "commercial_note": "השירותים המקוונים נבדקו בנפרד על 56 תמונות שבהן הפיקסלים זהים לאלה שנמדדו במקור, ועל תשע תמונות שבהן הוסתרו סמלים לקראת הפרסום. Tesseract ו־Rivok נבדקו שוב על אותן 56 תמונות לצורך השוואה. HeOCR לא נבדק בקבוצה הזו, ולכן יש להשוות אותו רק בטבלה שלמעלה.",
-        "api_original": "56 תמונות עם הפיקסלים המקוריים",
-        "api_masked": "9 תמונות עם סמלים מוסתרים",
-        "gemini_note": "מודל מאותה משפחה של Gemini השתתף בהכנת טקסטי הייחוס של v0, ולכן ייתכן שיש לו יתרון.",
-        "haiku_note": "Haiku 4.5 הגיע למגבלת אורך התשובה ב־11 תמונות.",
         "historical_intro": "סריקות ברשות הציבור של דפוס עברי ישן ללא ניקוד. המבחן בודק את הטקסט באזורים שנבחרו מתוך העמודים הסרוקים.",
-        "all_positions": "כל המיקומים",
-        "historical_filtered": "לאחר סינון",
         "historical_caveat": "HeOCR P-hist MEASURED v1.1 מבוסס על כוונון נוסף של Rivok Full. טקסטי הייחוס של v0.1 הוכנו בשני תעתוקים עצמאיים באמצעות בינה מלאכותית ובהכרעה ביניהם. בהמשך נחשב את הציונים שוב לפי טקסטי ייחוס שעברו הגהה אנושית.",
         "descriptive": "תיאורי",
         "historical_numbers_note": "ב־P-hist-open v0.1 (C2) יש רק 8 מספרים. במבחן הזה אין השוואה של זיהוי מספרים.",
@@ -333,20 +317,28 @@ def note_mark(table_id, number, text):
             f'aria-describedby="{ref}">{number}</a></sup>')
 
 
-def table_notes(t, table_id, row_notes, general=()):
-    """``row_notes``: rendered content per marked row, in mark order. ``general``: notes on the whole table."""
-    count = len(row_notes) + len(general)
+def table_notes(t, table_id, row_notes, general=(), caveats=()):
+    """The one notes box under a table (lead, 2026-11-29): row notes, then table-wide notes, then the set's caveats.
+    ``row_notes``: rendered content per marked row, in mark order. ``caveats``: (markup, notes it holds)."""
+    count = len(row_notes) + len(general) + sum(n for _, n in caveats)
     if not count:
         return ""
     numbered = "".join(f'<li id="{table_id}-note-{number}" class="note">{content}</li>'
                        for number, content in enumerate(row_notes, 1))
     plain = "".join(f'<li class="note">{content}</li>' for content in general)
-    content = (f"<ol>{numbered}</ol>" if numbered else "") + (f"<ul>{plain}</ul>" if plain else "")
-    return notes_details(t["table_notes"].format(count=count), content, "table")
+    content = ((f"<ol>{numbered}</ol>" if numbered else "") + (f"<ul>{plain}</ul>" if plain else "")
+               + "".join(markup for markup, _ in caveats))
+    return notes_details(t["notes_count"].format(count=count), content, "table")
 
 
-def set_notes(t, content):
-    return notes_details(t["set_notes"], content, "set")
+def caveat(text, *, css="note", identifier=None):
+    attr = f' id="{identifier}"' if identifier else ""
+    return f'<p class="{css}"{attr}>{e(text)}</p>', 1
+
+
+def archive_link(lang):
+    before, label, after = T[lang]["archive_line"]
+    return f'{e(before)}{link(ARCHIVE_PAGE[lang], label)}{e(after)}'
 
 
 # Eval, 2026-11-29 (binding): wherever a table highlights or orders readers, this stays visible. A table that
@@ -380,7 +372,7 @@ def note_paragraphs(notes):
 
 
 def result_table(t, table_id, caption, columns, rows, *, highlight=True, general_notes=(), claim="full",
-                 view_caption=None, image_caption=None):
+                 view_caption=None, caveats=()):
     # Use exact ratios so display rounding cannot change the order or winners.
     def order(row):
         value = row["cells"][0][0]
@@ -397,14 +389,10 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True, general
     best = [extreme(column, counted) if highlight else None for column in columns]
     open_rows = [row for row in counted if reader_access.classify(row["name"]) == "open"]
     best_open = [extreme(column, open_rows) if highlight else None for column in columns]
-    api_labels = {
-        "api_all": f'{t["cer"]} · {t["all_positions"]}',
-        "api_filtered": f'{t["cer"]} · {t["historical_filtered"]}',
-    }
     headers = []
     for i, column in enumerate(columns):
         definition = e(t["metric_help"][column])
-        label = api_labels[column] if column in api_labels else t[column]
+        label = t[column]
         primary = f'<span class="benchmark-primary">{e(t["primary"])}</span>' if i == 0 else ""
         headers.append(
             f'<th scope="col"><details class="benchmark-metric-help" name="{table_id}-metrics">'
@@ -454,18 +442,16 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True, general
     heading = ""
     if view_caption:
         heading += f'<p class="benchmark-table-caption benchmark-view-caption">{e(view_caption)}</p>'
-    if image_caption:
-        heading += f'<p class="benchmark-table-caption">{e(image_caption)}</p>'
     return (
         f'<div id="{table_id}" class="benchmark-table{" benchmark-table-wide" if len(columns) > 3 else ""}">'
         f'{heading}<div class="tablewrap"><table><caption class="benchmark-sr-only">{e(caption)}</caption>'
         f'<thead><tr><th scope="col">{e(t["reader"])}</th>{"".join(headers)}</tr></thead>'
         f'<tbody>{"".join(body)}</tbody></table></div>'
-        f'{ranking_line(t["lang"], claim)}{table_notes(t, table_id, row_notes, general_notes)}</div>\n'
+        f'{ranking_line(t["lang"], claim)}{table_notes(t, table_id, row_notes, general_notes, caveats)}</div>\n'
     )
 
 
-def heocr_table(t, table_id, caption, columns, rows, role, *, claim="full"):
+def heocr_table(t, table_id, caption, columns, rows, role, *, claim="full", caveats=()):
     """A score table that shows one HeOCR row (owner, 2026-11-28): the set's registered candidate (HEOCR_ROLE,
     2026-11-29), never the row with the lowest held-out error.
 
@@ -474,7 +460,7 @@ def heocr_table(t, table_id, caption, columns, rows, role, *, claim="full"):
     chosen = registered([row for row in rows if row.get("heocr")], role)
     shown = [row for row in rows if not row.get("heocr") or row is chosen]
     earlier = [{**row, "ours": False} for row in rows if row.get("heocr") and row is not chosen]
-    out = result_table(t, table_id, caption, columns, shown, claim=claim)
+    out = result_table(t, table_id, caption, columns, shown, claim=claim, caveats=caveats)
     if earlier:
         out += disclosure(t["earlier"], f'<p class="note">{e(t["earlier_note"])}</p>'
                           + result_table(t, f"{table_id}-earlier", t["earlier"], columns, earlier, highlight=False,
@@ -511,7 +497,7 @@ def radio_group(panel_id, dimension, legend, options, note=""):
             f'<div class="benchmark-pills">{"".join(items)}</div>{note}</fieldset>')
 
 
-def score_panel(t, panel_id, views, captures, tables, *, view_label, alternatives, notes_out=None):
+def score_panel(t, panel_id, views, captures, tables, *, view_label, alternatives):
     """Render the default and native disclosures from the same score tables."""
     first_view = views[0][0]
     first_capture = captures[0][0]
@@ -519,20 +505,8 @@ def score_panel(t, panel_id, views, captures, tables, *, view_label, alternative
     controls = [radio_group(panel_id, "view", view_label, views, explain)]
     if len(captures) > 1:
         controls.append(radio_group(panel_id, "capture", t["capture"], captures))
-    notes = []
-    for capture, _, note in captures:
-        if note:
-            hidden = "" if capture == first_capture else " hidden"
-            notes.append(f'<p class="note benchmark-capture-note" data-score-owner="{panel_id}" '
-                         f'data-score-capture-note="{capture}"{hidden}>{e(note)}</p>')
     fallback = []
     for view, title, note in views:
-        # A note that only repeats its own pill's label is left out (site review 2, FIX-04): the pill
-        # already says it, and the table's caption names it for screen readers.
-        if note and note != title:
-            hidden = "" if view == first_view else " hidden"
-            notes.append(f'<p class="note benchmark-view-note" data-score-owner="{panel_id}" '
-                         f'data-score-note="{view}"{hidden}>{e(note)}</p>')
         options = []
         for capture, capture_label, capture_note in captures:
             if (view, capture) == (first_view, first_capture):
@@ -548,13 +522,9 @@ def score_panel(t, panel_id, views, captures, tables, *, view_label, alternative
         elif options:
             explanation = f'<p class="note">{e(note)}</p>' if note else ""
             fallback.append(explanation + "".join(options))
-    if notes_out is not None:
-        notes_out.extend(notes)
-        notes = []
     return "".join([
         f'<div class="benchmark-selector" data-score-panel="{panel_id}">',
         f'<div class="benchmark-controls" data-score-controls hidden>{"".join(controls)}</div>',
-        "".join(notes),
         '<p class="benchmark-sr-only" role="status" data-score-status></p>',
         f'<div data-score-active>{tables[first_view, first_capture]}</div>',
         disclosure(alternatives, (f'<p class="note">{e(explain)}</p>' if explain else "") + "".join(fallback),
@@ -596,38 +566,6 @@ def modern_rows(t, group, notes, verdict=None):
     return rows
 
 
-def modern_api_results(t, api_rows, hosted=None):
-    columns = ("api_all", "api_filtered")
-    views = (("original", t["api_original"], t["api_original"]),
-             ("masked", t["api_masked"], t["api_masked"]))
-    panel_id = "p-mod-open-api-scores"
-    tables = {}
-    for scope, title, _ in views:
-        rows = []
-        if scope == "original" and hosted is not None:
-            by_view = {view: {r["reader_id"]: r for r in hosted["views"][view]} for view in ("all", "filtered")}
-            for reader_id, row in by_view["all"].items():
-                rows.append({"name": GEMINI_NAME if reader_id == GEMINI_ID else row["reader"],
-                             "flagged": reader_id == GEMINI_ID, "cells": [
-                    error_rate(by_view[view][reader_id]["edits"], by_view[view][reader_id]["chars"])
-                    for view in ("all", "filtered")]})
-        else:
-            for row in api_rows:
-                scores = row["diagnostic"]["masked_views"] if scope == "masked" else row["views"]
-                counts = (scores[view]["pooled"] for view in ("all", "filtered"))
-                rows.append({"name": GEMINI_NAME if row.get("version") == GEMINI_VERSION else row["reader"],
-                             "cells": [error_rate(count["edits"], count["chars"]) for count in counts]})
-        tables[scope, "pooled"] = result_table(t, f"{panel_id}-{scope}-pooled", title, columns, rows,
-                                               highlight=False, image_caption=title)
-    # History, collapsed (lead, 2026-11-29): the hosted readers on the full set are in the table above.
-    return disclosure(t["commercial"], "".join([
-        f'<p>{e(t["commercial_note"])}</p>',
-        score_panel(t, panel_id, views, (("pooled", "", ""),), tables,
-                    view_label=t["api_capture"], alternatives=t["api_alternatives"]),
-        f'<p class="note">{e(t["gemini_note"])} {e(t["haiku_note"])}</p>',
-    ]), identifier="p-mod-open-api")
-
-
 def benchmark_metadata(t, counts, links=()):
     metadata = [e(t[label].format(count=count)) for label, count in counts]
     return f'<p class="benchmark-meta">{" · ".join([*metadata, *links])}</p>'
@@ -647,7 +585,7 @@ def pool_phone_captures(groups):
     return {"carriers": sum(stream["carriers"] for stream in streams), "readers": list(readers.values())}
 
 
-def open_results(t, data, public_pages, api_rows, hosted=None, row_notes=None):
+def open_results(t, data, public_pages, api_rows, row_notes=None):
     counts = [("page_count", data["pages"]), ("capture_count", data["carriers"])]
     if "reference_lines" in data:
         counts.append(("reference_count", data["reference_lines"]))
@@ -657,20 +595,21 @@ def open_results(t, data, public_pages, api_rows, hosted=None, row_notes=None):
     intro = t["modern_intro"]
     if "matched_pages" in data:
         intro += " " + t["modern_capture_design"].format(matched=data["matched_pages"])
-    reference_id = "p-mod-open-reference-note"
+    # The reference-check note is in every view's notes box; the script points the mark at the box on screen.
+    reference_id = f'p-mod-open-{t["modern_views"][0][0]}-pooled-reference-note'
     marker = (f'<sup class="benchmark-note-mark"><a href="#{reference_id}" title="{e(t["c1_reference_note"])}" '
-              f'aria-describedby="{reference_id}">†</a></sup>')
+              f'aria-describedby="{reference_id}" data-note-panel="p-mod-open">†</a></sup>')
     out = [
         f'<article class="benchmark-result" id="p-mod-open"><h3><bdi>{e(t["open_result"])}</bdi>{marker}</h3>',
         benchmark_metadata(t, counts, links),
         note_paragraphs([t["primary_cer"]]),
     ]
-    about = [f'<p class="benchmark-intro">{e(intro)}</p>']
+    about = [caveat(intro, css="benchmark-intro")]
     if public_pages is None:
-        about.append(note_paragraphs([t["scope_pending"]]))
+        about.append(caveat(t["scope_pending"]))
     elif public_pages != data["pages"]:
         note = t["published"].format(public=public_pages, registered=data["pages"])
-        about.append(note_paragraphs([note]))
+        about.append(caveat(note))
 
     views = {view: {**groups, "phone": pool_phone_captures(groups)}
              for view, groups in data["views"].items()}
@@ -688,22 +627,24 @@ def open_results(t, data, public_pages, api_rows, hosted=None, row_notes=None):
     general = [e(page_text(t["lang"], note, C1_HE)) for note in kept]
     columns = ("cer", "wer", "numbers")
     panel_id = "p-mod-open"
+    # The earlier hosted tables are gone from the page; one line points to where they are kept.
+    archived = [(f'<p class="note">{archive_link(t["lang"])}</p>', 1)] if api_rows else []
+
+    def set_caveats(table_id, capture_note):
+        return [*about, caveat(capture_note),
+                caveat(t["c1_reference_note"], identifier=f"{table_id}-reference-note"),
+                caveat(t["modern_notes"]), *archived]
+
     tables = {
-        (view, capture): result_table(t, f"{panel_id}-{view}-{capture}", f"{label} · {title}", columns,
+        (view, capture): result_table(t, f"{panel_id}-{view}-{capture}", f"{view_label} · {title}", columns,
                                       modern_rows(t, views[view][capture], notes, verdict),
-                                      general_notes=general, view_caption=view_label)
+                                      general_notes=general, view_caption=view_label,
+                                      caveats=set_caveats(f"{panel_id}-{view}-{capture}", capture_note))
         for view, view_label, _ in t["modern_views"]
-        for label in (view_label,)
-        for capture, title, _ in captures
+        for capture, title, capture_note in captures
     }
-    moved = []
     out.append(score_panel(t, panel_id, t["modern_views"], captures, tables,
-                           view_label=t["evaluation_view"], alternatives=t["alternatives"], notes_out=moved))
-    out.append(set_notes(t, "".join(about + moved)
-                         + f'<p class="note" id="{reference_id}">{e(t["c1_reference_note"])}</p>'
-                         + note_paragraphs([t["modern_notes"]])))
-    if api_rows:
-        out.append(modern_api_results(t, api_rows, hosted))
+                           view_label=t["evaluation_view"], alternatives=t["alternatives"]))
     out.append("</article>\n")
     return "".join(out)
 
@@ -725,20 +666,19 @@ def historical_results(t, data):
             model_url = HISTORICAL_MODEL if row["id"] == "heocr-p-hist-v1-1" else None
             rows.append({"name": MODEL_NAMES.get(row["id"], row["name"]), "ours": ours, "model_url": model_url,
                          "note": note, "cells": text_score_cells(row[view])})
-        tables[view, "pooled"] = result_table(t, f"{panel_id}-{view}-pooled", label, columns, rows,
-                                              view_caption=label)
+        tables[view, "pooled"] = result_table(
+            t, f"{panel_id}-{view}-pooled", label, columns, rows, view_caption=label,
+            caveats=[caveat(t["historical_intro"], css="benchmark-intro"),
+                     *([caveat(note)] if note and note != label else []),
+                     caveat(t["historical_numbers_note"]), caveat(t["cloud_note"]), caveat(t["historical_caveat"])])
 
-    moved = []
     return "".join([
         f'<article class="benchmark-result" id="p-hist-open"><h3><bdi>{e(data["dataset"])}</bdi></h3>',
         benchmark_metadata(t, [("page_count", data["leaves"]), ("region_count", data["regions"]),
                                ("reference_count", data["reference_lines"])]),
         note_paragraphs([t["primary_cer"]]),
         score_panel(t, panel_id, views, (("pooled", "", ""),), tables, view_label=t["evaluation_view"],
-                    alternatives=views[1][1], notes_out=moved),
-        set_notes(t, f'<p class="benchmark-intro">{e(t["historical_intro"])}</p>'
-                  + "".join(moved)
-                  + note_paragraphs([t["historical_numbers_note"], t["cloud_note"], t["historical_caveat"]])),
+                    alternatives=views[1][1]),
         "</article>\n",
     ])
 
@@ -760,12 +700,15 @@ def pbyh_v1_results(t, data):
         rows.append({"id": row["id"], "name": name, "ours": row["id"] == HEOCR_ROLE["pby-h-open"], "model_url": url,
                      "heocr": row["heocr"],
                      "cells": [(Fraction(row["cer_b"]) / 100, interval), (Fraction(row["cer_a"]) / 100, first)]})
-    table = heocr_table(t, f"{panel_id}-pooled", t["pbyh_v1_title"], columns, rows, "pby-h-open", claim="first")
     notes = [t["pbyh_v1_runs"], t["pbyh_v1_intervals"], t["pbyh_masked"].format(masked=data["masked_lines"]),
              t["pbyh_refs"]]
     if any(row["status"] == "not_run" for row in data["readers"]):
         notes.append(t["not_run_reason"])
     footnotes = "".join(f"<li>{e(note)}</li>" for note in t["pbyh_v1_notes"])
+    box = (f'<div class="note benchmark-footnotes"><p><strong>{e(t["pbyh_v1_notes_title"])}</strong></p>'
+           f'<ol>{footnotes}</ol></div>', len(t["pbyh_v1_notes"]))
+    table = heocr_table(t, f"{panel_id}-pooled", t["pbyh_v1_title"], columns, rows, "pby-h-open", claim="first",
+                        caveats=[caveat(t["pbyh_v1_intro"], css="benchmark-intro"), *map(caveat, notes), box])
     return "".join([
         f'<article class="benchmark-result" id="pby-h-open"><h3><bdi>{e(t["pbyh_v1_title"])}</bdi></h3>',
         benchmark_metadata(t, [("page_count", data["pages"]), ("work_count", data["works"]),
@@ -773,10 +716,6 @@ def pbyh_v1_results(t, data):
                                ("scored_lines", data["lines"] - data["masked_lines"])]),
         note_paragraphs([t["primary_cer"]]),
         table,
-        set_notes(t, f'<p class="benchmark-intro">{e(t["pbyh_v1_intro"])}</p>'
-                  + note_paragraphs(notes)
-                  + f'<div class="note benchmark-footnotes"><p><strong>{e(t["pbyh_v1_notes_title"])}</strong></p>'
-                    f'<ol>{footnotes}</ol></div>'),
         "</article>\n",
     ])
 
@@ -793,19 +732,18 @@ def pbyh_results(t, data):
         name, url = PBYH_NAMES.get(row["id"], (None, None))
         rows.append({"id": row["id"], "name": name or row["label"], "ours": candidate, "model_url": url,
                      "heocr": row["id"].startswith("heocr-"), "cells": text_score_cells(row)})
-    table = heocr_table(t, f"{panel_id}-pooled", t["pbyh_title"], ("cer", "wer"), rows, "pby-h-v0")
     notes = [t["pbyh_masked"].format(masked=data["masked_lines"]), t["pbyh_refs"], t["pbyh_paired"]]
     if any(row["status"] == "not_run" for row in data["readers"]):
         notes.append(t["not_run_reason"])
     notes.append(t["pbyh_caveat"])
+    table = heocr_table(t, f"{panel_id}-pooled", t["pbyh_title"], ("cer", "wer"), rows, "pby-h-v0",
+                        caveats=[caveat(t["pbyh_intro"], css="benchmark-intro"), *map(caveat, notes)])
     return "".join([
         f'<article class="benchmark-result" id="pby-h-v0"><h3><bdi>{e(t["pbyh_title"])}</bdi></h3>',
         benchmark_metadata(t, [("page_count", data["pages"]), ("work_count", data["works"]),
                                ("scored_lines", data["scored_lines"])]),
         note_paragraphs([t["primary_cer"], t["pbyh_v0_note"]]),
         table,
-        set_notes(t, f'<p class="benchmark-intro">{e(t["pbyh_intro"])}</p>'
-                  + note_paragraphs(notes)),
         "</article>\n",
     ])
 
@@ -821,20 +759,19 @@ def pointed_results(t, data):
     if data["drive_not_run"]:
         rows.append({"name": "Google Drive built-in OCR", "note": t["not_run"],
                      "cells": [(None, "")] * len(columns)})
-    table = heocr_table(t, "pby-h-pointed-scores-pooled", t["pointed_title"], columns, rows, "pby-h-pointed")
     notes = [t["pointed_editions"], t["pbyh_masked"].format(masked=data["masked_lines"]),
              t["pointed_higher"], t["pointed_paired"]]
     if data["drive_not_run"]:
         notes.append(t["not_run_reason"])
     notes.append(t["pointed_caveat"])
+    table = heocr_table(t, "pby-h-pointed-scores-pooled", t["pointed_title"], columns, rows, "pby-h-pointed",
+                        caveats=[caveat(t["pointed_intro"], css="benchmark-intro"), *map(caveat, notes)])
     return "".join([
         f'<article class="benchmark-result" id="pby-h-pointed"><h3><bdi>{e(t["pointed_title"])}</bdi></h3>',
         benchmark_metadata(t, [("page_count", data["pages"]), ("work_count", data["works"]),
                                ("scored_lines", data["lines"] - data["masked_lines"])]),
         note_paragraphs([t["pointed_primary"]]),
         table,
-        set_notes(t, f'<p class="benchmark-intro">{e(t["pointed_intro"])}</p>'
-                  + note_paragraphs(notes)),
         "</article>\n",
     ])
 
@@ -960,7 +897,7 @@ def unified_name(row):
     return CANON.get(ALIASES.get(row["id"], row["id"]), row["label"])
 
 
-def unified_table(t, unified):
+def unified_table(t, unified, archived=False):
     if unified is None:
         return ""
     lang = t["lang"]
@@ -979,7 +916,11 @@ def unified_table(t, unified):
         text = row["reason"] if value is None else row.get("note")
         if text is not None:
             text = page_text(lang, text, UNIFIED_HE)
-            row_notes.append(f'<bdi>{e(name)}</bdi>: {e(text)}')
+            content = f'<bdi>{e(name)}</bdi>: {e(text)}'
+            # Eval, 2026-11-29: this wording refers to the removed tables, so it says where they are kept.
+            if archived and row.get("reason", "").startswith("different input scope on modern print"):
+                content += f'<br>{archive_link(lang)}'
+            row_notes.append(content)
             mark = note_mark("unified", len(row_notes), text)
         body.append(f'<tr><th scope="row"><bdi>{e(name)}</bdi>{mark}{reader_access.badge(name, lang)}</th>'
                     f'<td class="num">{figure}</td><td class="num">{bounds}</td></tr>')
@@ -992,8 +933,8 @@ def unified_table(t, unified):
         f'<thead><tr><th scope="col">{e(t["reader"])}</th><th scope="col">{e(copy["figure"])}</th>'
         f'<th scope="col">{heading}</th></tr></thead>'
         f'<tbody>{"".join(body)}</tbody></table></div>{ranking_line(lang, "first")}'
-        f'{table_notes(t, "unified", row_notes)}</div>'
-        + set_notes(t, note_paragraphs([page_text(lang, unified["settings_note"], UNIFIED_HE)]))
+        f'{table_notes(t, "unified", row_notes, caveats=[caveat(page_text(lang, unified["settings_note"], UNIFIED_HE))])}'
+        '</div>'
     )
     return ('<section id="unified" class="wrap domain">' + disclosure(copy["title"], inner) + "</section>\n")
 
@@ -1136,14 +1077,14 @@ def summary_table(t, sets):
     )
 
 
-def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=None, hosted=None, pointed=None,
+def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=None, pointed=None,
          pbyh_v0=None, unified=None, row_notes=None):
     t = T[lang]
     toc = []
     open_panels = []
     if data is not None:
         toc.append(("p-mod-open", e(t["modern"]), None))
-        open_panels.append(open_results(t, data["open"], public_pages, api_rows, hosted, row_notes))
+        open_panels.append(open_results(t, data["open"], public_pages, api_rows, row_notes))
     if historical is not None:
         toc.append(("p-hist-open", e(t["historical"]), None))
         open_panels.append(historical_results(t, historical))
@@ -1167,7 +1108,7 @@ def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=No
                         + reader_access.compact_legend(lang)),
         shell.toc(lang, toc),
         summary_table(t, summary_sets(data, historical, pbyh, pointed, row_notes)),
-        unified_table(t, unified),
+        unified_table(t, unified, archived=bool(api_rows)),
         f'<section id="open" class="wrap domain"><h2 class="benchmark-sr-only">{e(t["open"])}</h2>',
         "".join(open_panels),
         "</section>\n",
@@ -1183,11 +1124,11 @@ def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=No
     ])
 
 
-def write_pages(output_dir, data, public_pages, *, check, historical=None, api_rows=(), pbyh=None, hosted=None,
+def write_pages(output_dir, data, public_pages, *, check, historical=None, api_rows=(), pbyh=None,
                 strict=False, pointed=None, pbyh_v0=None, unified=None, row_notes=None):
     stale = []
     for lang in shell.LANGS:
-        benchmark = page(lang, data, public_pages, historical=historical, api_rows=api_rows, pbyh=pbyh, hosted=hosted,
+        benchmark = page(lang, data, public_pages, historical=historical, api_rows=api_rows, pbyh=pbyh,
                          pointed=pointed, pbyh_v0=pbyh_v0, unified=unified, row_notes=row_notes)
         if strict:
             reader_access.check_classified(benchmark)

@@ -72,7 +72,8 @@ def main():
         pbyh_v0 = benchmark_release_data.load_pbyh(PBYH_V0, PBYH_V0_SHA256)
         pbyh = benchmark_release_data.load_pbyh_v1(PBYH_V1, PBYH_V1_SHA256)
         pointed = benchmark_release_data.load_pbyh_pointed(PBYH_POINTED, PBYH_POINTED_SHA256)
-        hosted = benchmark_release_data.load_hosted(HOSTED_56, HOSTED_56_SHA256)
+        # No longer rendered (lead, 2026-11-29); the record stays, and stays pinned.
+        benchmark_release_data.load_hosted(HOSTED_56, HOSTED_56_SHA256)
         unified = benchmark_release_data.load_unified(UNIFIED, UNIFIED_SHA256)
         row_notes = benchmark_release_data.load_row_notes(ROW_NOTES, ROW_NOTES_SHA256, PUBLISHED_V0_SHA256)
         if hashlib.sha256(C1_PER_SET.read_bytes()).hexdigest() != C1_PER_SET_SHA256:
@@ -81,7 +82,7 @@ def main():
         parser.error(str(exc))
     api_rows = tuple(row for row in leaderboard["rows"] if "diagnostic" in row)
     stale = build_release_benchmark.write_pages(
-        ROOT, data, public_pages=31, check=args.check, historical=historical, api_rows=api_rows, pbyh=pbyh, hosted=hosted,
+        ROOT, data, public_pages=31, check=args.check, historical=historical, api_rows=api_rows, pbyh=pbyh,
         strict=True, pointed=pointed, pbyh_v0=pbyh_v0, unified=unified,
         row_notes=row_notes,
     )
