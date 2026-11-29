@@ -1164,7 +1164,7 @@ def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=No
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p><p>{e(t["reading"])} {link("methodology.html", t["method"])}</p>{preview_note}'
-                        + reader_access.legend(lang, neutral=True)),
+                        + reader_access.compact_legend(lang)),
         shell.toc(lang, toc),
         summary_table(t, summary_sets(data, historical, pbyh, pointed, row_notes)),
         unified_table(t, unified),

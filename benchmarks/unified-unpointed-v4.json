@@ -2,14 +2,15 @@
  "interval": "95% stratified cluster bootstrap interval",
  "note": "Mean of the page error rates on three held-out sets (modern print, old print, literature), equal weights. A summary defined after those results were known.",
  "published_sources": {
-  "commit": "e960a51ac238748599d4723f69c804ca9e003735",
+  "commit": "944433f6773127218366ea52093abac4f053afec",
   "files_sha256": {
    "c1-hosted-56-public-scores.json": "deb3ef1174df5982ba607e4b53b76a3557a3594acddfdb84b258a5f0797901c2",
-   "c1-public-scores.json": "bd27d852b8692e62ac09b891b94b521ed58be450697f58d75c0220a5b7289233",
+   "c1-public-scores.json": "9b3f8557ff76be6ddb823dbd0397d2b4dc942d25020b2cc7ea46cfdbe6e4b424",
+   "c1-unified-public-scores.json": "42c2a64c7ec684492bd60e3b3723ca7ba22c1d006d32e5449b6f91b59bdfa877",
    "pby-h-v1-unpointed-public-scores.json": "b1290164ee555af304f9c1c364f70314925cb670e2b1c347c93457ffb858a23e",
    "phist-open-v0.1-scores.json": "24d136103135a0a9f3e85a3b4480e3047caa0553d8ca7f6e2233290f906b11dc"
   },
-  "note": "Literature cells of readers without a unified figure are copied as published (to 0.01 CER points).",
+  "note": "Literature cells of readers without a unified figure are copied as published (to 0.01 CER points). Modern-print cells of readers without a unified figure that ran in the C1 unified one-shot are copied from c1-unified-public-scores.json (filtered view, 65 inputs).",
   "repository": "HeOCR/heocr.github.io"
  },
  "readers": [
@@ -148,23 +149,37 @@
    "unified_cer": null
   },
   {
+   "cell_note": {
+    "modern print": "Hosted, run 2026-11-29, one image per request. Output cap 4,096 tokens; 0 of 65 answers reached it."
+   },
    "ci95": null,
    "id": "claude-haiku-5-5",
    "label": "Claude Haiku 5.5 (claude-haiku-5-5)",
    "literature_cer": null,
-   "modern_print_cer": null,
+   "modern_print_cer": 0.09202636614926643,
    "old_print_cer": null,
    "reason": "not run on old print, literature",
+   "run_dates": {
+    "modern print": "2026-11-29"
+   },
    "unified_cer": null
   },
   {
+   "cell_note": {
+    "modern print": "Hosted, run 2026-11-29. Flagged diagnostic with no launch weight: Gemini took part in building the references. Output cap 65,536 tokens; 0 of 65 answers reached it. Not the configuration of the 2026-11-24 Gemini diagnostic."
+   },
    "ci95": null,
+   "flagged_diagnostic": true,
    "id": "gemini-3-8-flash",
    "label": "Gemini 3.8 Flash (Vertex)",
    "literature_cer": null,
-   "modern_print_cer": null,
+   "modern_print_cer": 0.1391735771493373,
    "old_print_cer": null,
    "reason": "not run on old print, literature",
+   "run_dates": {
+    "modern print": "2026-11-29"
+   },
+   "took_part_in_reference_construction": true,
    "unified_cer": null
   },
   {
@@ -178,11 +193,14 @@
    "unified_cer": null
   },
   {
+   "cell_note": {
+    "modern print": "Off-domain model, run as a model file in this set's direct Tesseract setup; this isn't a measurement of the heocr package. No exact image match was found with the project's own training lists for it; the data behind the model it was started from isn't known. Whether its training text overlaps these pages' text is unknown."
+   },
    "ci95": null,
    "id": "heocr-literature-measured-v1-0",
    "label": "HeOCR literature-measured v1.0",
    "literature_cer": 0.0385,
-   "modern_print_cer": null,
+   "modern_print_cer": 0.15110922106456873,
    "old_print_cer": null,
    "reason": "not run on old print",
    "unified_cer": null
@@ -208,11 +226,14 @@
    "unified_cer": null
   },
   {
+   "cell_note": {
+    "modern print": "Off-domain model, run as a model file in this set's direct Tesseract setup; this isn't a measurement of the heocr package. No exact image match was found with the project's own training lists for it; the data behind the model it was started from isn't known. Whether its training text overlaps these pages' text is unknown."
+   },
    "ci95": null,
    "id": "heocr-pointed-measured-v1-0",
    "label": "HeOCR pointed-measured v1.0",
    "literature_cer": 0.0388,
-   "modern_print_cer": null,
+   "modern_print_cer": 0.15178963781983132,
    "old_print_cer": null,
    "reason": "not run on old print",
    "unified_cer": null
