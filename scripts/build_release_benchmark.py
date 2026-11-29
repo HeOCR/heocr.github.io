@@ -291,6 +291,64 @@ HEOCR_ROLE = {
     "pby-h-v0": "heocr-p-hist-a-full-35k",
     "pby-h-pointed": "heocr-arm-c-pointed-60k",
 }
+# How each test set's Google rows were produced (lead and eval, 2026-11-29: what is needed to replicate the run).
+# Each entry is read from THAT set's own run record; they are kept apart even where they agree. All paths are in
+# HeOCR/heocr-restricted-eval. Google's project and processor ids are in those records and are never published.
+GOOGLE_VISION_REST = {"feature": "DOCUMENT_TEXT_DETECTION", "model": "builtin/stable",
+                      "transport": "REST (images:annotate)", "hint": None}
+GOOGLE_VISION_GRPC = {"feature": "DOCUMENT_TEXT_DETECTION", "model": "builtin/stable",
+                      "transport": "gRPC (Vision v1)", "hint": "he"}
+GOOGLE_RUNS = {
+    # P-mod-open v0 (C1, #2015): records/c1_unified_2015_assembly_2026-11-29, hosted_lanes.py 49dec2bd (the request
+    # bodies) and hosted-plan.json 1849b9b9 (endpoints), both pinned by records/c1_unified_2015_final_go_2026-11-29.
+    "c1": {"vision": GOOGLE_VISION_REST,
+           "docai": {"version": "pretrained-ocr-v2.1-2024-08-07", "imageless": True, "hint_checked": True}},
+    # P-hist-open v0.1 (C2): records/c2_v01_google_comparators_2026-11-27/execution-readback.json.
+    "c2": {"vision": GOOGLE_VISION_GRPC,
+           "docai": {"version": "pretrained-ocr-v2.1-2024-08-07", "imageless": False, "hint_checked": False}},
+    # PBY-H v1: records/pby_h_v1_assembly_2026-11-28/assembly/lane-plan.json. Version B's Document AI re-run was
+    # identical (records/pby_h_v1_a7_docai_rerun_2026-11-28, request_identical_to_original).
+    "pbyh_v1": {"vision": GOOGLE_VISION_GRPC,
+                "docai": {"version": "pretrained-ocr-v2.1-2024-08-07", "imageless": True, "hint_checked": False}},
+    # PBY-H v0 (#1880): the run's lane plan, sha256 6f01d559, sealed by
+    # records/pby_h_v0_1880_score_2026-11-27/score-receipt.json (the plan itself is in the runner's private files).
+    "pbyh_v0": {"vision": GOOGLE_VISION_GRPC,
+                "docai": {"version": "pretrained-ocr-v2.1-2024-08-07", "imageless": True, "hint_checked": False}},
+    # PBY-H v0.1 pointed (#1898): its lane plan, sha256 2af289de, sealed by
+    # records/pby_h_v01_1898_score_2026-11-27/score-receipt.json (private, as above).
+    "pointed": {"vision": GOOGLE_VISION_GRPC,
+                "docai": {"version": "pretrained-ocr-v2.1-2024-08-07", "imageless": True, "hint_checked": False}},
+}
+GOOGLE_PRODUCT = {"google-vision": "vision", "google-docai": "docai", "google-docai-ocr": "docai"}
+# The unified table's three component sets, as scorer's file names them.
+UNIFIED_RUN_SETS = (("P-mod-open v0", "c1"), ("P-hist-open v0.1", "c2"), ("PBY-H v1", "pbyh_v1"))
+GOOGLE_TEXT = {
+    "en": {"vision": "Run settings: Cloud Vision {feature}, model {model}; {transport}; {hint}.",
+           "docai": "Run settings: Document AI OCR, processor version {version}; REST; field mask {mask}{extra}; {hint}.",
+           "imageless": "; imageless mode; human review skipped",
+           "hint": "language hint {hint}", "no_hint": "no language hint",
+           "unnamed_hint": "the run record names no language hint"},
+    "he": {"vision": "הגדרות ההרצה: Cloud Vision, תכונה {feature}, מודל {model}; {transport}; {hint}.",
+           "docai": "הגדרות ההרצה: Document AI OCR, גרסת מעבד {version}; REST; מסכת שדות {mask}{extra}; {hint}.",
+           "imageless": "; מצב imageless; בלי בדיקה אנושית",
+           "hint": "עם רמז לשפה {hint}", "no_hint": "בלי רמז לשפה",
+           "unnamed_hint": "ברשומת ההרצה לא מצוין רמז לשפה"},
+}
+
+
+def google_run(lang, set_key, product, *, markup=True):
+    """One set's replication line for a Google row. With ``markup``, the technical names are set left to right."""
+    spec, text = GOOGLE_RUNS[set_key][product], GOOGLE_TEXT[lang]
+    token = (lambda v: f'<bdi dir="ltr">{e(v)}</bdi>') if markup else (lambda v: v)
+    if product == "vision":
+        hint = text["hint"].format(hint=token(spec["hint"])) if spec["hint"] else text["no_hint"]
+        return text["vision"].format(feature=token(spec["feature"]), model=token(spec["model"]),
+                                     transport=token(spec["transport"]), hint=hint)
+    return text["docai"].format(version=token(spec["version"]), mask=token("text,pages.pageNumber"),
+                                extra=text["imageless"] if spec["imageless"] else "",
+                                hint=text["no_hint" if spec["hint_checked"] else "unnamed_hint"])
+
+
 # Hosted readers on the C1 table. Each must carry a note before it can be shown.
 C1_HOSTED = ("claude-haiku-5-5", "gemini-3-8-flash", "google-vision", "google-docai")
 
@@ -418,10 +476,17 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True, general
         label = f'<bdi>{e(row["name"])}</bdi>'
         if row.get("model_url"):
             label = f'<a href="{e(row["model_url"])}">{label}</a>'
-        if row.get("detail"):
-            text = page_text(t["lang"], row["detail"], C1_HE)
-            row_notes.append(f'<bdi>{e(row["name"])}</bdi>: {e(text)}')
-            label += note_mark(table_id, len(row_notes), text)
+        if row.get("detail") or row.get("run"):
+            parts, spoken = [], []
+            if row.get("detail"):
+                text = page_text(t["lang"], row["detail"], C1_HE)
+                parts.append(e(text))
+                spoken.append(text)
+            if row.get("run"):
+                parts.append(google_run(t["lang"], *row["run"]))
+                spoken.append(google_run(t["lang"], *row["run"], markup=False))
+            row_notes.append(f'<bdi>{e(row["name"])}</bdi>: ' + "<br>".join(parts))
+            label += note_mark(table_id, len(row_notes), " ".join(spoken))
         label += reader_access.badge(row["name"], t["lang"])
         is_open = reader_access.classify(row["name"]) == "open"
         if marker:
@@ -575,6 +640,8 @@ def modern_rows(t, group, notes, verdict=None):
         if note is not None:
             result["detail"] = note["note"]
             result["flagged"] = bool(note.get("flagged_diagnostic"))
+        if reader in GOOGLE_PRODUCT:
+            result["run"] = ("c1", GOOGLE_PRODUCT[reader])
         if ours:
             result.update(name="HeOCR modern MEASURED v1.0", model_url=MODERN_MODEL, ours=True,
                           note=t["modern_model_note"])
@@ -684,7 +751,8 @@ def historical_results(t, data):
             note = t["historical_model_note"] if ours else t["descriptive"] if row["descriptive"] else None
             model_url = HISTORICAL_MODEL if row["id"] == "heocr-p-hist-v1-1" else None
             rows.append({"name": MODEL_NAMES.get(row["id"], row["name"]), "ours": ours, "model_url": model_url,
-                         "note": note, "cells": text_score_cells(row[view])})
+                         "note": note, "cells": text_score_cells(row[view]),
+                         "run": ("c2", GOOGLE_PRODUCT[row["id"]]) if row["id"] in GOOGLE_PRODUCT else None})
         tables[view, "pooled"] = result_table(
             t, f"{panel_id}-{view}-pooled", label, columns, rows, view_caption=label,
             caveats=[caveat(t["historical_intro"], css="benchmark-intro"),
@@ -718,6 +786,7 @@ def pbyh_v1_results(t, data):
         first = PartialScope(e(t["on_pages"].format(count=row["a_pages"]))) if row["a_pages"] else ""
         rows.append({"id": row["id"], "name": name, "ours": row["id"] == HEOCR_ROLE["pby-h-open"], "model_url": url,
                      "heocr": row["heocr"],
+                     "run": ("pbyh_v1", GOOGLE_PRODUCT[row["id"]]) if row["id"] in GOOGLE_PRODUCT else None,
                      "cells": [(Fraction(row["cer_b"]) / 100, interval), (Fraction(row["cer_a"]) / 100, first)]})
     notes = [t["pbyh_v1_runs"], t["pbyh_v1_intervals"], t["pbyh_masked"].format(masked=data["masked_lines"]),
              t["pbyh_refs"]]
@@ -750,7 +819,8 @@ def pbyh_results(t, data):
         candidate = row["id"] == HEOCR_ROLE["pby-h-v0"]
         name, url = PBYH_NAMES.get(row["id"], (None, None))
         rows.append({"id": row["id"], "name": name or row["label"], "ours": candidate, "model_url": url,
-                     "heocr": row["id"].startswith("heocr-"), "cells": text_score_cells(row)})
+                     "heocr": row["id"].startswith("heocr-"), "cells": text_score_cells(row),
+                     "run": ("pbyh_v0", GOOGLE_PRODUCT[row["id"]]) if row["id"] in GOOGLE_PRODUCT else None})
     notes = [t["pbyh_masked"].format(masked=data["masked_lines"]), t["pbyh_refs"], t["pbyh_paired"]]
     if any(row["status"] == "not_run" for row in data["readers"]):
         notes.append(t["not_run_reason"])
@@ -774,6 +844,7 @@ def pointed_results(t, data):
         rows.append({"id": row["lane"], "name": MODEL_NAMES.get(row["lane"], row["reader"]),
                      "ours": row["lane"] == HEOCR_ROLE["pby-h-pointed"],
                      "model_url": POINTED_URLS.get(row["lane"]), "heocr": row["lane"].startswith("heocr-"),
+                     "run": ("pointed", GOOGLE_PRODUCT[row["lane"]]) if row["lane"] in GOOGLE_PRODUCT else None,
                      "cells": [(Fraction(row[key]), "") for key in columns]})
     if data["drive_not_run"]:
         rows.append({"name": "Google Drive built-in OCR", "note": t["not_run"],
@@ -939,8 +1010,15 @@ def unified_table(t, unified, archived=False):
             # Eval, 2026-11-29: this wording refers to the removed tables, so it says where they are kept.
             if archived and row.get("reason", "").startswith("different input scope on modern print"):
                 content += f'<br>{archive_link(lang)}'
+            spoken = [text]
+            if row["id"] in GOOGLE_PRODUCT:
+                # One line per component set, each from that set's own run record.
+                for set_name, set_key in UNIFIED_RUN_SETS:
+                    content += (f'<br><bdi dir="ltr">{e(set_name)}</bdi>: '
+                                + google_run(lang, set_key, GOOGLE_PRODUCT[row["id"]]))
+                    spoken.append(f'{set_name}: {google_run(lang, set_key, GOOGLE_PRODUCT[row["id"]], markup=False)}')
             row_notes.append(content)
-            mark = note_mark("unified", len(row_notes), text)
+            mark = note_mark("unified", len(row_notes), " ".join(spoken))
         body.append(f'<tr><th scope="row"><bdi>{e(name)}</bdi>{mark}{reader_access.badge(name, lang)}</th>'
                     f'<td class="num">{figure}</td><td class="num">{bounds}</td></tr>')
     # Owner (2026-11-29): the combined table stays the page's top table; this summary sits below it, collapsed.
