@@ -3,27 +3,27 @@
   "repos": {
     "heocr": {
       "en": "Python package and CLI: Hebrew text out of PDFs, Office files, web pages, scans and photos.",
-      "he": "חבילת פייתון וכלי שורת פקודה: טקסט עברי מקובצי PDF, אופיס, דפי אינטרנט, סריקות וצילומים."
+      "he": "חבילת Python וכלי CLI לחילוץ טקסט בעברית מקובצי PDF, מסמכי Office, דפי אינטרנט, סריקות וצילומים."
     },
     "heocr-desktop": {
       "en": "HeOCR's apps for Mac, Windows and Android: Hebrew text out of documents, fully offline.",
-      "he": "האפליקציות של HeOCR למק, לווינדוס ולאנדרואיד: טקסט עברי ממסמכים, בלי אינטרנט."
+      "he": "האפליקציות של HeOCR ל-macOS, ל-Windows ול-Android — חילוץ טקסט עברי ממסמכים, לגמרי אופליין."
     },
     "heocr-review": {
       "en": "Check and correct Hebrew text against page scans, line by line.",
-      "he": "בודקים ומתקנים טקסט עברי מול סריקות של דפים, שורה אחר שורה."
+      "he": "ממשק לבדיקה ותיקון של טקסט עברי מול סריקות מקוריות, שורה אחר שורה."
     },
     "htext": {
       "en": "Public-domain and openly licensed Hebrew text, for training Hebrew OCR.",
-      "he": "טקסט עברי בנחלת הכלל וברישיון פתוח, לאימון OCR בעברית."
+      "he": "אוסף טקסטים בעברית בנחלת הכלל וברישיון פתוח, המשמש לאימון מודלי OCR."
     },
     "hocrsyngen": {
       "en": "A generator of synthetic Hebrew OCR training data: lines and pages.",
-      "he": "מחולל נתונים סינתטיים לאימון זיהוי טקסט עברי: שורות ועמודים."
+      "he": "מחולל נתונים סינתטיים (שורות ועמודים) לאימון מודלי OCR בעברית."
     },
     "hdocsyngen": {
       "en": "A generator of synthetic Hebrew documents: Office files and PDFs, with exact structure.",
-      "he": "מחולל מסמכים סינתטיים בעברית: קובצי Office ו-PDF, עם מבנה מדויק."
+      "he": "מחולל מסמכי Office ו-PDF סינתטיים בעברית עם מבנה מוגדר ומדויק."
     },
     "heocr-engine": {
       "en": "The models: training and packaging Hebrew OCR models.",
@@ -31,7 +31,7 @@
     },
     "heocr-compute": {
       "en": "Runs HeOCR's training jobs on rented machines: open data only, within a budget.",
-      "he": "מריץ את עבודות האימון של HeOCR על מכונות שכורות: מידע פתוח בלבד, בתוך תקציב."
+      "he": "כלי להרצת אימוני המודלים של HeOCR על שרתי ענן שכורים — על נתונים פתוחים בלבד ותחת מגבלת תקציב."
     }
   },
   "badges": {

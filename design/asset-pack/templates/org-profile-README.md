@@ -9,25 +9,25 @@
 
 <div dir="rtl">
 
-‏HeOCR הוא פרויקט פתוח להוצאת טקסט עברי מכל מסמך: קובצי PDF ואופיס, דפי אינטרנט, סריקות וצילומים. הקוד, המודלים והנתונים פתוחים, והכלים רצים על המחשב או הטלפון שלכם.
+‏HeOCR הוא פרויקט קוד פתוח שמחלץ טקסט בעברית מכל סוג של מסמך — קובצי PDF ו-Office, דפי אינטרנט, סריקות וצילומים. הקוד, המודלים והנתונים זמינים לכולם, והכול רץ מקומית על המחשב או הטלפון שלכם.
 
 ‏**האתר:** [heocr.org](https://heocr.org) · **מודלים:** [Hugging Face](https://huggingface.co/HeOCR) · **פרסומים:** [Zenodo](https://zenodo.org/communities/heocr)
 
 ‏**כלים**
-- ‏[heocr](https://github.com/HeOCR/heocr): חבילת פייתון וכלי שורת פקודה: טקסט עברי מקובצי PDF, אופיס, דפי אינטרנט, סריקות וצילומים.
-- ‏[heocr-desktop](https://github.com/HeOCR/heocr-desktop): האפליקציות של HeOCR למק, לווינדוס ולאנדרואיד: טקסט עברי ממסמכים, בלי אינטרנט.
+- ‏[heocr](https://github.com/HeOCR/heocr): חבילת Python וכלי CLI לחילוץ טקסט בעברית מקובצי PDF, מסמכי Office, דפי אינטרנט, סריקות וצילומים.
+- ‏[heocr-desktop](https://github.com/HeOCR/heocr-desktop): האפליקציות של HeOCR ל-macOS, ל-Windows ול-Android — חילוץ טקסט עברי ממסמכים, לגמרי אופליין.
 
 ‏**מודלים ונתונים**
 - ‏[heocr-engine](https://github.com/HeOCR/heocr-engine): המודלים: אימון ואריזה של מודלי זיהוי טקסט עברי.
-- ‏[htext](https://github.com/HeOCR/htext): טקסט עברי בנחלת הכלל וברישיון פתוח, לאימון OCR בעברית.
-- ‏[hocrsyngen](https://github.com/HeOCR/hocrsyngen): מחולל נתונים סינתטיים לאימון זיהוי טקסט עברי: שורות ועמודים.
-- ‏[hdocsyngen](https://github.com/HeOCR/hdocsyngen): מחולל מסמכים סינתטיים בעברית: קובצי Office ו-PDF, עם מבנה מדויק.
+- ‏[htext](https://github.com/HeOCR/htext): אוסף טקסטים בעברית בנחלת הכלל וברישיון פתוח, המשמש לאימון מודלי OCR.
+- ‏[hocrsyngen](https://github.com/HeOCR/hocrsyngen): מחולל נתונים סינתטיים (שורות ועמודים) לאימון מודלי OCR בעברית.
+- ‏[hdocsyngen](https://github.com/HeOCR/hdocsyngen): מחולל מסמכי Office ו-PDF סינתטיים בעברית עם מבנה מוגדר ומדויק.
 
 ‏**בדיקה ותשתית**
-- ‏[heocr-review](https://github.com/HeOCR/heocr-review): בודקים ומתקנים טקסט עברי מול סריקות של דפים, שורה אחר שורה.
-- ‏[heocr-compute](https://github.com/HeOCR/heocr-compute): מריץ את עבודות האימון של HeOCR על מכונות שכורות: מידע פתוח בלבד, בתוך תקציב.
+- ‏[heocr-review](https://github.com/HeOCR/heocr-review): ממשק לבדיקה ותיקון של טקסט עברי מול סריקות מקוריות, שורה אחר שורה.
+- ‏[heocr-compute](https://github.com/HeOCR/heocr-compute): כלי להרצת אימוני המודלים של HeOCR על שרתי ענן שכורים — על נתונים פתוחים בלבד ותחת מגבלת תקציב.
 
-‏**רוצים לעזור?** פתחו issue או pull request באחד המאגרים.
+‏**רוצים לתרום לפרויקט?** פתחו Issue או Pull Request באחד המאגרים שלנו ב-GitHub.
 
 </div>
 

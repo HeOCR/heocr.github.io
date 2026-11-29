@@ -222,7 +222,11 @@ class ReleaseBuilderTest(unittest.TestCase):
                         self.assertIn(builder.e(builder.page_text(lang, row_note["note"], builder.C1_HE)), noted,
                                       (table_id, key))
                 for note in notes["table"]:
-                    self.assertIn(builder.e(builder.page_text(lang, note, builder.C1_HE)), noted, table_id)
+                    shown_note = builder.e(builder.page_text(lang, note, builder.C1_HE))
+                    if note.startswith(builder.VERDICT_START) and not builder.T[lang]["show_verdict"]:
+                        self.assertNotIn(shown_note, noted, table_id)  # the Hebrew page drops it (owner review)
+                        continue
+                    self.assertIn(shown_note, noted, table_id)
             for key in ("claude-haiku-5-5", "gemini-3-8-flash", "google-vision", "google-docai", "paddle"):
                 self.assertIn(builder.e(builder.page_text(lang, notes["rows"][key]["note"], builder.C1_HE)), table)
 
@@ -412,7 +416,7 @@ class ReleaseBuilderTest(unittest.TestCase):
             self.assertNotIn("old-print MEASURED", output)
             heocr = [row for row in rows if "<bdi>HeOCR " in row]
             self.assertEqual(len(heocr), 5)
-            self.assertEqual([row for row in heocr if "—" not in row], [rows[0]])
+            self.assertEqual([row for row in heocr if '<td class="num">—</td>' not in row], [rows[0]])
             self.assertIn("HeOCR P-hist MEASURED v1.1", rows[0])
             reasons = {row["reason"] for row in unified["readers"] if row["unified_cer"] is None}
             site_wording = table
@@ -445,6 +449,8 @@ class ReleaseBuilderTest(unittest.TestCase):
                 if key.endswith(("_note", "_notes", "_caveat", "_intro", "_explain")):
                     lines = text.values() if isinstance(text, dict) else text if isinstance(text, tuple) else (text,)
                     for line in lines:
+                        if line is None:  # a note the other language's page drops
+                            continue
                         if line not in str(builder.T[lang].get(key)):
                             self.assertNotIn(builder.e(line), output, (lang, key))
             for english in pinned:
@@ -454,6 +460,9 @@ class ReleaseBuilderTest(unittest.TestCase):
                 self.assertNotIn(builder.e(hidden), output, (lang, english))
             # The notes of the rows the page shows (the other HeOCR rows, and their notes, are not on it).
             for text in [*(notes["rows"][key]["note"] for key in (*builder.C1_HOSTED, "paddle")), *notes["table"]]:
+                if text.startswith(builder.VERDICT_START) and not builder.T[lang]["show_verdict"]:
+                    self.assertNotIn(builder.e(builder.page_text(lang, text, builder.C1_HE)), output)  # dropped (owner review)
+                    continue
                 self.assertIn(builder.e(builder.page_text(lang, text, builder.C1_HE)), output)
             for text in (unified["note"], unified["settings_note"]):
                 self.assertIn(builder.e(builder.page_text(lang, text, builder.UNIFIED_HE)), output)
@@ -470,7 +479,8 @@ class ReleaseBuilderTest(unittest.TestCase):
             for key in ("c1_reference_note", "modern_notes", "view_explain", "modern_intro",
                         "historical_intro", "historical_caveat", "cloud_note", "pbyh_v1_intro", "pbyh_v1_runs",
                         "pointed_intro", "pointed_caveat"):
-                self.assertNotIn(builder.T[lang][key], visible, (lang, key))
+                if builder.T[lang][key] is not None:  # a note the Hebrew page drops (owner review)
+                    self.assertNotIn(builder.T[lang][key], visible, (lang, key))
             for key in ("open_result", "pbyh_v1_title", "pointed_title"):
                 self.assertIn(builder.T[lang][key], visible)
 
@@ -531,6 +541,10 @@ class ReleaseBuilderTest(unittest.TestCase):
                 self.assertIn(f'id="{table_id}-reference-note">{builder.e(t["c1_reference_note"])}</p>',
                               table_block(output, table_id))
             verdict_text = builder.e(builder.page_text(lang, verdict, builder.C1_HE))
+            if not t["show_verdict"]:  # the Hebrew page drops the registered-verdict note (owner review)
+                self.assertNotIn(verdict_text, output)
+                self.assertNotIn("benchmark-note-mark", re.search(r'<tr class="ours">.*?</tr>', summary).group(0))
+                return
             for table_id in (i for i in tables if re.match(r"p-mod-open-(all|filtered)-", i)):
                 block = table_block(output, table_id)
                 ours = re.search(r'<tr class="ours"><th scope="row">.*?</th>', block).group(0)
@@ -608,6 +622,10 @@ class ReleaseBuilderTest(unittest.TestCase):
                          "were measured separately on 56 images"):
                 self.assertNotIn(gone, output)
             line = builder.archive_link(lang)
+            if t["archive_line"] is None:  # the Hebrew page drops the pointer (owner review)
+                self.assertEqual(line, "")
+                self.assertNotIn(builder.ARCHIVE_PAGE, output)
+                continue
             self.assertIn(f'href="{builder.ARCHIVE_PAGE}"', line)
             for table_id in re.findall(r'<div id="(p-mod-open-[^"]+)" class="benchmark-table', output):
                 self.assertEqual(table_block(output, table_id).count(line), 1, table_id)
@@ -641,7 +659,10 @@ class ReleaseBuilderTest(unittest.TestCase):
         # The live pages link to it, and no navigation does.
         for live in ("benchmarks.html", "en/benchmarks.html"):
             markup = (root / live).read_text(encoding="utf-8")
-            self.assertIn(f'href="{builder.ARCHIVE_PAGE}"', markup)
+            if live == "benchmarks.html":  # the Hebrew page drops the pointer (owner review)
+                self.assertNotIn(f'href="{builder.ARCHIVE_PAGE}"', markup)
+            else:
+                self.assertIn(f'href="{builder.ARCHIVE_PAGE}"', markup)
             self.assertTrue(((root / live).parent / builder.ARCHIVE_PAGE).is_file())
             self.assertNotIn("archive/", markup.split("<main", 1)[0])
 
@@ -760,7 +781,10 @@ class ReleaseBuilderTest(unittest.TestCase):
             self.assertNotIn('<bdi dir="ltr">1 / 8</bdi>', panel)
             self.assertIn(t["historical_numbers_note"], panel)
             self.assertIn(t["metric_help"]["numbers"], output.split('id="p-hist-open"', 1)[0])
-            self.assertIn(t["historical_caveat"], panel)
+            if t["historical_caveat"]:
+                self.assertIn(t["historical_caveat"], panel)
+            else:  # the Hebrew page drops this note (owner review)
+                self.assertNotIn("Rivok Full", panel)
             self.assertIn('href="methodology.html"', output)
             self.assertIn(t["region_count"].format(count=3), panel)
             self.assertIn(t["reference_count"].format(count=30), panel)
