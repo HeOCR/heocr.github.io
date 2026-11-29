@@ -155,6 +155,8 @@ T = {
         "earlier_note": "Shown for reference. Highlights in the table above count only the readers shown there.",
         "not_run_reason": "Google Drive’s built-in OCR was not run: its API refused Hebrew as an OCR language.",
         "pbyh_paired": "Differences are tested with a paired bootstrap by work (12 works).",
+        # C1 reference check (eval's corrected wording, 2026-11-29; counts in restricted-eval#2178).
+        "c1_reference_note": "Some C1 reference words haven't been verified. On 26 of the 31 pages, an automated check couldn't confirm 6% of the words it tested (7% of those counted in the Filtered view) against the source PDFs' text. This doesn't show they're wrong.",
         "modern_notes": "HeOCR’s model is a fine-tune of Rivok Full. A CER above 100% means the reader inserted text that is not on the page. The other readers’ training data is unknown, and these pages may be on the public web.",
     },
     "he": {
@@ -267,6 +269,8 @@ T = {
         "earlier_note": "לעיון בלבד. הסימונים בטבלה שלמעלה מחושבים רק על המנועים שמוצגים בה.",
         "not_run_reason": "זיהוי הטקסט המובנה של Google Drive לא נבדק: הממשק שלו דחה עברית כשפת זיהוי.",
         "pbyh_paired": "ההבדלים נבדקו בשיטת bootstrap מזווגת לפי יצירה (12 יצירות).",
+        # C1 reference check (eval's corrected wording, 2026-11-29; counts in restricted-eval#2178).
+        "c1_reference_note": "חלק ממילות הייחוס ב-C1 לא אומתו. ב-26 מתוך 31 העמודים, בדיקה אוטומטית לא הצליחה לאשר מול הטקסט שבקובצי ה-PDF המקוריים 6% מהמילים שנבדקו (7% מהמילים שנספרות בתצוגה המסוננת). אין בכך כדי להראות שהן שגויות.",
         "modern_notes": "המודל של HeOCR מבוסס על כוונון נוסף של Rivok Full. שיעור שגיאות תווים מעל 100% פירושו שהמנוע הוסיף טקסט שאינו מופיע בעמוד. נתוני האימון של המנועים האחרים אינם ידועים, וייתכן שהעמודים האלה זמינים ברשת.",
     },
 }
@@ -599,6 +603,7 @@ def open_results(t, data, public_pages, api_rows, hosted=None, row_notes=None):
     }
     out.append(score_panel(t, panel_id, t["modern_views"], captures, tables,
                            view_label=t["evaluation_view"], alternatives=t["alternatives"]))
+    out.append(f'<p class="note">{e(t["c1_reference_note"])}</p>')
     out.append(f'<p class="note">{e(t["modern_notes"])}</p>')
     if row_notes:
         items = "".join(translated_text(t["lang"], note, C1_HE, "li", "note") for note in row_notes["table"])
