@@ -288,6 +288,10 @@ def error_rate(edits, denominator):
 
 # Each table shows its set's registered HeOCR candidate (lead and eval, 2026-11-29). Picking the row by held-out
 # score would select on the test set, so the role is fixed here and a missing row fails the build.
+# One name for Gemini wherever it appears on this page: eval's label, with its flag.
+GEMINI_ID = "gemini-3-8-flash"
+GEMINI_VERSION = "Gemini 3.8 Flash"
+GEMINI_NAME = "Gemini 3.8 Flash (Vertex), flagged diagnostic"
 HEOCR_ROLE = {
     "p-mod-open": "heocr-modern-capture-1k",
     "p-hist-open": "heocr-p-hist-v1-1",
@@ -318,10 +322,11 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True):
         i = columns.index(column)
         return pick((row["cells"][i][0] for row in candidates if row["cells"][i][0] is not None), default=None)
 
-    # A flagged diagnostic row is never highlighted. It still counts when finding a column's lowest figure, so no
-    # other row is marked lowest while a lower figure is shown above it.
-    best = [extreme(column, rows) if highlight else None for column in columns]
-    open_rows = [row for row in rows if reader_access.classify(row["name"]) == "open" and not row.get("flagged")]
+    # A flagged diagnostic row is never highlighted and doesn't count when finding a column's lowest figure: it
+    # neither takes a mark nor withholds one (lead, 2026-11-29). The legend says so.
+    counted = [row for row in rows if not row.get("flagged")]
+    best = [extreme(column, counted) if highlight else None for column in columns]
+    open_rows = [row for row in counted if reader_access.classify(row["name"]) == "open"]
     best_open = [extreme(column, open_rows) if highlight else None for column in columns]
     api_labels = {
         "api_all": f'{t["cer"]} · {t["all_positions"]}',
@@ -511,14 +516,14 @@ def modern_api_results(t, api_rows, hosted=None):
         if scope == "original" and hosted is not None:
             by_view = {view: {r["reader_id"]: r for r in hosted["views"][view]} for view in ("all", "filtered")}
             for reader_id, row in by_view["all"].items():
-                rows.append({"name": row["reader"], "cells": [
+                rows.append({"name": GEMINI_NAME if reader_id == GEMINI_ID else row["reader"], "cells": [
                     error_rate(by_view[view][reader_id]["edits"], by_view[view][reader_id]["chars"])
                     for view in ("all", "filtered")]})
         else:
             for row in api_rows:
                 scores = row["diagnostic"]["masked_views"] if scope == "masked" else row["views"]
                 counts = (scores[view]["pooled"] for view in ("all", "filtered"))
-                rows.append({"name": row["reader"],
+                rows.append({"name": GEMINI_NAME if row.get("version") == GEMINI_VERSION else row["reader"],
                              "cells": [error_rate(count["edits"], count["chars"]) for count in counts]})
         tables[scope, "pooled"] = result_table(t, f"{panel_id}-{scope}-pooled", title, columns, rows,
                                                highlight=False)
@@ -743,7 +748,7 @@ CANON = {
     "tessdata-fast": "Tessdata Fast Hebrew", "fast": "Tessdata Fast Hebrew",
     "paddle-rivok": "Rivok PaddleOCR",
     "google-docai": "Google Document AI OCR", "google-docai-ocr": "Google Document AI OCR",
-    "google-vision": "Google Cloud Vision",
+    "google-vision": "Google Cloud Vision", GEMINI_ID: GEMINI_NAME,
 }
 ALIASES = {"paddle": "paddle-rivok"}
 
@@ -754,8 +759,8 @@ ALIASES = {"paddle": "paddle-rivok"}
 # for the per-set tables only. The site writes no cell wording of its own: a reader without a figure shows the
 # file's reason.
 UNIFIED_HEOCR = {
-    "heocr-old-print-v1-1": "HeOCR P-hist MEASURED v1.1",
-    "heocr-old-print-v1-0": "HeOCR P-hist MEASURED v1.0",
+    "heocr-old-print-v1-1": PHIST_V11,
+    "heocr-old-print-v1-0": PBYH_V1_NAMES["heocr-old-print-v1-0"][0],
     "heocr-modern-capture-1k": "HeOCR modern MEASURED v1.0",
     "heocr-literature-measured-v1-0": "HeOCR literature MEASURED v1.0",
     "heocr-pointed-measured-v1-0": "HeOCR pointed MEASURED v1.0",
@@ -985,7 +990,8 @@ def summary_table(t, sets):
     # Highlights count every row the set's own table shows, as those tables do.
     best, best_open = {}, {}
     for key, *_ in columns:
-        pool = [(name, value) for name, value in sets[key][0]]
+        flagged = sets[key][2] if len(sets[key]) > 2 else set()
+        pool = [(name, value) for name, value in sets[key][0] if name not in flagged]
         if key in heocr:
             pool.append(("HeOCR", heocr[key][1]))
         best[key] = min((value for _, value in pool), default=None)
