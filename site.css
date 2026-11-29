@@ -723,3 +723,7 @@ pre code { background: none; padding: 0; white-space: pre; }
 .site-footer .foot-partner .dh-night { display: none; }
 [data-theme="dark"] .site-footer .foot-partner .dh-day { display: none; }
 [data-theme="dark"] .site-footer .foot-partner .dh-night { display: block; }
+
+/* Owner 2026-11-29: a note marker sits on the score's line, never on a line of its own. */
+td .benchmark-score { display: inline-block; }
+td .benchmark-note-mark { display: inline; margin-inline-start: 2px; vertical-align: super; line-height: 0; }
