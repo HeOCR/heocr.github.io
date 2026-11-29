@@ -46,7 +46,7 @@ python3 scripts/build_datasets.py --check
 ## Benchmarks page
 
 The P-mod-open v0 benchmark and methodology pages are generated in Hebrew and English
-from the pinned [published scores](benchmarks/pmod-open-v0-scores.json). Regenerate the
+from the pinned [published scores](benchmarks/c1-public-scores.json). Regenerate the
 four checked-in pages with the standard builder.
 
 ```
