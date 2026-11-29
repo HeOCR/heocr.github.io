@@ -122,7 +122,7 @@ T = {
         "pbyh_v1_intro": "Pages from public-domain Hebrew works in Project Ben-Yehuda, from printed books imaged from Internet Archive or Wikimedia Commons scans of the exact editions. The text has no vowel marks, and vowel marks and cantillation are removed from both sides before scoring. Held-out results only.",
         "book_count": "{count:,} printed books",
         "cer_b": "CER, corrected (B)", "cer_a": "CER, first run (A)",
-        "cell_more": "95% intervals", "interval_work": "95% interval by work: ", "interval_book": "by printed book: ", "on_pages": "on {count} pages",
+        "cell_more": "95% intervals", "cell_detail": "Details", "interval_work": "95% interval by work: ", "interval_book": "by printed book: ", "on_pages": "on {count} pages",
         "pbyh_v1_runs": "Two results are shown. In the first run (A), all four HeOCR versions returned nothing on one page and Google Document AI returned nothing on two. Both were failures of our own test harness: it blocked a call the HeOCR software makes while reading a table cell, and its time limit cut Document AI off. After seeing A, we wrote a rule for deciding whether a failure was ours, applied it, fixed the harness and re-ran only those six page readings. The corrected result (B) is the one that counts.",
         "pbyh_v1_intervals": "Intervals are 95%, from resampling works (28; the registered test) and, separately, printed books (12; the more cautious check). Pooled page CER, vowel marks and cantillation removed from both sides.",
         "pbyh_v1_notes_title": "Read this with the figures",
@@ -227,7 +227,7 @@ T = {
         "pbyh_v1_intro": "עמודים מיצירות עבריות ברשות הציבור מפרויקט בן־יהודה, מתוך ספרים מודפסים שצולמו מסריקות Internet Archive או Wikimedia Commons של המהדורות עצמן. הטקסט אינו מנוקד, ולפני הניקוד הוסרו סימני ניקוד וטעמים משני הצדדים. תוצאות על מערך מבחן שהוחזק בצד בלבד.",
         "book_count": "{count:,} ספרים מודפסים",
         "cer_b": "CER, מתוקן (B)", "cer_a": "CER, ההרצה הראשונה (A)",
-        "cell_more": "רווחי סמך 95%", "interval_work": "רווח סמך 95% לפי יצירה: ", "interval_book": "לפי ספר מודפס: ", "on_pages": "על {count} עמודים",
+        "cell_more": "רווחי סמך 95%", "cell_detail": "פרטים", "interval_work": "רווח סמך 95% לפי יצירה: ", "interval_book": "לפי ספר מודפס: ", "on_pages": "על {count} עמודים",
         "pbyh_v1_runs": "מוצגות שתי תוצאות. בהרצה הראשונה (A) כל ארבע גרסאות HeOCR לא החזירו דבר בעמוד אחד, ו־Google Document AI לא החזיר דבר בשני עמודים. שני הכשלים היו כשלים של מערך הבדיקה שלנו: הוא חסם קריאה שתוכנת HeOCR מבצעת בעת קריאת תא בטבלה, ומגבלת הזמן שלו קטעה את Document AI. אחרי שראינו את A כתבנו כלל להכרעה אם כשל הוא שלנו, החלנו אותו, תיקנו את מערך הבדיקה והרצנו מחדש רק את ששת קריאות העמודים האלה. התוצאה המתוקנת (B) היא זו שקובעת.",
         "pbyh_v1_intervals": "הרווחים הם 95%, מדגימה חוזרת של יצירות (28; המבחן הרשום) ובנפרד של ספרים מודפסים (12; הבדיקה הזהירה יותר). CER מצטבר לפי עמוד, כשסימני ניקוד וטעמים הוסרו משני הצדדים.",
         "pbyh_v1_notes_title": "יש לקרוא זאת יחד עם הנתונים",
@@ -397,12 +397,14 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True, general
     for i, column in enumerate(columns):
         definition = e(t["metric_help"][column])
         label = t[column]
-        primary = f'<span class="benchmark-primary">{e(t["primary"])}</span>' if i == 0 else ""
+        # Owner 2026-11-29: a blue star on the label's line marks the primary measure (no extra line).
+        primary = (f'<span class="benchmark-primary" title="{e(t["primary"])}">✦'
+                   f'<span class="benchmark-sr-only"> ({e(t["primary"])})</span></span>') if i == 0 else ""
         headers.append(
             f'<th scope="col"><details class="benchmark-metric-help" name="{table_id}-metrics">'
-            f'<summary title="{definition}">{e(label)}'
+            f'<summary title="{definition}">{e(label)}{primary}'
             '<span class="benchmark-help-icon" aria-hidden="true">?</span></summary>'
-            f'<span class="benchmark-tooltip">{definition}</span></details>{primary}</th>'
+            f'<span class="benchmark-tooltip">{definition}</span></details></th>'
         )
     body = []
     row_notes = []
@@ -436,11 +438,13 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True, general
                 open_label = (reader_access.BEST_OPEN_HIGH if high else reader_access.BEST_OPEN)[t["lang"]]
                 score = (f'<span class="benchmark-best-open">{score}<span class="benchmark-sr-only"> '
                          f'({e(open_label)})</span></span>')
-            if isinstance(fraction, Expandable):
-                small = (f'<details class="cell-more"><summary title="{e(t["cell_more"])}" aria-label="{e(t["cell_more"])}">'
-                         f'</summary><small class="benchmark-fraction">{fraction}</small></details>')
+            # Owner 2026-11-29: every secondary line in a score cell sits behind a small grey icon on the score's line.
+            if fraction:
+                more = t["cell_more"] if isinstance(fraction, Expandable) else t["cell_detail"]
+                small = (f'<details class="cell-more"><summary title="{e(more)}" aria-label="{e(more)}">'
+                         f'</summary><small class="benchmark-fraction">{fraction.removeprefix("<br>")}</small></details>')
             else:
-                small = f'<small class="benchmark-fraction">{fraction}</small>' if fraction else ""
+                small = ""
             if row.get("flagged") or row["name"] == GEMINI_NAME:
                 small += f'<small class="benchmark-flag-tag">{e(t["flag_tag"])}</small>'
             cells.append(f'<td class="num"><strong class="benchmark-score">{score}</strong>{small}</td>')

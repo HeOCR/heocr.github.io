@@ -735,3 +735,6 @@ td details.cell-more > summary::-webkit-details-marker { display: none; }
 td details.cell-more > summary::before { content: "\24D8"; }
 td details.cell-more[open] > summary { color: var(--text); }
 td details.cell-more > .benchmark-fraction { display: block; }
+
+/* Owner 2026-11-29: the primary-measure star sits on the header label's line. */
+th .benchmark-primary { display: inline; margin-inline-start: 3px; font-size: 0.85em; }
