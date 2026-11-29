@@ -332,7 +332,7 @@ class ReleaseBuilderTest(unittest.TestCase):
         historical = json.loads(site.HISTORICAL_V01.read_bytes())
         for lang in builder.T:
             output = builder.page(lang, data, historical=historical, unified=unified, row_notes=site_row_notes())
-            self.assertLess(output.index('id="unified"'), output.index('id="summary"'))
+            self.assertLess(output.index('id="summary"'), output.index('id="unified"'))  # owner 2026-11-29: combined table first
             table = output.split('id="unified"', 1)[1].split("</section>", 1)[0]
             self.assertIn(builder.e(builder.UNIFIED_COPY[lang]["line"]), table)
             for text in [unified["note"], unified["settings_note"], unified["interval"],
