@@ -261,6 +261,52 @@ class ReleaseBuilderTest(unittest.TestCase):
             for value in re.findall(r"<bdi dir=\"ltr\">([\d.]+%)</bdi>", summary):
                 self.assertIn(f'<bdi dir="ltr">{value}</bdi>', tables)
 
+    def test_unified_table_shows_the_file_as_it_is_with_no_highlight_or_winner_wording(self):
+        import build_benchmarks as site
+        unified = release.load_unified(site.UNIFIED, site.UNIFIED_SHA256)
+        data = release.load(site.PUBLISHED_V0, site.PUBLISHED_V0_SHA256)
+        historical = json.loads(site.HISTORICAL_V01.read_bytes())
+        for lang in builder.T:
+            output = builder.page(lang, data, historical=historical, unified=unified)
+            self.assertLess(output.index('id="unified"'), output.index('id="summary"'))
+            table = output.split('id="unified"', 1)[1].split("</section>", 1)[0]
+            self.assertIn(builder.e(builder.UNIFIED_COPY[lang]["line"]), table)
+            for text in [unified["note"], unified["settings_note"], unified["interval"],
+                         *(row["note"] for row in unified["readers"] if "note" in row)]:
+                self.assertIn(builder.e(text), table)
+                if lang == "he":
+                    self.assertIn(builder.e(builder.UNIFIED_HE[text]), table)
+            for absent in ("benchmark-best", 'class="ours"', "Lowest", "winner", "significan", "not run"):
+                self.assertNotIn(absent, table)
+            rows = re.findall(r'<tr><th scope="row">.*?</tr>', table)
+            shown = [row for row in unified["readers"] if builder.unified_name(row) is not None]
+            self.assertEqual(len(rows), len(shown))
+            heocr = [row for row in rows if "HeOCR" in row]
+            self.assertEqual(len(heocr), 1)
+            self.assertIn("HeOCR old-print MEASURED v1.1", heocr[0])
+            for row, html_row in zip(shown, rows):
+                self.assertIn(builder.e(builder.unified_name(row)), html_row)
+                if row["unified_cer"] is None:
+                    self.assertEqual(html_row.count('<td class="num">—</td>'), 2)
+                else:
+                    self.assertIn(f'<bdi dir="ltr">{row["unified_cer"] * 100:.2f}%</bdi>', html_row)
+
+    def test_unified_loader_refuses_figures_out_of_order(self):
+        import build_benchmarks as site
+        import hashlib, tempfile
+        from pathlib import Path
+        original = json.loads(site.UNIFIED.read_bytes())
+        swapped = json.loads(site.UNIFIED.read_bytes())
+        swapped["readers"][0], swapped["readers"][1] = swapped["readers"][1], swapped["readers"][0]
+        late = json.loads(site.UNIFIED.read_bytes())
+        late["readers"].append(original["readers"][1] | {"id": "late-figure"})
+        for broken in (swapped, late):
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "unified.json"
+                path.write_text(json.dumps(broken), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    release.load_unified(path, hashlib.sha256(path.read_bytes()).hexdigest())
+
     def test_reader_classification_fails_closed(self):
         for name, kind in (("Tesseract heb best", "open"), ("Tessdata Fast Hebrew", "open"), ("Rivok Lite", "open"),
                            ("Rivok PaddleOCR", "open"), ("Kraken 7.2 (generic recognizer)", "open"),

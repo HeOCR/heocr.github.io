@@ -218,6 +218,40 @@ def load(path: Path, sha256: str):
     return validate(data)
 
 
+UNIFIED_SCHEMA = "heocr.unified_unpointed_print.v1.public"
+
+
+def load_unified(path: Path, sha256: str):
+    """Scorer's unified unpointed-print summary. The site shows its figures and notes as they are, and computes
+    nothing, so the file must already list the figures in ascending order, with readers without one after them."""
+    raw = path.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == sha256, "SHA-256")
+    data = json.loads(raw, parse_float=Decimal, parse_constant=reject_constant, object_pairs_hook=unique_keys)
+    require(isinstance(data, dict) and data.get("schema") == UNIFIED_SCHEMA, "unified schema")
+    for key in ("note", "settings_note", "interval"):
+        require(isinstance(data.get(key), str) and data[key].strip(), "unified " + key)
+    rows = data.get("readers")
+    require(isinstance(rows, list) and bool(rows), "unified readers")
+    ids, figures, without = set(), [], False
+    for row in rows:
+        require(isinstance(row, dict) and isinstance(row.get("id"), str) and row["id"] not in ids, "unified reader id")
+        ids.add(row["id"])
+        require(isinstance(row.get("label"), str) and row["label"].strip(), "unified reader label")
+        require("note" not in row or isinstance(row["note"], str) and row["note"].strip(), "unified row note")
+        value, ci = row.get("unified_cer"), row.get("ci95")
+        if value is None:
+            require(ci is None and "note" not in row, "unified reader without a figure")
+            without = True
+            continue
+        require(not without, "unified figures come first")
+        figures.append(rate(value, "unified figure"))
+        if ci is not None:
+            require(isinstance(ci, list) and len(ci) == 2, "unified interval")
+            require(rate(ci[0], "unified interval") <= rate(ci[1], "unified interval"), "unified interval order")
+    require(bool(figures) and figures == sorted(figures), "unified figures ascend")
+    return {key: data[key] for key in ("note", "settings_note", "interval", "readers")}
+
+
 PBYH_POINTED_SCHEMA = "heocr.benchmark.pbyh.v01.pointed"
 
 

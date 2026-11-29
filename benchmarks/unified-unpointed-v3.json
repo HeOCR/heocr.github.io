@@ -1,0 +1,249 @@
+{
+ "interval": "95% stratified cluster bootstrap interval",
+ "note": "Mean of the page error rates on three held-out sets (modern print, old print, literature), equal weights. A summary defined after those results were known.",
+ "published_sources": {
+  "commit": "e960a51ac238748599d4723f69c804ca9e003735",
+  "files_sha256": {
+   "c1-hosted-56-public-scores.json": "deb3ef1174df5982ba607e4b53b76a3557a3594acddfdb84b258a5f0797901c2",
+   "c1-public-scores.json": "bd27d852b8692e62ac09b891b94b521ed58be450697f58d75c0220a5b7289233",
+   "pby-h-v1-unpointed-public-scores.json": "b1290164ee555af304f9c1c364f70314925cb670e2b1c347c93457ffb858a23e",
+   "phist-open-v0.1-scores.json": "24d136103135a0a9f3e85a3b4480e3047caa0553d8ca7f6e2233290f906b11dc"
+  },
+  "note": "Literature cells of readers without a unified figure are copied as published (to 0.01 CER points).",
+  "repository": "HeOCR/heocr.github.io"
+ },
+ "readers": [
+  {
+   "ci95": [
+    0.07974051958099175,
+    0.1509148246173661
+   ],
+   "id": "heocr-old-print-v1-1",
+   "label": "HeOCR old-print v1.1",
+   "literature_cer": 0.04070401329110638,
+   "modern_print_cer": 0.1537316606421433,
+   "note": "Modern print: the model in C1's direct Tesseract lane, off-domain, not the heocr package; its text exposure to C1's reference lines is unknown. Old print and literature: the heocr package route.",
+   "old_print_cer": 0.14069303338171263,
+   "routes": {
+    "literature": "the heocr package route",
+    "modern print": "the model in C1's direct Tesseract lane (off-domain here; not a measurement of the heocr package)",
+    "old print": "the heocr package route"
+   },
+   "unified_cer": 0.11170956910498743
+  },
+  {
+   "ci95": [
+    0.08624784858236882,
+    0.15947203668386298
+   ],
+   "id": "rivok-full",
+   "label": "Rivok Tesseract Full",
+   "literature_cer": 0.0457400965681948,
+   "modern_print_cer": 0.1479622935714792,
+   "old_print_cer": 0.16373367198838898,
+   "unified_cer": 0.11914535404268765
+  },
+  {
+   "ci95": [
+    0.0880816246297273,
+    0.16224003436490278
+   ],
+   "id": "rivok-lite",
+   "label": "Rivok Tesseract Lite",
+   "literature_cer": 0.0415217278438295,
+   "modern_print_cer": 0.15442625274647387,
+   "old_print_cer": 0.1720791001451379,
+   "unified_cer": 0.12267569357848042
+  },
+  {
+   "ci95": [
+    0.14440536612669183,
+    0.23335874193302422
+   ],
+   "id": "best",
+   "label": "Tesseract heb best",
+   "literature_cer": 0.07180961528477234,
+   "modern_print_cer": 0.15950102771280744,
+   "old_print_cer": 0.33061955732946297,
+   "unified_cer": 0.18731006677568093
+  },
+  {
+   "ci95": [
+    0.13872631119709591,
+    0.25248585212639246
+   ],
+   "id": "google-vision",
+   "label": "Google Cloud Vision",
+   "literature_cer": 0.12680416385442084,
+   "modern_print_cer": 0.15982706074137076,
+   "note": "Hosted, dated snapshots. Google's request settings differ between the sets: no language hint on modern print (REST); a Hebrew language hint on old print and literature (gRPC). On modern print the response names no model as recorded.",
+   "old_print_cer": 0.29447115384615385,
+   "request_settings": {
+    "literature": "gRPC, DOCUMENT_TEXT_DETECTION, builtin/stable, Hebrew language hint",
+    "modern print": "REST v1, DOCUMENT_TEXT_DETECTION, builtin/stable, no language hint; each page image as is",
+    "old print": "gRPC, DOCUMENT_TEXT_DETECTION, builtin/stable, Hebrew language hint"
+   },
+   "run_dates": {
+    "literature": "2026-11-28",
+    "modern print": "2026-11-29",
+    "old print": "2026-11-27"
+   },
+   "unified_cer": 0.1937007928139818
+  },
+  {
+   "ci95": [
+    0.15243352022464204,
+    0.24475614863352413
+   ],
+   "id": "fast",
+   "label": "Tesseract heb fast",
+   "literature_cer": 0.07451586106640361,
+   "modern_print_cer": 0.15738890070167977,
+   "old_print_cer": 0.35853592162554426,
+   "unified_cer": 0.1968135611312092
+  },
+  {
+   "ci95": [
+    0.14591757624922488,
+    0.2566602273971606
+   ],
+   "id": "google-docai",
+   "label": "Google Document AI OCR",
+   "literature_cer": 0.13301490057629406,
+   "modern_print_cer": 0.1781132610390531,
+   "note": "Hosted, dated snapshots. The same processor version on all three; request settings differ between the sets (no language hint on modern print; neither other record names one). On modern print the response names no model as recorded.",
+   "old_print_cer": 0.2863071480406386,
+   "request_settings": {
+    "literature": "REST v1, the same processor version, text and page-number field mask, imageless mode, human review skipped (its plan names no language hint); 65 s timeout, two pages re-run at 600 s",
+    "modern print": "REST v1, processor version pretrained-ocr-v2.1-2024-08-07, text and page-number field mask, imageless mode, human review skipped; no language hint; each carrier's real media type",
+    "old print": "REST v1, the same processor version, text and page-number field mask (its record names no language hint)"
+   },
+   "run_dates": {
+    "literature": "2026-11-28",
+    "modern print": "2026-11-29",
+    "old print": "2026-11-27"
+   },
+   "unified_cer": 0.19914510321866194
+  },
+  {
+   "ci95": [
+    0.18226287093432103,
+    0.2857308704824722
+   ],
+   "id": "paddle",
+   "label": "Rivok PaddleOCR",
+   "literature_cer": 0.16911764705882354,
+   "modern_print_cer": 0.17845346941668438,
+   "old_print_cer": 0.3495781930333817,
+   "unified_cer": 0.23238310316962987
+  },
+  {
+   "ci95": null,
+   "id": "claude-haiku-4-5",
+   "label": "Claude Haiku 4.5 (claude-haiku-4-5-20251001)",
+   "literature_cer": null,
+   "modern_print_cer": null,
+   "old_print_cer": null,
+   "reason": "different input scope on modern print; not run on old print, literature",
+   "unified_cer": null
+  },
+  {
+   "ci95": null,
+   "id": "claude-haiku-5-5",
+   "label": "Claude Haiku 5.5 (claude-haiku-5-5)",
+   "literature_cer": null,
+   "modern_print_cer": null,
+   "old_print_cer": null,
+   "reason": "not run on old print, literature",
+   "unified_cer": null
+  },
+  {
+   "ci95": null,
+   "id": "gemini-3-8-flash",
+   "label": "Gemini 3.8 Flash (Vertex)",
+   "literature_cer": null,
+   "modern_print_cer": null,
+   "old_print_cer": null,
+   "reason": "not run on old print, literature",
+   "unified_cer": null
+  },
+  {
+   "ci95": null,
+   "id": "google-drive",
+   "label": "Google Drive built-in OCR",
+   "literature_cer": null,
+   "modern_print_cer": null,
+   "old_print_cer": 0.30551523947750364,
+   "reason": "not run on modern print, literature",
+   "unified_cer": null
+  },
+  {
+   "ci95": null,
+   "id": "heocr-literature-measured-v1-0",
+   "label": "HeOCR literature-measured v1.0",
+   "literature_cer": 0.0385,
+   "modern_print_cer": null,
+   "old_print_cer": null,
+   "reason": "not run on old print",
+   "unified_cer": null
+  },
+  {
+   "ci95": null,
+   "id": "heocr-modern-capture-1k",
+   "label": "HeOCR modern-measured v1.0",
+   "literature_cer": null,
+   "modern_print_cer": 0.1477213126373237,
+   "old_print_cer": null,
+   "reason": "not run on old print, literature",
+   "unified_cer": null
+  },
+  {
+   "ci95": null,
+   "id": "heocr-old-print-v1-0",
+   "label": "HeOCR old-print v1.0",
+   "literature_cer": 0.0439,
+   "modern_print_cer": null,
+   "old_print_cer": null,
+   "reason": "not run on modern print",
+   "unified_cer": null
+  },
+  {
+   "ci95": null,
+   "id": "heocr-pointed-measured-v1-0",
+   "label": "HeOCR pointed-measured v1.0",
+   "literature_cer": 0.0388,
+   "modern_print_cer": null,
+   "old_print_cer": null,
+   "reason": "not run on old print",
+   "unified_cer": null
+  },
+  {
+   "ci95": null,
+   "id": "kraken-7-2",
+   "label": "Kraken 7.2 (generic recognizer)",
+   "literature_cer": null,
+   "modern_print_cer": 0.7906017435679353,
+   "old_print_cer": null,
+   "reason": "not run on old print, literature",
+   "unified_cer": null
+  },
+  {
+   "ci95": null,
+   "id": "qwen3-vl-2b",
+   "label": "Qwen3-VL-2B-Instruct (MLX 4-bit)",
+   "literature_cer": null,
+   "modern_print_cer": 2.1738890070167978,
+   "old_print_cer": null,
+   "reason": "not run on old print, literature",
+   "unified_cer": null
+  }
+ ],
+ "readers_without_figure": "Listed after the others, alphabetically, and not ranked against them. An empty cell means no published figure on that set for the same input scope; the reason says why there is no unified figure.",
+ "schema": "heocr.unified_unpointed_print.v1.public",
+ "sets": {
+  "A": "P-mod-open v0 (C1), modern print",
+  "B": "P-hist-open v0.1 (C2), old print",
+  "C": "PBY-H v1, stratum U, literature"
+ },
+ "settings_note": "Google's request settings differ between the component sets; see each Google row."
+}

@@ -720,6 +720,102 @@ ALIASES = {"paddle": "paddle-rivok"}
 HOSTED_KEYS = ("Google Document AI OCR", "Google Cloud Vision")
 
 
+# Unified unpointed-print table (eval, 2026-11-29: restricted-eval #2108/#2116/#2146). One figure per reader, as in
+# scorer's file, in its order. No highlight, winner or significance wording anywhere in this table.
+UNIFIED_HEOCR = {"heocr-old-print-v1-1": "HeOCR old-print MEASURED v1.1"}
+UNIFIED_COPY = {
+    "en": {
+        "line": "Character error rate averaged over three unpointed-print test sets (modern, old print, literature); "
+                "lower is better.",
+        "title": "Unpointed print: mean over three test sets",
+        "figure": "CER, mean of three sets",
+    },
+    "he": {
+        "line": "שיעור שגיאות תווים בממוצע על שלושה מערכי מבחן של דפוס לא מנוקד (מודרני, דפוס ישן וספרות); "
+                "נמוך יותר טוב יותר.",
+        "title": "דפוס לא מנוקד: ממוצע על שלושה מערכי מבחן",
+        "figure": "CER, ממוצע של שלושה מערכים",
+    },
+}
+# Hebrew renderings of the file's English strings, keyed by the exact text: a changed note fails the build until
+# its translation is updated.
+UNIFIED_HE = {
+    "95% stratified cluster bootstrap interval": "רווח סמך 95%, ‏bootstrap מרובד לפי אשכולות",
+    "Mean of the page error rates on three held-out sets (modern print, old print, literature), equal weights. "
+    "A summary defined after those results were known.":
+        "ממוצע שיעורי השגיאה לעמוד בשלושה מערכי מבחן מוחזקים בצד (דפוס מודרני, דפוס ישן, ספרות), במשקל שווה. "
+        "זהו סיכום שהוגדר אחרי שהתוצאות האלה כבר היו ידועות.",
+    "Google's request settings differ between the component sets; see each Google row.":
+        "הגדרות הבקשה של Google שונות בין המערכים המרכיבים את המדד; ראו בכל אחת משורות Google.",
+    "Modern print: the model in C1's direct Tesseract lane, off-domain, not the heocr package; its text exposure to "
+    "C1's reference lines is unknown. Old print and literature: the heocr package route.":
+        "דפוס מודרני: המודל במסלול Tesseract הישיר של C1, מחוץ לתחום שלו, ולא דרך חבילת heocr; לא ידוע עד כמה נחשף "
+        "לטקסט של שורות הייחוס של C1. דפוס ישן וספרות: במסלול של חבילת heocr.",
+    "Hosted, dated snapshots. Google's request settings differ between the sets: no language hint on modern print "
+    "(REST); a Hebrew language hint on old print and literature (gRPC). On modern print the response names no model "
+    "as recorded.":
+        "שירות מקוון; תוצאות שנלכדו בתאריכים מסוימים. הגדרות הבקשה של Google שונות בין המערכים: בדפוס מודרני בלי "
+        "רמז לשפה (REST); בדפוס ישן ובספרות עם רמז לשפה העברית (gRPC). בדפוס מודרני, לפי הרשום, התשובה אינה מציינת "
+        "שם של מודל.",
+    "Hosted, dated snapshots. The same processor version on all three; request settings differ between the sets (no "
+    "language hint on modern print; neither other record names one). On modern print the response names no model as "
+    "recorded.":
+        "שירות מקוון; תוצאות שנלכדו בתאריכים מסוימים. אותה גרסת מעבד בכל שלושת המערכים; הגדרות הבקשה שונות בין "
+        "המערכים (בדפוס מודרני בלי רמז לשפה; גם שני הרישומים האחרים אינם מציינים רמז כזה). בדפוס מודרני, לפי הרשום, "
+        "התשובה אינה מציינת שם של מודל.",
+}
+
+
+def unified_text(lang, text, tag="p", css="note"):
+    """The file's string verbatim; on the Hebrew page, its translation with the English beside it."""
+    original = f'<bdi lang="en" dir="ltr">{e(text)}</bdi>'
+    if lang == "he":
+        original = f'{e(UNIFIED_HE[text])}<br>{original}'
+    return f'<{tag} class="{css}">{original}</{tag}>'
+
+
+def unified_name(row):
+    """The reader's name as the other tables on this page write it. Only one HeOCR version belongs in this table."""
+    if row["id"].startswith("heocr-"):
+        return UNIFIED_HEOCR.get(row["id"])
+    return CANON.get(ALIASES.get(row["id"], row["id"]), row["label"])
+
+
+def unified_table(t, unified):
+    if unified is None:
+        return ""
+    lang = t["lang"]
+    copy = UNIFIED_COPY[lang]
+    interval = unified["interval"]
+    heading = (f'{e(UNIFIED_HE[interval])}<br><bdi lang="en" dir="ltr">{e(interval)}</bdi>' if lang == "he"
+               else e(interval))
+    body = []
+    for row in unified["readers"]:
+        name = unified_name(row)
+        if name is None:
+            continue
+        value, ci = row["unified_cer"], row["ci95"]
+        figure = "—" if value is None else f'<strong class="benchmark-score">{percentage(Fraction(value))}</strong>'
+        bounds = "—" if ci is None else numbers("–".join(
+            f"{Decimal(bound) * 100:.2f}%" for bound in ci))
+        body.append(f'<tr><th scope="row"><bdi>{e(name)}</bdi>{reader_access.badge(name, lang)}</th>'
+                    f'<td class="num">{figure}</td><td class="num">{bounds}</td></tr>')
+        if "note" in row:
+            body.append('<tr class="benchmark-row-note"><td colspan="3">'
+                        + unified_text(lang, row["note"], "div") + "</td></tr>")
+    return (
+        '<section id="unified" class="wrap domain">'
+        f'<p class="benchmark-summary-line">{e(copy["line"])}</p>'
+        '<div class="tablewrap benchmark-table benchmark-summary benchmark-unified">'
+        f'<table><caption class="benchmark-sr-only">{e(copy["title"])}</caption>'
+        f'<thead><tr><th scope="col">{e(t["reader"])}</th><th scope="col">{e(copy["figure"])}</th>'
+        f'<th scope="col">{heading}</th></tr></thead>'
+        f'<tbody>{"".join(body)}</tbody></table></div>'
+        + unified_text(lang, unified["note"]) + unified_text(lang, unified["settings_note"])
+        + "</section>\n"
+    )
+
+
 def summary_sets(data, historical, pbyh, pointed):
     """Per set: its shown rows as (canonical name, exact CER), and its best HeOCR model as (name, CER)."""
     sets = {}
@@ -833,7 +929,7 @@ def summary_table(t, sets):
 
 
 def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=None, hosted=None, pointed=None,
-         pbyh_v0=None):
+         pbyh_v0=None, unified=None):
     t = T[lang]
     toc = []
     open_panels = []
@@ -862,6 +958,7 @@ def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=No
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p><p>{e(t["reading"])} {link("methodology.html", t["method"])}</p>{preview_note}'
                         + reader_access.legend(lang)),
         shell.toc(lang, toc),
+        unified_table(t, unified),
         summary_table(t, summary_sets(data, historical, pbyh, pointed)),
         f'<section id="open" class="wrap domain"><h2 class="benchmark-sr-only">{e(t["open"])}</h2>',
         "".join(open_panels),
@@ -879,11 +976,11 @@ def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=No
 
 
 def write_pages(output_dir, data, public_pages, *, check, historical=None, api_rows=(), pbyh=None, hosted=None,
-                strict=False, pointed=None, pbyh_v0=None):
+                strict=False, pointed=None, pbyh_v0=None, unified=None):
     stale = []
     for lang in shell.LANGS:
         benchmark = page(lang, data, public_pages, historical=historical, api_rows=api_rows, pbyh=pbyh, hosted=hosted,
-                         pointed=pointed, pbyh_v0=pbyh_v0)
+                         pointed=pointed, pbyh_v0=pbyh_v0, unified=unified)
         if strict:
             reader_access.check_classified(benchmark)
         for key, output in (("bench", benchmark), ("methodology", build_methodology.page(lang))):
