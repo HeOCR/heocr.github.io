@@ -248,6 +248,12 @@ class ReleaseBuilderTest(unittest.TestCase):
                 self.assertNotIn(absent, summary)
             rows = re.findall(r"<tr[^>]*><th scope=\"row\">.*?</tr>", summary)
             self.assertIn("HeOCR", rows[0])
+            # The modern set's Paddle lane is the same CPU reader as the other sets' Rivok PaddleOCR: one row.
+            paddle = [row for row in rows if "PaddleOCR" in row]
+            self.assertEqual(len(paddle), 1)
+            self.assertIn("Rivok PaddleOCR", paddle[0])
+            modern = next(r for r in data["open"]["views"]["filtered"]["pooled"]["readers"] if r["reader_id"] == "paddle")
+            self.assertIn(f'<bdi dir="ltr">{float(Fraction(modern["edits"], modern["chars"])) * 100:.2f}%</bdi>', paddle[0])
             google = next(row for row in rows if "Google Cloud Vision" in row)
             self.assertIn("—<sup>*</sup>", google)
             # Every number is one the per-set tables show.
