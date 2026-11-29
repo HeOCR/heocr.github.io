@@ -140,14 +140,17 @@ class ReleaseBuilderTest(unittest.TestCase):
             rows = re.findall(r'<tr(?: class="ours")?><th scope="row">.*?</tr>', table)
             gemini = next(row for row in rows if "flagged diagnostic" in row)
             self.assertNotIn("benchmark-best", gemini)
-            # A column mark is only ever on its lowest shown figure; the flagged row's lower figure leaves it unmarked.
+            # A column mark sits on the lowest non-flagged figure; the flagged row neither takes nor withholds it.
             values = [[float(v) for v in re.findall(r'<strong class="benchmark-score">(?:<span[^>]*>)?<bdi dir="ltr">([\d.]+)%', row)]
                       for row in rows]
             for column in range(3):
-                lowest = min(v[column] for v in values)
+                lowest = min(v[column] for v, row in zip(values, rows) if "flagged diagnostic" not in row)
                 marked = [v[column] for v, row in zip(values, rows)
                           if 'class="benchmark-best"' in re.findall(r'<td class="num">.*?</td>', row)[column]]
-                self.assertTrue(all(value == lowest for value in marked), column)
+                self.assertEqual(marked, [lowest] * len(marked), column)
+                self.assertTrue(marked, column)
+            # One name for Gemini across the page.
+            self.assertEqual(set(re.findall(r"<bdi>(Gemini[^<]*)</bdi>", output)), {builder.GEMINI_NAME})
             for key in ("claude-haiku-5-5", "gemini-3-8-flash", "google-vision", "google-docai", "paddle"):
                 note = notes["rows"][key]["note"]
                 self.assertIn(builder.e(note), table)
@@ -344,6 +347,7 @@ class ReleaseBuilderTest(unittest.TestCase):
                 self.assertNotIn(absent, table)
             rows = re.findall(r'<tr><th scope="row">.*?</tr>(?:<tr class="benchmark-row-note">.*?</tr>)?', table)
             self.assertEqual(len(rows), len(unified["readers"]))
+            self.assertNotIn("old-print MEASURED", output)
             heocr = [row for row in rows if "<bdi>HeOCR " in row]
             self.assertEqual(len(heocr), 5)
             self.assertEqual([row for row in heocr if "—" not in row.split("</tr>")[0]], [rows[0]])

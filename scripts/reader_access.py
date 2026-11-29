@@ -46,10 +46,12 @@ SWATCH = {"en": ("Best", "Best open"), "he": ("הטוב ביותר", "הטוב �
 # Where a column's marks must not read as a ranking claim (benchmarks page, lead 2026-11-29).
 NEUTRAL = {
     "en": {"swatch": ("Lowest in column", "Lowest open"),
-           "best": "the lowest error in the column (or the highest mark recall). A mark is not a ranking claim.",
+           "best": "the lowest error in the column (or the highest mark recall), not counting flagged diagnostics. "
+                   "A mark is not a ranking claim.",
            "best_open": "the lowest error among open readers, where it is not also the column's lowest."},
     "he": {"swatch": ("הנמוך בעמודה", "הנמוך בין הפתוחים"),
-           "best": "שיעור השגיאות הנמוך ביותר בעמודה (או זיהוי הניקוד הגבוה ביותר). הסימון אינו טענת דירוג.",
+           "best": "שיעור השגיאות הנמוך ביותר בעמודה (או זיהוי הניקוד הגבוה ביותר), בלי לספור שורות אבחון "
+                   "מסומנות. הסימון אינו טענת דירוג.",
            "best_open": "שיעור השגיאות הנמוך ביותר בין המנועים הפתוחים, כשהוא אינו גם הנמוך בעמודה."},
 }
 
