@@ -494,7 +494,7 @@ pre code { background: none; padding: 0; white-space: pre; }
   font-weight: 700;
 }
 .benchmark-pills { display: flex; flex-wrap: wrap; gap: 4px; }
-.benchmark-options-note { flex: 1 1 18em; min-width: 0; color: var(--muted); font-size: 1em; line-height: 1.4; }
+.benchmark-options-note { color: var(--muted); font-size: 1em; line-height: 1.4; }
 .benchmark-pills label { position: relative; display: inline-flex; }
 .benchmark-pills input {
   position: absolute;
@@ -543,7 +543,7 @@ pre code { background: none; padding: 0; white-space: pre; }
   padding: 2px 9px;
 }
 /* Visually hidden labels are absolutely positioned: the scroll box must contain them, or a wide table scrolls the page. */
-.benchmark-table { position: relative; }
+.benchmark-table .tablewrap { position: relative; }
 .benchmark-table :is(th, td) { padding: 8px 12px; }
 .benchmark-table thead th {
   min-width: 0;
@@ -675,11 +675,21 @@ pre code { background: none; padding: 0; white-space: pre; }
 
 /* ---------- Combined results table (benchmarks) ---------- */
 .benchmark-summary-line { margin-block: 0 8px; color: var(--muted); }
-.benchmark-table .benchmark-row-note > td { text-align: start; white-space: normal; }
-.benchmark-table .benchmark-row-note .note { margin: 0; text-align: start; }
-.benchmark-table-notes { padding-inline-start: 1.4rem; }
 .benchmark-summary thead th a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.benchmark-summary .num sup { color: var(--muted); }
+/* Collapsed notes: one quiet line until opened. */
+.benchmark-notes { margin-block: 2px 8px; }
+.benchmark-notes > summary { cursor: pointer; width: fit-content; padding-block: 5px; font-size: var(--fs-small); color: var(--accent); }
+.benchmark-notes-body { padding-block: 6px 2px; padding-inline: 12px; border-inline-start: 2px solid var(--line-strong); max-width: 76ch; }
+.benchmark-notes-body > :is(p, div):last-child { margin-block-end: 0; }
+.benchmark-notes-body :is(ol, ul) { margin: 0 0 6px; padding-inline-start: 1.5rem; }
+.benchmark-notes-body li { margin-block-end: 4px; scroll-margin-block: 24px; }
+.benchmark-notes li:target { background: var(--accent-soft); }
+.benchmark-note-mark { margin-inline-start: 1px; font-size: 0.68rem; line-height: 0; }
+.benchmark-note-mark a { padding: 2px 3px; }
+.benchmark-info > summary { list-style: none; cursor: pointer; display: inline-grid; place-items: center; min-width: 28px; min-height: 28px; color: var(--accent); font-size: 1.05rem; }
+.benchmark-info > summary::-webkit-details-marker { display: none; }
+.benchmark-info[open] { flex-basis: 100%; }
+.benchmark-info .benchmark-options-note { display: block; max-width: 76ch; }
 .benchmark-summary table { table-layout: fixed; }
 .benchmark-summary th:first-child { width: 26%; }
 .benchmark-summary :is(th, td) { white-space: normal; }

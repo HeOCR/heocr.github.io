@@ -72,6 +72,7 @@ T = {
         "published": "The public dataset includes {public} of the {registered} scored pages. The figures use the registered scope.",
         "numbers": "Numbers missed",
         "summary_title": "Combined results by test set",
+        "table_notes": "Table notes ({count})", "set_notes": "Notes",
         "summary_line": "Character error rate per test set; lower is better. Full detail in the tables below.",
         "summary_heocr": "HeOCR (model named in each cell)",
         "modern_intro": "Official gazettes, legal notices and other public documents in modern unpointed Hebrew.",
@@ -186,6 +187,7 @@ T = {
         "published": "מערך הנתונים הציבורי כולל {public} מתוך {registered} העמודים שהוערכו. התוצאות מחושבות לפי הקבוצה הרשומה.",
         "numbers": "מספרים שלא זוהו",
         "summary_title": "תוצאות מאוחדות לפי מערך מבחן",
+        "table_notes": "הערות לטבלה ({count})", "set_notes": "הערות",
         "summary_line": "שיעור שגיאות תווים לכל מערך מבחן; נמוך יותר טוב יותר. פירוט מלא בטבלאות שלמטה.",
         "summary_heocr": "HeOCR (המודל ששמו מופיע בכל תא)",
         "modern_intro": "רשומות, הודעות משפטיות ומסמכים ציבוריים נוספים בדפוס עברי מודרני ללא ניקוד.",
@@ -315,7 +317,41 @@ def registered(rows, table, key="id"):
     return found[0]
 
 
-def result_table(t, table_id, caption, columns, rows, *, highlight=True):
+# Notes stay out of the reading flow (owner, 2026-11-29): each is collapsed, and every one still renders wherever
+# its row appears (eval). A row with a note carries a small number that links into its table's notes.
+def notes_details(summary, content, kind):
+    return (f'<details class="benchmark-notes benchmark-notes-{kind}"><summary>{e(summary)}</summary>'
+            f'<div class="benchmark-notes-body">{content}</div></details>')
+
+
+def note_mark(table_id, number, text):
+    """The number beside a row. ``text`` is the note in the page's language, shown on hover."""
+    ref = f"{table_id}-note-{number}"
+    return (f'<sup class="benchmark-note-mark"><a href="#{ref}" title="{e(text)}" '
+            f'aria-describedby="{ref}">{number}</a></sup>')
+
+
+def table_notes(t, table_id, row_notes, general=()):
+    """``row_notes``: rendered content per marked row, in mark order. ``general``: notes on the whole table."""
+    count = len(row_notes) + len(general)
+    if not count:
+        return ""
+    numbered = "".join(f'<li id="{table_id}-note-{number}" class="note">{content}</li>'
+                       for number, content in enumerate(row_notes, 1))
+    plain = "".join(f'<li class="note">{content}</li>' for content in general)
+    content = (f"<ol>{numbered}</ol>" if numbered else "") + (f"<ul>{plain}</ul>" if plain else "")
+    return notes_details(t["table_notes"].format(count=count), content, "table")
+
+
+def set_notes(t, content):
+    return notes_details(t["set_notes"], content, "set")
+
+
+def note_paragraphs(notes):
+    return "".join(f'<p class="note">{e(note)}</p>' for note in notes)
+
+
+def result_table(t, table_id, caption, columns, rows, *, highlight=True, general_notes=()):
     # Use exact ratios so display rounding cannot change the order or winners.
     def order(row):
         value = row["cells"][0][0]
@@ -348,12 +384,17 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True):
             f'<span class="benchmark-tooltip">{definition}</span></details>{primary}</th>'
         )
     body = []
+    row_notes = []
     for row in sorted(rows, key=order):
         ours = row.get("ours", False)
         marker = row.get("note")
         label = f'<bdi>{e(row["name"])}</bdi>'
         if row.get("model_url"):
             label = f'<a href="{e(row["model_url"])}">{label}</a>'
+        if row.get("detail"):
+            text = page_text(t["lang"], row["detail"], C1_HE)
+            row_notes.append(f'<bdi>{e(row["name"])}</bdi>: {e(text)}')
+            label += note_mark(table_id, len(row_notes), text)
         label += reader_access.badge(row["name"], t["lang"])
         is_open = reader_access.classify(row["name"]) == "open"
         if marker:
@@ -378,14 +419,12 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True):
             cells.append(f'<td class="num"><strong class="benchmark-score">{score}</strong>{small}</td>')
         row_class = ' class="ours"' if ours else ""
         body.append(f'<tr{row_class}><th scope="row">{label}</th>{"".join(cells)}</tr>')
-        if row.get("detail"):
-            body.append(f'<tr class="benchmark-row-note"><td colspan="{len(columns) + 1}">'
-                        + translated_text(t["lang"], row["detail"], C1_HE, "div") + "</td></tr>")
     return (
-        f'<div id="{table_id}" class="tablewrap benchmark-table{" benchmark-table-wide" if len(columns) > 3 else ""}">'
-        f'<table><caption class="benchmark-sr-only">{e(caption)}</caption>'
+        f'<div id="{table_id}" class="benchmark-table{" benchmark-table-wide" if len(columns) > 3 else ""}">'
+        f'<div class="tablewrap"><table><caption class="benchmark-sr-only">{e(caption)}</caption>'
         f'<thead><tr><th scope="col">{e(t["reader"])}</th>{"".join(headers)}</tr></thead>'
-        f'<tbody>{"".join(body)}</tbody></table></div>\n'
+        f'<tbody>{"".join(body)}</tbody></table></div>'
+        f'{table_notes(t, table_id, row_notes, general_notes)}</div>\n'
     )
 
 
@@ -426,12 +465,15 @@ def radio_group(panel_id, dimension, legend, options, note=""):
             f'<label><input type="radio" name="{panel_id}-{dimension}" '
             f'data-score-{dimension} value="{key}"{checked}><span>{e(label)}</span></label>'
         )
-    note = f'<span class="benchmark-options-note">{e(note)}</span>' if note else ""
+    # The explanation opens from a small toggle beside the pills; its accessible name is the group's own label.
+    note = (f'<details class="benchmark-info"><summary aria-label="{e(legend)}" title="{e(legend)}">'
+            f'<span aria-hidden="true">ⓘ</span></summary><span class="benchmark-options-note">{e(note)}</span>'
+            '</details>') if note else ""
     return (f'<fieldset class="benchmark-options"><legend>{e(legend)}</legend>'
             f'<div class="benchmark-pills">{"".join(items)}</div>{note}</fieldset>')
 
 
-def score_panel(t, panel_id, views, captures, tables, *, view_label, alternatives):
+def score_panel(t, panel_id, views, captures, tables, *, view_label, alternatives, notes_out=None):
     """Render the default and native disclosures from the same score tables."""
     first_view = views[0][0]
     first_capture = captures[0][0]
@@ -443,14 +485,16 @@ def score_panel(t, panel_id, views, captures, tables, *, view_label, alternative
     for capture, _, note in captures:
         if note:
             hidden = "" if capture == first_capture else " hidden"
-            notes.append(f'<p class="note benchmark-capture-note" data-score-capture-note="{capture}"{hidden}>{e(note)}</p>')
+            notes.append(f'<p class="note benchmark-capture-note" data-score-owner="{panel_id}" '
+                         f'data-score-capture-note="{capture}"{hidden}>{e(note)}</p>')
     fallback = []
     for view, title, note in views:
         # A note that only repeats its own pill's label is left out (site review 2, FIX-04): the pill
         # already says it, and the table's caption names it for screen readers.
         if note and note != title:
             hidden = "" if view == first_view else " hidden"
-            notes.append(f'<p class="note benchmark-view-note" data-score-note="{view}"{hidden}>{e(note)}</p>')
+            notes.append(f'<p class="note benchmark-view-note" data-score-owner="{panel_id}" '
+                         f'data-score-note="{view}"{hidden}>{e(note)}</p>')
         options = []
         for capture, capture_label, capture_note in captures:
             if (view, capture) == (first_view, first_capture):
@@ -466,6 +510,9 @@ def score_panel(t, panel_id, views, captures, tables, *, view_label, alternative
         elif options:
             explanation = f'<p class="note">{e(note)}</p>' if note else ""
             fallback.append(explanation + "".join(options))
+    if notes_out is not None:
+        notes_out.extend(notes)
+        notes = []
     return "".join([
         f'<div class="benchmark-selector" data-score-panel="{panel_id}">',
         f'<div class="benchmark-controls" data-score-controls hidden>{"".join(controls)}</div>',
@@ -572,14 +619,13 @@ def open_results(t, data, public_pages, api_rows, hosted=None, row_notes=None):
     out = [
         f'<article class="benchmark-result" id="p-mod-open"><h3><bdi>{e(t["open_result"])}</bdi></h3>',
         benchmark_metadata(t, counts, links),
-        f'<p class="benchmark-intro">{e(intro)}</p>',
-        f'<p class="note">{e(t["primary_cer"])}</p>',
     ]
+    about = [f'<p class="benchmark-intro">{e(intro)}</p>', note_paragraphs([t["primary_cer"]])]
     if public_pages is None:
-        out.append(f'<p class="note">{e(t["scope_pending"])}</p>')
+        about.append(note_paragraphs([t["scope_pending"]]))
     elif public_pages != data["pages"]:
         note = t["published"].format(public=public_pages, registered=data["pages"])
-        out.append(f'<p class="note">{e(note)}</p>')
+        about.append(note_paragraphs([note]))
 
     views = {view: {**groups, "phone": pool_phone_captures(groups)}
              for view, groups in data["views"].items()}
@@ -593,21 +639,20 @@ def open_results(t, data, public_pages, api_rows, hosted=None, row_notes=None):
             captures.append((key, f"{label} ({count})", capture_notes[key]))
     # No verdict boxes on this page (owner, 2026-11-28): the tables and their highlights speak for themselves.
     notes = (row_notes or {}).get("rows", {})
+    general = [e(page_text(t["lang"], note, C1_HE)) for note in (row_notes or {}).get("table", ())]
     columns = ("cer", "wer", "numbers")
     panel_id = "p-mod-open"
     tables = {
         (view, capture): result_table(t, f"{panel_id}-{view}-{capture}", f"{label} · {title}", columns,
-                                      modern_rows(t, views[view][capture], notes))
+                                      modern_rows(t, views[view][capture], notes), general_notes=general)
         for view, label, _ in t["modern_views"]
         for capture, title, _ in captures
     }
+    moved = []
     out.append(score_panel(t, panel_id, t["modern_views"], captures, tables,
-                           view_label=t["evaluation_view"], alternatives=t["alternatives"]))
-    out.append(f'<p class="note">{e(t["c1_reference_note"])}</p>')
-    out.append(f'<p class="note">{e(t["modern_notes"])}</p>')
-    if row_notes:
-        items = "".join(translated_text(t["lang"], note, C1_HE, "li", "note") for note in row_notes["table"])
-        out.append(f'<ul class="benchmark-table-notes">{items}</ul>')
+                           view_label=t["evaluation_view"], alternatives=t["alternatives"], notes_out=moved))
+    out.append(set_notes(t, "".join(about + moved)
+                         + note_paragraphs([t["c1_reference_note"], t["modern_notes"]])))
     if api_rows:
         out.append(modern_api_results(t, api_rows, hosted))
     out.append("</article>\n")
@@ -633,17 +678,16 @@ def historical_results(t, data):
                          "note": note, "cells": text_score_cells(row[view])})
         tables[view, "pooled"] = result_table(t, f"{panel_id}-{view}-pooled", label, columns, rows)
 
+    moved = []
     return "".join([
         f'<article class="benchmark-result" id="p-hist-open"><h3><bdi>{e(data["dataset"])}</bdi></h3>',
         benchmark_metadata(t, [("page_count", data["leaves"]), ("region_count", data["regions"]),
                                ("reference_count", data["reference_lines"])]),
-        f'<p class="benchmark-intro">{e(t["historical_intro"])}</p>',
-        f'<p class="note">{e(t["primary_cer"])}</p>',
         score_panel(t, panel_id, views, (("pooled", "", ""),), tables, view_label=t["evaluation_view"],
-                    alternatives=views[1][1]),
-        f'<p class="note benchmark-footnote">{e(t["historical_numbers_note"])}</p>',
-        f'<p class="note">{e(t["cloud_note"])}</p>',
-        f'<p class="note">{e(t["historical_caveat"])}</p>',
+                    alternatives=views[1][1], notes_out=moved),
+        set_notes(t, f'<p class="benchmark-intro">{e(t["historical_intro"])}</p>'
+                  + note_paragraphs([t["primary_cer"]]) + "".join(moved)
+                  + note_paragraphs([t["historical_numbers_note"], t["cloud_note"], t["historical_caveat"]])),
         "</article>\n",
     ])
 
@@ -676,11 +720,11 @@ def pbyh_v1_results(t, data):
         benchmark_metadata(t, [("page_count", data["pages"]), ("work_count", data["works"]),
                                ("book_count", data["books"]),
                                ("scored_lines", data["lines"] - data["masked_lines"])]),
-        f'<p class="benchmark-intro">{e(t["pbyh_v1_intro"])}</p>',
-        f'<p class="note">{e(t["primary_cer"])}</p>',
         table,
-        "".join(f'<p class="note">{e(note)}</p>' for note in notes),
-        f'<div class="note benchmark-footnotes"><p><strong>{e(t["pbyh_v1_notes_title"])}</strong></p><ol>{footnotes}</ol></div>',
+        set_notes(t, f'<p class="benchmark-intro">{e(t["pbyh_v1_intro"])}</p>'
+                  + note_paragraphs([t["primary_cer"], *notes])
+                  + f'<div class="note benchmark-footnotes"><p><strong>{e(t["pbyh_v1_notes_title"])}</strong></p>'
+                    f'<ol>{footnotes}</ol></div>'),
         "</article>\n",
     ])
 
@@ -706,10 +750,9 @@ def pbyh_results(t, data):
         f'<article class="benchmark-result" id="pby-h-v0"><h3><bdi>{e(t["pbyh_title"])}</bdi></h3>',
         benchmark_metadata(t, [("page_count", data["pages"]), ("work_count", data["works"]),
                                ("scored_lines", data["scored_lines"])]),
-        f'<p class="benchmark-intro">{e(t["pbyh_intro"])}</p>',
-        f'<p class="note">{e(t["primary_cer"])}</p>',
         table,
-        "".join(f'<p class="note">{e(note)}</p>' for note in notes),
+        set_notes(t, f'<p class="benchmark-intro">{e(t["pbyh_intro"])}</p>'
+                  + note_paragraphs([t["primary_cer"], *notes])),
         "</article>\n",
     ])
 
@@ -735,10 +778,9 @@ def pointed_results(t, data):
         f'<article class="benchmark-result" id="pby-h-pointed"><h3><bdi>{e(t["pointed_title"])}</bdi></h3>',
         benchmark_metadata(t, [("page_count", data["pages"]), ("work_count", data["works"]),
                                ("scored_lines", data["lines"] - data["masked_lines"])]),
-        f'<p class="benchmark-intro">{e(t["pointed_intro"])}</p>',
-        f'<p class="note">{e(t["pointed_primary"])}</p>',
         table,
-        "".join(f'<p class="note">{e(note)}</p>' for note in notes),
+        set_notes(t, f'<p class="benchmark-intro">{e(t["pointed_intro"])}</p>'
+                  + note_paragraphs([t["pointed_primary"], *notes])),
         "</article>\n",
     ])
 
@@ -819,17 +861,10 @@ UNIFIED_HE = {
 }
 
 
-def translated_text(lang, text, hebrew, tag="p", css="note"):
-    """A data file's string verbatim; on the Hebrew page, its translation with the English beside it."""
-    original = f'<bdi lang="en" dir="ltr">{e(text)}</bdi>'
-    if lang == "he":
-        original = f'{e(hebrew[text])}<br>{original}'
-    attr = f' class="{css}"' if css else ""
-    return f'<{tag}{attr}>{original}</{tag}>'
-
-
-def unified_text(lang, text, tag="p", css="note"):
-    return translated_text(lang, text, UNIFIED_HE, tag, css)
+def page_text(lang, text, hebrew):
+    """A pinned English string in the page's language (owner, 2026-11-29: one language per page). The Hebrew page
+    shows the approved translation. A string without one fails the build."""
+    return hebrew[text] if lang == "he" else text
 
 
 # Hebrew renderings of the C1 row and table notes, keyed by the exact English text.
@@ -877,30 +912,33 @@ def unified_table(t, unified):
     lang = t["lang"]
     copy = UNIFIED_COPY[lang]
     interval = unified["interval"]
-    heading = (f'{e(UNIFIED_HE[interval])}<br><bdi lang="en" dir="ltr">{e(interval)}</bdi>' if lang == "he"
-               else e(interval))
+    heading = e(page_text(lang, interval, UNIFIED_HE))
     body = []
+    row_notes = []
     for row in unified["readers"]:
         name = unified_name(row)
         value, ci = row["unified_cer"], row["ci95"]
         figure = "—" if value is None else f'<strong class="benchmark-score">{percentage(Fraction(value))}</strong>'
         bounds = "—" if ci is None else numbers("–".join(
             f"{Decimal(bound) * 100:.2f}%" for bound in ci))
-        body.append(f'<tr><th scope="row"><bdi>{e(name)}</bdi>{reader_access.badge(name, lang)}</th>'
-                    f'<td class="num">{figure}</td><td class="num">{bounds}</td></tr>')
+        mark = ""
         text = row["reason"] if value is None else row.get("note")
         if text is not None:
-            body.append('<tr class="benchmark-row-note"><td colspan="3">'
-                        + unified_text(lang, text, "div") + "</td></tr>")
+            text = page_text(lang, text, UNIFIED_HE)
+            row_notes.append(f'<bdi>{e(name)}</bdi>: {e(text)}')
+            mark = note_mark("unified", len(row_notes), text)
+        body.append(f'<tr><th scope="row"><bdi>{e(name)}</bdi>{mark}{reader_access.badge(name, lang)}</th>'
+                    f'<td class="num">{figure}</td><td class="num">{bounds}</td></tr>')
     # Owner (2026-11-29): the combined table stays the page's top table; this summary sits below it, collapsed.
     inner = (
         f'<p class="benchmark-summary-line">{e(copy["line"])}</p>'
-        '<div class="tablewrap benchmark-table benchmark-summary benchmark-unified">'
-        f'<table><caption class="benchmark-sr-only">{e(copy["title"])}</caption>'
+        '<div class="benchmark-table benchmark-summary benchmark-unified">'
+        f'<div class="tablewrap"><table><caption class="benchmark-sr-only">{e(copy["title"])}</caption>'
         f'<thead><tr><th scope="col">{e(t["reader"])}</th><th scope="col">{e(copy["figure"])}</th>'
         f'<th scope="col">{heading}</th></tr></thead>'
-        f'<tbody>{"".join(body)}</tbody></table></div>'
-        + unified_text(lang, unified["note"]) + unified_text(lang, unified["settings_note"])
+        f'<tbody>{"".join(body)}</tbody></table></div>{table_notes(t, "unified", row_notes)}</div>'
+        + set_notes(t, note_paragraphs(page_text(lang, unified[key], UNIFIED_HE)
+                                       for key in ("note", "settings_note")))
     )
     return ('<section id="unified" class="wrap domain">' + disclosure(copy["title"], inner) + "</section>\n")
 
@@ -964,16 +1002,6 @@ def summary_sets(data, historical, pbyh, pointed, row_notes=None):
     return sets
 
 
-def row_footnotes(lang, footnotes):
-    """The C1 row notes of the combined table's rows, numbered as marked in its modern-print column."""
-    if not footnotes:
-        return ""
-    items = "".join(
-        f'<li class="note"><bdi>P-mod-open v0 · {e(name)}</bdi>: ' + translated_text(lang, note, C1_HE, "span", "")
-        + "</li>" for name, note in footnotes)
-    return f'<ol class="benchmark-table-notes">{items}</ol>'
-
-
 def summary_table(t, sets):
     columns = [(key, anchor, label) for key, anchor, label in SUMMARY_SETS if key in sets]
     if len(columns) < 2:
@@ -1011,8 +1039,9 @@ def summary_table(t, sets):
         score = percentage(value)
         mark = ""
         if key == "modern" and name in details:
-            footnotes.append((name, details[name]))
-            mark = f"<sup>{len(footnotes)}</sup>"
+            text = page_text(t["lang"], details[name], C1_HE)
+            footnotes.append(f'<bdi>P-mod-open v0 · {e(name)}</bdi>: {e(text)}')
+            mark = note_mark("summary", len(footnotes), text)
         if key == "modern" and len(sets["modern"]) > 2 and name in sets["modern"][2]:
             pass
         elif value == best[key]:
@@ -1036,11 +1065,10 @@ def summary_table(t, sets):
     return (
         '<section id="summary" class="wrap domain">'
         f'<p class="benchmark-summary-line">{e(t["summary_line"])}</p>'
-        '<div class="tablewrap benchmark-table benchmark-summary">'
-        f'<table><caption class="benchmark-sr-only">{e(t["summary_title"])}</caption>'
+        '<div class="benchmark-table benchmark-summary">'
+        f'<div class="tablewrap"><table><caption class="benchmark-sr-only">{e(t["summary_title"])}</caption>'
         f'<thead><tr><th scope="col">{e(t["reader"])}</th>{heads}</tr></thead>'
-        f'<tbody>{"".join(body)}</tbody></table></div>'
-        + row_footnotes(t["lang"], footnotes) +
+        f'<tbody>{"".join(body)}</tbody></table></div>{table_notes(t, "summary", footnotes)}</div>'
         "</section>\n"
     )
 

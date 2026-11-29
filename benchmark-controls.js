@@ -1,3 +1,11 @@
+/* Notes start collapsed. A link to one opens everything that hides it. */
+function reveal(id) {
+  const target = id && document.getElementById(id);
+  if (!target) return null;
+  for (let box = target.closest("details"); box; box = box.parentElement.closest("details")) box.open = true;
+  return target;
+}
+
 /* The HTML carries every view. Enhance the native disclosures into controls
    and keep just the selected score table in each panel. */
 for (const panel of document.querySelectorAll("[data-score-panel]")) {
@@ -6,8 +14,8 @@ for (const panel of document.querySelectorAll("[data-score-panel]")) {
   const active = panel.querySelector("[data-score-active]");
   const fallback = panel.querySelector(":scope > details");
   const status = panel.querySelector("[data-score-status]");
-  const notes = panel.querySelectorAll("[data-score-note]");
-  const captureNotes = panel.querySelectorAll("[data-score-capture-note]");
+  const notes = document.querySelectorAll(`[data-score-owner="${prefix}"][data-score-note]`);
+  const captureNotes = document.querySelectorAll(`[data-score-owner="${prefix}"][data-score-capture-note]`);
   const tables = new Map([...panel.querySelectorAll(".benchmark-table")].map(table => [table.id, table]));
 
   function render() {
@@ -22,7 +30,9 @@ for (const panel of document.querySelectorAll("[data-score-panel]")) {
   }
 
   function followLink() {
-    const fragment = window.location.hash.slice(1)
+    const requested = window.location.hash.slice(1);
+    const note = requested.match(/^(.*)-note-\d+$/);
+    const fragment = (note ? note[1] : requested)
       .replace(/^(p-mod-open-(?:all|filtered)-phone)-[ab]$/, "$1");
     const table = tables.get(fragment) || tables.get(`${fragment}-pooled`);
     if (!table) return;
@@ -33,7 +43,9 @@ for (const panel of document.querySelectorAll("[data-score-panel]")) {
     for (const radio of controls.querySelectorAll("[data-score-view]")) radio.checked = radio.value === view;
     for (const radio of controls.querySelectorAll("[data-score-capture]")) radio.checked = radio.value === capture;
     render();
-    table.scrollIntoView();
+    const target = note && reveal(requested);
+    if (target) target.scrollIntoView({ block: "center" });
+    else table.scrollIntoView();
   }
 
   render();
@@ -43,3 +55,14 @@ for (const panel of document.querySelectorAll("[data-score-panel]")) {
   controls.hidden = false;
   followLink();
 }
+
+document.addEventListener("click", event => {
+  const link = event.target.closest(".benchmark-note-mark a");
+  if (link) reveal(link.getAttribute("href").slice(1));
+});
+const revealHash = () => {
+  const id = window.location.hash.slice(1);
+  if (/-note-\d+$/.test(id)) reveal(id)?.scrollIntoView({ block: "center" });
+};
+window.addEventListener("hashchange", revealHash);
+revealHash();
