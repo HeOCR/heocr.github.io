@@ -1,10 +1,31 @@
 {
  "modern_print": {
-  "aggregate_sha256": "5a17888e103d64640bebe1a6b3d4dc96571c93b02efcf6c4b36b4238fc0b77c3",
+  "aggregate_sha256": "194047140710010a706a9c4496dc1f1b2a1a3086c2a36ba6ec7656c7967c4af9",
   "carriers": 65,
   "category_order": 1,
   "dataset": "P-mod-open v0",
   "decision": {
+   "added_comparisons": {
+    "claude-haiku-5-5": {
+     "label": "added comparator, registered after the candidate's #1916 result was known",
+     "passes": false,
+     "relative_change": 0.6052064078866295,
+     "upper_97_5": 1.3653874648096016
+    },
+    "google-docai": {
+     "label": "added comparator, registered after the candidate's #1916 result was known",
+     "passes": false,
+     "relative_change": -0.170632709908476,
+     "upper_97_5": 0.2326938556479743
+    },
+    "google-vision": {
+     "label": "added comparator, registered after the candidate's #1916 result was known",
+     "passes": false,
+     "relative_change": -0.07574279379157434,
+     "upper_97_5": 0.28318654923939146
+    }
+   },
+   "added_comparisons_note": "The registered verdict and its five comparators are unchanged. With the three added comparators the claim is still not supported. Gemini is outside the test.",
    "clusters": "issue",
    "comparisons": {
     "paddle": {
@@ -43,15 +64,23 @@
   "line_cer": null,
   "metric": "page_cer",
   "pages": 31,
-  "score_scope": "Registered held-out set, 65 inputs. HeOCR row = capture-only 1k (17b957f3), one-shot #1871/#1891, receipt #1916. Comparators from the same paired run; Kraken and Qwen from separately scored appends on the same 65 inputs.",
+  "score_scope": "Registered held-out set, 65 inputs, the original rasters. HeOCR modern row = capture-only 1k (17b957f3), one-shot #1871/#1891, receipt #1916; its predictions and the five local comparators' are reused there byte for byte. Hosted readers and three off-domain HeOCR models: the unified one-shot #2015, same 65 inputs. Kraken and Qwen: separately scored appends on the same 65 inputs.",
   "sources": {
    "kraken_append": "ef76ee94994d3be640333d920a5a685a746099ac9a52ea0e21d89a5ce1521db2",
    "qwen_append": "cd65660bcaef6073688a3b72e77e8a2615b67d5070e8b7e714909c63078251ca",
-   "score_receipt_1916": "5a17888e103d64640bebe1a6b3d4dc96571c93b02efcf6c4b36b4238fc0b77c3"
+   "score_receipt_1916": "5a17888e103d64640bebe1a6b3d4dc96571c93b02efcf6c4b36b4238fc0b77c3",
+   "unified_amendment_1": "461e9522ec354879c48cb04d48a5a07f55da9e5133fc1c5e604d37f2047e030b",
+   "unified_amendment_2": "d8ba074ebe16f4e912b6775bbf9ff6424fd81bf4b0a08968796e278b4d99656a",
+   "unified_amendment_3": "39a7ca744ad3640a5f948a55ce02d21589225b19b6901c6dd98e66699430bc43",
+   "unified_amendment_4": "a561c1b7272cf518101d060f219a3af9d4d58053808948a14f678221758940fb",
+   "unified_amendment_5": "ea11edae01683331db9ec90c348eceae02f6e66bf853113ef2e2f74a47644997",
+   "unified_one_shot_2015_result": "194047140710010a706a9c4496dc1f1b2a1a3086c2a36ba6ec7656c7967c4af9",
+   "unified_one_shot_2015_score_receipt": "e382e9131d86c8a54492735c6dad20c2df76cd72d5f159b94a664f671e5c3d1f",
+   "unified_registration": "3de3d6ce5d1bb1a95cd3e4af8bb60b5ca135bcef00477316519cdd493eefe004"
   },
   "view_labels": {
    "all": "All reference positions",
-   "filtered": "Common independently verified positions without known project training overlap"
+   "filtered": "The registered filtered view: the same reference positions for every reader"
   },
   "views": {
    "all": {
@@ -145,6 +174,83 @@
        "wer": 7.367826904985889,
        "word_edits": 7832,
        "words": 1063
+      },
+      {
+       "cer": 0.24813153961136025,
+       "chars": 5352,
+       "edits": 1328,
+       "missed_numbers": 5,
+       "reader": "claude-haiku-5-5",
+       "ref_numbers": 50,
+       "wer": 0.5249294449670743,
+       "word_edits": 558,
+       "words": 1063
+      },
+      {
+       "cer": 0.4054559043348281,
+       "chars": 5352,
+       "edits": 2170,
+       "missed_numbers": 0,
+       "reader": "gemini-3-8-flash",
+       "ref_numbers": 50,
+       "wer": 0.6660395108184384,
+       "word_edits": 708,
+       "words": 1063
+      },
+      {
+       "cer": 0.3813527653213752,
+       "chars": 5352,
+       "edits": 2041,
+       "missed_numbers": 4,
+       "reader": "google-vision",
+       "ref_numbers": 50,
+       "wer": 0.5465663217309501,
+       "word_edits": 581,
+       "words": 1063
+      },
+      {
+       "cer": 0.3772421524663677,
+       "chars": 5352,
+       "edits": 2019,
+       "missed_numbers": 6,
+       "reader": "google-docai",
+       "ref_numbers": 50,
+       "wer": 0.5305738476011289,
+       "word_edits": 564,
+       "words": 1063
+      },
+      {
+       "cer": 0.41292974588938713,
+       "chars": 5352,
+       "edits": 2210,
+       "missed_numbers": 15,
+       "reader": "heocr-literature-measured-v1-0",
+       "ref_numbers": 50,
+       "wer": 0.6274694261523989,
+       "word_edits": 667,
+       "words": 1063
+      },
+      {
+       "cer": 0.4189088191330344,
+       "chars": 5352,
+       "edits": 2242,
+       "missed_numbers": 21,
+       "reader": "heocr-pointed-measured-v1-0",
+       "ref_numbers": 50,
+       "wer": 0.638758231420508,
+       "word_edits": 679,
+       "words": 1063
+      },
+      {
+       "cer": 0.45665171898355755,
+       "chars": 5352,
+       "edits": 2444,
+       "missed_numbers": 14,
+       "reader": "heocr-old-print-v1-1",
+       "ref_numbers": 50,
+       "wer": 0.6453433678269049,
+       "word_edits": 686,
+       "words": 1063
       }
      ]
     },
@@ -237,6 +343,83 @@
        "ref_numbers": 355,
        "wer": 2.5311620426216326,
        "word_edits": 6295,
+       "words": 2487
+      },
+      {
+       "cer": 0.22429103408765397,
+       "chars": 13964,
+       "edits": 3132,
+       "missed_numbers": 45,
+       "reader": "claude-haiku-5-5",
+       "ref_numbers": 355,
+       "wer": 0.2621632488942501,
+       "word_edits": 652,
+       "words": 2487
+      },
+      {
+       "cer": 0.2851618447436265,
+       "chars": 13964,
+       "edits": 3982,
+       "missed_numbers": 4,
+       "reader": "gemini-3-8-flash",
+       "ref_numbers": 355,
+       "wer": 0.30759951749095293,
+       "word_edits": 765,
+       "words": 2487
+      },
+      {
+       "cer": 0.3029217989114867,
+       "chars": 13964,
+       "edits": 4230,
+       "missed_numbers": 14,
+       "reader": "google-vision",
+       "ref_numbers": 355,
+       "wer": 0.3892239646160032,
+       "word_edits": 968,
+       "words": 2487
+      },
+      {
+       "cer": 0.3047121168719565,
+       "chars": 13964,
+       "edits": 4255,
+       "missed_numbers": 11,
+       "reader": "google-docai",
+       "ref_numbers": 355,
+       "wer": 0.4028950542822678,
+       "word_edits": 1002,
+       "words": 2487
+      },
+      {
+       "cer": 0.14172156975078773,
+       "chars": 13964,
+       "edits": 1979,
+       "missed_numbers": 92,
+       "reader": "heocr-literature-measured-v1-0",
+       "ref_numbers": 355,
+       "wer": 0.2320064334539606,
+       "word_edits": 577,
+       "words": 2487
+      },
+      {
+       "cer": 0.13814093382984818,
+       "chars": 13964,
+       "edits": 1929,
+       "missed_numbers": 64,
+       "reader": "heocr-pointed-measured-v1-0",
+       "ref_numbers": 355,
+       "wer": 0.2376357056694813,
+       "word_edits": 591,
+       "words": 2487
+      },
+      {
+       "cer": 0.13928673732454883,
+       "chars": 13964,
+       "edits": 1945,
+       "missed_numbers": 63,
+       "reader": "heocr-old-print-v1-1",
+       "ref_numbers": 355,
+       "wer": 0.22959388821873744,
+       "word_edits": 571,
        "words": 2487
       }
      ]
@@ -335,6 +518,83 @@
        "wer": 3.2891093677895706,
        "word_edits": 14255,
        "words": 4334
+      },
+      {
+       "cer": 0.13485728108369618,
+       "chars": 24804,
+       "edits": 3345,
+       "missed_numbers": 14,
+       "reader": "claude-haiku-5-5",
+       "ref_numbers": 529,
+       "wer": 0.19727734194739271,
+       "word_edits": 855,
+       "words": 4334
+      },
+      {
+       "cer": 0.148242218996936,
+       "chars": 24804,
+       "edits": 3677,
+       "missed_numbers": 4,
+       "reader": "gemini-3-8-flash",
+       "ref_numbers": 529,
+       "wer": 0.25865251499769265,
+       "word_edits": 1121,
+       "words": 4334
+      },
+      {
+       "cer": 0.19089662957587486,
+       "chars": 24804,
+       "edits": 4735,
+       "missed_numbers": 17,
+       "reader": "google-vision",
+       "ref_numbers": 529,
+       "wer": 0.24665436086755885,
+       "word_edits": 1069,
+       "words": 4334
+      },
+      {
+       "cer": 0.19416223189808096,
+       "chars": 24804,
+       "edits": 4816,
+       "missed_numbers": 16,
+       "reader": "google-docai",
+       "ref_numbers": 529,
+       "wer": 0.2561144439317028,
+       "word_edits": 1110,
+       "words": 4334
+      },
+      {
+       "cer": 0.19242864054184808,
+       "chars": 24804,
+       "edits": 4773,
+       "missed_numbers": 154,
+       "reader": "heocr-literature-measured-v1-0",
+       "ref_numbers": 529,
+       "wer": 0.2706506691278265,
+       "word_edits": 1173,
+       "words": 4334
+      },
+      {
+       "cer": 0.19246895661990002,
+       "chars": 24804,
+       "edits": 4774,
+       "missed_numbers": 119,
+       "reader": "heocr-pointed-measured-v1-0",
+       "ref_numbers": 529,
+       "wer": 0.27988001845869864,
+       "word_edits": 1213,
+       "words": 4334
+      },
+      {
+       "cer": 0.19392033542976939,
+       "chars": 24804,
+       "edits": 4810,
+       "missed_numbers": 137,
+       "reader": "heocr-old-print-v1-1",
+       "ref_numbers": 529,
+       "wer": 0.27849561605906786,
+       "word_edits": 1207,
+       "words": 4334
       }
      ]
     },
@@ -427,6 +687,83 @@
        "ref_numbers": 529,
        "wer": 3.2821873557914167,
        "word_edits": 14225,
+       "words": 4334
+      },
+      {
+       "cer": 0.09663763909046928,
+       "chars": 24804,
+       "edits": 2397,
+       "missed_numbers": 17,
+       "reader": "claude-haiku-5-5",
+       "ref_numbers": 529,
+       "wer": 0.15574526995846794,
+       "word_edits": 675,
+       "words": 4334
+      },
+      {
+       "cer": 0.18029350104821804,
+       "chars": 24804,
+       "edits": 4472,
+       "missed_numbers": 12,
+       "reader": "gemini-3-8-flash",
+       "ref_numbers": 529,
+       "wer": 0.2699584679280111,
+       "word_edits": 1170,
+       "words": 4334
+      },
+      {
+       "cer": 0.16904531527173036,
+       "chars": 24804,
+       "edits": 4193,
+       "missed_numbers": 15,
+       "reader": "google-vision",
+       "ref_numbers": 529,
+       "wer": 0.24019381633594833,
+       "word_edits": 1041,
+       "words": 4334
+      },
+      {
+       "cer": 0.18880019351717464,
+       "chars": 24804,
+       "edits": 4683,
+       "missed_numbers": 16,
+       "reader": "google-docai",
+       "ref_numbers": 529,
+       "wer": 0.2572681125980618,
+       "word_edits": 1115,
+       "words": 4334
+      },
+      {
+       "cer": 0.2154894371875504,
+       "chars": 24804,
+       "edits": 5345,
+       "missed_numbers": 156,
+       "reader": "heocr-literature-measured-v1-0",
+       "ref_numbers": 529,
+       "wer": 0.3094139363174896,
+       "word_edits": 1341,
+       "words": 4334
+      },
+      {
+       "cer": 0.21436058700209643,
+       "chars": 24804,
+       "edits": 5317,
+       "missed_numbers": 122,
+       "reader": "heocr-pointed-measured-v1-0",
+       "ref_numbers": 529,
+       "wer": 0.32118135671435166,
+       "word_edits": 1392,
+       "words": 4334
+      },
+      {
+       "cer": 0.21540880503144655,
+       "chars": 24804,
+       "edits": 5343,
+       "missed_numbers": 139,
+       "reader": "heocr-old-print-v1-1",
+       "ref_numbers": 529,
+       "wer": 0.31610521458237195,
+       "word_edits": 1370,
        "words": 4334
       }
      ]
@@ -521,6 +858,83 @@
        "wer": 3.329990333494442,
        "word_edits": 55118,
        "words": 16552
+      },
+      {
+       "cer": 0.14000085353362923,
+       "chars": 93728,
+       "edits": 13122,
+       "missed_numbers": 100,
+       "reader": "claude-haiku-5-5",
+       "ref_numbers": 1992,
+       "wer": 0.2112131464475592,
+       "word_edits": 3496,
+       "words": 16552
+      },
+      {
+       "cer": 0.1882788494366678,
+       "chars": 93728,
+       "edits": 17647,
+       "missed_numbers": 26,
+       "reader": "gemini-3-8-flash",
+       "ref_numbers": 1992,
+       "wer": 0.28159739004349926,
+       "word_edits": 4661,
+       "words": 16552
+      },
+      {
+       "cer": 0.20830488221235915,
+       "chars": 93728,
+       "edits": 19524,
+       "missed_numbers": 67,
+       "reader": "google-vision",
+       "ref_numbers": 1992,
+       "wer": 0.2851014983083615,
+       "word_edits": 4719,
+       "words": 16552
+      },
+      {
+       "cer": 0.2188460225332878,
+       "chars": 93728,
+       "edits": 20512,
+       "missed_numbers": 61,
+       "reader": "google-docai",
+       "ref_numbers": 1992,
+       "wer": 0.2958554857419043,
+       "word_edits": 4897,
+       "words": 16552
+      },
+      {
+       "cer": 0.20097516217138955,
+       "chars": 93728,
+       "edits": 18837,
+       "missed_numbers": 626,
+       "reader": "heocr-literature-measured-v1-0",
+       "ref_numbers": 1992,
+       "wer": 0.2996616723054616,
+       "word_edits": 4960,
+       "words": 16552
+      },
+      {
+       "cer": 0.20010029020143394,
+       "chars": 93728,
+       "edits": 18755,
+       "missed_numbers": 480,
+       "reader": "heocr-pointed-measured-v1-0",
+       "ref_numbers": 1992,
+       "wer": 0.30896568390526824,
+       "word_edits": 5114,
+       "words": 16552
+      },
+      {
+       "cer": 0.20460268009559576,
+       "chars": 93728,
+       "edits": 19177,
+       "missed_numbers": 544,
+       "reader": "heocr-old-print-v1-1",
+       "ref_numbers": 1992,
+       "wer": 0.30793861768970515,
+       "word_edits": 5097,
+       "words": 16552
       }
      ]
     },
@@ -613,6 +1027,83 @@
        "ref_numbers": 529,
        "wer": 2.886709736963544,
        "word_edits": 12511,
+       "words": 4334
+      },
+      {
+       "cer": 0.11772294791162716,
+       "chars": 24804,
+       "edits": 2920,
+       "missed_numbers": 19,
+       "reader": "claude-haiku-5-5",
+       "ref_numbers": 529,
+       "wer": 0.17443470235348407,
+       "word_edits": 756,
+       "words": 4334
+      },
+      {
+       "cer": 0.1348975971617481,
+       "chars": 24804,
+       "edits": 3346,
+       "missed_numbers": 6,
+       "reader": "gemini-3-8-flash",
+       "ref_numbers": 529,
+       "wer": 0.20696815874480848,
+       "word_edits": 897,
+       "words": 4334
+      },
+      {
+       "cer": 0.17436703757458474,
+       "chars": 24804,
+       "edits": 4325,
+       "missed_numbers": 17,
+       "reader": "google-vision",
+       "ref_numbers": 529,
+       "wer": 0.2445777572681126,
+       "word_edits": 1060,
+       "words": 4334
+      },
+      {
+       "cer": 0.19105789388808256,
+       "chars": 24804,
+       "edits": 4739,
+       "missed_numbers": 12,
+       "reader": "google-docai",
+       "ref_numbers": 529,
+       "wer": 0.2551915089986156,
+       "word_edits": 1106,
+       "words": 4334
+      },
+      {
+       "cer": 0.1826318335752298,
+       "chars": 24804,
+       "edits": 4530,
+       "missed_numbers": 209,
+       "reader": "heocr-literature-measured-v1-0",
+       "ref_numbers": 529,
+       "wer": 0.2773419473927088,
+       "word_edits": 1202,
+       "words": 4334
+      },
+      {
+       "cer": 0.1811401386873085,
+       "chars": 24804,
+       "edits": 4493,
+       "missed_numbers": 154,
+       "reader": "heocr-pointed-measured-v1-0",
+       "ref_numbers": 529,
+       "wer": 0.28587909552376556,
+       "word_edits": 1239,
+       "words": 4334
+      },
+      {
+       "cer": 0.18686502177068215,
+       "chars": 24804,
+       "edits": 4635,
+       "missed_numbers": 191,
+       "reader": "heocr-old-print-v1-1",
+       "ref_numbers": 529,
+       "wer": 0.2914167051222889,
+       "word_edits": 1263,
        "words": 4334
       }
      ]
@@ -709,6 +1200,83 @@
        "wer": 7.316916488222698,
        "word_edits": 6834,
        "words": 934
+      },
+      {
+       "cer": 0.24803065786672343,
+       "chars": 4697,
+       "edits": 1165,
+       "missed_numbers": 5,
+       "reader": "claude-haiku-5-5",
+       "ref_numbers": 45,
+       "wer": 0.5438972162740899,
+       "word_edits": 508,
+       "words": 934
+      },
+      {
+       "cer": 0.368107302533532,
+       "chars": 4697,
+       "edits": 1729,
+       "missed_numbers": 0,
+       "reader": "gemini-3-8-flash",
+       "ref_numbers": 45,
+       "wer": 0.6209850107066381,
+       "word_edits": 580,
+       "words": 934
+      },
+      {
+       "cer": 0.35959122844368746,
+       "chars": 4697,
+       "edits": 1689,
+       "missed_numbers": 5,
+       "reader": "google-vision",
+       "ref_numbers": 45,
+       "wer": 0.5374732334047109,
+       "word_edits": 502,
+       "words": 934
+      },
+      {
+       "cer": 0.36257185437513306,
+       "chars": 4697,
+       "edits": 1703,
+       "missed_numbers": 5,
+       "reader": "google-docai",
+       "ref_numbers": 45,
+       "wer": 0.525695931477516,
+       "word_edits": 491,
+       "words": 934
+      },
+      {
+       "cer": 0.3832233340430062,
+       "chars": 4697,
+       "edits": 1800,
+       "missed_numbers": 14,
+       "reader": "heocr-literature-measured-v1-0",
+       "ref_numbers": 45,
+       "wer": 0.6241970021413277,
+       "word_edits": 583,
+       "words": 934
+      },
+      {
+       "cer": 0.39024909516712797,
+       "chars": 4697,
+       "edits": 1833,
+       "missed_numbers": 20,
+       "reader": "heocr-pointed-measured-v1-0",
+       "ref_numbers": 45,
+       "wer": 0.6402569593147751,
+       "word_edits": 598,
+       "words": 934
+      },
+      {
+       "cer": 0.4215456674473068,
+       "chars": 4697,
+       "edits": 1980,
+       "missed_numbers": 13,
+       "reader": "heocr-old-print-v1-1",
+       "ref_numbers": 45,
+       "wer": 0.6445396145610278,
+       "word_edits": 602,
+       "words": 934
       }
      ]
     },
@@ -801,6 +1369,83 @@
        "ref_numbers": 206,
        "wer": 2.2483392948390395,
        "word_edits": 4400,
+       "words": 1957
+      },
+      {
+       "cer": 0.19092099519860323,
+       "chars": 11455,
+       "edits": 2187,
+       "missed_numbers": 22,
+       "reader": "claude-haiku-5-5",
+       "ref_numbers": 206,
+       "wer": 0.21512519161982627,
+       "word_edits": 421,
+       "words": 1957
+      },
+      {
+       "cer": 0.26416412047140986,
+       "chars": 11455,
+       "edits": 3026,
+       "missed_numbers": 8,
+       "reader": "gemini-3-8-flash",
+       "ref_numbers": 206,
+       "wer": 0.2733776188042923,
+       "word_edits": 535,
+       "words": 1957
+      },
+      {
+       "cer": 0.29672632038411173,
+       "chars": 11455,
+       "edits": 3399,
+       "missed_numbers": 7,
+       "reader": "google-vision",
+       "ref_numbers": 206,
+       "wer": 0.39192641798671435,
+       "word_edits": 767,
+       "words": 1957
+      },
+      {
+       "cer": 0.2865124399825404,
+       "chars": 11455,
+       "edits": 3282,
+       "missed_numbers": 24,
+       "reader": "google-docai",
+       "ref_numbers": 206,
+       "wer": 0.38528359734287176,
+       "word_edits": 754,
+       "words": 1957
+      },
+      {
+       "cer": 0.12509821038847665,
+       "chars": 11455,
+       "edits": 1433,
+       "missed_numbers": 47,
+       "reader": "heocr-literature-measured-v1-0",
+       "ref_numbers": 206,
+       "wer": 0.21512519161982627,
+       "word_edits": 421,
+       "words": 1957
+      },
+      {
+       "cer": 0.12239196857267569,
+       "chars": 11455,
+       "edits": 1402,
+       "missed_numbers": 32,
+       "reader": "heocr-pointed-measured-v1-0",
+       "ref_numbers": 206,
+       "wer": 0.22330097087378642,
+       "word_edits": 437,
+       "words": 1957
+      },
+      {
+       "cer": 0.12396333478830206,
+       "chars": 11455,
+       "edits": 1420,
+       "missed_numbers": 28,
+       "reader": "heocr-old-print-v1-1",
+       "ref_numbers": 206,
+       "wer": 0.21614716402657128,
+       "word_edits": 423,
        "words": 1957
       }
      ]
@@ -899,6 +1544,83 @@
        "wer": 3.0734966592427617,
        "word_edits": 9660,
        "words": 3143
+      },
+      {
+       "cer": 0.06353758755722244,
+       "chars": 18131,
+       "edits": 1152,
+       "missed_numbers": 23,
+       "reader": "claude-haiku-5-5",
+       "ref_numbers": 326,
+       "wer": 0.1056315622017181,
+       "word_edits": 332,
+       "words": 3143
+      },
+      {
+       "cer": 0.09050796977552258,
+       "chars": 18131,
+       "edits": 1641,
+       "missed_numbers": 14,
+       "reader": "gemini-3-8-flash",
+       "ref_numbers": 326,
+       "wer": 0.16671969455933822,
+       "word_edits": 524,
+       "words": 3143
+      },
+      {
+       "cer": 0.1303292703105179,
+       "chars": 18131,
+       "edits": 2363,
+       "missed_numbers": 49,
+       "reader": "google-vision",
+       "ref_numbers": 326,
+       "wer": 0.1854915685650652,
+       "word_edits": 583,
+       "words": 3143
+      },
+      {
+       "cer": 0.14351111356240692,
+       "chars": 18131,
+       "edits": 2602,
+       "missed_numbers": 52,
+       "reader": "google-docai",
+       "ref_numbers": 326,
+       "wer": 0.20744511613108496,
+       "word_edits": 652,
+       "words": 3143
+      },
+      {
+       "cer": 0.12878495394627984,
+       "chars": 18131,
+       "edits": 2335,
+       "missed_numbers": 106,
+       "reader": "heocr-literature-measured-v1-0",
+       "ref_numbers": 326,
+       "wer": 0.2134902958956411,
+       "word_edits": 671,
+       "words": 3143
+      },
+      {
+       "cer": 0.13154266173956208,
+       "chars": 18131,
+       "edits": 2385,
+       "missed_numbers": 83,
+       "reader": "heocr-pointed-measured-v1-0",
+       "ref_numbers": 326,
+       "wer": 0.2246261533566656,
+       "word_edits": 706,
+       "words": 3143
+      },
+      {
+       "cer": 0.12508962550328168,
+       "chars": 18131,
+       "edits": 2268,
+       "missed_numbers": 91,
+       "reader": "heocr-old-print-v1-1",
+       "ref_numbers": 326,
+       "wer": 0.21603563474387527,
+       "word_edits": 679,
+       "words": 3143
       }
      ]
     },
@@ -991,6 +1713,83 @@
        "ref_numbers": 326,
        "wer": 3.037543748011454,
        "word_edits": 9547,
+       "words": 3143
+      },
+      {
+       "cer": 0.04864596547349843,
+       "chars": 18131,
+       "edits": 882,
+       "missed_numbers": 24,
+       "reader": "claude-haiku-5-5",
+       "ref_numbers": 326,
+       "wer": 0.08972319440025453,
+       "word_edits": 282,
+       "words": 3143
+      },
+      {
+       "cer": 0.11218355303072086,
+       "chars": 18131,
+       "edits": 2034,
+       "missed_numbers": 20,
+       "reader": "gemini-3-8-flash",
+       "ref_numbers": 326,
+       "wer": 0.1679923639834553,
+       "word_edits": 528,
+       "words": 3143
+      },
+      {
+       "cer": 0.10644752082069384,
+       "chars": 18131,
+       "edits": 1930,
+       "missed_numbers": 41,
+       "reader": "google-vision",
+       "ref_numbers": 326,
+       "wer": 0.17403754374801145,
+       "word_edits": 547,
+       "words": 3143
+      },
+      {
+       "cer": 0.13771992719651427,
+       "chars": 18131,
+       "edits": 2497,
+       "missed_numbers": 44,
+       "reader": "google-docai",
+       "ref_numbers": 326,
+       "wer": 0.2103086223353484,
+       "word_edits": 661,
+       "words": 3143
+      },
+      {
+       "cer": 0.1554795653852518,
+       "chars": 18131,
+       "edits": 2819,
+       "missed_numbers": 128,
+       "reader": "heocr-literature-measured-v1-0",
+       "ref_numbers": 326,
+       "wer": 0.256761056315622,
+       "word_edits": 807,
+       "words": 3143
+      },
+      {
+       "cer": 0.15614141525563952,
+       "chars": 18131,
+       "edits": 2831,
+       "missed_numbers": 100,
+       "reader": "heocr-pointed-measured-v1-0",
+       "ref_numbers": 326,
+       "wer": 0.2726694241170856,
+       "word_edits": 857,
+       "words": 3143
+      },
+      {
+       "cer": 0.15553471954111742,
+       "chars": 18131,
+       "edits": 2820,
+       "missed_numbers": 114,
+       "reader": "heocr-old-print-v1-1",
+       "ref_numbers": 326,
+       "wer": 0.267260579064588,
+       "word_edits": 840,
        "words": 3143
       }
      ]
@@ -1085,6 +1884,83 @@
        "wer": 3.20349025974026,
        "word_edits": 39467,
        "words": 12320
+      },
+      {
+       "cer": 0.09202636614926643,
+       "chars": 70545,
+       "edits": 6492,
+       "missed_numbers": 96,
+       "reader": "claude-haiku-5-5",
+       "ref_numbers": 1229,
+       "wer": 0.15113636363636362,
+       "word_edits": 1862,
+       "words": 12320
+      },
+      {
+       "cer": 0.1391735771493373,
+       "chars": 70545,
+       "edits": 9818,
+       "missed_numbers": 58,
+       "reader": "gemini-3-8-flash",
+       "ref_numbers": 1229,
+       "wer": 0.20917207792207793,
+       "word_edits": 2577,
+       "words": 12320
+      },
+      {
+       "cer": 0.15982706074137076,
+       "chars": 70545,
+       "edits": 11275,
+       "missed_numbers": 144,
+       "reader": "google-vision",
+       "ref_numbers": 1229,
+       "wer": 0.23993506493506495,
+       "word_edits": 2956,
+       "words": 12320
+      },
+      {
+       "cer": 0.1781132610390531,
+       "chars": 70545,
+       "edits": 12565,
+       "missed_numbers": 160,
+       "reader": "google-docai",
+       "ref_numbers": 1229,
+       "wer": 0.2603084415584416,
+       "word_edits": 3207,
+       "words": 12320
+      },
+      {
+       "cer": 0.15110922106456873,
+       "chars": 70545,
+       "edits": 10660,
+       "missed_numbers": 437,
+       "reader": "heocr-literature-measured-v1-0",
+       "ref_numbers": 1229,
+       "wer": 0.2591720779220779,
+       "word_edits": 3193,
+       "words": 12320
+      },
+      {
+       "cer": 0.15178963781983132,
+       "chars": 70545,
+       "edits": 10708,
+       "missed_numbers": 342,
+       "reader": "heocr-pointed-measured-v1-0",
+       "ref_numbers": 1229,
+       "wer": 0.27183441558441557,
+       "word_edits": 3349,
+       "words": 12320
+      },
+      {
+       "cer": 0.1537316606421433,
+       "chars": 70545,
+       "edits": 10845,
+       "missed_numbers": 379,
+       "reader": "heocr-old-print-v1-1",
+       "ref_numbers": 1229,
+       "wer": 0.26875,
+       "word_edits": 3311,
+       "words": 12320
       }
      ]
     },
@@ -1178,6 +2054,83 @@
        "wer": 2.8717785555202036,
        "word_edits": 9026,
        "words": 3143
+      },
+      {
+       "cer": 0.06100049638740279,
+       "chars": 18131,
+       "edits": 1106,
+       "missed_numbers": 22,
+       "reader": "claude-haiku-5-5",
+       "ref_numbers": 326,
+       "wer": 0.10149538657333758,
+       "word_edits": 319,
+       "words": 3143
+      },
+      {
+       "cer": 0.07655396834151454,
+       "chars": 18131,
+       "edits": 1388,
+       "missed_numbers": 16,
+       "reader": "gemini-3-8-flash",
+       "ref_numbers": 326,
+       "wer": 0.13044861597200128,
+       "word_edits": 410,
+       "words": 3143
+      },
+      {
+       "cer": 0.10446197120953064,
+       "chars": 18131,
+       "edits": 1894,
+       "missed_numbers": 42,
+       "reader": "google-vision",
+       "ref_numbers": 326,
+       "wer": 0.17721921730830417,
+       "word_edits": 557,
+       "words": 3143
+      },
+      {
+       "cer": 0.13683746070266395,
+       "chars": 18131,
+       "edits": 2481,
+       "missed_numbers": 35,
+       "reader": "google-docai",
+       "ref_numbers": 326,
+       "wer": 0.20649061406299712,
+       "word_edits": 649,
+       "words": 3143
+      },
+      {
+       "cer": 0.1253653962826099,
+       "chars": 18131,
+       "edits": 2273,
+       "missed_numbers": 142,
+       "reader": "heocr-literature-measured-v1-0",
+       "ref_numbers": 326,
+       "wer": 0.22621699013681196,
+       "word_edits": 711,
+       "words": 3143
+      },
+      {
+       "cer": 0.12448292978875958,
+       "chars": 18131,
+       "edits": 2257,
+       "missed_numbers": 107,
+       "reader": "heocr-pointed-measured-v1-0",
+       "ref_numbers": 326,
+       "wer": 0.23894368437798283,
+       "word_edits": 751,
+       "words": 3143
+      },
+      {
+       "cer": 0.12999834537532404,
+       "chars": 18131,
+       "edits": 2357,
+       "missed_numbers": 133,
+       "reader": "heocr-old-print-v1-1",
+       "ref_numbers": 326,
+       "wer": 0.24403436207445117,
+       "word_edits": 767,
+       "words": 3143
       }
      ]
     }
@@ -1216,6 +2169,34 @@
   {
    "id": "qwen3-vl-2b",
    "label": "Qwen3-VL-2B-Instruct (MLX 4-bit)"
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "label": "Claude Haiku 5.5 (claude-haiku-5-5)"
+  },
+  {
+   "id": "gemini-3-8-flash",
+   "label": "Gemini 3.8 Flash (Vertex), flagged diagnostic"
+  },
+  {
+   "id": "google-vision",
+   "label": "Google Cloud Vision (DOCUMENT_TEXT_DETECTION)"
+  },
+  {
+   "id": "google-docai",
+   "label": "Google Document AI OCR (pretrained-ocr-v2.1-2024-08-07)"
+  },
+  {
+   "id": "heocr-literature-measured-v1-0",
+   "label": "HeOCR literature-measured v1.0 (off-domain)"
+  },
+  {
+   "id": "heocr-pointed-measured-v1-0",
+   "label": "HeOCR pointed-measured v1.0 (off-domain)"
+  },
+  {
+   "id": "heocr-old-print-v1-1",
+   "label": "HeOCR old-print v1.1 (off-domain)"
   }
  ],
  "schema": "heocr.benchmark.scores.v1",

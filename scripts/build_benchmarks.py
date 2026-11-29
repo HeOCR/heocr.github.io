@@ -15,7 +15,13 @@ ROOT = Path(__file__).resolve().parents[1]
 # C1 public rows (eval, restricted-eval #1936/#1937, built by build_public_scores.py 7c54fcf1): the HeOCR lane is the
 # capture-only 1k model (receipt #1916); comparator bytes equal the v0 release; Kraken and Qwen appended.
 PUBLISHED_V0 = ROOT / "benchmarks" / "c1-public-scores.json"
-PUBLISHED_V0_SHA256 = "bd27d852b8692e62ac09b891b94b521ed58be450697f58d75c0220a5b7289233"
+PUBLISHED_V0_SHA256 = "9b3f8557ff76be6ddb823dbd0397d2b4dc942d25020b2cc7ea46cfdbe6e4b424"
+# Required row and table notes for that file (restricted-eval #2148). The notes pin the scores they apply to.
+ROW_NOTES = ROOT / "benchmarks" / "c1-public-row-notes.json"
+ROW_NOTES_SHA256 = "83f323a95401b4f2a1d855c1e27d15d1f9ca8aa9bf1fe1e2ad221571a11abeec"
+# Per-set figures from #2015, published as the source of unified v4's modern-print cells; no page renders it yet.
+C1_PER_SET = ROOT / "benchmarks" / "c1-unified-public-scores.json"
+C1_PER_SET_SHA256 = "42c2a64c7ec684492bd60e3b3723ca7ba22c1d006d32e5449b6f91b59bdfa877"
 # Hosted readers on the 56 original-equivalent C1 inputs (eval #1937, build_hosted_scores.py 05283760); Shay approved.
 HOSTED_56 = ROOT / "benchmarks" / "c1-hosted-56-public-scores.json"
 HOSTED_56_SHA256 = "deb3ef1174df5982ba607e4b53b76a3557a3594acddfdb84b258a5f0797901c2"
@@ -65,12 +71,16 @@ def main():
         pointed = benchmark_release_data.load_pbyh_pointed(PBYH_POINTED, PBYH_POINTED_SHA256)
         hosted = benchmark_release_data.load_hosted(HOSTED_56, HOSTED_56_SHA256)
         unified = benchmark_release_data.load_unified(UNIFIED, UNIFIED_SHA256)
+        row_notes = benchmark_release_data.load_row_notes(ROW_NOTES, ROW_NOTES_SHA256, PUBLISHED_V0_SHA256)
+        if hashlib.sha256(C1_PER_SET.read_bytes()).hexdigest() != C1_PER_SET_SHA256:
+            raise ValueError("C1 per-set SHA-256 mismatch")
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     api_rows = tuple(row for row in leaderboard["rows"] if "diagnostic" in row)
     stale = build_release_benchmark.write_pages(
         ROOT, data, public_pages=31, check=args.check, historical=historical, api_rows=api_rows, pbyh=pbyh, hosted=hosted,
         strict=True, pointed=pointed, pbyh_v0=pbyh_v0, unified=unified,
+        row_notes=row_notes,
     )
     if stale:
         parser.error("Out of date: " + ", ".join(stale) + ". Run python3 scripts/build_benchmarks.py.")

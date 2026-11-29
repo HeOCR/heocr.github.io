@@ -73,8 +73,7 @@ T = {
         "numbers": "Numbers missed",
         "summary_title": "Combined results by test set",
         "summary_line": "Character error rate per test set; lower is better. Full detail in the tables below.",
-        "summary_heocr": "HeOCR (best model for the set)",
-        "summary_hosted": "Hosted services will be measured on the full set in an upcoming unified run",
+        "summary_heocr": "HeOCR (each set's registered model)",
         "modern_intro": "Official gazettes, legal notices and other public documents in modern unpointed Hebrew.",
         "phone_matched_note": "Two different phones photographed the same {pages} pages; results are pooled.",
         "modern_capture_design": "A scanner and two phones captured the same {matched} printed pages, scored against the same text for each page. Other images come from archives or publishers’ PDFs.",
@@ -102,7 +101,7 @@ T = {
             "mark_recall": "Share of the reference’s vowel points and other marks that the reader reproduces on the right letter. Higher is better.",
         },
         "closed_nav": "Closed sets",
-        "commercial": "Hosted readers (a different 56-image scope)",
+        "commercial": "Earlier hosted results on a different 56-image scope (history)",
         "commercial_note": "The hosted readers were measured separately on 56 images with the original scored pixels and nine with artwork masked for public release. Tesseract and Rivok are re-scored on the same 56 images for comparison. HeOCR was not scored on this scope, so compare it only in the table above.",
         "api_original": "56 images with the original scored pixels",
         "api_masked": "9 images with artwork masked",
@@ -186,8 +185,7 @@ T = {
         "numbers": "מספרים שלא זוהו",
         "summary_title": "תוצאות מאוחדות לפי מערך מבחן",
         "summary_line": "שיעור שגיאות תווים לכל מערך מבחן; נמוך יותר טוב יותר. פירוט מלא בטבלאות שלמטה.",
-        "summary_heocr": "HeOCR (המודל הטוב ביותר לכל מערך)",
-        "summary_hosted": "שירותי Google ושירותים מקוונים יימדדו על כל מערך המבחן בהרצה מאוחדת קרובה",
+        "summary_heocr": "HeOCR (המודל הרשום של כל מערך)",
         "modern_intro": "רשומות, הודעות משפטיות ומסמכים ציבוריים נוספים בדפוס עברי מודרני ללא ניקוד.",
         "phone_matched_note": "שני טלפונים שונים צילמו את אותם {pages} עמודים. התוצאות מחושבות יחד.",
         "modern_capture_design": "אותם {matched} עמודים נסרקו וצולמו בשני טלפונים, וכל התמונות של עמוד נבדקות מול אותו טקסט ייחוס. יתר התמונות באו מארכיונים או מקובצי PDF של הגופים המפרסמים.",
@@ -215,7 +213,7 @@ T = {
             "mark_recall": "שיעור סימני הניקוד והסימנים האחרים בטקסט הייחוס שהמנוע שחזר על האות הנכונה. ככל שהשיעור גבוה יותר, התוצאה טובה יותר.",
         },
         "closed_nav": "קבוצות סגורות",
-        "commercial": "שירותי זיהוי מקוונים (קבוצה אחרת של 56 תמונות)",
+        "commercial": "תוצאות קודמות של שירותים מקוונים על קבוצה אחרת של 56 תמונות (היסטוריה)",
         "commercial_note": "השירותים המקוונים נבדקו בנפרד על 56 תמונות שבהן הפיקסלים זהים לאלה שנמדדו במקור, ועל תשע תמונות שבהן הוסתרו סמלים לקראת הפרסום. Tesseract ו־Rivok נבדקו שוב על אותן 56 תמונות לצורך השוואה. HeOCR לא נבדק בקבוצה הזו, ולכן יש להשוות אותו רק בטבלה שלמעלה.",
         "api_original": "56 תמונות עם הפיקסלים המקוריים",
         "api_masked": "9 תמונות עם סמלים מוסתרים",
@@ -288,6 +286,27 @@ def error_rate(edits, denominator):
     return Fraction(edits, denominator), numbers(f"{edits:,} / {denominator:,}")
 
 
+# Each table shows its set's registered HeOCR candidate (lead and eval, 2026-11-29). Picking the row by held-out
+# score would select on the test set, so the role is fixed here and a missing row fails the build.
+HEOCR_ROLE = {
+    "p-mod-open": "heocr-modern-capture-1k",
+    "p-hist-open": "heocr-p-hist-v1-1",
+    "pby-h-open": "heocr-literature-measured-v1-0",
+    "pby-h-v0": "heocr-p-hist-a-full-35k",
+    "pby-h-pointed": "heocr-arm-c-pointed-60k",
+}
+# Hosted readers on the C1 table. Each must carry a note before it can be shown.
+C1_HOSTED = ("claude-haiku-5-5", "gemini-3-8-flash", "google-vision", "google-docai")
+
+
+def registered(rows, table, key="id"):
+    """The one row of ``table``'s registered HeOCR candidate."""
+    found = [row for row in rows if row[key] == HEOCR_ROLE[table]]
+    if len(found) != 1:
+        raise ValueError(f"{table}: expected one registered HeOCR row, {HEOCR_ROLE[table]}")
+    return found[0]
+
+
 def result_table(t, table_id, caption, columns, rows, *, highlight=True):
     # Use exact ratios so display rounding cannot change the order or winners.
     def order(row):
@@ -299,8 +318,10 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True):
         i = columns.index(column)
         return pick((row["cells"][i][0] for row in candidates if row["cells"][i][0] is not None), default=None)
 
+    # A flagged diagnostic row is never highlighted. It still counts when finding a column's lowest figure, so no
+    # other row is marked lowest while a lower figure is shown above it.
     best = [extreme(column, rows) if highlight else None for column in columns]
-    open_rows = [row for row in rows if reader_access.classify(row["name"]) == "open"]
+    open_rows = [row for row in rows if reader_access.classify(row["name"]) == "open" and not row.get("flagged")]
     best_open = [extreme(column, open_rows) if highlight else None for column in columns]
     api_labels = {
         "api_all": f'{t["cer"]} · {t["all_positions"]}',
@@ -335,7 +356,9 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True):
                 continue
             score = percentage(value)
             high = column in HIGHER_BETTER
-            if value == lowest:
+            if row.get("flagged"):
+                pass
+            elif value == lowest:
                 score = (f'<span class="benchmark-best">{score}'
                          f'<span class="benchmark-sr-only"> ({e(t["best_high" if high else "best"])})</span></span>')
             elif is_open and value == lowest_open:
@@ -346,6 +369,9 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True):
             cells.append(f'<td class="num"><strong class="benchmark-score">{score}</strong>{small}</td>')
         row_class = ' class="ours"' if ours else ""
         body.append(f'<tr{row_class}><th scope="row">{label}</th>{"".join(cells)}</tr>')
+        if row.get("detail"):
+            body.append(f'<tr class="benchmark-row-note"><td colspan="{len(columns) + 1}">'
+                        + translated_text(t["lang"], row["detail"], C1_HE, "div") + "</td></tr>")
     return (
         f'<div id="{table_id}" class="tablewrap benchmark-table{" benchmark-table-wide" if len(columns) > 3 else ""}">'
         f'<table><caption class="benchmark-sr-only">{e(caption)}</caption>'
@@ -354,16 +380,15 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True):
     )
 
 
-def best_heocr_table(t, table_id, caption, columns, rows):
-    """A score table that shows only our best HeOCR row (owner, 2026-11-28).
+def heocr_table(t, table_id, caption, columns, rows, role):
+    """A score table that shows one HeOCR row (owner, 2026-11-28): the set's registered candidate (HEOCR_ROLE,
+    2026-11-29), never the row with the lowest held-out error.
 
-    Rows marked ``heocr`` compete on the primary measure (the first column); the lowest stays in the table,
-    and the others go to a collapsed "Earlier HeOCR models" block under it, without highlights. The
-    table's best-in-column and best-open marks are computed over the rows it shows."""
-    scored = [row for row in rows if row.get("heocr") and row["cells"][0][0] is not None]
-    best = min(scored, key=lambda row: row["cells"][0][0], default=None)
-    shown = [row for row in rows if not row.get("heocr") or row is best]
-    earlier = [{**row, "ours": False} for row in rows if row.get("heocr") and row is not best]
+    The other HeOCR rows go to a collapsed "Earlier HeOCR models" block under the table, without highlights. The
+    table's column marks are computed over the rows it shows."""
+    chosen = registered([row for row in rows if row.get("heocr")], role)
+    shown = [row for row in rows if not row.get("heocr") or row is chosen]
+    earlier = [{**row, "ours": False} for row in rows if row.get("heocr") and row is not chosen]
     out = result_table(t, table_id, caption, columns, shown)
     if earlier:
         out += disclosure(t["earlier"], f'<p class="note">{e(t["earlier_note"])}</p>'
@@ -451,29 +476,27 @@ def text_score_cells(row):
     ]
 
 
-def best_modern_model(data):
-    # The registered C1 primary view is filtered pooled page CER.
-    candidates = [
-        row for row in data["views"]["filtered"]["pooled"]["readers"]
-        if row["reader_id"].startswith("heocr-") and row["reader_id"] != "heocr-stock"
-    ]
-    winner = min(candidates, key=lambda row: Fraction(row["edits"], row["chars"]), default=None)
-    return winner["reader_id"] if winner is not None else None
-
-
-def modern_rows(t, group, winner):
+def modern_rows(t, group, notes):
     rows = []
     for row in group["readers"]:
         reader = row["reader_id"]
-        if reader.startswith("heocr-") and reader != winner:
+        ours = reader == HEOCR_ROLE["p-mod-open"]
+        if reader.startswith("heocr-") and not ours:
             continue
         cells = [*text_score_cells(row), error_rate(row["missed_numbers"], row["ref_numbers"])]
-        result = {"name": row["reader"], "cells": cells}
-        if reader == winner:
-            if reader == MODERN_MODEL_ID:
-                result.update(name="HeOCR modern MEASURED v1.0", model_url=MODERN_MODEL)
-            result.update(ours=True, note=t["modern_model_note"])
+        # Google's readers keep the names the other tables use; the flagged label stays as the file has it.
+        result = {"name": CANON.get(reader, row["reader"]), "cells": cells}
+        note = notes.get(reader)
+        if reader in C1_HOSTED and note is None:
+            raise ValueError(f"No required row note for {reader}")
+        if note is not None:
+            result["detail"] = note["note"]
+            result["flagged"] = bool(note.get("flagged_diagnostic"))
+        if ours:
+            result.update(name="HeOCR modern MEASURED v1.0", model_url=MODERN_MODEL, ours=True,
+                          note=t["modern_model_note"])
         rows.append(result)
+    registered(group["readers"], "p-mod-open", "reader_id")
     return rows
 
 
@@ -497,7 +520,9 @@ def modern_api_results(t, api_rows, hosted=None):
                 counts = (scores[view]["pooled"] for view in ("all", "filtered"))
                 rows.append({"name": row["reader"],
                              "cells": [error_rate(count["edits"], count["chars"]) for count in counts]})
-        tables[scope, "pooled"] = result_table(t, f"{panel_id}-{scope}-pooled", title, columns, rows)
+        tables[scope, "pooled"] = result_table(t, f"{panel_id}-{scope}-pooled", title, columns, rows,
+                                               highlight=False)
+    # History, collapsed (lead, 2026-11-29): the hosted readers on the full set are in the table above.
     return disclosure(t["commercial"], "".join([
         f'<p>{e(t["commercial_note"])}</p>',
         score_panel(t, panel_id, views, (("pooled", "", ""),), tables,
@@ -525,7 +550,7 @@ def pool_phone_captures(groups):
     return {"carriers": sum(stream["carriers"] for stream in streams), "readers": list(readers.values())}
 
 
-def open_results(t, data, public_pages, api_rows, hosted=None):
+def open_results(t, data, public_pages, api_rows, hosted=None, row_notes=None):
     counts = [("page_count", data["pages"]), ("capture_count", data["carriers"])]
     if "reference_lines" in data:
         counts.append(("reference_count", data["reference_lines"]))
@@ -558,18 +583,21 @@ def open_results(t, data, public_pages, api_rows, hosted=None):
         if count:
             captures.append((key, f"{label} ({count})", capture_notes[key]))
     # No verdict boxes on this page (owner, 2026-11-28): the tables and their highlights speak for themselves.
-    winner = best_modern_model(data)
+    notes = (row_notes or {}).get("rows", {})
     columns = ("cer", "wer", "numbers")
     panel_id = "p-mod-open"
     tables = {
         (view, capture): result_table(t, f"{panel_id}-{view}-{capture}", f"{label} · {title}", columns,
-                                      modern_rows(t, views[view][capture], winner))
+                                      modern_rows(t, views[view][capture], notes))
         for view, label, _ in t["modern_views"]
         for capture, title, _ in captures
     }
     out.append(score_panel(t, panel_id, t["modern_views"], captures, tables,
                            view_label=t["evaluation_view"], alternatives=t["alternatives"]))
     out.append(f'<p class="note">{e(t["modern_notes"])}</p>')
+    if row_notes:
+        items = "".join(translated_text(t["lang"], note, C1_HE, "li", "note") for note in row_notes["table"])
+        out.append(f'<ul class="benchmark-table-notes">{items}</ul>')
     if api_rows:
         out.append(modern_api_results(t, api_rows, hosted))
     out.append("</article>\n")
@@ -624,10 +652,10 @@ def pbyh_v1_results(t, data):
         interval = (f'{e(t["interval_work"])}{numbers(f"{low_w}–{high_w}")}<br>'
                     f'{e(t["interval_book"])}{numbers(f"{low_b}–{high_b}")}')
         first = f'<br>{e(t["on_pages"].format(count=row["a_pages"]))}' if row["a_pages"] else ""
-        rows.append({"name": name, "ours": row["heocr"] and row["id"] == data["readers"][0]["id"], "model_url": url,
+        rows.append({"id": row["id"], "name": name, "ours": row["id"] == HEOCR_ROLE["pby-h-open"], "model_url": url,
                      "heocr": row["heocr"],
                      "cells": [(Fraction(row["cer_b"]) / 100, interval), (Fraction(row["cer_a"]) / 100, first)]})
-    table = best_heocr_table(t, f"{panel_id}-pooled", t["pbyh_v1_title"], columns, rows)
+    table = heocr_table(t, f"{panel_id}-pooled", t["pbyh_v1_title"], columns, rows, "pby-h-open")
     notes = [t["pbyh_v1_runs"], t["pbyh_v1_intervals"], t["pbyh_masked"].format(masked=data["masked_lines"]),
              t["pbyh_refs"]]
     if any(row["status"] == "not_run" for row in data["readers"]):
@@ -653,13 +681,13 @@ def pbyh_results(t, data):
     rows = []
     for row in data["readers"]:
         if row["status"] == "not_run":
-            rows.append({"name": row["label"], "note": t["not_run"], "cells": [(None, ""), (None, "")]})
+            rows.append({"id": row["id"], "name": row["label"], "note": t["not_run"], "cells": [(None, ""), (None, "")]})
             continue
-        candidate = row["id"].startswith("heocr-") and row["paired"] is None
+        candidate = row["id"] == HEOCR_ROLE["pby-h-v0"]
         name, url = PBYH_NAMES.get(row["id"], (None, None))
-        rows.append({"name": name or row["label"], "ours": candidate, "model_url": url,
+        rows.append({"id": row["id"], "name": name or row["label"], "ours": candidate, "model_url": url,
                      "heocr": row["id"].startswith("heocr-"), "cells": text_score_cells(row)})
-    table = best_heocr_table(t, f"{panel_id}-pooled", t["pbyh_title"], ("cer", "wer"), rows)
+    table = heocr_table(t, f"{panel_id}-pooled", t["pbyh_title"], ("cer", "wer"), rows, "pby-h-v0")
     notes = [t["pbyh_v0_note"], t["pbyh_masked"].format(masked=data["masked_lines"]), t["pbyh_refs"], t["pbyh_paired"]]
     if any(row["status"] == "not_run" for row in data["readers"]):
         notes.append(t["not_run_reason"])
@@ -680,13 +708,14 @@ def pointed_results(t, data):
     columns = ("cer", "cer_letters", "wer", "mark_recall")
     rows = []
     for row in data["rows"]:
-        rows.append({"name": MODEL_NAMES.get(row["lane"], row["reader"]), "ours": row["candidate"],
+        rows.append({"id": row["lane"], "name": MODEL_NAMES.get(row["lane"], row["reader"]),
+                     "ours": row["lane"] == HEOCR_ROLE["pby-h-pointed"],
                      "model_url": POINTED_URLS.get(row["lane"]), "heocr": row["lane"].startswith("heocr-"),
                      "cells": [(Fraction(row[key]), "") for key in columns]})
     if data["drive_not_run"]:
         rows.append({"name": "Google Drive built-in OCR", "note": t["not_run"],
                      "cells": [(None, "")] * len(columns)})
-    table = best_heocr_table(t, "pby-h-pointed-scores-pooled", t["pointed_title"], columns, rows)
+    table = heocr_table(t, "pby-h-pointed-scores-pooled", t["pointed_title"], columns, rows, "pby-h-pointed")
     notes = [t["pointed_editions"], t["pbyh_masked"].format(masked=data["masked_lines"]),
              t["pointed_higher"], t["pointed_paired"]]
     if data["drive_not_run"]:
@@ -717,7 +746,6 @@ CANON = {
     "google-vision": "Google Cloud Vision",
 }
 ALIASES = {"paddle": "paddle-rivok"}
-HOSTED_KEYS = ("Google Document AI OCR", "Google Cloud Vision")
 
 
 # Unified unpointed-print table (eval, 2026-11-29: restricted-eval #2108/#2116/#2146). One figure per reader, as in
@@ -781,12 +809,49 @@ UNIFIED_HE = {
 }
 
 
-def unified_text(lang, text, tag="p", css="note"):
-    """The file's string verbatim; on the Hebrew page, its translation with the English beside it."""
+def translated_text(lang, text, hebrew, tag="p", css="note"):
+    """A data file's string verbatim; on the Hebrew page, its translation with the English beside it."""
     original = f'<bdi lang="en" dir="ltr">{e(text)}</bdi>'
     if lang == "he":
-        original = f'{e(UNIFIED_HE[text])}<br>{original}'
-    return f'<{tag} class="{css}">{original}</{tag}>'
+        original = f'{e(hebrew[text])}<br>{original}'
+    attr = f' class="{css}"' if css else ""
+    return f'<{tag}{attr}>{original}</{tag}>'
+
+
+def unified_text(lang, text, tag="p", css="note"):
+    return translated_text(lang, text, UNIFIED_HE, tag, css)
+
+
+# Hebrew renderings of the C1 row and table notes, keyed by the exact English text.
+C1_HE = {
+    "Hosted, run 2026-11-29, one image per request. Output cap 4,096 tokens; 0 of 65 answers reached it.":
+        "שירות מקוון, הורץ ב־2026-11-29, תמונה אחת בכל בקשה. תקרת פלט של 4,096 אסימונים; אף אחת מ־65 התשובות לא הגיעה אליה.",
+    "Hosted, run 2026-11-29. Flagged diagnostic with no launch weight: Gemini took part in building the references. "
+    "Outside the test. Output cap 65,536 tokens; 0 of 65 answers reached it. Not the configuration of the 2026-11-24 "
+    "Gemini diagnostic.":
+        "שירות מקוון, הורץ ב־2026-11-29. בדיקה אבחונית מסומנת, ללא משקל בהחלטה על השקה: Gemini השתתף בהכנת טקסטי "
+        "הייחוס. מחוץ למבחן. תקרת פלט של 65,536 אסימונים; אף אחת מ־65 התשובות לא הגיעה אליה. זו אינה התצורה של "
+        "הבדיקה האבחונית של Gemini מ־2026-11-24.",
+    "Hosted, run 2026-11-29. REST requests with no language hint, each image in its own media type. Google's request "
+    "settings differ between HeOCR's test sets. The response names no model.":
+        "שירות מקוון, הורץ ב־2026-11-29. בקשות REST בלי רמז לשפה, כל תמונה בסוג המדיה שלה. הגדרות הבקשה של Google "
+        "שונות בין מערכי המבחן של HeOCR. התשובה אינה מציינת שם של מודל.",
+    "Run on CPU: the sealed output of the #1916 run.": "הורץ על מעבד (CPU): הפלט החתום של ההרצה ‎#1916.",
+    "Hosted rows are dated snapshots.": "שורות השירותים המקוונים הן תוצאות מתאריך מסוים.",
+    "Run times aren't speed measurements.": "זמני ההרצה אינם מדידות מהירות.",
+    "A table in the order of a figure isn't a ranking claim. No per-reader interval is registered.":
+        "סידור הטבלה לפי ערך אינו טענת דירוג. לא נרשם רווח סמך לכל מנוע בנפרד.",
+    "The registered verdict for HeOCR's modern model (#1916, five comparators) is unchanged: the claim isn't "
+    "supported.":
+        "ההכרעה הרשומה לגבי המודל המודרני של HeOCR (‎#1916, מול חמישה מנועים להשוואה) לא השתנתה: הטענה לא נתמכה.",
+    "Left out: reference lines that weren't independently checked or couldn't be checked, lines already exposed "
+    "publicly, and lines with known text overlap with project training for the models in the earlier registered runs. "
+    "The view wasn't rebuilt for models added later; for the three added HeOCR models, whether their training text "
+    "overlaps these pages' reference text is unknown.":
+        "הושמטו: שורות ייחוס שלא נבדקו באופן עצמאי או שלא ניתן היה לבדוק, שורות שכבר נחשפו לציבור, ושורות עם חפיפה "
+        "ידועה עם טקסט האימון של הפרויקט עבור המודלים בהרצות הרשומות הקודמות. התצוגה לא נבנתה מחדש עבור מודלים "
+        "שנוספו מאוחר יותר; לגבי שלושת מודלי HeOCR שנוספו, לא ידוע אם טקסט האימון שלהם חופף לטקסט הייחוס של העמודים האלה.",
+}
 
 
 def unified_name(row):
@@ -830,27 +895,36 @@ def unified_table(t, unified):
     )
 
 
-def summary_sets(data, historical, pbyh, pointed):
-    """Per set: its shown rows as (canonical name, exact CER), and its best HeOCR model as (name, CER)."""
+def summary_sets(data, historical, pbyh, pointed, row_notes=None):
+    """Per set: its shown rows as (canonical name, exact CER), and its registered HeOCR model as (name, CER)."""
     sets = {}
     if data is not None:
-        winner = best_modern_model(data["open"])
         rows = []
         heocr = None
-        for row in data["open"]["views"]["filtered"]["pooled"]["readers"]:
+        notes = (row_notes or {}).get("rows", {})
+        flagged, details = set(), {}
+        readers = data["open"]["views"]["filtered"]["pooled"]["readers"]
+        chosen = registered(readers, "p-mod-open", "reader_id")
+        for row in readers:
             value = Fraction(row["edits"], row["chars"])
             if row["reader_id"].startswith("heocr-"):
-                if row["reader_id"] == winner:
-                    heocr = ("HeOCR modern MEASURED v1.0" if winner == MODERN_MODEL_ID else row["reader"], value)
+                if row is chosen:
+                    heocr = ("HeOCR modern MEASURED v1.0", value)
                 continue
-            rows.append((CANON.get(ALIASES.get(row["reader_id"], row["reader_id"]), row["reader"]), value))
-        sets["modern"] = (rows, heocr)
+            name = CANON.get(ALIASES.get(row["reader_id"], row["reader_id"]), row["reader"])
+            rows.append((name, value))
+            note = notes.get(row["reader_id"])
+            if note is not None:
+                details[name] = note["note"]
+                if note.get("flagged_diagnostic"):
+                    flagged.add(name)
+        sets["modern"] = (rows, heocr, flagged, details)
     if historical is not None:
         rows, heocr = [], None
         for row in historical["readers"]:
             value = Fraction(row["filtered"]["edits"], row["filtered"]["chars"])
             if row["id"].startswith("heocr-"):
-                if heocr is None or value < heocr[1]:
+                if row["id"] == HEOCR_ROLE["p-hist-open"]:
                     heocr = (MODEL_NAMES.get(row["id"], row["name"]), value)
                 continue
             rows.append((CANON.get(ALIASES.get(row["id"], row["id"]), row["name"]), value))
@@ -862,7 +936,7 @@ def summary_sets(data, historical, pbyh, pointed):
                 continue
             value = Fraction(row["cer_b"]) / 100
             if row["heocr"]:
-                if heocr is None or value < heocr[1]:
+                if row["id"] == HEOCR_ROLE["pby-h-open"]:
                     heocr = (PBYH_V1_NAMES.get(row["id"], (row["label"],))[0], value)
                 continue
             rows.append((CANON.get(ALIASES.get(row["id"], row["id"]), row["label"]), value))
@@ -872,12 +946,22 @@ def summary_sets(data, historical, pbyh, pointed):
         for row in pointed["rows"]:
             value = Fraction(row["cer"])
             if row["lane"].startswith("heocr-"):
-                if heocr is None or value < heocr[1]:
+                if row["lane"] == HEOCR_ROLE["pby-h-pointed"]:
                     heocr = (MODEL_NAMES.get(row["lane"], row["reader"]), value)
                 continue
             rows.append((CANON.get(ALIASES.get(row["lane"], row["lane"]), row["reader"]), value))
         sets["pointed"] = (rows, heocr)
     return sets
+
+
+def row_footnotes(lang, footnotes):
+    """The C1 row notes of the combined table's rows, numbered as marked in its modern-print column."""
+    if not footnotes:
+        return ""
+    items = "".join(
+        f'<li class="note"><bdi>P-mod-open v0 · {e(name)}</bdi>: ' + translated_text(lang, note, C1_HE, "span", "")
+        + "</li>" for name, note in footnotes)
+    return f'<ol class="benchmark-table-notes">{items}</ol>'
 
 
 def summary_table(t, sets):
@@ -907,19 +991,27 @@ def summary_table(t, sets):
         best[key] = min((value for _, value in pool), default=None)
         best_open[key] = min((value for name, value in pool if reader_access.classify(name) == "open"), default=None)
 
+    details = sets["modern"][3] if "modern" in sets and len(sets["modern"]) > 3 else {}
+    footnotes = []
+
     def cell(key, name, value, model=None):
         if value is None:
-            mark = "<sup>*</sup>" if key == "modern" and name in HOSTED_KEYS else ""
-            return f'<td class="num">—{mark}</td>'
+            return '<td class="num">—</td>'
         score = percentage(value)
-        if value == best[key]:
+        mark = ""
+        if key == "modern" and name in details:
+            footnotes.append((name, details[name]))
+            mark = f"<sup>{len(footnotes)}</sup>"
+        if key == "modern" and len(sets["modern"]) > 2 and name in sets["modern"][2]:
+            pass
+        elif value == best[key]:
             score = (f'<span class="benchmark-best">{score}'
                      f'<span class="benchmark-sr-only"> ({e(t["best"])})</span></span>')
         elif reader_access.classify(name) == "open" and value == best_open[key]:
             score = (f'<span class="benchmark-best-open">{score}<span class="benchmark-sr-only"> '
                      f'({e(reader_access.BEST_OPEN[t["lang"]])})</span></span>')
         small = f'<small class="benchmark-fraction"><bdi>{e(model)}</bdi></small>' if model else ""
-        return f'<td class="num"><strong class="benchmark-score">{score}</strong>{small}</td>'
+        return f'<td class="num"><strong class="benchmark-score">{score}</strong>{mark}{small}</td>'
 
     heads = "".join(
         f'<th scope="col"><a href="#{anchor}"><bdi>{e(label)}</bdi></a></th>' for _, anchor, label in columns)
@@ -937,19 +1029,19 @@ def summary_table(t, sets):
         f'<table><caption class="benchmark-sr-only">{e(t["summary_title"])}</caption>'
         f'<thead><tr><th scope="col">{e(t["reader"])}</th>{heads}</tr></thead>'
         f'<tbody>{"".join(body)}</tbody></table></div>'
-        f'<p class="note benchmark-footnote"><sup>*</sup> {e(t["summary_hosted"])}</p>'
+        + row_footnotes(t["lang"], footnotes) +
         "</section>\n"
     )
 
 
 def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=None, hosted=None, pointed=None,
-         pbyh_v0=None, unified=None):
+         pbyh_v0=None, unified=None, row_notes=None):
     t = T[lang]
     toc = []
     open_panels = []
     if data is not None:
         toc.append(("p-mod-open", e(t["modern"]), None))
-        open_panels.append(open_results(t, data["open"], public_pages, api_rows, hosted))
+        open_panels.append(open_results(t, data["open"], public_pages, api_rows, hosted, row_notes))
     if historical is not None:
         toc.append(("p-hist-open", e(t["historical"]), None))
         open_panels.append(historical_results(t, historical))
@@ -970,10 +1062,10 @@ def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=No
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p><p>{e(t["reading"])} {link("methodology.html", t["method"])}</p>{preview_note}'
-                        + reader_access.legend(lang)),
+                        + reader_access.legend(lang, neutral=True)),
         shell.toc(lang, toc),
         unified_table(t, unified),
-        summary_table(t, summary_sets(data, historical, pbyh, pointed)),
+        summary_table(t, summary_sets(data, historical, pbyh, pointed, row_notes)),
         f'<section id="open" class="wrap domain"><h2 class="benchmark-sr-only">{e(t["open"])}</h2>',
         "".join(open_panels),
         "</section>\n",
@@ -990,11 +1082,11 @@ def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=No
 
 
 def write_pages(output_dir, data, public_pages, *, check, historical=None, api_rows=(), pbyh=None, hosted=None,
-                strict=False, pointed=None, pbyh_v0=None, unified=None):
+                strict=False, pointed=None, pbyh_v0=None, unified=None, row_notes=None):
     stale = []
     for lang in shell.LANGS:
         benchmark = page(lang, data, public_pages, historical=historical, api_rows=api_rows, pbyh=pbyh, hosted=hosted,
-                         pointed=pointed, pbyh_v0=pbyh_v0, unified=unified)
+                         pointed=pointed, pbyh_v0=pbyh_v0, unified=unified, row_notes=row_notes)
         if strict:
             reader_access.check_classified(benchmark)
         for key, output in (("bench", benchmark), ("methodology", build_methodology.page(lang))):

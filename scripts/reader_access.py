@@ -43,6 +43,15 @@ LEGEND = {
 BEST_OPEN = {"en": "Lowest error among open readers", "he": "שיעור השגיאות הנמוך ביותר בין המנועים הפתוחים"}
 BEST_OPEN_HIGH = {"en": "Highest among open readers", "he": "השיעור הגבוה ביותר בין המנועים הפתוחים"}
 SWATCH = {"en": ("Best", "Best open"), "he": ("הטוב ביותר", "הטוב בין הפתוחים")}
+# Where a column's marks must not read as a ranking claim (benchmarks page, lead 2026-11-29).
+NEUTRAL = {
+    "en": {"swatch": ("Lowest in column", "Lowest open"),
+           "best": "the lowest error in the column (or the highest mark recall). A mark is not a ranking claim.",
+           "best_open": "the lowest error among open readers, where it is not also the column's lowest."},
+    "he": {"swatch": ("הנמוך בעמודה", "הנמוך בין הפתוחים"),
+           "best": "שיעור השגיאות הנמוך ביותר בעמודה (או זיהוי הניקוד הגבוה ביותר). הסימון אינו טענת דירוג.",
+           "best_open": "שיעור השגיאות הנמוך ביותר בין המנועים הפתוחים, כשהוא אינו גם הנמוך בעמודה."},
+}
 
 
 def classify(name):
@@ -60,13 +69,14 @@ def badge(name, lang):
             f'{LABEL[lang][kind]}</span>')
 
 
-def legend(lang, *, highlights=True):
-    t = LEGEND[lang]
+def legend(lang, *, highlights=True, neutral=False):
+    t = {**LEGEND[lang], **({k: NEUTRAL[lang][k] for k in ("best", "best_open")} if neutral else {})}
+    swatch = NEUTRAL[lang]["swatch"] if neutral else SWATCH[lang]
     items = [f'<li><span class="reader-access reader-access-{k.replace("_", "-")}">{LABEL[lang][k]}</span> {t[k]}</li>'
              for k in KINDS]
     if highlights:
-        items.append(f'<li><span class="benchmark-best">{SWATCH[lang][0]}</span> {t["best"]}</li>')
-        items.append(f'<li><span class="benchmark-best-open">{SWATCH[lang][1]}</span> {t["best_open"]}</li>')
+        items.append(f'<li><span class="benchmark-best">{swatch[0]}</span> {t["best"]}</li>')
+        items.append(f'<li><span class="benchmark-best-open">{swatch[1]}</span> {t["best_open"]}</li>')
     return (f'<div class="reader-access-legend"><p class="reader-access-legend-title">{t["title"]}</p>'
             f'<ul>{"".join(items)}</ul></div>')
 

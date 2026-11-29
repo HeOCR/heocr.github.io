@@ -1,0 +1,58 @@
+{
+ "applies_to_sha256": "9b3f8557ff76be6ddb823dbd0397d2b4dc942d25020b2cc7ea46cfdbe6e4b424",
+ "rows": {
+  "claude-haiku-5-5": {
+   "capped_answers_of_65": 0,
+   "note": "Hosted, run 2026-11-29, one image per request. Output cap 4,096 tokens; 0 of 65 answers reached it.",
+   "output_cap_tokens": 4096,
+   "run_date": "2026-11-29",
+   "test_label": "added comparator, registered after the candidate's #1916 result was known"
+  },
+  "gemini-3-8-flash": {
+   "capped_answers_of_65": 0,
+   "flagged_diagnostic": true,
+   "not_the_configuration_of": "the 2026-11-24 Gemini diagnostic",
+   "note": "Hosted, run 2026-11-29. Flagged diagnostic with no launch weight: Gemini took part in building the references. Outside the test. Output cap 65,536 tokens; 0 of 65 answers reached it. Not the configuration of the 2026-11-24 Gemini diagnostic.",
+   "output_cap_tokens": 65536,
+   "run_date": "2026-11-29"
+  },
+  "google-docai": {
+   "capped_answers_of_65": 0,
+   "note": "Hosted, run 2026-11-29. REST requests with no language hint, each image in its own media type. Google's request settings differ between HeOCR's test sets. The response names no model.",
+   "run_date": "2026-11-29",
+   "test_label": "added comparator, registered after the candidate's #1916 result was known"
+  },
+  "google-vision": {
+   "capped_answers_of_65": 0,
+   "note": "Hosted, run 2026-11-29. REST requests with no language hint, each image in its own media type. Google's request settings differ between HeOCR's test sets. The response names no model.",
+   "run_date": "2026-11-29",
+   "test_label": "added comparator, registered after the candidate's #1916 result was known"
+  },
+  "heocr-literature-measured-v1-0": {
+   "note": "Off-domain model, run as a model file in this set's direct Tesseract setup; this isn't a measurement of the heocr package. No exact image match was found with the project's own training lists for it; the data behind the model it was started from isn't known. Whether its training text overlaps these pages' text is unknown.",
+   "off_domain": true,
+   "text_exposure": "unknown"
+  },
+  "heocr-old-print-v1-1": {
+   "note": "Off-domain model, run as a model file in this set's direct Tesseract setup; this isn't a measurement of the heocr package. No exact image match was found with the project's own training lists for it; the data behind the model it was started from isn't known. Whether its training text overlaps these pages' text is unknown.",
+   "off_domain": true,
+   "text_exposure": "unknown"
+  },
+  "heocr-pointed-measured-v1-0": {
+   "note": "Off-domain model, run as a model file in this set's direct Tesseract setup; this isn't a measurement of the heocr package. No exact image match was found with the project's own training lists for it; the data behind the model it was started from isn't known. Whether its training text overlaps these pages' text is unknown.",
+   "off_domain": true,
+   "text_exposure": "unknown"
+  },
+  "paddle": {
+   "note": "Run on CPU: the sealed output of the #1916 run."
+  }
+ },
+ "schema": "heocr.benchmark.c1.row_notes.v1",
+ "table": [
+  "Hosted rows are dated snapshots.",
+  "Run times aren't speed measurements.",
+  "A table in the order of a figure isn't a ranking claim. No per-reader interval is registered.",
+  "The registered verdict for HeOCR's modern model (#1916, five comparators) is unchanged: the claim isn't supported.",
+  "Left out: reference lines that weren't independently checked or couldn't be checked, lines already exposed publicly, and lines with known text overlap with project training for the models in the earlier registered runs. The view wasn't rebuilt for models added later; for the three added HeOCR models, whether their training text overlaps these pages' reference text is unknown."
+ ]
+}
