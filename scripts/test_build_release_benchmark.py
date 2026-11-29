@@ -607,11 +607,8 @@ class ReleaseBuilderTest(unittest.TestCase):
                          "9 images with artwork masked", "56 תמונות עם הפיקסלים המקוריים", "Haiku 4.5 hit its output",
                          "were measured separately on 56 images"):
                 self.assertNotIn(gone, output)
-            link = builder.ARCHIVE_PAGE[lang]
-            self.assertRegex(link, r"^https://github\.com/HeOCR/heocr\.github\.io/blob/[0-9a-f]{40}/")
-            self.assertNotIn("restricted", link)
             line = builder.archive_link(lang)
-            self.assertIn(link, line)
+            self.assertIn(f'href="{builder.ARCHIVE_PAGE}"', line)
             for table_id in re.findall(r'<div id="(p-mod-open-[^"]+)" class="benchmark-table', output):
                 self.assertEqual(table_block(output, table_id).count(line), 1, table_id)
             # The unified row whose reason speaks of another input scope says where those runs are kept.
@@ -620,6 +617,33 @@ class ReleaseBuilderTest(unittest.TestCase):
                      if line in item]
             self.assertEqual(len(boxed), 1)
             self.assertIn("Claude Haiku 4.5", boxed[0])
+
+    def test_archived_snapshot_is_the_old_page_with_a_banner_and_noindex(self):
+        import build_archive_snapshot as archive
+        import build_benchmarks as site
+        root = Path(site.__file__).resolve().parents[1]
+        for path, (original, _) in archive.PAGES.items():
+            page = (root / path).read_text(encoding="utf-8")
+            old = archive.source(original)
+            self.assertEqual(page.count(archive.ROBOTS), 1)
+            self.assertEqual(page.count('class="archive-banner"'), 1)
+            self.assertIn(archive.BANNER_TEXT + '<a href="../benchmarks.html"', page)
+            # The rows it exists to keep, and the same visible text apart from the banner.
+            for anchor in ("p-mod-open-api-scores-original-pooled", "p-mod-open-api-scores-masked-pooled"):
+                self.assertIn(f'id="{anchor}"', page)
+            text = lambda markup: " ".join(" ".join(PageText(markup).unboxed).split())
+            self.assertEqual(text(page).replace((archive.BANNER_TEXT + "benchmarks.html").strip() + " ", "", 1),
+                             text(old))
+            # Every relative link and asset resolves to a file in the site.
+            for url in re.findall(r'\b(?:href|src)="([^"#?:]+)(?:[#?][^"]*)?"', page):
+                target = (root / path).parent / url
+                self.assertTrue(target.is_file() or (target / "index.html").is_file(), (path, url))
+        # The live pages link to it, and no navigation does.
+        for live in ("benchmarks.html", "en/benchmarks.html"):
+            markup = (root / live).read_text(encoding="utf-8")
+            self.assertIn(f'href="{builder.ARCHIVE_PAGE}"', markup)
+            self.assertTrue(((root / live).parent / builder.ARCHIVE_PAGE).is_file())
+            self.assertNotIn("archive/", markup.split("<main", 1)[0])
 
     def test_unified_loader_refuses_figures_out_of_order(self):
         import build_benchmarks as site
