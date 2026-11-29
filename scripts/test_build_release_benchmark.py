@@ -276,18 +276,26 @@ class ReleaseBuilderTest(unittest.TestCase):
                 self.assertIn(builder.e(text), table)
                 if lang == "he":
                     self.assertIn(builder.e(builder.UNIFIED_HE[text]), table)
-            for absent in ("benchmark-best", 'class="ours"', "Lowest", "winner", "significan", "not run"):
+            for absent in ("benchmark-best", 'class="ours"', "Lowest", "winner", "significan"):
                 self.assertNotIn(absent, table)
-            rows = re.findall(r'<tr><th scope="row">.*?</tr>', table)
-            shown = [row for row in unified["readers"] if builder.unified_name(row) is not None]
-            self.assertEqual(len(rows), len(shown))
-            heocr = [row for row in rows if "HeOCR" in row]
-            self.assertEqual(len(heocr), 1)
-            self.assertIn("HeOCR old-print MEASURED v1.1", heocr[0])
-            for row, html_row in zip(shown, rows):
+            rows = re.findall(r'<tr><th scope="row">.*?</tr>(?:<tr class="benchmark-row-note">.*?</tr>)?', table)
+            self.assertEqual(len(rows), len(unified["readers"]))
+            heocr = [row for row in rows if "<bdi>HeOCR " in row]
+            self.assertEqual(len(heocr), 5)
+            self.assertEqual([row for row in heocr if "—" not in row.split("</tr>")[0]], [rows[0]])
+            self.assertIn("HeOCR old-print MEASURED v1.1", rows[0])
+            reasons = {row["reason"] for row in unified["readers"] if row["unified_cer"] is None}
+            site_wording = table
+            for reason in sorted(reasons, key=len, reverse=True):
+                site_wording = site_wording.replace(f'>{builder.e(reason)}</bdi>', "></bdi>")
+            self.assertNotIn("not run", site_wording)
+            for row, html_row in zip(unified["readers"], rows):
                 self.assertIn(builder.e(builder.unified_name(row)), html_row)
                 if row["unified_cer"] is None:
                     self.assertEqual(html_row.count('<td class="num">—</td>'), 2)
+                    self.assertIn(f'>{builder.e(row["reason"])}</bdi>', html_row)
+                    if lang == "he":
+                        self.assertIn(builder.e(builder.UNIFIED_HE[row["reason"]]), html_row)
                 else:
                     self.assertIn(f'<bdi dir="ltr">{row["unified_cer"] * 100:.2f}%</bdi>', html_row)
 

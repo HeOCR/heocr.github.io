@@ -240,7 +240,8 @@ def load_unified(path: Path, sha256: str):
         require("note" not in row or isinstance(row["note"], str) and row["note"].strip(), "unified row note")
         value, ci = row.get("unified_cer"), row.get("ci95")
         if value is None:
-            require(ci is None and "note" not in row, "unified reader without a figure")
+            require(ci is None and "note" not in row and isinstance(row.get("reason"), str) and row["reason"].strip(),
+                    "unified reader without a figure")
             without = True
             continue
         require(not without, "unified figures come first")

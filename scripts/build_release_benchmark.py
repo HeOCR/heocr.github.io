@@ -721,8 +721,17 @@ HOSTED_KEYS = ("Google Document AI OCR", "Google Cloud Vision")
 
 
 # Unified unpointed-print table (eval, 2026-11-29: restricted-eval #2108/#2116/#2146). One figure per reader, as in
-# scorer's file, in its order. No highlight, winner or significance wording anywhere in this table.
-UNIFIED_HEOCR = {"heocr-old-print-v1-1": "HeOCR old-print MEASURED v1.1"}
+# scorer's file, in its order. No highlight, winner or significance wording anywhere in this table. Every reader in
+# the file is listed, the HeOCR versions without a figure included (registration #2108 §4); the one-HeOCR-row rule is
+# for the per-set tables only. The site writes no cell wording of its own: a reader without a figure shows the
+# file's reason.
+UNIFIED_HEOCR = {
+    "heocr-old-print-v1-1": "HeOCR old-print MEASURED v1.1",
+    "heocr-old-print-v1-0": "HeOCR old-print MEASURED v1.0",
+    "heocr-modern-capture-1k": "HeOCR modern MEASURED v1.0",
+    "heocr-literature-measured-v1-0": "HeOCR literature MEASURED v1.0",
+    "heocr-pointed-measured-v1-0": "HeOCR pointed MEASURED v1.0",
+}
 UNIFIED_COPY = {
     "en": {
         "line": "Character error rate averaged over three unpointed-print test sets (modern, old print, literature); "
@@ -741,6 +750,12 @@ UNIFIED_COPY = {
 # its translation is updated.
 UNIFIED_HE = {
     "95% stratified cluster bootstrap interval": "רווח סמך 95%, ‏bootstrap מרובד לפי אשכולות",
+    "different input scope on modern print; not run on old print, literature":
+        "היקף קלט שונה בדפוס מודרני; לא הורץ בדפוס ישן ובספרות",
+    "not run on old print, literature": "לא הורץ בדפוס ישן ובספרות",
+    "not run on modern print, literature": "לא הורץ בדפוס מודרני ובספרות",
+    "not run on old print": "לא הורץ בדפוס ישן",
+    "not run on modern print": "לא הורץ בדפוס מודרני",
     "Mean of the page error rates on three held-out sets (modern print, old print, literature), equal weights. "
     "A summary defined after those results were known.":
         "ממוצע שיעורי השגיאה לעמוד בשלושה מערכי מבחן מוחזקים בצד (דפוס מודרני, דפוס ישן, ספרות), במשקל שווה. "
@@ -775,9 +790,9 @@ def unified_text(lang, text, tag="p", css="note"):
 
 
 def unified_name(row):
-    """The reader's name as the other tables on this page write it. Only one HeOCR version belongs in this table."""
+    """The reader's name as the other tables on this page write it. A new HeOCR version fails the build."""
     if row["id"].startswith("heocr-"):
-        return UNIFIED_HEOCR.get(row["id"])
+        return UNIFIED_HEOCR[row["id"]]
     return CANON.get(ALIASES.get(row["id"], row["id"]), row["label"])
 
 
@@ -792,17 +807,16 @@ def unified_table(t, unified):
     body = []
     for row in unified["readers"]:
         name = unified_name(row)
-        if name is None:
-            continue
         value, ci = row["unified_cer"], row["ci95"]
         figure = "—" if value is None else f'<strong class="benchmark-score">{percentage(Fraction(value))}</strong>'
         bounds = "—" if ci is None else numbers("–".join(
             f"{Decimal(bound) * 100:.2f}%" for bound in ci))
         body.append(f'<tr><th scope="row"><bdi>{e(name)}</bdi>{reader_access.badge(name, lang)}</th>'
                     f'<td class="num">{figure}</td><td class="num">{bounds}</td></tr>')
-        if "note" in row:
+        text = row["reason"] if value is None else row.get("note")
+        if text is not None:
             body.append('<tr class="benchmark-row-note"><td colspan="3">'
-                        + unified_text(lang, row["note"], "div") + "</td></tr>")
+                        + unified_text(lang, text, "div") + "</td></tr>")
     return (
         '<section id="unified" class="wrap domain">'
         f'<p class="benchmark-summary-line">{e(copy["line"])}</p>'
