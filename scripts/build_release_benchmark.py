@@ -343,6 +343,10 @@ def archive_link(lang):
 
 # Eval, 2026-11-29 (binding): wherever a table highlights or orders readers, this stays visible. A table that
 # prints per-reader intervals shows the first sentence only: "No per-reader interval is registered" isn't true there.
+class PartialScope(str):
+    """A score on a different page set than its column: its scope stays visible on the score's line (eval)."""
+
+
 class Expandable(str):
     """Cell detail shown only on request: a small grey icon on the score's line opens it in the same cell."""
 
@@ -439,7 +443,10 @@ def result_table(t, table_id, caption, columns, rows, *, highlight=True, general
                 score = (f'<span class="benchmark-best-open">{score}<span class="benchmark-sr-only"> '
                          f'({e(open_label)})</span></span>')
             # Owner 2026-11-29: every secondary line in a score cell sits behind a small grey icon on the score's line.
-            if fraction:
+            if isinstance(fraction, PartialScope):
+                # Different page set than the column: shown inline, on the score's line (eval, 2026-11-29).
+                small = f'<small class="cell-scope">{fraction}</small>'
+            elif fraction:
                 more = t["cell_more"] if isinstance(fraction, Expandable) else t["cell_detail"]
                 small = (f'<details class="cell-more"><summary title="{e(more)}" aria-label="{e(more)}">'
                          f'</summary><small class="benchmark-fraction">{fraction.removeprefix("<br>")}</small></details>')
@@ -708,7 +715,7 @@ def pbyh_v1_results(t, data):
         low_b, high_b = row["ci_book"]
         interval = Expandable(f'{e(t["interval_work"])}{numbers(f"{low_w}–{high_w}")}<br>'
                               f'{e(t["interval_book"])}{numbers(f"{low_b}–{high_b}")}')
-        first = f'<br>{e(t["on_pages"].format(count=row["a_pages"]))}' if row["a_pages"] else ""
+        first = PartialScope(e(t["on_pages"].format(count=row["a_pages"]))) if row["a_pages"] else ""
         rows.append({"id": row["id"], "name": name, "ours": row["id"] == HEOCR_ROLE["pby-h-open"], "model_url": url,
                      "heocr": row["heocr"],
                      "cells": [(Fraction(row["cer_b"]) / 100, interval), (Fraction(row["cer_a"]) / 100, first)]})

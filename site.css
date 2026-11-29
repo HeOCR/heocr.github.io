@@ -738,3 +738,6 @@ td details.cell-more > .benchmark-fraction { display: block; }
 
 /* Owner 2026-11-29: the primary-measure star sits on the header label's line. */
 th .benchmark-primary { display: inline; margin-inline-start: 3px; font-size: 0.85em; }
+
+/* A score on a different page set than its column: scope shown inline on the score's line. */
+td .cell-scope { display: inline; margin-inline-start: 4px; color: var(--muted); font-size: 0.72rem; white-space: nowrap; }
