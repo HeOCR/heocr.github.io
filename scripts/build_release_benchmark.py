@@ -21,11 +21,9 @@ MODERN_MODEL = "https://huggingface.co/HeOCR/heocr-modern-measured/tree/v1.0"
 MODERN_MODEL_ID = "heocr-modern-capture-1k"
 LITERATURE_MODEL = "https://huggingface.co/HeOCR/heocr-literature-measured/tree/v1.0"
 POINTED_MODEL = "https://huggingface.co/HeOCR/heocr-pointed-measured/tree/v1.0"
-# The last published page that shows the earlier hosted tables (56 images; 9 artwork-masked), pinned to its commit.
-# Eval, 2026-11-29: the archive line's link must be public and really show those rows. GitHub shows it as source.
-ARCHIVE_COMMIT = "b8e8f423c056a6e03888d8080b3635462790820f"
-ARCHIVE_PAGE = {lang: f"https://github.com/HeOCR/heocr.github.io/blob/{ARCHIVE_COMMIT}/{path}"
-                for lang, path in (("en", "en/benchmarks.html"), ("he", "benchmarks.html"))}
+# The earlier hosted tables (56 images; 9 artwork-masked) stay readable in a frozen snapshot of the page that last
+# showed them (build_archive_snapshot.py; lead, 2026-11-29). The path is the same from either language's page.
+ARCHIVE_PAGE = "archive/benchmarks-2026-11-29.html"
 # Public names for eval's PBY-H lanes (restricted-eval#1969 public rows).
 # One public name per model (site review 2, FIX-05 / COPY-11), keyed by eval's reader id or lane, so
 # eval's score files stay as eval wrote them. The form matches the download page and the HF repos.
@@ -77,7 +75,8 @@ T = {
         "summary_title": "Combined results by test set",
         "notes_count": "Notes ({count})",
         # Lead, 2026-11-29: this line replaces the older hosted tables. (text before the link, link text, text after)
-        "archive_line": ("Earlier hosted runs on a different 56-image input set are ", "archived in the records", "."),
+        "archive_line": ("Earlier hosted runs on different 56-image and 9-image (artwork-masked) input sets are ",
+                         "archived in the records", "."),
         "flag_tag": "flagged diagnostic", "kept_vowels": "vowel points kept",
         "summary_line": "Character error rate per test set; lower is better. Full detail in the tables below.",
         "summary_heocr": "HeOCR models",
@@ -182,7 +181,8 @@ T = {
         "numbers": "מספרים שלא זוהו",
         "summary_title": "תוצאות מאוחדות לפי מערך מבחן",
         "notes_count": "הערות ({count})",
-        "archive_line": ("הרצות קודמות של שירותים מקוונים, על קבוצת קלט אחרת של 56 תמונות, ", "שמורות ברשומות", "."),
+        "archive_line": ("הרצות קודמות של שירותים מקוונים, על קבוצות קלט אחרות של 56 תמונות ושל 9 תמונות "
+                         "(עם סמלים מוסתרים), ", "שמורות ברשומות", "."),
         "flag_tag": "בדיקה אבחונית מסומנת", "kept_vowels": "כולל ניקוד",
         "summary_line": "שיעור שגיאות תווים לכל מערך מבחן; נמוך יותר טוב יותר. פירוט מלא בטבלאות שלמטה.",
         "summary_heocr": "מודלי HeOCR",
@@ -338,7 +338,7 @@ def caveat(text, *, css="note", identifier=None):
 
 def archive_link(lang):
     before, label, after = T[lang]["archive_line"]
-    return f'{e(before)}{link(ARCHIVE_PAGE[lang], label)}{e(after)}'
+    return f'{e(before)}{link(ARCHIVE_PAGE, label)}{e(after)}'
 
 
 # Eval, 2026-11-29 (binding): wherever a table highlights or orders readers, this stays visible. A table that
