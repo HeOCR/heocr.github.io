@@ -283,7 +283,7 @@ class ReleaseBuilderTest(unittest.TestCase):
             heocr = [row for row in rows if "<bdi>HeOCR " in row]
             self.assertEqual(len(heocr), 5)
             self.assertEqual([row for row in heocr if "—" not in row.split("</tr>")[0]], [rows[0]])
-            self.assertIn("HeOCR old-print MEASURED v1.1", rows[0])
+            self.assertIn("HeOCR P-hist MEASURED v1.1", rows[0])
             reasons = {row["reason"] for row in unified["readers"] if row["unified_cer"] is None}
             site_wording = table
             for reason in sorted(reasons, key=len, reverse=True):

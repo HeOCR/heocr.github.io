@@ -726,8 +726,8 @@ HOSTED_KEYS = ("Google Document AI OCR", "Google Cloud Vision")
 # for the per-set tables only. The site writes no cell wording of its own: a reader without a figure shows the
 # file's reason.
 UNIFIED_HEOCR = {
-    "heocr-old-print-v1-1": "HeOCR old-print MEASURED v1.1",
-    "heocr-old-print-v1-0": "HeOCR old-print MEASURED v1.0",
+    "heocr-old-print-v1-1": "HeOCR P-hist MEASURED v1.1",
+    "heocr-old-print-v1-0": "HeOCR P-hist MEASURED v1.0",
     "heocr-modern-capture-1k": "HeOCR modern MEASURED v1.0",
     "heocr-literature-measured-v1-0": "HeOCR literature MEASURED v1.0",
     "heocr-pointed-measured-v1-0": "HeOCR pointed MEASURED v1.0",
