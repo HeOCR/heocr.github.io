@@ -726,6 +726,7 @@ def open_results(t, data, public_pages, api_rows, row_notes=None):
     def set_caveats(table_id, capture_note):
         return [*about, caveat(capture_note),
                 caveat(t["c1_reference_note"], identifier=f"{table_id}-reference-note"),
+                caveat(benchmark_release_data.C1_ORDER_NOTE[t["lang"]]),
                 caveat(t["modern_notes"]), *archived]
 
     tables = {
@@ -1029,7 +1030,7 @@ def unified_table(t, unified, archived=False):
         f'<thead><tr><th scope="col">{e(t["reader"])}</th><th scope="col">{e(copy["figure"])}</th>'
         f'<th scope="col">{heading}</th></tr></thead>'
         f'<tbody>{"".join(body)}</tbody></table></div>{ranking_line(lang, "first")}'
-        f'{table_notes(t, "unified", row_notes, caveats=[caveat(page_text(lang, unified["settings_note"], UNIFIED_HE))])}'
+        f'{table_notes(t, "unified", row_notes, caveats=[caveat(page_text(lang, unified["settings_note"], UNIFIED_HE)), caveat("P-mod-open v0: " + benchmark_release_data.C1_ORDER_NOTE[lang])])}'
         '</div>'
     )
     return ('<section id="unified" class="wrap domain">' + disclosure(copy["title"], inner) + "</section>\n")
