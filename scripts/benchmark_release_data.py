@@ -219,6 +219,12 @@ def load(path: Path, sha256: str):
 
 
 ROW_NOTES_SCHEMA = "heocr.benchmark.c1.row_notes.v1"
+# The reference line-order caveat shown beside every public C1 v0 (P-mod-open v0) figure: eval's wording, byte for byte
+# (restricted-eval#2628, records/eval_c1_v0_reference_order_ruling_2026-12-01 §3).
+C1_ORDER_NOTE = {
+    "en": "Reference line order: on 16 of the 31 pages, the reference may order some lines across columns or margins rather than in reading order (an automatic flag, which also catches tables). The effect hasn't been measured; it may affect page-level scores and comparisons between readers that order text differently.",
+    "he": "סדר השורות בטקסט הייחוס: ב־16 מתוך 31 העמודים ייתכן שחלק מהשורות מסודרות לרוחב טורים או שוליים ולא בסדר הקריאה (סימון אוטומטי, שמסמן גם טבלאות). ההשפעה לא נמדדה; היא עשויה להשפיע על ציון העמוד ועל השוואה בין קוראים שמסדרים טקסט באופן שונה.",
+}
 
 
 def load_row_notes(path: Path, sha256: str, scores_sha256: str):

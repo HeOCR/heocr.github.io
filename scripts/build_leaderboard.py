@@ -8,7 +8,7 @@ from pathlib import Path
 
 import reader_access
 import shell
-from benchmark_release_data import PMOD_OPEN_V0_DOI_URL
+from benchmark_release_data import C1_ORDER_NOTE, PMOD_OPEN_V0_DOI_URL
 from leaderboard_results import (
     API_EXECUTIONS, API_STATUSES, API_TIMING_LABEL, CATEGORIES, DATASET,
     DOCUMENT_TYPES, EFFICIENCY_EXECUTIONS, EFFICIENCY_PLATFORMS,
@@ -237,7 +237,8 @@ def document_types(data, lang):
     title, note, reader_label, bias = TYPE_COPY[lang]
     columns = (reader_label, *(label[index] for label in TYPE_CAPTURES.values()))
     headings = "".join(f'<th scope="col">{e(label)}</th>' for label in columns)
-    parts = [f'<section class="wrap domain" id="document-types"><h2>{e(title)}</h2><p>{e(note)}</p>']
+    parts = [f'<section class="wrap domain" id="document-types"><h2>{e(title)}</h2><p>{e(note)}</p>'
+             f'<p class="note">{e(C1_ORDER_NOTE[lang])}</p>']
     for scope, (count, *names) in TYPE_SCOPES.items():
         parts.append(f'<details class="method"{" open" if scope == "matched" else ""}>'
                      f'<summary>{e(names[index])} · {count}</summary>')
@@ -301,6 +302,7 @@ def page(lang, data):
         shell.page_head(e(t["title"]), intro),
         shell.toc(lang, categories),
         f'<section class="wrap domain" id="C1"><h2>{name}</h2><p>{scope}</p>',
+        f'<p class="note">{e(C1_ORDER_NOTE[lang])}</p>',
         table(data, "filtered", lang),
         f'<details class="method"><summary>{e(VIEWS["all"][index])}</summary>',
         table(data, "all", lang),
