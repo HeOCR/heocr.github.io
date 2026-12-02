@@ -21,16 +21,49 @@ class SystemTablesTest(unittest.TestCase):
             self.assertEqual(re.findall(r"\d+(?:\.\d+)?%", html), [])                      # no percentage anywhere
             self.assertNotIn("benchmark-best", html)                                       # nothing is marked best
 
-    def test_structure_four_systems_two_capture_columns_modes_only_where_named_and_collapsed_recognizers(self):
+    def test_structure_four_systems_the_sets_own_columns_no_mode_row_and_collapsed_reading_models(self):
         html = b.page("en", self.data)
+        self.assertEqual([x["code"] for x in self.data["benchmarks"]], ["PH1", "PS-v1", "UC-W"])
         for bench in self.data["benchmarks"]:
             main = re.search(rf'<div id="{bench["id"]}-systems".*?</table>', html, re.S).group(0)
             self.assertEqual(main.count("<tr"), 1 + 4)                                     # head + heocr, two Rivok, stock
-            self.assertEqual(len(re.findall(r'<th scope="col">', main)), 3)                # system + phone + scanner
+            self.assertEqual(len(re.findall(r'<th scope="col">', main)), 1 + len(bench["columns"]))
             self.assertEqual(f'id="{bench["id"]}-modes"' in html, bool(bench["modes"]))
-        self.assertEqual(html.count('<details class="method benchmark-details">'), 1)      # the recognizers table, collapsed
+        self.assertEqual([len(x["columns"]) for x in self.data["benchmarks"]], [2, 5, 1])   # phone+scanner, five conditions, one measure
+        self.assertNotIn("-modes", html)                                                    # no dedicated-mode row yet
+        self.assertNotIn("old-print", html)
+        self.assertEqual(html.count('<details class="method benchmark-details">'), 1)      # the reading-models table, collapsed
         self.assertNotIn("<details class=\"method benchmark-details\" open", html)
-        self.assertIn("heocr 0.4.0, defaults", html.replace('<bdi dir="ltr">', "").replace("</bdi>", ""))
+
+    def test_no_template_marks_and_the_agreed_wording(self):
+        for lang in ("he", "en"):
+            html = b.page(lang, self.data)
+            self.assertNotIn("{{", html)
+            self.assertNotIn("}}", html.split("<main")[1])
+        he = b.page("he", self.data)
+        for old in ("דפוס עתיק", "המזהה", "חלקי המערכת"):
+            self.assertNotIn(old, he)
+        for new in ("מודל הקריאה", "מה במערכת"):
+            self.assertIn(new, he)
+        self.assertIn("עמודים מודפסים, כמה צלמים וסורק", he)
+        self.assertIn('<small class="set-code">PH1</small>', he)
+
+    def test_heocr_parts_and_the_others(self):
+        en = b.page("en", self.data)
+        import html as htmllib
+        text = htmllib.unescape(re.sub(r"<[^>]+>", " ", en))
+        for needle in ("PP-OCRv5 mobile detector for photos", "Tesseract's page segmentation for scans", "orient-v1",
+                       "Modern MEASURED v1.0, a fine-tune of Rivok's Tesseract model", "heb_rivok 2.0, run by plain Tesseract",
+                       "paddleocr-hebrew", "tessdata_best heb"):
+            self.assertIn(needle, text)
+
+    def test_no_partner_name_and_uc_w_says_only_what_was_agreed(self):
+        for lang in ("he", "en"):
+            html = b.page(lang, self.data)
+            for word in ("CBS", "הלמ\"ס", "tender", "מכרז"):
+                self.assertNotIn(word, html)
+        uc = [x for x in self.data["benchmarks"] if x["code"] == "UC-W"][0]
+        self.assertEqual(uc["line"]["en"], "Supervision reports, kept private, aggregate results. One column: fields read correctly, higher is better.")
 
     def test_one_language_per_page_and_both_pages_render(self):
         he, en = b.page("he", self.data), b.page("en", self.data)
@@ -41,9 +74,9 @@ class SystemTablesTest(unittest.TestCase):
     def test_row_parts_and_cell_details_sit_behind_the_icon_and_cells_fill_from_the_data_file(self):
         html = b.page("en", self.data)
         self.assertIn("Evaluations on this set: –", html)
-        self.assertIn("Detector", html)
+        self.assertIn("Finding the text", html)
         filled = json.loads(json.dumps(self.data))
-        filled["cells"][b.cell_key("c1", "heocr", "phone")] = {"value": 4.25, "evaluations": 12, "interval": [3.0, 5.5]}
+        filled["cells"][b.cell_key("ph1", "heocr", "phone")] = {"value": 4.25, "evaluations": 12, "interval": [3.0, 5.5]}
         html = b.page("en", filled)
         self.assertIn(">4.2%</strong>", html)
         self.assertIn("Evaluations on this set: 12", html)

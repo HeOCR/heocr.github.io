@@ -1,7 +1,7 @@
 {
   "schema": "heocr.system_tables.v1",
   "status": "placeholder",
-  "status_note": "Every figure is a placeholder (null). The release run fills value, evaluations and interval per cell; nothing here comes from a message or an older run.",
+  "status_note": "Every figure is a placeholder (null). Figures come later, from scorer's records by path, never typed in by hand: the release run fills value, evaluations and interval per cell.",
   "heocr_version": "0.4.0",
   "systems": [
     {
@@ -11,11 +11,26 @@
         "en": "{{heocr 0.4.0}}, defaults"
       },
       "parts": {
-        "detector": null,
-        "updown": null,
-        "recognizer": null,
-        "order": null,
-        "tables": null
+        "detector": {
+          "he": "גלאי {{PP-OCRv5 mobile}} בצילומים; פיצול העמוד של {{Tesseract}} בסריקות",
+          "en": "PP-OCRv5 mobile detector for photos; Tesseract's page segmentation for scans"
+        },
+        "updown": {
+          "he": "מסווג למעלה/למטה של {{heocr}}, {{orient-v1}}",
+          "en": "heocr's own up/down classifier, orient-v1"
+        },
+        "recognizer": {
+          "he": "{{Modern MEASURED v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}",
+          "en": "Modern MEASURED v1.0, a fine-tune of Rivok's Tesseract model"
+        },
+        "order": {
+          "he": "הכללים של {{heocr}}",
+          "en": "heocr's own rules"
+        },
+        "tables": {
+          "he": "הכללים של {{heocr}}",
+          "en": "heocr's own rules"
+        }
       }
     },
     {
@@ -25,11 +40,26 @@
         "en": "{{Rivok Tesseract}}, defaults"
       },
       "parts": {
-        "detector": null,
-        "updown": null,
-        "recognizer": null,
-        "order": null,
-        "tables": null
+        "detector": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        },
+        "updown": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        },
+        "recognizer": {
+          "he": "{{heb_rivok 2.0}}, מופעל על ידי {{Tesseract}} רגיל",
+          "en": "heb_rivok 2.0, run by plain Tesseract"
+        },
+        "order": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        },
+        "tables": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        }
       }
     },
     {
@@ -39,25 +69,55 @@
         "en": "{{Rivok Paddle}}, defaults"
       },
       "parts": {
-        "detector": null,
-        "updown": null,
-        "recognizer": null,
-        "order": null,
-        "tables": null
+        "detector": {
+          "he": "כברירת המחדל של {{paddleocr-hebrew}} (לפי ה-{{README}} שלו)",
+          "en": "as paddleocr-hebrew's README defaults"
+        },
+        "updown": {
+          "he": "כברירת המחדל של {{paddleocr-hebrew}} (לפי ה-{{README}} שלו)",
+          "en": "as paddleocr-hebrew's README defaults"
+        },
+        "recognizer": {
+          "he": "{{paddleocr-hebrew}}",
+          "en": "paddleocr-hebrew"
+        },
+        "order": {
+          "he": "כברירת המחדל של {{paddleocr-hebrew}} (לפי ה-{{README}} שלו)",
+          "en": "as paddleocr-hebrew's README defaults"
+        },
+        "tables": {
+          "he": "כברירת המחדל של {{paddleocr-hebrew}} (לפי ה-{{README}} שלו)",
+          "en": "as paddleocr-hebrew's README defaults"
+        }
       }
     },
     {
       "id": "stock_tesseract",
       "name": {
-        "he": "{{Tesseract}} רגיל ({{tessdata_best heb}}), ברירות מחדל",
-        "en": "Stock {{Tesseract}} ({{tessdata_best heb}}), defaults"
+        "he": "{{Tesseract}} רגיל, ברירות מחדל",
+        "en": "Stock {{Tesseract}}, defaults"
       },
       "parts": {
-        "detector": null,
-        "updown": null,
-        "recognizer": "tessdata_best heb",
-        "order": null,
-        "tables": null
+        "detector": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        },
+        "updown": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        },
+        "recognizer": {
+          "he": "{{tessdata_best heb}}",
+          "en": "tessdata_best heb"
+        },
+        "order": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        },
+        "tables": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        }
       }
     }
   ],
@@ -65,87 +125,132 @@
     {
       "id": "heocr",
       "name": {
-        "he": "המזהה של {{heocr 0.4.0}}",
-        "en": "{{heocr 0.4.0}} recognizer"
+        "he": "מודל הקריאה של {{heocr 0.4.0}} (Modern MEASURED v1.0)",
+        "en": "{{heocr 0.4.0}} reading model (Modern MEASURED v1.0)"
       }
     },
     {
       "id": "rivok_tesseract",
       "name": {
-        "he": "המזהה של {{Rivok Tesseract}}",
-        "en": "{{Rivok Tesseract}} recognizer"
+        "he": "מודל הקריאה של {{Rivok Tesseract}} (heb_rivok 2.0)",
+        "en": "{{Rivok Tesseract}} reading model (heb_rivok 2.0)"
       }
     },
     {
       "id": "rivok_paddle",
       "name": {
-        "he": "המזהה של {{Rivok Paddle}}",
-        "en": "{{Rivok Paddle}} recognizer"
+        "he": "מודל הקריאה של {{Rivok Paddle}} (paddleocr-hebrew)",
+        "en": "{{Rivok Paddle}} reading model (paddleocr-hebrew)"
       }
     },
     {
       "id": "stock_tesseract",
       "name": {
-        "he": "{{Tesseract}} רגיל ({{tessdata_best heb}})",
-        "en": "Stock {{Tesseract}} ({{tessdata_best heb}})"
+        "he": "מודל הקריאה של {{Tesseract}} רגיל (tessdata_best heb)",
+        "en": "Stock {{Tesseract}} reading model (tessdata_best heb)"
       }
     }
   ],
-  "captures": [
-    "phone",
-    "scanner"
-  ],
   "benchmarks": [
     {
-      "id": "c1",
-      "name": {
-        "he": "{{P-mod-open v0 (C1)}}",
-        "en": "{{P-mod-open v0 (C1)}}"
+      "id": "ph1",
+      "code": "PH1",
+      "title": {
+        "he": "עמודים מודפסים, כמה צלמים וסורק",
+        "en": "Printed pages, several photographers and a scanner"
       },
-      "metric": {
-        "he": "שגיאת תווים בעמוד (CER), נמוך עדיף",
-        "en": "Page character error rate (CER), lower is better"
+      "line": {
+        "he": "25 עמודים מודפסים ו-52 צילומים שלהם: 27 צילומי טלפון של 5 אנשים ו-25 סריקות. שגיאת תווים בעמוד (CER), נמוך עדיף.",
+        "en": "25 printed pages and 52 captures of them: 27 phone photos by 5 people and 25 scans. Page character error rate (CER), lower is better."
       },
-      "modes": [
+      "columns": [
         {
-          "id": "oldprint_example",
-          "preview_example": true,
-          "name": {
-            "he": "{{heocr}}, מצב דפוס עתיק",
-            "en": "{{heocr}}, old-print mode"
-          },
-          "parts": {
-            "detector": null,
-            "updown": null,
-            "recognizer": null,
-            "order": null,
-            "tables": null
+          "id": "phone",
+          "label": {
+            "he": "צילומי טלפון",
+            "en": "Phone photos"
+          }
+        },
+        {
+          "id": "scanner",
+          "label": {
+            "he": "סורק",
+            "en": "Scanner"
           }
         }
-      ]
-    },
-    {
-      "id": "ph1_test",
-      "name": {
-        "he": "{{PH1 TEST}}",
-        "en": "{{PH1 TEST}}"
-      },
-      "metric": {
-        "he": "שגיאת תווים בעמוד (CER), נמוך עדיף",
-        "en": "Page character error rate (CER), lower is better"
-      },
+      ],
       "modes": []
     },
     {
-      "id": "ph2_test",
-      "name": {
-        "he": "{{PH2-TEST}}",
-        "en": "{{PH2-TEST}}"
+      "id": "psv1",
+      "code": "PS-v1",
+      "title": {
+        "he": "עמודים מודפסים בתנאי צילום קשים",
+        "en": "Printed pages in hard shooting conditions"
       },
-      "metric": {
-        "he": "שגיאת תווים בעמוד (CER), נמוך עדיף",
-        "en": "Page character error rate (CER), lower is better"
+      "line": {
+        "he": "12 עמודים מודפסים ו-153 צילומי טלפון שלהם, מ-3 טלפונים, בארבעה תנאים: שטוח, בזווית, מקומט ובתאורה חלשה. שגיאת תווים בעמוד (CER), נמוך עדיף.",
+        "en": "12 printed pages and 153 phone photos of them, from 3 phones, in four conditions: flat, at an angle, crumpled and in low light. Page character error rate (CER), lower is better."
       },
+      "columns": [
+        {
+          "id": "all",
+          "label": {
+            "he": "הכול",
+            "en": "All"
+          }
+        },
+        {
+          "id": "flat",
+          "label": {
+            "he": "שטוח",
+            "en": "Flat"
+          }
+        },
+        {
+          "id": "angle",
+          "label": {
+            "he": "בזווית",
+            "en": "Angle"
+          }
+        },
+        {
+          "id": "crumpled",
+          "label": {
+            "he": "מקומט",
+            "en": "Crumpled"
+          }
+        },
+        {
+          "id": "lowlight",
+          "label": {
+            "he": "תאורה חלשה",
+            "en": "Low light"
+          }
+        }
+      ],
+      "modes": []
+    },
+    {
+      "id": "ucw",
+      "code": "UC-W",
+      "title": {
+        "he": "דוחות אמיתיים: כמה שדות נקראו נכון",
+        "en": "Real reports: how many fields were read correctly"
+      },
+      "line": {
+        "he": "דוחות פיקוח, נשמרים פרטיים, תוצאות מצרפיות. עמודה אחת: שדות שנקראו נכון, גבוה עדיף.",
+        "en": "Supervision reports, kept private, aggregate results. One column: fields read correctly, higher is better."
+      },
+      "columns": [
+        {
+          "id": "fields",
+          "label": {
+            "he": "שדות שנקראו נכון",
+            "en": "Fields read correctly"
+          }
+        }
+      ],
       "modes": []
     }
   ],

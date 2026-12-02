@@ -32,29 +32,29 @@ STR = {
         "title": "Benchmarks: heocr as a system",
         "lede": "Each system is run on its own defaults, the way a user would run it. The row is the whole system, not one part of it.",
         "preview": "Preview of the table layout. Every figure is a placeholder (–) until the release run; nothing is measured yet.",
-        "reading": "Open the small ⓘ beside a row name to see its parts, and beside a figure to see how many evaluations stand behind it and the interval.",
-        "system": "System", "phone": "Phone photos", "scanner": "Scanner",
-        "parts": "Parts of this system", "cell_more": "Evaluations and interval",
+        "reading": "Open the small ⓘ beside a row name to see what is in the system, and beside a figure to see how many evaluations stand behind it and the interval.",
+        "system": "System",
+        "parts": "What is in this system", "cell_more": "Evaluations and interval",
         "evaluations": "Evaluations on this set", "interval": "Interval",
-        "part": {"detector": "Detector", "updown": "Up/down", "recognizer": "Recognizer", "order": "Reading order", "tables": "Tables"},
+        "part": {"detector": "Finding the text", "updown": "Which way up", "recognizer": "Reading model", "order": "Order of the text", "tables": "Tables"},
         "modes": "A dedicated mode, chosen by document type and fixed before testing", "example": "layout example",
-        "recognizers": "Recognizers alone (for researchers)", "recognizers_note": "The recognizer of each system on its own, without the rest of the system.",
-        "recognizer": "Recognizer", "toc_recognizers": "Recognizers alone", "metric": "Measure",
-        "caption": "{name}: {metric}",
+        "recognizers": "Reading models alone (for researchers)", "recognizers_note": "The reading model of each system on its own, without the rest of the system.",
+        "recognizer": "Reading model", "toc_recognizers": "Reading models alone",
+        "caption": "{name}",
     },
     "he": {
         "title": "מדדי ביצועים: heocr כמערכת",
         "lede": "כל מערכת רצה על ברירות המחדל שלה, כפי שמשתמש היה מפעיל אותה. השורה היא המערכת כולה, לא חלק ממנה.",
         "preview": "תצוגה מקדימה של פריסת הטבלאות. כל נתון הוא מקום שמור (–) עד לריצת השחרור; עדיין לא נמדד דבר.",
-        "reading": "ליד שם השורה אפשר לפתוח את ⓘ הקטן כדי לראות את חלקי המערכת, וליד נתון כדי לראות על כמה הערכות הוא מבוסס ומה המרווח.",
-        "system": "מערכת", "phone": "צילומי טלפון", "scanner": "סורק",
-        "parts": "חלקי המערכת", "cell_more": "הערכות ומרווח",
+        "reading": "ליד שם השורה אפשר לפתוח את ⓘ הקטן כדי לראות מה במערכת, וליד נתון כדי לראות על כמה הערכות הוא מבוסס ומה המרווח.",
+        "system": "מערכת",
+        "parts": "מה במערכת", "cell_more": "הערכות ומרווח",
         "evaluations": "הערכות על הקבוצה", "interval": "מרווח",
-        "part": {"detector": "גלאי", "updown": "למעלה/למטה", "recognizer": "מזהה", "order": "סדר קריאה", "tables": "טבלאות"},
+        "part": {"detector": "איתור הטקסט", "updown": "איזה צד למעלה", "recognizer": "מודל הקריאה", "order": "סדר הטקסט", "tables": "טבלאות"},
         "modes": "מצב ייעודי, נבחר לפי סוג המסמך ונקבע לפני הבדיקה", "example": "דוגמת פריסה",
-        "recognizers": "המזהים לבדם (לחוקרים)", "recognizers_note": "המזהה של כל מערכת לבדו, בלי יתר חלקי המערכת.",
-        "recognizer": "מזהה", "toc_recognizers": "המזהים לבדם", "metric": "מדד",
-        "caption": "{name}: {metric}",
+        "recognizers": "מודלי הקריאה לבדם (לחוקרים)", "recognizers_note": "מודל הקריאה של כל מערכת לבדו, בלי יתר המערכת.",
+        "recognizer": "מודל הקריאה", "toc_recognizers": "מודלי הקריאה לבדם",
+        "caption": "{name}",
     },
 }
 
@@ -100,8 +100,11 @@ def detail(t: dict, cell: dict | None) -> str:
             f'{e(t["interval"])}: {interval_text}</small>')
 
 
-def parts_detail(t: dict, parts: dict) -> str:
-    items = "".join(f'<li>{e(t["part"][p])}: <bdi>{e(parts.get(p) or PLACEHOLDER)}</bdi></li>' for p in PARTS)
+def parts_detail(t: dict, lang: str, parts: dict) -> str:
+    def value(p):
+        v = parts.get(p)
+        return PLACEHOLDER if not v else (v[lang] if isinstance(v, dict) else v)
+    items = "".join(f'<li>{e(t["part"][p])}: {rich(value(p))}</li>' for p in PARTS)
     return f'<small class="benchmark-fraction"><strong>{e(t["parts"])}</strong><ul class="system-parts">{items}</ul></small>'
 
 
@@ -109,18 +112,19 @@ def more(label: str, inner: str) -> str:
     return f'<details class="cell-more"><summary title="{e(label)}" aria-label="{e(label)}"></summary>{inner}</details>'
 
 
-def row_html(t, lang, data, benchmark, row_id, name, parts, *, tag="", row_class=""):
+def row_html(t, lang, data, bench, row_id, name, parts, *, tag="", row_class=""):
+    benchmark = bench["id"]
     cells = "".join(
         f'<td class="num"><strong class="benchmark-score">{figure(data["cells"].get(cell_key(benchmark, row_id, c)))}</strong>'
         f'{more(t["cell_more"], detail(t, data["cells"].get(cell_key(benchmark, row_id, c))))}</td>'
-        for c in data["captures"])
-    label = f'{rich(name[lang])}{more(t["parts"], parts_detail(t, parts)) if parts is not None else ""}{tag}'
+        for c in (col["id"] for col in bench["columns"]))
+    label = f'{rich(name[lang])}{more(t["parts"], parts_detail(t, lang, parts)) if parts is not None else ""}{tag}'
     return f'<tr{f" class={chr(34)}{row_class}{chr(34)}" if row_class else ""}><th scope="row">{label}</th>{cells}</tr>'
 
 
-def head_row(t, data):
-    return (f'<tr><th scope="col">{e(t["system"])}</th>'
-            + "".join(f'<th scope="col">{e(t[c])}</th>' for c in data["captures"]) + "</tr>")
+def head_row(t, lang, bench, first=None):
+    return (f'<tr><th scope="col">{e(first or t["system"])}</th>'
+            + "".join(f'<th scope="col">{e(c["label"][lang])}</th>' for c in bench["columns"]) + "</tr>")
 
 
 def table(t, table_id, caption, head, rows):
@@ -129,28 +133,26 @@ def table(t, table_id, caption, head, rows):
 
 
 def benchmark_section(t, lang, data, bench):
-    metric = bench["metric"][lang]
-    rows = [row_html(t, lang, data, bench["id"], s["id"], s["name"], s["parts"], row_class="ours" if s["id"] == "heocr" else "")
+    rows = [row_html(t, lang, data, bench, s["id"], s["name"], s["parts"], row_class="ours" if s["id"] == "heocr" else "")
             for s in data["systems"]]
-    main = table(t, f'{bench["id"]}-systems', t["caption"].format(name=bench["name"][lang], metric=metric), head_row(t, data), rows)
+    main = table(t, f'{bench["id"]}-systems', t["caption"].format(name=bench["title"][lang]), head_row(t, lang, bench), rows)
     mode_rows = []
     for mode in bench.get("modes", []):
         tag = f'<small class="benchmark-flag-tag">{e(t["example"])}</small>' if mode.get("preview_example") else ""
-        mode_rows.append(row_html(t, lang, data, bench["id"], mode["id"], mode["name"], mode["parts"], tag=tag, row_class="ours"))
+        mode_rows.append(row_html(t, lang, data, bench, mode["id"], mode["name"], mode["parts"], tag=tag, row_class="ours"))
     modes = (f'<p class="benchmark-table-caption">{e(t["modes"])}</p>'
-             + table(t, f'{bench["id"]}-modes', t["modes"], head_row(t, data), mode_rows)) if mode_rows else ""
-    return (f'<section id="{bench["id"]}" class="wrap domain"><h2>{rich(bench["name"][lang])}</h2>'
-            f'<p class="note">{e(t["metric"])}: {e(metric)}</p>{main}{modes}</section>\n')
+             + table(t, f'{bench["id"]}-modes', t["modes"], head_row(t, lang, bench), mode_rows)) if mode_rows else ""
+    return (f'<section id="{bench["id"]}" class="wrap domain"><h2>{e(bench["title"][lang])} <small class="set-code">{e(bench["code"])}</small></h2>'
+            f'<p class="note">{e(bench["line"][lang])}</p>{main}{modes}</section>\n')
 
 
 def recognizers_section(t, lang, data):
     inner = []
     for bench in data["benchmarks"]:
-        rows = [row_html(t, lang, data, bench["id"], "rec:" + r["id"], r["name"], None) for r in data["recognizers"]]
-        head = (f'<tr><th scope="col">{e(t["recognizer"])}</th>'
-                + "".join(f'<th scope="col">{e(t[c])}</th>' for c in data["captures"]) + "</tr>")
-        inner.append(f'<h3>{rich(bench["name"][lang])}</h3>'
-                     + table(t, f'{bench["id"]}-recognizers', t["caption"].format(name=bench["name"][lang], metric=bench["metric"][lang]), head, rows))
+        rows = [row_html(t, lang, data, bench, "rec:" + r["id"], r["name"], None) for r in data["recognizers"]]
+        inner.append(f'<h3>{e(bench["title"][lang])} <small class="set-code">{e(bench["code"])}</small></h3>'
+                     + table(t, f'{bench["id"]}-recognizers', t["caption"].format(name=bench["title"][lang]),
+                             head_row(t, lang, bench, t["recognizer"]), rows))
     body = f'<p class="note">{e(t["recognizers_note"])}</p>{"".join(inner)}'
     return (f'<section id="recognizers" class="wrap domain"><details class="method benchmark-details"><summary>{e(t["recognizers"])}</summary>'
             f'<div class="benchmark-details-body">{body}</div></details></section>\n')
@@ -158,7 +160,7 @@ def recognizers_section(t, lang, data):
 
 def page(lang: str, data: dict) -> str:
     t = STR[lang]
-    toc = [(b["id"], rich(b["name"][lang]), None) for b in data["benchmarks"]] + [("recognizers", e(t["toc_recognizers"]), None)]
+    toc = [(b["id"], e(b["title"][lang]), e(b["code"])) for b in data["benchmarks"]] + [("recognizers", e(t["toc_recognizers"]), None)]
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
