@@ -828,6 +828,52 @@
           "revision": "169531494d3cc085938a7b58e4ddd5bd76f59769"
         }
       ]
+    },
+    {
+      "id": "HeOCR/reshumot-pages",
+      "revision": "e7164949c9138f00e5277805911ee0bc4f4a5aed",
+      "group": "real",
+      "title": "Reshumot pages",
+      "description": {
+        "en": "Pages of the Israeli statute book and regulations book (Sefer HaChukim and Kovetz HaTakanot): 200 dpi page images, each page’s own PDF text layer, and the original PDFs.",
+        "he": "עמודים מספר החוקים ומקובץ התקנות: תמונות ב־200 dpi, שכבת הטקסט של ה־PDF לכל עמוד, וקובצי ה־PDF המקוריים."
+      },
+      "license": "pd-cc0",
+      "access": "public",
+      "dois": [],
+      "counts": {
+        "documents": 106,
+        "pages": 1171,
+        "images": 1171,
+        "lines": null,
+        "words": null,
+        "characters": null,
+        "bytes": 276507856
+      },
+      "partial_pages": null
+    },
+    {
+      "id": "HeOCR/cbs-pages",
+      "revision": "d9edeec579c3f6ffb9107ed0ae357fd565847649",
+      "group": "real",
+      "title": "CBS pages",
+      "description": {
+        "en": "Pages from Israel Central Bureau of Statistics publications: 200 dpi page images and each page’s own PDF text layer. Pages that carry embedded photographs were left out.",
+        "he": "עמודים מפרסומי הלשכה המרכזית לסטטיסטיקה: תמונות ב־200 dpi ושכבת הטקסט של ה־PDF לכל עמוד. עמודים עם תצלומים משובצים הושמטו."
+      },
+      "license": "cbs",
+      "access": "public",
+      "dois": [],
+      "counts": {
+        "documents": 24,
+        "pages": 688,
+        "images": 688,
+        "lines": null,
+        "words": null,
+        "characters": null,
+        "bytes": 156556886
+      },
+      "partial_pages": null
     }
   ],
   "model": {

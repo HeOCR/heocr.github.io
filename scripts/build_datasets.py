@@ -93,6 +93,8 @@ LICENSES = {
                "he": "מקורות בנחלת הכלל. האוסף והמטא־דאטה ב־CC0."},
     "sefaria": {"en": "Public domain or CC0 by edition.",
                 "he": "נחלת הכלל או CC0, לפי מהדורה."},
+    "cbs": {"en": "CBS use licence; credit to the Israel Central Bureau of Statistics is required. CC0 manifest and annotations.",
+            "he": "רישיון השימוש של הלשכה המרכזית לסטטיסטיקה; נדרש ציון המקור. הרשימה והתיוגים ב־CC0."},
 }
 HUB_ID = re.compile(r"HeOCR/[a-z0-9-]+")
 
