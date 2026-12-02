@@ -63,7 +63,21 @@ class SystemTablesTest(unittest.TestCase):
             for word in ("CBS", "הלמ\"ס", "tender", "מכרז"):
                 self.assertNotIn(word, html)
         uc = [x for x in self.data["benchmarks"] if x["code"] == "UC-W"][0]
-        self.assertEqual(uc["line"]["en"], "Supervision reports, kept private, aggregate results. One column: fields read correctly, higher is better.")
+        self.assertEqual(uc["line"]["en"], "10 real Hebrew reports, kept private; only totals are shown. One column: fields read correctly, higher is better.")
+        self.assertTrue(uc["line"]["he"].startswith("10 דוחות אמיתיים בעברית. הם נשמרים פרטיים, ומוצגים רק סיכומים"))
+        for lang in ("he", "en"):
+            html = b.page(lang, self.data)
+            for word in ("supervision", "Supervision", "פיקוח"):
+                self.assertNotIn(word, html)
+
+    def test_eval_comments_ps_v1_counts_updown_none_and_paddle_arm64(self):
+        en = b.page("en", self.data)
+        self.assertIn("12 printed pages and 144 phone photos of them: one person with 3 phones", en)
+        self.assertNotIn("153", en)
+        import html as htmllib
+        text = htmllib.unescape(re.sub(r"<[^>]+>", " ", en))
+        self.assertEqual(len(re.findall(r"Which way up: none", text)), 3 * 2)                # Rivok Tesseract and stock, in each of 3 tables
+        self.assertEqual(len(re.findall(r"Ran natively on\s+arm64", text)), 3)             # Rivok Paddle, in each of 3 tables
 
     def test_one_language_per_page_and_both_pages_render(self):
         he, en = b.page("he", self.data), b.page("en", self.data)

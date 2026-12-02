@@ -45,8 +45,8 @@
           "en": "as plain Tesseract does by default"
         },
         "updown": {
-          "he": "כברירת המחדל של {{Tesseract}} רגיל",
-          "en": "as plain Tesseract does by default"
+          "he": "אין",
+          "en": "none"
         },
         "recognizer": {
           "he": "{{heb_rivok 2.0}}, מופעל על ידי {{Tesseract}} רגיל",
@@ -89,6 +89,10 @@
           "he": "כברירת המחדל של {{paddleocr-hebrew}} (לפי ה-{{README}} שלו)",
           "en": "as paddleocr-hebrew's README defaults"
         }
+      },
+      "note": {
+        "he": "רץ באופן מקורי על {{arm64}}",
+        "en": "Ran natively on {{arm64}}"
       }
     },
     {
@@ -103,8 +107,8 @@
           "en": "as plain Tesseract does by default"
         },
         "updown": {
-          "he": "כברירת המחדל של {{Tesseract}} רגיל",
-          "en": "as plain Tesseract does by default"
+          "he": "אין",
+          "en": "none"
         },
         "recognizer": {
           "he": "{{tessdata_best heb}}",
@@ -189,8 +193,8 @@
         "en": "Printed pages in hard shooting conditions"
       },
       "line": {
-        "he": "12 עמודים מודפסים ו-153 צילומי טלפון שלהם, מ-3 טלפונים, בארבעה תנאים: שטוח, בזווית, מקומט ובתאורה חלשה. שגיאת תווים בעמוד (CER), נמוך עדיף.",
-        "en": "12 printed pages and 153 phone photos of them, from 3 phones, in four conditions: flat, at an angle, crumpled and in low light. Page character error rate (CER), lower is better."
+        "he": "12 עמודים מודפסים ו-144 צילומי טלפון שלהם: אדם אחד עם 3 טלפונים, בארבעה תנאים: שטוח, בזווית, מקומט ובתאורה חלשה. שגיאת תווים בעמוד (CER), נמוך עדיף.",
+        "en": "12 printed pages and 144 phone photos of them: one person with 3 phones, in four conditions: flat, at an angle, crumpled and in low light. Page character error rate (CER), lower is better."
       },
       "columns": [
         {
@@ -239,8 +243,8 @@
         "en": "Real reports: how many fields were read correctly"
       },
       "line": {
-        "he": "דוחות פיקוח, נשמרים פרטיים, תוצאות מצרפיות. עמודה אחת: שדות שנקראו נכון, גבוה עדיף.",
-        "en": "Supervision reports, kept private, aggregate results. One column: fields read correctly, higher is better."
+        "he": "10 דוחות אמיתיים בעברית. הם נשמרים פרטיים, ומוצגים רק סיכומים. עמודה אחת: שדות שנקראו נכון, גבוה עדיף.",
+        "en": "10 real Hebrew reports, kept private; only totals are shown. One column: fields read correctly, higher is better."
       },
       "columns": [
         {

@@ -100,25 +100,26 @@ def detail(t: dict, cell: dict | None) -> str:
             f'{e(t["interval"])}: {interval_text}</small>')
 
 
-def parts_detail(t: dict, lang: str, parts: dict) -> str:
+def parts_detail(t: dict, lang: str, parts: dict, note: dict | None = None) -> str:
     def value(p):
         v = parts.get(p)
         return PLACEHOLDER if not v else (v[lang] if isinstance(v, dict) else v)
     items = "".join(f'<li>{e(t["part"][p])}: {rich(value(p))}</li>' for p in PARTS)
-    return f'<small class="benchmark-fraction"><strong>{e(t["parts"])}</strong><ul class="system-parts">{items}</ul></small>'
+    extra = f'<li class="system-note">{rich(note[lang])}</li>' if note else ""
+    return f'<small class="benchmark-fraction"><strong>{e(t["parts"])}</strong><ul class="system-parts">{items}{extra}</ul></small>'
 
 
 def more(label: str, inner: str) -> str:
     return f'<details class="cell-more"><summary title="{e(label)}" aria-label="{e(label)}"></summary>{inner}</details>'
 
 
-def row_html(t, lang, data, bench, row_id, name, parts, *, tag="", row_class=""):
+def row_html(t, lang, data, bench, row_id, name, parts, *, tag="", row_class="", note=None):
     benchmark = bench["id"]
     cells = "".join(
         f'<td class="num"><strong class="benchmark-score">{figure(data["cells"].get(cell_key(benchmark, row_id, c)))}</strong>'
         f'{more(t["cell_more"], detail(t, data["cells"].get(cell_key(benchmark, row_id, c))))}</td>'
         for c in (col["id"] for col in bench["columns"]))
-    label = f'{rich(name[lang])}{more(t["parts"], parts_detail(t, lang, parts)) if parts is not None else ""}{tag}'
+    label = f'{rich(name[lang])}{more(t["parts"], parts_detail(t, lang, parts, note)) if parts is not None else ""}{tag}'
     return f'<tr{f" class={chr(34)}{row_class}{chr(34)}" if row_class else ""}><th scope="row">{label}</th>{cells}</tr>'
 
 
@@ -133,7 +134,8 @@ def table(t, table_id, caption, head, rows):
 
 
 def benchmark_section(t, lang, data, bench):
-    rows = [row_html(t, lang, data, bench, s["id"], s["name"], s["parts"], row_class="ours" if s["id"] == "heocr" else "")
+    rows = [row_html(t, lang, data, bench, s["id"], s["name"], s["parts"], row_class="ours" if s["id"] == "heocr" else "",
+                     note=s.get("note"))
             for s in data["systems"]]
     main = table(t, f'{bench["id"]}-systems', t["caption"].format(name=bench["title"][lang]), head_row(t, lang, bench), rows)
     mode_rows = []
