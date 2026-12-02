@@ -1,0 +1,127 @@
+"""Fill benchmarks/system-tables.json from scorer's result files, by path, checking every value against its file.
+
+No figure is typed by hand: every cell with a value carries `source` (the file's path, its SHA-256 and the JSON pointers read), and this
+script is the only thing that writes it. The builder refuses a value without a source; `--check` here re-reads every file and fails if
+a cell differs from what its file says, if a file's hash changed, or if a value has no source.
+
+SOURCES.json (kept in the repository, no figures in it):
+  {"schema": "heocr.system_tables.sources.v1",
+   "files": {"<name>": {"path": "/absolute/path/to/scorer/result.json", "sha256": "<hex>"}},
+   "cells": {"<benchmark>|<system>|<column>": {"file": "<name>", "value": "/json/pointer", "scale": 100,
+                                               "evaluations": "/json/pointer", "interval": ["/lo/pointer", "/hi/pointer"]}}}
+`scale` multiplies the value and the interval ends (use 100 for a fraction shown as a percentage; default 1). `evaluations` and
+`interval` are optional.
+
+  python3 scripts/fill_system_tables.py SOURCES.json            # fill, then run the page builder
+  python3 scripts/fill_system_tables.py SOURCES.json --check    # fail if any cell differs from its file or has no source
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_system_tables as tables  # noqa: E402
+
+SCHEMA = "heocr.system_tables.sources.v1"
+
+
+class FillError(Exception):
+    pass
+
+
+def pointer(document, path: str, label: str):
+    node = document
+    for part in [p.replace("~1", "/").replace("~0", "~") for p in path.split("/")[1:]] if path else []:
+        try:
+            node = node[int(part)] if isinstance(node, list) else node[part]
+        except (KeyError, IndexError, ValueError, TypeError):
+            raise FillError(f"{label}: {path} is not in the file") from None
+    return node
+
+
+def number(value, label):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise FillError(f"{label}: not a finite number")
+    return value
+
+
+def read_files(sources: dict) -> dict:
+    files = {}
+    for name, spec in sources["files"].items():
+        path = Path(spec["path"])
+        try:
+            raw = path.read_bytes()
+        except OSError:
+            raise FillError(f"{name}: cannot read {path}") from None
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest != spec["sha256"]:
+            raise FillError(f"{name}: {path} has sha256 {digest}, not the pinned {spec['sha256']}")
+        files[name] = (spec, json.loads(raw))
+    return files
+
+
+def build_cells(sources: dict) -> dict:
+    if sources.get("schema") != SCHEMA:
+        raise FillError("not a system tables sources file")
+    files = read_files(sources)
+    cells = {}
+    for key, spec in sorted(sources["cells"].items()):
+        if spec["file"] not in files:
+            raise FillError(f"{key}: unknown file {spec['file']}")
+        file_spec, document = files[spec["file"]]
+        scale = spec.get("scale", 1)
+        cell = {"value": number(pointer(document, spec["value"], key), key) * scale}
+        pointers = {"value": spec["value"], "scale": scale}
+        if "evaluations" in spec:
+            cell["evaluations"] = int(number(pointer(document, spec["evaluations"], key), key))
+            pointers["evaluations"] = spec["evaluations"]
+        if "interval" in spec:
+            cell["interval"] = [number(pointer(document, p, key), key) * scale for p in spec["interval"]]
+            pointers["interval"] = spec["interval"]
+        cell["source"] = {"path": file_spec["path"], "sha256": file_spec["sha256"], "pointers": pointers}
+        cells[key] = cell
+    return cells
+
+
+def status_of(data: dict, cells: dict) -> str:
+    wanted = {tables.cell_key(b["id"], s["id"], c["id"]) for b in data["benchmarks"] for s in data["systems"] for c in b["columns"]}
+    return "measured" if wanted and wanted <= {k for k, v in cells.items() if v.get("value") is not None} else "partial"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("sources", type=Path)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--data", type=Path, default=tables.DATA)
+    args = parser.parse_args(argv)
+    try:
+        data = tables.load(args.data)
+        cells = build_cells(json.loads(args.sources.read_text(encoding="utf-8")))
+        known = {tables.cell_key(b["id"], s["id"], c["id"]) for b in data["benchmarks"] for s in data["systems"] for c in b["columns"]}
+        known |= {tables.cell_key(b["id"], "rec:" + r["id"], c["id"]) for b in data["benchmarks"] for r in data["recognizers"] for c in b["columns"]}
+        known |= {tables.cell_key(b["id"], m["id"], c["id"]) for b in data["benchmarks"] for m in b["modes"] for c in b["columns"]}
+        unknown = sorted(set(cells) - known)
+        if unknown:
+            raise FillError("cells that are not in the page: " + ", ".join(unknown))
+        if args.check:
+            if data["cells"] != cells:
+                diff = sorted(k for k in set(data["cells"]) | set(cells) if data["cells"].get(k) != cells.get(k))
+                raise FillError("cells differ from their files: " + ", ".join(diff))
+            if data["status"] != status_of(data, cells):
+                raise FillError(f"status is {data['status']}, the cells say {status_of(data, cells)}")
+        else:
+            data["cells"] = cells
+            data["status"] = status_of(data, cells)
+            args.data.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"{len(cells)} cells filled, status {data['status']}")
+    except (FillError, tables.DataError, KeyError, json.JSONDecodeError) as error:
+        raise SystemExit(f"fill_system_tables: {error}") from None
+
+
+if __name__ == "__main__":
+    main()

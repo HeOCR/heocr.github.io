@@ -59,13 +59,21 @@ STR = {
 }
 
 
+class DataError(ValueError):
+    pass
+
+
 def load(path: Path = DATA) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("schema") != "heocr.system_tables.v1":
-        raise ValueError("not a system tables file")
+        raise DataError("not a system tables file")
+    for key, cell in data.get("cells", {}).items():         # no figure typed by hand: a value needs the file it was read from
+        source = cell.get("source") or {}
+        if cell.get("value") is not None and not (source.get("path") and len(source.get("sha256", "")) == 64 and source.get("pointers")):
+            raise DataError(f"cell {key} has a value but no source (fill_system_tables.py is the only writer)")
     ids = [s["id"] for s in data["systems"]]
     if len(ids) != len(set(ids)):
-        raise ValueError("duplicate system id")
+        raise DataError("duplicate system id")
     return data
 
 
@@ -166,7 +174,8 @@ def page(lang: str, data: dict) -> str:
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
-        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p><p>{e(t["reading"])}</p><p class="note">{e(t["preview"])}</p>'),
+        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p><p>{e(t["reading"])}</p>'
+                        + ("" if data.get("status") == "measured" else f'<p class="note">{e(t["preview"])}</p>')),
         shell.toc(lang, toc),
         "".join(benchmark_section(t, lang, data, b) for b in data["benchmarks"]),
         recognizers_section(t, lang, data),
