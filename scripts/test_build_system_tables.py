@@ -38,8 +38,9 @@ class SystemTablesTest(unittest.TestCase):
     def test_no_template_marks_and_the_agreed_wording(self):
         for lang in ("he", "en"):
             html = b.page(lang, self.data)
-            self.assertNotIn("{{", html)
-            self.assertNotIn("}}", html.split("<main")[1])
+            text = re.sub(r"<script>.*?</script>", "", html, flags=re.S)    # script code may close two braces in a row
+            self.assertNotIn("{{", text)
+            self.assertNotIn("}}", text.split("<main")[1])
         he = b.page("he", self.data)
         for old in ("דפוס עתיק", "המזהה", "חלקי המערכת"):
             self.assertNotIn(old, he)

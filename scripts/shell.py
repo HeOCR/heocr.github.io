@@ -32,7 +32,8 @@ PAGES = {
     "privacy": "privacy.html",  # linked from the Download page, not in the header
     "code-signing": "code-signing.html",  # linked from the footers and the apps sections, not in the header
 }
-LINKED_PAGES = PAGES | {"methodology": "methodology.html", "leaderboard": "leaderboard.html"}
+LINKED_PAGES = PAGES | {"methodology": "methodology.html", "leaderboard": "leaderboard.html",
+                       "bench_models": "benchmarks-models.html"}  # the older per-model tables, behind the system tables
 LANG_DIR = {"he": "", "en": "en/"}  # Hebrew is the default language: the root
 LANGS = ("he", "en")
 
@@ -134,7 +135,8 @@ def head(lang: str, title: str, desc: str | None, page: str) -> str:
 def header(lang: str, page: str) -> str:
     t = STR[lang]
     other = "he" if lang == "en" else "en"
-    nav = "".join(f'<a href="{_rel(lang, lang, k)}"{" aria-current=\"page\"" if k == page else ""}>{t["nav"][k]}</a>' for k in NAV)
+    current = "bench" if page == "bench_models" else page        # the per-model tables sit under the Benchmarks entry
+    nav = "".join(f'<a href="{_rel(lang, lang, k)}"{" aria-current=\"page\"" if k == current else ""}>{t["nav"][k]}</a>' for k in NAV)
     return (f'<a class="skip" href="#main">{t["skip"]}</a>\n<header class="site-header">\n<div class="wrap bar">\n'
             f'<a class="brand" href="{_rel(lang, lang, "home")}" aria-label="HeOCR">{MARK}<span dir="ltr">He<b>OCR</b></span></a>\n'
             f'<nav class="site-nav" aria-label="{t["nav_aria"]}">{nav}</nav>\n<div class="tools">\n'

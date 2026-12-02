@@ -23,7 +23,11 @@ import shell  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "benchmarks" / "system-tables.json"
-OUTPUT = {"he": "benchmarks-systems-preview.html", "en": "en/benchmarks-systems-preview.html"}
+OUTPUT = {"he": "benchmarks.html", "en": "en/benchmarks.html"}
+MODELS_PAGE = "benchmarks-models.html"       # the older per-model tables, written by build_benchmarks.py
+# The ids of the old per-model page. benchmarks.html used to be that page: a link with one of these ids as its #fragment still works,
+# because the small script on the new page sends it to the same id on benchmarks-models.html.
+OLD_ANCHORS = (["unified", "open", "p-mod-open", "p-mod-open-filtered-pooled", "p-mod-open-alternatives", "p-mod-open-filtered", "p-mod-open-filtered-scanner", "p-mod-open-filtered-phone", "p-mod-open-filtered-issuer-render", "p-mod-open-filtered-archive", "p-mod-open-all", "p-mod-open-all-pooled", "p-mod-open-all-scanner", "p-mod-open-all-phone", "p-mod-open-all-issuer-render", "p-mod-open-all-archive", "p-hist-open", "p-hist-open-scores-filtered-pooled", "p-hist-open-scores-alternatives", "p-hist-open-scores-all-pooled", "pby-h-open", "pby-h-open-scores-pooled", "pby-h-open-scores-pooled-earlier-models", "pby-h-open-scores-pooled-earlier", "pby-h-v0-history", "pby-h-v0", "pby-h-v0-scores-pooled", "pby-h-v0-scores-pooled-earlier-models", "pby-h-v0-scores-pooled-earlier", "pby-h-pointed", "pby-h-pointed-scores-pooled", "pby-h-pointed-scores-pooled-earlier-models", "pby-h-pointed-scores-pooled-earlier", "closed"])
 PLACEHOLDER = "–"
 PARTS = ("detector", "updown", "recognizer", "order", "tables")
 
@@ -40,6 +44,7 @@ STR = {
         "modes": "A dedicated mode, chosen by document type and fixed before testing", "example": "layout example",
         "recognizers": "Reading models alone (for researchers)", "recognizers_note": "The reading model of each system on its own, without the rest of the system.",
         "recognizer": "Reading model", "toc_recognizers": "Reading models alone",
+        "models_title": "Older per-model tables", "models_text": "The earlier tables, one row per model and per set, are still here.", "models_link": "Open the per-model tables",
         "caption": "{name}",
     },
     "he": {
@@ -54,6 +59,7 @@ STR = {
         "modes": "מצב ייעודי, נבחר לפי סוג המסמך ונקבע לפני הבדיקה", "example": "דוגמת פריסה",
         "recognizers": "מודלי הקריאה לבדם (לחוקרים)", "recognizers_note": "מודל הקריאה של כל מערכת לבדו, בלי יתר המערכת.",
         "recognizer": "מודל הקריאה", "toc_recognizers": "מודלי הקריאה לבדם",
+        "models_title": "הטבלאות הקודמות לפי מודל", "models_text": "הטבלאות הקודמות, שורה לכל מודל ולכל קבוצה, עדיין כאן.", "models_link": "לטבלאות לפי מודל",
         "caption": "{name}",
     },
 }
@@ -168,6 +174,17 @@ def recognizers_section(t, lang, data):
             f'<div class="benchmark-details-body">{body}</div></details></section>\n')
 
 
+def models_section(t):
+    return (f'<section id="models" class="wrap domain"><h2>{e(t["models_title"])}</h2><p>{e(t["models_text"])} '
+            f'<a href="{MODELS_PAGE}">{e(t["models_link"])}</a></p></section>\n')
+
+
+def redirect_script(lang):
+    """Old links like benchmarks.html#p-mod-open: send a known old id to the same id on the per-model page."""
+    return ("<script>(function(){var h=location.hash.slice(1),o=" + json.dumps(list(OLD_ANCHORS)) +
+            ";if(h&&o.indexOf(h)>-1&&!document.getElementById(h)){location.replace(\"" + MODELS_PAGE + "#\"+h)}})();</script>\n")
+
+
 def page(lang: str, data: dict) -> str:
     t = STR[lang]
     toc = [(b["id"], e(b["title"][lang]), e(b["code"])) for b in data["benchmarks"]] + [("recognizers", e(t["toc_recognizers"]), None)]
@@ -178,8 +195,8 @@ def page(lang: str, data: dict) -> str:
                         + ("" if data.get("status") == "measured" else f'<p class="note">{e(t["preview"])}</p>')),
         shell.toc(lang, toc),
         "".join(benchmark_section(t, lang, data, b) for b in data["benchmarks"]),
-        recognizers_section(t, lang, data),
-        "</main>\n", shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
+        recognizers_section(t, lang, data), models_section(t),
+        "</main>\n", redirect_script(lang), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])
 
 
