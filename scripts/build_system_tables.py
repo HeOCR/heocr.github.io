@@ -1,0 +1,193 @@
+"""Preview of the modern-print benchmark tables with heocr shown as a system (lead's proposal of 2 Dec 2026, not yet confirmed).
+
+One data file, `benchmarks/system-tables.json`, holds everything that may change: the systems and their parts, the benchmarks, the
+capture types, the dedicated-mode rows, the recognizers, and the cells (value, number of evaluations, interval). Every cell is a
+placeholder (null, shown as "–") until the release run fills it. Wording is in STR below, one language per page, Hebrew and English.
+
+  python3 scripts/build_system_tables.py           # writes benchmarks-systems-preview.html and en/benchmarks-systems-preview.html
+  python3 scripts/build_system_tables.py --check   # fails if a written page differs from the data file and this script
+
+Layout, per benchmark: a main table (one row per system on its own defaults, one column per capture type; each row's parts and each
+cell's number of evaluations and interval sit behind the small grey icon); under it, only where the data names one, rows for a dedicated
+mode a user can choose by document type; and, once at the end, one collapsed table for the recognizers alone."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from html import escape as e
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shell  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "benchmarks" / "system-tables.json"
+OUTPUT = {"he": "benchmarks-systems-preview.html", "en": "en/benchmarks-systems-preview.html"}
+PLACEHOLDER = "–"
+PARTS = ("detector", "updown", "recognizer", "order", "tables")
+
+STR = {
+    "en": {
+        "title": "Benchmarks: heocr as a system",
+        "lede": "Each system is run on its own defaults, the way a user would run it. The row is the whole system, not one part of it.",
+        "preview": "Preview of the table layout. Every figure is a placeholder (–) until the release run; nothing is measured yet.",
+        "reading": "Open the small ⓘ beside a row name to see its parts, and beside a figure to see how many evaluations stand behind it and the interval.",
+        "system": "System", "phone": "Phone photos", "scanner": "Scanner",
+        "parts": "Parts of this system", "cell_more": "Evaluations and interval",
+        "evaluations": "Evaluations on this set", "interval": "Interval",
+        "part": {"detector": "Detector", "updown": "Up/down", "recognizer": "Recognizer", "order": "Reading order", "tables": "Tables"},
+        "modes": "A dedicated mode, chosen by document type and fixed before testing", "example": "layout example",
+        "recognizers": "Recognizers alone (for researchers)", "recognizers_note": "The recognizer of each system on its own, without the rest of the system.",
+        "recognizer": "Recognizer", "toc_recognizers": "Recognizers alone", "metric": "Measure",
+        "caption": "{name}: {metric}",
+    },
+    "he": {
+        "title": "מדדי ביצועים: heocr כמערכת",
+        "lede": "כל מערכת רצה על ברירות המחדל שלה, כפי שמשתמש היה מפעיל אותה. השורה היא המערכת כולה, לא חלק ממנה.",
+        "preview": "תצוגה מקדימה של פריסת הטבלאות. כל נתון הוא מקום שמור (–) עד לריצת השחרור; עדיין לא נמדד דבר.",
+        "reading": "ליד שם השורה אפשר לפתוח את ⓘ הקטן כדי לראות את חלקי המערכת, וליד נתון כדי לראות על כמה הערכות הוא מבוסס ומה המרווח.",
+        "system": "מערכת", "phone": "צילומי טלפון", "scanner": "סורק",
+        "parts": "חלקי המערכת", "cell_more": "הערכות ומרווח",
+        "evaluations": "הערכות על הקבוצה", "interval": "מרווח",
+        "part": {"detector": "גלאי", "updown": "למעלה/למטה", "recognizer": "מזהה", "order": "סדר קריאה", "tables": "טבלאות"},
+        "modes": "מצב ייעודי, נבחר לפי סוג המסמך ונקבע לפני הבדיקה", "example": "דוגמת פריסה",
+        "recognizers": "המזהים לבדם (לחוקרים)", "recognizers_note": "המזהה של כל מערכת לבדו, בלי יתר חלקי המערכת.",
+        "recognizer": "מזהה", "toc_recognizers": "המזהים לבדם", "metric": "מדד",
+        "caption": "{name}: {metric}",
+    },
+}
+
+
+def load(path: Path = DATA) -> dict:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("schema") != "heocr.system_tables.v1":
+        raise ValueError("not a system tables file")
+    ids = [s["id"] for s in data["systems"]]
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate system id")
+    return data
+
+
+def rich(text: str) -> str:
+    """Escape, then turn {{Latin name}} into a left-to-right isolate, so a Latin name keeps its place inside Hebrew text."""
+    return "".join(f'<bdi dir="ltr">{e(part)}</bdi>' if i % 2 else e(part) for i, part in enumerate(_split(text)))
+
+
+def _split(text: str) -> list[str]:
+    out, rest = [], text
+    while "{{" in rest:
+        before, _, after = rest.partition("{{")
+        inner, _, rest = after.partition("}}")
+        out += [before, inner]
+    return out + [rest]
+
+
+def cell_key(benchmark: str, row: str, capture: str) -> str:
+    return f"{benchmark}|{row}|{capture}"
+
+
+def figure(cell: dict | None) -> str:
+    value = (cell or {}).get("value")
+    return PLACEHOLDER if value is None else f"{value:.1f}%"
+
+
+def detail(t: dict, cell: dict | None) -> str:
+    cell = cell or {}
+    n, interval = cell.get("evaluations"), cell.get("interval")
+    interval_text = PLACEHOLDER if not interval else f"{interval[0]:.1f}–{interval[1]:.1f}%"
+    return (f'<small class="benchmark-fraction">{e(t["evaluations"])}: {PLACEHOLDER if n is None else n}<br>'
+            f'{e(t["interval"])}: {interval_text}</small>')
+
+
+def parts_detail(t: dict, parts: dict) -> str:
+    items = "".join(f'<li>{e(t["part"][p])}: <bdi>{e(parts.get(p) or PLACEHOLDER)}</bdi></li>' for p in PARTS)
+    return f'<small class="benchmark-fraction"><strong>{e(t["parts"])}</strong><ul class="system-parts">{items}</ul></small>'
+
+
+def more(label: str, inner: str) -> str:
+    return f'<details class="cell-more"><summary title="{e(label)}" aria-label="{e(label)}"></summary>{inner}</details>'
+
+
+def row_html(t, lang, data, benchmark, row_id, name, parts, *, tag="", row_class=""):
+    cells = "".join(
+        f'<td class="num"><strong class="benchmark-score">{figure(data["cells"].get(cell_key(benchmark, row_id, c)))}</strong>'
+        f'{more(t["cell_more"], detail(t, data["cells"].get(cell_key(benchmark, row_id, c))))}</td>'
+        for c in data["captures"])
+    label = f'{rich(name[lang])}{more(t["parts"], parts_detail(t, parts)) if parts is not None else ""}{tag}'
+    return f'<tr{f" class={chr(34)}{row_class}{chr(34)}" if row_class else ""}><th scope="row">{label}</th>{cells}</tr>'
+
+
+def head_row(t, data):
+    return (f'<tr><th scope="col">{e(t["system"])}</th>'
+            + "".join(f'<th scope="col">{e(t[c])}</th>' for c in data["captures"]) + "</tr>")
+
+
+def table(t, table_id, caption, head, rows):
+    return (f'<div id="{table_id}" class="benchmark-table"><div class="tablewrap"><table>'
+            f'<caption class="benchmark-sr-only">{e(caption)}</caption><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div></div>\n')
+
+
+def benchmark_section(t, lang, data, bench):
+    metric = bench["metric"][lang]
+    rows = [row_html(t, lang, data, bench["id"], s["id"], s["name"], s["parts"], row_class="ours" if s["id"] == "heocr" else "")
+            for s in data["systems"]]
+    main = table(t, f'{bench["id"]}-systems', t["caption"].format(name=bench["name"][lang], metric=metric), head_row(t, data), rows)
+    mode_rows = []
+    for mode in bench.get("modes", []):
+        tag = f'<small class="benchmark-flag-tag">{e(t["example"])}</small>' if mode.get("preview_example") else ""
+        mode_rows.append(row_html(t, lang, data, bench["id"], mode["id"], mode["name"], mode["parts"], tag=tag, row_class="ours"))
+    modes = (f'<p class="benchmark-table-caption">{e(t["modes"])}</p>'
+             + table(t, f'{bench["id"]}-modes', t["modes"], head_row(t, data), mode_rows)) if mode_rows else ""
+    return (f'<section id="{bench["id"]}" class="wrap domain"><h2>{rich(bench["name"][lang])}</h2>'
+            f'<p class="note">{e(t["metric"])}: {e(metric)}</p>{main}{modes}</section>\n')
+
+
+def recognizers_section(t, lang, data):
+    inner = []
+    for bench in data["benchmarks"]:
+        rows = [row_html(t, lang, data, bench["id"], "rec:" + r["id"], r["name"], None) for r in data["recognizers"]]
+        head = (f'<tr><th scope="col">{e(t["recognizer"])}</th>'
+                + "".join(f'<th scope="col">{e(t[c])}</th>' for c in data["captures"]) + "</tr>")
+        inner.append(f'<h3>{rich(bench["name"][lang])}</h3>'
+                     + table(t, f'{bench["id"]}-recognizers', t["caption"].format(name=bench["name"][lang], metric=bench["metric"][lang]), head, rows))
+    body = f'<p class="note">{e(t["recognizers_note"])}</p>{"".join(inner)}'
+    return (f'<section id="recognizers" class="wrap domain"><details class="method benchmark-details"><summary>{e(t["recognizers"])}</summary>'
+            f'<div class="benchmark-details-body">{body}</div></details></section>\n')
+
+
+def page(lang: str, data: dict) -> str:
+    t = STR[lang]
+    toc = [(b["id"], rich(b["name"][lang]), None) for b in data["benchmarks"]] + [("recognizers", e(t["toc_recognizers"]), None)]
+    return "".join([
+        shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
+        '<main id="main" class="bench benchmark-page">\n',
+        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p><p>{e(t["reading"])}</p><p class="note">{e(t["preview"])}</p>'),
+        shell.toc(lang, toc),
+        "".join(benchmark_section(t, lang, data, b) for b in data["benchmarks"]),
+        recognizers_section(t, lang, data),
+        "</main>\n", shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
+    ])
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--data", type=Path, default=DATA)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    args = parser.parse_args(argv)
+    data, stale = load(args.data), []
+    for lang in shell.LANGS:
+        path, text = args.root / OUTPUT[lang], page(lang, data)
+        if args.check:
+            if not path.is_file() or path.read_text(encoding="utf-8") != text:
+                stale.append(OUTPUT[lang])
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+    if stale:
+        parser.error("out of date: " + ", ".join(stale) + ". Run python3 scripts/build_system_tables.py.")
+
+
+if __name__ == "__main__":
+    main()

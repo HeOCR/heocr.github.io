@@ -1,0 +1,153 @@
+{
+  "schema": "heocr.system_tables.v1",
+  "status": "placeholder",
+  "status_note": "Every figure is a placeholder (null). The release run fills value, evaluations and interval per cell; nothing here comes from a message or an older run.",
+  "heocr_version": "0.4.0",
+  "systems": [
+    {
+      "id": "heocr",
+      "name": {
+        "he": "{{heocr 0.4.0}}, ברירות מחדל",
+        "en": "{{heocr 0.4.0}}, defaults"
+      },
+      "parts": {
+        "detector": null,
+        "updown": null,
+        "recognizer": null,
+        "order": null,
+        "tables": null
+      }
+    },
+    {
+      "id": "rivok_tesseract",
+      "name": {
+        "he": "{{Rivok Tesseract}}, ברירות מחדל",
+        "en": "{{Rivok Tesseract}}, defaults"
+      },
+      "parts": {
+        "detector": null,
+        "updown": null,
+        "recognizer": null,
+        "order": null,
+        "tables": null
+      }
+    },
+    {
+      "id": "rivok_paddle",
+      "name": {
+        "he": "{{Rivok Paddle}}, ברירות מחדל",
+        "en": "{{Rivok Paddle}}, defaults"
+      },
+      "parts": {
+        "detector": null,
+        "updown": null,
+        "recognizer": null,
+        "order": null,
+        "tables": null
+      }
+    },
+    {
+      "id": "stock_tesseract",
+      "name": {
+        "he": "{{Tesseract}} רגיל ({{tessdata_best heb}}), ברירות מחדל",
+        "en": "Stock {{Tesseract}} ({{tessdata_best heb}}), defaults"
+      },
+      "parts": {
+        "detector": null,
+        "updown": null,
+        "recognizer": "tessdata_best heb",
+        "order": null,
+        "tables": null
+      }
+    }
+  ],
+  "recognizers": [
+    {
+      "id": "heocr",
+      "name": {
+        "he": "המזהה של {{heocr 0.4.0}}",
+        "en": "{{heocr 0.4.0}} recognizer"
+      }
+    },
+    {
+      "id": "rivok_tesseract",
+      "name": {
+        "he": "המזהה של {{Rivok Tesseract}}",
+        "en": "{{Rivok Tesseract}} recognizer"
+      }
+    },
+    {
+      "id": "rivok_paddle",
+      "name": {
+        "he": "המזהה של {{Rivok Paddle}}",
+        "en": "{{Rivok Paddle}} recognizer"
+      }
+    },
+    {
+      "id": "stock_tesseract",
+      "name": {
+        "he": "{{Tesseract}} רגיל ({{tessdata_best heb}})",
+        "en": "Stock {{Tesseract}} ({{tessdata_best heb}})"
+      }
+    }
+  ],
+  "captures": [
+    "phone",
+    "scanner"
+  ],
+  "benchmarks": [
+    {
+      "id": "c1",
+      "name": {
+        "he": "{{P-mod-open v0 (C1)}}",
+        "en": "{{P-mod-open v0 (C1)}}"
+      },
+      "metric": {
+        "he": "שגיאת תווים בעמוד (CER), נמוך עדיף",
+        "en": "Page character error rate (CER), lower is better"
+      },
+      "modes": [
+        {
+          "id": "oldprint_example",
+          "preview_example": true,
+          "name": {
+            "he": "{{heocr}}, מצב דפוס עתיק",
+            "en": "{{heocr}}, old-print mode"
+          },
+          "parts": {
+            "detector": null,
+            "updown": null,
+            "recognizer": null,
+            "order": null,
+            "tables": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ph1_test",
+      "name": {
+        "he": "{{PH1 TEST}}",
+        "en": "{{PH1 TEST}}"
+      },
+      "metric": {
+        "he": "שגיאת תווים בעמוד (CER), נמוך עדיף",
+        "en": "Page character error rate (CER), lower is better"
+      },
+      "modes": []
+    },
+    {
+      "id": "ph2_test",
+      "name": {
+        "he": "{{PH2-TEST}}",
+        "en": "{{PH2-TEST}}"
+      },
+      "metric": {
+        "he": "שגיאת תווים בעמוד (CER), נמוך עדיף",
+        "en": "Page character error rate (CER), lower is better"
+      },
+      "modes": []
+    }
+  ],
+  "cells": {}
+}

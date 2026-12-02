@@ -115,3 +115,15 @@ python3 scripts/build_leaderboard.py --check
 
 The site, Hugging Face Space, and results dataset share the same results
 snapshot. Future snapshots are proposed through the submission repository.
+
+## System tables preview (not deployed)
+
+`benchmarks-systems-preview.html` and `en/benchmarks-systems-preview.html` show the modern-print benchmarks with heocr as a system: per benchmark a main table (heocr 0.4.0 on its defaults, Rivok Tesseract, Rivok Paddle and stock Tesseract, each on its own defaults; one column per capture type; each row's parts and each cell's number of evaluations and interval behind the small grey icon), a row for a dedicated mode only where one is named, and one collapsed table for the recognizers alone. Every figure is a placeholder ("–") until the release run. Everything that may change is in `benchmarks/system-tables.json` (systems and their parts, benchmarks, capture types, mode rows, recognizers, cells); the wording is in `scripts/build_system_tables.py`.
+
+```
+python3 scripts/build_system_tables.py           # writes the two preview pages
+python3 scripts/build_system_tables.py --check
+python3 -m unittest scripts/test_build_system_tables.py
+```
+
+A cell is filled by adding `"<benchmark>|<system>|<capture>": {"value": 4.2, "evaluations": 12, "interval": [3.0, 5.5]}` under `cells`.
