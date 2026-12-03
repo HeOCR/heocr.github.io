@@ -11,7 +11,7 @@ SOURCES.json (kept in the repository, no figures in it):
    "cells": {"<benchmark>|<system>|<column>": {"file": "<name>", "value": "/json/pointer", "scale": 100,
                                                "evaluations": "/json/pointer", "interval": ["/lo/pointer", "/hi/pointer"]}}}
 `shown_path` (optional) is the path written into the data file instead of the local one, so no local folder name is published. `scale` multiplies the value and the interval ends (use 100 for a fraction shown as a percentage; default 1). `evaluations` and
-`interval` are optional, as are `adjusted_interval` (two pointers, the scorer's adjusted bounds) and `adjusted_of` (the cap, e.g. 50).
+`interval` are optional, as are `adjusted_interval` (two pointers, the scorer's adjusted bounds) and `adjusted_of` (the number of evaluations of the set the bound is adjusted for, e.g. scorer's /n_evaluations).
 
   python3 scripts/fill_system_tables.py SOURCES.json            # fill, then run the page builder
   python3 scripts/fill_system_tables.py SOURCES.json --check    # fail if any cell differs from its file or has no source
