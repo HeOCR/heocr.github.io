@@ -95,10 +95,6 @@
           "en": "as paddleocr-hebrew's README defaults"
         }
       },
-      "note": {
-        "he": "רץ באופן מקורי על {{arm64}}",
-        "en": "Ran natively on {{arm64}}"
-      },
       "family": "rivok"
     },
     {
@@ -221,24 +217,6 @@
           "he": "‏{resized} מתוך {images} צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה.",
           "values": [
             "resized",
-            "images"
-          ]
-        },
-        {
-          "set": "ph1",
-          "en": "{jpeg} of {images} images were sent as high-quality JPEG (same pixels, not made smaller): the PNG was over the service's size limit.",
-          "he": "‏{jpeg} מתוך {images} תמונות נשלחו כ־JPEG באיכות גבוהה (אותם פיקסלים, בלי הקטנה): קובץ ה־PNG חרג ממגבלת הגודל של השירות.",
-          "values": [
-            "jpeg",
-            "images"
-          ]
-        },
-        {
-          "set": "psv1",
-          "en": "{jpeg} of {images} images were sent as high-quality JPEG (same pixels, not made smaller): the PNG was over the service's size limit.",
-          "he": "‏{jpeg} מתוך {images} תמונות נשלחו כ־JPEG באיכות גבוהה (אותם פיקסלים, בלי הקטנה): קובץ ה־PNG חרג ממגבלת הגודל של השירות.",
-          "values": [
-            "jpeg",
             "images"
           ]
         }
@@ -563,19 +541,6 @@
         "pointers": {
           "value": "/captures",
           "scale": 1
-        }
-      }
-    },
-    "ph1|claude_haiku|n:jpeg": {
-      "value": 10,
-      "source": {
-        "path": "runner-vendors/run3-20261203/haiku/ph1/encodings.jsonl",
-        "sha256": "3aaa1924f4c2ff834276ba126ae46def769cc46f34f1b8b9ec0bd9ccd8628a3d",
-        "pointers": {
-          "count": "",
-          "where": {
-            "encoding": "jpeg95"
-          }
         }
       }
     },
@@ -2743,30 +2708,6 @@
             "/lanes/claude-haiku-5-5/condition_lowlight/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
-        }
-      }
-    },
-    "psv1|claude_haiku|n:images": {
-      "value": 144,
-      "source": {
-        "path": "results-paid/adjusted/ps_v1/result.json",
-        "sha256": "78e360d717c4052a147d9c6fc1ce9b7d208932fd60ce28ebbc6bd8ee9b717617",
-        "pointers": {
-          "value": "/images",
-          "scale": 1
-        }
-      }
-    },
-    "psv1|claude_haiku|n:jpeg": {
-      "value": 144,
-      "source": {
-        "path": "runner-vendors/run4-20261203/haiku/ps_v1/encodings.jsonl",
-        "sha256": "1cca6b03136f84bdbcf351b06287f67020b47371e263db62ad0ca02fb24f88bd",
-        "pointers": {
-          "count": "",
-          "where": {
-            "encoding": "jpeg95"
-          }
         }
       }
     },

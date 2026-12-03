@@ -106,16 +106,6 @@
         "all"
       ],
       "view_notes": {
-        "claude-haiku-5-5": [
-          {
-            "en": "{jpeg} of {images} images were sent as high-quality JPEG (same pixels, not made smaller): the PNG was over the service's size limit.",
-            "he": "‏{jpeg} מתוך {images} תמונות נשלחו כ־JPEG באיכות גבוהה (אותם פיקסלים, בלי הקטנה): קובץ ה־PNG חרג ממגבלת הגודל של השירות.",
-            "values": [
-              "jpeg",
-              "images"
-            ]
-          }
-        ],
         "gemini-3-8-flash": [
           {
             "en": "The service's safety filter refused {blocked} of {images} images; they count as blank.",
@@ -143,16 +133,6 @@
         "consonantal_book"
       ],
       "view_notes": {
-        "claude-haiku-5-5": [
-          {
-            "en": "{jpeg} of {images} images were sent as high-quality JPEG (same pixels, not made smaller): the PNG was over the service's size limit.",
-            "he": "‏{jpeg} מתוך {images} תמונות נשלחו כ־JPEG באיכות גבוהה (אותם פיקסלים, בלי הקטנה): קובץ ה־PNG חרג ממגבלת הגודל של השירות.",
-            "values": [
-              "jpeg",
-              "images"
-            ]
-          }
-        ],
         "gemini-3-8-flash": [
           {
             "en": "The service's safety filter refused {blocked} of {images} images; they count as blank.",
@@ -183,37 +163,7 @@
       "columns": [
         "niqqud_kept"
       ],
-      "view_notes": {
-        "claude-haiku-5-5": [
-          {
-            "en": "This row was scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
-            "he": "השורה הזו נוקדה עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
-            "values": []
-          },
-          {
-            "en": "{jpeg} of {images} images were sent as high-quality JPEG (same pixels, not made smaller): the PNG was over the service's size limit.",
-            "he": "‏{jpeg} מתוך {images} תמונות נשלחו כ־JPEG באיכות גבוהה (אותם פיקסלים, בלי הקטנה): קובץ ה־PNG חרג ממגבלת הגודל של השירות.",
-            "values": [
-              "jpeg",
-              "images"
-            ]
-          }
-        ],
-        "gemini-3-8-flash": [
-          {
-            "en": "This row was scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
-            "he": "השורה הזו נוקדה עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
-            "values": []
-          }
-        ],
-        "heocr-0.4.1": [
-          {
-            "en": "This row was scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
-            "he": "השורה הזו נוקדה עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
-            "values": []
-          }
-        ]
-      }
+      "view_notes": {}
     }
   },
   "cells": {
@@ -256,30 +206,6 @@
             "/lanes/claude-haiku-5-5/common_filtered/ci95/0",
             "/lanes/claude-haiku-5-5/common_filtered/ci95/1"
           ]
-        }
-      }
-    },
-    "p-hist-open|claude-haiku-5-5|n:images": {
-      "value": 30,
-      "source": {
-        "path": "results-paid/phist/result.json",
-        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
-        "pointers": {
-          "value": "/regions",
-          "scale": 1
-        }
-      }
-    },
-    "p-hist-open|claude-haiku-5-5|n:jpeg": {
-      "value": 8,
-      "source": {
-        "path": "runner-vendors/run6-20261203/haiku-phist/phist/encodings.jsonl",
-        "sha256": "25774127d93f1fd2119697a30dbf041bdc456d0e1a1de36ccacaa1945b6e4946",
-        "pointers": {
-          "count": "",
-          "where": {
-            "encoding": "jpeg95"
-          }
         }
       }
     },
@@ -989,30 +915,6 @@
         }
       }
     },
-    "pby-h-open|claude-haiku-5-5|n:images": {
-      "value": 96,
-      "source": {
-        "path": "results-paid/pbyh1/result.json",
-        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
-        "pointers": {
-          "value": "/pages",
-          "scale": 1
-        }
-      }
-    },
-    "pby-h-open|claude-haiku-5-5|n:jpeg": {
-      "value": 70,
-      "source": {
-        "path": "runner-vendors/run6-20261203/haiku-pbyh1u/pbyh1u/encodings.jsonl",
-        "sha256": "1e27232ed052a6e10370e92a498d2932e97feeb447a6ae6fd14bf9c7faa2b28c",
-        "pointers": {
-          "count": "",
-          "where": {
-            "encoding": "jpeg95"
-          }
-        }
-      }
-    },
     "pby-h-open|gemini-3-8-flash|consonantal": {
       "value": 6.516406209438761,
       "evaluations": 1,
@@ -1074,30 +976,6 @@
         "pointers": {
           "value": "/pages",
           "scale": 1
-        }
-      }
-    },
-    "pby-h-pointed|claude-haiku-5-5|n:images": {
-      "value": 24,
-      "source": {
-        "path": "results-paid/pointed/result.json",
-        "sha256": "99a161e8318f2e993190f6d21db1ed43a04aba457f8d552a771d736ffae9feee",
-        "pointers": {
-          "value": "/pages",
-          "scale": 1
-        }
-      }
-    },
-    "pby-h-pointed|claude-haiku-5-5|n:jpeg": {
-      "value": 24,
-      "source": {
-        "path": "runner-vendors/run6-20261203/haiku-pointed/pointed/encodings.jsonl",
-        "sha256": "3c9abae4f3d459d296f303c1a978d7404a9fc1845f2bd7203aaf49b3155dc019",
-        "pointers": {
-          "count": "",
-          "where": {
-            "encoding": "jpeg95"
-          }
         }
       }
     },

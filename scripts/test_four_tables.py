@@ -74,9 +74,6 @@ class FourTablesTest(unittest.TestCase):
     def test_one_notes_box_per_section_and_the_page_opens_with_one_sentence(self):
         for key in SECTIONS:
             self.assertEqual(self.section(key).count('<details class="benchmark-notes benchmark-notes-table">'), 1, key)
-        for key in ("modern", "old-books"):
-            section = self.section(key)
-            self.assertEqual(section.count(m.TEXT["en"]["scored_by"].replace("'", "&#x27;")), 1, key)
         self.assertEqual(self.pages["he"].count(m.TEXT["he"]["choice_note"]), 3)
         self.assertEqual(self.section("literature", "he").count(f.TEXT["he"]["lit_favours"]), 1)
         self.assertNotIn("leads", self.section("literature").split("<details class=\"benchmark-notes")[0])
@@ -168,11 +165,9 @@ class FourTablesTest(unittest.TestCase):
         for name in ("Claude Haiku", "Gemini", "Google Vision", "Google Document AI", "Rivok Lite", "Tesseract (Fast)"):
             self.assertIn(name, names)
         self.assertIn("refused 10 of 144", hard)
-        self.assertIn("144 of 144 images were sent as high-quality JPEG", hard)
         self.assertIn(f'data-docs="hard">{m.TEXT["en"]["disagree"]}', self.section("modern"))
         old = self.section("old-books")
         self.assertIn("refused 4 of 30", old)
-        self.assertIn("8 of 30 images were sent as high-quality JPEG", old)
         self.assertIn(">24.25%", old.replace('<span class="best-mark mk-c mk-o">', ""))
 
     def test_notes_sit_behind_an_asterisk_and_are_read_when_the_table_is_opened(self):
@@ -234,12 +229,20 @@ class FourTablesTest(unittest.TestCase):
         for start, unpointed, pointed in (("Claude Haiku", "4.88%", "20.19%"), ("Gemini", "6.52%", "7.44%")):
             classes, _, label, cells = next(r for r in self.rows(section) if r[1].startswith(start))
             self.assertNotIn("extra", classes, start)                            # alone in its family: shown closed
-            values = [re.sub(r"<[^>]+>", "", c.split("<details")[0]).split(" (")[0] for c in re.findall(r"<td.*?</td>", cells, re.S)]
+            values = self.values(cells)
             self.assertTrue(values[0].startswith(unpointed) and values[1].startswith(pointed), (start, values))
-            self.assertIn("Pointed: This row was scored with a rebuilt page list", label)
-        self.assertIn("Pointed: 24 of 24 images were sent as high-quality JPEG", section)
-        self.assertIn("Unpointed: 70 of 96 images were sent as high-quality JPEG", section)
         self.assertIn("Unpointed: The service's safety filter refused 1 of 96 images", section)
+
+    def test_no_note_is_about_how_we_worked(self):
+        for lang, html in self.pages.items():
+            body = html.split('<main id="main"')[1].split("</main>")[0].replace("&#x27;", "'")
+            for words in ("rebuilt page list", "clean-up", "Claude sessions", "sent as high-quality JPEG", "run record", "Descriptive",
+                          "registered test", "cautious check", "Held-out results only", "registered result", "automated check couldn't",
+                          "Ran natively", "רשימת ההרצה", "בסשנים של Claude", "JPEG", "ברשומת ההרצה", "תיאורי", "המבחן שהוגדר מראש", "מערך בדיקה סגור"):
+                self.assertNotIn(words, body, (lang, words))
+        for kept in ("safety filter refused", "were sent smaller", "repeated a few lines", "had a part in building", "low effort",
+                     "model by itself", "print kind chosen"):
+            self.assertIn(kept, self.pages["en"].replace("&#x27;", "'"), kept)
 
     def test_literature_notes_say_which_figure_picks_the_family_row(self):
         for lang in ("he", "en"):

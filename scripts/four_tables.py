@@ -59,6 +59,8 @@ TEXT = {
         "chars": "Character errors", "col_filtered": "Character errors", "col_all_lines": "All lines",
         "unpointed": "Unpointed", "pointed": "Pointed",
         "model_itself": "the model by itself, not the whole system", "alone_tag": "model alone",
+        "pbyh_intro": "Pages from public-domain Hebrew works in Project Ben-Yehuda, from printed books imaged from Internet Archive or Wikimedia Commons scans of the exact editions. The text has no vowel marks, and vowel marks and cantillation are removed from both sides before scoring.",
+        "pbyh_intervals": "Intervals are 95%, from resampling works (28) and, separately, printed books (12). Pooled page CER, vowel marks and cantillation removed from both sides.",
         "lit_favours": "Each family's row is chosen by its result on this same set, which favours the other readers against our row (not in the unpointed literature column, where our figure is the literature model by itself).",
         "lit_choice": "In this table each family's row is chosen on the unpointed figure.",
         "notes": "Notes ({n})",
@@ -91,6 +93,8 @@ TEXT = {
         "chars": "שגיאות תווים", "col_filtered": "שגיאות תווים", "col_all_lines": "כל השורות",
         "unpointed": "ללא ניקוד", "pointed": "מנוקד",
         "model_itself": "המודל לבדו, לא המערכת המלאה", "alone_tag": "מודל לבדו",
+        "pbyh_intro": "עמודים מיצירות ספרות עבריות (ללא ניקוד) מפרויקט בן-יהודה, שמקורם בסריקות של המהדורות המקוריות ב-Internet Archive וב-Wikimedia Commons. לפני חישוב הציונים הוסרו סימני ניקוד וטעמים הן מטקסט המקור והן מפלט המנועים.",
+        "pbyh_intervals": "רווחי הסמך הם ברמת ביטחון של 95%, וחושבו בשתי דרכים: לפי יצירות (28 יצירות) ובנפרד לפי ספרים (12 ספרים). שיעור השגיאות (CER) מחושב במצטבר לפי עמוד, לאחר הסרת סימני ניקוד וטעמים משני הצדדים.",
         "lit_favours": "השורה של כל משפחה נבחרה לפי התוצאה שלה על אותה קבוצה עצמה, וזה מטיב עם המנועים האחרים לעומת השורה שלנו (לא בעמודת הספרות ללא ניקוד, שבה הנתון שלנו הוא מודל הספרות לבדו).",
         "lit_choice": "בטבלה הזו השורה של כל משפחה נבחרת לפי הנתון ללא ניקוד.",
         "notes": "הערות ({n})",
@@ -293,7 +297,6 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
         chosen = figure_of("all", "all", system, "P", data, config, scores, combined).get("value")
         row["choice_rank"] = chosen if chosen is not None else figure_of(docs, "all", system, "P", data, config, scores, combined).get("value")
         row["visible"], row["notes"] = [], star_notes(lang, docs, data, system, entry)
-        row["star"] = system == "claude-haiku-5-5"                        # the note on who scored is in the section's notes
         rows.append(row)
     if docs == "official":                                               # a reader not measured on all three has no row in "all"
         delivered = "official" in combined.get("views", {})
@@ -304,7 +307,7 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
                 if measure == "P" and column != "scan":
                     found = {"value": old["values"]["cer"]} if column == "all" else old_capture(scores, old["id"], column)
                 figures[column] = found or {"status": "pending"}
-            about = old["about"]
+            about = settings_only(lang, old["about"])
             if delivered:                       # the columns hold the combined measure only, which was not computed for this reader
                 registered = f'<small class="benchmark-fraction">{e(TEXT[lang]["registered"])}: {main_sets.rel.percentage(old["values"]["cer"])}</small>'
                 figures = {column: {"status": "not_measured"} for column in columns}
@@ -387,8 +390,8 @@ def modern_section(lang, data, config, scores, combined):
     controls = ('<div class="controls">'
                 + choice_inputs("docs", t["docs"], [(d, t["choice_" + d]) for d in DOCS], "all")
                 + choice_inputs("measure", t["measure"], [(m, t["measure_" + m]) for m in MEASURES], "P") + "</div>")
-    notes = notes_box(lang, [e(t["combined"]) if combined.get("views") else "", e(shared["choice_note"]), e(shared["scored_by"]), e(t["o_note"]),
-                             e(rt["c1_reference_note"]), e(main_sets.benchmark_release_data.C1_ORDER_NOTE[lang]), main_sets.rel.ranking_line(lang, "first")],
+    notes = notes_box(lang, [e(t["combined"]) if combined.get("views") else "", e(shared["choice_note"]), e(t["o_note"]),
+                             e(main_sets.benchmark_release_data.C1_ORDER_NOTE[lang]), main_sets.rel.ranking_line(lang, "first")],
                       by_choice=[leaders_line(lang, docs, data, config, combined, scores) for docs in DOCS])
     return (f'<section id="modern" class="wrap domain">{anchors("modern")}{heading(lang, "modern", "PH1 · PS-v1 · P-mod-open v0")}'
             f'<p class="note">{e(t["lower"])}</p>{controls}{"".join(views)}{notes}</section>\n')
@@ -437,9 +440,17 @@ def reader_cell(lang, row, column, label):
             f'</strong>{extra}</td>')
 
 
+def settings_only(lang, about):
+    """A row's icon text without what is only about how we worked: the test's own "descriptive" label and what a run record says."""
+    about = about.replace(f'{e(main_sets.rel.T[lang]["descriptive"])}<br>', "").replace(e(main_sets.rel.T[lang]["descriptive"]), "") \
+        if about else about
+    unnamed = main_sets.rel.GOOGLE_TEXT[lang]["unnamed_hint"]
+    return about.replace(f"; {unnamed}", "").replace(unnamed, "")
+
+
 def reader_row(lang, row):
     """A reader's row of a model set, under its short name."""
-    return {**row, "name": short(NAMES[row["id"]]), "about": behind_icon(short(row["plain"]), row["about"]), "about_label": main_sets.TEXT[lang]["about"],
+    return {**row, "name": short(NAMES[row["id"]]), "about": behind_icon(short(row["plain"]), settings_only(lang, row["about"])), "about_label": main_sets.TEXT[lang]["about"],
             "ours": False, "notes": [], "visible": []}
 
 
@@ -464,7 +475,7 @@ def service_row(lang, config, set_id, lane, columns):
     full = SERVICE_FULL[lane]
     return {"id": lane, "name": short(NAMES[lane]), "plain": full, "family": main_sets.family_of(config, lane), "paid": True, "ours": False,
             "heocr": False, "partial": False, "about": behind_icon(short(full)), "about_label": main_sets.TEXT[lang]["about"],
-            "notes": notes, "visible": [], "star": lane == "claude-haiku-5-5",
+            "notes": notes, "visible": [],
             "figures": {c: {"value": Fraction(str(cells[c]["value"])) / 100, "extra": tables.detail(tables.STR[lang], cells[c])} for c in columns}}
 
 
@@ -527,8 +538,8 @@ def old_books_section(lang, data, config, scores, version):
                    lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
     hist = scores["phist"]
     view = rt["historical_views"][0][2].format(eligible=hist["eligible_lines"], filtered=hist["filtered_lines"], total=hist["reference_lines"])
-    notes = notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"]), e(main_sets.TEXT[lang]["scored_by"]), e(rt["historical_intro"]), e(view),
-                             e(rt["cloud_note"]), main_sets.rel.ranking_line(lang, "first")])
+    notes = notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"]), e(rt["historical_intro"]), e(view),
+                             main_sets.rel.ranking_line(lang, "first")])
     return (f'<section id="old-books" class="wrap domain">{anchors("old-books")}{heading(lang, "old", set_config["code"])}'
             f'<p class="note">{e(t["old_line"].format(pages=hist["leaves"]))}</p>{table}{notes}</section>\n')
 
@@ -546,7 +557,8 @@ def literature_rows(lang, config, scores, version):
             entry = merged.setdefault(key, {**reader_row(lang, reader), "id": key, "figures": {}, "about_parts": []})
             entry["figures"][column] = {"value": reader["values"][primary], "extra": reader["extras"].get(primary, "")}
             if reader["about"]:
-                entry["about_parts"].append(f'<small class="benchmark-fraction"><strong>{e(t[column])}:</strong></small>{reader["about"]}')
+                entry["about_parts"].append(f'<small class="benchmark-fraction"><strong>{e(t[column])}:</strong></small>'
+                                            f'{settings_only(lang, reader["about"])}')
     # services measured later: one row each across the two sets, every note prefixed with the column it belongs to
     rt = main_sets.rel.T[lang]
     for column, set_id, primary in (("unpointed", "pby-h-open", "consonantal"), ("pointed", "pby-h-pointed", "niqqud_kept")):
@@ -617,9 +629,9 @@ def literature_section(lang, config, scores, version):
     table = render(lang, "literature-table", t["literature"], columns, [e(t["unpointed"]), e(t["pointed"])],
                    literature_rows(lang, config, scores, version), lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
     pbyh, pointed = scores["pbyh"], scores["pointed"]
-    notes = notes_box(lang, [e(t["lit_favours"]), e(t["lit_choice"]), e(main_sets.TEXT[lang]["scored_by"]),
+    notes = notes_box(lang, [e(t["lit_favours"]), e(t["lit_choice"]),
                              f'{e(t["unpointed"])}: {main_sets.set_line(lang, "pbyh", scores)}',
-                             e(rt["pbyh_v1_intro"]), e(rt["pbyh_v1_intervals"]), e(rt["pbyh_masked"].format(masked=pbyh["masked_lines"])), e(rt["pbyh_refs"]),
+                             e(t["pbyh_intro"]), e(t["pbyh_intervals"]), e(rt["pbyh_masked"].format(masked=pbyh["masked_lines"])), e(rt["pbyh_refs"]),
                              f'{e(t["pointed"])}: {main_sets.set_line(lang, "pointed", scores)}',
                              e(rt["pointed_intro"]), e(rt["pointed_primary"]), e(rt["pointed_editions"]),
                              e(rt["pbyh_masked"].format(masked=pointed["masked_lines"])), main_sets.rel.ranking_line(lang, "first")])
