@@ -94,8 +94,7 @@ class FourTablesTest(unittest.TestCase):
                     self.assertIn(paid, label)
                     self.assertIn("reasoning effort: low", label)
                     self.assertEqual(cells.count("best-mark"), 3, (lang, measure))
-                    for docs in ("all", "hard"):
-                        self.assertNotIn("OpenAI gpt-6.1-terra", self.view(docs, measure, lang), docs)
+                    self.assertNotIn("OpenAI gpt-6.1-terra", self.view("all", measure, lang))
         finally:
             self.pages = saved
 
@@ -116,6 +115,16 @@ class FourTablesTest(unittest.TestCase):
                        {"views": {"office": {**good["views"]["office"], "pages": 24}}}):
             with self.assertRaises(SystemExit):
                 copier.add_reader(copy.deepcopy(base), json.dumps({**good, **change}).encode(), "added.json")
+
+    def test_hard_photos_marks_by_the_figure_and_the_two_measures_still_disagree(self):
+        def best(measure, column):
+            return [name for _, name, _, cells in self.rows(self.view("hard", measure))
+                    if "mk-c" in re.findall(r"<td.*?</td>", cells, re.S)[column]]
+        self.assertEqual([n.startswith("OpenAI gpt-6.1-terra") for n in best("P", 0)], [True])
+        self.assertEqual([n.startswith("Google Vision") for n in best("O", 0)], [True])
+        row = next(r for r in self.rows(self.view("hard", "P")) if r[1].startswith("OpenAI gpt-6.1-terra"))
+        self.assertNotIn('class="star"', row[2])                                     # no flag and no row note on this set
+        self.assertIn(f'data-docs="hard">{m.TEXT["en"]["disagree"]}', self.section("modern"))
 
     def test_the_openai_rows_on_old_books_and_literature_are_marked_by_their_figures(self):
         for lang, paid in (("en", "Paid"), ("he", "בתשלום")):

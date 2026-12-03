@@ -4205,6 +4205,316 @@
         }
       }
     },
+    "psv1|openai_terra|all": {
+      "value": 3.9872548527022724,
+      "evaluations": 6,
+      "interval": [
+        1.255719412835298,
+        8.864687706513779
+      ],
+      "adjusted_interval": [
+        0.953889655407362,
+        11.14173710645596
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ps_v1/result.json",
+        "sha256": "5c14f5f9fbbcdfbef2a643ab289764f1ee58f9f398e70fd7c7f4d16341833a63",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/all_headline_frames/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/all_headline_frames/P/ci95/0",
+            "/lanes/gpt-6.1-terra/all_headline_frames/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/all_headline_frames/P/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/all_headline_frames/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|openai_terra|all_o": {
+      "value": 4.179793206510764,
+      "evaluations": 6,
+      "interval": [
+        1.118014602639708,
+        9.826135105204873
+      ],
+      "adjusted_interval": [
+        0.8793164433832958,
+        12.24007561436673
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ps_v1/result.json",
+        "sha256": "5c14f5f9fbbcdfbef2a643ab289764f1ee58f9f398e70fd7c7f4d16341833a63",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/all_headline_frames/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/all_headline_frames/O/ci95/0",
+            "/lanes/gpt-6.1-terra/all_headline_frames/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/all_headline_frames/O/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/all_headline_frames/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|openai_terra|angle": {
+      "value": 5.325830276842687,
+      "evaluations": 6,
+      "interval": [
+        1.1312620540996094,
+        14.09434069364818
+      ],
+      "adjusted_interval": [
+        0.8114338404794837,
+        17.45033050577683
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ps_v1/result.json",
+        "sha256": "5c14f5f9fbbcdfbef2a643ab289764f1ee58f9f398e70fd7c7f4d16341833a63",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/condition_angle/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/condition_angle/P/ci95/0",
+            "/lanes/gpt-6.1-terra/condition_angle/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/condition_angle/P/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/condition_angle/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|openai_terra|angle_o": {
+      "value": 5.624217456278525,
+      "evaluations": 6,
+      "interval": [
+        1.1493562403636293,
+        14.970127381354978
+      ],
+      "adjusted_interval": [
+        0.8113366052084715,
+        18.84532318037094
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ps_v1/result.json",
+        "sha256": "5c14f5f9fbbcdfbef2a643ab289764f1ee58f9f398e70fd7c7f4d16341833a63",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/condition_angle/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/condition_angle/O/ci95/0",
+            "/lanes/gpt-6.1-terra/condition_angle/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/condition_angle/O/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/condition_angle/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|openai_terra|crumpled": {
+      "value": 3.5639518330569926,
+      "evaluations": 6,
+      "interval": [
+        0.8157397656419771,
+        9.117747655307735
+      ],
+      "adjusted_interval": [
+        0.5396278308701934,
+        11.513855274760324
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ps_v1/result.json",
+        "sha256": "5c14f5f9fbbcdfbef2a643ab289764f1ee58f9f398e70fd7c7f4d16341833a63",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/condition_crumpled/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/condition_crumpled/P/ci95/0",
+            "/lanes/gpt-6.1-terra/condition_crumpled/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/condition_crumpled/P/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/condition_crumpled/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|openai_terra|crumpled_o": {
+      "value": 3.968253968253968,
+      "evaluations": 6,
+      "interval": [
+        0.8393285371702638,
+        10.310020008542974
+      ],
+      "adjusted_interval": [
+        0.5859690405333702,
+        13.167500337974856
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ps_v1/result.json",
+        "sha256": "5c14f5f9fbbcdfbef2a643ab289764f1ee58f9f398e70fd7c7f4d16341833a63",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/condition_crumpled/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/condition_crumpled/O/ci95/0",
+            "/lanes/gpt-6.1-terra/condition_crumpled/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/condition_crumpled/O/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/condition_crumpled/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|openai_terra|flat": {
+      "value": 5.546902477013516,
+      "evaluations": 6,
+      "interval": [
+        1.1104398607634993,
+        11.904219793564055
+      ],
+      "adjusted_interval": [
+        0.6437874510969148,
+        14.274377017089042
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ps_v1/result.json",
+        "sha256": "5c14f5f9fbbcdfbef2a643ab289764f1ee58f9f398e70fd7c7f4d16341833a63",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/condition_flat/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/condition_flat/P/ci95/0",
+            "/lanes/gpt-6.1-terra/condition_flat/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/condition_flat/P/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/condition_flat/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|openai_terra|flat_o": {
+      "value": 5.343511450381679,
+      "evaluations": 6,
+      "interval": [
+        0.8797976465412956,
+        11.767979716776948
+      ],
+      "adjusted_interval": [
+        0.5824713147487971,
+        14.513025458851391
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ps_v1/result.json",
+        "sha256": "5c14f5f9fbbcdfbef2a643ab289764f1ee58f9f398e70fd7c7f4d16341833a63",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/condition_flat/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/condition_flat/O/ci95/0",
+            "/lanes/gpt-6.1-terra/condition_flat/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/condition_flat/O/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/condition_flat/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|openai_terra|lowlight": {
+      "value": 1.5123348238958951,
+      "evaluations": 6,
+      "interval": [
+        0.307527744350849,
+        3.4602012131972186
+      ],
+      "adjusted_interval": [
+        0.13975155279503107,
+        4.3453300075226675
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ps_v1/result.json",
+        "sha256": "5c14f5f9fbbcdfbef2a643ab289764f1ee58f9f398e70fd7c7f4d16341833a63",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/condition_lowlight/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/condition_lowlight/P/ci95/0",
+            "/lanes/gpt-6.1-terra/condition_lowlight/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/condition_lowlight/P/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/condition_lowlight/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|openai_terra|lowlight_o": {
+      "value": 1.7831899511288825,
+      "evaluations": 6,
+      "interval": [
+        0.34639884688706,
+        4.106718024243797
+      ],
+      "adjusted_interval": [
+        0.15768289140628242,
+        5.157633722989727
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ps_v1/result.json",
+        "sha256": "5c14f5f9fbbcdfbef2a643ab289764f1ee58f9f398e70fd7c7f4d16341833a63",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/condition_lowlight/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/condition_lowlight/O/ci95/0",
+            "/lanes/gpt-6.1-terra/condition_lowlight/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/condition_lowlight/O/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/condition_lowlight/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
     "psv1|rivok_paddle|all": {
       "value": 45.53752365640021,
       "evaluations": 5,
