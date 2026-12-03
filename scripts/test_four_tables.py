@@ -92,34 +92,45 @@ class FourTablesTest(unittest.TestCase):
         self.assertIn('id="measure-P" value="P" checked', self.section("modern"))
         self.assertIn('id="docs-all" value="all" checked', self.section("modern"))
 
-    def test_the_combined_figure_is_never_made_up(self):
-        for measure in f.MEASURES:
-            for lang in ("he", "en"):
-                view = self.view("all", measure, lang)
-                body = view.split("<tbody>")[1].split("</tbody>")[0]
-                self.assertNotRegex(re.sub(r"<details.*?</details>|<small.*?</small>|<th.*?</th>", "", body, flags=re.S), r"\d%")
-                self.assertIn(f.TEXT[lang]["pending"], body)
-                self.assertIn(f.TEXT[lang]["combined"].replace("'", "&#x27;"), view)
+    def test_the_combined_figure_comes_from_scorers_file_and_is_never_made_up(self):
+        self.assertEqual(len(self.combined["source"]["sha256"]), 64)
+        for measure, wanted in (("P", "12.4%"), ("O", "3.8%")):
+            ours = next(r for r in self.rows(self.view("all", measure)) if "ours" in r[0])
+            self.assertIn(wanted, ours[3])
+        empty = {**self.combined, "views": {}}
+        html = tables.page("en", self.data, self.config, self.scores, empty)
+        body = html.split('data-docs="all" data-measure="P"')[1].split("<tbody>")[1].split("</tbody>")[0]
+        self.assertNotRegex(re.sub(r"<details.*?</details>|<small.*?</small>|<th.*?</th>", "", body, flags=re.S), r"\d%")
+        self.assertIn("in preparation", body)
         self.assertIn("68 printed pages, 261 images.", self.view("all", "P"))
-        self.assertEqual(self.combined["sets"]["ph1"]["images"], int(self.data["cells"]["ph1|claude_haiku|n:images"]["value"]))
-
-    def test_a_delivered_combined_figure_shows_and_a_figure_without_its_file_is_refused(self):
-        combined = copy.deepcopy(self.combined)
-        combined["views"] = {"all": {"columns": {"all": {"heocr-0.4.0": {"P": {"ratio": 0.0321, "ci95": [0.02, 0.05]}}}}}}
-        combined["source"] = {"sha256": "0" * 64}
-        html = tables.page("en", self.data, self.config, self.scores, combined)
-        self.assertRegex(html, r'class="best-mark mk-c mk-o">3\.2%<span')
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "c.json"
-            del combined["source"]
-            path.write_text(json.dumps(combined), encoding="utf-8")
+            bad = {k: v for k, v in self.combined.items() if k != "source"}
+            path.write_text(json.dumps(bad), encoding="utf-8")
             with self.assertRaises(tables.DataError):
                 f.load_combined(path)
 
+    def test_every_choice_says_what_the_figure_is_and_keeps_the_registered_one_behind_the_icon(self):
+        for docs in f.DOCS:
+            view = self.view(docs, "P").replace("&#x27;", "'")
+            self.assertIn(f.TEXT["en"]["combined"], view, docs)
+            self.assertNotIn(f.TEXT["en"]["as_published"].replace("&#x27;", "'"), view)
+        office = self.view("office", "P").replace("&#x27;", "'")
+        self.assertIn("The set's registered figure, pooled: ", office)
+        kraken = next(r for r in self.rows(self.view("official", "P")) if r[1].startswith("Kraken"))
+        self.assertEqual(set(re.sub(r"<[^>]+>", "", c) for c in re.findall(r"<td.*?</td>", kraken[3], re.S)), {"not tested"})
+        self.assertIn("registered figure", kraken[2].replace("&#x27;", "'"))
+
+    def test_the_two_measures_disagree_on_the_combined_figure_and_the_family_rows_match_scorers(self):
+        self.assertIn(m.TEXT["en"]["disagree"], self.view("all", "P"))
+        shown = [r[1].split("Paid")[0].strip() for r in self.rows(self.view("all", "P")) if "extra" not in r[0]]
+        self.assertEqual(sorted(s.replace("*", "") for s in shown),
+                         sorted(["heocr 0.4.0", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "Rivok Full", "Tesseract (Best)"]))
+
     def test_closed_a_table_is_our_row_and_the_best_of_each_family(self):
         shown = [r[1].split("Shown")[0] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]]
-        self.assertEqual([re.split(r"Paid", s)[0].strip() for s in shown],
-                         ["heocr 0.4.0", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5"])
+        self.assertEqual(sorted(re.split(r"Paid", s)[0].strip() for s in shown),            # the combined figure's family rows
+                         sorted(["heocr 0.4.0", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5"]))
         letters = [r[1] for r in self.rows(self.view("office", "O")) if "extra" not in r[0]]
         self.assertEqual(sorted(r[1] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]), sorted(letters))
 
@@ -127,18 +138,17 @@ class FourTablesTest(unittest.TestCase):
         def marked(view, column, kind):
             return [name for classes, name, _, cells in self.rows(view)
                     if f"mk-{kind}" in re.findall(r"<td.*?</td>", cells, re.S)[column]]
-        self.assertTrue(marked(self.view("office", "P"), 0, "c")[0].startswith("heocr"))
-        self.assertTrue(marked(self.view("office", "O"), 0, "o")[0].startswith("Google Vision"))
-        self.assertTrue(marked(self.view("official", "P"), 0, "c")[0].startswith("Claude Haiku"))
+        self.assertTrue(marked(self.view("all", "P"), 0, "c")[0].startswith("heocr"))
+        self.assertTrue(marked(self.view("all", "O"), 0, "o")[0].startswith("Google Vision"))
         self.assertTrue(marked(self.section("reports"), 0, "c")[0].startswith("heocr"))                 # higher is better there
         for column in (0, 1):                                                  # the pointed column too: closed and opened
             self.assertTrue(marked(self.section("literature"), column, "c"), column)
             self.assertTrue(marked(self.section("literature"), column, "o"), column)
         for kind in ("c", "o"):                                                 # Gemini leads the pointed column: shown and marked
             self.assertTrue(marked(self.section("literature"), 1, kind)[0].startswith("Gemini"), kind)
-        data = copy.deepcopy(self.config)
-        data["cells"]["p-mod-open|gemini-3-8-flash|P"]["value"] = 0.5
-        html = tables.page("en", self.data, data, self.scores, self.combined)
+        combined = copy.deepcopy(self.combined)
+        combined["views"]["official"]["columns"]["all"]["gemini-3-8-flash"]["P"]["ratio"] = 0.001
+        html = tables.page("en", self.data, self.config, self.scores, combined)
         start = html.index('data-docs="official" data-measure="P"')
         gemini = re.search(r'<th scope="row"><bdi dir="ltr">Gemini.*?</tr>', html[start:], re.S).group(0)
         self.assertIn("mk-c mk-o", gemini)                                      # a flagged model that leads is marked

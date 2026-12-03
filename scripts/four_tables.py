@@ -47,7 +47,7 @@ TEXT = {
         "count": "{pages} printed pages, {images} images.",
         "as_published": "The set's figures as published.",
         "combined": "Combined figure, set after the results were known: each printed page counts once; an image's error is capped at 100%.",
-        "capped": "images whose error was capped at 100%: {n}",
+        "capped": "images whose error was capped at 100%: {n}", "registered": "The set's registered figure, pooled",
         "pending": "in preparation", "not_measured": "not tested",
         "show": "Show everything tested", "hide": "Show the best of each family",
         "o_note": "In \u201cLetters only, no order\u201d the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
@@ -76,7 +76,7 @@ TEXT = {
         "count": "{pages} עמודים מודפסים, {images} תמונות.",
         "as_published": "נתוני הקבוצה כפי שפורסמו.",
         "combined": "נתון משולב שנקבע אחרי שהתוצאות היו ידועות: כל עמוד מודפס נספר פעם אחת, ושגיאה של תמונה מוגבלת ל-100%.",
-        "capped": "תמונות שהשגיאה שלהן הוגבלה ל-100%: {n}",
+        "capped": "תמונות שהשגיאה שלהן הוגבלה ל-100%: {n}", "registered": "הנתון הרשום של הקבוצה, מצטבר",
         "pending": "בהכנה", "not_measured": "לא נמדד",
         "show": "הצגת כל מה שנבדק", "hide": "הצגת הטוב ביותר מכל משפחה",
         "o_note": "ב\u201eאותיות בלבד, בלי סדר\u201d שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
@@ -160,18 +160,32 @@ def old_capture(scores, reader, column):
 
 
 def figure_of(docs, column, system, measure, data, config, scores, combined):
-    """scorer's combined file first; for a single set, else the published figure; else its status."""
-    given = combined.get("views", {}).get(docs, {}).get("columns", {}).get(column, {}).get(system, {}).get(measure)
+    """scorer's combined file first; for a single set it doesn't cover, the published figure; else its status."""
+    entry = combined.get("views", {}).get(docs, {}).get("columns", {}).get(column, {}).get(system, {})
+    given = entry.get(measure)
     if given:
         if "ratio" in given:
-            cell = {"evaluations": combined.get("n_evaluations"), "interval": [100 * x for x in given["ci95"]] if "ci95" in given else None}
-            if "adjusted_ci95" in given:
-                cell.update(adjusted_interval=[100 * x for x in given["adjusted_ci95"]], adjusted_of=combined.get("n_evaluations"))
-            capped = combined.get("views", {}).get(docs, {}).get("columns", {}).get(column, {}).get(system, {}).get("capped_captures")
-            return {"value": Fraction(str(given["ratio"])), "detail": cell, "capped": capped}
+            registered = published(docs, column, system, measure, data, config, scores) if docs != "all" else None
+            return {"value": Fraction(str(given["ratio"])), "interval": [100 * x for x in given["ci95"]] if "ci95" in given else None,
+                    "capped": entry.get("capped_captures", {}).get(measure) if column == "all" else None,
+                    "registered": registered and registered["value"]}
         return {"status": given["status"]}
     found = published(docs, column, system, measure, data, config, scores) if docs != "all" else None
     return found or {"status": "pending"}
+
+
+def combined_detail(lang, figure):
+    """Behind the icon of a combined (page-weighted, capped) figure; the set's registered figure sits here, never in the column."""
+    t, s = TEXT[lang], tables.STR[lang]
+    lines = []
+    if figure.get("interval"):
+        low, high = figure["interval"]
+        lines.append(f'{e(s["interval"])}: {low:.1f}–{high:.1f}%')
+    if figure.get("capped"):
+        lines.append(e(t["capped"].format(n=figure["capped"])))
+    if figure.get("registered") is not None:
+        lines.append(f'{e(t["registered"])}: {float(100 * figure["registered"]):.1f}%')
+    return f'<small class="benchmark-fraction">{"<br>".join(lines)}</small>' if lines else ""
 
 
 def short(name):
@@ -248,11 +262,11 @@ def cell_html(lang, row, column):
     if "status" in figure:
         return f'<td class="num"><span class="pending">{e(t[figure["status"]])}</span></td>'
     extra = ""
-    if figure.get("detail"):
-        inner = tables.detail(tables.STR[lang], figure["detail"])
-        if figure.get("capped"):
-            inner += f'<small class="benchmark-fraction">{e(t["capped"].format(n=figure["capped"]))}</small>'
-        extra = tables.more(tables.STR[lang]["cell_more"], inner)
+    if "interval" in figure:
+        inner = combined_detail(lang, figure)
+        extra = tables.more(tables.STR[lang]["cell_more"], inner) if inner else ""
+    elif figure.get("detail"):
+        extra = tables.more(tables.STR[lang]["cell_more"], tables.detail(tables.STR[lang], figure["detail"]))
     elif figure.get("fraction"):
         extra = tables.more(main_sets.rel.T[lang]["cell_detail"], f'<small class="benchmark-fraction">{figure["fraction"]}</small>')
     value = f'{float(100 * figure["value"]):.1f}%'
@@ -273,6 +287,7 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
         row["star"] = system == "claude-haiku-5-5"                        # the note on who scored is in the section's notes
         rows.append(row)
     if docs == "official":                                               # a reader not measured on all three has no row in "all"
+        delivered = "official" in combined.get("views", {})
         for old in extra_pmod_rows(lang, config, scores):
             figures = {}
             for column in columns:
@@ -280,7 +295,12 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
                 if measure == "P" and column != "scan":
                     found = {"value": old["values"]["cer"]} if column == "all" else old_capture(scores, old["id"], column)
                 figures[column] = found or {"status": "pending"}
-            rows.append({**old, "name": short(NAMES.get(old["id"], old["plain"])), "about": behind_icon(short(old["plain"]), old["about"]),
+            about = old["about"]
+            if delivered:                       # the columns hold the combined measure only, which was not computed for this reader
+                registered = f'<small class="benchmark-fraction">{e(TEXT[lang]["registered"])}: {main_sets.rel.percentage(old["values"]["cer"])}</small>'
+                figures = {column: {"status": "not_measured"} for column in columns}
+                about = about + registered
+            rows.append({**old, "name": short(NAMES.get(old["id"], old["plain"])), "about": behind_icon(short(old["plain"]), about),
                          "about_label": main_sets.TEXT[lang]["about"], "figures": figures, "rank": figures["all"].get("value"),
                          "choice_rank": old["values"]["cer"], "notes": [], "visible": []})
     return mark_best(rows, columns, config["families"])
@@ -348,7 +368,7 @@ def modern_section(lang, data, config, scores, combined):
                 above += f' {e(t["as_published"])}'
             above += "</p>"
             above += f'<p class="view-title">{e(t["choice_" + docs])} · {e(t["measure_" + measure])}</p>'
-            if docs == "all":
+            if docs == "all" or docs in combined.get("views", {}):          # the same measure in every choice it covers
                 above += f'<p class="note combined-line">{e(t["combined"])}</p>'
             above += leaders_line(lang, docs, data, config, combined, scores)
             table = render(lang, f"modern-{docs}-{measure}", f'{t["choice_" + docs]} · {t["measure_" + measure]}', columns,
