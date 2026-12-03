@@ -176,6 +176,13 @@
       },
       "columns": [
         {
+          "id": "all",
+          "label": {
+            "he": "הכול",
+            "en": "All"
+          }
+        },
+        {
           "id": "phone",
           "label": {
             "he": "צילומי טלפון",

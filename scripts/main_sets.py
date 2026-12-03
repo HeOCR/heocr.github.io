@@ -30,8 +30,8 @@ e = rel.e
 TEXT = {
     "en": {
         "show": "Show everything measured ({n} more)", "hide": "Show only the main rows",
-        "alone": "model alone", "alone_about": "A single reading model measured on this set, not heocr as a system.",
-        "built_refs": "Took part in building the references", "model_link": "Model page", "about": "About this row",
+        "alone": "model alone", "alone_about": "A single reading model measured on this set, not heocr on its defaults.",
+        "flagged": "flagged diagnostic", "built_refs": "Took part in building the references", "model_link": "Model page", "about": "About this row",
         "primary": "Page character error rate (CER), lower is better.", "filtered": "Filtered view.",
         "primary_pointed": "Page CER with vowel points kept, lower is better.",
         "system": "System or model",
@@ -41,8 +41,8 @@ TEXT = {
     },
     "he": {
         "show": "להצגת כל מה שנמדד (עוד {n})", "hide": "להצגת השורות העיקריות בלבד",
-        "alone": "מודל בלבד", "alone_about": "מודל קריאה בודד שנמדד על הקבוצה הזו, ולא heocr כמערכת.",
-        "built_refs": "השתתף בבניית טקסטי הייחוס", "model_link": "לדף המודל", "about": "על השורה הזו",
+        "alone": "מודל בלבד", "alone_about": "מודל קריאה בודד שנמדד על הקבוצה הזו, ולא heocr על ברירות המחדל שלה.",
+        "flagged": "מדידה לאבחון בלבד (מסומנת)", "built_refs": "השתתף בבניית טקסטי הייחוס", "model_link": "לדף המודל", "about": "על השורה הזו",
         "primary": "שגיאת תווים בעמוד (CER), נמוך עדיף.", "filtered": "תצוגה מסוננת.",
         "primary_pointed": "שגיאת תווים בעמוד (CER) כולל ניקוד, נמוך עדיף.",
         "system": "מערכת או מודל",
@@ -182,7 +182,7 @@ def pmod_rows(config, lang, scores, set_config):
             about.append(e(rel.split_table_notes(notes)[0]))
         visible = []
         if note and note.get("flagged_diagnostic"):
-            visible = [e(rt["flag_tag"]), e(TEXT[lang]["built_refs"])]
+            visible = [e(TEXT[lang]["flagged"]), e(TEXT[lang]["built_refs"])]
         rows.append(model_row(config, lang, "pmod", reader, label, [c[0] for c in cells],
                               extras={column: _detail_fraction(c[1]) for column, c in zip(ANCHOR_COLUMNS["pmod"], cells)},
                               about=about, visible=visible, set_config=set_config,

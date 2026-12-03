@@ -73,6 +73,7 @@
   },
   "cells": {},
   "names": {
+    "gemini-3-8-flash": "Gemini 3.8 Flash (Vertex)",
     "tessdata-best": "Tesseract (Tessdata Best)",
     "best": "Tesseract (Tessdata Best)",
     "tessdata-fast": "Tesseract (Tessdata Fast)",

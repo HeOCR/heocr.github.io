@@ -140,6 +140,10 @@ class PageTest(unittest.TestCase):
         self.assertIsNotNone(full)
         self.assertIn("Partial: on 12 pages", full.group(0))
 
+    def test_gemini_is_flagged_once_in_view(self):
+        gemini = re.search(r"<th scope=\"row\"><bdi dir=\"ltr\">Gemini.*?</th>", self.section("p-mod-open"), re.S).group(0)
+        self.assertEqual(re.sub(r"<details.*?</details>", "", gemini, flags=re.S).count("flagged diagnostic"), 1)
+
     def test_our_row_on_a_model_set_is_named_model_alone(self):
         for set_id in self.config["sets"]:
             ours = re.findall(r'<tr class="ours[^"]*"><th scope="row">(.*?)<details', self.section(set_id), re.S)
@@ -147,11 +151,15 @@ class PageTest(unittest.TestCase):
             self.assertIn("model alone", ours[0])
             self.assertIn("מודל בלבד", self.section(set_id, "he"))
 
-    def test_our_set_model_has_the_lowest_figure_of_our_models_of_its_kind(self):
+    def test_our_row_on_a_model_set_is_the_registered_model_whatever_its_rank(self):
+        config = copy.deepcopy(self.config)
+        config["sets"]["pby-h-open"]["heocr_model"] = "heocr-old-print-v1-0"        # not the lowest of ours: it is still our row
+        html = m.model_section("en", config, self.scores, "pby-h-open")
+        ours = re.findall(r'<tr class="ours[^"]*"><th scope="row">(.*?)<details', html, re.S)
+        self.assertEqual(len(ours), 1)
+        self.assertIn("P-hist MEASURED v1.0", ours[0])
         for set_id, set_config in self.config["sets"].items():
-            rows = m.ROWS[set_config["loader"]](self.config, "en", self.scores, set_config)
-            ours = [r for r in rows if r["heocr"] and "(off-domain)" not in r["plain"]]
-            self.assertEqual(min(ours, key=lambda r: r["rank"])["id"], set_config["heocr_model"], set_id)
+            self.assertEqual(set_config["heocr_model"], m.rel.HEOCR_ROLE[set_id], set_id)
 
     def test_a_later_system_row_takes_our_place_and_the_model_alone_row_moves_under_the_button(self):
         config = copy.deepcopy(self.config)

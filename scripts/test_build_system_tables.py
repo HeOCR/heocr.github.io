@@ -44,7 +44,7 @@ class SystemTablesTest(unittest.TestCase):
             self.assertEqual(main.count("<tr"), 1 + 4)                                     # head + heocr, two Rivok, stock
             self.assertEqual(len(re.findall(r'<th scope="col">', main)), 1 + len(bench["columns"]))
             self.assertEqual(f'id="{bench["id"]}-modes"' in html, bool(bench["modes"]))
-        self.assertEqual([len(x["columns"]) for x in self.data["benchmarks"]], [2, 5, 1])   # phone+scanner, five conditions, one measure
+        self.assertEqual([len(x["columns"]) for x in self.data["benchmarks"]], [3, 5, 1])   # all+phone+scanner, five conditions, one measure
         self.assertNotIn("-modes", html)                                                    # no dedicated-mode row yet
         self.assertNotIn("old-print", html)
         self.assertEqual(html.count('<details class="method benchmark-details">'), 0)      # no reading-models table without figures
