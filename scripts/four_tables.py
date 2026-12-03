@@ -390,7 +390,7 @@ def modern_section(lang, data, config, scores, combined):
     controls = ('<div class="controls">'
                 + choice_inputs("docs", t["docs"], [(d, t["choice_" + d]) for d in DOCS], "all")
                 + choice_inputs("measure", t["measure"], [(m, t["measure_" + m]) for m in MEASURES], "P") + "</div>")
-    notes = notes_box(lang, [e(t["combined"]) if combined.get("views") else "", e(shared["choice_note"]), e(t["o_note"]),
+    notes = notes_box(lang, [e(t["combined"]) if combined.get("views") else "", e(shared["choice_note"]), e(shared["scored_by"]), e(t["o_note"]),
                              e(main_sets.benchmark_release_data.C1_ORDER_NOTE[lang]), main_sets.rel.ranking_line(lang, "first")],
                       by_choice=[leaders_line(lang, docs, data, config, combined, scores) for docs in DOCS])
     return (f'<section id="modern" class="wrap domain">{anchors("modern")}{heading(lang, "modern", "PH1 · PS-v1 · P-mod-open v0")}'

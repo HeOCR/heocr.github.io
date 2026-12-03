@@ -248,13 +248,20 @@ class FourTablesTest(unittest.TestCase):
     def test_no_note_is_about_how_we_worked(self):
         for lang, html in self.pages.items():
             body = html.split('<main id="main"')[1].split("</main>")[0].replace("&#x27;", "'")
-            for words in ("rebuilt page list", "clean-up", "Claude sessions", "sent as high-quality JPEG", "run record", "Descriptive",
+            for words in ("rebuilt page list", "clean-up", "sent as high-quality JPEG", "run record", "Descriptive",
                           "registered test", "cautious check", "Held-out results only", "registered result", "automated check couldn't",
-                          "Ran natively", "רשימת ההרצה", "בסשנים של Claude", "JPEG", "ברשומת ההרצה", "תיאורי", "המבחן שהוגדר מראש", "מערך בדיקה סגור"):
+                          "Ran natively", "רשימת ההרצה", "JPEG", "ברשומת ההרצה", "תיאורי", "המבחן שהוגדר מראש", "מערך בדיקה סגור"):
                 self.assertNotIn(words, body, (lang, words))
         for kept in ("safety filter refused", "were sent smaller", "repeated a few lines", "had a part in building", "low effort",
                      "model by itself", "print kind chosen"):
             self.assertIn(kept, self.pages["en"].replace("&#x27;", "'"), kept)
+
+    def test_who_scored_is_said_once_in_the_first_section_notes(self):
+        for lang in ("he", "en"):
+            sentence = f.main_sets.TEXT[lang]["scored_by"]
+            self.assertEqual(self.pages[lang].replace("&#x27;", "'").count(sentence), 1, lang)
+            notes = re.search(r'<details class="benchmark-notes.*?</details>', self.section("modern", lang), re.S).group(0)
+            self.assertIn(sentence, notes.replace("&#x27;", "'"))
 
     def test_literature_notes_say_which_figure_picks_the_family_row(self):
         for lang in ("he", "en"):
