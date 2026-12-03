@@ -21,7 +21,7 @@ class SystemTablesTest(unittest.TestCase):
             self.assertEqual(re.findall(r"\d+(?:\.\d+)?%", html), [])                      # no percentage anywhere
             self.assertNotIn("benchmark-best", html)                                       # nothing is marked best
 
-    def test_structure_four_systems_the_sets_own_columns_no_mode_row_and_collapsed_reading_models(self):
+    def test_structure_four_systems_the_sets_own_columns_no_mode_row_and_no_empty_reading_models_table(self):
         html = b.page("en", self.data)
         self.assertEqual([x["code"] for x in self.data["benchmarks"]], ["PH1", "PS-v1", "UC-W"])
         for bench in self.data["benchmarks"]:
@@ -32,7 +32,14 @@ class SystemTablesTest(unittest.TestCase):
         self.assertEqual([len(x["columns"]) for x in self.data["benchmarks"]], [2, 5, 1])   # phone+scanner, five conditions, one measure
         self.assertNotIn("-modes", html)                                                    # no dedicated-mode row yet
         self.assertNotIn("old-print", html)
-        self.assertEqual(html.count('<details class="method benchmark-details">'), 1)      # the reading-models table, collapsed
+        self.assertEqual(html.count('<details class="method benchmark-details">'), 0)      # no reading-models table without figures
+        self.assertNotIn('id="recognizers"', html)
+        self.assertNotIn('href="#recognizers"', html)
+        with_figure = json.loads(json.dumps(self.data))
+        with_figure["cells"][b.cell_key("ph1", "rec:heocr", "phone")] = {"value": 1.0, "evaluations": 5, "interval": [0.5, 1.5]}
+        html = b.page("en", with_figure)                                                   # it comes back once it has a figure, collapsed
+        self.assertEqual(html.count('<details class="method benchmark-details">'), 1)
+        self.assertIn('id="recognizers"', html)
         self.assertNotIn("<details class=\"method benchmark-details\" open", html)
 
     def test_no_template_marks_and_the_agreed_wording(self):

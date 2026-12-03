@@ -9,7 +9,7 @@ placeholder (null, shown as "–") until the release run fills it. Wording is in
 
 Layout, per benchmark: a main table (one row per system on its own defaults, one column per capture type; each row's parts and each
 cell's number of evaluations and interval sit behind the small grey icon); under it, only where the data names one, rows for a dedicated
-mode a user can choose by document type; and, once at the end, one collapsed table for the recognizers alone."""
+mode a user can choose by document type; and, once at the end and only once it has figures, one collapsed table for the recognizers alone."""
 from __future__ import annotations
 
 import argparse
@@ -162,7 +162,14 @@ def benchmark_section(t, lang, data, bench):
             f'<p class="note">{e(bench["line"][lang])}</p>{main}{modes}</section>\n')
 
 
+def has_recognizer_figures(data) -> bool:
+    """The reading-models-alone table is left out until some figure for it exists (lead, 2026-12-03): no empty table."""
+    return any("|rec:" in key and cell.get("value") is not None for key, cell in data.get("cells", {}).items())
+
+
 def recognizers_section(t, lang, data):
+    if not has_recognizer_figures(data):
+        return ""
     inner = []
     for bench in data["benchmarks"]:
         rows = [row_html(t, lang, data, bench, "rec:" + r["id"], r["name"], None) for r in data["recognizers"]]
@@ -187,7 +194,7 @@ def redirect_script(lang):
 
 def page(lang: str, data: dict) -> str:
     t = STR[lang]
-    toc = [(b["id"], e(b["title"][lang]), e(b["code"])) for b in data["benchmarks"]] + [("recognizers", e(t["toc_recognizers"]), None)]
+    toc = [(b["id"], e(b["title"][lang]), e(b["code"])) for b in data["benchmarks"]] + ([("recognizers", e(t["toc_recognizers"]), None)] if has_recognizer_figures(data) else [])
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
