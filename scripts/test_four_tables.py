@@ -56,7 +56,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
         allowed = {"heocr 0.4.1", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
-                   "Google Document AI", "Google Drive", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
+                   "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "heocr 0.4.1"}
         for table in re.findall(r"<table>.*?</table>", self.pages["en"], re.S):
             for _, _, label, _ in self.rows(table):
@@ -70,6 +70,32 @@ class FourTablesTest(unittest.TestCase):
             self.assertNotIn(name, self.view("all", "P").split("<tbody>")[1])
             row = next(r for r in self.rows(self.view("official", "P")) if r[1].startswith(name))
             self.assertIn("extra", row[0])
+
+    def test_a_system_measured_on_one_choice_so_far_is_a_row_only_where_it_has_a_figure(self):
+        combined = copy.deepcopy(self.combined)
+        for column in f.COLUMNS["office"]:                                    # a stand-in figure better than every other row
+            figure = {"ratio": 0.001, "ci95": [0.0005, 0.002]}
+            combined["views"]["office"]["columns"][column]["gpt-6.1-terra"] = {"P": figure, "O": figure, "capped_captures": {"P": 0, "O": 0}}
+        without = copy.deepcopy(combined)
+        for column in f.COLUMNS["office"]:
+            del without["views"]["office"]["columns"][column]["gpt-6.1-terra"]
+        saved = self.pages
+        try:
+            self.pages = {lang: tables.page(lang, self.data, self.config, self.scores, without) for lang in ("he", "en")}
+            self.assertNotIn("OpenAI gpt-6.1-terra", self.section("modern"))
+            self.pages = {lang: tables.page(lang, self.data, self.config, self.scores, combined) for lang in ("he", "en")}
+            for lang, paid in (("en", "paid"), ("he", "בתשלום")):
+                for measure in f.MEASURES:
+                    classes, _, label, cells = next(r for r in self.rows(self.view("office", measure, lang))
+                                                    if r[1].startswith("OpenAI gpt-6.1-terra"))
+                    self.assertNotIn("extra", classes)
+                    self.assertIn(paid, label)
+                    self.assertIn("reasoning effort: low", label)
+                    self.assertEqual(cells.count("best-mark"), 3, (lang, measure))
+                    for docs in ("all", "official", "hard"):
+                        self.assertNotIn("OpenAI", self.view(docs, measure, lang), docs)
+        finally:
+            self.pages = saved
 
     def test_one_notes_box_per_section_and_the_page_opens_with_one_sentence(self):
         for key in SECTIONS:

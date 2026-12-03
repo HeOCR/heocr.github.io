@@ -32,7 +32,10 @@ SYSTEMS = {
     "tessdata-best": ("stock_tesseract", "best"), "tessdata-fast": ("tesseract_fast", "fast"),
     "claude-haiku-5-5": ("claude_haiku", "claude-haiku-5-5"), "gemini-3-8-flash": ("gemini_flash", "gemini-3-8-flash"),
     "google-vision": ("google_vision", "google-vision"), "google-docai": ("google_docai", "google-docai"),
+    "gpt-6.1-terra": ("openai_terra", "gpt-6.1-terra"),
 }
+# measured on some choices only so far: a row only where the choice has a figure for it, never a row of empty cells
+WHERE_MEASURED = ("gpt-6.1-terra",)
 PMOD_CAPTURE = {"photo": ("phone-a", "phone-b"), "digital": ("issuer-render",)}
 
 TEXT = {
@@ -111,7 +114,7 @@ NAMES = {
     "tessdata-best": "Tesseract (Best)", "best": "Tesseract (Best)", "tessdata-fast": "Tesseract (Fast)", "fast": "Tesseract (Fast)",
     "google-vision": "Google Vision", "google-docai": "Google Document AI", "google-docai-ocr": "Google Document AI",
     "google-drive-ocr": "Google Drive", "google-drive": "Google Drive", "claude-haiku-5-5": "Claude Haiku 5.5",
-    "gemini-3-8-flash": "Gemini 3.8 Flash", "kraken-7-2": "Kraken", "qwen3-vl-2b": "Qwen3-VL-2B",
+    "gemini-3-8-flash": "Gemini 3.8 Flash", "gpt-6.1-terra": "OpenAI gpt-6.1-terra", "kraken-7-2": "Kraken", "qwen3-vl-2b": "Qwen3-VL-2B",
 }
 # where an old link to one set should land: its section, and for section 1 the choice that shows the set
 LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open": ("modern", "official"), "ucw": ("reports", None),
@@ -292,6 +295,8 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
     for system in SYSTEMS:
         entry, row = system_label(lang, data, config, system)
         row["figures"] = {c: figure_of(docs, c, system, measure, data, config, scores, combined) for c in columns}
+        if system in WHERE_MEASURED and not any("value" in figure for figure in row["figures"].values()):
+            continue
         row["rank"] = row["figures"]["all"].get("value")
         # a family's row is chosen once, on the combined figure's main measure; until it is there, on the view's own
         chosen = figure_of("all", "all", system, "P", data, config, scores, combined).get("value")

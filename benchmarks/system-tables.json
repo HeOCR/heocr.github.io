@@ -291,6 +291,30 @@
           ]
         }
       ]
+    },
+    {
+      "id": "openai_terra",
+      "family": "openai",
+      "paid": true,
+      "name": {
+        "en": "{{OpenAI gpt-6.1-terra}}",
+        "he": "{{OpenAI gpt-6.1-terra}}"
+      },
+      "about": {
+        "en": "Model {{gpt-6.1-terra}}; reasoning effort: low; up to 128,000 output tokens; images at original detail; one image per request, with a fixed transcription prompt.",
+        "he": "מודל {{gpt-6.1-terra}}; {{reasoning effort: low}}; עד 128,000 אסימוני פלט; תמונות ברמת הפירוט המקורית; תמונה אחת בכל בקשה, עם הנחיית תמלול קבועה."
+      },
+      "view_notes": [
+        {
+          "set": "ph1",
+          "en": "{resized} of {images} photos were over the service's size limit and were sent smaller.",
+          "he": "‏{resized} מתוך {images} צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה.",
+          "values": [
+            "resized",
+            "images"
+          ]
+        }
+      ]
     }
   ],
   "recognizers": [
@@ -1466,6 +1490,214 @@
           "adjusted_interval": [
             "/lanes/c4-ours-0.4.1/scanner_apart/O/adjusted_ci95/0",
             "/lanes/c4-ours-0.4.1/scanner_apart/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|openai_terra|all": {
+      "value": 0.5163734776725304,
+      "evaluations": 6,
+      "interval": [
+        0.29037827656568826,
+        0.8629091687070626
+      ],
+      "adjusted_interval": [
+        0.2581550833947988,
+        1.0161193478361277
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ph1/result.json",
+        "sha256": "94accd481cbf542a0cb3c2a645a045adef6187334f6960dd656d63f6d4926d17",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/all_captures/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/all_captures/P/ci95/0",
+            "/lanes/gpt-6.1-terra/all_captures/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/all_captures/P/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|openai_terra|all_o": {
+      "value": 0.5799027848365196,
+      "evaluations": 6,
+      "interval": [
+        0.3334297972998478,
+        0.9542162269918266
+      ],
+      "adjusted_interval": [
+        0.29704025361643177,
+        1.1217971825299555
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ph1/result.json",
+        "sha256": "94accd481cbf542a0cb3c2a645a045adef6187334f6960dd656d63f6d4926d17",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/all_captures/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/all_captures/O/ci95/0",
+            "/lanes/gpt-6.1-terra/all_captures/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/all_captures/O/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/all_captures/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|openai_terra|n:images": {
+      "value": 52,
+      "source": {
+        "path": "runner-vendors/package-openai/PACKAGE.json",
+        "sha256": "64ba8d20e17e451c37b3f1ea9614908fcce1e7e7e0c19adb4c1375ee50633519",
+        "pointers": {
+          "value": "/sets/ph1/n",
+          "scale": 1
+        }
+      }
+    },
+    "ph1|openai_terra|n:resized": {
+      "value": 5,
+      "source": {
+        "path": "runner-vendors/package-openai/PACKAGE.json",
+        "sha256": "64ba8d20e17e451c37b3f1ea9614908fcce1e7e7e0c19adb4c1375ee50633519",
+        "pointers": {
+          "value": "/sets/ph1/encodings/resized_openai",
+          "scale": 1
+        }
+      }
+    },
+    "ph1|openai_terra|phone": {
+      "value": 0.667459274555201,
+      "evaluations": 6,
+      "interval": [
+        0.36670261790371605,
+        1.1203591926636594
+      ],
+      "adjusted_interval": [
+        0.31888537297323816,
+        1.318180822877663
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ph1/result.json",
+        "sha256": "94accd481cbf542a0cb3c2a645a045adef6187334f6960dd656d63f6d4926d17",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/phone_primary/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/phone_primary/P/ci95/0",
+            "/lanes/gpt-6.1-terra/phone_primary/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/phone_primary/P/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/phone_primary/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|openai_terra|phone_o": {
+      "value": 0.7482736974262397,
+      "evaluations": 6,
+      "interval": [
+        0.41911352615804476,
+        1.2288680632120543
+      ],
+      "adjusted_interval": [
+        0.3614845626284384,
+        1.4441459129895629
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ph1/result.json",
+        "sha256": "94accd481cbf542a0cb3c2a645a045adef6187334f6960dd656d63f6d4926d17",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/phone_primary/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/phone_primary/O/ci95/0",
+            "/lanes/gpt-6.1-terra/phone_primary/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/phone_primary/O/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/phone_primary/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|openai_terra|scanner": {
+      "value": 0.3533489377025567,
+      "evaluations": 6,
+      "interval": [
+        0.18739095784780407,
+        0.6155643421998562
+      ],
+      "adjusted_interval": [
+        0.1604434072345391,
+        0.7220985842132677
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ph1/result.json",
+        "sha256": "94accd481cbf542a0cb3c2a645a045adef6187334f6960dd656d63f6d4926d17",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/scanner_apart/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/scanner_apart/P/ci95/0",
+            "/lanes/gpt-6.1-terra/scanner_apart/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/scanner_apart/P/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/scanner_apart/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|openai_terra|scanner_o": {
+      "value": 0.3982444733420026,
+      "evaluations": 6,
+      "interval": [
+        0.2118770516263802,
+        0.6854089219330856
+      ],
+      "adjusted_interval": [
+        0.18413299663299665,
+        0.8142668731005218
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-final/adjusted/ph1/result.json",
+        "sha256": "94accd481cbf542a0cb3c2a645a045adef6187334f6960dd656d63f6d4926d17",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/scanner_apart/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/scanner_apart/O/ci95/0",
+            "/lanes/gpt-6.1-terra/scanner_apart/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/scanner_apart/O/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/scanner_apart/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
