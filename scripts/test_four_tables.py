@@ -77,7 +77,9 @@ class FourTablesTest(unittest.TestCase):
         for key in ("modern", "old-books"):
             section = self.section(key)
             self.assertEqual(section.count(m.TEXT["en"]["scored_by"].replace("'", "&#x27;")), 1, key)
-        self.assertEqual(self.pages["he"].count(m.TEXT["he"]["choice_note"]), 4)
+        self.assertEqual(self.pages["he"].count(m.TEXT["he"]["choice_note"]), 3)
+        self.assertEqual(self.section("literature", "he").count(f.TEXT["he"]["lit_favours"]), 1)
+        self.assertNotIn("leads", self.section("literature").split("<details class=\"benchmark-notes")[0])
         head = self.pages["he"].split('<main id="main"')[1].split("<section")[0]
         self.assertIn("מדדי ביצועים", head)
         self.assertNotIn("ⓘ", head)
