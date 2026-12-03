@@ -11,7 +11,7 @@ SOURCES.json (kept in the repository, no figures in it):
    "cells": {"<benchmark>|<system>|<column>": {"file": "<name>", "value": "/json/pointer", "scale": 100,
                                                "evaluations": "/json/pointer", "interval": ["/lo/pointer", "/hi/pointer"]}}}
 `shown_path` (optional) is the path written into the data file instead of the local one, so no local folder name is published. `scale` multiplies the value and the interval ends (use 100 for a fraction shown as a percentage; default 1). `evaluations` and
-`interval` are optional.
+`interval` are optional, as are `adjusted_interval` (two pointers, the scorer's adjusted bounds) and `adjusted_of` (the cap, e.g. 50).
 
   python3 scripts/fill_system_tables.py SOURCES.json            # fill, then run the page builder
   python3 scripts/fill_system_tables.py SOURCES.json --check    # fail if any cell differs from its file or has no source
@@ -84,6 +84,12 @@ def build_cells(sources: dict) -> dict:
         if "interval" in spec:
             cell["interval"] = [number(pointer(document, p, key), key) * scale for p in spec["interval"]]
             pointers["interval"] = spec["interval"]
+        if "adjusted_interval" in spec:       # the scorer's multiplicity-adjusted bounds (Sidak), where its file has them for this figure
+            cell["adjusted_interval"] = [number(pointer(document, p, key), key) * scale for p in spec["adjusted_interval"]]
+            pointers["adjusted_interval"] = spec["adjusted_interval"]
+            if "adjusted_of" in spec:
+                cell["adjusted_of"] = int(number(pointer(document, spec["adjusted_of"], key), key))
+                pointers["adjusted_of"] = spec["adjusted_of"]
         cell["source"] = {"path": file_spec.get("shown_path", file_spec["path"]), "sha256": file_spec["sha256"], "pointers": pointers}
         cells[key] = cell
     return cells
