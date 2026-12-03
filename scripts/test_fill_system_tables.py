@@ -130,18 +130,18 @@ class FillTest(unittest.TestCase):
         self.run_fill("--check")
 
 
-    def test_a_model_sets_system_row_is_filled_only_where_it_is_named(self):
+    def test_a_model_sets_cells_are_filled_only_for_the_lanes_it_names(self):
         config = {"schema": "heocr.main_tables.v1", "order": [], "families": [], "readers": {}, "cells": {},
-                  "sets": {"p-mod-open": {"loader": "pmod", "system_row": None}}}
+                  "sets": {"p-mod-open": {"loader": "pmod"}}}
         self.data_path.write_text(json.dumps(config), encoding="utf-8")
-        self.sources["cells"] = {"p-mod-open|heocr|cer": self.sources["cells"]["ph1|heocr|phone"]}
+        self.sources["cells"] = {"p-mod-open|x|P": self.sources["cells"]["ph1|heocr|phone"]}
         self.write_sources()
         with self.assertRaises(SystemExit):
             self.run_fill()
-        config["sets"]["p-mod-open"]["system_row"] = {"name": {"en": "heocr", "he": "heocr"}}
+        config["sets"]["p-mod-open"].update(lanes={"x": {}}, columns=["P"])
         self.data_path.write_text(json.dumps(config), encoding="utf-8")
         self.run_fill()
-        self.assertEqual(json.loads(self.data_path.read_text(encoding="utf-8"))["cells"]["p-mod-open|heocr|cer"]["value"], 4.125)
+        self.assertEqual(json.loads(self.data_path.read_text(encoding="utf-8"))["cells"]["p-mod-open|x|P"]["value"], 4.125)
         self.run_fill("--check")
 
 
