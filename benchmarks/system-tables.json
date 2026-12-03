@@ -104,8 +104,8 @@
     {
       "id": "stock_tesseract",
       "name": {
-        "he": "{{Tesseract}} רגיל, ברירות מחדל",
-        "en": "Stock {{Tesseract}}, defaults"
+        "he": "{{Tesseract}} רגיל ({{tessdata_best}}), ברירות מחדל",
+        "en": "Stock {{Tesseract}} ({{tessdata_best}}), defaults"
       },
       "parts": {
         "detector": {
@@ -129,7 +129,7 @@
           "en": "as plain Tesseract does by default"
         }
       },
-      "family": "tessdata"
+      "family": "tesseract"
     }
   ],
   "recognizers": [
@@ -201,8 +201,8 @@
         "en": "Printed pages in hard shooting conditions"
       },
       "line": {
-        "he": "12 עמודים מודפסים ו-153 צילומי טלפון שלהם נבדקו: 144 במסגרות הראשיות (אדם אחד עם 3 טלפונים, בארבעה תנאים: שטוח, בזווית, מקומט ובתאורה חלשה) ו-9 צילומים חוזרים של 4 עמודים, שמוצגים בנפרד ואינם בעמודות שלהלן. שגיאת תווים בעמוד (CER), נמוך עדיף.",
-        "en": "12 printed pages and 153 phone photos of them were scored: 144 in the main frames (one person with 3 phones, in four conditions: flat, at an angle, crumpled and in low light) and 9 retakes of 4 pages, reported apart and not in the columns below. Page character error rate (CER), lower is better."
+        "he": "12 עמודים מודפסים ו-144 צילומי טלפון שלהם: אדם אחד עם 3 טלפונים, בארבעה תנאים: שטוח, בזווית, מקומט ובתאורה חלשה. שגיאת תווים בעמוד (CER), נמוך עדיף.",
+        "en": "12 printed pages and 144 phone photos of them: one person with 3 phones, in four conditions: flat, at an angle, crumpled and in low light. Page character error rate (CER), lower is better."
       },
       "columns": [
         {

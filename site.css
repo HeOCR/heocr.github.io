@@ -759,4 +759,6 @@ details.show-all > summary::-webkit-details-marker { display: none; }
 details.show-all > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 details.show-all .when-open, details.show-all[open] .when-closed { display: none; }
 details.show-all[open] .when-open { display: inline; }
-@supports not selector(:has(*)) { .set-block tr.extra { display: table-row; } details.show-all { display: none; } }
+.set-block .shown-mark { display: none; color: var(--muted); font-size: 0.66rem; font-weight: 600; line-height: 1.25; white-space: normal; }
+.set-block:has(> details.show-all[open]) .shown-mark { display: block; }
+@supports not selector(:has(*)) { .set-block tr.extra { display: table-row; } details.show-all { display: none; } .set-block .shown-mark { display: block; } }

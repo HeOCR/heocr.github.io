@@ -96,8 +96,8 @@ class SystemTablesTest(unittest.TestCase):
 
     def test_eval_comments_ps_v1_counts_updown_none_and_paddle_arm64(self):
         en = page("en", self.data)
-        self.assertIn("12 printed pages and 153 phone photos of them were scored: 144 in the main frames (one person with 3 phones", en)
-        self.assertIn("9 retakes of 4 pages, reported apart", en)                           # scorer's file: 153 images, 144 headline frames, 9 take-2 extras
+        self.assertIn("12 printed pages and 144 phone photos of them: one person with 3 phones", en)
+        self.assertNotIn("153", en)                                          # the headline pools the 144 first captures only (eval)
         import html as htmllib
         text = htmllib.unescape(re.sub(r"<[^>]+>", " ", en))
         self.assertEqual(len(re.findall(r"Which way up: none", text)), 3 * 2)                # Rivok Tesseract and stock, in each of 3 tables

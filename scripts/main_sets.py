@@ -35,6 +35,9 @@ TEXT = {
         "primary": "Page character error rate (CER), lower is better.", "filtered": "Filtered view.",
         "primary_pointed": "Page CER with vowel points kept, lower is better.",
         "system": "System or model",
+        "chosen": "Shown when closed: best of its family",
+        "choice_note": "Each family's row is chosen by its result on this same set, which favours the other readers against our row.",
+        "partial": "Partial: on {n} pages; never chosen as its family's row",
     },
     "he": {
         "show": "להצגת כל מה שנמדד (עוד {n})", "hide": "להצגת השורות העיקריות בלבד",
@@ -43,6 +46,9 @@ TEXT = {
         "primary": "שגיאת תווים בעמוד (CER), נמוך עדיף.", "filtered": "תצוגה מסוננת.",
         "primary_pointed": "שגיאת תווים בעמוד (CER) כולל ניקוד, נמוך עדיף.",
         "system": "מערכת או מודל",
+        "chosen": "מוצגת בתצוגה הסגורה: הטובה ביותר במשפחה",
+        "choice_note": "השורה של כל משפחה נבחרה לפי התוצאה שלה על אותה קבוצה עצמה, וזה מטיב עם המנועים האחרים לעומת השורה שלנו.",
+        "partial": "חלקי: על {n} עמודים; לא נבחר לייצג את המשפחה",
     },
 }
 # Hebrew for row notes the per-model page never showed (its tables left these rows out). Keyed by the file's exact English, so a
@@ -130,8 +136,11 @@ def model_row(config, lang, loader, reader, label, values, *, extras=None, about
     t = TEXT[lang]
     heocr = reader.startswith("heocr")
     ours = reader == set_config["heocr_model"] and not set_config.get("system_row")
+    label = config.get("names", {}).get(reader, label)                      # the page's own name, e.g. Tesseract and its data file
     name = _name(label)
     about = list(about)
+    partial = set_config.get("partial", {})
+    visible = list(visible) + ([e(t["partial"].format(n=partial[reader]))] if reader in partial else [])
     if ours:
         name += f', {e(t["alone"])}'
         about.insert(0, e(t["alone_about"]))
@@ -142,8 +151,8 @@ def model_row(config, lang, loader, reader, label, values, *, extras=None, about
         raise SetError(f"no access classification for {label}")
     columns = ANCHOR_COLUMNS[loader]
     return {"id": reader, "name": name, "plain": label, "family": family_of(config, reader), "paid": access == "paid", "ours": ours,
-            "heocr": heocr, "partial": reader in set_config.get("partial", []), "values": dict(zip(columns, values, strict=True)),
-            "rank": values[0], "extras": extras or {}, "about": _about(about), "about_label": t["about"], "visible": list(visible)}
+            "heocr": heocr, "partial": reader in partial, "values": dict(zip(columns, values, strict=True)),
+            "rank": values[0], "extras": extras or {}, "about": _about(about), "about_label": t["about"], "visible": visible}
 
 
 def _google(lang, set_key, reader):
@@ -321,12 +330,16 @@ def render_table(lang, table_id, caption, head_cells, rows, columns, cell_html, 
     t = TEXT[lang]
     rows = ordered(rows, higher=higher)
     default = shown_by_default(rows, list(families), higher=higher) if any(r.get("rank") is not None for r in rows) else {r["id"] for r in rows}
+    # A family with more than one measured row had a choice: its shown member is marked in the opened table, and the page says so.
+    measured = [r.get("family") for r in rows if r.get("family") and r.get("rank") is not None]
+    contested = {family for family in measured if measured.count(family) > 1}
     body = []
     for row in rows:
+        mark = f'<small class="shown-mark">{e(t["chosen"])}</small>' if row.get("family") in contested and row["id"] in default else ""
         classes = [c for c, on in (("ours", row.get("ours")), ("extra", row["id"] not in default)) if on]
         attr = f' class="{" ".join(classes)}"' if classes else ""
         cells = "".join(cell_html(row, column) for column in columns)
-        body.append(f'<tr{attr}><th scope="row">{row_label(lang, row)}</th>{cells}</tr>')
+        body.append(f'<tr{attr}><th scope="row">{row_label(lang, row)}{mark}</th>{cells}</tr>')
     extra = sum(1 for row in rows if row["id"] not in default)
     button = (f'<details class="show-all"><summary><span class="when-closed">{e(t["show"].format(n=extra))}</span>'
               f'<span class="when-open">{e(t["hide"])}</span></summary></details>') if extra else ""
@@ -334,7 +347,8 @@ def render_table(lang, table_id, caption, head_cells, rows, columns, cell_html, 
     head = "".join(f'<th scope="col">{label}</th>' for label in head_cells)
     return (f'<div class="set-block"><div id="{table_id}" class="benchmark-table{wide}"><div class="tablewrap"><table>'
             f'<caption class="benchmark-sr-only">{e(caption)}</caption><thead><tr>{head}</tr></thead>'
-            f'<tbody>{"".join(body)}</tbody></table></div></div>{button}</div>\n')
+            f'<tbody>{"".join(body)}</tbody></table></div></div>{button}</div>\n'
+            + (f'<p class="note choice-note">{e(t["choice_note"])}</p>\n' if contested else ""))
 
 
 def model_section(lang, config, scores, set_id):

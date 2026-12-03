@@ -165,8 +165,10 @@ def system_rows(t, lang, data, bench):
         has = any(data["cells"].get(cell_key(bench["id"], s["id"], c), {}).get("value") is not None for c in columns)
         rank = data["cells"].get(cell_key(bench["id"], s["id"], bench.get("rank_column", columns[0])), {}).get("value")
         rows.append({"id": s["id"], "name": rich(s["name"][lang]), "ours": s["id"] == "heocr", "family": s.get("family"),
-                     "paid": bool(s.get("paid")), "partial": s["id"] in bench.get("partial", []), "rank": rank, "has": has,
-                     "about": parts_detail(t, lang, s["parts"], s.get("note")), "about_label": t["parts"], "visible": []})
+                     "paid": bool(s.get("paid")), "partial": s["id"] in bench.get("partial", {}), "rank": rank, "has": has,
+                     "about": parts_detail(t, lang, s["parts"], s.get("note")), "about_label": t["parts"],
+                     "visible": ([e(main_sets.TEXT[lang]["partial"].format(n=bench["partial"][s["id"]]))]
+                                 if s["id"] in bench.get("partial", {}) else [])})
     return [r for r in rows if r["has"]] if any(r["has"] for r in rows) else rows
 
 

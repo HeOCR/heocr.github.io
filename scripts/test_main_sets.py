@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_system_tables as tables  # noqa: E402
 import main_sets as m  # noqa: E402
 
-FAMILIES = ["google", "rivok", "tessdata", "claude", "gemini", "openai"]
+FAMILIES = ["google", "rivok", "tesseract", "claude", "gemini", "openai"]
 
 
 def row(id, family=None, rank=None, **extra):
@@ -71,11 +71,11 @@ class PageTest(unittest.TestCase):
 
     def test_the_closed_table_is_our_row_and_the_best_of_each_family(self):
         expected = {
-            "ph1": ["heocr 0.4.0, defaults", "Rivok Tesseract, defaults", "Stock Tesseract, defaults"],
-            "p-mod-open": ["Claude Haiku", "Gemini", "HeOCR modern", "Rivok Full", "Tessdata Fast", "Google Cloud Vision"],
-            "p-hist-open": ["HeOCR P-hist", "Rivok Full", "Google Document AI", "Tessdata Best"],
-            "pby-h-open": ["HeOCR literature", "Rivok Lite", "Tessdata Best", "Google Cloud Vision"],
-            "pby-h-pointed": ["Google Document AI", "HeOCR pointed", "Rivok Full", "Tessdata Fast"],
+            "ph1": ["heocr 0.4.0, defaults", "Rivok Tesseract, defaults", "Stock Tesseract (tessdata_best), defaults"],
+            "p-mod-open": ["Claude Haiku", "Gemini", "HeOCR modern", "Rivok Full", "Tesseract (Tessdata Fast)", "Google Cloud Vision"],
+            "p-hist-open": ["HeOCR P-hist", "Rivok Full", "Google Document AI", "Tesseract (Tessdata Best)"],
+            "pby-h-open": ["HeOCR literature", "Rivok Lite", "Tesseract (Tessdata Best)", "Google Cloud Vision"],
+            "pby-h-pointed": ["Google Document AI", "HeOCR pointed", "Rivok Full", "Tesseract (Tessdata Fast)"],
         }
         for set_id, starts in expected.items():
             shown = self.default_rows(set_id)
@@ -112,6 +112,33 @@ class PageTest(unittest.TestCase):
             for lang in ("he", "en"):
                 self.assertIn('<p class="benchmark-claim">', self.section(set_id, lang), (set_id, lang))
         self.assertIn("The registered verdict for HeOCR", self.section("p-mod-open"))
+
+    def test_tesseract_is_one_family_and_each_row_names_its_data_file(self):
+        for set_id in self.config["sets"]:
+            section = self.section(set_id)
+            names = [re.sub(r"<[^>]+>", "", n) for n in re.findall(r'<th scope="row"><bdi dir="ltr">(Tesseract[^<]*)</bdi>', section)]
+            self.assertEqual(sorted(names), ["Tesseract (Tessdata Best)", "Tesseract (Tessdata Fast)"], set_id)
+            self.assertEqual(len([n for n in self.default_rows(set_id) if n.startswith("Tesseract")]), 1, set_id)
+        self.assertNotIn(">Tessdata", self.pages["en"].split("<main")[1])
+
+    def test_the_shown_member_is_marked_and_the_page_says_the_choice_is_made_on_the_same_set(self):
+        for set_id in self.config["order"]:
+            for lang in ("he", "en"):
+                section = self.section(set_id, lang)
+                self.assertIn(m.TEXT[lang]["choice_note"], section.replace("&#x27;", "'"), (set_id, lang))
+                for classes, label in re.findall(r"<tr(?: class=\"([^\"]*)\")?><th scope=\"row\">(.*?)</th>", section, re.S):
+                    if "shown-mark" in label:
+                        self.assertNotIn("extra", classes.split())
+                        self.assertNotIn("ours", classes.split())
+        self.assertEqual(self.section("p-mod-open").count('class="shown-mark"'), 3)       # Google, Rivok, Tesseract had a choice
+
+    def test_a_partial_row_is_listed_with_its_count(self):
+        config = copy.deepcopy(self.config)
+        config["sets"]["p-mod-open"]["partial"] = {"rivok-full": 12}
+        html = m.model_section("en", config, self.scores, "p-mod-open")
+        full = re.search(r'<tr class="extra"><th scope="row"><bdi dir="ltr">Rivok Full.*?</th>', html, re.S)
+        self.assertIsNotNone(full)
+        self.assertIn("Partial: on 12 pages", full.group(0))
 
     def test_our_row_on_a_model_set_is_named_model_alone(self):
         for set_id in self.config["sets"]:
