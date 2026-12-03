@@ -94,7 +94,7 @@ class FourTablesTest(unittest.TestCase):
                     self.assertIn(paid, label)
                     self.assertIn("reasoning effort: low", label)
                     self.assertEqual(cells.count("best-mark"), 3, (lang, measure))
-                    self.assertNotIn("OpenAI gpt-6.1-terra", self.view("all", measure, lang))
+
         finally:
             self.pages = saved
 
@@ -204,7 +204,8 @@ class FourTablesTest(unittest.TestCase):
         self.assertIn('#modern:has(#docs-all:checked) .docs-note[data-docs="all"] { display: block; }', css)
         shown = [r[1].split("Paid")[0].strip() for r in self.rows(self.view("all", "P")) if "extra" not in r[0]]
         self.assertEqual(sorted(s.replace("*", "") for s in shown),
-                         sorted(["heocr 0.4.1", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "Rivok Full", "Tesseract (Best)"]))
+                         sorted(["heocr 0.4.1", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "OpenAI gpt-6.1-terra", "Rivok Full",
+                                 "Tesseract (Best)"]))
 
     def test_closed_a_table_is_our_row_and_the_best_of_each_family(self):
         shown = [r[1].split("Shown")[0] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]]
@@ -218,8 +219,12 @@ class FourTablesTest(unittest.TestCase):
         def marked(view, column, kind):
             return [name for classes, name, _, cells in self.rows(view)
                     if f"mk-{kind}" in re.findall(r"<td.*?</td>", cells, re.S)[column]]
-        self.assertTrue(marked(self.view("all", "P"), 0, "c")[0].startswith("heocr"))
-        self.assertTrue(marked(self.view("all", "O"), 0, "o")[0].startswith("heocr"))
+        for measure in f.MEASURES:                          # over everything the OpenAI reader leads, flagged for the official part
+            for column in range(3):
+                self.assertEqual([n.startswith("OpenAI gpt-6.1-terra") for n in marked(self.view("all", measure), column, "c")], [True])
+            row = next(r for r in self.rows(self.view("all", measure)) if r[1].startswith("OpenAI gpt-6.1-terra"))
+            self.assertIn("OpenAI models had a part in completing", row[2])
+            self.assertIn("Office documents: 5 of 52 photos", row[2].replace("&#x27;", "'"))
         for measure in f.MEASURES:                      # the OpenAI reader leads the office documents, in every column: marked
             for column in range(3):
                 for kind in ("c", "o"):
