@@ -1,6 +1,6 @@
 {
   "schema": "heocr.system_tables.v1",
-  "status": "partial",
+  "status": "measured",
   "status_note": "Every figure comes from scorer's result files, by path and SHA-256, through scripts/fill_system_tables.py; none was typed by hand. heocr is 0.4.1; where its figure is not released yet the cell is empty.",
   "heocr_version": "0.4.1",
   "systems": [
@@ -3658,6 +3658,316 @@
           "adjusted_interval": [
             "/lanes/google-vision/condition_lowlight/O/adjusted_ci95/0",
             "/lanes/google-vision/condition_lowlight/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|heocr|all": {
+      "value": 4.827999129109514,
+      "evaluations": 6,
+      "interval": [
+        2.5959822081760455,
+        8.033619018467503
+      ],
+      "adjusted_interval": [
+        2.198073308270677,
+        9.626968775904945
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-041/adjusted/ps_v1/result.json",
+        "sha256": "365f0715668396e3073db58670efe23a9f0eb1d46b0849de066aed8af7011d93",
+        "pointers": {
+          "value": "/lanes/c4-ours-0.4.1/all_headline_frames/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/c4-ours-0.4.1/all_headline_frames/P/ci95/0",
+            "/lanes/c4-ours-0.4.1/all_headline_frames/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/c4-ours-0.4.1/all_headline_frames/P/adjusted_ci95/0",
+            "/lanes/c4-ours-0.4.1/all_headline_frames/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|heocr|all_o": {
+      "value": 3.96169069833192,
+      "evaluations": 6,
+      "interval": [
+        2.3733004945836087,
+        6.106699046118842
+      ],
+      "adjusted_interval": [
+        1.9237316990125979,
+        6.936288744057991
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-041/adjusted/ps_v1/result.json",
+        "sha256": "365f0715668396e3073db58670efe23a9f0eb1d46b0849de066aed8af7011d93",
+        "pointers": {
+          "value": "/lanes/c4-ours-0.4.1/all_headline_frames/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/c4-ours-0.4.1/all_headline_frames/O/ci95/0",
+            "/lanes/c4-ours-0.4.1/all_headline_frames/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/c4-ours-0.4.1/all_headline_frames/O/adjusted_ci95/0",
+            "/lanes/c4-ours-0.4.1/all_headline_frames/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|heocr|angle": {
+      "value": 8.198094089668224,
+      "evaluations": 6,
+      "interval": [
+        4.189747647938099,
+        14.24890706294985
+      ],
+      "adjusted_interval": [
+        3.3813044048816763,
+        16.936104695919937
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-041/adjusted/ps_v1/result.json",
+        "sha256": "365f0715668396e3073db58670efe23a9f0eb1d46b0849de066aed8af7011d93",
+        "pointers": {
+          "value": "/lanes/c4-ours-0.4.1/condition_angle/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/c4-ours-0.4.1/condition_angle/P/ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_angle/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/c4-ours-0.4.1/condition_angle/P/adjusted_ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_angle/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|heocr|angle_o": {
+      "value": 7.55482854719496,
+      "evaluations": 6,
+      "interval": [
+        3.8298403193612773,
+        13.369405929432984
+      ],
+      "adjusted_interval": [
+        2.9422117315775305,
+        16.07116272145303
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-041/adjusted/ps_v1/result.json",
+        "sha256": "365f0715668396e3073db58670efe23a9f0eb1d46b0849de066aed8af7011d93",
+        "pointers": {
+          "value": "/lanes/c4-ours-0.4.1/condition_angle/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/c4-ours-0.4.1/condition_angle/O/ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_angle/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/c4-ours-0.4.1/condition_angle/O/adjusted_ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_angle/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|heocr|crumpled": {
+      "value": 4.0144701803748175,
+      "evaluations": 6,
+      "interval": [
+        2.2986351853586933,
+        7.030590989688237
+      ],
+      "adjusted_interval": [
+        2.1035892776010905,
+        8.31536969174391
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-041/adjusted/ps_v1/result.json",
+        "sha256": "365f0715668396e3073db58670efe23a9f0eb1d46b0849de066aed8af7011d93",
+        "pointers": {
+          "value": "/lanes/c4-ours-0.4.1/condition_crumpled/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/c4-ours-0.4.1/condition_crumpled/P/ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_crumpled/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/c4-ours-0.4.1/condition_crumpled/P/adjusted_ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_crumpled/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|heocr|crumpled_o": {
+      "value": 3.0695908558503975,
+      "evaluations": 6,
+      "interval": [
+        2.3368820066134366,
+        4.110164258367297
+      ],
+      "adjusted_interval": [
+        2.1488706586568482,
+        4.473723388417448
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-041/adjusted/ps_v1/result.json",
+        "sha256": "365f0715668396e3073db58670efe23a9f0eb1d46b0849de066aed8af7011d93",
+        "pointers": {
+          "value": "/lanes/c4-ours-0.4.1/condition_crumpled/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/c4-ours-0.4.1/condition_crumpled/O/ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_crumpled/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/c4-ours-0.4.1/condition_crumpled/O/adjusted_ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_crumpled/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|heocr|flat": {
+      "value": 4.558776733825722,
+      "evaluations": 6,
+      "interval": [
+        0.7764785317496854,
+        10.579775449663925
+      ],
+      "adjusted_interval": [
+        0.5874518818528451,
+        13.412856196156394
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-041/adjusted/ps_v1/result.json",
+        "sha256": "365f0715668396e3073db58670efe23a9f0eb1d46b0849de066aed8af7011d93",
+        "pointers": {
+          "value": "/lanes/c4-ours-0.4.1/condition_flat/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/c4-ours-0.4.1/condition_flat/P/ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_flat/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/c4-ours-0.4.1/condition_flat/P/adjusted_ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_flat/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|heocr|flat_o": {
+      "value": 3.560321499252797,
+      "evaluations": 6,
+      "interval": [
+        0.6933996205926605,
+        9.26061088624953
+      ],
+      "adjusted_interval": [
+        0.5595282900514364,
+        11.676832530765115
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-041/adjusted/ps_v1/result.json",
+        "sha256": "365f0715668396e3073db58670efe23a9f0eb1d46b0849de066aed8af7011d93",
+        "pointers": {
+          "value": "/lanes/c4-ours-0.4.1/condition_flat/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/c4-ours-0.4.1/condition_flat/O/ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_flat/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/c4-ours-0.4.1/condition_flat/O/adjusted_ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_flat/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|heocr|lowlight": {
+      "value": 2.5406555125692942,
+      "evaluations": 6,
+      "interval": [
+        1.093951093951094,
+        5.048290263638737
+      ],
+      "adjusted_interval": [
+        0.8704883227176221,
+        6.322029529805957
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-041/adjusted/ps_v1/result.json",
+        "sha256": "365f0715668396e3073db58670efe23a9f0eb1d46b0849de066aed8af7011d93",
+        "pointers": {
+          "value": "/lanes/c4-ours-0.4.1/condition_lowlight/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/c4-ours-0.4.1/condition_lowlight/P/ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_lowlight/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/c4-ours-0.4.1/condition_lowlight/P/adjusted_ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_lowlight/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "psv1|heocr|lowlight_o": {
+      "value": 1.6620218910295244,
+      "evaluations": 6,
+      "interval": [
+        1.0623097471578555,
+        2.295060344259052
+      ],
+      "adjusted_interval": [
+        0.8334438696555688,
+        2.512244934844295
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-041/adjusted/ps_v1/result.json",
+        "sha256": "365f0715668396e3073db58670efe23a9f0eb1d46b0849de066aed8af7011d93",
+        "pointers": {
+          "value": "/lanes/c4-ours-0.4.1/condition_lowlight/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/c4-ours-0.4.1/condition_lowlight/O/ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_lowlight/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/c4-ours-0.4.1/condition_lowlight/O/adjusted_ci95/0",
+            "/lanes/c4-ours-0.4.1/condition_lowlight/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }

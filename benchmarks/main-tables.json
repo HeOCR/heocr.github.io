@@ -687,6 +687,68 @@
         }
       }
     },
+    "p-mod-open|heocr-0.4.1|O": {
+      "value": 4.201406759306914,
+      "evaluations": 2,
+      "interval": [
+        3.5088834504020596,
+        5.162036490664904
+      ],
+      "adjusted_interval": [
+        3.432369530119724,
+        5.428803600450056
+      ],
+      "adjusted_of": 2,
+      "source": {
+        "path": "results-041/system/pmod.json",
+        "sha256": "cb689cbe5c3d9dcdca96dd5512b93b4d42e50235e369b968bb2cc7944e4cc719",
+        "pointers": {
+          "value": "/lanes/heocr-0.4.1/O/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/heocr-0.4.1/O/filtered/pooled/ci95/0",
+            "/lanes/heocr-0.4.1/O/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/heocr-0.4.1/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/heocr-0.4.1/O/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|heocr-0.4.1|P": {
+      "value": 13.507690126869374,
+      "evaluations": 2,
+      "interval": [
+        7.603402687213601,
+        21.841831425598336
+      ],
+      "adjusted_interval": [
+        6.921790046005856,
+        23.089969439511034
+      ],
+      "adjusted_of": 2,
+      "source": {
+        "path": "results-041/system/pmod.json",
+        "sha256": "cb689cbe5c3d9dcdca96dd5512b93b4d42e50235e369b968bb2cc7944e4cc719",
+        "pointers": {
+          "value": "/lanes/heocr-0.4.1/P/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/heocr-0.4.1/P/filtered/pooled/ci95/0",
+            "/lanes/heocr-0.4.1/P/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/heocr-0.4.1/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/heocr-0.4.1/P/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
     "p-mod-open|rivok-full|O": {
       "value": 5.081489106193172,
       "evaluations": 1,

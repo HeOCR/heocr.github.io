@@ -94,8 +94,8 @@ class FourTablesTest(unittest.TestCase):
 
     def test_the_combined_figure_comes_from_scorers_file_and_is_never_made_up(self):
         self.assertEqual(len(self.combined["source"]["sha256"]), 64)
-        for measure, wanted in (("P", "14.7%"), ("O", "3.7%")):
-            row = next(r for r in self.rows(self.view("all", measure)) if r[1].startswith("Claude Haiku" if measure == "P" else "Google Vision"))
+        for measure, wanted in (("P", "10.9%"), ("O", "3.3%")):
+            row = next(r for r in self.rows(self.view("all", measure)) if "ours" in r[0])
             self.assertIn(wanted, row[3])
         empty = {**self.combined, "views": {}}
         html = tables.page("en", self.data, self.config, self.scores, empty)
@@ -126,7 +126,8 @@ class FourTablesTest(unittest.TestCase):
 
     def test_the_two_measures_disagree_in_the_notes_of_the_choice_and_the_family_rows_match_scorers(self):
         notes = re.search(r'<details class="benchmark-notes.*?</details>', self.section("modern"), re.S).group(0)
-        self.assertIn(f'<p class="note docs-note" data-docs="all">{m.TEXT["en"]["disagree"]}</p>', notes)
+        for docs, said in (("all", False), ("office", True), ("official", True), ("hard", True)):     # by the combined file's leaders
+            self.assertEqual(f'<p class="note docs-note" data-docs="{docs}">{m.TEXT["en"]["disagree"]}</p>' in notes, said, docs)
         css = (Path(tables.ROOT) / "site.css").read_text(encoding="utf-8")
         self.assertIn('#modern:has(#docs-all:checked) .docs-note[data-docs="all"] { display: block; }', css)
         shown = [r[1].split("Paid")[0].strip() for r in self.rows(self.view("all", "P")) if "extra" not in r[0]]
@@ -144,8 +145,10 @@ class FourTablesTest(unittest.TestCase):
         def marked(view, column, kind):
             return [name for classes, name, _, cells in self.rows(view)
                     if f"mk-{kind}" in re.findall(r"<td.*?</td>", cells, re.S)[column]]
-        self.assertTrue(marked(self.view("all", "P"), 0, "c")[0].startswith("Claude Haiku"))   # ours waits for its figure there
-        self.assertTrue(marked(self.view("all", "O"), 0, "o")[0].startswith("Google Vision"))
+        self.assertTrue(marked(self.view("all", "P"), 0, "c")[0].startswith("heocr"))
+        self.assertTrue(marked(self.view("all", "O"), 0, "o")[0].startswith("heocr"))
+        self.assertTrue(marked(self.view("office", "O"), 0, "o")[0].startswith("Google Vision"))
+        self.assertTrue(marked(self.view("official", "P"), 0, "c")[0].startswith("Claude Haiku"))
         self.assertTrue(marked(self.section("reports"), 0, "c")[0].startswith("heocr"))                 # higher is better there
         for column in (0, 1):                                                  # the pointed column too: closed and opened
             self.assertTrue(marked(self.section("literature"), column, "c"), column)
@@ -214,15 +217,24 @@ class FourTablesTest(unittest.TestCase):
         with self.assertRaises(m.SetError):
             tables.page("he", self.data, config, self.scores, self.combined)
 
-    def test_where_0_4_1_is_not_released_our_row_waits_and_0_4_0_is_gone(self):
+    def test_0_4_1_has_a_figure_in_every_choice_and_0_4_0_is_gone(self):
         self.assertEqual([k for k in self.config["cells"] if "heocr-0.4.0" in k], [])
-        for docs in f.DOCS:
+        self.assertNotIn("heocr-0.4.0", json.dumps(self.combined))
+        for html in self.pages.values():
+            self.assertNotIn("0.4.0", html.split('<main id="main"')[1].split("</main>")[0])
+        for docs, wanted in (("all", "10.9%"), ("office", "0.9%"), ("official", "21.1%"), ("hard", "5.3%")):
             ours = next(r for r in self.rows(self.view(docs, "P")) if "ours" in r[0])
-            self.assertEqual({re.sub(r"<[^>]+>", "", c.split("<details")[0]) for c in re.findall(r"<td.*?</td>", ours[3], re.S)}, {"in preparation"}, docs)
+            self.assertTrue(self.values(ours[3])[0].startswith(wanted), (docs, self.values(ours[3])))
+            self.assertNotIn("in preparation", ours[3])
         office = next(r for r in self.rows(self.view("office", "P")) if "ours" in r[0])
-        self.assertIn("registered figure, pooled: 0.9%", office[3].replace("&#x27;", "'"))   # PH1's own figure sits behind the icon
+        self.assertIn("registered figure, pooled: 0.9%", office[3].replace("&#x27;", "'"))
         ucw = next(r for r in self.rows(self.section("reports")) if "ours" in r[0])
         self.assertTrue(self.values(ucw[3])[0].startswith("73.1%"), self.values(ucw[3]))
+        for html in self.pages.values():                                               # no cell on the page waits for a figure
+            self.assertNotIn('class="pending"', re.sub(r'<td class="num"><span class="pending">(?:not tested|לא נמדד)</span></td>', "",
+                                                       html.split('<main id="main"')[1].split("</main>")[0]))
+        self.assertNotIn("ahead of", self.pages["en"])
+        self.assertNotIn("beats", self.pages["en"])
 
     def test_the_literature_services_have_both_columns_and_their_notes_name_the_column(self):
         section = self.section("literature").replace("&#x27;", "'")

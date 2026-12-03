@@ -19,14 +19,17 @@ CHOICES = {"all": "all", "office_ph1": "office", "official_pmod": "official", "h
 MEASURES = ("P", "O")
 
 
-def views_of(result: dict) -> dict:
-    if result.get("schema") != "heocr.combined_modern.v1":
+def views_of(result: dict, version: str) -> dict:
+    """``version``: the one heocr release the page shows; other heocr systems in the file are not copied."""
+    if result.get("schema") not in ("heocr.combined_modern.v1", "heocr.combined_modern.v2"):
         raise SystemExit("fill_modern_documents: not scorer's combined file")
     views = {}
     for name, docs in CHOICES.items():
         choice = result["choices"][name]
         columns: dict = {}
         for system, entry in choice["systems"].items():
+            if system.startswith("heocr-") and system != f"heocr-{version}":
+                continue
             for measure in MEASURES:
                 for column, figure in entry[measure].items():
                     cell = columns.setdefault(column, {}).setdefault(system, {})
@@ -40,7 +43,7 @@ def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("result", type=Path)
     parser.add_argument("--sha256", required=True)
-    parser.add_argument("--shown-path", default="results-paid/combined/result.json")
+    parser.add_argument("--shown-path", default="results-041/combined/result.json")
     parser.add_argument("--data", type=Path, default=DATA)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
@@ -50,8 +53,9 @@ def main(argv=None) -> None:
         raise SystemExit(f"fill_modern_documents: the file has sha256 {digest}, not the pinned {args.sha256}")
     result = json.loads(raw)
     data = json.loads(args.data.read_text(encoding="utf-8"))
+    version = json.loads((args.data.parent / "system-tables.json").read_text(encoding="utf-8"))["heocr_version"]
     filled = {**data, "source": {"path": args.shown_path, "sha256": digest, "definition_commit": result["definition_commit"]},
-              "views": views_of(result)}
+              "views": views_of(result, version)}
     if args.check:
         if filled != data:
             sys.exit("fill_modern_documents: the data file differs from scorer's file")
