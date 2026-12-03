@@ -178,8 +178,8 @@
       "view_notes": {
         "claude-haiku-5-5": [
           {
-            "en": "This row was scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
-            "he": "השורה הזו נוקדה עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
+            "en": "These two rows were scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
+            "he": "שתי השורות האלה נוקדו עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
             "values": []
           },
           {
@@ -193,8 +193,8 @@
         ],
         "gemini-3-8-flash": [
           {
-            "en": "This row was scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
-            "he": "השורה הזו נוקדה עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
+            "en": "These two rows were scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
+            "he": "שתי השורות האלה נוקדו עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
             "values": []
           }
         ]

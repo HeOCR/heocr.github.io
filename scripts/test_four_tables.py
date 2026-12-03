@@ -194,7 +194,7 @@ class FourTablesTest(unittest.TestCase):
             self.assertNotIn("extra", classes, start)                            # alone in its family: shown closed
             values = [re.sub(r"<[^>]+>", "", c.split("<details")[0]).split(" (")[0] for c in re.findall(r"<td.*?</td>", cells, re.S)]
             self.assertTrue(values[0].startswith(unpointed) and values[1].startswith(pointed), (start, values))
-            self.assertIn("Pointed: This row was scored with a rebuilt page list", label)
+            self.assertIn("Pointed: These two rows were scored with a rebuilt page list", label)
         self.assertIn("Pointed: 24 of 24 images were sent as high-quality JPEG", section)
         self.assertIn("Unpointed: 70 of 96 images were sent as high-quality JPEG", section)
         self.assertIn("Unpointed: The service's safety filter refused 1 of 96 images", section)
