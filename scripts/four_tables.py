@@ -434,6 +434,25 @@ def service_row(lang, config, set_id, lane, columns):
             "figures": {c: {"value": Fraction(str(cells[c]["value"])) / 100, "extra": tables.detail(tables.STR[lang], cells[c])} for c in columns}}
 
 
+def services(set_config):
+    """The lanes of a model set that are services measured later (our system's lane is our row, not one of these)."""
+    return [lane for lane, spec in set_config.get("lanes", {}).items() if not spec.get("system")]
+
+
+def system_lane(set_config, version):
+    lane = f"heocr-{version}"
+    return lane if set_config.get("lanes", {}).get(lane, {}).get("system") else None
+
+
+def system_figure(lang, config, set_id, lane, column):
+    """Our system's figure on a model set and the row notes, from its filled cells."""
+    cell = config["cells"].get(f"{set_id}|{lane}|{column}")
+    if not cell or cell.get("value") is None:
+        raise main_sets.SetError(f"{set_id}: {lane} has no figure")
+    notes = [f'<span class="row-note">{e(n[lang])}</span>' for n in config["sets"][set_id].get("view_notes", {}).get(lane, [])]
+    return {"value": Fraction(str(cell["value"])) / 100, "extra": tables.detail(tables.STR[lang], cell)}, notes
+
+
 def old_books_rows(lang, config, scores):
     set_config, columns = config["sets"]["p-hist-open"], ("filtered", "all")
     by_id = {r["id"]: r for r in scores["phist"]["readers"]}
@@ -446,7 +465,7 @@ def old_books_rows(lang, config, scores):
                               "extra": f'<small class="benchmark-fraction">{by_id[reader["id"]][c]["edits"]:,} / {by_id[reader["id"]][c]["chars"]:,}</small>'}
                           for c in columns}
         rows.append(row)
-    rows += [service_row(lang, config, "p-hist-open", lane, columns) for lane in set_config["lanes"]]
+    rows += [service_row(lang, config, "p-hist-open", lane, columns) for lane in services(set_config)]
     for row in rows:                                    # one column; the figure over all lines sits behind its icon
         row["figures"]["filtered"]["extra"] += (f'<small class="benchmark-fraction">{e(TEXT[lang]["col_all_lines"])}: '
                                                 f'{main_sets.rel.percentage(row["figures"]["all"]["value"])}</small>')
@@ -459,7 +478,16 @@ def old_books_rows(lang, config, scores):
 def old_books_section(lang, data, config, scores, version):
     t, rt, set_config = TEXT[lang], main_sets.rel.T[lang], config["sets"]["p-hist-open"]
     columns = ("filtered",)
-    rows = old_books_rows(lang, config, scores) + [pending_row(lang, "ours_old", columns, version)]
+    ours = pending_row(lang, "ours_old", columns, version)
+    lane = system_lane(set_config, version)
+    if lane:
+        ours["figures"]["filtered"], ours["notes"] = system_figure(lang, config, "p-hist-open", lane, "filtered")
+        over_all, _ = system_figure(lang, config, "p-hist-open", lane, "all")
+        ours["figures"]["filtered"]["extra"] += (f'<small class="benchmark-fraction">{e(t["col_all_lines"])}: '
+                                                 f'{main_sets.rel.percentage(over_all["value"])}</small>')
+        ours["rank"] = ours["figures"]["filtered"]["value"]
+        ours["about"] = f'<small class="benchmark-fraction">{e(t["ours_old_kind"])}</small>'
+    rows = old_books_rows(lang, config, scores) + [ours]
     mark_best(rows, columns, config["families"])
     table = render(lang, "p-hist-open-table", t["old"], columns, [e(t["col_filtered"])], rows,
                    lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
@@ -489,7 +517,7 @@ def literature_rows(lang, config, scores, version):
     rt = main_sets.rel.T[lang]
     for column, set_id, primary in (("unpointed", "pby-h-open", "consonantal"), ("pointed", "pby-h-pointed", "niqqud_kept")):
         set_config = config["sets"][set_id]
-        for lane in set_config.get("lanes", {}):
+        for lane in services(set_config):
             service = service_row(lang, config, set_id, lane, tuple(set_config["columns"]))
             figure = service["figures"][primary]
             if column == "unpointed":                       # the published rows give both intervals: by work and by printed book
@@ -502,7 +530,25 @@ def literature_rows(lang, config, scores, version):
             entry = merged.setdefault(key, {**service, "id": key, "figures": {}, "about_parts": [service["about"]], "notes": []})
             entry["figures"][column] = figure
             entry["notes"] = entry["notes"] + [note.replace('<span class="row-note">', f'<span class="row-note">{e(t[column])}: ') for note in service["notes"]]
-    out = [pending_row(lang, "ours_lit", columns, version)]
+    ours = pending_row(lang, "ours_lit", columns, version)
+    filled = False
+    for column, set_id, primary in (("unpointed", "pby-h-open", "consonantal"), ("pointed", "pby-h-pointed", "niqqud_kept")):
+        lane = system_lane(config["sets"][set_id], version)
+        if not lane:
+            continue
+        figure, notes = system_figure(lang, config, set_id, lane, primary)
+        if column == "unpointed":
+            parts = []
+            for label, name in ((rt["interval_work"], "consonantal"), (rt["interval_book"], "consonantal_book")):
+                low, high = config["cells"][f"{set_id}|{lane}|{name}"]["interval"]
+                parts.append(f'{e(label)}{main_sets.rel.numbers(f"{low:.2f}–{high:.2f}")}')
+            figure = {**figure, "extra": f'<small class="benchmark-fraction">{"<br>".join(parts)}</small>'}
+        ours["figures"][column] = figure
+        ours["notes"] = ours["notes"] + [n.replace('<span class="row-note">', f'<span class="row-note">{e(t[column])}: ') for n in notes]
+        filled = True
+    if filled:
+        ours["about"] = f'<small class="benchmark-fraction">{e(t["ours_lit_kind"])}</small>'
+    out = [ours]
     for entry in merged.values():
         entry["about"] = behind_icon(short(entry["plain"]), "".join(entry["about_parts"]))
         for column in columns:
@@ -510,6 +556,7 @@ def literature_rows(lang, config, scores, version):
         entry["rank"] = entry["figures"]["unpointed"].get("value")
         entry.pop("choice_rank", None)
         out.append(entry)
+    ours["rank"] = ours["figures"]["unpointed"].get("value")
     # a family's row is chosen on the first column, the larger set; a family with no figure there yet, on the second
     with_first = {r["family"] for r in out if r.get("family") and r.get("rank") is not None}
     for entry in out:

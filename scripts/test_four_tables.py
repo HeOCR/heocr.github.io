@@ -170,13 +170,24 @@ class FourTablesTest(unittest.TestCase):
         self.assertIn(".set-block:has(> details.show-all[open]) .star-note { display: block; }", css)
         self.assertIn("@supports not selector(:has(*)) { .set-block .star-note", css)
 
-    def test_old_books_and_literature_say_ours_is_in_preparation(self):
+    def test_old_books_and_literature_show_the_system_figures_of_0_4_1(self):
+        for key, wanted in (("old-books", ["13.60%"]), ("literature", ["5.54%", "17.09%"])):
+            _, name, label, cells = next(r for r in self.rows(self.section(key)) if "ours" in r[0])
+            values = [re.sub(r"<[^>]+>", "", c.split("<details")[0]).split(" (")[0] for c in re.findall(r"<td.*?</td>", cells, re.S)]
+            self.assertEqual([v[:len(w)] for v, w in zip(values, wanted)], wanted, key)
+            self.assertNotIn("in preparation", cells)
+        ours = next(r for r in self.rows(self.section("literature")) if "ours" in r[0])
+        self.assertIn("Pointed: This row was scored with a rebuilt page list", ours[2].replace("&#x27;", "'"))
+        self.assertNotIn("ahead of", self.section("literature"))
+
+    def test_without_the_system_cells_our_row_says_in_preparation(self):
+        config = copy.deepcopy(self.config)
+        for set_id in ("p-hist-open", "pby-h-open", "pby-h-pointed"):
+            config["sets"][set_id]["lanes"].pop("heocr-0.4.1")
+        html = tables.page("en", self.data, config, self.scores, self.combined)
         for key in ("old-books", "literature"):
-            ours = next(r for r in self.rows(self.section(key)) if "ours" in r[0])
+            ours = next(r for r in self.rows(re.search(rf'<section id="{key}" .*?</section>', html, re.S).group(0)) if "ours" in r[0])
             self.assertEqual(set(re.sub(r"<[^>]+>", "", c) for c in re.findall(r"<td.*?</td>", ours[3], re.S)), {"in preparation"}, key)
-        head = re.search(r"<thead>.*?</thead>", self.section("literature"), re.S).group(0)
-        self.assertIn(">Unpointed</th>", head)
-        self.assertIn(">Pointed</th>", head)
 
     def test_the_literature_services_have_both_columns_and_their_notes_name_the_column(self):
         section = self.section("literature").replace("&#x27;", "'")
@@ -185,7 +196,7 @@ class FourTablesTest(unittest.TestCase):
             self.assertNotIn("extra", classes, start)                            # alone in its family: shown closed
             values = [re.sub(r"<[^>]+>", "", c.split("<details")[0]).split(" (")[0] for c in re.findall(r"<td.*?</td>", cells, re.S)]
             self.assertTrue(values[0].startswith(unpointed) and values[1].startswith(pointed), (start, values))
-            self.assertIn("Pointed: These two rows were scored with a rebuilt page list", label)
+            self.assertIn("Pointed: This row was scored with a rebuilt page list", label)
         self.assertIn("Pointed: 24 of 24 images were sent as high-quality JPEG", section)
         self.assertIn("Unpointed: 70 of 96 images were sent as high-quality JPEG", section)
         self.assertIn("Unpointed: The service's safety filter refused 1 of 96 images", section)
