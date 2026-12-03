@@ -27,7 +27,7 @@ T = {
         "title": "Privacy policy",
         "desc": "The HeOCR apps collect no data: documents are read on your device and never sent anywhere.",
         "lede": "For the HeOCR apps: HeOCR for macOS and Windows, and HeOCR for Android.",
-        "short": "<strong>The HeOCR apps collect no personal data, and send nothing anywhere.</strong> There is no account, no analytics, no telemetry, no advertising, no crash reporting and no update check. HeOCR Proofreader is a separate app: <a href=\"#proofreader\">what it sends if you donate pages</a>.",
+        "short": "<strong>The HeOCR apps collect no personal data, and send nothing anywhere.</strong> There is no account, no analytics, no telemetry, no advertising, no crash reporting and no update check. HeOCR Proofreader is a separate app: <a href=\"#proofreader\">what it sends</a>.",
         "sections": [
             ("Your documents", [
                 "Documents, photos and images you open in HeOCR are read on your own device, and never leave it.",
@@ -40,8 +40,8 @@ T = {
             ("Copying and saving", [
                 "“Copy” puts the text on your device's clipboard, where other apps can read it, as with any copy. Files you save go where you choose.",
             ]),
-            ("HeOCR Proofreader: pages you donate", [
-                "HeOCR Proofreader sends a page only if you agreed to donate and marked the book as public domain. It sends the page's picture; the text as you corrected it, with line types, paragraph numbers and footnote marks; the kind of print; the book's title as you typed it (empty if you typed none); the versions of the app and of the consent text; and a random page ID. No name and no email address are sent. The picture and the text still hold whatever is printed on the page or typed by you.",
+            ("HeOCR Proofreader: what it sends", [
+                "HeOCR Proofreader sends a page only if you agreed to donate and marked the book as public domain. It sends the page's picture; the text as you corrected it, with line types, paragraph numbers and footnote marks; the kind of print; the book's title as you typed it (empty if you typed none); the versions of the app and of the consent text; and a random page ID. No name and no email address are sent. The picture and the text still hold whatever is printed on the page or typed by you. Separately from donating: if you add your own key for Google (Gemini) or Anthropic (Claude) and turn that reader on, the Proofreader sends it pages of the book you have open (the page you are on and a few pages ahead, or the whole book if you ask): each page's picture, a request to transcribe it and any instructions you wrote for that book. They go under your own agreement with that service, and its terms and retention rules apply. Without a key, nothing leaves your computer except the pages you agreed to donate.",
                 "The page goes over HTTPS to donate.heocr.org, which runs on Cloudflare, into private storage that notes the time of upload. Your internet address is used only to limit how often one address can send, and we do not store it. A page of which only one part arrives is deleted after a day. Donated pages are released under CC0, and a page is released only after we have checked that its book is in the public domain.",
                 "Choosing “No” in the app clears the pages waiting to be sent and stops further sending. To ask for a donated page to be removed, email <a href=\"mailto:heocrproject@gmail.com\">heocrproject@gmail.com</a> with the book's title and roughly when you sent it. We will delete it from our storage and leave it out of later releases; copies others have already taken from a CC0 release cannot be recalled.",
             ]),
@@ -60,7 +60,7 @@ T = {
         "title": "מדיניות פרטיות",
         "desc": "אפליקציות HeOCR אינן אוספות מידע: המסמכים נקראים במכשיר שלכם ולא נשלחים לשום מקום.",
         "lede": "לאפליקציות HeOCR: ‏HeOCR ל־macOS ול־Windows, ו־HeOCR ל־Android.",
-        "short": "<strong>אפליקציות HeOCR אינן אוספות מידע אישי, ואינן שולחות דבר לשום מקום.</strong> אין חשבון, אין אנליטיקה, אין טלמטריה, אין פרסומות, אין דיווח קריסות ואין בדיקת עדכונים. ‏HeOCR Proofreader היא אפליקציה נפרדת: <a href=\"#proofreader\">מה היא שולחת אם תורמים עמודים</a>.",
+        "short": "<strong>אפליקציות HeOCR אינן אוספות מידע אישי, ואינן שולחות דבר לשום מקום.</strong> אין חשבון, אין אנליטיקה, אין טלמטריה, אין פרסומות, אין דיווח קריסות ואין בדיקת עדכונים. ‏HeOCR Proofreader היא אפליקציה נפרדת: <a href=\"#proofreader\">מה היא שולחת</a>.",
         "sections": [
             ("המסמכים שלכם", [
                 "מסמכים, צילומים ותמונות שאתם פותחים ב־HeOCR נקראים במכשיר שלכם, ולא יוצאים ממנו.",
@@ -73,8 +73,8 @@ T = {
             ("העתקה ושמירה", [
                 "„העתקה” שמה את הטקסט בלוח ההעתקה של המכשיר, שם אפליקציות אחרות יכולות לקרוא אותו, כמו בכל העתקה. קבצים שאתם שומרים נשמרים היכן שבחרתם.",
             ]),
-            ("HeOCR Proofreader: עמודים שתורמים", [
-                "‏HeOCR Proofreader שולחת עמוד רק אם הסכמתם לתרום וסימנתם שהספר בנחלת הכלל. נשלחים תמונת העמוד; הטקסט כפי שתיקנתם אותו, עם סוגי השורות, מספרי הפסקאות וסימני ההערות; סוג הדפוס; שם הספר כפי שהקלדתם אותו (ריק אם לא הקלדתם); גרסאות האפליקציה ונוסח ההסכמה; ומזהה עמוד אקראי. לא נשלחים שם ולא כתובת דואר אלקטרוני. בתמונה ובטקסט עדיין נמצא כל מה שמודפס בעמוד או שהקלדתם.",
+            ("HeOCR Proofreader: מה היא שולחת", [
+                "‏HeOCR Proofreader שולחת עמוד רק אם הסכמתם לתרום וסימנתם שהספר בנחלת הכלל. נשלחים תמונת העמוד; הטקסט כפי שתיקנתם אותו, עם סוגי השורות, מספרי הפסקאות וסימני ההערות; סוג הדפוס; שם הספר כפי שהקלדתם אותו (ריק אם לא הקלדתם); גרסאות האפליקציה ונוסח ההסכמה; ומזהה עמוד אקראי. לא נשלחים שם ולא כתובת דואר אלקטרוני. בתמונה ובטקסט עדיין נמצא כל מה שמודפס בעמוד או שהקלדתם. בנפרד מהתרומה: אם הוספתם מפתח משלכם ל־Google (‏Gemini) או ל־Anthropic (‏Claude) והפעלתם את הקורא הזה, ‏Proofreader שולחת אליו עמודים מהספר הפתוח (העמוד שאתם בו ועוד כמה עמודים קדימה, או את כל הספר אם ביקשתם): את תמונת העמוד, בקשה לתעתק אותו והנחיות שכתבתם לספר הזה, אם כתבתם. הם נשלחים לפי ההסכם שלכם עם אותו שירות, ותנאיו וכללי שמירת המידע שלו חלים עליהם. בלי מפתח, שום דבר לא יוצא מהמחשב שלכם מלבד העמודים שהסכמתם לתרום.",
                 "העמוד נשלח ב־HTTPS אל donate.heocr.org, שפועל ב־Cloudflare, ונשמר באחסון פרטי שרושם את מועד ההעלאה. כתובת האינטרנט שלכם משמשת רק להגבלת קצב השליחה מכתובת אחת, ואנחנו לא שומרים אותה. עמוד שהגיע ממנו רק חלק אחד נמחק אחרי יום. עמודים שנתרמו משוחררים ברישיון CC0, ועמוד משוחרר רק אחרי שבדקנו שהספר שלו בנחלת הכלל.",
                 "בחירה ב„לא” באפליקציה מוחקת את העמודים שממתינים לשליחה ומפסיקה את השליחה. כדי לבקש הסרה של עמוד שתרמתם, כתבו אל <a href=\"mailto:heocrproject@gmail.com\">heocrproject@gmail.com</a> וציינו את שם הספר ובערך מתי שלחתם. נמחק אותו מהאחסון שלנו ולא נכלול אותו בפרסומים הבאים; אי אפשר להשיב עותקים שאחרים כבר לקחו מפרסום ברישיון CC0.",
             ]),
