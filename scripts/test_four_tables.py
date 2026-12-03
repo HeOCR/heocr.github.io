@@ -134,7 +134,8 @@ class FourTablesTest(unittest.TestCase):
         for column in (0, 1):                                                  # the pointed column too: closed and opened
             self.assertTrue(marked(self.section("literature"), column, "c"), column)
             self.assertTrue(marked(self.section("literature"), column, "o"), column)
-        self.assertTrue(marked(self.section("literature"), 1, "o")[0].startswith("Google Document AI"))
+        for kind in ("c", "o"):                                                 # Gemini leads the pointed column: shown and marked
+            self.assertTrue(marked(self.section("literature"), 1, kind)[0].startswith("Gemini"), kind)
         data = copy.deepcopy(self.config)
         data["cells"]["p-mod-open|gemini-3-8-flash|P"]["value"] = 0.5
         html = tables.page("en", self.data, data, self.scores, self.combined)
@@ -176,6 +177,15 @@ class FourTablesTest(unittest.TestCase):
         head = re.search(r"<thead>.*?</thead>", self.section("literature"), re.S).group(0)
         self.assertIn(">Unpointed</th>", head)
         self.assertIn(">Pointed</th>", head)
+
+    def test_the_pointed_services_carry_the_rebuilt_list_note_and_wait_for_the_unpointed_set(self):
+        section = self.section("literature").replace("&#x27;", "'")
+        for start in ("Claude Haiku", "Gemini"):
+            classes, _, label, cells = next(r for r in self.rows(section) if r[1].startswith(start))
+            self.assertNotIn("extra", classes, start)                            # alone in its family: shown closed
+            self.assertIn("rebuilt page list", label)
+            self.assertEqual(re.sub(r"<[^>]+>", "", re.findall(r"<td.*?</td>", cells, re.S)[0]), "in preparation")
+        self.assertIn("24 of 24 images were sent as high-quality JPEG", section)
 
     def test_one_language_per_page(self):
         en = self.pages["en"].split("<main")[1].split("</main>")[0]

@@ -407,6 +407,31 @@ def reader_row(lang, row):
             "ours": False, "notes": [], "visible": []}
 
 
+SERVICE_FULL = {"claude-haiku-5-5": "Claude Haiku 5.5 (claude-haiku-5-5)", "gemini-3-8-flash": "Gemini 3.8 Flash (Vertex)"}
+
+
+def service_row(lang, config, set_id, lane, columns):
+    """A service measured later on a model set: figures from its cells (filled from scorer's file), notes with filled counts."""
+    set_config = config["sets"][set_id]
+    cells = {c: config["cells"].get(f"{set_id}|{lane}|{c}") for c in columns}
+    if any(not cell or cell.get("value") is None for cell in cells.values()):
+        raise main_sets.SetError(f"{set_id}: {lane} has no figure")
+    notes = []
+    for note in set_config.get("view_notes", {}).get(lane, []):
+        numbers = {}
+        for name in note["values"]:
+            found = config["cells"].get(f"{set_id}|{lane}|n:{name}")
+            if not found or found.get("value") is None:
+                raise main_sets.SetError(f"{set_id}: {lane}'s note count {name} is not filled")
+            numbers[name] = int(found["value"])
+        notes.append(f'<span class="row-note">{e(note[lang].format(**numbers))}</span>')
+    full = SERVICE_FULL[lane]
+    return {"id": lane, "name": short(NAMES[lane]), "plain": full, "family": main_sets.family_of(config, lane), "paid": True, "ours": False,
+            "heocr": False, "partial": False, "about": behind_icon(short(full)), "about_label": main_sets.TEXT[lang]["about"],
+            "notes": notes, "visible": [], "star": lane == "claude-haiku-5-5",
+            "figures": {c: {"value": Fraction(str(cells[c]["value"])) / 100, "extra": tables.detail(tables.STR[lang], cells[c])} for c in columns}}
+
+
 def old_books_rows(lang, config, scores):
     set_config, columns = config["sets"]["p-hist-open"], ("filtered", "all")
     by_id = {r["id"]: r for r in scores["phist"]["readers"]}
@@ -419,26 +444,7 @@ def old_books_rows(lang, config, scores):
                               "extra": f'<small class="benchmark-fraction">{by_id[reader["id"]][c]["edits"]:,} / {by_id[reader["id"]][c]["chars"]:,}</small>'}
                           for c in columns}
         rows.append(row)
-    for lane in set_config["lanes"]:                                        # services measured later: cells filled from scorer's file
-        cells = {c: config["cells"].get(f"p-hist-open|{lane}|{c}") for c in columns}
-        if any(not cell or cell.get("value") is None for cell in cells.values()):
-            raise main_sets.SetError(f"p-hist-open: {lane} has no figure")
-        notes = []
-        for note in set_config.get("view_notes", {}).get(lane, []):
-            numbers = {}
-            for name in note["values"]:
-                found = config["cells"].get(f"p-hist-open|{lane}|n:{name}")
-                if not found or found.get("value") is None:
-                    raise main_sets.SetError(f"p-hist-open: {lane}'s note count {name} is not filled")
-                numbers[name] = int(found["value"])
-            notes.append(f'<span class="row-note">{e(note[lang].format(**numbers))}</span>')
-        full = {"claude-haiku-5-5": "Claude Haiku 5.5 (claude-haiku-5-5)", "gemini-3-8-flash": "Gemini 3.8 Flash (Vertex)"}[lane]
-        row = {"id": lane, "name": short(NAMES[lane]), "plain": full, "family": main_sets.family_of(config, lane), "paid": True, "ours": False,
-               "heocr": False, "partial": False, "about": behind_icon(short(full)), "about_label": main_sets.TEXT[lang]["about"],
-               "notes": notes, "visible": [], "star": lane == "claude-haiku-5-5"}
-        row["figures"] = {c: {"value": Fraction(str(cells[c]["value"])) / 100,
-                              "extra": tables.detail(tables.STR[lang], cells[c])} for c in columns}
-        rows.append(row)
+    rows += [service_row(lang, config, "p-hist-open", lane, columns) for lane in set_config["lanes"]]
     for row in rows:
         row["rank"] = row["figures"]["filtered"]["value"]
         row.pop("choice_rank", None)
@@ -474,14 +480,26 @@ def literature_rows(lang, config, scores, version):
             entry["figures"][column] = {"value": reader["values"][primary], "extra": reader["extras"].get(primary, "")}
             if reader["about"]:
                 entry["about_parts"].append(f'<small class="benchmark-fraction"><strong>{e(t[column])}:</strong></small>{reader["about"]}')
+    # services run on the pointed set only so far: their unpointed cell is in preparation
+    for lane in config["sets"]["pby-h-pointed"].get("lanes", {}):
+        service = service_row(lang, config, "pby-h-pointed", lane, ("niqqud_kept",))
+        key = NAMES[lane]
+        entry = merged.setdefault(key, {**service, "id": key, "figures": {}, "about_parts": [service["about"]]})
+        entry["figures"]["pointed"] = service["figures"]["niqqud_kept"]
+        entry["figures"].setdefault("unpointed", {"status": "pending"})
     out = [pending_row(lang, "ours_lit", columns, version)]
     for entry in merged.values():
         entry["about"] = behind_icon(short(entry["plain"]), "".join(entry["about_parts"]))
         for column in columns:
             entry["figures"].setdefault(column, {"status": "not_measured"})
-        entry["rank"] = entry["figures"]["unpointed"].get("value")      # a family's row is chosen on the first column, the larger set
+        entry["rank"] = entry["figures"]["unpointed"].get("value")
         entry.pop("choice_rank", None)
         out.append(entry)
+    # a family's row is chosen on the first column, the larger set; a family with no figure there yet, on the second
+    with_first = {r["family"] for r in out if r.get("family") and r.get("rank") is not None}
+    for entry in out:
+        if entry.get("family") and entry["family"] not in with_first:
+            entry["choice_rank"] = entry["figures"]["pointed"].get("value")
     return mark_best(out, columns, config["families"])
 
 
@@ -491,7 +509,7 @@ def literature_section(lang, config, scores, version):
     table = render(lang, "literature-table", t["literature"], columns, [e(t["unpointed"]), e(t["pointed"])],
                    literature_rows(lang, config, scores, version), lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
     pbyh, pointed = scores["pbyh"], scores["pointed"]
-    notes = notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"]),
+    notes = notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"]), e(main_sets.TEXT[lang]["scored_by"]),
                              f'{e(t["unpointed"])}: {main_sets.set_line(lang, "pbyh", scores)}',
                              e(rt["pbyh_v1_intro"]), e(rt["pbyh_v1_intervals"]), e(rt["pbyh_masked"].format(masked=pbyh["masked_lines"])), e(rt["pbyh_refs"]),
                              f'{e(t["pointed"])}: {main_sets.set_line(lang, "pointed", scores)}',

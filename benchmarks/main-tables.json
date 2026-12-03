@@ -137,7 +137,38 @@
       "code": "PBY-H v0.1",
       "heocr_model": "heocr-arm-c-pointed-60k",
       "primary": "cer",
-      "partial": {}
+      "partial": {},
+      "lanes": {
+        "claude-haiku-5-5": {},
+        "gemini-3-8-flash": {}
+      },
+      "columns": [
+        "niqqud_kept"
+      ],
+      "view_notes": {
+        "claude-haiku-5-5": [
+          {
+            "en": "These two rows were scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
+            "he": "שתי השורות האלה נוקדו עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
+            "values": []
+          },
+          {
+            "en": "{jpeg} of {images} images were sent as high-quality JPEG (same pixels, not made smaller): the PNG was over the service's size limit.",
+            "he": "‏{jpeg} מתוך {images} תמונות נשלחו כ־JPEG באיכות גבוהה (אותם פיקסלים, בלי הקטנה): קובץ ה־PNG חרג ממגבלת הגודל של השירות.",
+            "values": [
+              "jpeg",
+              "images"
+            ]
+          }
+        ],
+        "gemini-3-8-flash": [
+          {
+            "en": "These two rows were scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
+            "he": "שתי השורות האלה נוקדו עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
+            "values": []
+          }
+        ]
+      }
     }
   },
   "cells": {
@@ -888,6 +919,72 @@
             "/lanes/rivok-paddle-native/P/filtered/pooled/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "pby-h-pointed|claude-haiku-5-5|n:images": {
+      "value": 24,
+      "source": {
+        "path": "results-paid/pointed/result.json",
+        "sha256": "99a161e8318f2e993190f6d21db1ed43a04aba457f8d552a771d736ffae9feee",
+        "pointers": {
+          "value": "/pages",
+          "scale": 1
+        }
+      }
+    },
+    "pby-h-pointed|claude-haiku-5-5|n:jpeg": {
+      "value": 24,
+      "source": {
+        "path": "runner-vendors/run6-20261203/haiku-pointed/pointed/encodings.jsonl",
+        "sha256": "3c9abae4f3d459d296f303c1a978d7404a9fc1845f2bd7203aaf49b3155dc019",
+        "pointers": {
+          "count": "",
+          "where": {
+            "encoding": "jpeg95"
+          }
+        }
+      }
+    },
+    "pby-h-pointed|claude-haiku-5-5|niqqud_kept": {
+      "value": 20.192105815662398,
+      "evaluations": 1,
+      "interval": [
+        16.28400072696432,
+        23.860457462563765
+      ],
+      "source": {
+        "path": "results-paid/pointed/result.json",
+        "sha256": "99a161e8318f2e993190f6d21db1ed43a04aba457f8d552a771d736ffae9feee",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/niqqud_kept/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/niqqud_kept/ci95/0",
+            "/lanes/claude-haiku-5-5/niqqud_kept/ci95/1"
+          ]
+        }
+      }
+    },
+    "pby-h-pointed|gemini-3-8-flash|niqqud_kept": {
+      "value": 7.437539365945832,
+      "evaluations": 1,
+      "interval": [
+        6.0198685316067815,
+        9.052839019583693
+      ],
+      "source": {
+        "path": "results-paid/pointed/result.json",
+        "sha256": "99a161e8318f2e993190f6d21db1ed43a04aba457f8d552a771d736ffae9feee",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/niqqud_kept/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/niqqud_kept/ci95/0",
+            "/lanes/gemini-3-8-flash/niqqud_kept/ci95/1"
+          ]
         }
       }
     }
