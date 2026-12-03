@@ -1,10 +1,10 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-12-03",
   "repository": "https://github.com/HeOCR/htext",
   "corpora": [
     {
       "id": "pby",
-      "version": "v3.1",
+      "version": "v3.2",
       "name": {
         "en": "Project Ben-Yehuda public-domain lines",
         "he": "שורות בנחלת הכלל מפרויקט בן־יהודה"
@@ -17,8 +17,8 @@
         "url": "https://benyehuda.org"
       },
       "description": {
-        "en": "Prose, articles, memoirs, letters, fables, poetry, reference works and drama transcribed by Project Ben-Yehuda volunteers, cut into lines, plain and with niqqud. Version 3.1 includes only the Israel variants. The Israel + US variants are available in v2.1 and v1.1.",
-        "he": "פרוזה, מאמרים, זיכרונות, מכתבים, משלים, שירה, ספרות עיון ומחזות שהקלידו מתנדבי פרויקט בן־יהודה, חתוכים לשורות, עם ניקוד ובלעדיו. גרסה 3.1 כוללת רק את הגרסאות הישראליות. הגרסאות לישראל ולארה״ב זמינות בגרסאות 2.1 ו־1.1."
+        "en": "Prose, articles, memoirs, letters, fables, poetry, reference works and drama transcribed by Project Ben-Yehuda volunteers, cut into lines, plain and with niqqud. Only works in the public domain in Israel are included.",
+        "he": "פרוזה, מאמרים, זיכרונות, מכתבים, משלים, שירה, ספרות עיון ומחזות שהקלידו מתנדבי פרויקט בן־יהודה, חתוכים לשורות, עם ניקוד ובלעדיו. נכללות רק יצירות שהן נחלת הכלל בישראל."
       },
       "rights_basis": {
         "en": "Public domain in Israel: every author and every translator died at least 71 years before the build year (2026), with death years from Wikidata or, where Wikidata has none, from a reviewed source such as the author's PBY page. US status is recorded per work: public domain in the US when the transcribed edition appeared before 1931.",
@@ -35,12 +35,12 @@
         },
         "url": "https://benyehuda.org"
       },
-      "card_url": "https://github.com/HeOCR/htext/blob/main/data/pby/v3.1/CORPUS_CARD.md",
-      "sha256sums_url": "https://github.com/HeOCR/htext/blob/main/data/pby/v3.1/SHA256SUMS",
+      "card_url": "https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.2/card/CORPUS_CARD.md",
+      "sha256sums_url": "https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.2/HF_SHA256SUMS",
       "release": {
-        "tag": "pby-v3.1",
-        "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.1",
-        "date": "2026-11-20"
+        "tag": "pby-v3.2",
+        "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.2",
+        "date": "2026-12-03"
       },
       "catalogue_works": 26455,
       "files": [
@@ -48,28 +48,38 @@
           "name": "pby_lines_il_plain_v3.txt",
           "variant": "il",
           "subset": "plain",
-          "lines": 11937498,
-          "bytes": 543363626,
-          "sha256": "ff20f4502f27daae23266f8eb895ce1db0d1ba1acf6c2268203cd9c0e8256d5c"
+          "lines": 11921307,
+          "bytes": 542611049,
+          "sha256": "e2e84c9fc826acfaaa367aa704dedd6d30a0270dabd1077a6cfd7182139d2caf"
         },
         {
           "name": "pby_lines_il_niqqud_v3.txt",
           "variant": "il",
           "subset": "niqqud",
-          "lines": 1672711,
-          "bytes": 119281529,
-          "sha256": "4fe93147b96e1b089cb3bfe8900049e0a9cf0c03e9a853126bfbce25862ee8f2"
+          "lines": 1651833,
+          "bytes": 117638407,
+          "sha256": "69eb1a76e006b861102b2004407ea9df12563548bca8e197679b041825eb752d"
         }
       ],
       "htext_release": "cc0",
       "previous": [
         {
+          "tag": "pby-v3.1",
+          "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.1",
+          "withdrawn": "2026-12-03",
+          "reason": "rights"
+        },
+        {
           "tag": "pby-v2.1",
-          "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v2.1"
+          "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v2.1",
+          "withdrawn": "2026-12-03",
+          "reason": "rights"
         },
         {
           "tag": "pby-v1.1",
-          "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v1.1"
+          "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v1.1",
+          "withdrawn": "2026-12-03",
+          "reason": "rights"
         },
         {
           "tag": "pby-v3",
@@ -92,11 +102,11 @@
       "text_quality": "transcription",
       "hf": {
         "repo": "HeOCR/htext-pby",
-        "revision": "pby-v3.1",
+        "revision": "pby-v3.2",
         "filtered": true
       },
       "zenodo": {
-        "doi": "10.5281/zenodo.24398596"
+        "doi": "10.5281/zenodo.24770770"
       }
     },
     {
