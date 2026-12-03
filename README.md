@@ -132,4 +132,9 @@ python3 scripts/build_system_tables.py --check
 python3 -m unittest scripts/test_build_system_tables.py scripts/test_fill_system_tables.py
 ```
 
-`SOURCES.json` (kept in the repository, no figures in it) maps names to `{"path", "sha256"}` files and each cell key `"<benchmark>|<system>|<column>"` to `{"file", "value": "/json/pointer", "scale": 100, "evaluations": "/pointer", "interval": ["/lo", "/hi"]}`; see the docstring of `fill_system_tables.py`.
+`SOURCES.json` (kept outside the repository, since it names local files; no figures in it) maps names to `{"path", "sha256"}` files and each cell key `"<benchmark>|<system>|<column>"` to `{"file", "value": "/json/pointer", "scale": 100, "evaluations": "/pointer", "interval": ["/lo", "/hi"]}`; see the docstring of `fill_system_tables.py`.
+
+### One table per set
+
+The main page shows every set in the order of `benchmarks/main-tables.json`: the system sets (PH1, PS-v1, UC-W, from `system-tables.json`) and the model sets (P-mod-open v0, P-hist-open v0.1, PBY-H v1, PBY-H v0.1, read from the same signed score files as the per-model page, through its loaders and hash pins; `scripts/main_sets.py`). Closed, a table shows our row and the best row of each family (Google, Rivok, Tessdata, Claude, Gemini, OpenAI), computed on the set's primary figure (a system set may rank on a figure it doesn't show as a column, `rank_column`); equal figures are both shown, a partial lane (`partial`) is never the choice, and a family with nothing measured has no row. The button under a table (`details`, no script; where `:has` is unsupported every row simply shows) opens everything measured on the set. A reader not listed in `main-tables.json` fails the build. A later "heocr as a system" row of a model set is a data change: name it in the set's `system_row` and fill `"<set>|heocr|<column>"` cells in that file.
+

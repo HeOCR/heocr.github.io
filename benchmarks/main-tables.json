@@ -1,0 +1,20 @@
+{
+  "schema": "heocr.main_tables.v1",
+  "note": "Which sets the main benchmarks page shows, in what order, and which family each reader belongs to. Figures are not here: they come from the signed score files (model sets) and system-tables.json (system sets). A reader id that is not listed fails the build.",
+  "order": ["ph1", "psv1", "ucw", "p-mod-open", "p-hist-open", "pby-h-open", "pby-h-pointed"],
+  "families": ["google", "rivok", "tessdata", "claude", "gemini", "openai"],
+  "readers": {
+    "google-vision": "google", "google-docai": "google", "google-docai-ocr": "google", "google-drive-ocr": "google", "google-drive": "google",
+    "rivok-full": "rivok", "rivok-lite": "rivok", "paddle": "rivok", "paddle-rivok": "rivok",
+    "tessdata-best": "tessdata", "tessdata-fast": "tessdata", "best": "tessdata", "fast": "tessdata",
+    "claude-haiku-5-5": "claude", "gemini-3-8-flash": "gemini",
+    "kraken-7-2": null, "qwen3-vl-2b": null
+  },
+  "sets": {
+    "p-mod-open": {"loader": "pmod", "code": "P-mod-open v0", "heocr_model": "heocr-modern-capture-1k", "primary": "cer", "partial": [], "system_row": null},
+    "p-hist-open": {"loader": "phist", "code": "P-hist-open v0.1", "heocr_model": "heocr-p-hist-v1-1", "primary": "cer", "partial": [], "system_row": null},
+    "pby-h-open": {"loader": "pbyh", "code": "PBY-H v1", "heocr_model": "heocr-literature-measured-v1-0", "primary": "cer_b", "partial": [], "system_row": null},
+    "pby-h-pointed": {"loader": "pointed", "code": "PBY-H v0.1", "heocr_model": "heocr-arm-c-pointed-60k", "primary": "cer", "partial": [], "system_row": null}
+  },
+  "cells": {}
+}

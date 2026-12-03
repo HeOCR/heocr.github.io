@@ -19,6 +19,7 @@ from html import escape as e
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import main_sets  # noqa: E402
 import shell  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,9 +35,10 @@ PARTS = ("detector", "updown", "recognizer", "order", "tables")
 STR = {
     "en": {
         "title": "Benchmarks: heocr as a system",
-        "lede": "Each system is run on its own defaults, the way a user would run it. The row is the whole system, not one part of it.",
+        "lede": "The first three sets compare whole systems, each run on its own defaults, the way a user would run it. The other sets compare readers as they were run then; our row there is one of our reading models, marked “model alone”.",
         "preview": "Preview of the table layout. Every figure is a placeholder (–) until the release run; nothing is measured yet.",
-        "reading": "Open the small ⓘ beside a row name to see what is in the system, and beside a figure to see how many evaluations stand behind it and the interval.",
+        "reading": "Open the small ⓘ beside a row name to see what is in the system, and beside a figure to see what stands behind it: evaluations and interval where we have them.",
+        "families": "Each set shows heocr and the best of each family; the button under a table shows everything measured on the set. Rows are in the order of the result.",
         "system": "System",
         "parts": "What is in this system", "cell_more": "Evaluations and interval",
         "evaluations": "Evaluations on this set", "interval": "Interval", "interval_plain": "Plain interval",
@@ -50,9 +52,10 @@ STR = {
     },
     "he": {
         "title": "מדדי ביצועים: heocr כמערכת",
-        "lede": "כל מערכת רצה על ברירות המחדל שלה, כפי שמשתמש היה מפעיל אותה. השורה היא המערכת כולה, לא חלק ממנה.",
+        "lede": "שלוש הקבוצות הראשונות משוות מערכות שלמות, כל אחת על ברירות המחדל שלה, כפי שמשתמש היה מפעיל אותה. שאר הקבוצות משוות מנועים כפי שהורצו אז; השורה שלנו שם היא אחד ממודלי הקריאה שלנו, ומסומנת „מודל בלבד”.",
         "preview": "תצוגה מקדימה של פריסת הטבלאות. כל נתון הוא מקום שמור (–) עד לריצת השחרור; עדיין לא נמדד דבר.",
-        "reading": "ליד שם השורה אפשר לפתוח את ⓘ הקטן כדי לראות מה במערכת, וליד נתון כדי לראות על כמה הערכות הוא מבוסס ומה המרווח.",
+        "reading": "ליד שם השורה אפשר לפתוח את ⓘ הקטן כדי לראות מה במערכת, וליד נתון כדי לראות על מה הוא מבוסס: מספר ההערכות והמרווח, היכן שיש.",
+        "families": "בכל קבוצה מוצגים heocr והטוב ביותר מכל משפחה; הכפתור שמתחת לטבלה מציג את כל מה שנמדד על הקבוצה. השורות מסודרות לפי התוצאה.",
         "system": "מערכת",
         "parts": "מה במערכת", "cell_more": "הערכות ומרווח",
         "evaluations": "הערכות על הקבוצה", "interval": "מרווח", "interval_plain": "מרווח רגיל",
@@ -154,11 +157,29 @@ def table(t, table_id, caption, head, rows):
             f'<caption class="benchmark-sr-only">{e(caption)}</caption><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div></div>\n')
 
 
-def benchmark_section(t, lang, data, bench):
-    rows = [row_html(t, lang, data, bench, s["id"], s["name"], s["parts"], row_class="ours" if s["id"] == "heocr" else "",
-                     note=s.get("note"))
-            for s in data["systems"]]
-    main = table(t, f'{bench["id"]}-systems', t["caption"].format(name=bench["title"][lang]), head_row(t, lang, bench), rows)
+def system_rows(t, lang, data, bench):
+    """One dict per system for the set's table; a system with no figure on the set has no row (once the set has any)."""
+    rows = []
+    for s in data["systems"]:
+        columns = [c["id"] for c in bench["columns"]]
+        has = any(data["cells"].get(cell_key(bench["id"], s["id"], c), {}).get("value") is not None for c in columns)
+        rank = data["cells"].get(cell_key(bench["id"], s["id"], bench.get("rank_column", columns[0])), {}).get("value")
+        rows.append({"id": s["id"], "name": rich(s["name"][lang]), "ours": s["id"] == "heocr", "family": s.get("family"),
+                     "paid": bool(s.get("paid")), "partial": s["id"] in bench.get("partial", []), "rank": rank, "has": has,
+                     "about": parts_detail(t, lang, s["parts"], s.get("note")), "about_label": t["parts"], "visible": []})
+    return [r for r in rows if r["has"]] if any(r["has"] for r in rows) else rows
+
+
+def benchmark_section(t, lang, data, bench, families=()):
+    def cell(row, column):
+        found = data["cells"].get(cell_key(bench["id"], row["id"], column["id"]))
+        return (f'<td class="num"><strong class="benchmark-score">{figure(found)}</strong>'
+                f'{more(t["cell_more"], detail(t, found))}</td>')
+
+    main = main_sets.render_table(lang, f'{bench["id"]}-systems', t["caption"].format(name=bench["title"][lang]),
+                                  [e(t["system"]), *[e(c["label"][lang]) for c in bench["columns"]]],
+                                  system_rows(t, lang, data, bench), bench["columns"], cell,
+                                  higher=bool(bench.get("higher_is_better")), families=families)
     mode_rows = []
     for mode in bench.get("modes", []):
         tag = f'<small class="benchmark-flag-tag">{e(t["example"])}</small>' if mode.get("preview_example") else ""
@@ -199,16 +220,30 @@ def redirect_script(lang):
             ";if(h&&o.indexOf(h)>-1&&!document.getElementById(h)){location.replace(\"" + MODELS_PAGE + "#\"+h)}})();</script>\n")
 
 
-def page(lang: str, data: dict) -> str:
+def page(lang: str, data: dict, config: dict | None = None, scores: dict | None = None) -> str:
     t = STR[lang]
-    toc = [(b["id"], e(b["title"][lang]), e(b["code"])) for b in data["benchmarks"]] + ([("recognizers", e(t["toc_recognizers"]), None)] if has_recognizer_figures(data) else [])
+    config = main_sets.load_config() if config is None else config
+    scores = main_sets.load_scores() if scores is None else scores
+    benches = {b["id"]: b for b in data["benchmarks"]}
+    toc, sections = [], []
+    for set_id in config["order"]:
+        if set_id in benches:
+            bench = benches[set_id]
+            toc.append((set_id, e(bench["title"][lang]), e(bench["code"])))
+            sections.append(benchmark_section(t, lang, data, bench, config["families"]))
+        else:
+            title, code = main_sets.set_title(lang, config, set_id)
+            toc.append((set_id, e(title), e(code)))
+            sections.append(main_sets.model_section(lang, config, scores, set_id))
+    if has_recognizer_figures(data):
+        toc.append(("recognizers", e(t["toc_recognizers"]), None))
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
-        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p><p>{e(t["reading"])}</p>'
+        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p><p>{e(t["families"])}</p><p>{e(t["reading"])}</p>'
                         + ("" if data.get("status") == "measured" else f'<p class="note">{e(t["preview"])}</p>')),
         shell.toc(lang, toc),
-        "".join(benchmark_section(t, lang, data, b) for b in data["benchmarks"]),
+        "".join(sections),
         recognizers_section(t, lang, data), models_section(t),
         "</main>\n", redirect_script(lang), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])

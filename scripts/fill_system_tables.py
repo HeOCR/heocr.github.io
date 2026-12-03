@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_system_tables as tables  # noqa: E402
+import main_sets  # noqa: E402
 
 SCHEMA = "heocr.system_tables.sources.v1"
 
@@ -100,6 +101,25 @@ def status_of(data: dict, cells: dict) -> str:
     return "measured" if wanted and wanted <= {k for k, v in cells.items() if v.get("value") is not None} else "partial"
 
 
+def fill_model_sets(args):
+    """Cells of a model set's later "heocr as a system" row (main-tables.json): only sets that name one may have cells."""
+    data = main_sets.load_config(args.data)
+    cells = build_cells(json.loads(args.sources.read_text(encoding="utf-8")))
+    known = {tables.cell_key(set_id, "heocr", column) for set_id, spec in data["sets"].items() if spec.get("system_row")
+             for column in main_sets.ANCHOR_COLUMNS[spec["loader"]]}
+    unknown = sorted(set(cells) - known)
+    if unknown:
+        raise FillError("cells that are not in the page: " + ", ".join(unknown))
+    if args.check:
+        if data["cells"] != cells:
+            raise FillError("cells differ from their files: " + ", ".join(sorted(k for k in set(data["cells"]) | set(cells)
+                                                                                 if data["cells"].get(k) != cells.get(k))))
+    else:
+        data["cells"] = cells
+        args.data.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"{len(cells)} cells filled")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("sources", type=Path)
@@ -107,9 +127,13 @@ def main(argv=None):
     parser.add_argument("--data", type=Path, default=tables.DATA)
     args = parser.parse_args(argv)
     try:
+        if json.loads(args.data.read_text(encoding="utf-8")).get("schema") == "heocr.main_tables.v1":
+            return fill_model_sets(args)
         data = tables.load(args.data)
         cells = build_cells(json.loads(args.sources.read_text(encoding="utf-8")))
         known = {tables.cell_key(b["id"], s["id"], c["id"]) for b in data["benchmarks"] for s in data["systems"] for c in b["columns"]}
+        # a set may rank on a figure it doesn't show as a column (all images, where the columns split them)
+        known |= {tables.cell_key(b["id"], s["id"], b["rank_column"]) for b in data["benchmarks"] for s in data["systems"] if b.get("rank_column")}
         known |= {tables.cell_key(b["id"], "rec:" + r["id"], c["id"]) for b in data["benchmarks"] for r in data["recognizers"] for c in b["columns"]}
         known |= {tables.cell_key(b["id"], m["id"], c["id"]) for b in data["benchmarks"] for m in b["modes"] for c in b["columns"]}
         unknown = sorted(set(cells) - known)
@@ -126,7 +150,7 @@ def main(argv=None):
             data["status"] = status_of(data, cells)
             args.data.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(f"{len(cells)} cells filled, status {data['status']}")
-    except (FillError, tables.DataError, KeyError, json.JSONDecodeError) as error:
+    except (FillError, tables.DataError, main_sets.SetError, KeyError, json.JSONDecodeError) as error:
         raise SystemExit(f"fill_system_tables: {error}") from None
 
 

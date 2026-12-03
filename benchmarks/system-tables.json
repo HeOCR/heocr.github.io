@@ -64,7 +64,8 @@
           "he": "כברירת המחדל של {{Tesseract}} רגיל",
           "en": "as plain Tesseract does by default"
         }
-      }
+      },
+      "family": "rivok"
     },
     {
       "id": "rivok_paddle",
@@ -97,7 +98,8 @@
       "note": {
         "he": "רץ באופן מקורי על {{arm64}}",
         "en": "Ran natively on {{arm64}}"
-      }
+      },
+      "family": "rivok"
     },
     {
       "id": "stock_tesseract",
@@ -126,7 +128,8 @@
           "he": "כברירת המחדל של {{Tesseract}} רגיל",
           "en": "as plain Tesseract does by default"
         }
-      }
+      },
+      "family": "tessdata"
     }
   ],
   "recognizers": [
@@ -187,7 +190,8 @@
           }
         }
       ],
-      "modes": []
+      "modes": [],
+      "rank_column": "all"
     },
     {
       "id": "psv1",
@@ -237,7 +241,8 @@
           }
         }
       ],
-      "modes": []
+      "modes": [],
+      "rank_column": "all"
     },
     {
       "id": "ucw",
@@ -247,8 +252,8 @@
         "en": "Real reports: how many fields were read correctly"
       },
       "line": {
-        "he": "10 דוחות אמיתיים בעברית. הם נשמרים פרטיים, ומוצגים רק סיכומים. עמודה אחת: שדות שנקראו נכון, גבוה עדיף.",
-        "en": "10 real Hebrew reports, kept private; only totals are shown. One column: fields read correctly, higher is better."
+        "he": "10 דוחות אמיתיים בעברית. הם נשמרים פרטיים, ומוצגים רק סיכומים. עמודה אחת: שדות שנקראו נכון, גבוה עדיף. אין כאן שירות ענן: המסמכים פרטיים ולא נשלחים לאף גורם.",
+        "en": "10 real Hebrew reports, kept private; only totals are shown. One column: fields read correctly, higher is better. No cloud service is listed: these documents are private and aren't sent to anyone."
       },
       "columns": [
         {
@@ -259,10 +264,33 @@
           }
         }
       ],
-      "modes": []
+      "modes": [],
+      "rank_column": "fields",
+      "higher_is_better": true
     }
   ],
   "cells": {
+    "ph1|heocr|all": {
+      "value": 1.2806495263870095,
+      "evaluations": 5,
+      "interval": [
+        0.7277002147152836,
+        1.9253722582033772
+      ],
+      "source": {
+        "path": "results-040/ph1/result.json",
+        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "pointers": {
+          "value": "/lanes/c3-ours-0.4.0/all_captures/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/c3-ours-0.4.0/all_captures/P/ci95/0",
+            "/lanes/c3-ours-0.4.0/all_captures/P/ci95/1"
+          ]
+        }
+      }
+    },
     "ph1|heocr|phone": {
       "value": 1.6519617045241224,
       "evaluations": 5,
@@ -301,6 +329,27 @@
           "interval": [
             "/lanes/c3-ours-0.4.0/scanner_apart/P/ci95/0",
             "/lanes/c3-ours-0.4.0/scanner_apart/P/ci95/1"
+          ]
+        }
+      }
+    },
+    "ph1|rivok_paddle|all": {
+      "value": 43.700135317997294,
+      "evaluations": 5,
+      "interval": [
+        33.87247807950966,
+        52.92320942156705
+      ],
+      "source": {
+        "path": "results-040/ph1/result.json",
+        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "pointers": {
+          "value": "/lanes/a2-rivok-paddle-native/all_captures/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/a2-rivok-paddle-native/all_captures/P/ci95/0",
+            "/lanes/a2-rivok-paddle-native/all_captures/P/ci95/1"
           ]
         }
       }
@@ -347,6 +396,27 @@
         }
       }
     },
+    "ph1|rivok_tesseract|all": {
+      "value": 6.5147496617050065,
+      "evaluations": 5,
+      "interval": [
+        3.809970307860603,
+        9.348795331026329
+      ],
+      "source": {
+        "path": "results-040/ph1/result.json",
+        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "pointers": {
+          "value": "/lanes/a1-rivok-tess-direct/all_captures/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/a1-rivok-tess-direct/all_captures/P/ci95/0",
+            "/lanes/a1-rivok-tess-direct/all_captures/P/ci95/1"
+          ]
+        }
+      }
+    },
     "ph1|rivok_tesseract|phone": {
       "value": 11.501157624679307,
       "evaluations": 5,
@@ -385,6 +455,27 @@
           "interval": [
             "/lanes/a1-rivok-tess-direct/scanner_apart/P/ci95/0",
             "/lanes/a1-rivok-tess-direct/scanner_apart/P/ci95/1"
+          ]
+        }
+      }
+    },
+    "ph1|stock_tesseract|all": {
+      "value": 8.993775372124492,
+      "evaluations": 5,
+      "interval": [
+        5.985210291172392,
+        12.23673328076013
+      ],
+      "source": {
+        "path": "results-040/ph1/result.json",
+        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "pointers": {
+          "value": "/lanes/stock-heb-direct/all_captures/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/stock-heb-direct/all_captures/P/ci95/0",
+            "/lanes/stock-heb-direct/all_captures/P/ci95/1"
           ]
         }
       }
