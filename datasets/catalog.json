@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-03",
   "datasets": [
     {
       "id": "HeOCR/htext-knesset-laws",
@@ -59,7 +59,7 @@
     },
     {
       "id": "HeOCR/htext-pby",
-      "revision": "e9743322cffe783f7bad4e65236256baf111b990",
+      "revision": "6f52dd96da031fd1e931d39a3261f5d266e615cb",
       "group": "text",
       "title": "htext · Project Ben-Yehuda",
       "description": {
@@ -70,18 +70,18 @@
       "access": "public",
       "dois": [
         {
-          "id": "10.5281/zenodo.24398596",
-          "label": "pby-v3.1"
+          "id": "10.5281/zenodo.24770770",
+          "label": "pby-v3.2"
         }
       ],
       "counts": {
         "documents": null,
         "pages": null,
         "images": null,
-        "lines": 13610209,
+        "lines": 13573140,
         "words": null,
         "characters": null,
-        "bytes": 1210960882
+        "bytes": 1207084753
       },
       "partial_pages": null
     },
@@ -585,7 +585,7 @@
     },
     {
       "id": "HeOCR/hebrew-print-line-pairs",
-      "revision": "c4376626813153a2b61ebbec8f60b3f14236a427",
+      "revision": "70ebb7114c3513e162559a674485cc0a0a0a12b5",
       "group": "real",
       "title": "Hebrew print line pairs",
       "description": {
@@ -604,42 +604,18 @@
           "label": "v1.1"
         },
         {
-          "id": "10.5281/zenodo.24574729",
-          "label": "v2-p1"
-        },
-        {
-          "id": "10.5281/zenodo.24575597",
-          "label": "v2-p2"
-        },
-        {
-          "id": "10.5281/zenodo.24580468",
-          "label": "v2-p3"
-        },
-        {
-          "id": "10.5281/zenodo.24600092",
-          "label": "v2-p4"
-        },
-        {
-          "id": "10.5281/zenodo.24615586",
-          "label": "v2-p6"
-        },
-        {
-          "id": "10.5281/zenodo.24631463",
-          "label": "v2-p6.1"
-        },
-        {
-          "id": "10.5281/zenodo.24695140",
-          "label": "v2-p7"
+          "id": "10.5281/zenodo.24770834",
+          "label": "v2-p7.1"
         }
       ],
       "counts": {
         "documents": null,
         "pages": null,
-        "images": 596225,
-        "lines": 596225,
+        "images": 579533,
+        "lines": 579533,
         "words": null,
         "characters": null,
-        "bytes": 14291782290
+        "bytes": 14064539347
       },
       "partial_pages": {
         "count": 326,
@@ -734,7 +710,7 @@
     },
     {
       "id": "HeOCR/htext-cc0",
-      "revision": "f74bcfcb2eca39194c3962ec5e82a0c45f11ed69",
+      "revision": "498403ba290b133317f1bd0b42ec806e4df32122",
       "group": "text",
       "title": "htext-cc0",
       "description": {
@@ -745,18 +721,18 @@
       "access": "public",
       "dois": [
         {
-          "id": "10.5281/zenodo.24583809",
-          "label": "v1"
+          "id": "10.5281/zenodo.24770908",
+          "label": "v1.1"
         }
       ],
       "counts": {
         "documents": null,
         "pages": null,
         "images": null,
-        "lines": 74347024,
+        "lines": 74309920,
         "words": null,
         "characters": null,
-        "bytes": 1254833169
+        "bytes": 1254053641
       },
       "partial_pages": null,
       "duplicates_sources": true
