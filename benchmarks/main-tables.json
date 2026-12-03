@@ -80,7 +80,8 @@
         },
         "fast": {
           "old": "tessdata-fast"
-        }
+        },
+        "gpt-6.1-terra": {}
       },
       "earlier": {
         "paddle": {
@@ -735,6 +736,68 @@
           "adjusted_interval": [
             "/lanes/google-vision/P/filtered/pooled/adjusted_ci95/0",
             "/lanes/google-vision/P/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|gpt-6.1-terra|O": {
+      "value": 3.455138102590496,
+      "evaluations": 2,
+      "interval": [
+        1.793912914691943,
+        5.87222203822078
+      ],
+      "adjusted_interval": [
+        1.674202820594712,
+        6.326464906632324
+      ],
+      "adjusted_of": 2,
+      "source": {
+        "path": "results-final/system/pmod.json",
+        "sha256": "a10709eeb93ae8512ef398b775ecd0a729be80050e391717a04e953b7d7b005b",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/O/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/O/filtered/pooled/ci95/0",
+            "/lanes/gpt-6.1-terra/O/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/O/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|gpt-6.1-terra|P": {
+      "value": 4.045644623998866,
+      "evaluations": 2,
+      "interval": [
+        2.3994841799843414,
+        6.7681423816619555
+      ],
+      "adjusted_interval": [
+        2.2389647980249436,
+        7.157677919638935
+      ],
+      "adjusted_of": 2,
+      "source": {
+        "path": "results-final/system/pmod.json",
+        "sha256": "a10709eeb93ae8512ef398b775ecd0a729be80050e391717a04e953b7d7b005b",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/P/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/P/filtered/pooled/ci95/0",
+            "/lanes/gpt-6.1-terra/P/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/P/filtered/pooled/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }

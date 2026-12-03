@@ -78,8 +78,9 @@ class FourTablesTest(unittest.TestCase):
             figure = {"ratio": 0.001, "ci95": [0.0005, 0.002]}
             combined["views"]["office"]["columns"][column]["gpt-6.1-terra"] = {"P": figure, "O": figure, "capped_captures": {"P": 0, "O": 0}}
         without = copy.deepcopy(combined)
-        for column in f.COLUMNS["office"]:
-            del without["views"]["office"]["columns"][column]["gpt-6.1-terra"]
+        for view in without["views"].values():
+            for systems in view["columns"].values():
+                systems.pop("gpt-6.1-terra", None)
         saved = self.pages
         try:
             self.pages = {lang: tables.page(lang, self.data, self.config, self.scores, without) for lang in ("he", "en")}
@@ -93,8 +94,8 @@ class FourTablesTest(unittest.TestCase):
                     self.assertIn(paid, label)
                     self.assertIn("reasoning effort: low", label)
                     self.assertEqual(cells.count("best-mark"), 3, (lang, measure))
-                    for docs in ("all", "official", "hard"):
-                        self.assertNotIn("OpenAI", self.view(docs, measure, lang), docs)
+                    for docs in ("all", "hard"):
+                        self.assertNotIn("OpenAI gpt-6.1-terra", self.view(docs, measure, lang), docs)
         finally:
             self.pages = saved
 
@@ -188,7 +189,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_the_two_measures_disagree_in_the_notes_of_the_choice_and_the_family_rows_match_scorers(self):
         notes = re.search(r'<details class="benchmark-notes.*?</details>', self.section("modern"), re.S).group(0)
-        for docs, said in (("all", False), ("office", False), ("official", True), ("hard", True)):     # by the combined file's leaders
+        for docs, said in (("all", False), ("office", False), ("official", False), ("hard", True)):     # by the combined file's leaders
             self.assertEqual(f'<p class="note docs-note" data-docs="{docs}">{m.TEXT["en"]["disagree"]}</p>' in notes, said, docs)
         css = (Path(tables.ROOT) / "site.css").read_text(encoding="utf-8")
         self.assertIn('#modern:has(#docs-all:checked) .docs-note[data-docs="all"] { display: block; }', css)
@@ -215,7 +216,12 @@ class FourTablesTest(unittest.TestCase):
                 for kind in ("c", "o"):
                     self.assertEqual([n.startswith("OpenAI gpt-6.1-terra") for n in marked(self.view("office", measure), column, kind)],
                                      [True], (measure, column, kind))
-        self.assertTrue(marked(self.view("official", "P"), 0, "c")[0].startswith("Claude Haiku"))
+        for measure in f.MEASURES:                          # official publications: the OpenAI reader leads them as a whole, flagged
+            self.assertEqual([n.startswith("OpenAI gpt-6.1-terra") for n in marked(self.view("official", measure), 0, "c")], [True])
+            row = next(r for r in self.rows(self.view("official", measure)) if r[1].startswith("OpenAI gpt-6.1-terra"))
+            self.assertIn("OpenAI models had a part in completing", row[2])
+            self.assertIn('class="star"', row[2])
+        self.assertNotIn("OpenAI models had a part in completing", self.view("office", "P"))
         self.assertTrue(marked(self.section("reports"), 0, "c")[0].startswith("heocr"))                 # higher is better there
         for column in (0, 1):                                                  # the pointed column too: closed and opened
             self.assertTrue(marked(self.section("literature"), column, "c"), column)
