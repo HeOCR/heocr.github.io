@@ -130,6 +130,66 @@
         }
       },
       "family": "tesseract"
+    },
+    {
+      "id": "rivok_tesseract_lite",
+      "name": {
+        "he": "{{Rivok Tesseract Lite}}, ברירות מחדל",
+        "en": "{{Rivok Tesseract Lite}}, defaults"
+      },
+      "parts": {
+        "detector": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        },
+        "updown": {
+          "he": "אין",
+          "en": "none"
+        },
+        "recognizer": {
+          "he": "{{Rivok Lite}}, מורץ על ידי {{Tesseract}} רגיל",
+          "en": "Rivok Lite, run by plain Tesseract"
+        },
+        "order": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        },
+        "tables": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        }
+      },
+      "family": "rivok"
+    },
+    {
+      "id": "tesseract_fast",
+      "name": {
+        "he": "{{Tesseract}} רגיל ({{tessdata_fast}}), ברירות מחדל",
+        "en": "Stock {{Tesseract}} ({{tessdata_fast}}), defaults"
+      },
+      "parts": {
+        "detector": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        },
+        "updown": {
+          "he": "אין",
+          "en": "none"
+        },
+        "recognizer": {
+          "he": "{{tessdata_fast heb}}",
+          "en": "tessdata_fast heb"
+        },
+        "order": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        },
+        "tables": {
+          "he": "כברירת המחדל של {{Tesseract}} רגיל",
+          "en": "as plain Tesseract does by default"
+        }
+      },
+      "family": "tesseract"
     }
   ],
   "recognizers": [
@@ -1331,6 +1391,37 @@
         }
       }
     },
+    "ucw|rivok_tesseract_lite|fields": {
+      "value": 71.68059424326833,
+      "evaluations": 4,
+      "interval": [
+        68.07965299684543,
+        75.16813925886852
+      ],
+      "adjusted_interval": [
+        67.34065345474022,
+        76.14795068310563
+      ],
+      "adjusted_of": 4,
+      "source": {
+        "path": "results-paid/adjusted/ucw/ucw-control-lite.json",
+        "sha256": "7d404be376db5a62c3b4c10bd72bbd8e36c090c18c6ed92faa3b3aa338e81296",
+        "pointers": {
+          "value": "/lanes/a/field_recall_pct",
+          "scale": 1,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/a/ci95/0",
+            "/lanes/a/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/a/adjusted_ci95/0",
+            "/lanes/a/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
     "ucw|rivok_tesseract|fields": {
       "value": 71.7867091126144,
       "evaluations": 4,
@@ -1388,6 +1479,37 @@
           "adjusted_interval": [
             "/lanes/b/adjusted_ci95/0",
             "/lanes/b/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ucw|tesseract_fast|fields": {
+      "value": 68.33797585886722,
+      "evaluations": 4,
+      "interval": [
+        64.88482976294407,
+        71.43235196824347
+      ],
+      "adjusted_interval": [
+        64.1167192429022,
+        72.1251629726206
+      ],
+      "adjusted_of": 4,
+      "source": {
+        "path": "results-paid/adjusted/ucw/ucw-control-fast.json",
+        "sha256": "363f9f7bb47688e8c45d91642606210eacbd619db98d7da14ce6d4cf4179eff9",
+        "pointers": {
+          "value": "/lanes/a/field_recall_pct",
+          "scale": 1,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/a/ci95/0",
+            "/lanes/a/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/a/adjusted_ci95/0",
+            "/lanes/a/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }

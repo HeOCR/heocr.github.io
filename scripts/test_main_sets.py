@@ -72,6 +72,7 @@ class PageTest(unittest.TestCase):
     def test_the_closed_table_is_our_row_and_the_best_of_each_family(self):
         expected = {
             "ph1": ["heocr 0.4.0, defaults", "Rivok Tesseract, defaults", "Stock Tesseract (tessdata_best), defaults"],
+            "ucw": ["heocr 0.4.0, defaults", "Rivok Tesseract, defaults", "Stock Tesseract (tessdata_best), defaults"],
             "p-mod-open": ["Claude Haiku", "Gemini", "Rivok Full", "heocr 0.4.0", "Tesseract (Tessdata Fast)", "Google Cloud Vision"],
             "p-hist-open": ["HeOCR P-hist", "Rivok Full", "Google Document AI", "Tesseract (Tessdata Best)"],
             "pby-h-open": ["HeOCR literature", "Rivok Lite", "Tesseract (Tessdata Best)", "Google Cloud Vision"],
@@ -143,6 +144,13 @@ class PageTest(unittest.TestCase):
     def test_gemini_is_flagged_once_in_view(self):
         gemini = re.search(r"<th scope=\"row\"><bdi dir=\"ltr\">Gemini.*?</th>", self.section("p-mod-open"), re.S).group(0)
         self.assertEqual(re.sub(r"<details.*?</details>", "", gemini, flags=re.S).count("flagged diagnostic"), 1)
+
+    def test_a_system_has_a_row_only_on_the_sets_it_ran_on(self):
+        for set_id, count in (("ph1", 4), ("psv1", 4), ("ucw", 6)):
+            self.assertEqual(len(re.findall(r"<tr(?: class=\"[^\"]*\")?><th scope=\"row\">", self.section(set_id))), count, set_id)
+        for name in ("Rivok Tesseract Lite", "tessdata_fast"):
+            self.assertIn(name, self.section("ucw"))
+            self.assertNotIn(name, self.section("ph1"))
 
     def test_our_row_on_a_model_set_is_named_model_alone(self):
         for set_id in (k for k, v in self.config["sets"].items() if not v.get("lanes")):

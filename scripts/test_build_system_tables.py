@@ -36,12 +36,12 @@ class SystemTablesTest(unittest.TestCase):
             self.assertEqual(re.findall(r"\d+(?:\.\d+)?%", html), [])                      # no percentage anywhere
             self.assertNotIn("benchmark-best", html)                                       # nothing is marked best
 
-    def test_structure_four_systems_the_sets_own_columns_no_mode_row_and_no_empty_reading_models_table(self):
+    def test_structure_every_system_the_sets_own_columns_no_mode_row_and_no_empty_reading_models_table(self):
         html = page("en", self.data)
         self.assertEqual([x["code"] for x in self.data["benchmarks"]], ["PH1", "PS-v1", "UC-W"])
         for bench in self.data["benchmarks"]:
             main = re.search(rf'<div id="{bench["id"]}-systems".*?</table>', html, re.S).group(0)
-            self.assertEqual(main.count("<tr"), 1 + 4)                                     # head + heocr, two Rivok, stock
+            self.assertEqual(main.count("<tr"), 1 + len(self.data["systems"]))               # empty state: head and every system
             self.assertEqual(len(re.findall(r'<th scope="col">', main)), 1 + len(bench["columns"]))
             self.assertEqual(f'id="{bench["id"]}-modes"' in html, bool(bench["modes"]))
         self.assertEqual([len(x["columns"]) for x in self.data["benchmarks"]], [3, 5, 1])   # all+phone+scanner, five conditions, one measure
@@ -100,7 +100,7 @@ class SystemTablesTest(unittest.TestCase):
         self.assertNotIn("153", en)                                          # the headline pools the 144 first captures only (eval)
         import html as htmllib
         text = htmllib.unescape(re.sub(r"<[^>]+>", " ", en))
-        self.assertEqual(len(re.findall(r"Which way up: none", text)), 3 * 2)                # Rivok Tesseract and stock, in each of 3 tables
+        self.assertEqual(len(re.findall(r"Which way up: none", text)), 3 * 4)                # two Rivok Tesseract and two stock, in each table
         self.assertEqual(len(re.findall(r"Ran natively on\s+arm64", text)), 3)             # Rivok Paddle, in each of 3 tables
 
     def test_one_language_per_page_and_both_pages_render(self):
