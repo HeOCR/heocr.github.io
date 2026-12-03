@@ -38,6 +38,7 @@ TEXT = {
         "col_P": "CER", "col_O": "CER, order and spacing ignored",
         "o_note": "The second figure first puts the reference lines in the order the reader read them, and ignores spaces: line order and word spacing don't count in it.",
         "disagree": "The two measures disagree about which reader leads on this set.",
+        "scored_by": "Scored and checked by Claude sessions; one of the compared readers is a Claude model.",
         "chosen": "Shown when closed: best of its family",
         "choice_note": "Each family's row is chosen by its result on this same set, which favours the other readers against our row.",
         "partial": "Partial: on {n} pages; never chosen as its family's row",
@@ -52,6 +53,7 @@ TEXT = {
         "col_P": "CER", "col_O": "CER בלי תלות בסדר וברווחים",
         "o_note": "בנתון השני שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים עליו.",
         "disagree": "שני המדדים חלוקים בשאלה איזה מנוע מוביל על קבוצה זו.",
+        "scored_by": "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude.",
         "chosen": "מוצגת בתצוגה הסגורה: הטובה ביותר במשפחה",
         "choice_note": "השורה של כל משפחה נבחרה לפי התוצאה שלה על אותה קבוצה עצמה, וזה מטיב עם המנועים האחרים לעומת השורה שלנו.",
         "partial": "חלקי: על {n} עמודים; לא נבחר לייצג את המשפחה",
@@ -425,7 +427,7 @@ def model_section(lang, config, scores, set_id):
     disagree = ""
     if set_config.get("lanes") and measures_disagree(config, set_id, set_config):
         disagree = f'<p class="note set-statement">{e(t["disagree"])}</p>'
-    notes = set_notes(lang, loader, scores, extra=[t["o_note"]] if set_config.get("lanes") else [])
+    notes = set_notes(lang, loader, scores, extra=[t["o_note"], t["scored_by"]] if set_config.get("lanes") else [])
     # with intervals on the rows, the per-model page's "no per-reader interval" sentence no longer holds: keep its first sentence
     claim = "first" if loader == "pbyh" or set_config.get("lanes") else "full"
     return (f'<section id="{set_id}" class="wrap domain"><h2>{e(title)} <small class="set-code">{e(set_config["code"])}</small></h2>'

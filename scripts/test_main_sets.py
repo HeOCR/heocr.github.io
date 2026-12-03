@@ -182,6 +182,13 @@ class PageTest(unittest.TestCase):
         self.assertNotIn("ahead of", self.section("p-mod-open"))
         self.assertNotIn("beats", self.section("p-mod-open"))
 
+    def test_who_scored_p_mod_is_said_in_the_notes_box_not_in_view(self):
+        for lang in ("he", "en"):
+            section = self.section("p-mod-open", lang)
+            notes = re.search(r'<details class="benchmark-notes.*?</details>', section, re.S).group(0)
+            self.assertIn(m.TEXT[lang]["scored_by"], notes.replace("&#x27;", "'"))
+            self.assertEqual(section.count(m.TEXT[lang]["scored_by"]), 1)
+
     def test_every_p_mod_lane_figure_has_its_file(self):
         for key, cell in self.config["cells"].items():
             self.assertEqual(len(cell["source"]["sha256"]), 64, key)
