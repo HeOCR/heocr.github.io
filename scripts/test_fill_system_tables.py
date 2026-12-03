@@ -17,6 +17,8 @@ class FillTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         self.data = tables.load()
+        self.data["cells"] = {}                      # start from the empty state, whatever figures the live file holds
+        self.data["status"] = "placeholder"
         self.data_path = self.root / "system-tables.json"
         self.data_path.write_text(json.dumps(self.data, ensure_ascii=False), encoding="utf-8")
         # invented result files: a fraction, an evaluation count and an interval
@@ -102,6 +104,16 @@ class FillTest(unittest.TestCase):
         self.write_sources()
         with self.assertRaises(SystemExit):
             self.run_fill()
+
+
+    def test_shown_path_is_what_the_data_file_records_and_the_local_path_is_not_published(self):
+        self.sources["files"]["r"]["shown_path"] = "results-040/r.json"
+        self.write_sources()
+        self.run_fill()
+        cell = json.loads(self.data_path.read_text(encoding="utf-8"))["cells"]["ph1|heocr|phone"]
+        self.assertEqual(cell["source"]["path"], "results-040/r.json")
+        self.assertNotIn(str(self.root), self.data_path.read_text(encoding="utf-8"))
+        self.run_fill("--check")                                                       # the check still reads the real file
 
 
 if __name__ == "__main__":

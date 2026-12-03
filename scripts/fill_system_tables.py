@@ -6,10 +6,11 @@ a cell differs from what its file says, if a file's hash changed, or if a value 
 
 SOURCES.json (kept in the repository, no figures in it):
   {"schema": "heocr.system_tables.sources.v1",
-   "files": {"<name>": {"path": "/absolute/path/to/scorer/result.json", "sha256": "<hex>"}},
+   "files": {"<name>": {"path": "/absolute/path/to/scorer/result.json", "sha256": "<hex>",
+                       "shown_path": "results-040/ph1/result.json"}},
    "cells": {"<benchmark>|<system>|<column>": {"file": "<name>", "value": "/json/pointer", "scale": 100,
                                                "evaluations": "/json/pointer", "interval": ["/lo/pointer", "/hi/pointer"]}}}
-`scale` multiplies the value and the interval ends (use 100 for a fraction shown as a percentage; default 1). `evaluations` and
+`shown_path` (optional) is the path written into the data file instead of the local one, so no local folder name is published. `scale` multiplies the value and the interval ends (use 100 for a fraction shown as a percentage; default 1). `evaluations` and
 `interval` are optional.
 
   python3 scripts/fill_system_tables.py SOURCES.json            # fill, then run the page builder
@@ -83,7 +84,7 @@ def build_cells(sources: dict) -> dict:
         if "interval" in spec:
             cell["interval"] = [number(pointer(document, p, key), key) * scale for p in spec["interval"]]
             pointers["interval"] = spec["interval"]
-        cell["source"] = {"path": file_spec["path"], "sha256": file_spec["sha256"], "pointers": pointers}
+        cell["source"] = {"path": file_spec.get("shown_path", file_spec["path"]), "sha256": file_spec["sha256"], "pointers": pointers}
         cells[key] = cell
     return cells
 

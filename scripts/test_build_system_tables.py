@@ -11,7 +11,16 @@ import build_system_tables as b  # noqa: E402
 
 class SystemTablesTest(unittest.TestCase):
     def setUp(self):
-        self.data = b.load()
+        self.live = b.load()
+        self.data = json.loads(json.dumps(self.live))
+        self.data["cells"] = {}                      # the structure tests run on the empty state, whatever figures the live file holds
+        self.data["status"] = "placeholder"
+
+    def test_every_live_figure_has_a_source_with_a_portable_path(self):
+        for key, cell in self.live["cells"].items():
+            if cell.get("value") is not None:
+                self.assertTrue(cell.get("source", {}).get("sha256"), key)
+                self.assertFalse(cell["source"]["path"].startswith("/"), key)             # no local folder name in the published file
 
     def test_every_figure_is_a_placeholder_and_no_number_is_in_a_cell(self):
         for lang in ("he", "en"):

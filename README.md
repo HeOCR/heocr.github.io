@@ -122,7 +122,7 @@ snapshot. Future snapshots are proposed through the submission repository.
 
 Everything that may change is in `benchmarks/system-tables.json` (systems and their parts, benchmarks, capture types, mode rows, recognizers, cells); the wording is in `scripts/build_system_tables.py`. The line "preview, nothing measured yet" shows while `status` is not `measured`, and goes away on its own when every cell is filled.
 
-Figures are never typed by hand. `scripts/fill_system_tables.py` reads scorer's result files by path, takes each value by JSON pointer, and writes it into the cell together with its source (path, SHA-256, pointers). The page builder refuses a value without a source, and `--check` re-reads the files and fails if any cell differs from its file, a file changed, or a value has no source.
+Figures are never typed by hand. `scripts/fill_system_tables.py` reads scorer's result files by path, takes each value by JSON pointer, and writes it into the cell together with its source (path, SHA-256, pointers). The page builder refuses a value without a source, and `--check` re-reads the files and fails if any cell differs from its file, a file changed, or a value has no source. A file may name a `shown_path` in the sources file; that, not the local path, is what the data file records.
 
 ```
 python3 scripts/fill_system_tables.py SOURCES.json            # fill the cells from the result files
