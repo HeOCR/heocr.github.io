@@ -741,3 +741,13 @@ th .benchmark-primary { display: inline; margin-inline-start: 3px; font-size: 0.
 
 /* A score on a different page set than its column: scope shown inline on the score's line. */
 td .cell-scope { display: inline; margin-inline-start: 4px; color: var(--muted); font-size: 0.72rem; white-space: nowrap; }
+
+/* System-tables preview: the grey ⓘ also works beside a row name (th), and its parts list is compact. */
+th details.cell-more { display: inline; }
+th details.cell-more > summary { display: inline; list-style: none; cursor: pointer; color: var(--muted); font-size: 0.72rem; margin-inline-start: 4px; vertical-align: super; line-height: 0; }
+th details.cell-more > summary::-webkit-details-marker { display: none; }
+th details.cell-more > summary::before { content: "\24D8"; }
+th details.cell-more[open] > summary { color: var(--text); }
+th details.cell-more > .benchmark-fraction { display: block; font-weight: 400; }
+ul.system-parts { margin: 4px 0 0; padding-inline-start: 1.1em; }
+h2 small.set-code, h3 small.set-code { font-size: 0.62em; font-weight: 400; color: var(--muted); margin-inline-start: 0.4em; font-family: var(--mono, monospace); }

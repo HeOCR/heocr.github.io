@@ -67,7 +67,7 @@ T = {
         "modern_model_note": "Modern unpointed print",
         "historical_model_note": "Historical unpointed print",
         "carriers": {"scanner": "Scanner", "phone": "Phone", "issuer-render": "Digital render", "archive": "Archive", "issuer-scan": "Publisher scan"},
-        "method": "Read the benchmark methodology", "preview": "Layout preview. Release figures are pending.",
+        "method": "Read the benchmark methodology", "systems_back": "Main benchmarks: heocr as a system", "preview": "Layout preview. Release figures are pending.",
         "open_result": "P-mod-open v0 results", "dataset": "Download the benchmark dataset", "doi": "Cite the dataset (Zenodo DOI)", "closed_missing": "No figure published here",
         "scope_pending": "The public dataset scope is pending source-rights review. The figures use the registered scope.",
         "published": "The public dataset includes {public} of the {registered} scored pages. The figures use the registered scope.",
@@ -176,7 +176,7 @@ T = {
         "modern_model_note": "לדפוס מודרני ללא ניקוד",
         "historical_model_note": "לדפוס היסטורי ללא ניקוד",
         "carriers": {"scanner": "סורק", "phone": "טלפון", "issuer-render": "תמונה דיגיטלית", "archive": "ארכיון", "issuer-scan": "סריקה של הגוף המפרסם"},
-        "method": "לשיטת בניית המבחנים", "preview": "תצוגה מקדימה של המבנה. נתוני ההערכה יתווספו לקראת הפרסום.",
+        "method": "לשיטת בניית המבחנים", "systems_back": "מדדי הביצועים הראשיים: heocr כמערכת", "preview": "תצוגה מקדימה של המבנה. נתוני ההערכה יתווספו לקראת הפרסום.",
         "open_result": "תוצאות P-mod-open v0", "dataset": "להורדת מערך המבחן", "doi": "ציטוט מערך הנתונים (Zenodo DOI)", "closed_missing": "אין כאן תוצאה שפורסמה",
         "scope_pending": "היקף מערך הנתונים הציבורי ייקבע לאחר בדיקת זכויות המקור. התוצאות מחושבות לפי הקבוצה הרשומה.",
         "published": "מערך הנתונים הציבורי כולל {public} מתוך {registered} העמודים שהוערכו. התוצאות מחושבות לפי הקבוצה הרשומה.",
@@ -1199,9 +1199,9 @@ def page(lang, data, public_pages=None, *, historical=None, api_rows=(), pbyh=No
     preview_note = f'<p class="note">{e(t["preview"])}</p>' if data is None else ""
     badges = "".join(f"<li>{e(category)}</li>" for category in t["in_progress"])
     return "".join([
-        shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
+        shell.head(lang, e(t["title"]), e(t["lede"]), "bench_models"), shell.header(lang, "bench_models"),
         '<main id="main" class="bench benchmark-page">\n',
-        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p><p>{e(t["reading"])} {link("methodology.html", t["method"])}</p>{preview_note}'
+        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p><p>{e(t["reading"])} {link("methodology.html", t["method"])}</p><p>{link("benchmarks.html", t["systems_back"])}</p>{preview_note}'
                         + reader_access.compact_legend(lang)),
         shell.toc(lang, toc),
         summary_table(t, summary_sets(data, historical, pbyh, pointed, row_notes)),
@@ -1229,7 +1229,7 @@ def write_pages(output_dir, data, public_pages, *, check, historical=None, api_r
                          pointed=pointed, pbyh_v0=pbyh_v0, unified=unified, row_notes=row_notes)
         if strict:
             reader_access.check_classified(benchmark)
-        for key, output in (("bench", benchmark), ("methodology", build_methodology.page(lang))):
+        for key, output in (("bench_models", benchmark), ("methodology", build_methodology.page(lang))):
             relative = shell.site_path(lang, key)
             path = output_dir / relative
             if check:

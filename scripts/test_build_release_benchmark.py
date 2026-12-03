@@ -657,9 +657,9 @@ class ReleaseBuilderTest(unittest.TestCase):
                 target = (root / path).parent / url
                 self.assertTrue(target.is_file() or (target / "index.html").is_file(), (path, url))
         # The live pages link to it, and no navigation does.
-        for live in ("benchmarks.html", "en/benchmarks.html"):
+        for live in ("benchmarks-models.html", "en/benchmarks-models.html"):
             markup = (root / live).read_text(encoding="utf-8")
-            if live == "benchmarks.html":  # the Hebrew page drops the pointer (owner review)
+            if live == "benchmarks-models.html":  # the Hebrew page drops the pointer (owner review)
                 self.assertNotIn(f'href="{builder.ARCHIVE_PAGE}"', markup)
             else:
                 self.assertIn(f'href="{builder.ARCHIVE_PAGE}"', markup)

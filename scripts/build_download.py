@@ -19,13 +19,13 @@ QUICK_START_VERSION = "v1.1"
 # (title, version, anchor, description key, hub, Zenodo DOI, held-out result link, result label key)
 MODEL_RELEASES = (
     ("HeOCR modern MEASURED", "v1.0", "modern-v10", "modern", MODERN_HUB, "10.5281/zenodo.24615080",
-     "benchmarks.html#p-mod-open", "pmod_benchmark"),
+     "benchmarks-models.html#p-mod-open", "pmod_benchmark"),
     ("HeOCR literature MEASURED", "v1.0", "literature-v10", "literature", LITERATURE_HUB, "10.5281/zenodo.24620176",
-     "benchmarks.html#pby-h-open", "pbyh_benchmark"),
+     "benchmarks-models.html#pby-h-open", "pbyh_benchmark"),
     ("HeOCR pointed MEASURED", "v1.0", "pointed-v10", "pointed", POINTED_HUB, "10.5281/zenodo.24620184",
-     "benchmarks.html#pby-h-pointed", "pointed_benchmark"),
+     "benchmarks-models.html#pby-h-pointed", "pointed_benchmark"),
     ("HeOCR P-hist MEASURED", QUICK_START_VERSION, "phist-v11", "measured_latest", MODEL_HUB, "10.5281/zenodo.24581274",
-     "benchmarks.html#p-hist-open-scores-filtered-pooled", "model_benchmark"),
+     "benchmarks-models.html#p-hist-open-scores-filtered-pooled", "model_benchmark"),
     ("HeOCR P-hist MEASURED", "v1.0", "phist-v10", "measured_previous", MODEL_HUB, "10.5281/zenodo.24578440",
      f"{MODEL_HUB}/blob/v1.0/README.md#held-out-evaluation-old-printed-hebrew-unpointed", "model_benchmark"),
     ("HeOCR P-hist FULL", "v1.1-full", "phist-full-v11", "full_v11", FULL_MODEL_HUB, "10.5281/zenodo.24586339",

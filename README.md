@@ -115,3 +115,21 @@ python3 scripts/build_leaderboard.py --check
 
 The site, Hugging Face Space, and results dataset share the same results
 snapshot. Future snapshots are proposed through the submission repository.
+
+## Benchmarks page: heocr as a system
+
+`benchmarks.html` and `en/benchmarks.html` lead with the modern-print benchmarks measured on heocr as a system: per benchmark a main table (heocr 0.4.0 on its defaults, Rivok Tesseract, Rivok Paddle and stock Tesseract, each on its own defaults; one column per capture type; each row's parts and each cell's number of evaluations and interval behind the small grey icon), a row for a dedicated mode only where one is named, and, once it has figures, one collapsed table for the recognizers alone (left out of the first version, so there is no empty table). The older per-model tables are on `benchmarks-models.html` and `en/benchmarks-models.html` (built by `build_release_benchmark.py`, linked from the new page); a small script on the new page sends every old `benchmarks.html#anchor` to the same anchor on the models page, so old addresses keep working.
+
+Everything that may change is in `benchmarks/system-tables.json` (systems and their parts, benchmarks, capture types, mode rows, recognizers, cells); the wording is in `scripts/build_system_tables.py`. The line "preview, nothing measured yet" shows while `status` is not `measured`, and goes away on its own when every cell is filled.
+
+Figures are never typed by hand. `scripts/fill_system_tables.py` reads scorer's result files by path, takes each value by JSON pointer, and writes it into the cell together with its source (path, SHA-256, pointers). The page builder refuses a value without a source, and `--check` re-reads the files and fails if any cell differs from its file, a file changed, or a value has no source. A file may name a `shown_path` in the sources file; that, not the local path, is what the data file records.
+
+```
+python3 scripts/fill_system_tables.py SOURCES.json            # fill the cells from the result files
+python3 scripts/build_system_tables.py                        # writes the two pages
+python3 scripts/fill_system_tables.py SOURCES.json --check
+python3 scripts/build_system_tables.py --check
+python3 -m unittest scripts/test_build_system_tables.py scripts/test_fill_system_tables.py
+```
+
+`SOURCES.json` (kept in the repository, no figures in it) maps names to `{"path", "sha256"}` files and each cell key `"<benchmark>|<system>|<column>"` to `{"file", "value": "/json/pointer", "scale": 100, "evaluations": "/pointer", "interval": ["/lo", "/hi"]}`; see the docstring of `fill_system_tables.py`.
