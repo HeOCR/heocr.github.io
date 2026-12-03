@@ -166,6 +166,20 @@ class PageTest(unittest.TestCase):
         for word in ("ahead of", "beats", "slightly"):
             self.assertNotIn(word, section)
 
+    def test_ph1_says_the_two_measures_disagree_and_that_a_claude_model_is_compared(self):
+        for lang in ("he", "en"):
+            ph1 = self.section("ph1", lang).replace("&#x27;", "'")
+            for key in ("disagree", "o_note_last", "scored_by"):
+                self.assertEqual(ph1.count(m.TEXT[lang][key]), 1, (lang, key))
+            for set_id in ("psv1", "ucw"):                       # same leader or one measure, and no Claude row
+                for key in ("disagree", "scored_by"):
+                    self.assertNotIn(m.TEXT[lang][key], self.section(set_id, lang), (set_id, key))
+        data = copy.deepcopy(self.data)
+        data["cells"]["ph1|heocr|all_o"]["value"] = 0.1                          # same leader on both: the line goes away
+        html = tables.page("en", data, self.config, self.scores)
+        ph1 = re.search(r'<section id="ph1" .*?</section>', html, re.S).group(0)
+        self.assertNotIn(m.TEXT["en"]["disagree"], ph1)
+
     def test_a_note_without_its_count_or_with_another_count_fails_the_build(self):
         for change in (lambda c: c.pop("ph1|gemini_flash|n:blocked"), lambda c: c["ph1|claude_haiku|n:capped"].update(value=2)):
             data = copy.deepcopy(self.data)

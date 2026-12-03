@@ -360,10 +360,21 @@
             "he": "סורק",
             "en": "Scanner"
           }
+        },
+        {
+          "id": "all_o",
+          "label": {
+            "en": "All, order and spacing ignored",
+            "he": "הכול, בלי תלות בסדר וברווחים"
+          }
         }
       ],
       "modes": [],
-      "rank_column": "all"
+      "rank_column": "all",
+      "measures": [
+        "all",
+        "all_o"
+      ]
     },
     {
       "id": "psv1",
@@ -468,6 +479,37 @@
           "adjusted_interval": [
             "/lanes/claude-haiku-5-5/all_captures/P/adjusted_ci95/0",
             "/lanes/claude-haiku-5-5/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|claude_haiku|all_o": {
+      "value": 41.94977650937618,
+      "evaluations": 5,
+      "interval": [
+        6.835235744140005,
+        117.7380341567104
+      ],
+      "adjusted_interval": [
+        4.646503458118344,
+        160.19434888233087
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/all_captures/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/all_captures/O/ci95/0",
+            "/lanes/claude-haiku-5-5/all_captures/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/claude-haiku-5-5/all_captures/O/adjusted_ci95/0",
+            "/lanes/claude-haiku-5-5/all_captures/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
@@ -614,6 +656,37 @@
         }
       }
     },
+    "ph1|gemini_flash|all_o": {
+      "value": 12.79956214081864,
+      "evaluations": 5,
+      "interval": [
+        5.015520739129372,
+        22.410913140311802
+      ],
+      "adjusted_interval": [
+        3.7660942911271733,
+        25.618553795863157
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/all_captures/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/all_captures/O/ci95/0",
+            "/lanes/gemini-3-8-flash/all_captures/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gemini-3-8-flash/all_captures/O/adjusted_ci95/0",
+            "/lanes/gemini-3-8-flash/all_captures/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
     "ph1|gemini_flash|n:blocked": {
       "value": 4,
       "source": {
@@ -724,6 +797,37 @@
           "adjusted_interval": [
             "/lanes/google-docai/all_captures/P/adjusted_ci95/0",
             "/lanes/google-docai/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|google_docai|all_o": {
+      "value": 1.1415614371163845,
+      "evaluations": 5,
+      "interval": [
+        0.6431497770815761,
+        1.6883923029174426
+      ],
+      "adjusted_interval": [
+        0.527520502053995,
+        1.8732466207600103
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/google-docai/all_captures/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-docai/all_captures/O/ci95/0",
+            "/lanes/google-docai/all_captures/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-docai/all_captures/O/adjusted_ci95/0",
+            "/lanes/google-docai/all_captures/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
@@ -846,6 +950,37 @@
         }
       }
     },
+    "ph1|google_vision|all_o": {
+      "value": 0.9513011975969871,
+      "evaluations": 5,
+      "interval": [
+        0.4159820566987455,
+        1.6383778340006385
+      ],
+      "adjusted_interval": [
+        0.3388932277139351,
+        1.869746628771845
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/google-vision/all_captures/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-vision/all_captures/O/ci95/0",
+            "/lanes/google-vision/all_captures/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-vision/all_captures/O/adjusted_ci95/0",
+            "/lanes/google-vision/all_captures/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
     "ph1|google_vision|phone": {
       "value": 19.09142106251173,
       "evaluations": 5,
@@ -934,6 +1069,37 @@
           "adjusted_interval": [
             "/lanes/c3-ours-0.4.0/all_captures/P/adjusted_ci95/0",
             "/lanes/c3-ours-0.4.0/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|heocr|all_o": {
+      "value": 1.4517116905795118,
+      "evaluations": 5,
+      "interval": [
+        0.8207273897650467,
+        2.198850308045266
+      ],
+      "adjusted_interval": [
+        0.6937346688470973,
+        2.483088795731707
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/c3-ours-0.4.0/all_captures/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/c3-ours-0.4.0/all_captures/O/ci95/0",
+            "/lanes/c3-ours-0.4.0/all_captures/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/c3-ours-0.4.0/all_captures/O/adjusted_ci95/0",
+            "/lanes/c3-ours-0.4.0/all_captures/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
@@ -1032,6 +1198,37 @@
         }
       }
     },
+    "ph1|rivok_paddle|all_o": {
+      "value": 23.18829247950793,
+      "evaluations": 5,
+      "interval": [
+        17.44730070439009,
+        29.56358039609754
+      ],
+      "adjusted_interval": [
+        16.113673218249357,
+        31.258662970465934
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/a2-rivok-paddle-native/all_captures/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/a2-rivok-paddle-native/all_captures/O/ci95/0",
+            "/lanes/a2-rivok-paddle-native/all_captures/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/a2-rivok-paddle-native/all_captures/O/adjusted_ci95/0",
+            "/lanes/a2-rivok-paddle-native/all_captures/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
     "ph1|rivok_paddle|phone": {
       "value": 42.888430010637634,
       "evaluations": 5,
@@ -1120,6 +1317,37 @@
           "adjusted_interval": [
             "/lanes/rivok-lite/all_captures/P/adjusted_ci95/0",
             "/lanes/rivok-lite/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|rivok_tesseract_lite|all_o": {
+      "value": 7.861917979592635,
+      "evaluations": 5,
+      "interval": [
+        5.209350330553153,
+        10.874374691749454
+      ],
+      "adjusted_interval": [
+        4.371906669809097,
+        12.162124349431977
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/rivok-lite/all_captures/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/rivok-lite/all_captures/O/ci95/0",
+            "/lanes/rivok-lite/all_captures/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/rivok-lite/all_captures/O/adjusted_ci95/0",
+            "/lanes/rivok-lite/all_captures/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
@@ -1218,6 +1446,37 @@
         }
       }
     },
+    "ph1|rivok_tesseract|all_o": {
+      "value": 6.0401110285781305,
+      "evaluations": 5,
+      "interval": [
+        3.616360915590534,
+        8.885511129431162
+      ],
+      "adjusted_interval": [
+        3.0277436527436525,
+        10.012907984510418
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/a1-rivok-tess-direct/all_captures/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/a1-rivok-tess-direct/all_captures/O/ci95/0",
+            "/lanes/a1-rivok-tess-direct/all_captures/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/a1-rivok-tess-direct/all_captures/O/adjusted_ci95/0",
+            "/lanes/a1-rivok-tess-direct/all_captures/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
     "ph1|rivok_tesseract|phone": {
       "value": 11.501157624679307,
       "evaluations": 5,
@@ -1311,6 +1570,37 @@
         }
       }
     },
+    "ph1|stock_tesseract|all_o": {
+      "value": 8.871861031836012,
+      "evaluations": 5,
+      "interval": [
+        5.836824540225804,
+        12.355248303713791
+      ],
+      "adjusted_interval": [
+        5.169180276627334,
+        13.839635579937305
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/stock-heb-direct/all_captures/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/stock-heb-direct/all_captures/O/ci95/0",
+            "/lanes/stock-heb-direct/all_captures/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/stock-heb-direct/all_captures/O/adjusted_ci95/0",
+            "/lanes/stock-heb-direct/all_captures/O/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
     "ph1|stock_tesseract|phone": {
       "value": 13.968671130300564,
       "evaluations": 5,
@@ -1399,6 +1689,37 @@
           "adjusted_interval": [
             "/lanes/tessdata-fast/all_captures/P/adjusted_ci95/0",
             "/lanes/tessdata-fast/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|tesseract_fast|all_o": {
+      "value": 9.205468027157695,
+      "evaluations": 5,
+      "interval": [
+        6.131893062466163,
+        12.752870770568528
+      ],
+      "adjusted_interval": [
+        5.303719491591505,
+        14.289838337182449
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/tessdata-fast/all_captures/O/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/tessdata-fast/all_captures/O/ci95/0",
+            "/lanes/tessdata-fast/all_captures/O/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/tessdata-fast/all_captures/O/adjusted_ci95/0",
+            "/lanes/tessdata-fast/all_captures/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }

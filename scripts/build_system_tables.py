@@ -193,16 +193,39 @@ def system_rows(t, lang, data, bench):
     return [r for r in rows if r["has"]] if any(r["has"] for r in rows) else rows
 
 
+def leaders_differ(data, bench, rows):
+    """True when a set shows two error measures (``measures``) and they put different systems first."""
+    leaders = set()
+    for column in bench.get("measures", []):
+        figures = [(data["cells"].get(cell_key(bench["id"], row["id"], column), {}).get("value"), row["id"]) for row in rows]
+        figures = [(value, row_id) for value, row_id in figures if value is not None]
+        if figures:
+            leaders.add(min(figures)[1])
+    return len(leaders) > 1
+
+
+def set_lines(lang, data, bench, rows):
+    """The lines a set carries around its table: (above, below)."""
+    text = main_sets.TEXT[lang]
+    above = f'<p class="note set-statement">{e(text["disagree"])}</p>' if leaders_differ(data, bench, rows) else ""
+    below = f'<p class="note">{e(text["o_note_last"])}</p>' if bench.get("measures") and above else ""
+    if any(row["family"] == "claude" and row["has"] for row in rows):           # a Claude model is compared here: say who scored
+        below += f'<p class="note">{e(text["scored_by"])}</p>'
+    return above, below
+
+
 def benchmark_section(t, lang, data, bench, families=()):
     def cell(row, column):
         found = data["cells"].get(cell_key(bench["id"], row["id"], column["id"]))
         return (f'<td class="num"><strong class="benchmark-score">{figure(found)}</strong>'
                 f'{more(t["cell_more"], detail(t, found))}</td>')
 
-    main = main_sets.render_table(lang, f'{bench["id"]}-systems', t["caption"].format(name=bench["title"][lang]),
+    rows = system_rows(t, lang, data, bench)
+    above, below = set_lines(lang, data, bench, rows)
+    main = above + main_sets.render_table(lang, f'{bench["id"]}-systems', t["caption"].format(name=bench["title"][lang]),
                                   [e(t["system"]), *[e(c["label"][lang]) for c in bench["columns"]]],
-                                  system_rows(t, lang, data, bench), bench["columns"], cell,
-                                  higher=bool(bench.get("higher_is_better")), families=families)
+                                  rows, bench["columns"], cell,
+                                  higher=bool(bench.get("higher_is_better")), families=families) + below
     mode_rows = []
     for mode in bench.get("modes", []):
         tag = f'<small class="benchmark-flag-tag">{e(t["example"])}</small>' if mode.get("preview_example") else ""
