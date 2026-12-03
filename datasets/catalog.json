@@ -59,7 +59,7 @@
     },
     {
       "id": "HeOCR/htext-pby",
-      "revision": "6f52dd96da031fd1e931d39a3261f5d266e615cb",
+      "revision": "aa1039d3b6d7f791c153c743458f02624bf2369a",
       "group": "text",
       "title": "htext · Project Ben-Yehuda",
       "description": {
@@ -585,7 +585,7 @@
     },
     {
       "id": "HeOCR/hebrew-print-line-pairs",
-      "revision": "70ebb7114c3513e162559a674485cc0a0a0a12b5",
+      "revision": "4dd8843d59b3faa8c2629190c148dd3fe612d88a",
       "group": "real",
       "title": "Hebrew print line pairs",
       "description": {
@@ -710,7 +710,7 @@
     },
     {
       "id": "HeOCR/htext-cc0",
-      "revision": "498403ba290b133317f1bd0b42ec806e4df32122",
+      "revision": "92feb8354d93f6cda76840b9ecffbc4bb8aed3d7",
       "group": "text",
       "title": "htext-cc0",
       "description": {
