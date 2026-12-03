@@ -97,8 +97,16 @@ def build_cells(sources: dict) -> dict:
 
 
 def status_of(data: dict, cells: dict) -> str:
-    wanted = {tables.cell_key(b["id"], s["id"], c["id"]) for b in data["benchmarks"] for s in data["systems"] for c in b["columns"]}
-    return "measured" if wanted and wanted <= {k for k, v in cells.items() if v.get("value") is not None} else "partial"
+    """"measured" when our row is filled on every set and every system that has a figure on a set has all its columns there. A
+    system with no run on a set has no row there, so it is not wanted."""
+    filled = {k for k, v in cells.items() if v.get("value") is not None}
+    wanted = set()
+    for b in data["benchmarks"]:
+        for s in data["systems"]:
+            keys = {tables.cell_key(b["id"], s["id"], c["id"]) for c in b["columns"]}
+            if s["id"] == "heocr" or keys & filled:
+                wanted |= keys
+    return "measured" if wanted and wanted <= filled else "partial"
 
 
 def fill_model_sets(args):
