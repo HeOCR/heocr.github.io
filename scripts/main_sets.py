@@ -38,6 +38,7 @@ TEXT = {
         "col_P": "CER", "col_O": "CER, order and spacing ignored",
         "o_note": "The second figure first puts the reference lines in the order the reader read them, and ignores spaces: line order and word spacing don't count in it.",
         "disagree": "The two measures disagree about which reader leads on this set.",
+        "o_note_last": "The last column first puts the reference lines in the order the reader read them, and ignores spaces: line order and word spacing don't count in it.",
         "scored_by": "Scored and checked by Claude sessions; one of the compared readers is a Claude model.",
         "chosen": "Shown when closed: best of its family",
         "choice_note": "Each family's row is chosen by its result on this same set, which favours the other readers against our row.",
@@ -53,6 +54,7 @@ TEXT = {
         "col_P": "CER", "col_O": "CER בלי תלות בסדר וברווחים",
         "o_note": "בנתון השני שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים עליו.",
         "disagree": "שני המדדים חלוקים בשאלה איזה מנוע מוביל על קבוצה זו.",
+        "o_note_last": "בעמודה האחרונה שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים עליה.",
         "scored_by": "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude.",
         "chosen": "מוצגת בתצוגה הסגורה: הטובה ביותר במשפחה",
         "choice_note": "השורה של כל משפחה נבחרה לפי התוצאה שלה על אותה קבוצה עצמה, וזה מטיב עם המנועים האחרים לעומת השורה שלנו.",
@@ -367,7 +369,9 @@ def row_label(lang, row):
     if row["paid"]:
         label += paid_mark(lang)
     if row["visible"]:
-        label += f'<small class="benchmark-flag-tag">{" · ".join(row["visible"])}</small>'
+        # sentences get a line each; short tags share one
+        separator = "" if row["visible"][0].startswith('<span class="row-note">') else " · "
+        label += f'<small class="benchmark-flag-tag">{separator.join(row["visible"])}</small>'
     return label
 
 

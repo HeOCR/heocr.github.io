@@ -63,7 +63,8 @@ def read_files(sources: dict) -> dict:
         digest = hashlib.sha256(raw).hexdigest()
         if digest != spec["sha256"]:
             raise FillError(f"{name}: {path} has sha256 {digest}, not the pinned {spec['sha256']}")
-        files[name] = (spec, json.loads(raw))
+        files[name] = (spec, [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
+                       if spec.get("format") == "jsonl" else json.loads(raw))
     return files
 
 
@@ -76,6 +77,14 @@ def build_cells(sources: dict) -> dict:
         if spec["file"] not in files:
             raise FillError(f"{key}: unknown file {spec['file']}")
         file_spec, document = files[spec["file"]]
+        if "count" in spec:                      # a count of the file's entries that match, e.g. how many images a log says were resized
+            entries = pointer(document, spec["count"], key)
+            if not isinstance(entries, list):
+                raise FillError(f"{key}: {spec['count'] or '/'} is not a list")
+            total = sum(all(entry.get(k) == v for k, v in spec["where"].items()) for entry in entries)
+            cells[key] = {"value": total, "source": {"path": file_spec.get("shown_path", file_spec["path"]), "sha256": file_spec["sha256"],
+                                                      "pointers": {"count": spec["count"], "where": spec["where"]}}}
+            continue
         scale = spec.get("scale", 1)
         cell = {"value": number(pointer(document, spec["value"], key), key) * scale}
         pointers = {"value": spec["value"], "scale": scale}
@@ -144,6 +153,9 @@ def main(argv=None):
         known |= {tables.cell_key(b["id"], s["id"], b["rank_column"]) for b in data["benchmarks"] for s in data["systems"] if b.get("rank_column")}
         known |= {tables.cell_key(b["id"], "rec:" + r["id"], c["id"]) for b in data["benchmarks"] for r in data["recognizers"] for c in b["columns"]}
         known |= {tables.cell_key(b["id"], m["id"], c["id"]) for b in data["benchmarks"] for m in b["modes"] for c in b["columns"]}
+        # counts a row's note in view is written from
+        known |= {tables.cell_key(note["set"], s["id"], "n:" + name) for s in data["systems"] for note in s.get("view_notes", [])
+                  for name in note["values"]}
         unknown = sorted(set(cells) - known)
         if unknown:
             raise FillError("cells that are not in the page: " + ", ".join(unknown))

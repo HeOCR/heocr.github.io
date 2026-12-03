@@ -71,7 +71,8 @@ class PageTest(unittest.TestCase):
 
     def test_the_closed_table_is_our_row_and_the_best_of_each_family(self):
         expected = {
-            "ph1": ["heocr 0.4.0, defaults", "Rivok Tesseract, defaults", "Stock Tesseract (tessdata_best), defaults"],
+            "ph1": ["heocr 0.4.0, defaults", "Rivok Tesseract, defaults", "Stock Tesseract (tessdata_best), defaults", "Gemini 3.8 Flash",
+                    "Google Cloud Vision", "Claude Haiku"],
             "ucw": ["heocr 0.4.0, defaults", "Rivok Tesseract, defaults", "Stock Tesseract (tessdata_best), defaults"],
             "p-mod-open": ["Claude Haiku", "Gemini", "Rivok Full", "heocr 0.4.0", "Tesseract (Tessdata Fast)", "Google Cloud Vision"],
             "p-hist-open": ["HeOCR P-hist", "Rivok Full", "Google Document AI", "Tesseract (Tessdata Best)"],
@@ -99,7 +100,7 @@ class PageTest(unittest.TestCase):
                 self.assertNotIn(word, re.sub(r'<details class="benchmark-notes.*?</details>', "", html, flags=re.S), (lang, word))
         claude = re.search(r"<th scope=\"row\"><bdi dir=\"ltr\">Claude.*?</th>", self.section("p-mod-open"), re.S).group(0)
         self.assertIn("reader-access-paid", claude)
-        for set_id in ("ph1", "psv1", "ucw"):
+        for set_id in ("psv1", "ucw"):
             for word in ("Google", "Claude", "Gemini"):
                 self.assertNotIn(word, self.section(set_id).split("<tbody>")[1])
 
@@ -146,11 +147,45 @@ class PageTest(unittest.TestCase):
         self.assertEqual(re.sub(r"<details.*?</details>", "", gemini, flags=re.S).count("flagged diagnostic"), 1)
 
     def test_a_system_has_a_row_only_on_the_sets_it_ran_on(self):
-        for set_id, count in (("ph1", 4), ("psv1", 4), ("ucw", 6)):
+        for set_id, count in (("ph1", 10), ("psv1", 4), ("ucw", 6)):
             self.assertEqual(len(re.findall(r"<tr(?: class=\"[^\"]*\")?><th scope=\"row\">", self.section(set_id))), count, set_id)
         for name in ("Rivok Tesseract Lite", "tessdata_fast"):
             self.assertIn(name, self.section("ucw"))
-            self.assertNotIn(name, self.section("ph1"))
+            self.assertNotIn(name, self.section("psv1"))
+
+    def test_ph1_service_rows_say_in_view_what_happened_to_their_images_and_claim_no_lead(self):
+        section = self.section("ph1")
+        def in_view(start):
+            label = re.search(rf'<th scope="row"><bdi dir="ltr">{start}.*?</th>', section, re.S).group(0)
+            return re.sub(r"<[^>]+>", " ", re.sub(r"<details.*?</details>", "", label, flags=re.S)).replace("&#x27;", "'")
+        self.assertIn("On one photo the model repeated a few lines until it was cut off", in_view("Claude Haiku"))
+        self.assertIn("5 of 52 photos were over the service's size limit and were sent smaller", in_view("Claude Haiku"))
+        self.assertIn("10 of 52 images were sent as high-quality JPEG", in_view("Claude Haiku"))
+        self.assertIn("refused 4 of 52 images", in_view("Gemini"))
+        self.assertIn("5 of 52 photos", in_view("Google Document AI"))
+        for word in ("ahead of", "beats", "slightly"):
+            self.assertNotIn(word, section)
+
+    def test_ph1_says_the_two_measures_disagree_and_that_a_claude_model_is_compared(self):
+        for lang in ("he", "en"):
+            ph1 = self.section("ph1", lang).replace("&#x27;", "'")
+            for key in ("disagree", "o_note_last", "scored_by"):
+                self.assertEqual(ph1.count(m.TEXT[lang][key]), 1, (lang, key))
+            for set_id in ("psv1", "ucw"):                       # same leader or one measure, and no Claude row
+                for key in ("disagree", "scored_by"):
+                    self.assertNotIn(m.TEXT[lang][key], self.section(set_id, lang), (set_id, key))
+        data = copy.deepcopy(self.data)
+        data["cells"]["ph1|heocr|all_o"]["value"] = 0.1                          # same leader on both: the line goes away
+        html = tables.page("en", data, self.config, self.scores)
+        ph1 = re.search(r'<section id="ph1" .*?</section>', html, re.S).group(0)
+        self.assertNotIn(m.TEXT["en"]["disagree"], ph1)
+
+    def test_a_note_without_its_count_or_with_another_count_fails_the_build(self):
+        for change in (lambda c: c.pop("ph1|gemini_flash|n:blocked"), lambda c: c["ph1|claude_haiku|n:capped"].update(value=2)):
+            data = copy.deepcopy(self.data)
+            change(data["cells"])
+            with self.assertRaises(tables.DataError):
+                tables.page("en", data, self.config, self.scores)
 
     def test_our_row_on_a_model_set_is_named_model_alone(self):
         for set_id in (k for k, v in self.config["sets"].items() if not v.get("lanes")):
