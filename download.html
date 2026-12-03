@@ -50,11 +50,11 @@
 <section id="apps">
 <h2>יישומים</h2>
 <div class="grid">
-<div class="card" id="macos"><h3><bdi dir="ltr">macOS 0.3.0</bdi></h3><p>ל־macOS 13 ומעלה, במחשבי Apple silicon ו־Intel. חתומה ומאושרת (notarized) על ידי Apple.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases/download/v0.3.0/HeOCR-0.3.0-macos.dmg">הורדת <bdi dir="ltr">HeOCR-0.3.0-macos.dmg</bdi></a></div><p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">8afa13f0cbf0e7e2dc169ae315c7ce156bad539365a3a425a495d0d9e49cb422</code></p></div>
-<div class="card" id="windows"><h3><bdi dir="ltr">Windows 0.3.0</bdi></h3><p>ל־Windows ‏64 ביט. המתקין עוד לא חתום בחתימת קוד: כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמטה, ואז לחצו על More info ועל Run anyway.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases/download/v0.3.0/HeOCR-0.3.0-windows-x64.msi">הורדת <bdi dir="ltr">HeOCR-0.3.0-windows-x64.msi</bdi></a></div><p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">18cf6be53a0d652527cfdfe40b0b082696d1493cf5aa474217f9bae7bd963136</code></p></div>
+<div class="card" id="macos"><h3><bdi dir="ltr">macOS 0.4.0</bdi></h3><p>ל־macOS 13 ומעלה, במחשבי Apple silicon ו־Intel. חתומה ומאושרת (notarized) על ידי Apple.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases/download/v0.4.0/HeOCR-0.4.0-macos.dmg">הורדת <bdi dir="ltr">HeOCR-0.4.0-macos.dmg</bdi></a></div><p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">bdb370a9dff4e859e2839d07f004de4134b444411d8edb8a55b5fd5b9493234e</code></p></div>
+<div class="card" id="windows"><h3><bdi dir="ltr">Windows 0.4.0</bdi></h3><p>ל־Windows ‏64 ביט. המתקין עוד לא חתום בחתימת קוד: כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמטה, ואז לחצו על More info ועל Run anyway.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases/download/v0.4.0/HeOCR-0.4.0-windows-x64.msi">הורדת <bdi dir="ltr">HeOCR-0.4.0-windows-x64.msi</bdi></a></div><p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">fbce8b762196333f77166a447a50a0cef74e825c0adabc0e7673f9f9e20b2a99</code></p></div>
 <div class="card"><h3>Android</h3><p>בפיתוח.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases">גרסאות ב־GitHub</a></div></div>
 </div>
-<p>האפליקציה קוראת במחשב שלכם ולא שולחת דבר לשום מקום. היא מתחילה עם המודל למסמכים מודרניים; בחירת מודל אוטומטית היא ניסיונית. <a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.3.0">הערות הגרסה</a></p>
+<p>האפליקציה קוראת במחשב שלכם ולא שולחת דבר לשום מקום. גרסה 0.4.0 קוראת טוב יותר צילומים מהטלפון, בכל כיוון, ומחברת את השורות המודפסות לפסקאות שלמות. היא מתחילה עם המודל למסמכים מודרניים; בחירת מודל אוטומטית היא ניסיונית. <a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.0">הערות הגרסה</a></p>
 <p><a href="code-signing.html">מדיניות חתימת קוד</a> · <a href="privacy.html">מדיניות פרטיות</a></p>
 </section>
 <section id="choose">
@@ -68,13 +68,12 @@
 </section>
 <section id="quick-start">
 <h2>התחלה מהירה</h2>
-<p>חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word וסריקות) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 לקריאת סריקות.</p>
-<p>התקינו אותה מ־PyPI, ואז הורידו פעם אחת את ארבעת המודלים המדודים של HeOCR (כ־23 MB; כל אחד נבדק מול ה־SHA-256 הקבוע שלו). מאז היא קוראת בלי אינטרנט, עם מודל ברירת המחדל לדפוס מודרני.</p>
+<p>חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.</p>
+<p>התקינו אותה מ־PyPI. מודל ברירת המחדל לדפוס מודרני וקורא הצילומים כבר נמצאים בחבילה, ולכן אין עוד מה להוריד והיא קוראת בלי אינטרנט.</p>
 <pre class="quick-start"><code>pip install heocr
-heocr --download-model auto
 heocr file.pdf -o out.txt</code></pre>
-<p>לדפוס מסוג אחר בחרו מודל: ‎--ocr-model old-print, ‏modern-literature או pointed. ‏‎--ocr-model auto בוחר מודל לכל מסמך, והוא ניסיוני.</p>
-<p><a href="https://pypi.org/project/heocr/0.3.0/">PyPI</a> · <a href="https://github.com/HeOCR/heocr">HeOCR/heocr ב־GitHub</a></p>
+<p>לדפוס מסוג אחר הריצו פעם אחת ‎heocr --download-model auto‎. הפקודה מורידה את ארבעת המודלים המדודים של HeOCR ובודקת כל אחד מול ה־SHA-256 הקבוע שלו. אחר כך בחרו מודל: ‎--ocr-model old-print, ‏modern-literature או pointed. ‏‎--ocr-model auto בוחר מודל לכל מסמך, והוא ניסיוני.</p>
+<p><a href="https://pypi.org/project/heocr/0.4.0/">PyPI</a> · <a href="https://github.com/HeOCR/heocr">HeOCR/heocr ב־GitHub</a></p>
 </section>
 <section id="models">
 <h2>מודלים לזיהוי תווים</h2>
