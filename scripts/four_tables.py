@@ -72,6 +72,7 @@ TEXT = {
         "ours_lit_about": "heocr as a system, with literature named by the user: unpointed for one column, pointed for the other. Its figures on these sets are in preparation.",
         "defaults": "{name}, defaults", "best": "Best in this column",
         "gemini_refs": "A Gemini model had a part in building some of the reference texts of the modern-print set.",
+        "openai_refs": "OpenAI models had a part in completing some of the reference texts of the modern-print set.",
     },
     "he": {
         "title": "מדדי ביצועים",
@@ -106,6 +107,7 @@ TEXT = {
         "ours_lit_about": "heocr כמערכת, כשהמשתמש מציין שזו ספרות: ללא ניקוד לעמודה אחת, ומנוקדת לאחרת. הנתונים שלו על הקבוצות האלה בהכנה.",
         "defaults": "{name}, ברירות מחדל", "best": "הטוב ביותר בעמודה",
         "gemini_refs": "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
+        "openai_refs": "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
     },
 }
 # One short name per reader, the same in all four tables; the exact model and the settings sit behind the grey icon.
@@ -238,8 +240,9 @@ def star_notes(lang, docs, data, system, entry):
         prefix = {"ph1": t["office_prefix"], "psv1": t["choice_hard"] + ": "}[bench] if docs == "all" else ""
         for note in tables.view_notes(lang, data, bench, entry):
             out.append(note.replace('<span class="row-note">', f'<span class="row-note">{e(prefix)}'))
-    if docs in ("official", "all") and system == "gemini-3-8-flash":
-        out.append(f'<span class="row-note">{e(t["gemini_refs"])}</span>')
+    refs = {"gemini-3-8-flash": "gemini_refs", "gpt-6.1-terra": "openai_refs"}.get(system)      # a part in the reference texts
+    if docs in ("official", "all") and refs:
+        out.append(f'<span class="row-note">{e(t[refs])}</span>')
     return out
 
 
