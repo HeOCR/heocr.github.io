@@ -110,19 +110,25 @@ class FourTablesTest(unittest.TestCase):
             with self.assertRaises(tables.DataError):
                 f.load_combined(path)
 
-    def test_every_choice_says_what_the_figure_is_and_keeps_the_registered_one_behind_the_icon(self):
+    def test_every_choice_says_pages_count_once_and_the_rest_stands_in_the_notes(self):
+        notes = re.search(r'<details class="benchmark-notes.*?</details>', self.section("modern"), re.S).group(0).replace("&#x27;", "'")
+        self.assertIn(f.TEXT["en"]["combined"], notes)
         for docs in f.DOCS:
-            view = self.view(docs, "P").replace("&#x27;", "'")
-            self.assertIn(f.TEXT["en"]["combined"], view, docs)
-            self.assertNotIn(f.TEXT["en"]["as_published"].replace("&#x27;", "'"), view)
+            view = self.view(docs, "P").split("<details class=\"benchmark-notes")[0].replace("&#x27;", "'")
+            self.assertIn("images. Each printed page counts once.</p>", view, docs)
+            self.assertNotIn("set after the results", view)
+            self.assertNotIn(m.TEXT["en"]["disagree"], view)
         office = self.view("office", "P").replace("&#x27;", "'")
         self.assertIn("The set's registered figure, pooled: ", office)
         kraken = next(r for r in self.rows(self.view("official", "P")) if r[1].startswith("Kraken"))
         self.assertEqual(set(re.sub(r"<[^>]+>", "", c) for c in re.findall(r"<td.*?</td>", kraken[3], re.S)), {"not tested"})
         self.assertIn("registered figure", kraken[2].replace("&#x27;", "'"))
 
-    def test_the_two_measures_disagree_on_the_combined_figure_and_the_family_rows_match_scorers(self):
-        self.assertIn(m.TEXT["en"]["disagree"], self.view("all", "P"))
+    def test_the_two_measures_disagree_in_the_notes_of_the_choice_and_the_family_rows_match_scorers(self):
+        notes = re.search(r'<details class="benchmark-notes.*?</details>', self.section("modern"), re.S).group(0)
+        self.assertIn(f'<p class="note docs-note" data-docs="all">{m.TEXT["en"]["disagree"]}</p>', notes)
+        css = (Path(tables.ROOT) / "site.css").read_text(encoding="utf-8")
+        self.assertIn('#modern:has(#docs-all:checked) .docs-note[data-docs="all"] { display: block; }', css)
         shown = [r[1].split("Paid")[0].strip() for r in self.rows(self.view("all", "P")) if "extra" not in r[0]]
         self.assertEqual(sorted(s.replace("*", "") for s in shown),
                          sorted(["heocr 0.4.0", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "Rivok Full", "Tesseract (Best)"]))
@@ -160,7 +166,7 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn(name, names)
         self.assertIn("refused 10 of 144", hard)
         self.assertIn("144 of 144 images were sent as high-quality JPEG", hard)
-        self.assertIn(m.TEXT["en"]["disagree"], hard)
+        self.assertIn(f'data-docs="hard">{m.TEXT["en"]["disagree"]}', self.section("modern"))
         old = self.section("old-books")
         self.assertIn("refused 4 of 30", old)
         self.assertIn("8 of 30 images were sent as high-quality JPEG", old)

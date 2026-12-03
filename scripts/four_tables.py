@@ -46,7 +46,8 @@ TEXT = {
         "col_all": "All", "col_photo": "Photographed", "col_scan": "Scanned", "col_digital": "Digital", "col_flat": "Flat", "col_angle": "Angle", "col_crumpled": "Crumpled", "col_lowlight": "Dark",
         "count": "{pages} printed pages, {images} images.",
         "as_published": "The set's figures as published.",
-        "combined": "Combined figure, set after the results were known: each printed page counts once; an image's error is capped at 100%.",
+        "once": "Each printed page counts once.",
+        "combined": "Combined figure, set after the results were known; an image's error is capped at 100%.",
         "capped": "images whose error was capped at 100%: {n}", "registered": "The set's registered figure, pooled",
         "pending": "in preparation", "not_measured": "not tested",
         "show": "Show everything tested", "hide": "Show the best of each family",
@@ -75,7 +76,8 @@ TEXT = {
         "col_all": "הכול", "col_photo": "צילום", "col_scan": "סריקה", "col_digital": "דיגיטלי", "col_flat": "שטוח", "col_angle": "בזווית", "col_crumpled": "מקומט", "col_lowlight": "חשוך",
         "count": "{pages} עמודים מודפסים, {images} תמונות.",
         "as_published": "נתוני הקבוצה כפי שפורסמו.",
-        "combined": "נתון משולב שנקבע אחרי שהתוצאות היו ידועות: כל עמוד מודפס נספר פעם אחת, ושגיאה של תמונה מוגבלת ל-100%.",
+        "once": "כל עמוד מודפס נספר פעם אחת.",
+        "combined": "נתון משולב שנקבע אחרי שהתוצאות היו ידועות; שגיאה של תמונה מוגבלת ל-100%.",
         "capped": "תמונות שהשגיאה שלהן הוגבלה ל-100%: {n}", "registered": "הנתון הרשום של הקבוצה, מצטבר",
         "pending": "בהכנה", "not_measured": "לא נמדד",
         "show": "הצגת כל מה שנבדק", "hide": "הצגת הטוב ביותר מכל משפחה",
@@ -307,14 +309,15 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
 
 
 def leaders_line(lang, docs, data, config, combined, scores):
-    """The sentence for a choice whose two measures put different readers first."""
+    """The sentence for a choice whose two measures put different readers first; it stands in the section's notes and shows
+    there while that choice is picked."""
     leaders = set()
     for measure in MEASURES:
         found = [(figure_of(docs, "all", s, measure, data, config, scores, combined).get("value"), s) for s in SYSTEMS]
         found = [pair for pair in found if pair[0] is not None]
         if found:
             leaders.add(min(found)[1])
-    return f'<p class="note set-statement">{e(main_sets.TEXT[lang]["disagree"])}</p>' if len(leaders) > 1 else ""
+    return f'<p class="note docs-note" data-docs="{docs}">{e(main_sets.TEXT[lang]["disagree"])}</p>' if len(leaders) > 1 else ""
 
 
 def counts(data, scores, combined):
@@ -341,10 +344,11 @@ def render(lang, table_id, caption, columns, labels, rows, cell, families, highe
                                   families=families, higher=higher, labels=(t["show"], t["hide"]), choice_note=False, choice_mark=False)
 
 
-def notes_box(lang, paragraphs):
-    """The one notes box of a section, closed."""
+def notes_box(lang, paragraphs, by_choice=()):
+    """The one notes box of a section, closed. ``by_choice``: ready paragraphs that show only while their choice is picked."""
     items = "".join(f'<p class="note">{p}</p>' for p in paragraphs if p)
-    return main_sets.rel.notes_details(TEXT[lang]["notes"].format(n=len([p for p in paragraphs if p])), items, "table")
+    count = len([p for p in paragraphs if p]) + (1 if any(by_choice) else 0)
+    return main_sets.rel.notes_details(TEXT[lang]["notes"].format(n=count), "".join(by_choice) + items, "table")
 
 
 def heading(lang, key, codes):
@@ -364,21 +368,21 @@ def modern_section(lang, data, config, scores, combined):
         for measure in MEASURES:
             rows = modern_rows(lang, docs, measure, data, config, scores, combined)
             above = f'<p class="note view-count">{e(t["count"].format(pages=number[docs][0], images=number[docs][1]))}'
-            if docs != "all" and docs not in combined.get("views", {}):
+            if docs == "all" or docs in combined.get("views", {}):
+                above += f' {e(t["once"])}'
+            else:
                 above += f' {e(t["as_published"])}'
             above += "</p>"
             above += f'<p class="view-title">{e(t["choice_" + docs])} · {e(t["measure_" + measure])}</p>'
-            if docs == "all" or docs in combined.get("views", {}):          # the same measure in every choice it covers
-                above += f'<p class="note combined-line">{e(t["combined"])}</p>'
-            above += leaders_line(lang, docs, data, config, combined, scores)
             table = render(lang, f"modern-{docs}-{measure}", f'{t["choice_" + docs]} · {t["measure_" + measure]}', columns,
                            [e(t["col_" + c]) for c in columns], rows, lambda row, c: cell_html(lang, row, c), config["families"])
             views.append(f'<div class="view" data-docs="{docs}" data-measure="{measure}">{above}{table}</div>')
     controls = ('<div class="controls">'
                 + choice_inputs("docs", t["docs"], [(d, t["choice_" + d]) for d in DOCS], "all")
                 + choice_inputs("measure", t["measure"], [(m, t["measure_" + m]) for m in MEASURES], "P") + "</div>")
-    notes = notes_box(lang, [e(shared["choice_note"]), e(shared["scored_by"]), e(t["o_note"]), e(rt["c1_reference_note"]),
-                             e(main_sets.benchmark_release_data.C1_ORDER_NOTE[lang]), main_sets.rel.ranking_line(lang, "first")])
+    notes = notes_box(lang, [e(t["combined"]) if combined.get("views") else "", e(shared["choice_note"]), e(shared["scored_by"]), e(t["o_note"]),
+                             e(rt["c1_reference_note"]), e(main_sets.benchmark_release_data.C1_ORDER_NOTE[lang]), main_sets.rel.ranking_line(lang, "first")],
+                      by_choice=[leaders_line(lang, docs, data, config, combined, scores) for docs in DOCS])
     return (f'<section id="modern" class="wrap domain">{anchors("modern")}{heading(lang, "modern", "PH1 · PS-v1 · P-mod-open v0")}'
             f'<p class="note">{e(t["lower"])}</p>{controls}{"".join(views)}{notes}</section>\n')
 

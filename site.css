@@ -811,3 +811,10 @@ details.show-all[open] .when-open { display: inline; }
   .benchmark-page .set-block .tablewrap tbody th[scope="row"] :is(.benchmark-fraction, .benchmark-flag-tag, .shown-mark, details.cell-more[open]) { white-space: normal; } }
 @media (max-width: 699px) { .set-block .benchmark-table th:first-child { width: auto; } }
 .set-block .benchmark-table .reader-access.row-tag { border-color: var(--accent); color: var(--accent); }
+/* A note that belongs to one choice of documents shows in the notes only while that choice is picked. */
+#modern .docs-note { display: none; }
+#modern:has(#docs-all:checked) .docs-note[data-docs="all"] { display: block; }
+#modern:has(#docs-office:checked) .docs-note[data-docs="office"] { display: block; }
+#modern:has(#docs-official:checked) .docs-note[data-docs="official"] { display: block; }
+#modern:has(#docs-hard:checked) .docs-note[data-docs="hard"] { display: block; }
+@supports not selector(:has(*)) { #modern .docs-note[data-docs="all"] { display: block; } }
