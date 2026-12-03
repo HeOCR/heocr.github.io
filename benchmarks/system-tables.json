@@ -190,6 +190,111 @@
         }
       },
       "family": "tesseract"
+    },
+    {
+      "id": "claude_haiku",
+      "family": "claude",
+      "paid": true,
+      "name": {
+        "en": "{{Claude Haiku 5.5}} ({{claude-haiku-5-5}})",
+        "he": "{{Claude Haiku 5.5}} ({{claude-haiku-5-5}})"
+      },
+      "about": {
+        "en": "Model {{claude-haiku-5-5}}, batch API; up to 16,000 output tokens; low effort; one image per request, with a fixed transcription prompt.",
+        "he": "מודל {{claude-haiku-5-5}}, בממשק האצוות; עד 16,000 אסימוני פלט; מאמץ נמוך; תמונה אחת בכל בקשה, עם הנחיית תמלול קבועה."
+      },
+      "view_notes": [
+        {
+          "set": "ph1",
+          "en": "On one photo the model repeated a few lines until it was cut off; it counts as returned.",
+          "he": "בצילום אחד המודל חזר על כמה שורות עד שנקטע; זה נספר כפי שהוחזר.",
+          "values": [
+            "capped"
+          ],
+          "expect": {
+            "capped": 1
+          }
+        },
+        {
+          "set": "ph1",
+          "en": "{resized} of {images} photos were over the service's size limit and were sent smaller.",
+          "he": "‏{resized} מתוך {images} צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה.",
+          "values": [
+            "resized",
+            "images"
+          ]
+        },
+        {
+          "set": "ph1",
+          "en": "{jpeg} of {images} images were sent as high-quality JPEG (same pixels, not made smaller): the PNG was over the service's size limit.",
+          "he": "‏{jpeg} מתוך {images} תמונות נשלחו כ־JPEG באיכות גבוהה (אותם פיקסלים, בלי הקטנה): קובץ ה־PNG חרג ממגבלת הגודל של השירות.",
+          "values": [
+            "jpeg",
+            "images"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gemini_flash",
+      "family": "gemini",
+      "paid": true,
+      "name": {
+        "en": "{{Gemini 3.8 Flash}} ({{Vertex}})",
+        "he": "{{Gemini 3.8 Flash}} ({{Vertex}})"
+      },
+      "about": {
+        "en": "Model {{gemini-3.8-flash}} on {{Vertex AI}}; up to 65,536 output tokens; one image per request, with a fixed transcription prompt.",
+        "he": "מודל {{gemini-3.8-flash}} ב־{{Vertex AI}}; עד 65,536 אסימוני פלט; תמונה אחת בכל בקשה, עם הנחיית תמלול קבועה."
+      },
+      "view_notes": [
+        {
+          "set": "ph1",
+          "en": "The service's safety filter refused {blocked} of {images} images; they count as blank.",
+          "he": "מסנן הבטיחות של השירות סירב לקרוא {blocked} מתוך {images} תמונות; הן נספרות כריקות.",
+          "values": [
+            "blocked",
+            "images"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "google_vision",
+      "family": "google",
+      "paid": true,
+      "name": {
+        "en": "{{Google Cloud Vision}}",
+        "he": "{{Google Cloud Vision}}"
+      },
+      "about": {
+        "en": "Cloud Vision {{DOCUMENT_TEXT_DETECTION}}, model {{builtin/stable}}; {{REST}}; no language hint.",
+        "he": "{{Cloud Vision}}, תכונה {{DOCUMENT_TEXT_DETECTION}}, מודל {{builtin/stable}}; {{REST}}; בלי רמז לשפה."
+      }
+    },
+    {
+      "id": "google_docai",
+      "family": "google",
+      "paid": true,
+      "name": {
+        "en": "{{Google Document AI OCR}}",
+        "he": "{{Google Document AI OCR}}"
+      },
+      "about": {
+        "en": "Document AI OCR, processor version {{pretrained-ocr-v2.1-2024-08-07}}; {{REST}}; field mask {{text,pages.pageNumber}}; imageless mode; human review skipped; no language hint.",
+        "he": "{{Document AI OCR}}, גרסת מעבד {{pretrained-ocr-v2.1-2024-08-07}}; {{REST}}; מסכת שדות {{text,pages.pageNumber}}; מצב {{imageless}}; בלי בדיקה אנושית; בלי רמז לשפה."
+      },
+      "view_notes": [
+        {
+          "set": "ph1",
+          "en": "{resized} of {images} photos were over the service's size limit and were sent smaller.",
+          "he": "‏{resized} מתוך {images} צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה.",
+          "values": [
+            "resized",
+            "images"
+          ]
+        }
+      ]
     }
   ],
   "recognizers": [
@@ -337,6 +442,472 @@
     }
   ],
   "cells": {
+    "ph1|claude_haiku|all": {
+      "value": 40.72638700947226,
+      "evaluations": 5,
+      "interval": [
+        6.761155097989429,
+        113.67239415226884
+      ],
+      "adjusted_interval": [
+        4.763424923041843,
+        153.97377323144516
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/all_captures/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/all_captures/P/ci95/0",
+            "/lanes/claude-haiku-5-5/all_captures/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/claude-haiku-5-5/all_captures/P/adjusted_ci95/0",
+            "/lanes/claude-haiku-5-5/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|claude_haiku|n:capped": {
+      "value": 1,
+      "source": {
+        "path": "results-paid/ph1-extras-v2.json",
+        "sha256": "69401154979747cbd314fe9691c17b64e16e0e395bcaaf57a575d04581c2bf5d",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/capped",
+          "scale": 1
+        }
+      }
+    },
+    "ph1|claude_haiku|n:images": {
+      "value": 52,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/captures",
+          "scale": 1
+        }
+      }
+    },
+    "ph1|claude_haiku|n:jpeg": {
+      "value": 10,
+      "source": {
+        "path": "runner-vendors/run3-20261203/haiku/ph1/encodings.jsonl",
+        "sha256": "3aaa1924f4c2ff834276ba126ae46def769cc46f34f1b8b9ec0bd9ccd8628a3d",
+        "pointers": {
+          "count": "",
+          "where": {
+            "encoding": "jpeg95"
+          }
+        }
+      }
+    },
+    "ph1|claude_haiku|n:resized": {
+      "value": 5,
+      "source": {
+        "path": "runner-vendors/images-20261203/resize-log.json",
+        "sha256": "588a0b2710c94b56fd6e165d9e72356f06b48a4857789c3d8cae5b69e4b0ec35",
+        "pointers": {
+          "count": "/files",
+          "where": {
+            "service": "haiku"
+          }
+        }
+      }
+    },
+    "ph1|claude_haiku|phone": {
+      "value": 74.71372254552281,
+      "evaluations": 5,
+      "interval": [
+        9.080657605792629,
+        219.13392531322225
+      ],
+      "adjusted_interval": [
+        5.603642932410056,
+        296.28371158695563
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/phone_primary/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/phone_primary/P/ci95/0",
+            "/lanes/claude-haiku-5-5/phone_primary/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/claude-haiku-5-5/phone_primary/P/adjusted_ci95/0",
+            "/lanes/claude-haiku-5-5/phone_primary/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|claude_haiku|scanner": {
+      "value": 4.05338494778538,
+      "evaluations": 5,
+      "interval": [
+        1.7147744280521702,
+        6.883010503999229
+      ],
+      "adjusted_interval": [
+        1.2507757674129947,
+        7.844903339191564
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/scanner_apart/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/scanner_apart/P/ci95/0",
+            "/lanes/claude-haiku-5-5/scanner_apart/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/claude-haiku-5-5/scanner_apart/P/adjusted_ci95/0",
+            "/lanes/claude-haiku-5-5/scanner_apart/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|gemini_flash|all": {
+      "value": 20.968876860622462,
+      "evaluations": 5,
+      "interval": [
+        11.209632149935274,
+        32.72821029685797
+      ],
+      "adjusted_interval": [
+        8.836312940790553,
+        35.448712398872566
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/all_captures/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/all_captures/P/ci95/0",
+            "/lanes/gemini-3-8-flash/all_captures/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gemini-3-8-flash/all_captures/P/adjusted_ci95/0",
+            "/lanes/gemini-3-8-flash/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|gemini_flash|n:blocked": {
+      "value": 4,
+      "source": {
+        "path": "results-paid/ph1-extras-v2.json",
+        "sha256": "69401154979747cbd314fe9691c17b64e16e0e395bcaaf57a575d04581c2bf5d",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/blocked",
+          "scale": 1
+        }
+      }
+    },
+    "ph1|gemini_flash|n:images": {
+      "value": 52,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/captures",
+          "scale": 1
+        }
+      }
+    },
+    "ph1|gemini_flash|phone": {
+      "value": 25.678409778278372,
+      "evaluations": 5,
+      "interval": [
+        10.736037798530877,
+        45.0562650145404
+      ],
+      "adjusted_interval": [
+        6.969871110746244,
+        50.52828862598102
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/phone_primary/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/phone_primary/P/ci95/0",
+            "/lanes/gemini-3-8-flash/phone_primary/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gemini-3-8-flash/phone_primary/P/adjusted_ci95/0",
+            "/lanes/gemini-3-8-flash/phone_primary/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|gemini_flash|scanner": {
+      "value": 15.887198415556355,
+      "evaluations": 5,
+      "interval": [
+        3.29296438173642,
+        30.991963944045242
+      ],
+      "adjusted_interval": [
+        0.26613288447103245,
+        36.40917530558564
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/scanner_apart/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/scanner_apart/P/ci95/0",
+            "/lanes/gemini-3-8-flash/scanner_apart/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gemini-3-8-flash/scanner_apart/P/adjusted_ci95/0",
+            "/lanes/gemini-3-8-flash/scanner_apart/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|google_docai|all": {
+      "value": 22.08064952638701,
+      "evaluations": 5,
+      "interval": [
+        9.739582761761575,
+        34.314544704525986
+      ],
+      "adjusted_interval": [
+        7.421706519109185,
+        38.19423021425231
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/google-docai/all_captures/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-docai/all_captures/P/ci95/0",
+            "/lanes/google-docai/all_captures/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-docai/all_captures/P/adjusted_ci95/0",
+            "/lanes/google-docai/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|google_docai|n:images": {
+      "value": 52,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/captures",
+          "scale": 1
+        }
+      }
+    },
+    "ph1|google_docai|n:resized": {
+      "value": 5,
+      "source": {
+        "path": "runner-vendors/images-20261203/resize-log.json",
+        "sha256": "588a0b2710c94b56fd6e165d9e72356f06b48a4857789c3d8cae5b69e4b0ec35",
+        "pointers": {
+          "count": "/files",
+          "where": {
+            "service": "docai"
+          }
+        }
+      }
+    },
+    "ph1|google_docai|phone": {
+      "value": 19.314602757441126,
+      "evaluations": 5,
+      "interval": [
+        7.689400381729879,
+        32.07309528018384
+      ],
+      "adjusted_interval": [
+        5.0579037737916925,
+        36.50043067836236
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/google-docai/phone_primary/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-docai/phone_primary/P/ci95/0",
+            "/lanes/google-docai/phone_primary/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-docai/phone_primary/P/adjusted_ci95/0",
+            "/lanes/google-docai/phone_primary/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|google_docai|scanner": {
+      "value": 25.06526827511703,
+      "evaluations": 5,
+      "interval": [
+        11.82527664531159,
+        37.39765789210289
+      ],
+      "adjusted_interval": [
+        8.246758476282515,
+        41.625840385145594
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/google-docai/scanner_apart/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-docai/scanner_apart/P/ci95/0",
+            "/lanes/google-docai/scanner_apart/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-docai/scanner_apart/P/adjusted_ci95/0",
+            "/lanes/google-docai/scanner_apart/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|google_vision|all": {
+      "value": 22.00378890392422,
+      "evaluations": 5,
+      "interval": [
+        9.85923739928799,
+        33.92578082010873
+      ],
+      "adjusted_interval": [
+        7.5642523364485985,
+        37.69566985159585
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/google-vision/all_captures/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-vision/all_captures/P/ci95/0",
+            "/lanes/google-vision/all_captures/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-vision/all_captures/P/adjusted_ci95/0",
+            "/lanes/google-vision/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|google_vision|phone": {
+      "value": 19.09142106251173,
+      "evaluations": 5,
+      "interval": [
+        7.92834217295304,
+        30.597147773799872
+      ],
+      "adjusted_interval": [
+        5.395801802987432,
+        35.29585857190774
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/google-vision/phone_primary/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-vision/phone_primary/P/ci95/0",
+            "/lanes/google-vision/phone_primary/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-vision/phone_primary/P/adjusted_ci95/0",
+            "/lanes/google-vision/phone_primary/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|google_vision|scanner": {
+      "value": 25.14629096146921,
+      "evaluations": 5,
+      "interval": [
+        11.620955979053585,
+        37.71594434991493
+      ],
+      "adjusted_interval": [
+        8.31933012446242,
+        41.069866504392806
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/google-vision/scanner_apart/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-vision/scanner_apart/P/ci95/0",
+            "/lanes/google-vision/scanner_apart/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-vision/scanner_apart/P/adjusted_ci95/0",
+            "/lanes/google-vision/scanner_apart/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
     "ph1|heocr|all": {
       "value": 1.2806495263870095,
       "evaluations": 5,
@@ -350,8 +921,8 @@
       ],
       "adjusted_of": 5,
       "source": {
-        "path": "results-040/adjusted/ph1/result.json",
-        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
         "pointers": {
           "value": "/lanes/c3-ours-0.4.0/all_captures/P/ratio",
           "scale": 100,
@@ -381,8 +952,8 @@
       ],
       "adjusted_of": 5,
       "source": {
-        "path": "results-040/adjusted/ph1/result.json",
-        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
         "pointers": {
           "value": "/lanes/c3-ours-0.4.0/phone_primary/P/ratio",
           "scale": 100,
@@ -412,8 +983,8 @@
       ],
       "adjusted_of": 5,
       "source": {
-        "path": "results-040/adjusted/ph1/result.json",
-        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
         "pointers": {
           "value": "/lanes/c3-ours-0.4.0/scanner_apart/P/ratio",
           "scale": 100,
@@ -443,8 +1014,8 @@
       ],
       "adjusted_of": 5,
       "source": {
-        "path": "results-040/adjusted/ph1/result.json",
-        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
         "pointers": {
           "value": "/lanes/a2-rivok-paddle-native/all_captures/P/ratio",
           "scale": 100,
@@ -474,8 +1045,8 @@
       ],
       "adjusted_of": 5,
       "source": {
-        "path": "results-040/adjusted/ph1/result.json",
-        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
         "pointers": {
           "value": "/lanes/a2-rivok-paddle-native/phone_primary/P/ratio",
           "scale": 100,
@@ -505,8 +1076,8 @@
       ],
       "adjusted_of": 5,
       "source": {
-        "path": "results-040/adjusted/ph1/result.json",
-        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
         "pointers": {
           "value": "/lanes/a2-rivok-paddle-native/scanner_apart/P/ratio",
           "scale": 100,
@@ -518,6 +1089,99 @@
           "adjusted_interval": [
             "/lanes/a2-rivok-paddle-native/scanner_apart/P/adjusted_ci95/0",
             "/lanes/a2-rivok-paddle-native/scanner_apart/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|rivok_tesseract_lite|all": {
+      "value": 8.153721244925576,
+      "evaluations": 5,
+      "interval": [
+        5.297380957166689,
+        11.203694408191948
+      ],
+      "adjusted_interval": [
+        4.482735335164093,
+        12.387654832067804
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/rivok-lite/all_captures/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/rivok-lite/all_captures/P/ci95/0",
+            "/lanes/rivok-lite/all_captures/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/rivok-lite/all_captures/P/adjusted_ci95/0",
+            "/lanes/rivok-lite/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|rivok_tesseract_lite|phone": {
+      "value": 13.146861898504476,
+      "evaluations": 5,
+      "interval": [
+        8.033727101523711,
+        18.188750073318083
+      ],
+      "adjusted_interval": [
+        6.76342925384103,
+        20.26113313126603
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/rivok-lite/phone_primary/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/rivok-lite/phone_primary/P/ci95/0",
+            "/lanes/rivok-lite/phone_primary/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/rivok-lite/phone_primary/P/adjusted_ci95/0",
+            "/lanes/rivok-lite/phone_primary/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|rivok_tesseract_lite|scanner": {
+      "value": 2.76602448685632,
+      "evaluations": 5,
+      "interval": [
+        1.7280591748676855,
+        4.1177041856851515
+      ],
+      "adjusted_interval": [
+        1.445011884869737,
+        4.478465094316177
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/rivok-lite/scanner_apart/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/rivok-lite/scanner_apart/P/ci95/0",
+            "/lanes/rivok-lite/scanner_apart/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/rivok-lite/scanner_apart/P/adjusted_ci95/0",
+            "/lanes/rivok-lite/scanner_apart/P/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
@@ -536,8 +1200,8 @@
       ],
       "adjusted_of": 5,
       "source": {
-        "path": "results-040/adjusted/ph1/result.json",
-        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
         "pointers": {
           "value": "/lanes/a1-rivok-tess-direct/all_captures/P/ratio",
           "scale": 100,
@@ -567,8 +1231,8 @@
       ],
       "adjusted_of": 5,
       "source": {
-        "path": "results-040/adjusted/ph1/result.json",
-        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
         "pointers": {
           "value": "/lanes/a1-rivok-tess-direct/phone_primary/P/ratio",
           "scale": 100,
@@ -598,8 +1262,8 @@
       ],
       "adjusted_of": 5,
       "source": {
-        "path": "results-040/adjusted/ph1/result.json",
-        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
         "pointers": {
           "value": "/lanes/a1-rivok-tess-direct/scanner_apart/P/ratio",
           "scale": 100,
@@ -629,8 +1293,8 @@
       ],
       "adjusted_of": 5,
       "source": {
-        "path": "results-040/adjusted/ph1/result.json",
-        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
         "pointers": {
           "value": "/lanes/stock-heb-direct/all_captures/P/ratio",
           "scale": 100,
@@ -660,8 +1324,8 @@
       ],
       "adjusted_of": 5,
       "source": {
-        "path": "results-040/adjusted/ph1/result.json",
-        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
         "pointers": {
           "value": "/lanes/stock-heb-direct/phone_primary/P/ratio",
           "scale": 100,
@@ -691,8 +1355,8 @@
       ],
       "adjusted_of": 5,
       "source": {
-        "path": "results-040/adjusted/ph1/result.json",
-        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
         "pointers": {
           "value": "/lanes/stock-heb-direct/scanner_apart/P/ratio",
           "scale": 100,
@@ -704,6 +1368,99 @@
           "adjusted_interval": [
             "/lanes/stock-heb-direct/scanner_apart/P/adjusted_ci95/0",
             "/lanes/stock-heb-direct/scanner_apart/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|tesseract_fast|all": {
+      "value": 9.21894451962111,
+      "evaluations": 5,
+      "interval": [
+        6.086205560291854,
+        12.603821288770112
+      ],
+      "adjusted_interval": [
+        5.220681509995188,
+        14.046761491972406
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/tessdata-fast/all_captures/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/tessdata-fast/all_captures/P/ci95/0",
+            "/lanes/tessdata-fast/all_captures/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/tessdata-fast/all_captures/P/adjusted_ci95/0",
+            "/lanes/tessdata-fast/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|tesseract_fast|phone": {
+      "value": 14.296143336879211,
+      "evaluations": 5,
+      "interval": [
+        8.865029322280524,
+        19.820175256447527
+      ],
+      "adjusted_interval": [
+        7.602069903082928,
+        21.75954602673487
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/tessdata-fast/phone_primary/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/tessdata-fast/phone_primary/P/ci95/0",
+            "/lanes/tessdata-fast/phone_primary/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/tessdata-fast/phone_primary/P/adjusted_ci95/0",
+            "/lanes/tessdata-fast/phone_primary/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ph1|tesseract_fast|scanner": {
+      "value": 3.7405473532589126,
+      "evaluations": 5,
+      "interval": [
+        2.513385237661032,
+        5.369699552525038
+      ],
+      "adjusted_interval": [
+        2.2358480236504983,
+        5.8452966569621525
+      ],
+      "adjusted_of": 5,
+      "source": {
+        "path": "results-paid/adjusted/ph1/result.json",
+        "sha256": "4c3536a1138690de77de10ba5b760518d70a54444d9fd1ca4021218472fcb667",
+        "pointers": {
+          "value": "/lanes/tessdata-fast/scanner_apart/P/ratio",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/tessdata-fast/scanner_apart/P/ci95/0",
+            "/lanes/tessdata-fast/scanner_apart/P/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/tessdata-fast/scanner_apart/P/adjusted_ci95/0",
+            "/lanes/tessdata-fast/scanner_apart/P/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }

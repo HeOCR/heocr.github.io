@@ -367,7 +367,9 @@ def row_label(lang, row):
     if row["paid"]:
         label += paid_mark(lang)
     if row["visible"]:
-        label += f'<small class="benchmark-flag-tag">{" · ".join(row["visible"])}</small>'
+        # sentences get a line each; short tags share one
+        separator = "" if row["visible"][0].startswith('<span class="row-note">') else " · "
+        label += f'<small class="benchmark-flag-tag">{separator.join(row["visible"])}</small>'
     return label
 
 

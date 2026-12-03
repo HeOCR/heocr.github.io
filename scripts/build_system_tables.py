@@ -157,6 +157,25 @@ def table(t, table_id, caption, head, rows):
             f'<caption class="benchmark-sr-only">{e(caption)}</caption><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div></div>\n')
 
 
+def view_notes(lang, data, bench_id, system):
+    """A row's notes in view on a set. Every count in them is a filled cell read from a file; none is typed here."""
+    out = []
+    for note in system.get("view_notes", []):
+        if note["set"] != bench_id:
+            continue
+        counts = {}
+        for name in note["values"]:
+            value = data["cells"].get(cell_key(bench_id, system["id"], "n:" + name), {}).get("value")
+            if value is None:
+                raise DataError(f"{bench_id} {system['id']}: the note's count {name} is not filled")
+            counts[name] = int(value)
+        for name, expected in note.get("expect", {}).items():           # a sentence that says "one" holds only while it is one
+            if counts[name] != expected:
+                raise DataError(f"{bench_id} {system['id']}: the note says {expected} {name}, the file says {counts[name]}")
+        out.append(f'<span class="row-note">{rich(note[lang].format(**counts))}</span>')
+    return out
+
+
 def system_rows(t, lang, data, bench):
     """One dict per system for the set's table; a system with no figure on the set has no row (once the set has any)."""
     rows = []
@@ -164,11 +183,13 @@ def system_rows(t, lang, data, bench):
         columns = [c["id"] for c in bench["columns"]]
         has = any(data["cells"].get(cell_key(bench["id"], s["id"], c), {}).get("value") is not None for c in columns)
         rank = data["cells"].get(cell_key(bench["id"], s["id"], bench.get("rank_column", columns[0])), {}).get("value")
+        about = (f'<small class="benchmark-fraction">{rich(s["about"][lang])}</small>' if s.get("about")      # a service: its settings
+                 else parts_detail(t, lang, s["parts"], s.get("note")))
         rows.append({"id": s["id"], "name": rich(s["name"][lang]), "ours": s["id"] == "heocr", "family": s.get("family"),
                      "paid": bool(s.get("paid")), "partial": s["id"] in bench.get("partial", {}), "rank": rank, "has": has,
-                     "about": parts_detail(t, lang, s["parts"], s.get("note")), "about_label": t["parts"],
+                     "about": about, "about_label": main_sets.TEXT[lang]["about"] if s.get("about") else t["parts"],
                      "visible": ([e(main_sets.TEXT[lang]["partial"].format(n=bench["partial"][s["id"]]))]
-                                 if s["id"] in bench.get("partial", {}) else [])})
+                                 if s["id"] in bench.get("partial", {}) else []) + (view_notes(lang, data, bench["id"], s) if has else [])})
     return [r for r in rows if r["has"]] if any(r["has"] for r in rows) else rows
 
 

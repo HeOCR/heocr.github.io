@@ -18,6 +18,8 @@ class FillTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.data = tables.load()
         self.data["cells"] = {}                      # start from the empty state, whatever figures the live file holds
+        for system in self.data["systems"]:
+            system.pop("view_notes", None)           # notes need their counts; these tests are about filling figures
         self.data["status"] = "placeholder"
         self.data_path = self.root / "system-tables.json"
         self.data_path.write_text(json.dumps(self.data, ensure_ascii=False), encoding="utf-8")
