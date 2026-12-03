@@ -11,7 +11,7 @@ SOURCES.json (kept in the repository, no figures in it):
    "cells": {"<benchmark>|<system>|<column>": {"file": "<name>", "value": "/json/pointer", "scale": 100,
                                                "evaluations": "/json/pointer", "interval": ["/lo/pointer", "/hi/pointer"]}}}
 `shown_path` (optional) is the path written into the data file instead of the local one, so no local folder name is published. `scale` multiplies the value and the interval ends (use 100 for a fraction shown as a percentage; default 1). `evaluations` and
-`interval` are optional.
+`interval` are optional, as are `adjusted_interval` (two pointers, the scorer's adjusted bounds) and `adjusted_of` (the cap, e.g. 50).
 
   python3 scripts/fill_system_tables.py SOURCES.json            # fill, then run the page builder
   python3 scripts/fill_system_tables.py SOURCES.json --check    # fail if any cell differs from its file or has no source
@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_system_tables as tables  # noqa: E402
+import main_sets  # noqa: E402
 
 SCHEMA = "heocr.system_tables.sources.v1"
 
@@ -84,6 +85,12 @@ def build_cells(sources: dict) -> dict:
         if "interval" in spec:
             cell["interval"] = [number(pointer(document, p, key), key) * scale for p in spec["interval"]]
             pointers["interval"] = spec["interval"]
+        if "adjusted_interval" in spec:       # the scorer's multiplicity-adjusted bounds (Sidak), where its file has them for this figure
+            cell["adjusted_interval"] = [number(pointer(document, p, key), key) * scale for p in spec["adjusted_interval"]]
+            pointers["adjusted_interval"] = spec["adjusted_interval"]
+            if "adjusted_of" in spec:
+                cell["adjusted_of"] = int(number(pointer(document, spec["adjusted_of"], key), key))
+                pointers["adjusted_of"] = spec["adjusted_of"]
         cell["source"] = {"path": file_spec.get("shown_path", file_spec["path"]), "sha256": file_spec["sha256"], "pointers": pointers}
         cells[key] = cell
     return cells
@@ -94,6 +101,25 @@ def status_of(data: dict, cells: dict) -> str:
     return "measured" if wanted and wanted <= {k for k, v in cells.items() if v.get("value") is not None} else "partial"
 
 
+def fill_model_sets(args):
+    """Cells of a model set's later "heocr as a system" row (main-tables.json): only sets that name one may have cells."""
+    data = main_sets.load_config(args.data)
+    cells = build_cells(json.loads(args.sources.read_text(encoding="utf-8")))
+    known = {tables.cell_key(set_id, "heocr", column) for set_id, spec in data["sets"].items() if spec.get("system_row")
+             for column in main_sets.ANCHOR_COLUMNS[spec["loader"]]}
+    unknown = sorted(set(cells) - known)
+    if unknown:
+        raise FillError("cells that are not in the page: " + ", ".join(unknown))
+    if args.check:
+        if data["cells"] != cells:
+            raise FillError("cells differ from their files: " + ", ".join(sorted(k for k in set(data["cells"]) | set(cells)
+                                                                                 if data["cells"].get(k) != cells.get(k))))
+    else:
+        data["cells"] = cells
+        args.data.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"{len(cells)} cells filled")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("sources", type=Path)
@@ -101,9 +127,13 @@ def main(argv=None):
     parser.add_argument("--data", type=Path, default=tables.DATA)
     args = parser.parse_args(argv)
     try:
+        if json.loads(args.data.read_text(encoding="utf-8")).get("schema") == "heocr.main_tables.v1":
+            return fill_model_sets(args)
         data = tables.load(args.data)
         cells = build_cells(json.loads(args.sources.read_text(encoding="utf-8")))
         known = {tables.cell_key(b["id"], s["id"], c["id"]) for b in data["benchmarks"] for s in data["systems"] for c in b["columns"]}
+        # a set may rank on a figure it doesn't show as a column (all images, where the columns split them)
+        known |= {tables.cell_key(b["id"], s["id"], b["rank_column"]) for b in data["benchmarks"] for s in data["systems"] if b.get("rank_column")}
         known |= {tables.cell_key(b["id"], "rec:" + r["id"], c["id"]) for b in data["benchmarks"] for r in data["recognizers"] for c in b["columns"]}
         known |= {tables.cell_key(b["id"], m["id"], c["id"]) for b in data["benchmarks"] for m in b["modes"] for c in b["columns"]}
         unknown = sorted(set(cells) - known)
@@ -120,7 +150,7 @@ def main(argv=None):
             data["status"] = status_of(data, cells)
             args.data.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(f"{len(cells)} cells filled, status {data['status']}")
-    except (FillError, tables.DataError, KeyError, json.JSONDecodeError) as error:
+    except (FillError, tables.DataError, main_sets.SetError, KeyError, json.JSONDecodeError) as error:
         raise SystemExit(f"fill_system_tables: {error}") from None
 
 
