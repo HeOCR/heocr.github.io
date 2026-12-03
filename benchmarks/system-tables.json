@@ -284,9 +284,14 @@
         0.7277002147152836,
         1.9253722582033772
       ],
+      "adjusted_interval": [
+        0.611282248748556,
+        2.1935096153846154
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ph1/result.json",
-        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "path": "results-040/adjusted/ph1/result.json",
+        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
         "pointers": {
           "value": "/lanes/c3-ours-0.4.0/all_captures/P/ratio",
           "scale": 100,
@@ -294,7 +299,12 @@
           "interval": [
             "/lanes/c3-ours-0.4.0/all_captures/P/ci95/0",
             "/lanes/c3-ours-0.4.0/all_captures/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/c3-ours-0.4.0/all_captures/P/adjusted_ci95/0",
+            "/lanes/c3-ours-0.4.0/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -305,9 +315,14 @@
         0.8185369685193989,
         2.668694949950232
       ],
+      "adjusted_interval": [
+        0.6681246363435726,
+        3.075162003802724
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ph1/result.json",
-        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "path": "results-040/adjusted/ph1/result.json",
+        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
         "pointers": {
           "value": "/lanes/c3-ours-0.4.0/phone_primary/P/ratio",
           "scale": 100,
@@ -315,7 +330,12 @@
           "interval": [
             "/lanes/c3-ours-0.4.0/phone_primary/P/ci95/0",
             "/lanes/c3-ours-0.4.0/phone_primary/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/c3-ours-0.4.0/phone_primary/P/adjusted_ci95/0",
+            "/lanes/c3-ours-0.4.0/phone_primary/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -326,9 +346,14 @@
         0.5108137872858917,
         1.3939210950080514
       ],
+      "adjusted_interval": [
+        0.4555457746478873,
+        1.552602752774206
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ph1/result.json",
-        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "path": "results-040/adjusted/ph1/result.json",
+        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
         "pointers": {
           "value": "/lanes/c3-ours-0.4.0/scanner_apart/P/ratio",
           "scale": 100,
@@ -336,7 +361,12 @@
           "interval": [
             "/lanes/c3-ours-0.4.0/scanner_apart/P/ci95/0",
             "/lanes/c3-ours-0.4.0/scanner_apart/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/c3-ours-0.4.0/scanner_apart/P/adjusted_ci95/0",
+            "/lanes/c3-ours-0.4.0/scanner_apart/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -347,9 +377,14 @@
         33.87247807950966,
         52.92320942156705
       ],
+      "adjusted_interval": [
+        31.997710360618203,
+        54.911695115768126
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ph1/result.json",
-        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "path": "results-040/adjusted/ph1/result.json",
+        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
         "pointers": {
           "value": "/lanes/a2-rivok-paddle-native/all_captures/P/ratio",
           "scale": 100,
@@ -357,7 +392,12 @@
           "interval": [
             "/lanes/a2-rivok-paddle-native/all_captures/P/ci95/0",
             "/lanes/a2-rivok-paddle-native/all_captures/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a2-rivok-paddle-native/all_captures/P/adjusted_ci95/0",
+            "/lanes/a2-rivok-paddle-native/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -368,9 +408,14 @@
         29.46430355465862,
         56.447656592203245
       ],
+      "adjusted_interval": [
+        25.908622315807943,
+        60.19467099268873
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ph1/result.json",
-        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "path": "results-040/adjusted/ph1/result.json",
+        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
         "pointers": {
           "value": "/lanes/a2-rivok-paddle-native/phone_primary/P/ratio",
           "scale": 100,
@@ -378,7 +423,12 @@
           "interval": [
             "/lanes/a2-rivok-paddle-native/phone_primary/P/ci95/0",
             "/lanes/a2-rivok-paddle-native/phone_primary/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a2-rivok-paddle-native/phone_primary/P/adjusted_ci95/0",
+            "/lanes/a2-rivok-paddle-native/phone_primary/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -389,9 +439,14 @@
         34.13591244591499,
         53.66820745515457
       ],
+      "adjusted_interval": [
+        31.35385244644409,
+        55.98801745284043
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ph1/result.json",
-        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "path": "results-040/adjusted/ph1/result.json",
+        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
         "pointers": {
           "value": "/lanes/a2-rivok-paddle-native/scanner_apart/P/ratio",
           "scale": 100,
@@ -399,7 +454,12 @@
           "interval": [
             "/lanes/a2-rivok-paddle-native/scanner_apart/P/ci95/0",
             "/lanes/a2-rivok-paddle-native/scanner_apart/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a2-rivok-paddle-native/scanner_apart/P/adjusted_ci95/0",
+            "/lanes/a2-rivok-paddle-native/scanner_apart/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -410,9 +470,14 @@
         3.809970307860603,
         9.348795331026329
       ],
+      "adjusted_interval": [
+        3.2647935959817924,
+        10.547273345311513
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ph1/result.json",
-        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "path": "results-040/adjusted/ph1/result.json",
+        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
         "pointers": {
           "value": "/lanes/a1-rivok-tess-direct/all_captures/P/ratio",
           "scale": 100,
@@ -420,7 +485,12 @@
           "interval": [
             "/lanes/a1-rivok-tess-direct/all_captures/P/ci95/0",
             "/lanes/a1-rivok-tess-direct/all_captures/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a1-rivok-tess-direct/all_captures/P/adjusted_ci95/0",
+            "/lanes/a1-rivok-tess-direct/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -431,9 +501,14 @@
         6.404369148461882,
         16.507479180644907
       ],
+      "adjusted_interval": [
+        5.555926098846128,
+        18.407688756452764
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ph1/result.json",
-        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "path": "results-040/adjusted/ph1/result.json",
+        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
         "pointers": {
           "value": "/lanes/a1-rivok-tess-direct/phone_primary/P/ratio",
           "scale": 100,
@@ -441,7 +516,12 @@
           "interval": [
             "/lanes/a1-rivok-tess-direct/phone_primary/P/ci95/0",
             "/lanes/a1-rivok-tess-direct/phone_primary/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a1-rivok-tess-direct/phone_primary/P/adjusted_ci95/0",
+            "/lanes/a1-rivok-tess-direct/phone_primary/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -452,9 +532,14 @@
         0.7161945483698557,
         1.6587112171837708
       ],
+      "adjusted_interval": [
+        0.6110272446265546,
+        1.8561833437050708
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ph1/result.json",
-        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "path": "results-040/adjusted/ph1/result.json",
+        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
         "pointers": {
           "value": "/lanes/a1-rivok-tess-direct/scanner_apart/P/ratio",
           "scale": 100,
@@ -462,7 +547,12 @@
           "interval": [
             "/lanes/a1-rivok-tess-direct/scanner_apart/P/ci95/0",
             "/lanes/a1-rivok-tess-direct/scanner_apart/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a1-rivok-tess-direct/scanner_apart/P/adjusted_ci95/0",
+            "/lanes/a1-rivok-tess-direct/scanner_apart/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -473,9 +563,14 @@
         5.985210291172392,
         12.23673328076013
       ],
+      "adjusted_interval": [
+        5.15171310792242,
+        13.661699346405229
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ph1/result.json",
-        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "path": "results-040/adjusted/ph1/result.json",
+        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
         "pointers": {
           "value": "/lanes/stock-heb-direct/all_captures/P/ratio",
           "scale": 100,
@@ -483,7 +578,12 @@
           "interval": [
             "/lanes/stock-heb-direct/all_captures/P/ci95/0",
             "/lanes/stock-heb-direct/all_captures/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/stock-heb-direct/all_captures/P/adjusted_ci95/0",
+            "/lanes/stock-heb-direct/all_captures/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -494,9 +594,14 @@
         8.680041779093045,
         19.240229570921016
       ],
+      "adjusted_interval": [
+        7.505740528128587,
+        21.468751384152014
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ph1/result.json",
-        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "path": "results-040/adjusted/ph1/result.json",
+        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
         "pointers": {
           "value": "/lanes/stock-heb-direct/phone_primary/P/ratio",
           "scale": 100,
@@ -504,7 +609,12 @@
           "interval": [
             "/lanes/stock-heb-direct/phone_primary/P/ci95/0",
             "/lanes/stock-heb-direct/phone_primary/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/stock-heb-direct/phone_primary/P/adjusted_ci95/0",
+            "/lanes/stock-heb-direct/phone_primary/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -515,9 +625,14 @@
         2.3682896650530747,
         5.3220788493905244
       ],
+      "adjusted_interval": [
+        2.03484769623516,
+        5.797576922175614
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ph1/result.json",
-        "sha256": "6c02acaeabec3af47f554ecb64bfe76852062e1d24b235e35960a07be806f643",
+        "path": "results-040/adjusted/ph1/result.json",
+        "sha256": "8253c371acd428efd258a6e4813d847cba515056f4f5c534e43b0d87dc7704e2",
         "pointers": {
           "value": "/lanes/stock-heb-direct/scanner_apart/P/ratio",
           "scale": 100,
@@ -525,7 +640,12 @@
           "interval": [
             "/lanes/stock-heb-direct/scanner_apart/P/ci95/0",
             "/lanes/stock-heb-direct/scanner_apart/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/stock-heb-direct/scanner_apart/P/adjusted_ci95/0",
+            "/lanes/stock-heb-direct/scanner_apart/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -536,9 +656,14 @@
         3.583214924141724,
         9.955425436514217
       ],
+      "adjusted_interval": [
+        3.1746934073097157,
+        11.409960288516087
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/c3-ours-0.4.0/all_headline_frames/P/ratio",
           "scale": 100,
@@ -546,7 +671,12 @@
           "interval": [
             "/lanes/c3-ours-0.4.0/all_headline_frames/P/ci95/0",
             "/lanes/c3-ours-0.4.0/all_headline_frames/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/c3-ours-0.4.0/all_headline_frames/P/adjusted_ci95/0",
+            "/lanes/c3-ours-0.4.0/all_headline_frames/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -557,9 +687,14 @@
         5.163246473612515,
         15.606514147245385
       ],
+      "adjusted_interval": [
+        4.359699132851052,
+        18.393206808254256
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/c3-ours-0.4.0/condition_angle/P/ratio",
           "scale": 100,
@@ -567,7 +702,12 @@
           "interval": [
             "/lanes/c3-ours-0.4.0/condition_angle/P/ci95/0",
             "/lanes/c3-ours-0.4.0/condition_angle/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/c3-ours-0.4.0/condition_angle/P/adjusted_ci95/0",
+            "/lanes/c3-ours-0.4.0/condition_angle/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -578,9 +718,14 @@
         3.728967712596635,
         11.951540690018437
       ],
+      "adjusted_interval": [
+        3.2996407985966085,
+        13.561260543675838
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/c3-ours-0.4.0/condition_crumpled/P/ratio",
           "scale": 100,
@@ -588,7 +733,12 @@
           "interval": [
             "/lanes/c3-ours-0.4.0/condition_crumpled/P/ci95/0",
             "/lanes/c3-ours-0.4.0/condition_crumpled/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/c3-ours-0.4.0/condition_crumpled/P/adjusted_ci95/0",
+            "/lanes/c3-ours-0.4.0/condition_crumpled/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -599,9 +749,14 @@
         1.0766361478467277,
         11.276304180510973
       ],
+      "adjusted_interval": [
+        0.8825117642521021,
+        13.820039056632115
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/c3-ours-0.4.0/condition_flat/P/ratio",
           "scale": 100,
@@ -609,7 +764,12 @@
           "interval": [
             "/lanes/c3-ours-0.4.0/condition_flat/P/ci95/0",
             "/lanes/c3-ours-0.4.0/condition_flat/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/c3-ours-0.4.0/condition_flat/P/adjusted_ci95/0",
+            "/lanes/c3-ours-0.4.0/condition_flat/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -620,9 +780,14 @@
         1.5476301912696184,
         5.7434673033558825
       ],
+      "adjusted_interval": [
+        1.3599053978853646,
+        6.981429397801847
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/c3-ours-0.4.0/condition_lowlight/P/ratio",
           "scale": 100,
@@ -630,7 +795,12 @@
           "interval": [
             "/lanes/c3-ours-0.4.0/condition_lowlight/P/ci95/0",
             "/lanes/c3-ours-0.4.0/condition_lowlight/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/c3-ours-0.4.0/condition_lowlight/P/adjusted_ci95/0",
+            "/lanes/c3-ours-0.4.0/condition_lowlight/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -641,9 +811,14 @@
         31.27847721822542,
         59.60125298660888
       ],
+      "adjusted_interval": [
+        27.733118971061092,
+        62.66164728345773
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/a2-rivok-paddle-native/all_headline_frames/P/ratio",
           "scale": 100,
@@ -651,7 +826,12 @@
           "interval": [
             "/lanes/a2-rivok-paddle-native/all_headline_frames/P/ci95/0",
             "/lanes/a2-rivok-paddle-native/all_headline_frames/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a2-rivok-paddle-native/all_headline_frames/P/adjusted_ci95/0",
+            "/lanes/a2-rivok-paddle-native/all_headline_frames/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -662,9 +842,14 @@
         23.665677201559863,
         56.55727183261307
       ],
+      "adjusted_interval": [
+        19.737019684963464,
+        60.54443100539055
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/a2-rivok-paddle-native/condition_angle/P/ratio",
           "scale": 100,
@@ -672,7 +857,12 @@
           "interval": [
             "/lanes/a2-rivok-paddle-native/condition_angle/P/ci95/0",
             "/lanes/a2-rivok-paddle-native/condition_angle/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a2-rivok-paddle-native/condition_angle/P/adjusted_ci95/0",
+            "/lanes/a2-rivok-paddle-native/condition_angle/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -683,9 +873,14 @@
         49.22062350119904,
         69.6071536220235
       ],
+      "adjusted_interval": [
+        45.851986956281436,
+        71.3931822672077
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/a2-rivok-paddle-native/condition_crumpled/P/ratio",
           "scale": 100,
@@ -693,7 +888,12 @@
           "interval": [
             "/lanes/a2-rivok-paddle-native/condition_crumpled/P/ci95/0",
             "/lanes/a2-rivok-paddle-native/condition_crumpled/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a2-rivok-paddle-native/condition_crumpled/P/adjusted_ci95/0",
+            "/lanes/a2-rivok-paddle-native/condition_crumpled/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -704,9 +904,14 @@
         33.33333333333333,
         60.63423636645394
       ],
+      "adjusted_interval": [
+        29.284772577455502,
+        64.09762981493954
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/a2-rivok-paddle-native/condition_flat/P/ratio",
           "scale": 100,
@@ -714,7 +919,12 @@
           "interval": [
             "/lanes/a2-rivok-paddle-native/condition_flat/P/ci95/0",
             "/lanes/a2-rivok-paddle-native/condition_flat/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a2-rivok-paddle-native/condition_flat/P/adjusted_ci95/0",
+            "/lanes/a2-rivok-paddle-native/condition_flat/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -725,9 +935,14 @@
         14.903003119404914,
         52.47572118834617
       ],
+      "adjusted_interval": [
+        12.287188154721033,
+        57.67912658196862
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/a2-rivok-paddle-native/condition_lowlight/P/ratio",
           "scale": 100,
@@ -735,7 +950,12 @@
           "interval": [
             "/lanes/a2-rivok-paddle-native/condition_lowlight/P/ci95/0",
             "/lanes/a2-rivok-paddle-native/condition_lowlight/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a2-rivok-paddle-native/condition_lowlight/P/adjusted_ci95/0",
+            "/lanes/a2-rivok-paddle-native/condition_lowlight/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -746,9 +966,14 @@
         26.98484631652594,
         38.82247539580659
       ],
+      "adjusted_interval": [
+        25.64951989026063,
+        41.407213010457674
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/a1-rivok-tess-direct/all_headline_frames/P/ratio",
           "scale": 100,
@@ -756,7 +981,12 @@
           "interval": [
             "/lanes/a1-rivok-tess-direct/all_headline_frames/P/ci95/0",
             "/lanes/a1-rivok-tess-direct/all_headline_frames/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a1-rivok-tess-direct/all_headline_frames/P/adjusted_ci95/0",
+            "/lanes/a1-rivok-tess-direct/all_headline_frames/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -767,9 +997,14 @@
         22.08211189179967,
         35.82948876636286
       ],
+      "adjusted_interval": [
+        20.850289141143712,
+        38.17413203813636
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/a1-rivok-tess-direct/condition_angle/P/ratio",
           "scale": 100,
@@ -777,7 +1012,12 @@
           "interval": [
             "/lanes/a1-rivok-tess-direct/condition_angle/P/ci95/0",
             "/lanes/a1-rivok-tess-direct/condition_angle/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a1-rivok-tess-direct/condition_angle/P/adjusted_ci95/0",
+            "/lanes/a1-rivok-tess-direct/condition_angle/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -788,9 +1028,14 @@
         21.985139450068854,
         40.185116926731375
       ],
+      "adjusted_interval": [
+        19.561801417178096,
+        41.96603404127128
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/a1-rivok-tess-direct/condition_crumpled/P/ratio",
           "scale": 100,
@@ -798,7 +1043,12 @@
           "interval": [
             "/lanes/a1-rivok-tess-direct/condition_crumpled/P/ci95/0",
             "/lanes/a1-rivok-tess-direct/condition_crumpled/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a1-rivok-tess-direct/condition_crumpled/P/adjusted_ci95/0",
+            "/lanes/a1-rivok-tess-direct/condition_crumpled/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -809,9 +1059,14 @@
         22.098583610611104,
         38.59923531456378
       ],
+      "adjusted_interval": [
+        19.167428274465532,
+        41.031473155249934
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/a1-rivok-tess-direct/condition_flat/P/ratio",
           "scale": 100,
@@ -819,7 +1074,12 @@
           "interval": [
             "/lanes/a1-rivok-tess-direct/condition_flat/P/ci95/0",
             "/lanes/a1-rivok-tess-direct/condition_flat/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a1-rivok-tess-direct/condition_flat/P/adjusted_ci95/0",
+            "/lanes/a1-rivok-tess-direct/condition_flat/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -830,9 +1090,14 @@
         32.40072622317397,
         47.582683221623995
       ],
+      "adjusted_interval": [
+        30.144072099517643,
+        49.78196817913966
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/a1-rivok-tess-direct/condition_lowlight/P/ratio",
           "scale": 100,
@@ -840,7 +1105,12 @@
           "interval": [
             "/lanes/a1-rivok-tess-direct/condition_lowlight/P/ci95/0",
             "/lanes/a1-rivok-tess-direct/condition_lowlight/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a1-rivok-tess-direct/condition_lowlight/P/adjusted_ci95/0",
+            "/lanes/a1-rivok-tess-direct/condition_lowlight/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -851,9 +1121,14 @@
         28.038664166443432,
         41.63592193863151
       ],
+      "adjusted_interval": [
+        26.67944732297064,
+        44.200845475805004
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/stock-heb-direct/all_headline_frames/P/ratio",
           "scale": 100,
@@ -861,7 +1136,12 @@
           "interval": [
             "/lanes/stock-heb-direct/all_headline_frames/P/ci95/0",
             "/lanes/stock-heb-direct/all_headline_frames/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/stock-heb-direct/all_headline_frames/P/adjusted_ci95/0",
+            "/lanes/stock-heb-direct/all_headline_frames/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -872,9 +1152,14 @@
         25.67073274468773,
         41.30377705262368
       ],
+      "adjusted_interval": [
+        23.948433236096733,
+        44.835963653754185
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/stock-heb-direct/condition_angle/P/ratio",
           "scale": 100,
@@ -882,7 +1167,12 @@
           "interval": [
             "/lanes/stock-heb-direct/condition_angle/P/ci95/0",
             "/lanes/stock-heb-direct/condition_angle/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/stock-heb-direct/condition_angle/P/adjusted_ci95/0",
+            "/lanes/stock-heb-direct/condition_angle/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -893,9 +1183,14 @@
         23.72663599817647,
         42.05648926237161
       ],
+      "adjusted_interval": [
+        20.981944320910788,
+        44.1742480593542
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/stock-heb-direct/condition_crumpled/P/ratio",
           "scale": 100,
@@ -903,7 +1198,12 @@
           "interval": [
             "/lanes/stock-heb-direct/condition_crumpled/P/ci95/0",
             "/lanes/stock-heb-direct/condition_crumpled/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/stock-heb-direct/condition_crumpled/P/adjusted_ci95/0",
+            "/lanes/stock-heb-direct/condition_crumpled/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -914,9 +1214,14 @@
         22.64462539651395,
         39.022448379112795
       ],
+      "adjusted_interval": [
+        19.68121968121968,
+        41.866778764472
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/stock-heb-direct/condition_flat/P/ratio",
           "scale": 100,
@@ -924,7 +1229,12 @@
           "interval": [
             "/lanes/stock-heb-direct/condition_flat/P/ci95/0",
             "/lanes/stock-heb-direct/condition_flat/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/stock-heb-direct/condition_flat/P/adjusted_ci95/0",
+            "/lanes/stock-heb-direct/condition_flat/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -935,9 +1245,14 @@
         33.0011424554003,
         49.190385522953996
       ],
+      "adjusted_interval": [
+        30.427692145825663,
+        51.73668353135126
+      ],
+      "adjusted_of": 5,
       "source": {
-        "path": "results-040/ps_v1/result.json",
-        "sha256": "44a986507256c306b6f5bc1c43d3be6c782cbddda18f12de8d69cde3640c96df",
+        "path": "results-040/adjusted/ps_v1/result.json",
+        "sha256": "0664122a17dd038e2da1e1f9385c57007aaf30d0c8d26c6b5b9e20d92410e1d1",
         "pointers": {
           "value": "/lanes/stock-heb-direct/condition_lowlight/P/ratio",
           "scale": 100,
@@ -945,7 +1260,12 @@
           "interval": [
             "/lanes/stock-heb-direct/condition_lowlight/P/ci95/0",
             "/lanes/stock-heb-direct/condition_lowlight/P/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/stock-heb-direct/condition_lowlight/P/adjusted_ci95/0",
+            "/lanes/stock-heb-direct/condition_lowlight/P/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -956,9 +1276,14 @@
         69.55498789997311,
         76.23922413793103
       ],
+      "adjusted_interval": [
+        68.93944418650925,
+        77.44897959183673
+      ],
+      "adjusted_of": 4,
       "source": {
-        "path": "results-040/ucw/ucw-control-a1.json",
-        "sha256": "703d973cacb0e9f8dc28b77de9e667f59b404d55b49598535598930e998cd4cb",
+        "path": "results-040/adjusted/ucw/ucw-control-a1.json",
+        "sha256": "e4306316125217e57ab0354df3cb186a33cfbb97e9c11cf16f4eac782803d3f4",
         "pointers": {
           "value": "/lanes/c/field_recall_pct",
           "scale": 1,
@@ -966,7 +1291,12 @@
           "interval": [
             "/lanes/c/ci95/0",
             "/lanes/c/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/c/adjusted_ci95/0",
+            "/lanes/c/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -977,9 +1307,14 @@
         59.46018530952061,
         66.17414248021109
       ],
+      "adjusted_interval": [
+        58.65024102838779,
+        66.75743889479277
+      ],
+      "adjusted_of": 4,
       "source": {
-        "path": "results-040/ucw/ucw-control-a2.json",
-        "sha256": "0615af5ddc3cfcff63f5481d8f96740bfa46be5e8360de4eb88c899ffaf0e37d",
+        "path": "results-040/adjusted/ucw/ucw-control-a2.json",
+        "sha256": "b53b9c4f70fe3f165095b69eb0a6dec0e53e47a5ecd5af4761ceeaede4c866c7",
         "pointers": {
           "value": "/lanes/a/field_recall_pct",
           "scale": 1,
@@ -987,7 +1322,12 @@
           "interval": [
             "/lanes/a/ci95/0",
             "/lanes/a/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a/adjusted_ci95/0",
+            "/lanes/a/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -998,9 +1338,14 @@
         68.16304782203277,
         75.38757122035246
       ],
+      "adjusted_interval": [
+        67.4481271894368,
+        76.64695084642055
+      ],
+      "adjusted_of": 4,
       "source": {
-        "path": "results-040/ucw/ucw-control-a1.json",
-        "sha256": "703d973cacb0e9f8dc28b77de9e667f59b404d55b49598535598930e998cd4cb",
+        "path": "results-040/adjusted/ucw/ucw-control-a1.json",
+        "sha256": "e4306316125217e57ab0354df3cb186a33cfbb97e9c11cf16f4eac782803d3f4",
         "pointers": {
           "value": "/lanes/a/field_recall_pct",
           "scale": 1,
@@ -1008,7 +1353,12 @@
           "interval": [
             "/lanes/a/ci95/0",
             "/lanes/a/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/a/adjusted_ci95/0",
+            "/lanes/a/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     },
@@ -1019,9 +1369,14 @@
         65.54876043927139,
         72.35506059613495
       ],
+      "adjusted_interval": [
+        64.81530870782771,
+        73.41102404393544
+      ],
+      "adjusted_of": 4,
       "source": {
-        "path": "results-040/ucw/ucw-control-a1.json",
-        "sha256": "703d973cacb0e9f8dc28b77de9e667f59b404d55b49598535598930e998cd4cb",
+        "path": "results-040/adjusted/ucw/ucw-control-a1.json",
+        "sha256": "e4306316125217e57ab0354df3cb186a33cfbb97e9c11cf16f4eac782803d3f4",
         "pointers": {
           "value": "/lanes/b/field_recall_pct",
           "scale": 1,
@@ -1029,7 +1384,12 @@
           "interval": [
             "/lanes/b/ci95/0",
             "/lanes/b/ci95/1"
-          ]
+          ],
+          "adjusted_interval": [
+            "/lanes/b/adjusted_ci95/0",
+            "/lanes/b/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
         }
       }
     }
