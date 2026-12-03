@@ -314,7 +314,7 @@ def icon(label, inner):
 
 def row_label(lang, row):
     label = row["name"]
-    if row.get("notes") or row.get("star"):
+    if (row.get("notes") or row.get("star")) and not row.get("star_at_figure_only"):
         label += '<span class="star" aria-hidden="true">*</span>'
     if row["paid"]:
         label += paid_mark(lang)                      # before the icon: the open-able element ends the name's line

@@ -27,7 +27,7 @@ COLUMNS = {"all": ("all", "photo", "scan"), "office": ("all", "photo", "scan"),
 SET_OF = {"office": "ph1", "official": "p-mod-open", "hard": "psv1"}
 # one system's key (also the key in scorer's combined file) -> its id on PH1 / PS-v1 and its lane on P-mod-open
 SYSTEMS = {
-    "heocr-0.4.0": ("heocr", "heocr-0.4.0"), "rivok-full": ("rivok_tesseract", "rivok-full"),
+    "heocr-0.4.1": ("heocr", "heocr-0.4.1"), "rivok-full": ("rivok_tesseract", "rivok-full"),
     "rivok-lite": ("rivok_tesseract_lite", "rivok-lite"), "rivok-paddle": ("rivok_paddle", "rivok-paddle-native"),
     "tessdata-best": ("stock_tesseract", "best"), "tessdata-fast": ("tesseract_fast", "fast"),
     "claude-haiku-5-5": ("claude_haiku", "claude-haiku-5-5"), "gemini-3-8-flash": ("gemini_flash", "gemini-3-8-flash"),
@@ -58,6 +58,7 @@ TEXT = {
         "literature_line": "{pages} pages, unpointed and pointed; character errors, lower is better.",
         "chars": "Character errors", "col_filtered": "Character errors", "col_all_lines": "All lines",
         "unpointed": "Unpointed", "pointed": "Pointed",
+        "model_itself": "the model by itself, not the whole system",
         "lit_choice": "In this table each family's row is chosen on the unpointed figure.",
         "notes": "Notes ({n})",
         "ours_tag": "print kind chosen", "ours_old_kind": "Print kind chosen: old print.", "ours_lit_kind": "Print kind chosen: literature; pointed column: pointed.",
@@ -88,6 +89,7 @@ TEXT = {
         "literature_line": "{pages} עמודים, ללא ניקוד ומנוקד; שגיאות תווים, נמוך עדיף.",
         "chars": "שגיאות תווים", "col_filtered": "שגיאות תווים", "col_all_lines": "כל השורות",
         "unpointed": "ללא ניקוד", "pointed": "מנוקד",
+        "model_itself": "המודל לבדו, לא המערכת המלאה",
         "lit_choice": "בטבלה הזו השורה של כל משפחה נבחרת לפי הנתון ללא ניקוד.",
         "notes": "הערות ({n})",
         "ours_tag": "סוג הדפוס נבחר", "ours_old_kind": "סוג הדפוס שנבחר: ישן.", "ours_lit_kind": "סוג הדפוס שנבחר: ספרות; בעמודה המנוקדת: מנוקד.",
@@ -173,6 +175,8 @@ def figure_of(docs, column, system, measure, data, config, scores, combined):
                     "registered": registered and registered["value"]}
         return {"status": given["status"]}
     found = published(docs, column, system, measure, data, config, scores) if docs != "all" else None
+    if found and combined.get("views", {}).get(docs):      # the choice shows the combined measure, not delivered for this system yet
+        return {"status": "pending", "registered": found["value"]}
     return found or {"status": "pending"}
 
 
@@ -202,7 +206,7 @@ def behind_icon(full, about=""):
 def system_label(lang, data, config, system):
     sys_id, _ = SYSTEMS[system]
     entry = {s["id"]: s for s in data["systems"]}[sys_id]
-    ours = system == "heocr-0.4.0"
+    ours = system == "heocr-0.4.1"
     full = tables.rich(entry["name"][lang])
     if entry.get("about"):                                                    # a service: model and request settings
         about = behind_icon(full, f'<small class="benchmark-fraction">{tables.rich(entry["about"][lang])}</small>')
@@ -262,7 +266,8 @@ def cell_html(lang, row, column):
     t = TEXT[lang]
     figure = row["figures"][column]
     if "status" in figure:
-        return f'<td class="num"><span class="pending">{e(t[figure["status"]])}</span></td>'
+        extra = tables.more(tables.STR[lang]["cell_more"], combined_detail(lang, figure)) if figure.get("registered") is not None else ""
+        return f'<td class="num"><span class="pending">{e(t[figure["status"]])}</span>{extra}</td>'
     extra = ""
     if "interval" in figure:
         inner = combined_detail(lang, figure)
@@ -423,7 +428,8 @@ def reader_cell(lang, row, column, label):
     extra = figure.get("extra", "")
     if extra.startswith('<small class="benchmark-fraction">'):
         extra = main_sets.icon(label, extra)
-    return (f'<td class="num"><strong class="benchmark-score">{score(lang, main_sets.rel.percentage(figure["value"]), row.get("best", {}).get(column))}'
+    star = '<span class="star" aria-hidden="true">*</span>' if figure.get("star") else ""
+    return (f'<td class="num"><strong class="benchmark-score">{score(lang, main_sets.rel.percentage(figure["value"]), row.get("best", {}).get(column))}{star}'
             f'</strong>{extra}</td>')
 
 
@@ -555,8 +561,14 @@ def literature_rows(lang, config, scores, version):
             entry["figures"][column] = figure
             entry["notes"] = entry["notes"] + [note.replace('<span class="row-note">', f'<span class="row-note">{e(t[column])}: ') for note in service["notes"]]
     ours = pending_row(lang, "ours_lit", columns, version)
+    set_config = config["sets"]["pby-h-open"]
+    alone = [r for r in main_sets.pbyh_rows(config, lang, scores, set_config) if r["id"] == set_config["heocr_model"]]
+    if len(alone) != 1:
+        raise main_sets.SetError("literature: the literature model is not measured on the unpointed set")
+    ours["figures"]["unpointed"] = {"value": alone[0]["values"]["cer_b"], "extra": alone[0]["extras"].get("cer_b", ""), "star": True}
+    ours["notes"] = [f'<span class="row-note">{e(t["model_itself"])}</span>']
     filled = False
-    for column, set_id, primary in (("unpointed", "pby-h-open", "consonantal"), ("pointed", "pby-h-pointed", "niqqud_kept")):
+    for column, set_id, primary in (("pointed", "pby-h-pointed", "niqqud_kept"),):
         lane = system_lane(config["sets"][set_id], version)
         if not lane:
             continue
@@ -581,6 +593,7 @@ def literature_rows(lang, config, scores, version):
         entry.pop("choice_rank", None)
         out.append(entry)
     ours["rank"] = ours["figures"]["unpointed"].get("value")
+    ours["star_at_figure_only"] = len(ours["notes"]) == 1      # its only note is the figure's: the asterisk stands there
     # a family's row is chosen on the first column, the larger set; a family with no figure there yet, on the second
     with_first = {r["family"] for r in out if r.get("family") and r.get("rank") is not None}
     for entry in out:

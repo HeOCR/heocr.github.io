@@ -49,7 +49,7 @@
       ],
       "partial": {},
       "lanes": {
-        "heocr-0.4.0": {
+        "heocr-0.4.1": {
           "system": "heocr"
         },
         "claude-haiku-5-5": {
@@ -96,7 +96,10 @@
       "partial": {},
       "lanes": {
         "claude-haiku-5-5": {},
-        "gemini-3-8-flash": {}
+        "gemini-3-8-flash": {},
+        "heocr-0.4.1": {
+          "system": true
+        }
       },
       "columns": [
         "filtered",
@@ -170,7 +173,10 @@
       "partial": {},
       "lanes": {
         "claude-haiku-5-5": {},
-        "gemini-3-8-flash": {}
+        "gemini-3-8-flash": {},
+        "heocr-0.4.1": {
+          "system": true
+        }
       },
       "columns": [
         "niqqud_kept"
@@ -178,8 +184,8 @@
       "view_notes": {
         "claude-haiku-5-5": [
           {
-            "en": "These two rows were scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
-            "he": "שתי השורות האלה נוקדו עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
+            "en": "This row was scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
+            "he": "השורה הזו נוקדה עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
             "values": []
           },
           {
@@ -193,8 +199,15 @@
         ],
         "gemini-3-8-flash": [
           {
-            "en": "These two rows were scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
-            "he": "שתי השורות האלה נוקדו עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
+            "en": "This row was scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
+            "he": "השורה הזו נוקדה עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
+            "values": []
+          }
+        ],
+        "heocr-0.4.1": [
+          {
+            "en": "This row was scored with a rebuilt page list: the set's run list was lost in a clean-up. It was accepted only after an earlier reading reproduced exactly.",
+            "he": "השורה הזו נוקדה עם רשימת עמודים ששוחזרה: רשימת ההרצה של הקבוצה אבדה בניקוי. היא אושרה רק אחרי שקריאה קודמת שוחזרה בדיוק.",
             "values": []
           }
         ]
@@ -329,6 +342,48 @@
         "pointers": {
           "value": "/regions",
           "scale": 1
+        }
+      }
+    },
+    "p-hist-open|heocr-0.4.1|all": {
+      "value": 13.844142607077176,
+      "evaluations": 1,
+      "interval": [
+        8.51046590141796,
+        18.786038287076188
+      ],
+      "source": {
+        "path": "results-041/system/phist.json",
+        "sha256": "7dad33c1bf968dd2fb92be85f511ab9e0e6f12dc76c9057019fd19076ade7ebf",
+        "pointers": {
+          "value": "/lanes/heocr-0.4.1/all_eligible/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/heocr-0.4.1/all_eligible/ci95/0",
+            "/lanes/heocr-0.4.1/all_eligible/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|heocr-0.4.1|filtered": {
+      "value": 13.604408563134978,
+      "evaluations": 1,
+      "interval": [
+        8.455211446404485,
+        18.466809859875216
+      ],
+      "source": {
+        "path": "results-041/system/phist.json",
+        "sha256": "7dad33c1bf968dd2fb92be85f511ab9e0e6f12dc76c9057019fd19076ade7ebf",
+        "pointers": {
+          "value": "/lanes/heocr-0.4.1/common_filtered/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/heocr-0.4.1/common_filtered/ci95/0",
+            "/lanes/heocr-0.4.1/common_filtered/ci95/1"
+          ]
         }
       }
     },
@@ -699,68 +754,6 @@
           "adjusted_interval": [
             "/lanes/google-vision/P/filtered/pooled/adjusted_ci95/0",
             "/lanes/google-vision/P/filtered/pooled/adjusted_ci95/1"
-          ],
-          "adjusted_of": "/n_evaluations"
-        }
-      }
-    },
-    "p-mod-open|heocr-0.4.0|O": {
-      "value": 4.400411734431292,
-      "evaluations": 1,
-      "interval": [
-        3.683554922846175,
-        5.444441839199044
-      ],
-      "adjusted_interval": [
-        3.683554922846175,
-        5.444441839199044
-      ],
-      "adjusted_of": 1,
-      "source": {
-        "path": "results-paid/pmod/result.json",
-        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
-        "pointers": {
-          "value": "/lanes/heocr-0.4.0/O/filtered/pooled/cer",
-          "scale": 100,
-          "evaluations": "/n_evaluations",
-          "interval": [
-            "/lanes/heocr-0.4.0/O/filtered/pooled/ci95/0",
-            "/lanes/heocr-0.4.0/O/filtered/pooled/ci95/1"
-          ],
-          "adjusted_interval": [
-            "/lanes/heocr-0.4.0/O/filtered/pooled/adjusted_ci95/0",
-            "/lanes/heocr-0.4.0/O/filtered/pooled/adjusted_ci95/1"
-          ],
-          "adjusted_of": "/n_evaluations"
-        }
-      }
-    },
-    "p-mod-open|heocr-0.4.0|P": {
-      "value": 15.305124388688071,
-      "evaluations": 1,
-      "interval": [
-        7.9724349530639325,
-        26.146417538913713
-      ],
-      "adjusted_interval": [
-        7.9724349530639325,
-        26.146417538913713
-      ],
-      "adjusted_of": 1,
-      "source": {
-        "path": "results-paid/pmod/result.json",
-        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
-        "pointers": {
-          "value": "/lanes/heocr-0.4.0/P/filtered/pooled/cer",
-          "scale": 100,
-          "evaluations": "/n_evaluations",
-          "interval": [
-            "/lanes/heocr-0.4.0/P/filtered/pooled/ci95/0",
-            "/lanes/heocr-0.4.0/P/filtered/pooled/ci95/1"
-          ],
-          "adjusted_interval": [
-            "/lanes/heocr-0.4.0/P/filtered/pooled/adjusted_ci95/0",
-            "/lanes/heocr-0.4.0/P/filtered/pooled/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
@@ -1144,6 +1137,27 @@
           "interval": [
             "/lanes/gemini-3-8-flash/niqqud_kept/ci95/0",
             "/lanes/gemini-3-8-flash/niqqud_kept/ci95/1"
+          ]
+        }
+      }
+    },
+    "pby-h-pointed|heocr-0.4.1|niqqud_kept": {
+      "value": 17.090069284064665,
+      "evaluations": 1,
+      "interval": [
+        13.062424528797187,
+        21.298273442742968
+      ],
+      "source": {
+        "path": "results-041/system/pointed.json",
+        "sha256": "fb0143b81457b58a4bad643c52bbc49db668d60f2071500522d2175e110a87a8",
+        "pointers": {
+          "value": "/lanes/heocr-0.4.1/niqqud_kept/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/heocr-0.4.1/niqqud_kept/ci95/0",
+            "/lanes/heocr-0.4.1/niqqud_kept/ci95/1"
           ]
         }
       }

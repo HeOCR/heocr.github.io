@@ -48,13 +48,14 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(len(ours), 1, (lang, [r[1] for r in rows]))
                 self.assertNotIn("extra", ours[0][0])
                 self.assertEqual([r[1] for r in rows if r[1].lower().startswith("heocr") and "ours" not in r[0]], [], lang)
-                self.assertTrue(ours[0][1].startswith("heocr 0.4."), ours[0][1])
+                self.assertTrue(ours[0][1].startswith("heocr 0.4.1"), ours[0][1])
+                self.assertNotIn("0.4.0", ours[0][1])
         for word in ("model alone", "off-domain", "MEASURED v1"):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
-        allowed = {"heocr 0.4.0", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
+        allowed = {"heocr 0.4.1", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "heocr 0.4.1"}
         for table in re.findall(r"<table>.*?</table>", self.pages["en"], re.S):
@@ -94,9 +95,9 @@ class FourTablesTest(unittest.TestCase):
 
     def test_the_combined_figure_comes_from_scorers_file_and_is_never_made_up(self):
         self.assertEqual(len(self.combined["source"]["sha256"]), 64)
-        for measure, wanted in (("P", "12.4%"), ("O", "3.8%")):
-            ours = next(r for r in self.rows(self.view("all", measure)) if "ours" in r[0])
-            self.assertIn(wanted, ours[3])
+        for measure, wanted in (("P", "14.7%"), ("O", "3.7%")):
+            row = next(r for r in self.rows(self.view("all", measure)) if r[1].startswith("Claude Haiku" if measure == "P" else "Google Vision"))
+            self.assertIn(wanted, row[3])
         empty = {**self.combined, "views": {}}
         html = tables.page("en", self.data, self.config, self.scores, empty)
         body = html.split('data-docs="all" data-measure="P"')[1].split("<tbody>")[1].split("</tbody>")[0]
@@ -131,12 +132,12 @@ class FourTablesTest(unittest.TestCase):
         self.assertIn('#modern:has(#docs-all:checked) .docs-note[data-docs="all"] { display: block; }', css)
         shown = [r[1].split("Paid")[0].strip() for r in self.rows(self.view("all", "P")) if "extra" not in r[0]]
         self.assertEqual(sorted(s.replace("*", "") for s in shown),
-                         sorted(["heocr 0.4.0", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "Rivok Full", "Tesseract (Best)"]))
+                         sorted(["heocr 0.4.1", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "Rivok Full", "Tesseract (Best)"]))
 
     def test_closed_a_table_is_our_row_and_the_best_of_each_family(self):
         shown = [r[1].split("Shown")[0] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]]
         self.assertEqual(sorted(re.split(r"Paid", s)[0].strip() for s in shown),            # the combined figure's family rows
-                         sorted(["heocr 0.4.0", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5"]))
+                         sorted(["heocr 0.4.1", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5"]))
         letters = [r[1] for r in self.rows(self.view("office", "O")) if "extra" not in r[0]]
         self.assertEqual(sorted(r[1] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]), sorted(letters))
 
@@ -144,7 +145,7 @@ class FourTablesTest(unittest.TestCase):
         def marked(view, column, kind):
             return [name for classes, name, _, cells in self.rows(view)
                     if f"mk-{kind}" in re.findall(r"<td.*?</td>", cells, re.S)[column]]
-        self.assertTrue(marked(self.view("all", "P"), 0, "c")[0].startswith("heocr"))
+        self.assertTrue(marked(self.view("all", "P"), 0, "c")[0].startswith("Claude Haiku"))   # ours waits for its figure there
         self.assertTrue(marked(self.view("all", "O"), 0, "o")[0].startswith("Google Vision"))
         self.assertTrue(marked(self.section("reports"), 0, "c")[0].startswith("heocr"))                 # higher is better there
         for column in (0, 1):                                                  # the pointed column too: closed and opened
@@ -186,12 +187,31 @@ class FourTablesTest(unittest.TestCase):
         self.assertIn(".set-block:has(> details.show-all[open]) .star-note { display: block; }", css)
         self.assertIn("@supports not selector(:has(*)) { .set-block .star-note", css)
 
-    def test_old_books_and_literature_hold_no_figure_of_an_unreleased_build(self):
-        for key in ("old-books", "literature"):
-            ours = next(r for r in self.rows(self.section(key)) if "ours" in r[0])
-            self.assertEqual(set(re.sub(r"<[^>]+>", "", c) for c in re.findall(r"<td.*?</td>", ours[3], re.S)), {"in preparation"}, key)
-        self.assertEqual([k for k in self.config["cells"] if "heocr-0.4.1" in k], [])
-        self.assertNotIn("results-041", json.dumps(self.config))
+    def values(self, cells):
+        return [re.sub(r"<[^>]+>", "", c.split("<details")[0]).split(" (")[0] for c in re.findall(r"<td.*?</td>", cells, re.S)]
+
+    def test_0_4_1_figures_and_the_literature_model_by_itself(self):
+        old = next(r for r in self.rows(self.section("old-books")) if "ours" in r[0])
+        self.assertTrue(self.values(old[3])[0].startswith("13.60%"), self.values(old[3]))
+        _, _, label, cells = next(r for r in self.rows(self.section("literature")) if "ours" in r[0])
+        values = self.values(cells)
+        self.assertTrue(values[0].startswith("3.85%") and values[1].startswith("17.09%"), values)
+        unpointed, pointed = re.findall(r"<td.*?</td>", cells, re.S)
+        self.assertIn('<span class="star" aria-hidden="true">*</span>', unpointed)            # the asterisk at the figure
+        self.assertNotIn('class="star"', pointed)
+        self.assertIn("the model by itself, not the whole system", label)
+        self.assertIn("mk-c mk-o", unpointed)                                                # the column's best, marked as always
+        self.assertNotIn("5.54%", self.section("literature"))
+
+    def test_where_0_4_1_is_not_released_our_row_waits_and_0_4_0_is_gone(self):
+        self.assertEqual([k for k in self.config["cells"] if "heocr-0.4.0" in k], [])
+        for docs in f.DOCS:
+            ours = next(r for r in self.rows(self.view(docs, "P")) if "ours" in r[0])
+            self.assertEqual({re.sub(r"<[^>]+>", "", c.split("<details")[0]) for c in re.findall(r"<td.*?</td>", ours[3], re.S)}, {"in preparation"}, docs)
+        office = next(r for r in self.rows(self.view("office", "P")) if "ours" in r[0])
+        self.assertIn("registered figure, pooled: 0.9%", office[3].replace("&#x27;", "'"))   # PH1's own figure sits behind the icon
+        ucw = next(r for r in self.rows(self.section("reports")) if "ours" in r[0])
+        self.assertTrue(self.values(ucw[3])[0].startswith("73.1%"), self.values(ucw[3]))
 
     def test_the_literature_services_have_both_columns_and_their_notes_name_the_column(self):
         section = self.section("literature").replace("&#x27;", "'")
@@ -200,7 +220,7 @@ class FourTablesTest(unittest.TestCase):
             self.assertNotIn("extra", classes, start)                            # alone in its family: shown closed
             values = [re.sub(r"<[^>]+>", "", c.split("<details")[0]).split(" (")[0] for c in re.findall(r"<td.*?</td>", cells, re.S)]
             self.assertTrue(values[0].startswith(unpointed) and values[1].startswith(pointed), (start, values))
-            self.assertIn("Pointed: These two rows were scored with a rebuilt page list", label)
+            self.assertIn("Pointed: This row was scored with a rebuilt page list", label)
         self.assertIn("Pointed: 24 of 24 images were sent as high-quality JPEG", section)
         self.assertIn("Unpointed: 70 of 96 images were sent as high-quality JPEG", section)
         self.assertIn("Unpointed: The service's safety filter refused 1 of 96 images", section)
