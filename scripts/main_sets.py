@@ -35,6 +35,9 @@ TEXT = {
         "primary": "Page character error rate (CER), lower is better.", "filtered": "Filtered view.",
         "primary_pointed": "Page CER with vowel points kept, lower is better.",
         "system": "System or model",
+        "col_P": "CER", "col_O": "CER, order and spacing ignored",
+        "o_note": "The second figure first puts the reference lines in the order the reader read them, and ignores spaces: line order and word spacing don't count in it.",
+        "disagree": "The two measures disagree about which reader leads on this set.",
         "chosen": "Shown when closed: best of its family",
         "choice_note": "Each family's row is chosen by its result on this same set, which favours the other readers against our row.",
         "partial": "Partial: on {n} pages; never chosen as its family's row",
@@ -46,6 +49,9 @@ TEXT = {
         "primary": "שגיאת תווים בעמוד (CER), נמוך עדיף.", "filtered": "תצוגה מסוננת.",
         "primary_pointed": "שגיאת תווים בעמוד (CER) כולל ניקוד, נמוך עדיף.",
         "system": "מערכת או מודל",
+        "col_P": "CER", "col_O": "CER בלי תלות בסדר וברווחים",
+        "o_note": "בנתון השני שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים עליו.",
+        "disagree": "שני המדדים חלוקים בשאלה איזה מנוע מוביל על קבוצה זו.",
         "chosen": "מוצגת בתצוגה הסגורה: הטובה ביותר במשפחה",
         "choice_note": "השורה של כל משפחה נבחרה לפי התוצאה שלה על אותה קבוצה עצמה, וזה מטיב עם המנועים האחרים לעומת השורה שלנו.",
         "partial": "חלקי: על {n} עמודים; לא נבחר לייצג את המשפחה",
@@ -135,13 +141,14 @@ def _name(text: str) -> str:
 def model_row(config, lang, loader, reader, label, values, *, extras=None, about=(), visible=(), url=None, set_config=None):
     t = TEXT[lang]
     heocr = reader.startswith("heocr")
-    ours = reader == set_config["heocr_model"] and not set_config.get("system_row")
+    alone = reader == set_config["heocr_model"]
+    ours = alone and not set_config.get("lanes")                           # a measured system row takes our place
     label = config.get("names", {}).get(reader, label)                      # the page's own name, e.g. Tesseract and its data file
     name = _name(label)
     about = list(about)
     partial = set_config.get("partial", {})
     visible = list(visible) + ([e(t["partial"].format(n=partial[reader]))] if reader in partial else [])
-    if ours:
+    if alone:
         name += f', {e(t["alone"])}'
         about.insert(0, e(t["alone_about"]))
     if url:
@@ -239,25 +246,62 @@ def pointed_rows(config, lang, scores, set_config):
 ROWS = {"pmod": pmod_rows, "phist": phist_rows, "pbyh": pbyh_rows, "pointed": pointed_rows}
 
 
-def system_row_for(config, lang, set_id, set_config):
-    """A later "heocr as a system" row of a model set: from the data file, its figures filled from scorer's file."""
-    spec = set_config.get("system_row")
-    if not spec:
-        return None
-    values, extras = {}, {}
-    for column in ANCHOR_COLUMNS[set_config["loader"]]:
-        cell = config["cells"].get(f"{set_id}|heocr|{column}")
-        values[column] = None if not cell or cell.get("value") is None else Fraction(str(cell["value"])) / 100
+def lane_cell(config, set_id, lane, column):
+    return config["cells"].get(f"{set_id}|{lane}|{column}")
+
+
+def lane_rows(config, lang, set_id, set_config, older):
+    """A model set whose lanes were measured again, as systems and services: figures from the file's cells (data/main-tables.json,
+    filled from scorer's file), names and row notes kept from the older row of the same reader. Older rows stay under the button."""
+    import build_system_tables as tables                                    # imported here: that module imports this one
+    t = TEXT[lang]
+    by_id = {row["id"]: row for row in older}
+    system_data = {s["id"]: s for s in tables.load()["systems"]}
+    rows, replaced = [], set()
+    for lane, spec in set_config["lanes"].items():
+        values, cells = {}, {}
+        for column in set_config["columns"]:
+            cell = lane_cell(config, set_id, lane, column)
+            if not cell or cell.get("value") is None:
+                raise SetError(f"{set_id}: lane {lane} has no {column} figure")
+            cells[column] = cell
+            values[column] = Fraction(str(cell["value"])) / 100
+        if spec.get("system"):
+            source = system_data[spec["system"]]
+            row = {"id": lane, "name": tables.rich(source["name"][lang]), "plain": source["name"]["en"], "family": None, "paid": False,
+                   "ours": True, "heocr": True, "about": tables.parts_detail(tables.STR[lang], lang, source["parts"]),
+                   "about_label": tables.STR[lang]["parts"], "visible": []}
+        elif spec.get("old"):
+            if spec["old"] not in by_id:
+                raise SetError(f"{set_id}: no older row {spec['old']}")
+            replaced.add(spec["old"])
+            row = {**by_id[spec["old"]], "id": lane}
+        else:
+            row = {"id": lane, "name": _name(spec["name"]), "plain": spec["name"], "family": spec["family"], "paid": False,
+                   "ours": False, "heocr": False, "about": "", "about_label": t["about"], "visible": []}
+        row.update(partial=lane in set_config.get("partial", {}), values=values, rank=values[set_config["primary"]],
+                   extras={column: tables.detail(tables.STR[lang], cell) for column, cell in cells.items()})
+        rows.append(row)
     primary = ANCHOR_COLUMNS[set_config["loader"]][0]
-    if values[primary] is None:
-        raise SetError(f"{set_id}: a system row is named but its primary figure is not filled")
-    about = spec.get("about", {}).get(lang)
-    return {"id": "heocr-system", "name": e(spec["name"][lang]), "plain": spec["name"][lang], "family": None, "paid": False,
-            "ours": True, "heocr": True, "partial": False, "values": values, "rank": values[primary], "extras": extras,
-            "about": _about([e(about)] if about else []), "about_label": TEXT[lang]["about"], "visible": []}
+    for row in older:
+        if row["id"] in replaced:
+            continue
+        note = set_config.get("earlier", {}).get(row["id"])
+        rows.append({**row, "family": None, "ours": False, "values": {set_config["primary"]: row["values"][primary]},
+                     "rank": row["rank"], "extras": {set_config["primary"]: row["extras"].get(primary, "")},
+                     "visible": row["visible"] + ([e(note[lang])] if note else [])})
+    return rows
 
 
-def set_notes(lang, loader, scores):
+def measures_disagree(config, set_id, set_config):
+    """True when the two measures put different readers first (a flagged diagnostic never counts as leading)."""
+    flagged = {"gemini-3-8-flash"}
+    lanes = [lane for lane in set_config["lanes"] if lane not in flagged]
+    leaders = {min(lanes, key=lambda lane: lane_cell(config, set_id, lane, column)["value"]) for column in set_config["columns"]}
+    return len(leaders) > 1
+
+
+def set_notes(lang, loader, scores, extra=()):
     """The eval-passed notes of the per-model page for this set, in one closed box under the table."""
     rt = rel.T[lang]
     caveat = rel.caveat
@@ -285,7 +329,7 @@ def set_notes(lang, loader, scores):
         texts = [rt["pointed_primary"], rt["pointed_editions"], rt["pbyh_masked"].format(masked=data["masked_lines"]),
                  rt["pointed_higher"], rt["pointed_paired"], rt["pointed_caveat"]]
         notes = [caveat(rt["pointed_intro"], css="benchmark-intro"), *[caveat(x) for x in texts if x]]
-    return rel.table_notes(rt, f"main-{loader}", [], caveats=notes)
+    return rel.table_notes(rt, f"main-{loader}", [], caveats=[*notes, *[caveat(x) for x in extra]])
 
 
 def set_line(lang, loader, scores):
@@ -355,13 +399,16 @@ def model_section(lang, config, scores, set_id):
     set_config = config["sets"][set_id]
     loader = set_config["loader"]
     rt, t = rel.T[lang], TEXT[lang]
-    columns = ANCHOR_COLUMNS[loader]
     rows = ROWS[loader](config, lang, scores, set_config)
-    system = system_row_for(config, lang, set_id, set_config)
-    if system:
-        rows.append(system)
-    elif not any(row["ours"] for row in rows):
-        raise SetError(f"{set_id}: the set's HeOCR model {set_config['heocr_model']} is not measured on it")
+    if set_config.get("lanes"):
+        columns = tuple(set_config["columns"])
+        labels = [t[f"col_{column}"] for column in columns]
+        rows = lane_rows(config, lang, set_id, set_config, rows)
+    else:
+        columns = ANCHOR_COLUMNS[loader]
+        labels = [rt[column] for column in columns]
+    if not any(row["ours"] for row in rows):
+        raise SetError(f"{set_id}: no row of ours among the set's rows")
 
     def cell(row, column):
         value = row["values"].get(column)
@@ -369,15 +416,21 @@ def model_section(lang, config, scores, set_id):
             return '<td class="num">—</td>'
         extra = row["extras"].get(column, "")
         if extra.startswith('<small class="benchmark-fraction">'):             # detail sits behind the grey icon
-            extra = icon(rt["cell_more"] if column == "cer_b" else rt["cell_detail"], extra)
+            extra = icon(rt["cell_more"] if column == "cer_b" or set_config.get("lanes") else rt["cell_detail"], extra)
         return f'<td class="num"><strong class="benchmark-score">{rel.percentage(value)}</strong>{extra}</td>'
 
     title = rt[TITLE_KEY[loader]]
-    head = [e(t["system"]), *[e(rt[column]) for column in columns]]
+    head = [e(t["system"]), *[e(label) for label in labels]]
     table = render_table(lang, f"{set_id}-table", title, head, rows, columns, cell, families=config["families"])
+    disagree = ""
+    if set_config.get("lanes") and measures_disagree(config, set_id, set_config):
+        disagree = f'<p class="note set-statement">{e(t["disagree"])}</p>'
+    notes = set_notes(lang, loader, scores, extra=[t["o_note"]] if set_config.get("lanes") else [])
+    # with intervals on the rows, the per-model page's "no per-reader interval" sentence no longer holds: keep its first sentence
+    claim = "first" if loader == "pbyh" or set_config.get("lanes") else "full"
     return (f'<section id="{set_id}" class="wrap domain"><h2>{e(title)} <small class="set-code">{e(set_config["code"])}</small></h2>'
-            f'<p class="note">{set_line(lang, loader, scores)}</p>{table}'
-            f'{rel.ranking_line(lang, "first" if loader == "pbyh" else "full")}{set_notes(lang, loader, scores)}</section>\n')
+            f'<p class="note">{set_line(lang, loader, scores)}</p>{disagree}{table}'
+            f'{rel.ranking_line(lang, claim)}{notes}</section>\n')
 
 
 def set_title(lang, config, set_id):

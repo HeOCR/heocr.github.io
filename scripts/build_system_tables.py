@@ -35,7 +35,7 @@ PARTS = ("detector", "updown", "recognizer", "order", "tables")
 STR = {
     "en": {
         "title": "Benchmarks: heocr as a system",
-        "lede": "The first three sets compare whole systems, each run on its own defaults, the way a user would run it. The other sets compare readers as they were run then; our row there is one of our reading models, marked “model alone”.",
+        "lede": "In the first four sets our row is heocr on its defaults, the way a user would run it. In the other sets our row is one of our reading models, marked “model alone”.",
         "preview": "Preview of the table layout. Every figure is a placeholder (–) until the release run; nothing is measured yet.",
         "reading": "Open the small ⓘ beside a row name to see what is in the system, and beside a figure to see what stands behind it: evaluations and interval where we have them.",
         "families": "Each set shows our row and the best of each other family; the button under a table shows everything measured on the set. Rows are in the order of the result.",
@@ -52,7 +52,7 @@ STR = {
     },
     "he": {
         "title": "מדדי ביצועים: heocr כמערכת",
-        "lede": "שלוש הקבוצות הראשונות משוות מערכות שלמות, כל אחת על ברירות המחדל שלה, כפי שמשתמש היה מפעיל אותה. שאר הקבוצות משוות מנועים כפי שהורצו אז; השורה שלנו שם היא אחד ממודלי הקריאה שלנו, ומסומנת „מודל בלבד”.",
+        "lede": "בארבע הקבוצות הראשונות השורה שלנו היא heocr על ברירות המחדל שלה, כפי שמשתמש היה מפעיל אותה. בשאר הקבוצות השורה שלנו היא אחד ממודלי הקריאה שלנו, ומסומנת „מודל בלבד”.",
         "preview": "תצוגה מקדימה של פריסת הטבלאות. כל נתון הוא מקום שמור (–) עד לריצת השחרור; עדיין לא נמדד דבר.",
         "reading": "ליד שם השורה אפשר לפתוח את ⓘ הקטן כדי לראות מה במערכת, וליד נתון כדי לראות על מה הוא מבוסס: מספר ההערכות והמרווח, היכן שיש.",
         "families": "בכל קבוצה מוצגים השורה שלנו והטוב ביותר מכל משפחה אחרת; הכפתור שמתחת לטבלה מציג את כל מה שנמדד על הקבוצה. השורות מסודרות לפי התוצאה.",

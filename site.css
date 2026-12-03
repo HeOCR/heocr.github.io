@@ -762,3 +762,4 @@ details.show-all[open] .when-open { display: inline; }
 .set-block .shown-mark { display: none; color: var(--muted); font-size: 0.66rem; font-weight: 600; line-height: 1.25; white-space: normal; }
 .set-block:has(> details.show-all[open]) .shown-mark { display: block; }
 @supports not selector(:has(*)) { .set-block tr.extra { display: table-row; } details.show-all { display: none; } .set-block .shown-mark { display: block; } }
+.set-statement { font-weight: 600; color: var(--text); }

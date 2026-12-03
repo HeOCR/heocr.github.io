@@ -42,36 +42,696 @@
       "loader": "pmod",
       "code": "P-mod-open v0",
       "heocr_model": "heocr-modern-capture-1k",
-      "primary": "cer",
+      "primary": "P",
+      "columns": [
+        "P",
+        "O"
+      ],
       "partial": {},
-      "system_row": null
+      "lanes": {
+        "heocr-0.4.0": {
+          "system": "heocr"
+        },
+        "claude-haiku-5-5": {
+          "old": "claude-haiku-5-5"
+        },
+        "gemini-3-8-flash": {
+          "old": "gemini-3-8-flash"
+        },
+        "google-vision": {
+          "old": "google-vision"
+        },
+        "google-docai": {
+          "old": "google-docai"
+        },
+        "rivok-full": {
+          "old": "rivok-full"
+        },
+        "rivok-lite": {
+          "old": "rivok-lite"
+        },
+        "rivok-paddle-native": {
+          "name": "Rivok Paddle (paddleocr-hebrew, native)",
+          "family": "rivok"
+        },
+        "best": {
+          "old": "tessdata-best"
+        },
+        "fast": {
+          "old": "tessdata-fast"
+        }
+      },
+      "earlier": {
+        "paddle": {
+          "en": "Earlier run on CPU",
+          "he": "הרצה קודמת, על CPU"
+        }
+      }
     },
     "p-hist-open": {
       "loader": "phist",
       "code": "P-hist-open v0.1",
       "heocr_model": "heocr-p-hist-v1-1",
       "primary": "cer",
-      "partial": {},
-      "system_row": null
+      "partial": {}
     },
     "pby-h-open": {
       "loader": "pbyh",
       "code": "PBY-H v1",
       "heocr_model": "heocr-literature-measured-v1-0",
       "primary": "cer_b",
-      "partial": {},
-      "system_row": null
+      "partial": {}
     },
     "pby-h-pointed": {
       "loader": "pointed",
       "code": "PBY-H v0.1",
       "heocr_model": "heocr-arm-c-pointed-60k",
       "primary": "cer",
-      "partial": {},
-      "system_row": null
+      "partial": {}
     }
   },
-  "cells": {},
+  "cells": {
+    "p-mod-open|best|O": {
+      "value": 7.004632012352033,
+      "evaluations": 1,
+      "interval": [
+        5.582215258055038,
+        9.324226982898914
+      ],
+      "adjusted_interval": [
+        5.582215258055038,
+        9.324226982898914
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/best/O/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/best/O/filtered/pooled/ci95/0",
+            "/lanes/best/O/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/best/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/best/O/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|best|P": {
+      "value": 15.950102771280743,
+      "evaluations": 1,
+      "interval": [
+        8.338138333876508,
+        26.16119591038547
+      ],
+      "adjusted_interval": [
+        8.338138333876508,
+        26.16119591038547
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/best/P/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/best/P/filtered/pooled/ci95/0",
+            "/lanes/best/P/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/best/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/best/P/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|claude-haiku-5-5|O": {
+      "value": 5.5326814204837875,
+      "evaluations": 1,
+      "interval": [
+        2.9329837784696053,
+        9.755561329522514
+      ],
+      "adjusted_interval": [
+        2.9329837784696053,
+        9.755561329522514
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/O/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/O/filtered/pooled/ci95/0",
+            "/lanes/claude-haiku-5-5/O/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/claude-haiku-5-5/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/claude-haiku-5-5/O/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|claude-haiku-5-5|P": {
+      "value": 9.202636614926643,
+      "evaluations": 1,
+      "interval": [
+        5.888421157717842,
+        14.707231040564375
+      ],
+      "adjusted_interval": [
+        5.888421157717842,
+        14.707231040564375
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/P/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/P/filtered/pooled/ci95/0",
+            "/lanes/claude-haiku-5-5/P/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/claude-haiku-5-5/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/claude-haiku-5-5/P/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|fast|O": {
+      "value": 6.699262309143935,
+      "evaluations": 1,
+      "interval": [
+        5.119670025507896,
+        9.139641324286298
+      ],
+      "adjusted_interval": [
+        5.119670025507896,
+        9.139641324286298
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/fast/O/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/fast/O/filtered/pooled/ci95/0",
+            "/lanes/fast/O/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/fast/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/fast/O/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|fast|P": {
+      "value": 15.738890070167976,
+      "evaluations": 1,
+      "interval": [
+        7.833333333333334,
+        26.328884867676994
+      ],
+      "adjusted_interval": [
+        7.833333333333334,
+        26.328884867676994
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/fast/P/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/fast/P/filtered/pooled/ci95/0",
+            "/lanes/fast/P/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/fast/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/fast/P/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|gemini-3-8-flash|O": {
+      "value": 8.244981986618631,
+      "evaluations": 1,
+      "interval": [
+        4.3027413587604295,
+        12.955412826957089
+      ],
+      "adjusted_interval": [
+        4.3027413587604295,
+        12.955412826957089
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/O/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/O/filtered/pooled/ci95/0",
+            "/lanes/gemini-3-8-flash/O/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gemini-3-8-flash/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/gemini-3-8-flash/O/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|gemini-3-8-flash|P": {
+      "value": 13.91735771493373,
+      "evaluations": 1,
+      "interval": [
+        7.289929142369127,
+        22.991272946133012
+      ],
+      "adjusted_interval": [
+        7.289929142369127,
+        22.991272946133012
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/P/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/P/filtered/pooled/ci95/0",
+            "/lanes/gemini-3-8-flash/P/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gemini-3-8-flash/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/gemini-3-8-flash/P/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|google-docai|O": {
+      "value": 6.6580888660147535,
+      "evaluations": 1,
+      "interval": [
+        4.9812139934875175,
+        8.884900157056316
+      ],
+      "adjusted_interval": [
+        4.9812139934875175,
+        8.884900157056316
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/google-docai/O/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-docai/O/filtered/pooled/ci95/0",
+            "/lanes/google-docai/O/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-docai/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/google-docai/O/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|google-docai|P": {
+      "value": 17.81132610390531,
+      "evaluations": 1,
+      "interval": [
+        12.407870146777817,
+        25.92884596432443
+      ],
+      "adjusted_interval": [
+        12.407870146777817,
+        25.92884596432443
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/google-docai/P/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-docai/P/filtered/pooled/ci95/0",
+            "/lanes/google-docai/P/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-docai/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/google-docai/P/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|google-vision|O": {
+      "value": 4.827586206896552,
+      "evaluations": 1,
+      "interval": [
+        3.712748697805482,
+        6.772254518131847
+      ],
+      "adjusted_interval": [
+        3.712748697805482,
+        6.772254518131847
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/google-vision/O/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-vision/O/filtered/pooled/ci95/0",
+            "/lanes/google-vision/O/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-vision/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/google-vision/O/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|google-vision|P": {
+      "value": 15.982706074137077,
+      "evaluations": 1,
+      "interval": [
+        9.393536270443697,
+        24.838105640945617
+      ],
+      "adjusted_interval": [
+        9.393536270443697,
+        24.838105640945617
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/google-vision/P/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-vision/P/filtered/pooled/ci95/0",
+            "/lanes/google-vision/P/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-vision/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/google-vision/P/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|heocr-0.4.0|O": {
+      "value": 4.400411734431292,
+      "evaluations": 1,
+      "interval": [
+        3.683554922846175,
+        5.444441839199044
+      ],
+      "adjusted_interval": [
+        3.683554922846175,
+        5.444441839199044
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/heocr-0.4.0/O/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/heocr-0.4.0/O/filtered/pooled/ci95/0",
+            "/lanes/heocr-0.4.0/O/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/heocr-0.4.0/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/heocr-0.4.0/O/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|heocr-0.4.0|P": {
+      "value": 15.305124388688071,
+      "evaluations": 1,
+      "interval": [
+        7.9724349530639325,
+        26.146417538913713
+      ],
+      "adjusted_interval": [
+        7.9724349530639325,
+        26.146417538913713
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/heocr-0.4.0/P/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/heocr-0.4.0/P/filtered/pooled/ci95/0",
+            "/lanes/heocr-0.4.0/P/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/heocr-0.4.0/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/heocr-0.4.0/P/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|rivok-full|O": {
+      "value": 5.081489106193172,
+      "evaluations": 1,
+      "interval": [
+        3.8213993160748414,
+        7.0621002195104685
+      ],
+      "adjusted_interval": [
+        3.8213993160748414,
+        7.0621002195104685
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/rivok-full/O/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/rivok-full/O/filtered/pooled/ci95/0",
+            "/lanes/rivok-full/O/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/rivok-full/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/rivok-full/O/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|rivok-full|P": {
+      "value": 14.796229357147919,
+      "evaluations": 1,
+      "interval": [
+        7.136582702215047,
+        25.323848647513554
+      ],
+      "adjusted_interval": [
+        7.136582702215047,
+        25.323848647513554
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/rivok-full/P/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/rivok-full/P/filtered/pooled/ci95/0",
+            "/lanes/rivok-full/P/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/rivok-full/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/rivok-full/P/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|rivok-lite|O": {
+      "value": 6.085091782466975,
+      "evaluations": 1,
+      "interval": [
+        4.462736373748609,
+        8.299127470111927
+      ],
+      "adjusted_interval": [
+        4.462736373748609,
+        8.299127470111927
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/rivok-lite/O/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/rivok-lite/O/filtered/pooled/ci95/0",
+            "/lanes/rivok-lite/O/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/rivok-lite/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/rivok-lite/O/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|rivok-lite|P": {
+      "value": 15.442625274647387,
+      "evaluations": 1,
+      "interval": [
+        7.5879786606181945,
+        26.03782499704697
+      ],
+      "adjusted_interval": [
+        7.5879786606181945,
+        26.03782499704697
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/rivok-lite/P/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/rivok-lite/P/filtered/pooled/ci95/0",
+            "/lanes/rivok-lite/P/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/rivok-lite/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/rivok-lite/P/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|rivok-paddle-native|O": {
+      "value": 9.886773031394751,
+      "evaluations": 1,
+      "interval": [
+        8.61554091496829,
+        11.450552901330104
+      ],
+      "adjusted_interval": [
+        8.61554091496829,
+        11.450552901330104
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/rivok-paddle-native/O/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/rivok-paddle-native/O/filtered/pooled/ci95/0",
+            "/lanes/rivok-paddle-native/O/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/rivok-paddle-native/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/rivok-paddle-native/O/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-mod-open|rivok-paddle-native|P": {
+      "value": 17.822666383159685,
+      "evaluations": 1,
+      "interval": [
+        12.660738956392361,
+        25.726858928061542
+      ],
+      "adjusted_interval": [
+        12.660738956392361,
+        25.726858928061542
+      ],
+      "adjusted_of": 1,
+      "source": {
+        "path": "results-paid/pmod/result.json",
+        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "pointers": {
+          "value": "/lanes/rivok-paddle-native/P/filtered/pooled/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/rivok-paddle-native/P/filtered/pooled/ci95/0",
+            "/lanes/rivok-paddle-native/P/filtered/pooled/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/rivok-paddle-native/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/rivok-paddle-native/P/filtered/pooled/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    }
+  },
   "names": {
     "gemini-3-8-flash": "Gemini 3.8 Flash (Vertex)",
     "tessdata-best": "Tesseract (Tessdata Best)",

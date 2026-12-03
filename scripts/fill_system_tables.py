@@ -102,11 +102,11 @@ def status_of(data: dict, cells: dict) -> str:
 
 
 def fill_model_sets(args):
-    """Cells of a model set's later "heocr as a system" row (main-tables.json): only sets that name one may have cells."""
+    """Cells of a model set whose lanes were measured again (main-tables.json): only the lanes and columns it names."""
     data = main_sets.load_config(args.data)
     cells = build_cells(json.loads(args.sources.read_text(encoding="utf-8")))
-    known = {tables.cell_key(set_id, "heocr", column) for set_id, spec in data["sets"].items() if spec.get("system_row")
-             for column in main_sets.ANCHOR_COLUMNS[spec["loader"]]}
+    known = {tables.cell_key(set_id, lane, column) for set_id, spec in data["sets"].items()
+             for lane in spec.get("lanes", {}) for column in spec.get("columns", [])}
     unknown = sorted(set(cells) - known)
     if unknown:
         raise FillError("cells that are not in the page: " + ", ".join(unknown))

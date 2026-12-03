@@ -72,7 +72,7 @@ class PageTest(unittest.TestCase):
     def test_the_closed_table_is_our_row_and_the_best_of_each_family(self):
         expected = {
             "ph1": ["heocr 0.4.0, defaults", "Rivok Tesseract, defaults", "Stock Tesseract (tessdata_best), defaults"],
-            "p-mod-open": ["Claude Haiku", "Gemini", "HeOCR modern", "Rivok Full", "Tesseract (Tessdata Fast)", "Google Cloud Vision"],
+            "p-mod-open": ["Claude Haiku", "Gemini", "Rivok Full", "heocr 0.4.0", "Tesseract (Tessdata Fast)", "Google Cloud Vision"],
             "p-hist-open": ["HeOCR P-hist", "Rivok Full", "Google Document AI", "Tesseract (Tessdata Best)"],
             "pby-h-open": ["HeOCR literature", "Rivok Lite", "Tesseract (Tessdata Best)", "Google Cloud Vision"],
             "pby-h-pointed": ["Google Document AI", "HeOCR pointed", "Rivok Full", "Tesseract (Tessdata Fast)"],
@@ -145,7 +145,7 @@ class PageTest(unittest.TestCase):
         self.assertEqual(re.sub(r"<details.*?</details>", "", gemini, flags=re.S).count("flagged diagnostic"), 1)
 
     def test_our_row_on_a_model_set_is_named_model_alone(self):
-        for set_id in self.config["sets"]:
+        for set_id in (k for k, v in self.config["sets"].items() if not v.get("lanes")):
             ours = re.findall(r'<tr class="ours[^"]*"><th scope="row">(.*?)<details', self.section(set_id), re.S)
             self.assertEqual(len(ours), 1, set_id)
             self.assertIn("model alone", ours[0])
@@ -161,17 +161,37 @@ class PageTest(unittest.TestCase):
         for set_id, set_config in self.config["sets"].items():
             self.assertEqual(set_config["heocr_model"], m.rel.HEOCR_ROLE[set_id], set_id)
 
-    def test_a_later_system_row_takes_our_place_and_the_model_alone_row_moves_under_the_button(self):
+    def test_p_mod_shows_both_measures_with_the_system_row_ours_and_the_older_model_under_the_button(self):
+        section = self.section("p-mod-open")
+        self.assertIn('<th scope="col">CER</th><th scope="col">CER, order and spacing ignored</th>', section)
+        self.assertRegex(section, r'<tr class="ours"><th scope="row"><bdi dir="ltr">heocr 0\.4\.0</bdi>, defaults')
+        older = re.search(r'<tr class="extra"><th scope="row"><bdi dir="ltr">HeOCR modern MEASURED v1\.0</bdi>, model alone', section)
+        self.assertIsNotNone(older)
+        self.assertIn("Evaluations on this set: 1", section)
+        self.assertIn("Adjusted interval (for up to 1 evaluations)", section)
+        self.assertNotIn("No per-reader interval", section)
+        self.assertIn("Earlier run on CPU", section)
+
+    def test_the_sentence_that_the_measures_disagree_follows_the_figures_and_no_lead_is_claimed(self):
+        self.assertIn(m.TEXT["en"]["disagree"], self.section("p-mod-open"))
+        self.assertIn(m.TEXT["he"]["disagree"], self.section("p-mod-open", "he"))
+        self.assertTrue(m.measures_disagree(self.config, "p-mod-open", self.config["sets"]["p-mod-open"]))
+        agree = copy.deepcopy(self.config)
+        agree["cells"]["p-mod-open|claude-haiku-5-5|O"]["value"] = 0.1
+        self.assertFalse(m.measures_disagree(agree, "p-mod-open", agree["sets"]["p-mod-open"]))
+        self.assertNotIn("ahead of", self.section("p-mod-open"))
+        self.assertNotIn("beats", self.section("p-mod-open"))
+
+    def test_every_p_mod_lane_figure_has_its_file(self):
+        for key, cell in self.config["cells"].items():
+            self.assertEqual(len(cell["source"]["sha256"]), 64, key)
+            self.assertFalse(cell["source"]["path"].startswith("/"), key)
+
+    def test_a_lane_without_a_figure_fails_the_build(self):
         config = copy.deepcopy(self.config)
-        config["sets"]["p-mod-open"]["system_row"] = {"name": {"en": "heocr, defaults", "he": "heocr, ברירות מחדל"}}
-        with self.assertRaises(m.SetError):                                       # named but not filled
+        del config["cells"]["p-mod-open|heocr-0.4.0|O"]
+        with self.assertRaises(m.SetError):
             m.model_section("en", config, self.scores, "p-mod-open")
-        config["cells"]["p-mod-open|heocr|cer"] = {"value": 11.5}
-        html = m.model_section("en", config, self.scores, "p-mod-open")
-        ours = re.findall(r'<tr class="([^"]*)"><th scope="row">(.*?)<', html)
-        self.assertIn(("ours", "heocr, defaults"), ours)
-        self.assertNotIn("model alone", html.split("<tbody>")[1].split("heocr, defaults")[0].split("<tr")[-1])
-        self.assertRegex(html, r'<tr class="extra"><th scope="row"><bdi dir="ltr">HeOCR modern MEASURED v1.0</bdi>')
 
 
 if __name__ == "__main__":
