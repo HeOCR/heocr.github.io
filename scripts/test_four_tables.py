@@ -180,24 +180,12 @@ class FourTablesTest(unittest.TestCase):
         self.assertIn(".set-block:has(> details.show-all[open]) .star-note { display: block; }", css)
         self.assertIn("@supports not selector(:has(*)) { .set-block .star-note", css)
 
-    def test_old_books_and_literature_show_the_system_figures_of_0_4_1(self):
-        for key, wanted in (("old-books", ["13.60%"]), ("literature", ["5.54%", "17.09%"])):
-            _, name, label, cells = next(r for r in self.rows(self.section(key)) if "ours" in r[0])
-            values = [re.sub(r"<[^>]+>", "", c.split("<details")[0]).split(" (")[0] for c in re.findall(r"<td.*?</td>", cells, re.S)]
-            self.assertEqual([v[:len(w)] for v, w in zip(values, wanted)], wanted, key)
-            self.assertNotIn("in preparation", cells)
-        ours = next(r for r in self.rows(self.section("literature")) if "ours" in r[0])
-        self.assertIn("Pointed: This row was scored with a rebuilt page list", ours[2].replace("&#x27;", "'"))
-        self.assertNotIn("ahead of", self.section("literature"))
-
-    def test_without_the_system_cells_our_row_says_in_preparation(self):
-        config = copy.deepcopy(self.config)
-        for set_id in ("p-hist-open", "pby-h-open", "pby-h-pointed"):
-            config["sets"][set_id]["lanes"].pop("heocr-0.4.1")
-        html = tables.page("en", self.data, config, self.scores, self.combined)
+    def test_old_books_and_literature_hold_no_figure_of_an_unreleased_build(self):
         for key in ("old-books", "literature"):
-            ours = next(r for r in self.rows(re.search(rf'<section id="{key}" .*?</section>', html, re.S).group(0)) if "ours" in r[0])
+            ours = next(r for r in self.rows(self.section(key)) if "ours" in r[0])
             self.assertEqual(set(re.sub(r"<[^>]+>", "", c) for c in re.findall(r"<td.*?</td>", ours[3], re.S)), {"in preparation"}, key)
+        self.assertEqual([k for k in self.config["cells"] if "heocr-0.4.1" in k], [])
+        self.assertNotIn("results-041", json.dumps(self.config))
 
     def test_the_literature_services_have_both_columns_and_their_notes_name_the_column(self):
         section = self.section("literature").replace("&#x27;", "'")
