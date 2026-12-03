@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_system_tables as tables  # noqa: E402
+import fill_modern_documents as copier  # noqa: E402
 import four_tables as f  # noqa: E402
 import main_sets as m  # noqa: E402
 
@@ -97,6 +98,24 @@ class FourTablesTest(unittest.TestCase):
         finally:
             self.pages = saved
 
+    def test_an_added_reader_must_sit_on_the_same_combined_file_and_pages(self):
+        base = {"source": {"sha256": "ab" * 32, "definition_commit": "d"},
+                "views": {"office": {"pages": 25, "images": 52, "columns": {"all": {"x": {}}}}}}
+        figure = {"ratio": 0.1, "ci95": [0.0, 0.2]}
+        good = {"schema": "heocr.combined_modern.addition.v1", "definition_commit": "d", "pins": {"base_result": "abababab"},
+                "views": {"office": {"pages": 25, "images": 52, "columns": {"all": {"y": {
+                    "P": figure, "O": figure, "capped_captures": {"P": 0, "O": 0}}}}}}}
+        filled = copy.deepcopy(base)
+        copier.add_reader(filled, json.dumps(good).encode(), "added.json")
+        self.assertEqual(filled["views"]["office"]["columns"]["all"]["y"]["P"], figure)
+        self.assertEqual(filled["added"][0]["path"], "added.json")
+        with self.assertRaises(SystemExit):                                          # the same reader twice
+            copier.add_reader(filled, json.dumps(good).encode(), "added.json")
+        for change in ({"pins": {"base_result": "cdcdcdcd"}}, {"definition_commit": "e"},
+                       {"views": {"office": {**good["views"]["office"], "pages": 24}}}):
+            with self.assertRaises(SystemExit):
+                copier.add_reader(copy.deepcopy(base), json.dumps({**good, **change}).encode(), "added.json")
+
     def test_one_notes_box_per_section_and_the_page_opens_with_one_sentence(self):
         for key in SECTIONS:
             self.assertEqual(self.section(key).count('<details class="benchmark-notes benchmark-notes-table">'), 1, key)
@@ -152,7 +171,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_the_two_measures_disagree_in_the_notes_of_the_choice_and_the_family_rows_match_scorers(self):
         notes = re.search(r'<details class="benchmark-notes.*?</details>', self.section("modern"), re.S).group(0)
-        for docs, said in (("all", False), ("office", True), ("official", True), ("hard", True)):     # by the combined file's leaders
+        for docs, said in (("all", False), ("office", False), ("official", True), ("hard", True)):     # by the combined file's leaders
             self.assertEqual(f'<p class="note docs-note" data-docs="{docs}">{m.TEXT["en"]["disagree"]}</p>' in notes, said, docs)
         css = (Path(tables.ROOT) / "site.css").read_text(encoding="utf-8")
         self.assertIn('#modern:has(#docs-all:checked) .docs-note[data-docs="all"] { display: block; }', css)
@@ -163,7 +182,8 @@ class FourTablesTest(unittest.TestCase):
     def test_closed_a_table_is_our_row_and_the_best_of_each_family(self):
         shown = [r[1].split("Shown")[0] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]]
         self.assertEqual(sorted(re.split(r"Paid", s)[0].strip() for s in shown),            # the combined figure's family rows
-                         sorted(["heocr 0.4.1", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5"]))
+                         sorted(["heocr 0.4.1", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5",
+                                 "OpenAI gpt-6.1-terra"]))
         letters = [r[1] for r in self.rows(self.view("office", "O")) if "extra" not in r[0]]
         self.assertEqual(sorted(r[1] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]), sorted(letters))
 
@@ -173,7 +193,11 @@ class FourTablesTest(unittest.TestCase):
                     if f"mk-{kind}" in re.findall(r"<td.*?</td>", cells, re.S)[column]]
         self.assertTrue(marked(self.view("all", "P"), 0, "c")[0].startswith("heocr"))
         self.assertTrue(marked(self.view("all", "O"), 0, "o")[0].startswith("heocr"))
-        self.assertTrue(marked(self.view("office", "O"), 0, "o")[0].startswith("Google Vision"))
+        for measure in f.MEASURES:                      # the OpenAI reader leads the office documents, in every column: marked
+            for column in range(3):
+                for kind in ("c", "o"):
+                    self.assertEqual([n.startswith("OpenAI gpt-6.1-terra") for n in marked(self.view("office", measure), column, kind)],
+                                     [True], (measure, column, kind))
         self.assertTrue(marked(self.view("official", "P"), 0, "c")[0].startswith("Claude Haiku"))
         self.assertTrue(marked(self.section("reports"), 0, "c")[0].startswith("heocr"))                 # higher is better there
         for column in (0, 1):                                                  # the pointed column too: closed and opened
