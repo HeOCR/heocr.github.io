@@ -190,6 +190,11 @@ class FourTablesTest(unittest.TestCase):
         self.assertIn("Unpointed: 70 of 96 images were sent as high-quality JPEG", section)
         self.assertIn("Unpointed: The service's safety filter refused 1 of 96 images", section)
 
+    def test_literature_notes_say_which_figure_picks_the_family_row(self):
+        for lang in ("he", "en"):
+            notes = re.search(r'<details class="benchmark-notes.*?</details>', self.section("literature", lang), re.S).group(0)
+            self.assertIn(f.TEXT[lang]["lit_choice"], notes.replace("&#x27;", "'"))
+
     def test_old_books_has_one_column_and_our_rows_carry_a_tag_with_the_kind_behind_the_icon(self):
         old = self.section("old-books")
         head = re.search(r"<thead>.*?</thead>", old, re.S).group(0)
