@@ -116,5 +116,19 @@ class FillTest(unittest.TestCase):
         self.run_fill("--check")                                                       # the check still reads the real file
 
 
+    def test_adjusted_interval_is_read_from_its_pointers_with_the_cap_and_checked(self):
+        self.result["adj"] = {"lo": 0.02, "hi": 0.06, "of": 50}
+        self.result_path.write_text(json.dumps(self.result), encoding="utf-8")
+        self.sources["files"]["r"]["sha256"] = hashlib.sha256(self.result_path.read_bytes()).hexdigest()
+        self.sources["cells"]["ph1|heocr|phone"].update({"adjusted_interval": ["/adj/lo", "/adj/hi"], "adjusted_of": "/adj/of"})
+        self.write_sources()
+        self.run_fill()
+        cell = json.loads(self.data_path.read_text(encoding="utf-8"))["cells"]["ph1|heocr|phone"]
+        self.assertEqual(cell["adjusted_interval"], [2.0, 6.0])
+        self.assertEqual(cell["adjusted_of"], 50)
+        self.assertEqual(cell["source"]["pointers"]["adjusted_interval"], ["/adj/lo", "/adj/hi"])
+        self.run_fill("--check")
+
+
 if __name__ == "__main__":
     unittest.main()

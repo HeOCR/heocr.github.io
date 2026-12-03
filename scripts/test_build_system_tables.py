@@ -89,8 +89,8 @@ class SystemTablesTest(unittest.TestCase):
 
     def test_eval_comments_ps_v1_counts_updown_none_and_paddle_arm64(self):
         en = b.page("en", self.data)
-        self.assertIn("12 printed pages and 144 phone photos of them: one person with 3 phones", en)
-        self.assertNotIn("153", en)
+        self.assertIn("12 printed pages and 153 phone photos of them were scored: 144 in the main frames (one person with 3 phones", en)
+        self.assertIn("9 retakes of 4 pages, reported apart", en)                           # scorer's file: 153 images, 144 headline frames, 9 take-2 extras
         import html as htmllib
         text = htmllib.unescape(re.sub(r"<[^>]+>", " ", en))
         self.assertEqual(len(re.findall(r"Which way up: none", text)), 3 * 2)                # Rivok Tesseract and stock, in each of 3 tables
@@ -121,6 +121,22 @@ class SystemTablesTest(unittest.TestCase):
             (root / b.OUTPUT["en"]).write_text("changed", encoding="utf-8")
             with self.assertRaises(SystemExit):
                 b.main(["--root", str(root), "--check"])
+
+
+    def test_adjusted_interval_shows_beside_a_plain_one_only_where_the_cell_has_it(self):
+        plain = json.loads(json.dumps(self.data))
+        plain["cells"][b.cell_key("ph1", "heocr", "phone")] = {"value": 4.25, "evaluations": 5, "interval": [3.0, 5.5]}
+        html = b.page("en", plain)
+        self.assertIn("Interval: 3.0–5.5%", html)
+        self.assertNotIn("Plain interval", html)
+        self.assertNotIn("Adjusted interval", html)
+        both = json.loads(json.dumps(plain))
+        both["cells"][b.cell_key("ph1", "heocr", "phone")].update({"adjusted_interval": [2.5, 6.0], "adjusted_of": 50})
+        en, he = b.page("en", both), b.page("he", both)
+        self.assertIn("Plain interval: 3.0–5.5%", en)
+        self.assertIn("Adjusted interval (for up to 50 evaluations): 2.5–6.0%", en)
+        self.assertIn("מרווח רגיל: 3.0–5.5%", he)
+        self.assertIn("מרווח מותאם (עד 50 הערכות): 2.5–6.0%", he)
 
 
 if __name__ == "__main__":

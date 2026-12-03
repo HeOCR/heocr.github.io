@@ -39,7 +39,8 @@ STR = {
         "reading": "Open the small ⓘ beside a row name to see what is in the system, and beside a figure to see how many evaluations stand behind it and the interval.",
         "system": "System",
         "parts": "What is in this system", "cell_more": "Evaluations and interval",
-        "evaluations": "Evaluations on this set", "interval": "Interval",
+        "evaluations": "Evaluations on this set", "interval": "Interval", "interval_plain": "Plain interval",
+        "interval_adjusted": "Adjusted interval (for up to {of} evaluations)",
         "part": {"detector": "Finding the text", "updown": "Which way up", "recognizer": "Reading model", "order": "Order of the text", "tables": "Tables"},
         "modes": "A dedicated mode, chosen by document type and fixed before testing", "example": "layout example",
         "recognizers": "Reading models alone (for researchers)", "recognizers_note": "The reading model of each system on its own, without the rest of the system.",
@@ -54,7 +55,8 @@ STR = {
         "reading": "ליד שם השורה אפשר לפתוח את ⓘ הקטן כדי לראות מה במערכת, וליד נתון כדי לראות על כמה הערכות הוא מבוסס ומה המרווח.",
         "system": "מערכת",
         "parts": "מה במערכת", "cell_more": "הערכות ומרווח",
-        "evaluations": "הערכות על הקבוצה", "interval": "מרווח",
+        "evaluations": "הערכות על הקבוצה", "interval": "מרווח", "interval_plain": "מרווח רגיל",
+        "interval_adjusted": "מרווח מותאם (עד {of} הערכות)",
         "part": {"detector": "איתור הטקסט", "updown": "איזה צד למעלה", "recognizer": "מודל הקריאה", "order": "סדר הטקסט", "tables": "טבלאות"},
         "modes": "מצב ייעודי, נבחר לפי סוג המסמך ונקבע לפני הבדיקה", "example": "דוגמת פריסה",
         "recognizers": "מודלי הקריאה לבדם (לחוקרים)", "recognizers_note": "מודל הקריאה של כל מערכת לבדו, בלי יתר המערכת.",
@@ -110,8 +112,13 @@ def detail(t: dict, cell: dict | None) -> str:
     cell = cell or {}
     n, interval = cell.get("evaluations"), cell.get("interval")
     interval_text = PLACEHOLDER if not interval else f"{interval[0]:.1f}–{interval[1]:.1f}%"
+    adjusted = cell.get("adjusted_interval")
+    extra = ""
+    if adjusted:                                  # shown only where the scorer's file has one; the plain one is then named as plain
+        label = t["interval_adjusted"].format(of=cell.get("adjusted_of", "–"))
+        extra = f'<br>{e(label)}: {adjusted[0]:.1f}–{adjusted[1]:.1f}%'
     return (f'<small class="benchmark-fraction">{e(t["evaluations"])}: {PLACEHOLDER if n is None else n}<br>'
-            f'{e(t["interval"])}: {interval_text}</small>')
+            f'{e(t["interval_plain"] if adjusted else t["interval"])}: {interval_text}{extra}</small>')
 
 
 def parts_detail(t: dict, lang: str, parts: dict, note: dict | None = None) -> str:
