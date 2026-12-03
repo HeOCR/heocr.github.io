@@ -44,9 +44,9 @@ QUICK_START = (
     f"  {MODEL_HUB}/resolve/{QUICK_START_VERSION}/phist_v2.traineddata\n"
     "tesseract page.png out -l phist_v2 --tessdata-dir ./tessdata --psm 3"
 )
-# The heocr package from PyPI (0.4.0, 2026-12-03). The default modern-print recognizer and the photo reader are in the wheel.
+# The heocr package from PyPI (0.4.1). The default modern-print recognizer and the photo reader are in the wheel.
 # `--download-model auto` fetches the four measured models once (sha256 checked); `--ocr-model auto` is opt-in and experimental.
-PACKAGE_VERSION = "0.4.0"
+PACKAGE_VERSION = "0.4.1"
 PACKAGE_REPO = "https://github.com/HeOCR/heocr"
 PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
