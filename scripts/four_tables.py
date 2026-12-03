@@ -58,7 +58,7 @@ TEXT = {
         "chars": "Character errors", "col_filtered": "Character errors", "col_all_lines": "All lines",
         "unpointed": "Unpointed", "pointed": "Pointed",
         "notes": "Notes ({n})",
-        "ours_old": "heocr {v}, print kind chosen: old print", "ours_lit": "heocr {v}, print kind chosen: literature; pointed column: pointed",
+        "ours_tag": "print kind chosen", "ours_old_kind": "Print kind chosen: old print.", "ours_lit_kind": "Print kind chosen: literature; pointed column: pointed.",
         "ours_old_about": "heocr as a system, with old print named by the user. Its figures on this set are in preparation.",
         "ours_lit_about": "heocr as a system, with literature named by the user: unpointed for one column, pointed for the other. Its figures on these sets are in preparation.",
         "defaults": "{name}, defaults", "best": "Best in this column",
@@ -86,7 +86,7 @@ TEXT = {
         "chars": "שגיאות תווים", "col_filtered": "שגיאות תווים", "col_all_lines": "כל השורות",
         "unpointed": "ללא ניקוד", "pointed": "מנוקד",
         "notes": "הערות ({n})",
-        "ours_old": "heocr {v}, סוג הדפוס שנבחר: ישן", "ours_lit": "heocr {v}, סוג הדפוס שנבחר: ספרות; בעמודה המנוקדת: מנוקד",
+        "ours_tag": "סוג הדפוס נבחר", "ours_old_kind": "סוג הדפוס שנבחר: ישן.", "ours_lit_kind": "סוג הדפוס שנבחר: ספרות; בעמודה המנוקדת: מנוקד.",
         "ours_old_about": "heocr כמערכת, כשהמשתמש מציין שזה דפוס ישן. הנתונים שלו על הקבוצה הזו בהכנה.",
         "ours_lit_about": "heocr כמערכת, כשהמשתמש מציין שזו ספרות: ללא ניקוד לעמודה אחת, ומנוקדת לאחרת. הנתונים שלו על הקבוצות האלה בהכנה.",
         "defaults": "{name}, ברירות מחדל", "best": "הטוב ביותר בעמודה",
@@ -316,7 +316,7 @@ def choice_inputs(name, legend, options, checked):
 def render(lang, table_id, caption, columns, labels, rows, cell, families, higher=False):
     t = TEXT[lang]
     return main_sets.render_table(lang, table_id, caption, [e(main_sets.TEXT[lang]["system"]), *labels], rows, columns, cell,
-                                  families=families, higher=higher, labels=(t["show"], t["hide"]), choice_note=False)
+                                  families=families, higher=higher, labels=(t["show"], t["hide"]), choice_note=False, choice_mark=False)
 
 
 def notes_box(lang, paragraphs):
@@ -385,9 +385,9 @@ def reports_section(lang, data, config):
 def pending_row(lang, name_key, columns, version):
     """Our row where heocr as a system has no figure yet: one row, its cells in preparation."""
     t = TEXT[lang]
-    return {"id": "heocr", "name": e(t[name_key].format(v=version)), "plain": "heocr", "family": None, "paid": False, "ours": True,
+    return {"id": "heocr", "name": short(f"heocr {version}"), "tag": t["ours_tag"], "plain": "heocr", "family": None, "paid": False, "ours": True,
             "heocr": True, "partial": False, "rank": None, "figures": {c: {"status": "pending"} for c in columns}, "notes": [], "visible": [],
-            "about": f'<small class="benchmark-fraction">{e(t[name_key + "_about"])}</small>', "about_label": main_sets.TEXT[lang]["about"]}
+            "about": f'<small class="benchmark-fraction">{e(t[name_key + "_kind"])} {e(t[name_key + "_about"])}</small>', "about_label": main_sets.TEXT[lang]["about"]}
 
 
 def reader_cell(lang, row, column, label):
@@ -445,6 +445,9 @@ def old_books_rows(lang, config, scores):
                           for c in columns}
         rows.append(row)
     rows += [service_row(lang, config, "p-hist-open", lane, columns) for lane in set_config["lanes"]]
+    for row in rows:                                    # one column; the figure over all lines sits behind its icon
+        row["figures"]["filtered"]["extra"] += (f'<small class="benchmark-fraction">{e(TEXT[lang]["col_all_lines"])}: '
+                                                f'{main_sets.rel.percentage(row["figures"]["all"]["value"])}</small>')
     for row in rows:
         row["rank"] = row["figures"]["filtered"]["value"]
         row.pop("choice_rank", None)
@@ -453,10 +456,10 @@ def old_books_rows(lang, config, scores):
 
 def old_books_section(lang, data, config, scores, version):
     t, rt, set_config = TEXT[lang], main_sets.rel.T[lang], config["sets"]["p-hist-open"]
-    columns = ("filtered", "all")
+    columns = ("filtered",)
     rows = old_books_rows(lang, config, scores) + [pending_row(lang, "ours_old", columns, version)]
     mark_best(rows, columns, config["families"])
-    table = render(lang, "p-hist-open-table", t["old"], columns, [e(t["col_filtered"]), e(t["col_all_lines"])], rows,
+    table = render(lang, "p-hist-open-table", t["old"], columns, [e(t["col_filtered"])], rows,
                    lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
     hist = scores["phist"]
     view = rt["historical_views"][0][2].format(eligible=hist["eligible_lines"], filtered=hist["filtered_lines"], total=hist["reference_lines"])

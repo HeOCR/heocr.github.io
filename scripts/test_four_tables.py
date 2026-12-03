@@ -56,7 +56,7 @@ class FourTablesTest(unittest.TestCase):
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
         allowed = {"heocr 0.4.0", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
-                   "heocr 0.4.1, print kind chosen: old print", "heocr 0.4.1, print kind chosen: literature; pointed column: pointed"}
+                   "heocr 0.4.1"}
         for table in re.findall(r"<table>.*?</table>", self.pages["en"], re.S):
             for _, _, label, _ in self.rows(table):
                 name = re.sub(r"<[^>]+>", "", re.split(r"<span class=\"star\"|<details|<span class=\"reader-access", label)[0]).strip()
@@ -186,6 +186,18 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn("rebuilt page list", label)
             self.assertEqual(re.sub(r"<[^>]+>", "", re.findall(r"<td.*?</td>", cells, re.S)[0]), "in preparation")
         self.assertIn("24 of 24 images were sent as high-quality JPEG", section)
+
+    def test_old_books_has_one_column_and_our_rows_carry_a_tag_with_the_kind_behind_the_icon(self):
+        old = self.section("old-books")
+        head = re.search(r"<thead>.*?</thead>", old, re.S).group(0)
+        self.assertEqual(len(re.findall('<th scope="col">', head)), 2)
+        self.assertIn("All lines: ", old)
+        for key, kind in (("old-books", "Print kind chosen: old print."), ("literature", "literature; pointed column: pointed.")):
+            label = next(r[2] for r in self.rows(self.section(key)) if "ours" in r[0])
+            self.assertIn('<span class="reader-access row-tag">print kind chosen</span>', label)
+            self.assertIn(kind, label.split("<details")[1])
+        self.assertNotIn("shown-mark", self.pages["he"])
+        self.assertNotIn("מוצגת בתצוגה הסגורה", self.pages["he"])
 
     def test_one_language_per_page(self):
         en = self.pages["en"].split("<main")[1].split("</main>")[0]

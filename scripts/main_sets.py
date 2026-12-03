@@ -318,6 +318,8 @@ def row_label(lang, row):
         label += '<span class="star" aria-hidden="true">*</span>'
     if row["paid"]:
         label += paid_mark(lang)                      # before the icon: the open-able element ends the name's line
+    if row.get("tag"):
+        label += f' <span class="reader-access row-tag">{e(row["tag"])}</span>'
     if row["about"]:
         label += icon(row["about_label"], row["about"])
     if row.get("notes"):
@@ -329,7 +331,7 @@ def row_label(lang, row):
     return label
 
 
-def render_table(lang, table_id, caption, head_cells, rows, columns, cell_html, *, higher=False, families=(), labels=None, choice_note=True):
+def render_table(lang, table_id, caption, head_cells, rows, columns, cell_html, *, higher=False, families=(), labels=None, choice_note=True, choice_mark=True):
     """One table with every row; the rows outside the default view carry ``extra`` and the closed button hides them."""
     t = TEXT[lang]
     rows = ordered(rows, higher=higher)
@@ -339,7 +341,8 @@ def render_table(lang, table_id, caption, head_cells, rows, columns, cell_html, 
     contested = {family for family in measured if measured.count(family) > 1}
     body = []
     for row in rows:
-        mark = f'<small class="shown-mark">{e(t["chosen"])}</small>' if row.get("family") in contested and row["id"] in default else ""
+        mark = (f'<small class="shown-mark">{e(t["chosen"])}</small>'
+                if choice_mark and row.get("family") in contested and row["id"] in default else "")
         classes = [c for c, on in (("ours", row.get("ours")), ("extra", row["id"] not in default)) if on]
         attr = f' class="{" ".join(classes)}"' if classes else ""
         cells = "".join(cell_html(row, column) for column in columns)
