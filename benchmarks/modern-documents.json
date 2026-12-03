@@ -12,5 +12,7 @@
       "images": 144
     }
   },
-  "sets_note": "Pages and images of PH1 and PS-v1 as their published set lines state them; P-mod-open's come from its score file."
+  "sets_note": "Pages and images of PH1 and PS-v1 as their published set lines state them; P-mod-open's come from its score file.",
+  "next_version": "0.4.1",
+  "next_version_note": "The release whose system figures the old-books and literature rows wait for."
 }

@@ -792,3 +792,21 @@ details.show-all[open] .when-open { display: inline; }
 .set-block ~ .choice-note { display: none; }
 .set-block:has(> details.show-all[open]) + .choice-note { display: block; }
 @supports not selector(:has(*)) { .set-block .star-note, .set-block ~ .choice-note { display: block; } }
+/* Four tables: one line per row, the paid tag beside the name; the best mark follows what the table shows. */
+.set-block .benchmark-table table { table-layout: auto; }
+.set-block .benchmark-table .tablewrap { overflow-x: auto; }
+.set-block .benchmark-table tbody th, .set-block .benchmark-table td { white-space: nowrap; }
+.set-block .benchmark-table tbody th .benchmark-fraction, .set-block .benchmark-table tbody th .benchmark-flag-tag,
+.set-block .benchmark-table tbody th .shown-mark, .set-block .benchmark-table tbody th details.cell-more[open], .set-block .benchmark-table td details.cell-more[open] { white-space: normal; }
+.set-block .benchmark-table .reader-access { display: inline-block; margin: 0; margin-inline-start: 6px; }
+.set-block .row-note { min-width: 12rem; }
+.set-block .best-mark.mk-c { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); padding: 2px 4px; }
+.set-block:has(> details.show-all[open]) .best-mark.mk-c:not(.mk-o) { background: none; color: inherit; padding: 0; }
+.set-block:has(> details.show-all[open]) .best-mark.mk-o { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); padding: 2px 4px; }
+@supports not selector(:has(*)) { .set-block .best-mark.mk-c:not(.mk-o) { background: none; color: inherit; padding: 0; }
+  .set-block .best-mark.mk-o { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); padding: 2px 4px; } }
+/* A name never breaks, on a phone too; there the paid tag may drop under it rather than push the figures off the screen. */
+.set-block .benchmark-table tbody th > bdi { white-space: nowrap; }
+@media (min-width: 700px) { .benchmark-page .set-block .tablewrap tbody th[scope="row"] { white-space: nowrap; }
+  .benchmark-page .set-block .tablewrap tbody th[scope="row"] :is(.benchmark-fraction, .benchmark-flag-tag, .shown-mark, details.cell-more[open]) { white-space: normal; } }
+@media (max-width: 699px) { .set-block .benchmark-table th:first-child { width: auto; } }

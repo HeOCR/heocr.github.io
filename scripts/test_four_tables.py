@@ -48,9 +48,39 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(len(ours), 1, (lang, [r[1] for r in rows]))
                 self.assertNotIn("extra", ours[0][0])
                 self.assertEqual([r[1] for r in rows if r[1].lower().startswith("heocr") and "ours" not in r[0]], [], lang)
+                self.assertTrue(ours[0][1].startswith("heocr 0.4."), ours[0][1])
         for word in ("model alone", "off-domain", "MEASURED v1"):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
+
+    def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
+        allowed = {"heocr 0.4.0", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
+                   "Google Document AI", "Google Drive", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
+                   "heocr 0.4.1, print kind: old", "heocr 0.4.1, print kind: literature"}
+        for table in re.findall(r"<table>.*?</table>", self.pages["en"], re.S):
+            for _, _, label, _ in self.rows(table):
+                name = re.sub(r"<[^>]+>", "", re.split(r"<span class=\"star\"|<details|<span class=\"reader-access", label)[0]).strip()
+                self.assertIn(name, allowed)
+        self.assertIn("claude-haiku-5-5", self.section("modern"))
+        self.assertIn('Rivok Tesseract</bdi>, defaults', self.section("modern"))
+
+    def test_a_system_not_measured_on_all_three_sets_is_not_a_row_of_all(self):
+        for name in ("Kraken", "Qwen"):
+            self.assertNotIn(name, self.view("all", "P").split("<tbody>")[1])
+            row = next(r for r in self.rows(self.view("official", "P")) if r[1].startswith(name))
+            self.assertIn("extra", row[0])
+
+    def test_one_notes_box_per_section_and_the_page_opens_with_one_sentence(self):
+        for key in SECTIONS:
+            self.assertEqual(self.section(key).count('<details class="benchmark-notes benchmark-notes-table">'), 1, key)
+        for key in ("modern", "old-books"):
+            section = self.section(key)
+            self.assertEqual(section.count(m.TEXT["en"]["scored_by"].replace("'", "&#x27;")), 1, key)
+        self.assertEqual(self.pages["he"].count(m.TEXT["he"]["choice_note"]), 4)
+        head = self.pages["he"].split('<main id="main"')[1].split("<section")[0]
+        self.assertIn("מדדי ביצועים", head)
+        self.assertNotIn("ⓘ", head)
+        self.assertNotIn("CER", re.sub(r"<details.*?</details>|<[^>]+>", "", self.section("old-books").split("<thead>")[1].split("</thead>")[0]))
 
     def test_every_view_of_the_two_controls_is_in_the_page_with_its_columns(self):
         for docs in f.DOCS:
@@ -69,7 +99,7 @@ class FourTablesTest(unittest.TestCase):
                 body = view.split("<tbody>")[1].split("</tbody>")[0]
                 self.assertNotRegex(re.sub(r"<details.*?</details>|<small.*?</small>|<th.*?</th>", "", body, flags=re.S), r"\d%")
                 self.assertIn(f.TEXT[lang]["pending"], body)
-                self.assertIn(f.TEXT[lang]["after"], view)
+                self.assertIn(f.TEXT[lang]["combined"].replace("'", "&#x27;"), view)
         self.assertIn("68 printed pages, 261 images.", self.view("all", "P"))
         self.assertEqual(self.combined["sets"]["ph1"]["images"], int(self.data["cells"]["ph1|claude_haiku|n:images"]["value"]))
 
@@ -78,7 +108,7 @@ class FourTablesTest(unittest.TestCase):
         combined["views"] = {"all": {"columns": {"all": {"heocr-0.4.0": {"P": {"ratio": 0.0321, "ci95": [0.02, 0.05]}}}}}}
         combined["source"] = {"sha256": "0" * 64}
         html = tables.page("en", self.data, self.config, self.scores, combined)
-        self.assertRegex(html, r'class="benchmark-best">3\.2%<span')
+        self.assertRegex(html, r'class="best-mark mk-c mk-o">3\.2%<span')
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "c.json"
             del combined["source"]
@@ -87,29 +117,43 @@ class FourTablesTest(unittest.TestCase):
                 f.load_combined(path)
 
     def test_closed_a_table_is_our_row_and_the_best_of_each_family(self):
-        shown = [r[1] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]]
-        self.assertEqual([s.split(" (")[0].split(",")[0].split("Shown")[0] for s in shown],
-                         ["heocr 0.4.0", "Rivok Tesseract", "Stock Tesseract", "Gemini 3.8 Flash", "Google Cloud Vision", "Claude Haiku 5.5"])
+        shown = [r[1].split("Shown")[0] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]]
+        self.assertEqual([re.split(r"Paid", s)[0].strip() for s in shown],
+                         ["heocr 0.4.0", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5"])
         letters = [r[1] for r in self.rows(self.view("office", "O")) if "extra" not in r[0]]
-        self.assertEqual(sorted(shown), sorted(letters))                      # the family's row is chosen on the main measure
+        self.assertEqual(sorted(r[1] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]), sorted(letters))
 
-    def test_best_is_best_whoever_holds_it(self):
-        def best_in(view, column):
-            names = []
-            for _, name, _, cells in self.rows(view):
-                if 'class="benchmark-best"' in re.findall(r"<td.*?</td>", cells, re.S)[column]:
-                    names.append(name)
-            return names
-        self.assertTrue(best_in(self.view("office", "P"), 0)[0].startswith("heocr"))
-        self.assertTrue(best_in(self.view("office", "O"), 0)[0].startswith("Google Cloud Vision"))
-        self.assertTrue(best_in(self.view("official", "P"), 0)[0].startswith("Claude Haiku"))
-        self.assertTrue(best_in(self.section("reports"), 0)[0].startswith("heocr"))              # higher is better there
+    def test_best_is_marked_closed_among_shown_rows_and_opened_among_all(self):
+        def marked(view, column, kind):
+            return [name for classes, name, _, cells in self.rows(view)
+                    if f"mk-{kind}" in re.findall(r"<td.*?</td>", cells, re.S)[column]]
+        self.assertTrue(marked(self.view("office", "P"), 0, "c")[0].startswith("heocr"))
+        self.assertTrue(marked(self.view("office", "O"), 0, "o")[0].startswith("Google Vision"))
+        self.assertTrue(marked(self.view("official", "P"), 0, "c")[0].startswith("Claude Haiku"))
+        self.assertTrue(marked(self.section("reports"), 0, "c")[0].startswith("heocr"))                 # higher is better there
+        for column in (0, 1):                                                  # the pointed column too: closed and opened
+            self.assertTrue(marked(self.section("literature"), column, "c"), column)
+            self.assertTrue(marked(self.section("literature"), column, "o"), column)
+        self.assertTrue(marked(self.section("literature"), 1, "o")[0].startswith("Google Document AI"))
         data = copy.deepcopy(self.config)
         data["cells"]["p-mod-open|gemini-3-8-flash|P"]["value"] = 0.5
         html = tables.page("en", self.data, data, self.scores, self.combined)
         start = html.index('data-docs="official" data-measure="P"')
         gemini = re.search(r'<th scope="row"><bdi dir="ltr">Gemini.*?</tr>', html[start:], re.S).group(0)
-        self.assertIn('class="benchmark-best"', gemini)                                          # a flagged model that leads is marked
+        self.assertIn("mk-c mk-o", gemini)                                      # a flagged model that leads is marked
+
+    def test_ps_v1_and_old_print_have_the_new_rows_with_their_notes(self):
+        hard = self.view("hard", "P")
+        names = " ".join(r[1] for r in self.rows(hard))
+        for name in ("Claude Haiku", "Gemini", "Google Vision", "Google Document AI", "Rivok Lite", "Tesseract (Fast)"):
+            self.assertIn(name, names)
+        self.assertIn("refused 10 of 144", hard)
+        self.assertIn("144 of 144 images were sent as high-quality JPEG", hard)
+        self.assertIn(m.TEXT["en"]["disagree"], hard)
+        old = self.section("old-books")
+        self.assertIn("refused 4 of 30", old)
+        self.assertIn("8 of 30 images were sent as high-quality JPEG", old)
+        self.assertIn(">24.25%", old.replace('<span class="best-mark mk-c mk-o">', ""))
 
     def test_notes_sit_behind_an_asterisk_and_are_read_when_the_table_is_opened(self):
         view = self.view("office", "P")
@@ -119,7 +163,7 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn("star-note", label)
         self.assertIn('<details class="show-all">', view)
         gemini = next(r[2] for r in self.rows(self.view("official", "P")) if r[1].startswith("Gemini"))
-        self.assertIn("Had a part in building some of the reference texts.", gemini)
+        self.assertIn("A Gemini model had a part in building some of the reference texts of the modern-print set.", gemini)
         css = (Path(tables.ROOT) / "site.css").read_text(encoding="utf-8")
         self.assertIn(".set-block .star-note { display: none; }", css)
         self.assertIn(".set-block:has(> details.show-all[open]) .star-note { display: block; }", css)

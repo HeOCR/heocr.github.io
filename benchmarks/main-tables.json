@@ -93,7 +93,37 @@
       "code": "P-hist-open v0.1",
       "heocr_model": "heocr-p-hist-v1-1",
       "primary": "cer",
-      "partial": {}
+      "partial": {},
+      "lanes": {
+        "claude-haiku-5-5": {},
+        "gemini-3-8-flash": {}
+      },
+      "columns": [
+        "filtered",
+        "all"
+      ],
+      "view_notes": {
+        "claude-haiku-5-5": [
+          {
+            "en": "{jpeg} of {images} images were sent as high-quality JPEG (same pixels, not made smaller): the PNG was over the service's size limit.",
+            "he": "‏{jpeg} מתוך {images} תמונות נשלחו כ־JPEG באיכות גבוהה (אותם פיקסלים, בלי הקטנה): קובץ ה־PNG חרג ממגבלת הגודל של השירות.",
+            "values": [
+              "jpeg",
+              "images"
+            ]
+          }
+        ],
+        "gemini-3-8-flash": [
+          {
+            "en": "The service's safety filter refused {blocked} of {images} images; they count as blank.",
+            "he": "מסנן הבטיחות של השירות סירב לקרוא {blocked} מתוך {images} תמונות; הן נספרות כריקות.",
+            "values": [
+              "blocked",
+              "images"
+            ]
+          }
+        ]
+      }
     },
     "pby-h-open": {
       "loader": "pbyh",
@@ -111,6 +141,136 @@
     }
   },
   "cells": {
+    "p-hist-open|claude-haiku-5-5|all": {
+      "value": 24.22503379052093,
+      "evaluations": 1,
+      "interval": [
+        14.98759305210918,
+        34.43554794939185
+      ],
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/all_eligible/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/all_eligible/ci95/0",
+            "/lanes/claude-haiku-5-5/all_eligible/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|claude-haiku-5-5|filtered": {
+      "value": 24.253900580551523,
+      "evaluations": 1,
+      "interval": [
+        15.158081355264455,
+        34.62969757324807
+      ],
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/common_filtered/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/common_filtered/ci95/0",
+            "/lanes/claude-haiku-5-5/common_filtered/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|claude-haiku-5-5|n:images": {
+      "value": 30,
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/regions",
+          "scale": 1
+        }
+      }
+    },
+    "p-hist-open|claude-haiku-5-5|n:jpeg": {
+      "value": 8,
+      "source": {
+        "path": "runner-vendors/run6-20261203/haiku-phist/phist/encodings.jsonl",
+        "sha256": "25774127d93f1fd2119697a30dbf041bdc456d0e1a1de36ccacaa1945b6e4946",
+        "pointers": {
+          "count": "",
+          "where": {
+            "encoding": "jpeg95"
+          }
+        }
+      }
+    },
+    "p-hist-open|gemini-3-8-flash|all": {
+      "value": 33.50468635749263,
+      "evaluations": 1,
+      "interval": [
+        20.713655276762072,
+        44.910241992586116
+      ],
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/all_eligible/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/all_eligible/ci95/0",
+            "/lanes/gemini-3-8-flash/all_eligible/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|gemini-3-8-flash|filtered": {
+      "value": 33.85114296081277,
+      "evaluations": 1,
+      "interval": [
+        21.096735091833775,
+        45.244356004074575
+      ],
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/common_filtered/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/common_filtered/ci95/0",
+            "/lanes/gemini-3-8-flash/common_filtered/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|gemini-3-8-flash|n:blocked": {
+      "value": 4,
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/blocked",
+          "scale": 1
+        }
+      }
+    },
+    "p-hist-open|gemini-3-8-flash|n:images": {
+      "value": 30,
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/regions",
+          "scale": 1
+        }
+      }
+    },
     "p-mod-open|best|O": {
       "value": 7.004632012352033,
       "evaluations": 1,

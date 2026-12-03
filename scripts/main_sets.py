@@ -314,12 +314,12 @@ def icon(label, inner):
 
 def row_label(lang, row):
     label = row["name"]
-    if row.get("notes"):
+    if row.get("notes") or row.get("star"):
         label += '<span class="star" aria-hidden="true">*</span>'
+    if row["paid"]:
+        label += paid_mark(lang)                      # before the icon: the open-able element ends the name's line
     if row["about"]:
         label += icon(row["about_label"], row["about"])
-    if row["paid"]:
-        label += paid_mark(lang)
     if row.get("notes"):
         label += f'<small class="benchmark-flag-tag star-note">{"".join(row["notes"])}</small>'
     if row["visible"]:
@@ -329,7 +329,7 @@ def row_label(lang, row):
     return label
 
 
-def render_table(lang, table_id, caption, head_cells, rows, columns, cell_html, *, higher=False, families=(), labels=None):
+def render_table(lang, table_id, caption, head_cells, rows, columns, cell_html, *, higher=False, families=(), labels=None, choice_note=True):
     """One table with every row; the rows outside the default view carry ``extra`` and the closed button hides them."""
     t = TEXT[lang]
     rows = ordered(rows, higher=higher)
@@ -353,4 +353,4 @@ def render_table(lang, table_id, caption, head_cells, rows, columns, cell_html, 
     return (f'<div class="set-block"><div id="{table_id}" class="benchmark-table{wide}"><div class="tablewrap"><table>'
             f'<caption class="benchmark-sr-only">{e(caption)}</caption><thead><tr>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div></div>{button}</div>\n'
-            + (f'<p class="note choice-note">{e(t["choice_note"])}</p>\n' if contested else ""))
+            + (f'<p class="note choice-note">{e(t["choice_note"])}</p>\n' if contested and choice_note else ""))
