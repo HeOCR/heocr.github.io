@@ -33,7 +33,7 @@ HOME = {
     "en": {
         "intro": "HeOCR is an open project for getting Hebrew text out of any document: PDF and Office files, web pages, scans and photos. The code, the models and the data are open, and the tools run on your own computer or phone.",
         "apps": "Desktop app",
-        "apps_text": "HeOCR 0.4.0 is available for macOS and Windows. The Windows installer is not yet code-signed. The Android app is in development.",
+        "apps_text": "HeOCR 0.4.1 is available for macOS and Windows. The Windows installer is not yet code-signed. The Android app is in development.",
         "apps_releases": "Download the app",
         "code_signing": "Code signing policy",
         "privacy": "Privacy policy",
@@ -81,7 +81,7 @@ HOME = {
     "he": {
         "intro": "HeOCR הוא פרויקט קוד פתוח שמחלץ טקסט בעברית מכל סוג של מסמך — קובצי PDF ו-Office, דפי אינטרנט, סריקות וצילומים. הקוד, המודלים והנתונים זמינים לכולם, והכול רץ מקומית על המחשב או הטלפון שלכם.",
         "apps": "אפליקציה למחשב",
-        "apps_text": "גרסה 0.4.0 זמינה להורדה ל-macOS ול-Windows (שימו לב שקובץ ההתקנה ל-Windows עדיין ללא חתימה דיגיטלית). גרסת Android נמצאת כרגע בפיתוח.",
+        "apps_text": "גרסה 0.4.1 זמינה להורדה ל-macOS ול-Windows (שימו לב שקובץ ההתקנה ל-Windows עדיין ללא חתימה דיגיטלית). גרסת Android נמצאת כרגע בפיתוח.",
         "apps_releases": "הורדת האפליקציה",
         "code_signing": "מדיניות חתימת קוד",
         "privacy": "מדיניות פרטיות",
