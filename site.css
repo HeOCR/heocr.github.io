@@ -810,3 +810,5 @@ details.show-all[open] .when-open { display: inline; }
 @media (min-width: 700px) { .benchmark-page .set-block .tablewrap tbody th[scope="row"] { white-space: nowrap; }
   .benchmark-page .set-block .tablewrap tbody th[scope="row"] :is(.benchmark-fraction, .benchmark-flag-tag, .shown-mark, details.cell-more[open]) { white-space: normal; } }
 @media (max-width: 699px) { .set-block .benchmark-table th:first-child { width: auto; } }
+/* Our pending rows carry the chosen kind of print in their name: that long name may wrap. */
+.benchmark-page .set-block .tablewrap tbody tr.ours th[scope="row"] { white-space: normal; }

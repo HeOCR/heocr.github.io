@@ -56,7 +56,7 @@ class FourTablesTest(unittest.TestCase):
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
         allowed = {"heocr 0.4.0", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
-                   "heocr 0.4.1, print kind: old", "heocr 0.4.1, print kind: literature"}
+                   "heocr 0.4.1, print kind chosen: old print", "heocr 0.4.1, print kind chosen: literature; pointed column: pointed"}
         for table in re.findall(r"<table>.*?</table>", self.pages["en"], re.S):
             for _, _, label, _ in self.rows(table):
                 name = re.sub(r"<[^>]+>", "", re.split(r"<span class=\"star\"|<details|<span class=\"reader-access", label)[0]).strip()
