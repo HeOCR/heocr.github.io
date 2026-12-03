@@ -178,14 +178,17 @@ class FourTablesTest(unittest.TestCase):
         self.assertIn(">Unpointed</th>", head)
         self.assertIn(">Pointed</th>", head)
 
-    def test_the_pointed_services_carry_the_rebuilt_list_note_and_wait_for_the_unpointed_set(self):
+    def test_the_literature_services_have_both_columns_and_their_notes_name_the_column(self):
         section = self.section("literature").replace("&#x27;", "'")
-        for start in ("Claude Haiku", "Gemini"):
+        for start, unpointed, pointed in (("Claude Haiku", "4.88%", "20.19%"), ("Gemini", "6.52%", "7.44%")):
             classes, _, label, cells = next(r for r in self.rows(section) if r[1].startswith(start))
             self.assertNotIn("extra", classes, start)                            # alone in its family: shown closed
-            self.assertIn("rebuilt page list", label)
-            self.assertEqual(re.sub(r"<[^>]+>", "", re.findall(r"<td.*?</td>", cells, re.S)[0]), "in preparation")
-        self.assertIn("24 of 24 images were sent as high-quality JPEG", section)
+            values = [re.sub(r"<[^>]+>", "", c.split("<details")[0]).split(" (")[0] for c in re.findall(r"<td.*?</td>", cells, re.S)]
+            self.assertTrue(values[0].startswith(unpointed) and values[1].startswith(pointed), (start, values))
+            self.assertIn("Pointed: These two rows were scored with a rebuilt page list", label)
+        self.assertIn("Pointed: 24 of 24 images were sent as high-quality JPEG", section)
+        self.assertIn("Unpointed: 70 of 96 images were sent as high-quality JPEG", section)
+        self.assertIn("Unpointed: The service's safety filter refused 1 of 96 images", section)
 
     def test_old_books_has_one_column_and_our_rows_carry_a_tag_with_the_kind_behind_the_icon(self):
         old = self.section("old-books")

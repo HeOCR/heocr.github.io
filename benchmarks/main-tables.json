@@ -130,7 +130,37 @@
       "code": "PBY-H v1",
       "heocr_model": "heocr-literature-measured-v1-0",
       "primary": "cer_b",
-      "partial": {}
+      "partial": {},
+      "lanes": {
+        "claude-haiku-5-5": {},
+        "gemini-3-8-flash": {}
+      },
+      "columns": [
+        "consonantal",
+        "consonantal_book"
+      ],
+      "view_notes": {
+        "claude-haiku-5-5": [
+          {
+            "en": "{jpeg} of {images} images were sent as high-quality JPEG (same pixels, not made smaller): the PNG was over the service's size limit.",
+            "he": "‏{jpeg} מתוך {images} תמונות נשלחו כ־JPEG באיכות גבוהה (אותם פיקסלים, בלי הקטנה): קובץ ה־PNG חרג ממגבלת הגודל של השירות.",
+            "values": [
+              "jpeg",
+              "images"
+            ]
+          }
+        ],
+        "gemini-3-8-flash": [
+          {
+            "en": "The service's safety filter refused {blocked} of {images} images; they count as blank.",
+            "he": "מסנן הבטיחות של השירות סירב לקרוא {blocked} מתוך {images} תמונות; הן נספרות כריקות.",
+            "values": [
+              "blocked",
+              "images"
+            ]
+          }
+        ]
+      }
     },
     "pby-h-pointed": {
       "loader": "pointed",
@@ -919,6 +949,136 @@
             "/lanes/rivok-paddle-native/P/filtered/pooled/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "pby-h-open|claude-haiku-5-5|consonantal": {
+      "value": 4.875785265562536,
+      "evaluations": 1,
+      "interval": [
+        3.4031495179754345,
+        6.524130440836559
+      ],
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/consonantal/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/consonantal/cer_ci95_by_work/0",
+            "/lanes/claude-haiku-5-5/consonantal/cer_ci95_by_work/1"
+          ]
+        }
+      }
+    },
+    "pby-h-open|claude-haiku-5-5|consonantal_book": {
+      "value": 4.875785265562536,
+      "evaluations": 1,
+      "interval": [
+        2.9624618482741263,
+        7.1720666876376225
+      ],
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/consonantal/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/consonantal/cer_ci95_by_book/0",
+            "/lanes/claude-haiku-5-5/consonantal/cer_ci95_by_book/1"
+          ]
+        }
+      }
+    },
+    "pby-h-open|claude-haiku-5-5|n:images": {
+      "value": 96,
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/pages",
+          "scale": 1
+        }
+      }
+    },
+    "pby-h-open|claude-haiku-5-5|n:jpeg": {
+      "value": 70,
+      "source": {
+        "path": "runner-vendors/run6-20261203/haiku-pbyh1u/pbyh1u/encodings.jsonl",
+        "sha256": "1e27232ed052a6e10370e92a498d2932e97feeb447a6ae6fd14bf9c7faa2b28c",
+        "pointers": {
+          "count": "",
+          "where": {
+            "encoding": "jpeg95"
+          }
+        }
+      }
+    },
+    "pby-h-open|gemini-3-8-flash|consonantal": {
+      "value": 6.516406209438761,
+      "evaluations": 1,
+      "interval": [
+        2.8942027706697253,
+        10.730703835093095
+      ],
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/consonantal/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/consonantal/cer_ci95_by_work/0",
+            "/lanes/gemini-3-8-flash/consonantal/cer_ci95_by_work/1"
+          ]
+        }
+      }
+    },
+    "pby-h-open|gemini-3-8-flash|consonantal_book": {
+      "value": 6.516406209438761,
+      "evaluations": 1,
+      "interval": [
+        2.6907958451225764,
+        12.43940696365747
+      ],
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/consonantal/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/consonantal/cer_ci95_by_book/0",
+            "/lanes/gemini-3-8-flash/consonantal/cer_ci95_by_book/1"
+          ]
+        }
+      }
+    },
+    "pby-h-open|gemini-3-8-flash|n:blocked": {
+      "value": 1,
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/blocked",
+          "scale": 1
+        }
+      }
+    },
+    "pby-h-open|gemini-3-8-flash|n:images": {
+      "value": 96,
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/pages",
+          "scale": 1
         }
       }
     },

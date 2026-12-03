@@ -483,13 +483,23 @@ def literature_rows(lang, config, scores, version):
             entry["figures"][column] = {"value": reader["values"][primary], "extra": reader["extras"].get(primary, "")}
             if reader["about"]:
                 entry["about_parts"].append(f'<small class="benchmark-fraction"><strong>{e(t[column])}:</strong></small>{reader["about"]}')
-    # services run on the pointed set only so far: their unpointed cell is in preparation
-    for lane in config["sets"]["pby-h-pointed"].get("lanes", {}):
-        service = service_row(lang, config, "pby-h-pointed", lane, ("niqqud_kept",))
-        key = NAMES[lane]
-        entry = merged.setdefault(key, {**service, "id": key, "figures": {}, "about_parts": [service["about"]]})
-        entry["figures"]["pointed"] = service["figures"]["niqqud_kept"]
-        entry["figures"].setdefault("unpointed", {"status": "pending"})
+    # services measured later: one row each across the two sets, every note prefixed with the column it belongs to
+    rt = main_sets.rel.T[lang]
+    for column, set_id, primary in (("unpointed", "pby-h-open", "consonantal"), ("pointed", "pby-h-pointed", "niqqud_kept")):
+        set_config = config["sets"][set_id]
+        for lane in set_config.get("lanes", {}):
+            service = service_row(lang, config, set_id, lane, tuple(set_config["columns"]))
+            figure = service["figures"][primary]
+            if column == "unpointed":                       # the published rows give both intervals: by work and by printed book
+                parts = []
+                for label, name in ((rt["interval_work"], "consonantal"), (rt["interval_book"], "consonantal_book")):
+                    low, high = config["cells"][f"{set_id}|{lane}|{name}"]["interval"]
+                    parts.append(f'{e(label)}{main_sets.rel.numbers(f"{low:.2f}–{high:.2f}")}')
+                figure = {**figure, "extra": f'<small class="benchmark-fraction">{"<br>".join(parts)}</small>'}
+            key = NAMES[lane]
+            entry = merged.setdefault(key, {**service, "id": key, "figures": {}, "about_parts": [service["about"]], "notes": []})
+            entry["figures"][column] = figure
+            entry["notes"] = entry["notes"] + [note.replace('<span class="row-note">', f'<span class="row-note">{e(t[column])}: ') for note in service["notes"]]
     out = [pending_row(lang, "ours_lit", columns, version)]
     for entry in merged.values():
         entry["about"] = behind_icon(short(entry["plain"]), "".join(entry["about_parts"]))
