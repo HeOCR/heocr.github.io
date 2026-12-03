@@ -194,24 +194,25 @@ class FourTablesTest(unittest.TestCase):
         old = next(r for r in self.rows(self.section("old-books")) if "ours" in r[0])
         self.assertTrue(self.values(old[3])[0].startswith("13.60%"), self.values(old[3]))
         _, _, label, cells = next(r for r in self.rows(self.section("literature")) if "ours" in r[0])
-        values = self.values(cells)
+        values = self.values(re.sub(r'<span class="reader-access row-tag figure-tag">[^<]*</span> ', "", cells))
         self.assertTrue(values[0].startswith("3.85%") and values[1].startswith("17.09%"), values)
         unpointed, pointed = re.findall(r"<td.*?</td>", cells, re.S)
-        self.assertIn('<span class="star" aria-hidden="true">*</span>', unpointed)            # the asterisk at the figure
-        self.assertNotIn('class="star"', pointed)
+        self.assertIn('<span class="reader-access row-tag figure-tag">model alone</span>', unpointed)     # the visible tag, no asterisk
+        self.assertNotIn('class="star"', unpointed)
+        self.assertNotIn("row-tag", pointed)
         self.assertIn("the model by itself, not the whole system", label)
         self.assertIn("mk-c mk-o", unpointed)                                                # the column's best, marked as always
         self.assertNotIn("5.54%", self.section("literature"))
 
     def test_the_model_alone_figure_is_labelled_by_asterisk_or_by_a_visible_tag_as_set(self):
         config = copy.deepcopy(self.config)
-        config["sets"]["pby-h-open"]["model_alone_label"] = "tag"
+        config["sets"]["pby-h-open"]["model_alone_label"] = "asterisk"
         html = tables.page("he", self.data, config, self.scores, self.combined)
         section = re.search(r'<section id="literature" .*?</section>', html, re.S).group(0)
         cells = next(r for r in self.rows(section) if "ours" in r[0])[3]
         unpointed = re.findall(r"<td.*?</td>", cells, re.S)[0]
-        self.assertIn('<span class="reader-access row-tag">מודל לבדו</span>', unpointed)
-        self.assertNotIn('class="star"', unpointed)
+        self.assertIn('<span class="star" aria-hidden="true">*</span>', unpointed)
+        self.assertNotIn("row-tag", unpointed)
         config["sets"]["pby-h-open"]["model_alone_label"] = "nothing"
         with self.assertRaises(m.SetError):
             tables.page("he", self.data, config, self.scores, self.combined)

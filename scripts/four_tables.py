@@ -429,9 +429,9 @@ def reader_cell(lang, row, column, label):
     if extra.startswith('<small class="benchmark-fraction">'):
         extra = main_sets.icon(label, extra)
     star = '<span class="star" aria-hidden="true">*</span>' if figure.get("star") else ""
-    if figure.get("alone_tag"):                                                  # a small visible tag beside the figure
-        extra = f' <span class="reader-access row-tag">{e(figure["alone_tag"])}</span>{extra}'
-    return (f'<td class="num"><strong class="benchmark-score">{score(lang, main_sets.rel.percentage(figure["value"]), row.get("best", {}).get(column))}{star}'
+    # a small visible tag beside the figure, written before it so the figure itself stays in line with the column's others
+    tag = f'<span class="reader-access row-tag figure-tag">{e(figure["alone_tag"])}</span> ' if figure.get("alone_tag") else ""
+    return (f'<td class="num">{tag}<strong class="benchmark-score">{score(lang, main_sets.rel.percentage(figure["value"]), row.get("best", {}).get(column))}{star}'
             f'</strong>{extra}</td>')
 
 

@@ -818,3 +818,5 @@ details.show-all[open] .when-open { display: inline; }
 #modern:has(#docs-official:checked) .docs-note[data-docs="official"] { display: block; }
 #modern:has(#docs-hard:checked) .docs-note[data-docs="hard"] { display: block; }
 @supports not selector(:has(*)) { #modern .docs-note[data-docs="all"] { display: block; } }
+.set-block td .figure-tag { margin-inline-end: 6px; vertical-align: middle; }
+.set-block td .figure-tag + .benchmark-score { display: inline-block; }
