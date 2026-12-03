@@ -116,6 +116,23 @@ class FourTablesTest(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 copier.add_reader(copy.deepcopy(base), json.dumps({**good, **change}).encode(), "added.json")
 
+    def test_the_openai_rows_on_old_books_and_literature_are_marked_by_their_figures(self):
+        for lang, paid in (("en", "Paid"), ("he", "בתשלום")):
+            def row(section):
+                return next(r for r in self.rows(self.section(section, lang)) if r[1].startswith("OpenAI gpt-6.1-terra"))
+            for section, figures, best in (("old-books", ("13.36%",), (True,)), ("literature", ("2.91%", "35.89%"), (True, False))):
+                classes, _, label, cells = row(section)
+                self.assertNotIn("extra", classes, section)                       # alone in its family: shown closed
+                self.assertIn(paid, label)
+                self.assertIn("reasoning effort: low", label)
+                tds = re.findall(r"<td.*?</td>", cells, re.S)
+                self.assertEqual([x in re.sub(r"<[^>]+>", "", td) for x, td in zip(figures, tds)], [True] * len(figures), section)
+                self.assertEqual(["mk-c mk-o" in td for td in tds], list(best), section)
+            flag = {"en": "this model itself settled some of the disputed places", "he": "המודל הזה עצמו הכריע בחלק מהמקומות"}[lang]
+            self.assertEqual(self.pages[lang].count(flag), 1)                     # flagged on old books only, behind its asterisk
+            self.assertIn('class="star"', row("old-books")[2])
+            self.assertNotIn('class="star"', row("literature")[2])
+
     def test_one_notes_box_per_section_and_the_page_opens_with_one_sentence(self):
         for key in SECTIONS:
             self.assertEqual(self.section(key).count('<details class="benchmark-notes benchmark-notes-table">'), 1, key)
@@ -251,7 +268,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertNotIn('class="star"', unpointed)
         self.assertNotIn("row-tag", pointed)
         self.assertIn("the model by itself, not the whole system", label)
-        self.assertIn("mk-c mk-o", unpointed)                                                # the column's best, marked as always
+        self.assertNotIn("mk-", unpointed)                                                   # no longer the column's best
         self.assertNotIn("5.54%", self.section("literature"))
 
     def test_the_model_alone_figure_is_labelled_by_asterisk_or_by_a_visible_tag_as_set(self):

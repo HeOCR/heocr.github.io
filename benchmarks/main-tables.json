@@ -35,7 +35,8 @@
     "claude-haiku-5-5": "claude",
     "gemini-3-8-flash": "gemini",
     "kraken-7-2": null,
-    "qwen3-vl-2b": null
+    "qwen3-vl-2b": null,
+    "gpt-6.1-terra": "openai"
   },
   "sets": {
     "p-mod-open": {
@@ -99,7 +100,8 @@
         "gemini-3-8-flash": {},
         "heocr-0.4.1": {
           "system": true
-        }
+        },
+        "gpt-6.1-terra": {}
       },
       "columns": [
         "filtered",
@@ -115,6 +117,13 @@
               "images"
             ]
           }
+        ],
+        "gpt-6.1-terra": [
+          {
+            "en": "OpenAI models decided the reference texts of this set; this model itself settled some of the disputed places.",
+            "he": "מודלים של OpenAI הכריעו את טקסטי הייחוס של הקבוצה; המודל הזה עצמו הכריע בחלק מהמקומות שבמחלוקת.",
+            "values": []
+          }
         ]
       }
     },
@@ -126,7 +135,8 @@
       "partial": {},
       "lanes": {
         "claude-haiku-5-5": {},
-        "gemini-3-8-flash": {}
+        "gemini-3-8-flash": {},
+        "gpt-6.1-terra": {}
       },
       "columns": [
         "consonantal",
@@ -158,7 +168,8 @@
         "gemini-3-8-flash": {},
         "heocr-0.4.1": {
           "system": true
-        }
+        },
+        "gpt-6.1-terra": {}
       },
       "columns": [
         "niqqud_kept"
@@ -270,6 +281,48 @@
         "pointers": {
           "value": "/regions",
           "scale": 1
+        }
+      }
+    },
+    "p-hist-open|gpt-6.1-terra|all": {
+      "value": 13.533934546099132,
+      "evaluations": 1,
+      "interval": [
+        7.856539436295215,
+        18.715020174411038
+      ],
+      "source": {
+        "path": "results-final/system/phist.json",
+        "sha256": "58c90c634e4bd2b264fe19c09ba9da6614d7203c693deb288de95413a07b7e4f",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/all_eligible/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/all_eligible/ci95/0",
+            "/lanes/gpt-6.1-terra/all_eligible/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|gpt-6.1-terra|filtered": {
+      "value": 13.361756168359943,
+      "evaluations": 1,
+      "interval": [
+        7.982215247809599,
+        18.46149155436307
+      ],
+      "source": {
+        "path": "results-final/system/phist.json",
+        "sha256": "58c90c634e4bd2b264fe19c09ba9da6614d7203c693deb288de95413a07b7e4f",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/common_filtered/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/common_filtered/ci95/0",
+            "/lanes/gpt-6.1-terra/common_filtered/ci95/1"
+          ]
         }
       }
     },
@@ -1041,6 +1094,48 @@
         }
       }
     },
+    "pby-h-open|gpt-6.1-terra|consonantal": {
+      "value": 2.9145682986345465,
+      "evaluations": 1,
+      "interval": [
+        1.953651649665488,
+        4.294259441121328
+      ],
+      "source": {
+        "path": "results-final/system/pbyh.json",
+        "sha256": "507accda5a454600376d660785b099f4cef58f9c5b6f09bab7ea228c99d29678",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/consonantal/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/consonantal/cer_ci95_by_work/0",
+            "/lanes/gpt-6.1-terra/consonantal/cer_ci95_by_work/1"
+          ]
+        }
+      }
+    },
+    "pby-h-open|gpt-6.1-terra|consonantal_book": {
+      "value": 2.9145682986345465,
+      "evaluations": 1,
+      "interval": [
+        1.701090971077902,
+        5.219107074987264
+      ],
+      "source": {
+        "path": "results-final/system/pbyh.json",
+        "sha256": "507accda5a454600376d660785b099f4cef58f9c5b6f09bab7ea228c99d29678",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/consonantal/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/consonantal/cer_ci95_by_book/0",
+            "/lanes/gpt-6.1-terra/consonantal/cer_ci95_by_book/1"
+          ]
+        }
+      }
+    },
     "pby-h-pointed|claude-haiku-5-5|niqqud_kept": {
       "value": 20.192105815662398,
       "evaluations": 1,
@@ -1079,6 +1174,27 @@
           "interval": [
             "/lanes/gemini-3-8-flash/niqqud_kept/ci95/0",
             "/lanes/gemini-3-8-flash/niqqud_kept/ci95/1"
+          ]
+        }
+      }
+    },
+    "pby-h-pointed|gpt-6.1-terra|niqqud_kept": {
+      "value": 35.89124501364686,
+      "evaluations": 1,
+      "interval": [
+        29.836683417085425,
+        39.95448162316595
+      ],
+      "source": {
+        "path": "results-final/system/pointed.json",
+        "sha256": "022e51096ac465edff7b15df2ff6db091930bcb9c1e789ea3479dcfbfb8a65ed",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/niqqud_kept/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/niqqud_kept/ci95/0",
+            "/lanes/gpt-6.1-terra/niqqud_kept/ci95/1"
           ]
         }
       }
