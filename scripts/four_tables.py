@@ -118,7 +118,10 @@ NAMES = {
 }
 # where an old link to one set should land: its section, and for section 1 the choice that shows the set
 LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open": ("modern", "official"), "ucw": ("reports", None),
-          "p-hist-open": ("old-books", None), "pby-h-open": ("literature", None), "pby-h-pointed": ("literature", None)}
+          "p-hist-open": ("old-books", None), "pby-h-open": ("literature", None), "pby-h-pointed": ("literature", None),
+          # the table containers of the page before the four sections
+          "ph1-systems": ("modern", "office"), "psv1-systems": ("modern", "hard"), "p-mod-open-table": ("modern", "official"),
+          "pby-h-open-table": ("literature", None), "pby-h-pointed-table": ("literature", None)}
 
 
 def load_combined(path: Path = COMBINED) -> dict:
@@ -367,7 +370,7 @@ def notes_box(lang, paragraphs, by_choice=()):
 
 
 def heading(lang, key, codes):
-    return f'<h2>{e(TEXT[lang][key])} <small class="set-code">{e(codes)}</small></h2>'
+    return f'<h2>{e(TEXT[lang][key])} <small class="set-code"><bdi dir="ltr">{e(codes)}</bdi></small></h2>'
 
 
 def anchors(section):
@@ -459,7 +462,8 @@ def reader_row(lang, row):
             "ours": False, "notes": [], "visible": []}
 
 
-SERVICE_FULL = {"claude-haiku-5-5": "Claude Haiku 5.5 (claude-haiku-5-5)", "gemini-3-8-flash": "Gemini 3.8 Flash (Vertex)"}
+SERVICE_FULL = {"claude-haiku-5-5": "Claude Haiku 5.5 (claude-haiku-5-5)", "gemini-3-8-flash": "Gemini 3.8 Flash (Vertex)",
+                "gpt-6.1-terra": "OpenAI gpt-6.1-terra; reasoning effort: low"}
 
 
 def service_row(lang, config, set_id, lane, columns):

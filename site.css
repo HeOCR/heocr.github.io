@@ -750,7 +750,7 @@ th details.cell-more > summary::before { content: "\24D8"; }
 th details.cell-more[open] > summary { color: var(--text); }
 th details.cell-more > .benchmark-fraction { display: block; font-weight: 400; }
 ul.system-parts { margin: 4px 0 0; padding-inline-start: 1.1em; }
-h2 small.set-code, h3 small.set-code { font-size: 0.62em; font-weight: 400; color: var(--muted); margin-inline-start: 0.4em; font-family: var(--mono, monospace); }
+h2 small.set-code, h3 small.set-code { display: inline-block; font-size: 0.62em; font-weight: 400; color: var(--muted); margin-inline-start: 0.4em; font-family: var(--mono, monospace); }
 /* Main benchmarks page: each set's one table shows our row and the best of each family; the button under it opens the rest. */
 .set-block tr.extra { display: none; }
 .set-block:has(> details.show-all[open]) tr.extra { display: table-row; }
