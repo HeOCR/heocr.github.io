@@ -53,8 +53,8 @@ class FillTest(unittest.TestCase):
         self.assertEqual(data["status"], "partial")                       # the other cells are still placeholders
         self.run_fill("--check")
         html = tables.page("en", data)
-        self.assertIn(">4.1%</strong>", html)
-        self.assertIn("preview", html.lower().replace("preview of", "preview"))   # still partial: the preview line stays
+        self.assertIn("4.1%", html)
+        self.assertIn("in preparation", html)                              # the unfilled cells say so; no figure is invented
 
     def test_a_changed_file_a_missing_pointer_and_a_hand_edit_are_all_refused(self):
         self.run_fill()
@@ -86,7 +86,7 @@ class FillTest(unittest.TestCase):
         with self.assertRaises(tables.DataError):
             tables.load(path)
 
-    def test_a_file_is_a_cell_of_the_page_and_all_cells_filled_means_measured_and_no_preview_line(self):
+    def test_a_file_is_a_cell_of_the_page_and_all_cells_filled_means_measured(self):
         sources = {"schema": fill.SCHEMA, "files": self.sources["files"], "cells": {}}
         for bench in self.data["benchmarks"]:
             for system in self.data["systems"]:

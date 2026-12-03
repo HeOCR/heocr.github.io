@@ -49,7 +49,7 @@
       ],
       "partial": {},
       "lanes": {
-        "heocr-0.4.0": {
+        "heocr-0.4.1": {
           "system": "heocr"
         },
         "claude-haiku-5-5": {
@@ -93,24 +93,228 @@
       "code": "P-hist-open v0.1",
       "heocr_model": "heocr-p-hist-v1-1",
       "primary": "cer",
-      "partial": {}
+      "partial": {},
+      "lanes": {
+        "claude-haiku-5-5": {},
+        "gemini-3-8-flash": {},
+        "heocr-0.4.1": {
+          "system": true
+        }
+      },
+      "columns": [
+        "filtered",
+        "all"
+      ],
+      "view_notes": {
+        "gemini-3-8-flash": [
+          {
+            "en": "The service's safety filter refused {blocked} of {images} images; they count as blank.",
+            "he": "מסנן הבטיחות של השירות סירב לקרוא {blocked} מתוך {images} תמונות; הן נספרות כריקות.",
+            "values": [
+              "blocked",
+              "images"
+            ]
+          }
+        ]
+      }
     },
     "pby-h-open": {
       "loader": "pbyh",
       "code": "PBY-H v1",
       "heocr_model": "heocr-literature-measured-v1-0",
       "primary": "cer_b",
-      "partial": {}
+      "partial": {},
+      "lanes": {
+        "claude-haiku-5-5": {},
+        "gemini-3-8-flash": {}
+      },
+      "columns": [
+        "consonantal",
+        "consonantal_book"
+      ],
+      "view_notes": {
+        "gemini-3-8-flash": [
+          {
+            "en": "The service's safety filter refused {blocked} of {images} images; they count as blank.",
+            "he": "מסנן הבטיחות של השירות סירב לקרוא {blocked} מתוך {images} תמונות; הן נספרות כריקות.",
+            "values": [
+              "blocked",
+              "images"
+            ]
+          }
+        ]
+      },
+      "model_alone_label": "tag",
+      "model_alone_label_note": "How the unpointed literature figure that is the model by itself is labelled: \"tag\" (Shay's choice, via lead, 2026-12-03: a small visible tag beside the figure) or \"asterisk\"."
     },
     "pby-h-pointed": {
       "loader": "pointed",
       "code": "PBY-H v0.1",
       "heocr_model": "heocr-arm-c-pointed-60k",
       "primary": "cer",
-      "partial": {}
+      "partial": {},
+      "lanes": {
+        "claude-haiku-5-5": {},
+        "gemini-3-8-flash": {},
+        "heocr-0.4.1": {
+          "system": true
+        }
+      },
+      "columns": [
+        "niqqud_kept"
+      ],
+      "view_notes": {}
     }
   },
   "cells": {
+    "p-hist-open|claude-haiku-5-5|all": {
+      "value": 24.22503379052093,
+      "evaluations": 1,
+      "interval": [
+        14.98759305210918,
+        34.43554794939185
+      ],
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/all_eligible/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/all_eligible/ci95/0",
+            "/lanes/claude-haiku-5-5/all_eligible/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|claude-haiku-5-5|filtered": {
+      "value": 24.253900580551523,
+      "evaluations": 1,
+      "interval": [
+        15.158081355264455,
+        34.62969757324807
+      ],
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/common_filtered/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/common_filtered/ci95/0",
+            "/lanes/claude-haiku-5-5/common_filtered/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|gemini-3-8-flash|all": {
+      "value": 33.50468635749263,
+      "evaluations": 1,
+      "interval": [
+        20.713655276762072,
+        44.910241992586116
+      ],
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/all_eligible/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/all_eligible/ci95/0",
+            "/lanes/gemini-3-8-flash/all_eligible/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|gemini-3-8-flash|filtered": {
+      "value": 33.85114296081277,
+      "evaluations": 1,
+      "interval": [
+        21.096735091833775,
+        45.244356004074575
+      ],
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/common_filtered/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/common_filtered/ci95/0",
+            "/lanes/gemini-3-8-flash/common_filtered/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|gemini-3-8-flash|n:blocked": {
+      "value": 4,
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/blocked",
+          "scale": 1
+        }
+      }
+    },
+    "p-hist-open|gemini-3-8-flash|n:images": {
+      "value": 30,
+      "source": {
+        "path": "results-paid/phist/result.json",
+        "sha256": "46758126c8480a094b6dd5e4067981b0af6446f710850710bf4d5a0264dd5d2c",
+        "pointers": {
+          "value": "/regions",
+          "scale": 1
+        }
+      }
+    },
+    "p-hist-open|heocr-0.4.1|all": {
+      "value": 13.844142607077176,
+      "evaluations": 1,
+      "interval": [
+        8.51046590141796,
+        18.786038287076188
+      ],
+      "source": {
+        "path": "results-041/system/phist.json",
+        "sha256": "7dad33c1bf968dd2fb92be85f511ab9e0e6f12dc76c9057019fd19076ade7ebf",
+        "pointers": {
+          "value": "/lanes/heocr-0.4.1/all_eligible/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/heocr-0.4.1/all_eligible/ci95/0",
+            "/lanes/heocr-0.4.1/all_eligible/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|heocr-0.4.1|filtered": {
+      "value": 13.604408563134978,
+      "evaluations": 1,
+      "interval": [
+        8.455211446404485,
+        18.466809859875216
+      ],
+      "source": {
+        "path": "results-041/system/phist.json",
+        "sha256": "7dad33c1bf968dd2fb92be85f511ab9e0e6f12dc76c9057019fd19076ade7ebf",
+        "pointers": {
+          "value": "/lanes/heocr-0.4.1/common_filtered/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/heocr-0.4.1/common_filtered/ci95/0",
+            "/lanes/heocr-0.4.1/common_filtered/ci95/1"
+          ]
+        }
+      }
+    },
     "p-mod-open|best|O": {
       "value": 7.004632012352033,
       "evaluations": 1,
@@ -483,63 +687,63 @@
         }
       }
     },
-    "p-mod-open|heocr-0.4.0|O": {
-      "value": 4.400411734431292,
-      "evaluations": 1,
+    "p-mod-open|heocr-0.4.1|O": {
+      "value": 4.201406759306914,
+      "evaluations": 2,
       "interval": [
-        3.683554922846175,
-        5.444441839199044
+        3.5088834504020596,
+        5.162036490664904
       ],
       "adjusted_interval": [
-        3.683554922846175,
-        5.444441839199044
+        3.432369530119724,
+        5.428803600450056
       ],
-      "adjusted_of": 1,
+      "adjusted_of": 2,
       "source": {
-        "path": "results-paid/pmod/result.json",
-        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "path": "results-041/system/pmod.json",
+        "sha256": "cb689cbe5c3d9dcdca96dd5512b93b4d42e50235e369b968bb2cc7944e4cc719",
         "pointers": {
-          "value": "/lanes/heocr-0.4.0/O/filtered/pooled/cer",
+          "value": "/lanes/heocr-0.4.1/O/filtered/pooled/cer",
           "scale": 100,
           "evaluations": "/n_evaluations",
           "interval": [
-            "/lanes/heocr-0.4.0/O/filtered/pooled/ci95/0",
-            "/lanes/heocr-0.4.0/O/filtered/pooled/ci95/1"
+            "/lanes/heocr-0.4.1/O/filtered/pooled/ci95/0",
+            "/lanes/heocr-0.4.1/O/filtered/pooled/ci95/1"
           ],
           "adjusted_interval": [
-            "/lanes/heocr-0.4.0/O/filtered/pooled/adjusted_ci95/0",
-            "/lanes/heocr-0.4.0/O/filtered/pooled/adjusted_ci95/1"
+            "/lanes/heocr-0.4.1/O/filtered/pooled/adjusted_ci95/0",
+            "/lanes/heocr-0.4.1/O/filtered/pooled/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
       }
     },
-    "p-mod-open|heocr-0.4.0|P": {
-      "value": 15.305124388688071,
-      "evaluations": 1,
+    "p-mod-open|heocr-0.4.1|P": {
+      "value": 13.507690126869374,
+      "evaluations": 2,
       "interval": [
-        7.9724349530639325,
-        26.146417538913713
+        7.603402687213601,
+        21.841831425598336
       ],
       "adjusted_interval": [
-        7.9724349530639325,
-        26.146417538913713
+        6.921790046005856,
+        23.089969439511034
       ],
-      "adjusted_of": 1,
+      "adjusted_of": 2,
       "source": {
-        "path": "results-paid/pmod/result.json",
-        "sha256": "dec38ad5e8c8d3c296d87ec19145a6761451f2748809c26b2b6ec38f314007b6",
+        "path": "results-041/system/pmod.json",
+        "sha256": "cb689cbe5c3d9dcdca96dd5512b93b4d42e50235e369b968bb2cc7944e4cc719",
         "pointers": {
-          "value": "/lanes/heocr-0.4.0/P/filtered/pooled/cer",
+          "value": "/lanes/heocr-0.4.1/P/filtered/pooled/cer",
           "scale": 100,
           "evaluations": "/n_evaluations",
           "interval": [
-            "/lanes/heocr-0.4.0/P/filtered/pooled/ci95/0",
-            "/lanes/heocr-0.4.0/P/filtered/pooled/ci95/1"
+            "/lanes/heocr-0.4.1/P/filtered/pooled/ci95/0",
+            "/lanes/heocr-0.4.1/P/filtered/pooled/ci95/1"
           ],
           "adjusted_interval": [
-            "/lanes/heocr-0.4.0/P/filtered/pooled/adjusted_ci95/0",
-            "/lanes/heocr-0.4.0/P/filtered/pooled/adjusted_ci95/1"
+            "/lanes/heocr-0.4.1/P/filtered/pooled/adjusted_ci95/0",
+            "/lanes/heocr-0.4.1/P/filtered/pooled/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
@@ -728,6 +932,175 @@
             "/lanes/rivok-paddle-native/P/filtered/pooled/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "pby-h-open|claude-haiku-5-5|consonantal": {
+      "value": 4.875785265562536,
+      "evaluations": 1,
+      "interval": [
+        3.4031495179754345,
+        6.524130440836559
+      ],
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/consonantal/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/consonantal/cer_ci95_by_work/0",
+            "/lanes/claude-haiku-5-5/consonantal/cer_ci95_by_work/1"
+          ]
+        }
+      }
+    },
+    "pby-h-open|claude-haiku-5-5|consonantal_book": {
+      "value": 4.875785265562536,
+      "evaluations": 1,
+      "interval": [
+        2.9624618482741263,
+        7.1720666876376225
+      ],
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/consonantal/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/consonantal/cer_ci95_by_book/0",
+            "/lanes/claude-haiku-5-5/consonantal/cer_ci95_by_book/1"
+          ]
+        }
+      }
+    },
+    "pby-h-open|gemini-3-8-flash|consonantal": {
+      "value": 6.516406209438761,
+      "evaluations": 1,
+      "interval": [
+        2.8942027706697253,
+        10.730703835093095
+      ],
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/consonantal/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/consonantal/cer_ci95_by_work/0",
+            "/lanes/gemini-3-8-flash/consonantal/cer_ci95_by_work/1"
+          ]
+        }
+      }
+    },
+    "pby-h-open|gemini-3-8-flash|consonantal_book": {
+      "value": 6.516406209438761,
+      "evaluations": 1,
+      "interval": [
+        2.6907958451225764,
+        12.43940696365747
+      ],
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/consonantal/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/consonantal/cer_ci95_by_book/0",
+            "/lanes/gemini-3-8-flash/consonantal/cer_ci95_by_book/1"
+          ]
+        }
+      }
+    },
+    "pby-h-open|gemini-3-8-flash|n:blocked": {
+      "value": 1,
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/blocked",
+          "scale": 1
+        }
+      }
+    },
+    "pby-h-open|gemini-3-8-flash|n:images": {
+      "value": 96,
+      "source": {
+        "path": "results-paid/pbyh1/result.json",
+        "sha256": "c14cbb8d6db9258cc4f2c8ff0e176d0f71e93e581d3e3a35a8adc4acde9ddb4c",
+        "pointers": {
+          "value": "/pages",
+          "scale": 1
+        }
+      }
+    },
+    "pby-h-pointed|claude-haiku-5-5|niqqud_kept": {
+      "value": 20.192105815662398,
+      "evaluations": 1,
+      "interval": [
+        16.28400072696432,
+        23.860457462563765
+      ],
+      "source": {
+        "path": "results-paid/pointed/result.json",
+        "sha256": "99a161e8318f2e993190f6d21db1ed43a04aba457f8d552a771d736ffae9feee",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/niqqud_kept/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/niqqud_kept/ci95/0",
+            "/lanes/claude-haiku-5-5/niqqud_kept/ci95/1"
+          ]
+        }
+      }
+    },
+    "pby-h-pointed|gemini-3-8-flash|niqqud_kept": {
+      "value": 7.437539365945832,
+      "evaluations": 1,
+      "interval": [
+        6.0198685316067815,
+        9.052839019583693
+      ],
+      "source": {
+        "path": "results-paid/pointed/result.json",
+        "sha256": "99a161e8318f2e993190f6d21db1ed43a04aba457f8d552a771d736ffae9feee",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/niqqud_kept/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/niqqud_kept/ci95/0",
+            "/lanes/gemini-3-8-flash/niqqud_kept/ci95/1"
+          ]
+        }
+      }
+    },
+    "pby-h-pointed|heocr-0.4.1|niqqud_kept": {
+      "value": 17.090069284064665,
+      "evaluations": 1,
+      "interval": [
+        13.062424528797187,
+        21.298273442742968
+      ],
+      "source": {
+        "path": "results-041/system/pointed.json",
+        "sha256": "fb0143b81457b58a4bad643c52bbc49db668d60f2071500522d2175e110a87a8",
+        "pointers": {
+          "value": "/lanes/heocr-0.4.1/niqqud_kept/cer",
+          "scale": 100,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/heocr-0.4.1/niqqud_kept/ci95/0",
+            "/lanes/heocr-0.4.1/niqqud_kept/ci95/1"
+          ]
         }
       }
     }

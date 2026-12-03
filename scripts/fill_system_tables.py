@@ -124,6 +124,8 @@ def fill_model_sets(args):
     cells = build_cells(json.loads(args.sources.read_text(encoding="utf-8")))
     known = {tables.cell_key(set_id, lane, column) for set_id, spec in data["sets"].items()
              for lane in spec.get("lanes", {}) for column in spec.get("columns", [])}
+    known |= {tables.cell_key(set_id, lane, "n:" + name) for set_id, spec in data["sets"].items()
+              for lane, notes in spec.get("view_notes", {}).items() for note in notes for name in note["values"]}
     unknown = sorted(set(cells) - known)
     if unknown:
         raise FillError("cells that are not in the page: " + ", ".join(unknown))
@@ -153,6 +155,8 @@ def main(argv=None):
         known |= {tables.cell_key(b["id"], s["id"], b["rank_column"]) for b in data["benchmarks"] for s in data["systems"] if b.get("rank_column")}
         known |= {tables.cell_key(b["id"], "rec:" + r["id"], c["id"]) for b in data["benchmarks"] for r in data["recognizers"] for c in b["columns"]}
         known |= {tables.cell_key(b["id"], m["id"], c["id"]) for b in data["benchmarks"] for m in b["modes"] for c in b["columns"]}
+        # figures a set holds that are not columns of its per-set table (the other measure, per condition)
+        known |= {tables.cell_key(b["id"], s["id"], extra) for b in data["benchmarks"] for s in data["systems"] for extra in b.get("extra_cells", [])}
         # counts a row's note in view is written from
         known |= {tables.cell_key(note["set"], s["id"], "n:" + name) for s in data["systems"] for note in s.get("view_notes", [])
                   for name in note["values"]}

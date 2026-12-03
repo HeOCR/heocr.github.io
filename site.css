@@ -764,3 +764,59 @@ details.show-all[open] .when-open { display: inline; }
 @supports not selector(:has(*)) { .set-block tr.extra { display: table-row; } details.show-all { display: none; } .set-block .shown-mark { display: block; } }
 .set-statement { font-weight: 600; color: var(--text); }
 .set-block .row-note { display: block; max-width: 62ch; }
+/* Main benchmarks page, four sections: the two controls above "Modern documents" switch which view shows. */
+.controls { display: grid; gap: 8px; margin-block: 8px 4px; }
+.choice { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.choice legend { float: inline-start; margin-inline-end: 8px; font-size: var(--fs-small); font-weight: 600; }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice label { border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 12px; font-size: var(--fs-small); cursor: pointer; }
+.choice input:checked + label { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.choice input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+#modern .view { display: none; }
+#modern .view-title { display: none; font-weight: 600; margin-block-end: 4px; }
+#modern:has(#docs-all:checked):has(#measure-P:checked) .view[data-docs="all"][data-measure="P"] { display: block; }
+#modern:has(#docs-all:checked):has(#measure-O:checked) .view[data-docs="all"][data-measure="O"] { display: block; }
+#modern:has(#docs-office:checked):has(#measure-P:checked) .view[data-docs="office"][data-measure="P"] { display: block; }
+#modern:has(#docs-office:checked):has(#measure-O:checked) .view[data-docs="office"][data-measure="O"] { display: block; }
+#modern:has(#docs-official:checked):has(#measure-P:checked) .view[data-docs="official"][data-measure="P"] { display: block; }
+#modern:has(#docs-official:checked):has(#measure-O:checked) .view[data-docs="official"][data-measure="O"] { display: block; }
+#modern:has(#docs-hard:checked):has(#measure-P:checked) .view[data-docs="hard"][data-measure="P"] { display: block; }
+#modern:has(#docs-hard:checked):has(#measure-O:checked) .view[data-docs="hard"][data-measure="O"] { display: block; }
+@supports not selector(:has(*)) { #modern .controls { display: none; } #modern .view, #modern .view-title { display: block; } }
+.benchmark-table .pending { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+.legacy-anchor { display: block; position: relative; inset-block-start: -12px; }
+.set-block .star { color: var(--accent); font-weight: 700; margin-inline-start: 2px; }
+/* Asterisk notes, the family's mark and the choice note are read when the table is opened. */
+.set-block .star-note { display: none; }
+.set-block:has(> details.show-all[open]) .star-note { display: block; }
+.set-block ~ .choice-note { display: none; }
+.set-block:has(> details.show-all[open]) + .choice-note { display: block; }
+@supports not selector(:has(*)) { .set-block .star-note, .set-block ~ .choice-note { display: block; } }
+/* Four tables: one line per row, the paid tag beside the name; the best mark follows what the table shows. */
+.set-block .benchmark-table table { table-layout: auto; }
+.set-block .benchmark-table .tablewrap { overflow-x: auto; }
+.set-block .benchmark-table tbody th, .set-block .benchmark-table td { white-space: nowrap; }
+.set-block .benchmark-table tbody th .benchmark-fraction, .set-block .benchmark-table tbody th .benchmark-flag-tag,
+.set-block .benchmark-table tbody th .shown-mark, .set-block .benchmark-table tbody th details.cell-more[open], .set-block .benchmark-table td details.cell-more[open] { white-space: normal; }
+.set-block .benchmark-table .reader-access { display: inline-block; margin: 0; margin-inline-start: 6px; }
+.set-block .row-note { min-width: 12rem; }
+.set-block .best-mark.mk-c { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); padding: 2px 4px; }
+.set-block:has(> details.show-all[open]) .best-mark.mk-c:not(.mk-o) { background: none; color: inherit; padding: 0; }
+.set-block:has(> details.show-all[open]) .best-mark.mk-o { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); padding: 2px 4px; }
+@supports not selector(:has(*)) { .set-block .best-mark.mk-c:not(.mk-o) { background: none; color: inherit; padding: 0; }
+  .set-block .best-mark.mk-o { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); padding: 2px 4px; } }
+/* A name never breaks, on a phone too; there the paid tag may drop under it rather than push the figures off the screen. */
+.set-block .benchmark-table tbody th > bdi { white-space: nowrap; }
+@media (min-width: 700px) { .benchmark-page .set-block .tablewrap tbody th[scope="row"] { white-space: nowrap; }
+  .benchmark-page .set-block .tablewrap tbody th[scope="row"] :is(.benchmark-fraction, .benchmark-flag-tag, .shown-mark, details.cell-more[open]) { white-space: normal; } }
+@media (max-width: 699px) { .set-block .benchmark-table th:first-child { width: auto; } }
+.set-block .benchmark-table .reader-access.row-tag { border-color: var(--accent); color: var(--accent); }
+/* A note that belongs to one choice of documents shows in the notes only while that choice is picked. */
+#modern .docs-note { display: none; }
+#modern:has(#docs-all:checked) .docs-note[data-docs="all"] { display: block; }
+#modern:has(#docs-office:checked) .docs-note[data-docs="office"] { display: block; }
+#modern:has(#docs-official:checked) .docs-note[data-docs="official"] { display: block; }
+#modern:has(#docs-hard:checked) .docs-note[data-docs="hard"] { display: block; }
+@supports not selector(:has(*)) { #modern .docs-note[data-docs="all"] { display: block; } }
+.set-block td .figure-tag { margin-inline-end: 6px; vertical-align: middle; }
+.set-block td .figure-tag + .benchmark-score { display: inline-block; }

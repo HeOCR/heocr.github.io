@@ -114,23 +114,28 @@ def family_of(config: dict, reader: str) -> str | None:
     return config["readers"][reader]
 
 
+def _choice(row):
+    """The figure a family's row is chosen on: ``choice_rank`` where a table can show another measure, else the ranked one."""
+    return row["choice_rank"] if "choice_rank" in row else row.get("rank")
+
+
 def shown_by_default(rows: list[dict], families: list[str], *, higher: bool = False) -> set[str]:
     """The ids shown while the table is closed: our row (``ours``), and per family the best on the primary figure.
 
     A partial row is never the family's choice; a family with nothing measured has no row; equal figures are both shown."""
     chosen = {row["id"] for row in rows if row.get("ours")}
     for family in families:
-        candidates = [r for r in rows if r.get("family") == family and not r.get("partial") and r.get("rank") is not None]
+        candidates = [r for r in rows if r.get("family") == family and not r.get("partial") and _choice(r) is not None]
         if candidates:
-            best = (max if higher else min)(r["rank"] for r in candidates)
-            chosen |= {r["id"] for r in candidates if r["rank"] == best}
+            best = (max if higher else min)(_choice(r) for r in candidates)
+            chosen |= {r["id"] for r in candidates if _choice(r) == best}
     return chosen
 
 
 def ordered(rows: list[dict], *, higher: bool = False) -> list[dict]:
     def key(row):
         rank = row.get("rank")
-        return rank is None, 0 if rank is None else (-rank if higher else rank), row["id"]
+        return rank is None, 0 if rank is None else (-rank if higher else rank), rank is None and not row.get("ours"), row["id"]
     return sorted(rows, key=key)
 
 
@@ -250,61 +255,6 @@ def pointed_rows(config, lang, scores, set_config):
 ROWS = {"pmod": pmod_rows, "phist": phist_rows, "pbyh": pbyh_rows, "pointed": pointed_rows}
 
 
-def lane_cell(config, set_id, lane, column):
-    return config["cells"].get(f"{set_id}|{lane}|{column}")
-
-
-def lane_rows(config, lang, set_id, set_config, older):
-    """A model set whose lanes were measured again, as systems and services: figures from the file's cells (data/main-tables.json,
-    filled from scorer's file), names and row notes kept from the older row of the same reader. Older rows stay under the button."""
-    import build_system_tables as tables                                    # imported here: that module imports this one
-    t = TEXT[lang]
-    by_id = {row["id"]: row for row in older}
-    system_data = {s["id"]: s for s in tables.load()["systems"]}
-    rows, replaced = [], set()
-    for lane, spec in set_config["lanes"].items():
-        values, cells = {}, {}
-        for column in set_config["columns"]:
-            cell = lane_cell(config, set_id, lane, column)
-            if not cell or cell.get("value") is None:
-                raise SetError(f"{set_id}: lane {lane} has no {column} figure")
-            cells[column] = cell
-            values[column] = Fraction(str(cell["value"])) / 100
-        if spec.get("system"):
-            source = system_data[spec["system"]]
-            row = {"id": lane, "name": tables.rich(source["name"][lang]), "plain": source["name"]["en"], "family": None, "paid": False,
-                   "ours": True, "heocr": True, "about": tables.parts_detail(tables.STR[lang], lang, source["parts"]),
-                   "about_label": tables.STR[lang]["parts"], "visible": []}
-        elif spec.get("old"):
-            if spec["old"] not in by_id:
-                raise SetError(f"{set_id}: no older row {spec['old']}")
-            replaced.add(spec["old"])
-            row = {**by_id[spec["old"]], "id": lane}
-        else:
-            row = {"id": lane, "name": _name(spec["name"]), "plain": spec["name"], "family": spec["family"], "paid": False,
-                   "ours": False, "heocr": False, "about": "", "about_label": t["about"], "visible": []}
-        row.update(partial=lane in set_config.get("partial", {}), values=values, rank=values[set_config["primary"]],
-                   extras={column: tables.detail(tables.STR[lang], cell) for column, cell in cells.items()})
-        rows.append(row)
-    primary = ANCHOR_COLUMNS[set_config["loader"]][0]
-    for row in older:
-        if row["id"] in replaced:
-            continue
-        note = set_config.get("earlier", {}).get(row["id"])
-        rows.append({**row, "family": None, "ours": False, "values": {set_config["primary"]: row["values"][primary]},
-                     "rank": row["rank"], "extras": {set_config["primary"]: row["extras"].get(primary, "")},
-                     "visible": row["visible"] + ([e(note[lang])] if note else [])})
-    return rows
-
-
-def measures_disagree(config, set_id, set_config):
-    """True when the two measures put different readers first (a flagged diagnostic never counts as leading)."""
-    flagged = {"gemini-3-8-flash"}
-    lanes = [lane for lane in set_config["lanes"] if lane not in flagged]
-    leaders = {min(lanes, key=lambda lane: lane_cell(config, set_id, lane, column)["value"]) for column in set_config["columns"]}
-    return len(leaders) > 1
-
-
 def set_notes(lang, loader, scores, extra=()):
     """The eval-passed notes of the per-model page for this set, in one closed box under the table."""
     rt = rel.T[lang]
@@ -364,10 +314,16 @@ def icon(label, inner):
 
 def row_label(lang, row):
     label = row["name"]
+    if (row.get("notes") or row.get("star")) and not row.get("star_at_figure_only"):
+        label += '<span class="star" aria-hidden="true">*</span>'
+    if row["paid"]:
+        label += paid_mark(lang)                      # before the icon: the open-able element ends the name's line
+    if row.get("tag"):
+        label += f' <span class="reader-access row-tag">{e(row["tag"])}</span>'
     if row["about"]:
         label += icon(row["about_label"], row["about"])
-    if row["paid"]:
-        label += paid_mark(lang)
+    if row.get("notes"):
+        label += f'<small class="benchmark-flag-tag star-note">{"".join(row["notes"])}</small>'
     if row["visible"]:
         # sentences get a line each; short tags share one
         separator = "" if row["visible"][0].startswith('<span class="row-note">') else " · "
@@ -375,70 +331,29 @@ def row_label(lang, row):
     return label
 
 
-def render_table(lang, table_id, caption, head_cells, rows, columns, cell_html, *, higher=False, families=()):
+def render_table(lang, table_id, caption, head_cells, rows, columns, cell_html, *, higher=False, families=(), labels=None, choice_note=True, choice_mark=True):
     """One table with every row; the rows outside the default view carry ``extra`` and the closed button hides them."""
     t = TEXT[lang]
     rows = ordered(rows, higher=higher)
-    default = shown_by_default(rows, list(families), higher=higher) if any(r.get("rank") is not None for r in rows) else {r["id"] for r in rows}
+    default = shown_by_default(rows, list(families), higher=higher) if any(_choice(r) is not None for r in rows) else {r["id"] for r in rows}
     # A family with more than one measured row had a choice: its shown member is marked in the opened table, and the page says so.
-    measured = [r.get("family") for r in rows if r.get("family") and r.get("rank") is not None]
+    measured = [r.get("family") for r in rows if r.get("family") and _choice(r) is not None]
     contested = {family for family in measured if measured.count(family) > 1}
     body = []
     for row in rows:
-        mark = f'<small class="shown-mark">{e(t["chosen"])}</small>' if row.get("family") in contested and row["id"] in default else ""
+        mark = (f'<small class="shown-mark">{e(t["chosen"])}</small>'
+                if choice_mark and row.get("family") in contested and row["id"] in default else "")
         classes = [c for c, on in (("ours", row.get("ours")), ("extra", row["id"] not in default)) if on]
         attr = f' class="{" ".join(classes)}"' if classes else ""
         cells = "".join(cell_html(row, column) for column in columns)
         body.append(f'<tr{attr}><th scope="row">{row_label(lang, row)}{mark}</th>{cells}</tr>')
     extra = sum(1 for row in rows if row["id"] not in default)
-    button = (f'<details class="show-all"><summary><span class="when-closed">{e(t["show"].format(n=extra))}</span>'
-              f'<span class="when-open">{e(t["hide"])}</span></summary></details>') if extra else ""
+    show, hide = labels or (t["show"].format(n=extra), t["hide"])
+    button = (f'<details class="show-all"><summary><span class="when-closed">{e(show)}</span>'
+              f'<span class="when-open">{e(hide)}</span></summary></details>') if extra or any(r.get("notes") for r in rows) else ""
     wide = " benchmark-table-wide" if len(columns) > 3 else ""
     head = "".join(f'<th scope="col">{label}</th>' for label in head_cells)
     return (f'<div class="set-block"><div id="{table_id}" class="benchmark-table{wide}"><div class="tablewrap"><table>'
             f'<caption class="benchmark-sr-only">{e(caption)}</caption><thead><tr>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div></div>{button}</div>\n'
-            + (f'<p class="note choice-note">{e(t["choice_note"])}</p>\n' if contested else ""))
-
-
-def model_section(lang, config, scores, set_id):
-    set_config = config["sets"][set_id]
-    loader = set_config["loader"]
-    rt, t = rel.T[lang], TEXT[lang]
-    rows = ROWS[loader](config, lang, scores, set_config)
-    if set_config.get("lanes"):
-        columns = tuple(set_config["columns"])
-        labels = [t[f"col_{column}"] for column in columns]
-        rows = lane_rows(config, lang, set_id, set_config, rows)
-    else:
-        columns = ANCHOR_COLUMNS[loader]
-        labels = [rt[column] for column in columns]
-    if not any(row["ours"] for row in rows):
-        raise SetError(f"{set_id}: no row of ours among the set's rows")
-
-    def cell(row, column):
-        value = row["values"].get(column)
-        if value is None:
-            return '<td class="num">—</td>'
-        extra = row["extras"].get(column, "")
-        if extra.startswith('<small class="benchmark-fraction">'):             # detail sits behind the grey icon
-            extra = icon(rt["cell_more"] if column == "cer_b" or set_config.get("lanes") else rt["cell_detail"], extra)
-        return f'<td class="num"><strong class="benchmark-score">{rel.percentage(value)}</strong>{extra}</td>'
-
-    title = rt[TITLE_KEY[loader]]
-    head = [e(t["system"]), *[e(label) for label in labels]]
-    table = render_table(lang, f"{set_id}-table", title, head, rows, columns, cell, families=config["families"])
-    disagree = ""
-    if set_config.get("lanes") and measures_disagree(config, set_id, set_config):
-        disagree = f'<p class="note set-statement">{e(t["disagree"])}</p>'
-    notes = set_notes(lang, loader, scores, extra=[t["o_note"], t["scored_by"]] if set_config.get("lanes") else [])
-    # with intervals on the rows, the per-model page's "no per-reader interval" sentence no longer holds: keep its first sentence
-    claim = "first" if loader == "pbyh" or set_config.get("lanes") else "full"
-    return (f'<section id="{set_id}" class="wrap domain"><h2>{e(title)} <small class="set-code">{e(set_config["code"])}</small></h2>'
-            f'<p class="note">{set_line(lang, loader, scores)}</p>{disagree}{table}'
-            f'{rel.ranking_line(lang, claim)}{notes}</section>\n')
-
-
-def set_title(lang, config, set_id):
-    set_config = config["sets"][set_id]
-    return rel.T[lang][TITLE_KEY[set_config["loader"]]], set_config["code"]
+            + (f'<p class="note choice-note">{e(t["choice_note"])}</p>\n' if contested and choice_note else ""))
