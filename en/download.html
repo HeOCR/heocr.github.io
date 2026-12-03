@@ -50,11 +50,11 @@
 <section id="apps">
 <h2>Apps</h2>
 <div class="grid">
-<div class="card" id="macos"><h3><bdi dir="ltr">macOS 0.3.0</bdi></h3><p>For macOS 13 or later, on Apple silicon and Intel. Signed and notarized by Apple.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases/download/v0.3.0/HeOCR-0.3.0-macos.dmg">Download <bdi dir="ltr">HeOCR-0.3.0-macos.dmg</bdi></a></div><p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">8afa13f0cbf0e7e2dc169ae315c7ce156bad539365a3a425a495d0d9e49cb422</code></p></div>
-<div class="card" id="windows"><h3><bdi dir="ltr">Windows 0.3.0</bdi></h3><p>For 64-bit Windows. This installer is not yet code-signed: when SmartScreen warns you, check the file against the SHA-256 below, then click More info and Run anyway.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases/download/v0.3.0/HeOCR-0.3.0-windows-x64.msi">Download <bdi dir="ltr">HeOCR-0.3.0-windows-x64.msi</bdi></a></div><p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">18cf6be53a0d652527cfdfe40b0b082696d1493cf5aa474217f9bae7bd963136</code></p></div>
+<div class="card" id="macos"><h3><bdi dir="ltr">macOS 0.4.0</bdi></h3><p>For macOS 13 or later, on Apple silicon and Intel. Signed and notarized by Apple.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases/download/v0.4.0/HeOCR-0.4.0-macos.dmg">Download <bdi dir="ltr">HeOCR-0.4.0-macos.dmg</bdi></a></div><p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">bdb370a9dff4e859e2839d07f004de4134b444411d8edb8a55b5fd5b9493234e</code></p></div>
+<div class="card" id="windows"><h3><bdi dir="ltr">Windows 0.4.0</bdi></h3><p>For 64-bit Windows. This installer is not yet code-signed: when SmartScreen warns you, check the file against the SHA-256 below, then click More info and Run anyway.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases/download/v0.4.0/HeOCR-0.4.0-windows-x64.msi">Download <bdi dir="ltr">HeOCR-0.4.0-windows-x64.msi</bdi></a></div><p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">fbce8b762196333f77166a447a50a0cef74e825c0adabc0e7673f9f9e20b2a99</code></p></div>
 <div class="card"><h3>Android</h3><p>In development.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases">Releases on GitHub</a></div></div>
 </div>
-<p>The app reads on your computer and sends nothing anywhere. It starts on the modern-documents model; automatic model choice is experimental. <a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.3.0">Release notes</a></p>
+<p>The app reads on your computer and sends nothing anywhere. Version 0.4.0 reads phone photos better, in any orientation, and joins printed lines into whole paragraphs. It starts on the modern-documents model; automatic model choice is experimental. <a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.0">Release notes</a></p>
 <p><a href="code-signing.html">Code signing policy</a> · <a href="privacy.html">Privacy policy</a></p>
 </section>
 <section id="choose">
@@ -68,13 +68,12 @@
 </section>
 <section id="quick-start">
 <h2>Quick start</h2>
-<p>The heocr Python package reads a whole document (PDF, Word files and scans) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 to read scans.</p>
-<p>Install it from PyPI, then download HeOCR’s four measured models once (about 23 MB; each is checked against its pinned SHA-256). It then reads offline, with the default modern-print model.</p>
+<p>The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.</p>
+<p>Install it from PyPI. The default modern-print model and the photo reader are in the package, so nothing more is downloaded and it reads offline.</p>
 <pre class="quick-start"><code>pip install heocr
-heocr --download-model auto
 heocr file.pdf -o out.txt</code></pre>
-<p>For other print, choose the model: --ocr-model old-print, modern-literature or pointed. --ocr-model auto chooses for each document; it is experimental.</p>
-<p><a href="https://pypi.org/project/heocr/0.3.0/">PyPI</a> · <a href="https://github.com/HeOCR/heocr">HeOCR/heocr on GitHub</a></p>
+<p>For other print, run heocr --download-model auto once: it fetches HeOCR’s four measured models and checks each against its pinned SHA-256. Then choose the model: --ocr-model old-print, modern-literature or pointed. --ocr-model auto chooses for each document; it is experimental.</p>
+<p><a href="https://pypi.org/project/heocr/0.4.0/">PyPI</a> · <a href="https://github.com/HeOCR/heocr">HeOCR/heocr on GitHub</a></p>
 </section>
 <section id="models">
 <h2>OCR models</h2>

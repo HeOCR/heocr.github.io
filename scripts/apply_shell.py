@@ -33,7 +33,7 @@ HOME = {
     "en": {
         "intro": "HeOCR is an open project for getting Hebrew text out of any document: PDF and Office files, web pages, scans and photos. The code, the models and the data are open, and the tools run on your own computer or phone.",
         "apps": "Desktop app",
-        "apps_text": "HeOCR 0.3.0 is available for macOS and Windows. The Windows installer is not yet code-signed. The Android app is in development.",
+        "apps_text": "HeOCR 0.4.0 is available for macOS and Windows. The Windows installer is not yet code-signed. The Android app is in development.",
         "apps_releases": "Download the app",
         "code_signing": "Code signing policy",
         "privacy": "Privacy policy",
@@ -51,7 +51,7 @@ HOME = {
         "start": "How to use HeOCR",
         "start_cards": (
             ("No code: the desktop app", "An offline app for macOS and Windows that reads Hebrew documents on your own computer, without uploading them. The Windows installer is not yet code-signed.", "download.html#apps", "Download the app"),
-            ("For developers and researchers", "Install heocr from PyPI (pip install heocr), download the four models once, and read PDFs, Word files and scans. Or use the models directly in Tesseract 5.", "download.html#quick-start", "Quick start"),
+            ("For developers and researchers", "Install heocr from PyPI (pip install heocr), and read PDFs, Word files, scans and photos. The default model is in the package. Or use the models directly in Tesseract 5.", "download.html#quick-start", "Quick start"),
         ),
         "code": "Code",
         "groups": (
@@ -81,7 +81,7 @@ HOME = {
     "he": {
         "intro": "HeOCR הוא פרויקט קוד פתוח שמחלץ טקסט בעברית מכל סוג של מסמך — קובצי PDF ו-Office, דפי אינטרנט, סריקות וצילומים. הקוד, המודלים והנתונים זמינים לכולם, והכול רץ מקומית על המחשב או הטלפון שלכם.",
         "apps": "אפליקציה למחשב",
-        "apps_text": "גרסה 0.3.0 זמינה להורדה ל-macOS ול-Windows (שימו לב שקובץ ההתקנה ל-Windows עדיין ללא חתימה דיגיטלית). גרסת Android נמצאת כרגע בפיתוח.",
+        "apps_text": "גרסה 0.4.0 זמינה להורדה ל-macOS ול-Windows (שימו לב שקובץ ההתקנה ל-Windows עדיין ללא חתימה דיגיטלית). גרסת Android נמצאת כרגע בפיתוח.",
         "apps_releases": "הורדת האפליקציה",
         "code_signing": "מדיניות חתימת קוד",
         "privacy": "מדיניות פרטיות",
@@ -99,7 +99,7 @@ HOME = {
         "start": "איך משתמשים ב־HeOCR",
         "start_cards": (
             ("בלי קוד: אפליקציה למחשב", "אפליקציה ל-macOS ול-Windows שממירה מסמכים בעברית לטקסט ישירות על המחשב שלכם — לגמרי אופליין, בלי להעלות קבצים לשום שרת. שימו לב: קובץ ההתקנה ל-Windows עדיין ללא חתימה דיגיטלית.", "download.html#apps", "הורדת האפליקציה"),
-            ("למפתחים ולחוקרים", "התקינו את החבילה מ-PyPI‏ (pip install heocr), הורידו את ארבעת המודלים בהורדה חד-פעמית, ותוכלו לחלץ טקסט מקובצי PDF, מסמכי Word וסריקות. אפשר גם להריץ את המודלים ישירות מתוך Tesseract 5.", "download.html#quick-start", "התחלה מהירה"),
+            ("למפתחים ולחוקרים", "התקינו את החבילה מ-PyPI‏ (pip install heocr), ותוכלו לחלץ טקסט מקובצי PDF, מסמכי Word, סריקות וצילומים. מודל ברירת המחדל כבר נמצא בחבילה. אפשר גם להריץ את המודלים ישירות מתוך Tesseract 5.", "download.html#quick-start", "התחלה מהירה"),
         ),
         "code": "קוד",
         "groups": (

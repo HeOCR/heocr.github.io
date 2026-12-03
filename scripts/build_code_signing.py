@@ -30,7 +30,7 @@ T = {
         "lede": "For the HeOCR desktop app for macOS and Windows.",
         "sections": [
             ("Status", [
-                f"Version 0.3.0 is available from the <a href=\"{RELEASES}\">releases page</a>. The macOS app is signed "
+                f"Version 0.4.0 is available from the <a href=\"{RELEASES}\">releases page</a>. The macOS app is signed "
                 "and notarized; the Windows installer is not yet code-signed.",
             ]),
             ("What is signed", [
@@ -56,7 +56,7 @@ T = {
         "lede": "לאפליקציית HeOCR למחשב, ל־macOS ול־Windows.",
         "sections": [
             ("מצב", [
-                f"גרסה 0.3.0 זמינה ב<a href=\"{RELEASES}\">עמוד הגרסאות</a>. האפליקציה ל־macOS חתומה ומאושרת "
+                f"גרסה 0.4.0 זמינה ב<a href=\"{RELEASES}\">עמוד הגרסאות</a>. האפליקציה ל־macOS חתומה ומאושרת "
                 "(notarized), והמתקין ל־Windows עוד לא חתום בחתימת קוד.",
             ]),
             ("מה נחתם", [

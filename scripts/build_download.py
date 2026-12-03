@@ -44,23 +44,21 @@ QUICK_START = (
     f"  {MODEL_HUB}/resolve/{QUICK_START_VERSION}/phist_v2.traineddata\n"
     "tesseract page.png out -l phist_v2 --tessdata-dir ./tessdata --psm 3"
 )
-# The heocr package from PyPI (lead, 2026-11-28: heocr 0.3.0 release). `--download-model auto` fetches the four
-# measured models once (sha256 checked). 0.3.0's CLI default is a modern-print model (not named on the site); `--ocr-model auto`
-# is opt-in and experimental (lead, 2026-11-28).
-PACKAGE_VERSION = "0.3.0"
+# The heocr package from PyPI (0.4.0, 2026-12-03). The default modern-print recognizer and the photo reader are in the wheel.
+# `--download-model auto` fetches the four measured models once (sha256 checked); `--ocr-model auto` is opt-in and experimental.
+PACKAGE_VERSION = "0.4.0"
 PACKAGE_REPO = "https://github.com/HeOCR/heocr"
 PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
-                   "heocr --download-model auto\n"
                    "heocr file.pdf -o out.txt")
-# The desktop release (HeOCR/heocr-desktop v0.3.0): the files and their SHA-256 as attached to the release.
-DESKTOP_VERSION = "0.3.0"
+# The desktop release (HeOCR/heocr-desktop v0.4.0): the files and their SHA-256 as attached to the release.
+DESKTOP_VERSION = "0.4.0"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "8afa13f0cbf0e7e2dc169ae315c7ce156bad539365a3a425a495d0d9e49cb422"),
+     "bdb370a9dff4e859e2839d07f004de4134b444411d8edb8a55b5fd5b9493234e"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "18cf6be53a0d652527cfdfe40b0b082696d1493cf5aa474217f9bae7bd963136"),
+     "fbce8b762196333f77166a447a50a0cef74e825c0adabc0e7673f9f9e20b2a99"),
 )
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
 T = {
@@ -79,9 +77,9 @@ T = {
         "why_pointed": "Lowest error among the open readers we measured, statistically level with Rivok Tesseract Full, on a small set (8 works). Google’s readers are more accurate.",
         "variants": "MEASURED or FULL?",
         "variants_text": "MEASURED is the version our published held-out numbers belong to. FULL was also trained on our public test-set pages, so it has no independent score. It may be slightly stronger on similar material; this is not measured.",
-        "package_text": "The heocr Python package reads a whole document (PDF, Word files and scans) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 to read scans.",
-        "package_install": "Install it from PyPI, then download HeOCR’s four measured models once (about 23 MB; each is checked against its pinned SHA-256). It then reads offline, with the default modern-print model.",
-        "package_models": "For other print, choose the model: --ocr-model old-print, modern-literature or pointed. --ocr-model auto chooses for each document; it is experimental.",
+        "package_text": "The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.",
+        "package_install": "Install it from PyPI. The default modern-print model and the photo reader are in the package, so nothing more is downloaded and it reads offline.",
+        "package_models": "For other print, run heocr --download-model auto once: it fetches HeOCR’s four measured models and checks each against its pinned SHA-256. Then choose the model: --ocr-model old-print, modern-literature or pointed. --ocr-model auto chooses for each document; it is experimental.",
         "package_repo": "HeOCR/heocr on GitHub",
         "quick_start": "Quick start",
         "advanced": "Advanced: use the traineddata directly",
@@ -105,7 +103,7 @@ T = {
         "desktop_mac": "For macOS 13 or later, on Apple silicon and Intel. Signed and notarized by Apple.",
         "desktop_win": "For 64-bit Windows. This installer is not yet code-signed: when SmartScreen warns you, check the file against the SHA-256 below, then click More info and Run anyway.",
         "desktop_get": "Download {file}",
-        "desktop_about": "The app reads on your computer and sends nothing anywhere. It starts on the modern-documents model; automatic model choice is experimental.",
+        "desktop_about": "The app reads on your computer and sends nothing anywhere. Version 0.4.0 reads phone photos better, in any orientation, and joins printed lines into whole paragraphs. It starts on the modern-documents model; automatic model choice is experimental.",
         "notes": "Release notes",
         "releases": "Releases on GitHub",
         "code_signing": "Code signing policy",
@@ -126,9 +124,9 @@ T = {
         "why_pointed": "שיעור השגיאות הנמוך ביותר מבין המנועים הפתוחים שבדקנו, שקול סטטיסטית ל־Rivok Tesseract Full, במערך קטן (8 יצירות). המנועים של Google מדויקים יותר.",
         "variants": "MEASURED או FULL?",
         "variants_text": "MEASURED היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. FULL אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי. ייתכן שהיא מעט חזקה יותר על חומר דומה, אבל זה לא נמדד.",
-        "package_text": "חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word וסריקות) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 לקריאת סריקות.",
-        "package_install": "התקינו אותה מ־PyPI, ואז הורידו פעם אחת את ארבעת המודלים המדודים של HeOCR (כ־23 MB; כל אחד נבדק מול ה־SHA-256 הקבוע שלו). מאז היא קוראת בלי אינטרנט, עם מודל ברירת המחדל לדפוס מודרני.",
-        "package_models": "לדפוס מסוג אחר בחרו מודל: ‎--ocr-model old-print, ‏modern-literature או pointed. ‏‎--ocr-model auto בוחר מודל לכל מסמך, והוא ניסיוני.",
+        "package_text": "חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.",
+        "package_install": "התקינו אותה מ־PyPI. מודל ברירת המחדל לדפוס מודרני וקורא הצילומים כבר נמצאים בחבילה, ולכן אין עוד מה להוריד והיא קוראת בלי אינטרנט.",
+        "package_models": "לדפוס מסוג אחר הריצו פעם אחת ‎heocr --download-model auto‎. הפקודה מורידה את ארבעת המודלים המדודים של HeOCR ובודקת כל אחד מול ה־SHA-256 הקבוע שלו. אחר כך בחרו מודל: ‎--ocr-model old-print, ‏modern-literature או pointed. ‏‎--ocr-model auto בוחר מודל לכל מסמך, והוא ניסיוני.",
         "package_repo": "HeOCR/heocr ב־GitHub",
         "quick_start": "התחלה מהירה",
         "advanced": "מתקדם: שימוש ישיר בקובצי traineddata",
@@ -152,7 +150,7 @@ T = {
         "desktop_mac": "ל־macOS 13 ומעלה, במחשבי Apple silicon ו־Intel. חתומה ומאושרת (notarized) על ידי Apple.",
         "desktop_win": "ל־Windows ‏64 ביט. המתקין עוד לא חתום בחתימת קוד: כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמטה, ואז לחצו על More info ועל Run anyway.",
         "desktop_get": "הורדת {file}",
-        "desktop_about": "האפליקציה קוראת במחשב שלכם ולא שולחת דבר לשום מקום. היא מתחילה עם המודל למסמכים מודרניים; בחירת מודל אוטומטית היא ניסיונית.",
+        "desktop_about": "האפליקציה קוראת במחשב שלכם ולא שולחת דבר לשום מקום. גרסה 0.4.0 קוראת טוב יותר צילומים מהטלפון, בכל כיוון, ומחברת את השורות המודפסות לפסקאות שלמות. היא מתחילה עם המודל למסמכים מודרניים; בחירת מודל אוטומטית היא ניסיונית.",
         "notes": "הערות הגרסה",
         "releases": "גרסאות ב־GitHub",
         "code_signing": "מדיניות חתימת קוד",
