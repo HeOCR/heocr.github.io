@@ -1,0 +1,16 @@
+{
+  "schema": "heocr.benchmark.modern_documents.v1",
+  "note": "scorer's combined figures for the main page's first section. Empty until scorer delivers: the combined cells then say they are in preparation. No figure here without the file it came from (source.sha256).",
+  "views": {},
+  "sets": {
+    "ph1": {
+      "pages": 25,
+      "images": 52
+    },
+    "psv1": {
+      "pages": 12,
+      "images": 144
+    }
+  },
+  "sets_note": "Pages and images of PH1 and PS-v1 as their published set lines state them; P-mod-open's come from its score file."
+}

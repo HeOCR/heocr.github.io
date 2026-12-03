@@ -764,3 +764,31 @@ details.show-all[open] .when-open { display: inline; }
 @supports not selector(:has(*)) { .set-block tr.extra { display: table-row; } details.show-all { display: none; } .set-block .shown-mark { display: block; } }
 .set-statement { font-weight: 600; color: var(--text); }
 .set-block .row-note { display: block; max-width: 62ch; }
+/* Main benchmarks page, four sections: the two controls above "Modern documents" switch which view shows. */
+.controls { display: grid; gap: 8px; margin-block: 8px 4px; }
+.choice { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.choice legend { float: inline-start; margin-inline-end: 8px; font-size: var(--fs-small); font-weight: 600; }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice label { border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 12px; font-size: var(--fs-small); cursor: pointer; }
+.choice input:checked + label { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.choice input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+#modern .view { display: none; }
+#modern .view-title { display: none; font-weight: 600; margin-block-end: 4px; }
+#modern:has(#docs-all:checked):has(#measure-P:checked) .view[data-docs="all"][data-measure="P"] { display: block; }
+#modern:has(#docs-all:checked):has(#measure-O:checked) .view[data-docs="all"][data-measure="O"] { display: block; }
+#modern:has(#docs-office:checked):has(#measure-P:checked) .view[data-docs="office"][data-measure="P"] { display: block; }
+#modern:has(#docs-office:checked):has(#measure-O:checked) .view[data-docs="office"][data-measure="O"] { display: block; }
+#modern:has(#docs-official:checked):has(#measure-P:checked) .view[data-docs="official"][data-measure="P"] { display: block; }
+#modern:has(#docs-official:checked):has(#measure-O:checked) .view[data-docs="official"][data-measure="O"] { display: block; }
+#modern:has(#docs-hard:checked):has(#measure-P:checked) .view[data-docs="hard"][data-measure="P"] { display: block; }
+#modern:has(#docs-hard:checked):has(#measure-O:checked) .view[data-docs="hard"][data-measure="O"] { display: block; }
+@supports not selector(:has(*)) { #modern .controls { display: none; } #modern .view, #modern .view-title { display: block; } }
+.benchmark-table .pending { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+.legacy-anchor { display: block; position: relative; inset-block-start: -12px; }
+.set-block .star { color: var(--accent); font-weight: 700; margin-inline-start: 2px; }
+/* Asterisk notes, the family's mark and the choice note are read when the table is opened. */
+.set-block .star-note { display: none; }
+.set-block:has(> details.show-all[open]) .star-note { display: block; }
+.set-block ~ .choice-note { display: none; }
+.set-block:has(> details.show-all[open]) + .choice-note { display: block; }
+@supports not selector(:has(*)) { .set-block .star-note, .set-block ~ .choice-note { display: block; } }

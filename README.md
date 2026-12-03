@@ -116,26 +116,16 @@ python3 scripts/build_leaderboard.py --check
 The site, Hugging Face Space, and results dataset share the same results
 snapshot. Future snapshots are proposed through the submission repository.
 
-## Benchmarks page: heocr as a system
+## Benchmarks page: four tables
 
-`benchmarks.html` and `en/benchmarks.html` lead with the modern-print benchmarks measured on heocr as a system: per benchmark a main table (heocr 0.4.0 on its defaults, Rivok Tesseract, Rivok Paddle and stock Tesseract, each on its own defaults; one column per capture type; each row's parts and each cell's number of evaluations and interval behind the small grey icon), a row for a dedicated mode only where one is named, and, once it has figures, one collapsed table for the recognizers alone (left out of the first version, so there is no empty table). The older per-model tables are on `benchmarks-models.html` and `en/benchmarks-models.html` (built by `build_release_benchmark.py`, linked from the new page); a small script on the new page sends every old `benchmarks.html#anchor` to the same anchor on the models page, so old addresses keep working.
+`benchmarks.html` and `en/benchmarks.html` (built by `scripts/build_system_tables.py`; the layout is `scripts/four_tables.py`) have four sections: **modern documents** (PH1, PS-v1 and P-mod-open v0 in one table under two controls: which documents, and what is measured), **real reports** (UC-W), **old books** (P-hist-open v0.1) and **literature** (PBY-H v1 and v0.1, one column each). The older per-model tables stay on `benchmarks-models.html`.
 
-Everything that may change is in `benchmarks/system-tables.json` (systems and their parts, benchmarks, capture types, mode rows, recognizers, cells); the wording is in `scripts/build_system_tables.py`. The line "preview, nothing measured yet" shows while `status` is not `measured`, and goes away on its own when every cell is filled.
+Rules the builder keeps: one heocr row per table, the newest released version as a system (its cells say "in preparation" where no such figure exists); no older heocr versions or single models. Closed, a table shows that row and the best of each other family, chosen on the main measure; the button (`details`, no script) opens everything. The best figure in each column is marked, whoever holds it. Notes sit behind an asterisk and are read when the table is opened. The combined figure of the first section is never computed here: it comes from scorer's file in `benchmarks/modern-documents.json` (a figure there without its file's SHA-256 is refused). Without JavaScript the controls still switch views (CSS `:has`; where unsupported all views show); the script only reads and writes links (`#docs=…&measure=…`, and old per-set anchors).
 
-Figures are never typed by hand. `scripts/fill_system_tables.py` reads scorer's result files by path, takes each value by JSON pointer, and writes it into the cell together with its source (path, SHA-256, pointers). The page builder refuses a value without a source, and `--check` re-reads the files and fails if any cell differs from its file, a file changed, or a value has no source. A file may name a `shown_path` in the sources file; that, not the local path, is what the data file records.
+Figures are never typed by hand: system sets are filled from scorer's files by `scripts/fill_system_tables.py` (pointer, SHA-256, `--check`), model sets are read from the signed score files through the per-model page's loaders and hash pins. `benchmarks/main-tables.json` holds the families and which readers are which.
 
 ```
-python3 scripts/fill_system_tables.py SOURCES.json            # fill the cells from the result files
-python3 scripts/build_system_tables.py                        # writes the two pages
-python3 scripts/fill_system_tables.py SOURCES.json --check
-python3 scripts/build_system_tables.py --check
-python3 -m unittest scripts/test_build_system_tables.py scripts/test_fill_system_tables.py
+python3 scripts/fill_system_tables.py SOURCES.json [--data benchmarks/main-tables.json] [--check]
+python3 scripts/build_system_tables.py [--check]
+python3 -m unittest discover -s scripts
 ```
-
-`SOURCES.json` (kept outside the repository, since it names local files; no figures in it) maps names to `{"path", "sha256"}` files and each cell key `"<benchmark>|<system>|<column>"` to `{"file", "value": "/json/pointer", "scale": 100, "evaluations": "/pointer", "interval": ["/lo", "/hi"]}`; see the docstring of `fill_system_tables.py`.
-
-### One table per set
-
-The main page shows every set in the order of `benchmarks/main-tables.json`: the system sets (PH1, PS-v1, UC-W, from `system-tables.json`) and the model sets (P-mod-open v0, P-hist-open v0.1, PBY-H v1, PBY-H v0.1, read from the same signed score files as the per-model page, through its loaders and hash pins; `scripts/main_sets.py`). Closed, a table shows our row and the best row of each family (Google, Rivok, Tesseract, Claude, Gemini, OpenAI), computed on the set's primary figure (a system set may rank on a figure it doesn't show as a column, `rank_column`); equal figures are both shown, a partial lane (`partial`, with its page count) is listed with that count and is never the choice, the opened table marks each family's shown row, a line under the table says the choice is made on the same set, Tesseract is one family (its two Hebrew data files) and each row names its data file, and a family with nothing measured has no row. The button under a table (`details`, no script; where `:has` is unsupported every row simply shows) opens everything measured on the set. A reader not listed in `main-tables.json` fails the build. A model set whose lanes are measured again (P-mod-open) names them in its `lanes` and `columns` there, and `fill_system_tables.py SOURCES.json --data benchmarks/main-tables.json` fills `"<set>|<lane>|<column>"` cells from scorer's file; a heocr system lane then takes our row's place and the older rows stay under the button. A sentence says so when the two measures put different readers first.
-
-A hosted service on a system set is a system with `about` (its request settings) instead of `parts`, `paid: true`, and, where something happened to its images, `view_notes`: sentences in view under its row whose every count is a cell filled from a file (`"<set>|<system>|n:<name>"`, by pointer, or by counting a log's entries). A missing count, or a count a sentence does not allow, fails the build.

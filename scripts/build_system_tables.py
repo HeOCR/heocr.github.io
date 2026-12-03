@@ -137,26 +137,6 @@ def more(label: str, inner: str) -> str:
     return f'<details class="cell-more"><summary title="{e(label)}" aria-label="{e(label)}"></summary>{inner}</details>'
 
 
-def row_html(t, lang, data, bench, row_id, name, parts, *, tag="", row_class="", note=None):
-    benchmark = bench["id"]
-    cells = "".join(
-        f'<td class="num"><strong class="benchmark-score">{figure(data["cells"].get(cell_key(benchmark, row_id, c)))}</strong>'
-        f'{more(t["cell_more"], detail(t, data["cells"].get(cell_key(benchmark, row_id, c))))}</td>'
-        for c in (col["id"] for col in bench["columns"]))
-    label = f'{rich(name[lang])}{more(t["parts"], parts_detail(t, lang, parts, note)) if parts is not None else ""}{tag}'
-    return f'<tr{f" class={chr(34)}{row_class}{chr(34)}" if row_class else ""}><th scope="row">{label}</th>{cells}</tr>'
-
-
-def head_row(t, lang, bench, first=None):
-    return (f'<tr><th scope="col">{e(first or t["system"])}</th>'
-            + "".join(f'<th scope="col">{e(c["label"][lang])}</th>' for c in bench["columns"]) + "</tr>")
-
-
-def table(t, table_id, caption, head, rows):
-    return (f'<div id="{table_id}" class="benchmark-table"><div class="tablewrap"><table>'
-            f'<caption class="benchmark-sr-only">{e(caption)}</caption><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div></div>\n')
-
-
 def view_notes(lang, data, bench_id, system):
     """A row's notes in view on a set. Every count in them is a filled cell read from a file; none is typed here."""
     out = []
@@ -193,68 +173,6 @@ def system_rows(t, lang, data, bench):
     return [r for r in rows if r["has"]] if any(r["has"] for r in rows) else rows
 
 
-def leaders_differ(data, bench, rows):
-    """True when a set shows two error measures (``measures``) and they put different systems first."""
-    leaders = set()
-    for column in bench.get("measures", []):
-        figures = [(data["cells"].get(cell_key(bench["id"], row["id"], column), {}).get("value"), row["id"]) for row in rows]
-        figures = [(value, row_id) for value, row_id in figures if value is not None]
-        if figures:
-            leaders.add(min(figures)[1])
-    return len(leaders) > 1
-
-
-def set_lines(lang, data, bench, rows):
-    """The lines a set carries around its table: (above, below)."""
-    text = main_sets.TEXT[lang]
-    above = f'<p class="note set-statement">{e(text["disagree"])}</p>' if leaders_differ(data, bench, rows) else ""
-    below = f'<p class="note">{e(text["o_note_last"])}</p>' if bench.get("measures") and above else ""
-    if any(row["family"] == "claude" and row["has"] for row in rows):           # a Claude model is compared here: say who scored
-        below += f'<p class="note">{e(text["scored_by"])}</p>'
-    return above, below
-
-
-def benchmark_section(t, lang, data, bench, families=()):
-    def cell(row, column):
-        found = data["cells"].get(cell_key(bench["id"], row["id"], column["id"]))
-        return (f'<td class="num"><strong class="benchmark-score">{figure(found)}</strong>'
-                f'{more(t["cell_more"], detail(t, found))}</td>')
-
-    rows = system_rows(t, lang, data, bench)
-    above, below = set_lines(lang, data, bench, rows)
-    main = above + main_sets.render_table(lang, f'{bench["id"]}-systems', t["caption"].format(name=bench["title"][lang]),
-                                  [e(t["system"]), *[e(c["label"][lang]) for c in bench["columns"]]],
-                                  rows, bench["columns"], cell,
-                                  higher=bool(bench.get("higher_is_better")), families=families) + below
-    mode_rows = []
-    for mode in bench.get("modes", []):
-        tag = f'<small class="benchmark-flag-tag">{e(t["example"])}</small>' if mode.get("preview_example") else ""
-        mode_rows.append(row_html(t, lang, data, bench, mode["id"], mode["name"], mode["parts"], tag=tag, row_class="ours"))
-    modes = (f'<p class="benchmark-table-caption">{e(t["modes"])}</p>'
-             + table(t, f'{bench["id"]}-modes', t["modes"], head_row(t, lang, bench), mode_rows)) if mode_rows else ""
-    return (f'<section id="{bench["id"]}" class="wrap domain"><h2>{e(bench["title"][lang])} <small class="set-code">{e(bench["code"])}</small></h2>'
-            f'<p class="note">{e(bench["line"][lang])}</p>{main}{modes}</section>\n')
-
-
-def has_recognizer_figures(data) -> bool:
-    """The reading-models-alone table is left out until some figure for it exists (lead, 2026-12-03): no empty table."""
-    return any("|rec:" in key and cell.get("value") is not None for key, cell in data.get("cells", {}).items())
-
-
-def recognizers_section(t, lang, data):
-    if not has_recognizer_figures(data):
-        return ""
-    inner = []
-    for bench in data["benchmarks"]:
-        rows = [row_html(t, lang, data, bench, "rec:" + r["id"], r["name"], None) for r in data["recognizers"]]
-        inner.append(f'<h3>{e(bench["title"][lang])} <small class="set-code">{e(bench["code"])}</small></h3>'
-                     + table(t, f'{bench["id"]}-recognizers', t["caption"].format(name=bench["title"][lang]),
-                             head_row(t, lang, bench, t["recognizer"]), rows))
-    body = f'<p class="note">{e(t["recognizers_note"])}</p>{"".join(inner)}'
-    return (f'<section id="recognizers" class="wrap domain"><details class="method benchmark-details"><summary>{e(t["recognizers"])}</summary>'
-            f'<div class="benchmark-details-body">{body}</div></details></section>\n')
-
-
 def models_section(t):
     return (f'<section id="models" class="wrap domain"><h2>{e(t["models_title"])}</h2><p>{e(t["models_text"])} '
             f'<a href="{MODELS_PAGE}">{e(t["models_link"])}</a></p></section>\n')
@@ -266,33 +184,12 @@ def redirect_script(lang):
             ";if(h&&o.indexOf(h)>-1&&!document.getElementById(h)){location.replace(\"" + MODELS_PAGE + "#\"+h)}})();</script>\n")
 
 
-def page(lang: str, data: dict, config: dict | None = None, scores: dict | None = None) -> str:
-    t = STR[lang]
-    config = main_sets.load_config() if config is None else config
-    scores = main_sets.load_scores() if scores is None else scores
-    benches = {b["id"]: b for b in data["benchmarks"]}
-    toc, sections = [], []
-    for set_id in config["order"]:
-        if set_id in benches:
-            bench = benches[set_id]
-            toc.append((set_id, e(bench["title"][lang]), e(bench["code"])))
-            sections.append(benchmark_section(t, lang, data, bench, config["families"]))
-        else:
-            title, code = main_sets.set_title(lang, config, set_id)
-            toc.append((set_id, e(title), e(code)))
-            sections.append(main_sets.model_section(lang, config, scores, set_id))
-    if has_recognizer_figures(data):
-        toc.append(("recognizers", e(t["toc_recognizers"]), None))
-    return "".join([
-        shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
-        '<main id="main" class="bench benchmark-page">\n',
-        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p><p>{e(t["families"])}</p><p>{e(t["reading"])}</p>'
-                        + ("" if data.get("status") == "measured" else f'<p class="note">{e(t["preview"])}</p>')),
-        shell.toc(lang, toc),
-        "".join(sections),
-        recognizers_section(t, lang, data), models_section(t),
-        "</main>\n", redirect_script(lang), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
-    ])
+def page(lang: str, data: dict, config: dict | None = None, scores: dict | None = None, combined: dict | None = None) -> str:
+    """The main page: four sections (four_tables.py). ``data`` is system-tables.json."""
+    import four_tables                                        # imported here: that module imports this one
+    return four_tables.page(lang, data, main_sets.load_config() if config is None else config,
+                            main_sets.load_scores() if scores is None else scores,
+                            four_tables.load_combined() if combined is None else combined)
 
 
 def main(argv=None):
