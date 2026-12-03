@@ -58,7 +58,7 @@ TEXT = {
         "literature_line": "{pages} pages, unpointed and pointed; character errors, lower is better.",
         "chars": "Character errors", "col_filtered": "Character errors", "col_all_lines": "All lines",
         "unpointed": "Unpointed", "pointed": "Pointed",
-        "model_itself": "the model by itself, not the whole system",
+        "model_itself": "the model by itself, not the whole system", "alone_tag": "model alone",
         "lit_choice": "In this table each family's row is chosen on the unpointed figure.",
         "notes": "Notes ({n})",
         "ours_tag": "print kind chosen", "ours_old_kind": "Print kind chosen: old print.", "ours_lit_kind": "Print kind chosen: literature; pointed column: pointed.",
@@ -89,7 +89,7 @@ TEXT = {
         "literature_line": "{pages} עמודים, ללא ניקוד ומנוקד; שגיאות תווים, נמוך עדיף.",
         "chars": "שגיאות תווים", "col_filtered": "שגיאות תווים", "col_all_lines": "כל השורות",
         "unpointed": "ללא ניקוד", "pointed": "מנוקד",
-        "model_itself": "המודל לבדו, לא המערכת המלאה",
+        "model_itself": "המודל לבדו, לא המערכת המלאה", "alone_tag": "מודל לבדו",
         "lit_choice": "בטבלה הזו השורה של כל משפחה נבחרת לפי הנתון ללא ניקוד.",
         "notes": "הערות ({n})",
         "ours_tag": "סוג הדפוס נבחר", "ours_old_kind": "סוג הדפוס שנבחר: ישן.", "ours_lit_kind": "סוג הדפוס שנבחר: ספרות; בעמודה המנוקדת: מנוקד.",
@@ -429,6 +429,8 @@ def reader_cell(lang, row, column, label):
     if extra.startswith('<small class="benchmark-fraction">'):
         extra = main_sets.icon(label, extra)
     star = '<span class="star" aria-hidden="true">*</span>' if figure.get("star") else ""
+    if figure.get("alone_tag"):                                                  # a small visible tag beside the figure
+        extra = f' <span class="reader-access row-tag">{e(figure["alone_tag"])}</span>{extra}'
     return (f'<td class="num"><strong class="benchmark-score">{score(lang, main_sets.rel.percentage(figure["value"]), row.get("best", {}).get(column))}{star}'
             f'</strong>{extra}</td>')
 
@@ -565,7 +567,11 @@ def literature_rows(lang, config, scores, version):
     alone = [r for r in main_sets.pbyh_rows(config, lang, scores, set_config) if r["id"] == set_config["heocr_model"]]
     if len(alone) != 1:
         raise main_sets.SetError("literature: the literature model is not measured on the unpointed set")
-    ours["figures"]["unpointed"] = {"value": alone[0]["values"]["cer_b"], "extra": alone[0]["extras"].get("cer_b", ""), "star": True}
+    label = set_config.get("model_alone_label", "asterisk")
+    if label not in ("asterisk", "tag"):
+        raise main_sets.SetError("literature: model_alone_label is asterisk or tag")
+    ours["figures"]["unpointed"] = {"value": alone[0]["values"]["cer_b"], "extra": alone[0]["extras"].get("cer_b", ""),
+                                    "star": label == "asterisk", "alone_tag": t["alone_tag"] if label == "tag" else None}
     ours["notes"] = [f'<span class="row-note">{e(t["model_itself"])}</span>']
     filled = False
     for column, set_id, primary in (("pointed", "pby-h-pointed", "niqqud_kept"),):
@@ -593,7 +599,8 @@ def literature_rows(lang, config, scores, version):
         entry.pop("choice_rank", None)
         out.append(entry)
     ours["rank"] = ours["figures"]["unpointed"].get("value")
-    ours["star_at_figure_only"] = len(ours["notes"]) == 1      # its only note is the figure's: the asterisk stands there
+    # when the figure's note is the row's only one, no asterisk stands at the name: the figure carries its own mark
+    ours["star_at_figure_only"] = len(ours["notes"]) == 1
     # a family's row is chosen on the first column, the larger set; a family with no figure there yet, on the second
     with_first = {r["family"] for r in out if r.get("family") and r.get("rank") is not None}
     for entry in out:

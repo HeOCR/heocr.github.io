@@ -203,6 +203,19 @@ class FourTablesTest(unittest.TestCase):
         self.assertIn("mk-c mk-o", unpointed)                                                # the column's best, marked as always
         self.assertNotIn("5.54%", self.section("literature"))
 
+    def test_the_model_alone_figure_is_labelled_by_asterisk_or_by_a_visible_tag_as_set(self):
+        config = copy.deepcopy(self.config)
+        config["sets"]["pby-h-open"]["model_alone_label"] = "tag"
+        html = tables.page("he", self.data, config, self.scores, self.combined)
+        section = re.search(r'<section id="literature" .*?</section>', html, re.S).group(0)
+        cells = next(r for r in self.rows(section) if "ours" in r[0])[3]
+        unpointed = re.findall(r"<td.*?</td>", cells, re.S)[0]
+        self.assertIn('<span class="reader-access row-tag">מודל לבדו</span>', unpointed)
+        self.assertNotIn('class="star"', unpointed)
+        config["sets"]["pby-h-open"]["model_alone_label"] = "nothing"
+        with self.assertRaises(m.SetError):
+            tables.page("he", self.data, config, self.scores, self.combined)
+
     def test_where_0_4_1_is_not_released_our_row_waits_and_0_4_0_is_gone(self):
         self.assertEqual([k for k in self.config["cells"] if "heocr-0.4.0" in k], [])
         for docs in f.DOCS:

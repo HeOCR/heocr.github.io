@@ -163,7 +163,9 @@
             ]
           }
         ]
-      }
+      },
+      "model_alone_label": "asterisk",
+      "model_alone_label_note": "How the unpointed literature figure that is the model by itself is labelled: \"asterisk\" or \"tag\" (a small visible tag beside the figure). The owner decides."
     },
     "pby-h-pointed": {
       "loader": "pointed",
