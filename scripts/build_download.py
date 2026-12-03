@@ -51,14 +51,14 @@ PACKAGE_REPO = "https://github.com/HeOCR/heocr"
 PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
-# The desktop release (HeOCR/heocr-desktop v0.4.0): the files and their SHA-256 as attached to the release.
-DESKTOP_VERSION = "0.4.0"
+# The desktop release (HeOCR/heocr-desktop v0.4.1): the files and their SHA-256 as attached to the release.
+DESKTOP_VERSION = "0.4.1"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "bdb370a9dff4e859e2839d07f004de4134b444411d8edb8a55b5fd5b9493234e"),
+     "520fb3cbdd20ddf4471ae065a50104868c85cd611e3014cc24e04a9d1056a809"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "fbce8b762196333f77166a447a50a0cef74e825c0adabc0e7673f9f9e20b2a99"),
+     "0b58cc308bf757e14cd674c4191607a83a7f3275b8cdd3082cfcfa55f7f5afd3"),
 )
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
 T = {
@@ -103,7 +103,7 @@ T = {
         "desktop_mac": "For macOS 13 or later, on Apple silicon and Intel. Signed and notarized by Apple.",
         "desktop_win": "For 64-bit Windows. This installer is not yet code-signed: when SmartScreen warns you, check the file against the SHA-256 below, then click More info and Run anyway.",
         "desktop_get": "Download {file}",
-        "desktop_about": "The app reads on your computer and sends nothing anywhere. Version 0.4.0 reads phone photos better, in any orientation, and joins printed lines into whole paragraphs. It starts on the modern-documents model; automatic model choice is experimental.",
+        "desktop_about": "The app reads on your computer and sends nothing anywhere. Version 0.4.1 reads difficult phone photos and scanned forms better, with their tick boxes, and fixes faults of 0.4.0 with formulas and with the signs < and >. It starts on the modern-documents model; automatic model choice is experimental.",
         "notes": "Release notes",
         "releases": "Releases on GitHub",
         "code_signing": "Code signing policy",
@@ -150,7 +150,7 @@ T = {
         "desktop_mac": "ל־macOS 13 ומעלה, במחשבי Apple silicon ו־Intel. חתומה ומאושרת (notarized) על ידי Apple.",
         "desktop_win": "ל־Windows ‏64 ביט. המתקין עוד לא חתום בחתימת קוד: כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמטה, ואז לחצו על More info ועל Run anyway.",
         "desktop_get": "הורדת {file}",
-        "desktop_about": "האפליקציה קוראת במחשב שלכם ולא שולחת דבר לשום מקום. גרסה 0.4.0 קוראת טוב יותר צילומים מהטלפון, בכל כיוון, ומחברת את השורות המודפסות לפסקאות שלמות. היא מתחילה עם המודל למסמכים מודרניים; בחירת מודל אוטומטית היא ניסיונית.",
+        "desktop_about": "האפליקציה קוראת במחשב שלכם ולא שולחת דבר לשום מקום. גרסה 0.4.1 קוראת טוב יותר צילומים קשים וטפסים סרוקים, כולל תיבות הסימון, ומתקנת תקלות של 0.4.0 בנוסחאות ובסימנים < ו־>. היא מתחילה עם המודל למסמכים מודרניים; בחירת מודל אוטומטית היא ניסיונית.",
         "notes": "הערות הגרסה",
         "releases": "גרסאות ב־GitHub",
         "code_signing": "מדיניות חתימת קוד",
