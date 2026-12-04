@@ -142,7 +142,9 @@ of the privacy page.
   the Windows installer's `signed` field from its Authenticode verification.
 - `assets/proofreader/samples.json` maps each excerpt to its original scan and
   the Hebrew and English cards. Each excerpt must have cleared the book and
-  intake ID checks before download. Keep the exclusions in private custody.
+  intake ID checks before download. The source PDF page list is in
+  reading order and works directly with `qpdf --empty --pages SOURCE LIST -- EXCERPT`.
+  Keep the exclusions in private custody.
 - Generate the one-page Hebrew questions PDF from the same copy as the site.
   Run `python3 scripts/build_proofreader.py --sheet-html > /tmp/proofreader-sheet.html`
   and print that HTML in headless Chromium to

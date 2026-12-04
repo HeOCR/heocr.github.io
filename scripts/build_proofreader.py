@@ -25,7 +25,7 @@ COPY = {
         "download_win": "הורדה ל־Windows",
         "download_mac": "הורדה ל־Mac",
         "availability": "קובצי ההתקנה יהיו זמינים בעמוד הגרסה.",
-        "win": "פתחו את קובץ ההתקנה במחשב עם Windows ‏64 ביט ופעלו לפי ההוראות שיופיעו.",
+        "win": "פתחו את קובץ ההתקנה במחשב עם Windows ‏64 ביט (x64) ופעלו לפי ההוראות שיופיעו.",
         "smartscreen": "אם מופיע החלון הכחול ‎Windows protected your PC‎, ודאו שהקובץ הורד מעמוד הגרסה ושה־SHA-256 שלו תואם לערך שלמטה. לחצו על ‎More info‎ ואז על ‎Run anyway‎.",
         "mac": "אותו קובץ מתאים ל־Mac עם שבב Apple ול־Mac עם מעבד Intel. פתחו את קובץ ה־DMG וגררו את HeOCR Proofreader לתיקייה Applications. בפתיחה הראשונה ייתכן ש־macOS יבקש אישור לפתוח תוכנה שהורדתם מהאינטרנט. לחצו על „פתח”.",
         "release": "עמוד הגרסה ב־GitHub",
@@ -40,12 +40,12 @@ COPY = {
         ),
         "captions": ("פתיחת ספר חדש מהספרייה.", "מילה מסומנת בטיוטה ובסריקה בזמן ההגהה."),
         "samples": "הקבצים לניסיון",
-        "pick": "בחרו קובץ שונה מזה שבחרו שאר המשתתפים. אפשר להתחיל בעמוד אחד ולציין עד איפה הגעתם.",
+        "pick": "הסריקות כאן הן של יצירות בנחלת הכלל. בחרו קובץ שונה מזה שבחרו שאר המשתתפים. אפשר להתחיל בעמוד אחד ולציין עד איפה הגעתם.",
         "pdf": "הורדת קובץ PDF",
         "pages": "עמודים",
         "source": "סריקת המקור",
         "limits": "מגבלות שכדאי להכיר",
-        "limits_text": "ניקוד יכול להישמט או להופיע במקום שגוי. בשירה עם הערות, בדקו שההערות שייכות לשורות הנכונות וששורות השיר נשמרו כיחידות נפרדות. כששני טורים קרובים, הטיוטה עלולה לערבב ביניהם. עברו על הטיוטה מול הסריקה לפני השמירה ל־Word.",
+        "limits_text": "ניקוד יכול להישמט או להופיע במקום שגוי. בשירה עם הערות, בדקו שההערות שייכות לשורות הנכונות וששורות השיר נשמרו כיחידות נפרדות. מספר של בית בשיר עלול להיקרא כסימן הערה. כששני טורים קרובים, הטיוטה עלולה לערבב ביניהם. עברו על הטיוטה מול הסריקה לפני השמירה ל־Word.",
         "privacy": "תרומת עמודים",
         "donation": (
             "‏HeOCR Proofreader שולחת עמוד רק אם הסכמתם לתרום וסימנתם שהספר בנחלת הכלל.",
@@ -75,7 +75,7 @@ COPY = {
         "download_win": "Download for Windows",
         "download_mac": "Download for Mac",
         "availability": "The installers will be available on the release page.",
-        "win": "Open the installer on a 64-bit Windows computer and follow the instructions on screen.",
+        "win": "Open the installer on a 64-bit Windows (x64) computer and follow the instructions on screen.",
         "smartscreen": "If the blue Windows protected your PC window opens, verify that you downloaded the file from the release page and that its SHA-256 matches the value below. Click More info, then Run anyway.",
         "mac": "The same file works on Mac computers with Apple silicon and Intel processors. Open the DMG and drag HeOCR Proofreader into Applications. When you first start it, macOS may ask whether to open an app downloaded from the Internet. Click Open.",
         "release": "Release on GitHub",
@@ -90,12 +90,12 @@ COPY = {
         ),
         "captions": ("Opening a new book from the library.", "A selected word in the draft and the scan."),
         "samples": "Trial files",
-        "pick": "Choose a file that another participant has not chosen. You can start with one page and say how far you got.",
+        "pick": "The scans below are of works in the public domain. Choose a different file from the other participants. You can start with one page and say how far you got.",
         "pdf": "Download PDF",
         "pages": "pages",
         "source": "Original scan",
         "limits": "Known limits",
-        "limits_text": "Vowel points (niqqud) can be missing or attached to the wrong letters. In verse with notes, check that the notes stay with the correct lines and the verse keeps its line breaks. The draft may mix up columns that sit close together. Compare the draft with the scan before saving to Word.",
+        "limits_text": "Vowel points (niqqud) can be missing or attached to the wrong letters. In verse with notes, check that the notes stay with the correct lines and the verse keeps its line breaks. A stanza number can be mistaken for a footnote mark. The draft may mix up columns that sit close together. Compare the draft with the scan before saving to Word.",
         "privacy": "Donating pages",
         "donation": (
             "HeOCR Proofreader sends a page only if you agreed to donate and marked the book as public domain.",
@@ -159,12 +159,13 @@ def sample_cards(lang: str, samples: list[dict]) -> str:
     cards = []
     for row in samples:
         local = row[lang]
+        label = e(f'{copy["pdf"]} · {local["title"]}')
         cards.append(
             f'<article class="card"><h3>{e(local["title"])}</h3>'
             f'<p class="meta">{e(local["author"])} · {row["year"]} · {row["pages"]} {copy["pages"]}</p>'
             f'<p>{e(local["feature"])}</p><p>{e(local["look"])}</p>'
             f'<p class="meta">{e(local["time"])}</p><div class="row">'
-            f'<a href="{base}/samples/{e(row["file"])}">{copy["pdf"]}</a>'
+            f'<a href="{base}/samples/{e(row["file"])}" aria-label="{label}" download>{copy["pdf"]}</a>'
             f'<a href="{e(row["source"])}">{copy["source"]} ({e(row["archive"])})</a></div></article>'
         )
     return '<div class="grid">\n' + "\n".join(cards) + "\n</div>"
@@ -186,7 +187,7 @@ def page(lang: str, version: dict, samples: list[dict]) -> str:
     )
     donations = "\n".join(f"<p>{e(p)}</p>" for p in t["donation"])
     privacy = f'<p><a href="privacy.html#proofreader">{e(t["privacy_link"])}</a></p>'
-    sheet = f'<p><a class="btn" href="{base}/{SHEET}">{e(t["sheet"])}</a></p>' if (ASSETS / SHEET).is_file() else ""
+    sheet = f'<p><a class="btn" href="{base}/{SHEET}" download>{e(t["sheet"])}</a></p>' if (ASSETS / SHEET).is_file() else ""
     return (
         head + shell.header(lang, "proofreader", nav_items=("download", "rights"))
         + shell.page_head(f'<bdi>{e(title)}</bdi>', f'<p class="lede">{e(t["intro"])}</p>')
