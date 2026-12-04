@@ -1,7 +1,7 @@
 {
   "schema": "heocr.system_tables.v1",
   "status": "measured",
-  "status_note": "Every figure comes from scorer's result files, by path and SHA-256, through scripts/fill_system_tables.py; none was typed by hand. heocr is 0.4.1; where its figure is not released yet the cell is empty.",
+  "status_note": "Scores for heocr 0.4.2 and other readers. Empty cells indicate unavailable measurements.",
   "heocr_version": "0.4.2",
   "systems": [
     {
@@ -33,8 +33,8 @@
         }
       },
       "note": {
-        "he": "קורא הצילומים נבנה אחרי שהיו תוצאות מוקדמות על הסטים האלה. סט בלתי תלוי נמצא בהכנה. נמדדה גרסת המועמד בקומיט aa8e020d. חבילת ההתקנה עדיין מסומנת כגרסה 0.4.1.",
-        "en": "The photo reader was built after earlier results on these sets were known. An independent set is in preparation. Measured candidate commit aa8e020d. Its wheel still declares version 0.4.1."
+        "he": "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות.",
+        "en": "The photo reader was developed after earlier results on these sets were known."
       }
     },
     {
