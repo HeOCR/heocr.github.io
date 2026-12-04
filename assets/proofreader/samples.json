@@ -152,16 +152,12 @@
     "he": {
       "title": "המבשר, גיליון ראשון",
       "author": "בהוצאת אברהם יצחק מענקיש",
-      "feature": "כתב עת מלבוב. בעמוד הראשון הכותרת נפרשת על פני הדף. בעמוד השני יש שני טורים צפופים.",
-      "look": "התחילו בעמוד הראשון. בעמוד השני בדקו אם הטקסט משלים את הטור הימני לפני שהוא עובר לשמאלי.",
-      "time": "הטיוטה עלולה להתעכב כמה דקות. בעמוד השני יש הרבה מקומות לבדיקה, ואפשר להסתפק בכמה שורות."
+      "feature": "בעמוד הראשון של העיתון הזה האפליקציה מסמנת כ־670 מקומות לבדיקה ומערבבת בין הטורים."
     },
     "en": {
       "title": "Ha-Mevaser, first issue",
       "author": "Published by Abraham Isaac Menkes",
-      "feature": "A periodical from Lviv. Page one begins with a full-width masthead. Page two has two tightly packed columns.",
-      "look": "Start on page one. On page two, check that the text finishes the right column before moving to the left.",
-      "time": "The draft can take several minutes. Page two has many places to review. Checking a few lines is enough for the trial."
+      "feature": "On the first page of this newspaper, the app marks about 670 places to check and mixes up the columns."
     },
     "difficulty": "advanced"
   },

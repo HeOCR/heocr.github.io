@@ -44,7 +44,7 @@ COPY = {
         ),
         "enlarge": "הגדלת התמונה",
         "samples": "הקבצים לניסיון",
-        "pick": "מספיק עמוד אחד. אם שי הציע לכם קובץ, התחילו בו. אחרת, נסו את העמוד הראשון של „בימים ההם”.",
+        "pick": "בחרו אחד משבעת הקבצים ונסו עמוד אחד. אם שי הציע לכם קובץ, התחילו בו. אחרת, נסו את העמוד הראשון של „בימים ההם”.",
         "pdf": "הורדת קובץ PDF",
         "pages": "עמודים",
         "source": "סריקת המקור",
@@ -107,7 +107,7 @@ COPY = {
         "other_samples": "עוד קבצים לניסיון",
         "starter": "מתאים להתחלה",
         "challenging": "מאתגר",
-        "advanced": "למתקדמים",
+        "advanced": "קובץ קשה, לאמיצים",
     },
     "en": {
         "title": "HeOCR Proofreader",
@@ -132,7 +132,7 @@ COPY = {
         ),
         "enlarge": "View larger image",
         "samples": "Trial files",
-        "pick": "One page is enough. Start with the file Shay suggested, or try the first page of In Those Days.",
+        "pick": "Pick one of these seven files and try one page. Start with the file Shay suggested, or try the first page of In Those Days.",
         "pdf": "Download PDF",
         "pages": "pages",
         "source": "Original scan",
@@ -195,7 +195,7 @@ COPY = {
         "other_samples": "More trial files",
         "starter": "Good for a first try",
         "challenging": "Challenging",
-        "advanced": "For experienced readers",
+        "advanced": "A difficult file for the brave",
     },
 }
 
@@ -262,12 +262,13 @@ def sample_card(lang: str, row: dict) -> str:
     local = row[lang]
     label = e(f'{t["pdf"]} · {local["title"]}')
     difficulty = row.get("difficulty")
-    level = f'<p class="sample-level">{e(t[difficulty])}</p>' if difficulty else ""
+    level = f'<p class="sample-level">{e(t[difficulty])}</p>' if difficulty in ("starter", "challenging") else ""
+    look = f'<p>{e(local["look"])}</p>' if "look" in local else ""
+    time = f'<p class="meta">{e(local["time"])}</p>' if "time" in local else ""
     return (
         f'<article class="card">{level}<h3>{e(local["title"])}</h3>'
         f'<p class="meta">{e(local["author"])} · {row["year"]} · {row["pages"]} {t["pages"]}</p>'
-        f'<p>{e(local["feature"])}</p><p>{e(local["look"])}</p>'
-        f'<p class="meta">{e(local["time"])}</p><div class="row">'
+        f'<p>{e(local["feature"])}</p>{look}{time}<div class="row">'
         f'<a class="btn" href="{base}/samples/{e(row["file"])}" aria-label="{label}" download>{t["pdf"]}</a>'
         f'<a href="{e(row["source"])}">{t["source"]} ({e(row["archive"])})</a></div></article>'
     )
@@ -298,17 +299,20 @@ def page(lang: str, version: dict, samples: list[dict]) -> str:
     privacy = (f'<p><a href="privacy.html#proofreader">{e(t["privacy_link"])}</a></p>'
                if 'id="proofreader"' in policy_file.read_text(encoding="utf-8") else "")
     sheet = f'<p><a class="btn" href="{base}/{SHEET}" download>{e(t["sheet"])}</a></p>' if (ASSETS / SHEET).is_file() else ""
+    regular = [row for row in samples if row.get("difficulty") != "advanced"]
+    advanced = "".join(sample_card(lang, row) for row in samples if row.get("difficulty") == "advanced")
     return (
         head + shell.header(lang, "proofreader", nav_items=(), section_link=("#download", t["nav"]))
         + shell.page_head(f'<bdi>{e(title)}</bdi>', f'<p class="lede">{e(t["intro"])}</p>')
         + '<main class="wrap doc proofreader" id="main">\n'
         + section(t, "download", downloads(lang, version))
-        + section(t, "samples", f'<p>{e(t["pick"])}</p>\n' + sample_cards(lang, samples))
+        + section(t, "samples", f'<p>{e(t["pick"])}</p>\n' + sample_cards(lang, regular))
         + section(t, "steps", f'<p>{e(t["setup"])}</p><ol>\n{items(t["actions"])}\n</ol>'
                   f'<p>{e(t["export_note"])}</p><div class="figures">{pictures}</div>')
         + section(t, "feedback", f'<p>{e(t["reply"])}</p><ol>\n{items(t["questions"])}\n</ol>{sheet}')
         + disclosure(t["limits"], f'<p>{e(t["limits_text"])}</p>')
         + disclosure(t["privacy"], donations + privacy)
+        + section(t, "advanced", advanced)
         + "</main>\n" + shell.footer([], lang) + shell.tail(lang)
     )
 
