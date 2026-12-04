@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 from html import escape as e
 import json
 from pathlib import Path
 import re
+from urllib.error import HTTPError, URLError
 import urllib.request
 
 import shell
@@ -330,10 +332,7 @@ li {{ border-bottom: 0.6pt solid #b9c1de; padding-block: 2.5mm 7.5mm; break-insi
 """
 
 
-def check_release(version: dict, samples: list[dict]) -> None:
-    """Check publishable assets against the public release and site files."""
-    if not (version["windows"] and version["macos"]):
-        raise SystemExit("Both final installers need their release sizes and SHA-256 values.")
+def check_site_assets(samples: list[dict]) -> None:
     if len(samples) != 8 or len({row["file"] for row in samples}) != 8:
         raise SystemExit("Eight distinct trial PDFs are required.")
     for row in samples:
@@ -347,20 +346,47 @@ def check_release(version: dict, samples: list[dict]) -> None:
     for folder in (ROOT, ROOT / "en"):
         if 'id="proofreader"' not in (folder / "privacy.html").read_text(encoding="utf-8"):
             raise SystemExit("Merge the approved Proofreader privacy text before the download page.")
-    url = f'https://api.github.com/repos/{REPO}/releases/tags/{version["tag"]}'
-    with urllib.request.urlopen(url, timeout=20) as response:
-        release = json.load(response)
-    if release["draft"]:
-        raise SystemExit("The GitHub release must be public.")
+
+
+def fetch_release_file(url: str) -> bytes:
+    try:
+        with urllib.request.urlopen(url, timeout=20) as response:
+            return response.read()
+    except HTTPError as exc:
+        if exc.code == 404:
+            raise SystemExit("The Proofreader release or its checksums are not public yet.") from exc
+        raise SystemExit(f"GitHub returned HTTP {exc.code} while reading the Proofreader release.") from exc
+    except (URLError, TimeoutError) as exc:
+        raise SystemExit(f"Could not read the Proofreader release: {exc}") from exc
+
+
+def release_pins(tag: str) -> dict:
+    """Read the two final installers from the public release and its checksum file."""
+    if not re.fullmatch(r"v\d+\.\d+\.\d+(?:-beta\.\d+)?", tag):
+        raise SystemExit(f"Expected a Proofreader release tag, got {tag!r}.")
+    release = json.loads(fetch_release_file(f"https://api.github.com/repos/{REPO}/releases/tags/{tag}"))
+    if release["tag_name"] != tag or release["draft"] or not release["published_at"]:
+        raise SystemExit("Wait for the exact public Proofreader release.")
     assets = {asset["name"]: asset for asset in release["assets"] if asset["state"] == "uploaded"}
-    for platform, extension in (("windows", ".msi"), ("macos", ".dmg")):
-        pin = version[platform]
-        actual = assets.get(pin["name"], {})
-        digest = f'sha256:{pin["sha256"]}'
-        if (not pin["name"].endswith(extension) or (extension == ".dmg" and "-adhoc" in pin["name"])
-                or not re.fullmatch("[0-9a-f]{64}", pin["sha256"]) or pin["size"] <= 0
-                or actual.get("size") != pin["size"] or actual.get("digest") != digest):
-            raise SystemExit(f'GitHub does not have the pinned installer: {pin["name"]}')
+    prefix = f"HeOCR-Proofreader-{tag[1:]}-"
+    mac_names = [prefix + suffix for suffix in ("macos.dmg", "macos-universal.dmg") if prefix + suffix in assets]
+    if len(mac_names) != 1:
+        raise SystemExit("Expected one final Mac installer, without the rehearsal suffix.")
+    names = {"windows": prefix + "windows-x64.msi", "macos": mac_names[0]}
+    for name in (*names.values(), "SHA256SUMS.txt"):
+        if name not in assets or assets[name]["size"] <= 0:
+            raise SystemExit(f"Waiting for the final release asset {name}.")
+    manifest = fetch_release_file(f"{RELEASES}/download/{tag}/SHA256SUMS.txt")
+    if assets["SHA256SUMS.txt"].get("digest") != "sha256:" + hashlib.sha256(manifest).hexdigest():
+        raise SystemExit("The published checksum file differs from GitHub’s asset digest.")
+    pins = {"tag": tag}
+    for platform, name in names.items():
+        digests = re.findall(rf"^([0-9a-fA-F]{{64}})[ \t]+\*?{re.escape(name)}[ \t\r]*$", manifest.decode("utf-8"), re.M)
+        asset = assets[name]
+        if len(digests) != 1 or asset.get("digest") != "sha256:" + digests[0].lower():
+            raise SystemExit(f"The published checksums disagree with GitHub’s asset digest for {name}.")
+        pins[platform] = {"name": name, "size": asset["size"], "sha256": digests[0].lower()}
+    return pins
 
 
 def main() -> None:
@@ -368,14 +394,19 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--check-release", action="store_true")
+    mode.add_argument("--sync-release", action="store_true", help="Pin the public installers and build both download pages")
     mode.add_argument("--sheet-html", action="store_true")
     args = parser.parse_args()
     if args.sheet_html:
         print(sheet_html())
         return
     version, samples = (read_json(ASSETS / name) for name in ("releases.json", "samples.json"))
-    if args.check_release:
-        check_release(version, samples)
+    if args.sync_release or args.check_release:
+        check_site_assets(samples)
+        published = release_pins(version["tag"])
+        if args.check_release and published != version:
+            raise SystemExit("Installer pins are out of date. Run python3 scripts/build_proofreader.py --sync-release.")
+        version = published
     for lang in shell.LANGS:
         file = ROOT / shell.site_path(lang, "proofreader")
         content = page(lang, version, samples)
@@ -384,6 +415,8 @@ def main() -> None:
                 raise SystemExit(f"Out of date: {file.relative_to(ROOT)}. Run python3 scripts/build_proofreader.py.")
         else:
             file.write_text(content, encoding="utf-8")
+    if args.sync_release:
+        (ASSETS / "releases.json").write_text(json.dumps(version, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -137,9 +137,19 @@ python3 -m unittest discover -s scripts
 GitHub Pages. The approved donation wording comes from the Proofreader section
 of the privacy page.
 
-- Update the installer filenames, byte sizes and SHA-256 values in
-  `assets/proofreader/releases.json` from the public Proofreader release. Set
-  the Windows installer's `signed` field from its Authenticode verification.
+- `assets/proofreader/releases.json` holds the release tag and the two installer
+  pins. For publication, update the branch from main after the matching Hebrew
+  and English privacy sections land. When the signed Mac DMG, Windows MSI and
+  `SHA256SUMS.txt` are on the public release, run:
+
+  ```sh
+  python3 scripts/build_proofreader.py --sync-release
+  ```
+
+  This fills the installer names, byte sizes and SHA-256 values from GitHub,
+  cross-checks the release checksum file, and rebuilds both pages. Commit the
+  pins and both pages together. Leave the site PR open until the release and
+  privacy checks pass.
 - `assets/proofreader/samples.json` maps each excerpt to its original scan and
   the Hebrew and English cards. Each excerpt must have cleared the book and
   intake ID checks before download. The source PDF page list is in
@@ -152,7 +162,7 @@ of the privacy page.
   and print that HTML in headless Chromium to
   `assets/proofreader/tester-questions.pdf`, with the browser's headers off.
 
-Run the builder, then check the pages and release before merging.
+Check the generated pages before review and run the release check before merging.
 
 ```sh
 python3 scripts/build_proofreader.py
