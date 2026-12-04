@@ -141,10 +141,10 @@ def downloads(lang: str, version: dict) -> str:
             size = round(asset["size"] / 1_000_000)
             blocks.append(f'<a class="btn primary" href="{e(url)}">{e(copy["download_" + suffix])} '
                           f'· <bdi>{size} MB</bdi></a>')
-            blocks.append(f'<details><summary>{e(copy["checksum"])}</summary>'
-                          f'<p class="checksum"><code dir="ltr">{e(asset["sha256"])}</code></p></details>')
             if platform == "windows" and not asset["signed"]:
                 blocks.append(f'<p>{e(copy["smartscreen"])}</p>')
+            blocks.append(f'<details><summary>{e(copy["checksum"])}</summary>'
+                          f'<p class="checksum"><code dir="ltr">{e(asset["sha256"])}</code></p></details>')
         else:
             blocks.append(f'<p class="note">{e(copy["availability"])}</p>')
         blocks.append("</article>")
