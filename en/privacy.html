@@ -47,7 +47,7 @@
 <p class="lede">For the HeOCR apps: HeOCR for macOS and Windows, and HeOCR for Android.</p>
 </div></div>
 <main id="main" class="wrap doc">
-<p class="warn"><span><strong>The HeOCR apps collect no personal data, and send nothing anywhere.</strong> There is no account, no analytics, no telemetry, no advertising, no crash reporting and no update check.</span></p>
+<p class="warn"><span><strong>The HeOCR apps collect no personal data, and send nothing anywhere.</strong> There is no account, no analytics, no telemetry, no advertising, no crash reporting and no update check. HeOCR Proofreader is a separate app: <a href="#proofreader">what it sends</a>.</span></p>
 <section>
 <h2>Your documents</h2>
 <p>Documents, photos and images you open in HeOCR are read on your own device, and never leave it.</p>
@@ -62,6 +62,12 @@
 <h2>Copying and saving</h2>
 <p>“Copy” puts the text on your device's clipboard, where other apps can read it, as with any copy. Files you save go where you choose.</p>
 </section>
+<section id="proofreader">
+<h2>HeOCR Proofreader: what it sends</h2>
+<p>HeOCR Proofreader sends a page only if you agreed to donate and marked the book as public domain. It sends the page's picture; the text as you corrected it, with line types, paragraph numbers and footnote marks; the kind of print; the book's title as you typed it (empty if you typed none); the versions of the app and of the consent text; and a random page ID. No name and no email address are sent. The picture and the text still hold whatever is printed on the page or typed by you. Separately from donating: if you add your own key for Google (Gemini) or Anthropic (Claude) and turn that reader on, the Proofreader sends it pages of the book you have open (the page you are on and a few pages ahead, or the whole book if you ask): each page's picture, a request to transcribe it and any instructions you wrote for that book. They go under your own agreement with that service, and its terms and retention rules apply. Without a key, nothing leaves your computer except the pages you agreed to donate.</p>
+<p>The page goes over HTTPS to donate.heocr.org, which runs on Cloudflare, into private storage that notes the time of upload. Your internet address is used only to limit how often one address can send, and we do not store it. A page of which only one part arrives is deleted after a day. Donated pages are released under CC0, and a page is released only after we have checked that its book is in the public domain.</p>
+<p>Choosing “No” in the app clears the pages waiting to be sent and stops further sending. To ask for a donated page to be removed, email <a href="mailto:heocrproject@gmail.com">heocrproject@gmail.com</a> with the book's title and roughly when you sent it. We will delete it from our storage and leave it out of later releases; copies others have already taken from a CC0 release cannot be recalled.</p>
+</section>
 <section>
 <h2>App stores and downloads</h2>
 <p>Google Play, F-Droid and GitHub, where you download HeOCR, may collect their own data when you do. Their privacy policies apply to that, not this one.</p>
@@ -72,7 +78,7 @@
 </section>
 <section>
 <h2>Changes and contact</h2>
-<p>Effective 2026-11-19. Any change will be published on this page first. Questions: <a href="https://github.com/HeOCR/heocr-desktop/issues">open an issue</a> on HeOCR/heocr-desktop.</p>
+<p>Effective 2026-12-03. Any change will be published on this page first. Questions: <a href="https://github.com/HeOCR/heocr-desktop/issues">open an issue</a> on HeOCR/heocr-desktop.</p>
 </section>
 </main>
 <footer class="site-footer">
