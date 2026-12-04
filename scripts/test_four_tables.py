@@ -241,7 +241,8 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn("OpenAI models had a part in completing", official_row[2])
             self.assertIn('class="star"', official_row[2])
         self.assertNotIn("OpenAI models had a part in completing", self.view("office", "P"))
-        self.assertTrue(marked(self.section("reports"), 0, "c")[0].startswith("heocr"))                 # higher is better there
+        reports = [n.removesuffix(" Paid") for n in marked(self.section("reports"), 0, "c")]
+        self.assertEqual(reports, ["Gemini 3.8 Flash"])                                      # higher is better there
         for column in (0, 1):
             for kind in ("c", "o"):
                 self.assertEqual(marked(self.section("literature"), column, kind), [])
