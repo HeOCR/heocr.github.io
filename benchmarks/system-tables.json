@@ -466,8 +466,8 @@
         "en": "Real reports: how many fields were read correctly"
       },
       "line": {
-        "he": "10 דוחות אמיתיים בעברית. הם נשמרים פרטיים, ומוצגים רק סיכומים. עמודה אחת: שדות שנקראו נכון, גבוה עדיף. אין כאן שירות ענן: המסמכים פרטיים ולא נשלחים לאף גורם.",
-        "en": "10 real Hebrew reports, kept private; only totals are shown. One column: fields read correctly, higher is better. No cloud service is listed: these documents are private and aren't sent to anyone."
+        "he": "10 דוחות אמיתיים בעברית. מוצגים רק סיכומים. עמודה אחת: שדות שנקראו נכון, גבוה עדיף. המסמכים פורסמו על ידי הממשלה. שירותים בתשלום קראו אותם לצורך המדידה; אנחנו לא מפיצים את המסמכים.",
+        "en": "10 real Hebrew reports; only totals are shown. One column: fields read correctly, higher is better. These documents were published by the government. Paid services read them for this measurement; we don't redistribute the documents."
       },
       "columns": [
         {
