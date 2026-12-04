@@ -6065,6 +6065,99 @@
         }
       }
     },
+    "ucw|claude_haiku|fields": {
+      "value": 77.56333731264094,
+      "evaluations": 6,
+      "interval": [
+        74.22522041143468,
+        80.93300964503642
+      ],
+      "adjusted_interval": [
+        73.24946751863685,
+        82.22071307300509
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-042-ucw-vendors/ucw.json",
+        "sha256": "b460a07a15f4a21f7db0130d00abbe6c587a6dcfc85336acf00cff2161d059e8",
+        "pointers": {
+          "value": "/lanes/claude-haiku-5-5/field_recall_pct",
+          "scale": 1,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/claude-haiku-5-5/ci95/0",
+            "/lanes/claude-haiku-5-5/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/claude-haiku-5-5/adjusted_ci95/0",
+            "/lanes/claude-haiku-5-5/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ucw|gemini_flash|fields": {
+      "value": 77.83525666534022,
+      "evaluations": 6,
+      "interval": [
+        74.36706735612114,
+        81.40733399405352
+      ],
+      "adjusted_interval": [
+        73.27448898327582,
+        82.48396662299152
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-042-ucw-vendors/ucw.json",
+        "sha256": "b460a07a15f4a21f7db0130d00abbe6c587a6dcfc85336acf00cff2161d059e8",
+        "pointers": {
+          "value": "/lanes/gemini-3-8-flash/field_recall_pct",
+          "scale": 1,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gemini-3-8-flash/ci95/0",
+            "/lanes/gemini-3-8-flash/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gemini-3-8-flash/adjusted_ci95/0",
+            "/lanes/gemini-3-8-flash/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ucw|google_vision|fields": {
+      "value": 72.97386921342353,
+      "evaluations": 6,
+      "interval": [
+        69.73930481283422,
+        76.36412568122182
+      ],
+      "adjusted_interval": [
+        68.83652822151225,
+        77.66394823751432
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-042-ucw-vendors/ucw.json",
+        "sha256": "b460a07a15f4a21f7db0130d00abbe6c587a6dcfc85336acf00cff2161d059e8",
+        "pointers": {
+          "value": "/lanes/google-vision/field_recall_pct",
+          "scale": 1,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/google-vision/ci95/0",
+            "/lanes/google-vision/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/google-vision/adjusted_ci95/0",
+            "/lanes/google-vision/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
     "ucw|heocr|fields": {
       "value": 73.17946677278154,
       "evaluations": 6,
@@ -6091,6 +6184,37 @@
           "adjusted_interval": [
             "/lanes/heocr-0.4.2/adjusted_ci95/0",
             "/lanes/heocr-0.4.2/adjusted_ci95/1"
+          ],
+          "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ucw|openai_terra|fields": {
+      "value": 77.72250961666003,
+      "evaluations": 6,
+      "interval": [
+        74.30588235294118,
+        81.24423355740082
+      ],
+      "adjusted_interval": [
+        73.169595314164,
+        82.43196693076128
+      ],
+      "adjusted_of": 6,
+      "source": {
+        "path": "results-042-ucw-vendors/ucw.json",
+        "sha256": "b460a07a15f4a21f7db0130d00abbe6c587a6dcfc85336acf00cff2161d059e8",
+        "pointers": {
+          "value": "/lanes/gpt-6.1-terra/field_recall_pct",
+          "scale": 1,
+          "evaluations": "/n_evaluations",
+          "interval": [
+            "/lanes/gpt-6.1-terra/ci95/0",
+            "/lanes/gpt-6.1-terra/ci95/1"
+          ],
+          "adjusted_interval": [
+            "/lanes/gpt-6.1-terra/adjusted_ci95/0",
+            "/lanes/gpt-6.1-terra/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
