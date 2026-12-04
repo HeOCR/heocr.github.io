@@ -129,3 +129,43 @@ python3 scripts/fill_system_tables.py SOURCES.json [--data benchmarks/main-table
 python3 scripts/build_system_tables.py [--check]
 python3 -m unittest discover -s scripts
 ```
+
+## Proofreader trial page
+
+`scripts/build_proofreader.py` generates `proofreader.html` and
+`en/proofreader.html`. The Hebrew page also answers to `/proofreader` on
+GitHub Pages. The approved donation wording comes from the Proofreader section
+of the privacy page.
+
+- `assets/proofreader/releases.json` holds the release tag and the two installer
+  pins. For publication, update the branch from main after the matching Hebrew
+  and English privacy sections land. When the signed Mac DMG, Windows MSI and
+  `SHA256SUMS.txt` are on the public release, run:
+
+  ```sh
+  python3 scripts/build_proofreader.py --sync-release
+  ```
+
+  This fills the installer names, byte sizes and SHA-256 values from GitHub,
+  cross-checks the release checksum file, and rebuilds both pages. Commit the
+  pins and both pages together. Leave the site PR open until the release and
+  privacy checks pass.
+- `assets/proofreader/samples.json` maps each excerpt to its original scan and
+  the Hebrew and English cards. Each excerpt must have cleared the book and
+  intake ID checks before download. The source PDF page list is in
+  reading order and works directly with `qpdf --empty --pages SOURCE LIST -- EXCERPT`.
+  On page 2 of `08-hapodeh-umatsil.pdf`, move the left CropBox edge inward
+  by 11 PDF points to remove the facing page's print.
+  Keep the exclusions in private custody.
+- Generate the one-page Hebrew questions PDF from the same copy as the site.
+  Run `python3 scripts/build_proofreader.py --sheet-html > /tmp/proofreader-sheet.html`
+  and print that HTML in headless Chromium to
+  `assets/proofreader/tester-questions.pdf`, with the browser's headers off.
+
+Check the generated pages before review and run the release check before merging.
+
+```sh
+python3 scripts/build_proofreader.py
+python3 scripts/build_proofreader.py --check
+python3 scripts/build_proofreader.py --check-release
+```

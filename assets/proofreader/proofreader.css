@@ -1,0 +1,47 @@
+.proofreader .installer {
+  border: 1px solid var(--line);
+  padding: 16px;
+  margin-block: 14px;
+}
+
+.proofreader .installer .btn, .proofreader .card .btn, #feedback .btn {
+  justify-content: center;
+  min-height: 50px;
+  padding-inline: 20px;
+  font-size: 1rem;
+}
+
+.proofreader .installer .btn { gap: .45em; flex-wrap: wrap; text-align: center; }
+
+@media (max-width: 480px) {
+  .proofreader .installer .btn { display: flex; }
+}
+
+.proofreader .fold {
+  border-top: 1px solid var(--line);
+  margin-block: 14px;
+  padding-block-start: 10px;
+}
+
+.proofreader .fold > summary { padding-block: 6px; cursor: pointer; font-weight: 700; }
+.proofreader .fold[open] > summary { margin-block-end: 12px; }
+.proofreader .install-drawing { display: block; margin-block: 8px 0; }
+.proofreader .installer bdi { overflow-wrap: anywhere; }
+.proofreader .installer code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.proofreader .sample-level { flex: initial; color: var(--text); font-weight: 700; }
+.proofreader .card .row { align-items: center; }
+
+.proofreader .figures {
+  display: grid;
+  gap: 14px;
+  margin-block-start: 20px;
+}
+
+.proofreader figure { margin: 0; }
+.proofreader figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+}
+.proofreader figcaption { margin-block-start: 6px; color: var(--muted); }

@@ -33,7 +33,8 @@ PAGES = {
     "code-signing": "code-signing.html",  # linked from the footers and the apps sections, not in the header
 }
 LINKED_PAGES = PAGES | {"methodology": "methodology.html", "leaderboard": "leaderboard.html",
-                       "bench_models": "benchmarks-models.html"}  # the older per-model tables, behind the system tables
+                       "bench_models": "benchmarks-models.html",
+                       "proofreader": "proofreader.html"}  # the older per-model tables, behind the system tables
 LANG_DIR = {"he": "", "en": "en/"}  # Hebrew is the default language: the root
 LANGS = ("he", "en")
 
@@ -132,11 +133,14 @@ def head(lang: str, title: str, desc: str | None, page: str) -> str:
             f'{head_assets(lang, title, desc, page)}\n</head>\n<body class="site">\n')
 
 
-def header(lang: str, page: str) -> str:
+def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_link: tuple[str, str] | None = None) -> str:
     t = STR[lang]
     other = "he" if lang == "en" else "en"
     current = "bench" if page == "bench_models" else page        # the per-model tables sit under the Benchmarks entry
-    nav = "".join(f'<a href="{_rel(lang, lang, k)}"{" aria-current=\"page\"" if k == current else ""}>{t["nav"][k]}</a>' for k in NAV)
+    nav = "".join(f'<a href="{_rel(lang, lang, k)}"{" aria-current=\"page\"" if k == current else ""}>{t["nav"][k]}</a>' for k in nav_items)
+    if section_link:
+        href, label = section_link
+        nav += f'<a href="{e(href)}">{e(label)}</a>'
     return (f'<a class="skip" href="#main">{t["skip"]}</a>\n<header class="site-header">\n<div class="wrap bar">\n'
             f'<a class="brand" href="{_rel(lang, lang, "home")}" aria-label="HeOCR">{MARK}<span dir="ltr">He<b>OCR</b></span></a>\n'
             f'<nav class="site-nav" aria-label="{t["nav_aria"]}">{nav}</nav>\n<div class="tools">\n'

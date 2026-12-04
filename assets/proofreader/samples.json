@@ -1,0 +1,188 @@
+[
+  {
+    "file": "01-bayamim-hahem.pdf",
+    "source": "https://archive.org/details/bayamimhahemsipu00stei",
+    "archive": "Internet Archive",
+    "rights": "Public domain",
+    "year": 1905,
+    "pages": 10,
+    "source_pages": "8-17",
+    "he": {
+      "title": "בימים ההם: סיפורו של זקן",
+      "author": "יהודה שטיינברג",
+      "feature": "סיפור בדפוס ישן עם דיאלוגים קצרים. בפתיחה יש שמועה על חטיפת ילדים לצבא ואזכור של אח שמת בילדותו.",
+      "look": "השוו את מקפי הדיבור ואת הפסקאות לסריקה. חפשו גם שורה חסרה בין שתי שורות מוכרות.",
+      "time": "הקדישו כ־5 דקות לבדיקה של עמוד אחד."
+    },
+    "en": {
+      "title": "In Those Days: An Old Man’s Tale",
+      "author": "Judah Steinberg",
+      "feature": "An unpointed story with short passages of dialogue. The opening mentions rumors of children taken for military service and the death of a brother in childhood.",
+      "look": "Compare the dialogue dashes and paragraphs with the scan. Check for a missing line between two lines you recognise.",
+      "time": "Allow about 5 minutes to check one page."
+    },
+    "difficulty": "starter"
+  },
+  {
+    "file": "02-mishpahat-luria.pdf",
+    "source": "https://archive.org/details/mishpaatluryasha00epst",
+    "archive": "Internet Archive",
+    "rights": "Public domain",
+    "year": 1901,
+    "pages": 10,
+    "source_pages": "14-23",
+    "he": {
+      "title": "משפחת לוריא",
+      "author": "אברהם עפשטיין",
+      "feature": "מחקר היסטורי עם הערות ושמות בלועזית. בעמוד השני הערה אחת תופסת חלק גדול מהעמוד.",
+      "look": "בחרו הערת שוליים אחת והשוו את הסימן בגוף הטקסט ואת ההערה לסריקה. בדקו שוב אחרי השמירה ל־Word.",
+      "time": "הקדישו כ־10 דקות לעמוד עם הערות."
+    },
+    "en": {
+      "title": "The Luria Family",
+      "author": "Abraham Epstein",
+      "feature": "Historical essays with notes and names in Latin script. On the second page, one footnote occupies much of the page.",
+      "look": "Pick one footnote. Compare its reference and text with the scan, then check them again in the saved Word file.",
+      "time": "Allow about 10 minutes for a page with notes."
+    },
+    "difficulty": "challenging"
+  },
+  {
+    "file": "03-hadibuk.pdf",
+    "source": "https://archive.org/details/hatekufah01telauoft",
+    "archive": "Internet Archive",
+    "rights": "Public domain",
+    "year": 1918,
+    "pages": 10,
+    "source_pages": "467-458",
+    "he": {
+      "title": "בין שני עולמות (הדיבוק)",
+      "author": "ש׳ אנ־סקי, בתרגום חיים נחמן ביאליק",
+      "feature": "הקובץ נפתח באמצע המערכה הראשונה, בעמ׳ 226–227 בדפוס. שמות הדוברים והוראות הבמה מופיעים מיד.",
+      "look": "בחרו דמות אחת. השוו את שם הדובר, הדיבור והוראות הבמה בסריקה ובקובץ Word.",
+      "time": "הקדישו כ־6 דקות לעמוד אחד."
+    },
+    "en": {
+      "title": "Between Two Worlds (The Dybbuk)",
+      "author": "S. An-sky, translated by Hayim Nahman Bialik",
+      "feature": "The excerpt starts inside Act I, on printed pages 226–227. Speaker labels and stage directions appear right away.",
+      "look": "Follow one character. Compare the speaker’s name, speech and stage directions in the scan and the saved Word file.",
+      "time": "Allow about 6 minutes for one page."
+    }
+  },
+  {
+    "file": "04-shirei-yeshurun.pdf",
+    "source": "https://archive.org/details/shireyeshurun00byrouoft",
+    "archive": "Internet Archive",
+    "rights": "Public domain",
+    "year": 1890,
+    "pages": 10,
+    "source_pages": "36,34,32,30,28,26,24,22,20,18",
+    "he": {
+      "title": "שירי ישרון",
+      "author": "לורד ביירון, בתרגום שלמה מנדלקרן",
+      "feature": "שירה מנוקדת. הקובץ כולל את העמודים בעברית מתוך מהדורה דו־לשונית, ולכן מספרי הדפוס מדלגים. הפתיחה מזכירה קבר, דם ומוות.",
+      "look": "בחרו שתי שורות והשוו את הניקוד ואת סופי השורות לסריקה. אם נשאר מקום ריק לבדיקה, קראו מה מודפס בו.",
+      "time": "הקדישו כ־8 דקות לעמוד אחד."
+    },
+    "en": {
+      "title": "Hebrew Melodies",
+      "author": "Lord Byron, translated by Solomon Mandelkern",
+      "feature": "Pointed poetry. The excerpt contains the Hebrew pages of a bilingual edition, so the printed page numbers skip. The opening mentions a grave, blood and death.",
+      "look": "Pick two lines and compare the vowel points and line endings with the scan. If a review place is empty, read what the scan says there.",
+      "time": "Allow about 8 minutes for one page."
+    }
+  },
+  {
+    "file": "05-hadaat-vehamavet.pdf",
+    "source": "https://archive.org/details/kolshireadamumik02haco",
+    "archive": "Internet Archive",
+    "rights": "Public domain",
+    "year": 1895,
+    "pages": 10,
+    "source_pages": "25-34",
+    "he": {
+      "title": "הדעת והמות",
+      "author": "אברהם דב הכהן לבנזון (אד״ם הכהן)",
+      "feature": "שיר ארוך עם מספר לכל בית. בעמוד הראשון יש מספר עמוד בראש הדף וגם הערת שוליים בתחתיתו.",
+      "look": "השוו מספר בית אחד לסריקה ובדקו בנפרד את מספר העמוד ואת הערת השוליים.",
+      "time": "הקדישו כ־8 דקות לבדיקה. ההמתנה לטיוטה הראשונה יכולה לקחת יותר מדקה."
+    },
+    "en": {
+      "title": "Knowledge and Death",
+      "author": "Abraham Dov Ber Lebensohn",
+      "feature": "A long poem with numbered stanzas. The first page also has a page number at the top and a footnote at the bottom.",
+      "look": "Compare one stanza number with the scan. Check the printed folio and the footnote separately.",
+      "time": "Allow about 8 minutes to check the page. The first draft can take over a minute to appear."
+    },
+    "difficulty": "challenging"
+  },
+  {
+    "file": "06-perahim.pdf",
+    "source": "https://archive.org/details/perahimbibliyote04vars",
+    "archive": "Internet Archive",
+    "rights": "Public domain",
+    "year": 1907,
+    "pages": 9,
+    "source_pages": "14-22",
+    "he": {
+      "title": "פרחים: החתול והתיש",
+      "author": "יהודה שטיינברג",
+      "feature": "קטע מנוקד מתוך מעשייה לילדים. הקובץ מתחיל בעמ׳ 4 בדפוס, באמצע העלילה.",
+      "look": "התחילו בעמוד הראשון והשוו שני משפטים מנוקדים לסריקה. בעמוד השני יש יותר מקומות לבדיקה.",
+      "time": "הקדישו כ־8 דקות לעמוד הראשון."
+    },
+    "en": {
+      "title": "Perahim: The Cat and the Goat",
+      "author": "Judah Steinberg",
+      "feature": "A pointed children’s tale. The excerpt starts on printed page 4, partway through the story.",
+      "look": "Start on page one and compare two pointed sentences with the scan. The second page has more places to review.",
+      "time": "Allow about 8 minutes for the first page."
+    },
+    "difficulty": "challenging"
+  },
+  {
+    "file": "07-hamevaser.pdf",
+    "source": "https://commons.wikimedia.org/wiki/File:HaMevaser_(IE13905490).pdf",
+    "archive": "Wikimedia Commons",
+    "rights": "Public domain",
+    "year": 1861,
+    "pages": 8,
+    "source_pages": "2-9",
+    "he": {
+      "title": "המבשר, גיליון ראשון",
+      "author": "בהוצאת אברהם יצחק מענקיש",
+      "feature": "בעמוד הראשון של העיתון הזה האפליקציה מסמנת כ־670 מקומות לבדיקה ומערבבת בין הטורים."
+    },
+    "en": {
+      "title": "Ha-Mevaser, first issue",
+      "author": "Published by Abraham Isaac Menkes",
+      "feature": "On the first page of this newspaper, the app marks about 670 places to check and mixes up the columns."
+    },
+    "difficulty": "advanced"
+  },
+  {
+    "file": "08-hapodeh-umatsil.pdf",
+    "source": "https://archive.org/details/hapodehumatsilsi00kohn",
+    "archive": "Internet Archive",
+    "rights": "Public domain",
+    "year": 1873,
+    "pages": 10,
+    "source_pages": "7-16",
+    "he": {
+      "title": "הפודה ומציל",
+      "author": "שלמה כהן, בתרגום אליעזר יצחק שפירא",
+      "feature": "סריקה דהויה עם כתמים ושוליים כהים. בפתיחה מרדכי מנסה להציל אדם ששוקל לשים קץ לחייו.",
+      "look": "הגדילו את הסריקה ובחרו שתי מילים דהויות ליד השוליים. השוו אותן לטיוטה ובדקו גם את המקום של השורה.",
+      "time": "הקדישו כ־10 דקות לעמוד אחד."
+    },
+    "en": {
+      "title": "The Ransomer and Rescuer",
+      "author": "Salomon Kohn, translated by Eliezer Yitzhak Shapira",
+      "feature": "A faded scan with stains and dark margins. The opening portrays Mordecai trying to save someone who is considering suicide.",
+      "look": "Zoom in and pick two faded words near the margins. Compare them with the draft and check where their line landed.",
+      "time": "Allow about 10 minutes for one page."
+    },
+    "difficulty": "challenging"
+  }
+]
