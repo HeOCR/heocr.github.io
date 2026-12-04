@@ -16,7 +16,7 @@ ASSETS = ROOT / "assets" / "proofreader"
 REPO = "HeOCR/heocr-proofreader"
 RELEASES = f"https://github.com/{REPO}/releases"
 SHEET = "tester-questions.pdf"
-PHOTOS = ("open-a-book.webp", "correct-a-word.webp")
+PHOTOS = (("open-a-book.webp", 1160, 405), ("correct-a-word.webp", 1160, 760))
 COPY = {
     "he": {
         "title": "HeOCR Proofreader",
@@ -180,9 +180,9 @@ def page(lang: str, version: dict, samples: list[dict]) -> str:
     head = shell.head(lang, e(title), e(t["intro"]), "proofreader")
     head = head.replace("</head>", f'<link rel="stylesheet" href="{base}/proofreader.css">\n</head>')
     pictures = "".join(
-        f'<figure><img src="{base}/{name}" alt="{e(caption)}" loading="lazy">'
+        f'<figure><img src="{base}/{name}" alt="{e(caption)}" width="{width}" height="{height}" loading="lazy">'
         f'<figcaption>{e(caption)}</figcaption></figure>'
-        for name, caption in zip(PHOTOS, t["captions"], strict=True) if (ASSETS / name).is_file()
+        for (name, width, height), caption in zip(PHOTOS, t["captions"], strict=True) if (ASSETS / name).is_file()
     )
     donations = "\n".join(f"<p>{e(p)}</p>" for p in t["donation"])
     privacy = f'<p><a href="privacy.html#proofreader">{e(t["privacy_link"])}</a></p>'
@@ -235,7 +235,7 @@ def check_release(version: dict, samples: list[dict]) -> None:
             raise SystemExit(f'Unsupported trial excerpt: {row["file"]}')
         if not (ASSETS / "samples" / row["file"]).is_file():
             raise SystemExit(f'Missing trial excerpt: {row["file"]}')
-    for name in (*PHOTOS, SHEET):
+    for name in (*(photo[0] for photo in PHOTOS), SHEET):
         if not (ASSETS / name).is_file():
             raise SystemExit(f"Missing page asset: {name}")
     for folder in (ROOT, ROOT / "en"):

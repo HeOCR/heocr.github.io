@@ -129,3 +129,29 @@ python3 scripts/fill_system_tables.py SOURCES.json [--data benchmarks/main-table
 python3 scripts/build_system_tables.py [--check]
 python3 -m unittest discover -s scripts
 ```
+
+## Proofreader trial page
+
+`scripts/build_proofreader.py` generates `proofreader.html` and
+`en/proofreader.html`. The Hebrew page also answers to `/proofreader` on
+GitHub Pages. The approved donation wording comes from the Proofreader section
+of the privacy page.
+
+- Update the installer filenames, byte sizes and SHA-256 values in
+  `assets/proofreader/releases.json` from the public Proofreader release. Set
+  the Windows installer's `signed` field from its Authenticode verification.
+- `assets/proofreader/samples.json` maps each excerpt to its original scan and
+  the Hebrew and English cards. Each excerpt must have cleared the book and
+  intake ID checks before download. Keep the exclusions in private custody.
+- Generate the one-page Hebrew questions PDF from the same copy as the site.
+  Run `python3 scripts/build_proofreader.py --sheet-html > /tmp/proofreader-sheet.html`
+  and print that HTML in headless Chromium to
+  `assets/proofreader/tester-questions.pdf`, with the browser's headers off.
+
+Run the builder, then check the pages and release before merging.
+
+```sh
+python3 scripts/build_proofreader.py
+python3 scripts/build_proofreader.py --check
+python3 scripts/build_proofreader.py --check-release
+```
