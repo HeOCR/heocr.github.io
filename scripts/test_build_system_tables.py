@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -34,7 +35,22 @@ class SystemTablesTest(unittest.TestCase):
         self.assertNotIn("Plain interval", b.detail(t, plain))
         both = {**plain, "adjusted_interval": [2.5, 6.0], "adjusted_of": 50}
         self.assertIn("Plain interval: 3.0–5.5%", b.detail(t, both))
-        self.assertIn("Adjusted interval (for up to 50 evaluations): 2.5–6.0%", b.detail(t, both))
+        self.assertIn("Evaluations on this set: 5", b.detail(t, both, ours=True))
+        self.assertIn("Adjusted interval (for up to 50 evaluations): 2.5–6.0%", b.detail(t, both, ours=True))
+
+    def test_the_number_of_evaluations_is_written_on_our_rows_only(self):
+        both = {"value": 4.25, "evaluations": 5, "interval": [3.0, 5.5], "adjusted_interval": [2.5, 6.0], "adjusted_of": 50}
+        for lang in ("en", "he"):
+            t = b.STR[lang]
+            other = b.detail(t, both)
+            self.assertNotIn(t["evaluations"], other)
+            self.assertNotIn("50", other)
+            self.assertIn(f'{t["interval_adjusted_other"]}: 2.5–6.0%', other)
+        for page, label in (("en/benchmarks.html", "Evaluations on this set"), ("benchmarks.html", "הערכות על הקבוצה")):
+            rows = [row for row in re.findall(r"<tr[ >].*?</tr>", (b.ROOT / page).read_text(encoding="utf-8"), re.S) if label in row]
+            self.assertTrue(rows)
+            for row in rows:
+                self.assertIn("heocr 0.4", re.sub(r"<[^>]+>", " ", row))
 
     def test_a_note_without_its_count_or_with_another_count_fails(self):
         entry = next(s for s in self.data["systems"] if s["id"] == "claude_haiku")

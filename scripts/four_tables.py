@@ -61,7 +61,7 @@ TEXT = {
         "show": "Show everything tested", "hide": "Show the best of each family",
         "o_note": "In \u201cLetters only, no order\u201d the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
         "office_prefix": "Office documents: ", "lower": "Character errors, lower is better.",
-        "reports_line": "10 real reports; share of fields read correctly, higher is better. No cloud service is listed: these documents are private and aren't sent to anyone.",
+        "reports_line": "10 real reports; share of fields read correctly, higher is better. These documents were published by the government. Paid services read them for this measurement; we don't redistribute the documents.",
         "old_line": "{pages} pages of old print; character errors, lower is better.",
         "literature_line": "{pages} pages, unpointed and pointed; character errors, lower is better.",
         "chars": "Character errors", "col_filtered": "Character errors", "col_all_lines": "All lines",
@@ -99,7 +99,7 @@ TEXT = {
         "show": "הצגת כל מה שנבדק", "hide": "הצגת הטוב ביותר מכל משפחה",
         "o_note": "ב\u201eאותיות בלבד, בלי סדר\u201d שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
         "office_prefix": "מסמכי משרד: ", "lower": "שגיאות תווים, נמוך עדיף.",
-        "reports_line": "10 דוחות אמיתיים; שיעור השדות שנקראו נכון, גבוה עדיף. אין כאן שירות ענן: המסמכים פרטיים ולא נשלחים לאף גורם.",
+        "reports_line": "10 דוחות אמיתיים; שיעור השדות שנקראו נכון, גבוה עדיף. המסמכים פורסמו על ידי הממשלה. שירותים בתשלום קראו אותם לצורך המדידה; אנחנו לא מפיצים את המסמכים.",
         "old_line": "{pages} עמודים בדפוס ישן; שגיאות תווים, נמוך עדיף.",
         "literature_line": "{pages} עמודים, ללא ניקוד ומנוקד; שגיאות תווים, נמוך עדיף.",
         "chars": "שגיאות תווים", "col_filtered": "שגיאות תווים", "col_all_lines": "כל השורות",
@@ -295,7 +295,8 @@ def cell_html(lang, row, column):
         inner = combined_detail(lang, figure)
         extra = tables.more(tables.STR[lang]["cell_more"], inner) if inner else ""
     elif figure.get("detail"):
-        extra = tables.more(tables.STR[lang]["cell_more"], tables.detail(tables.STR[lang], figure["detail"]))
+        title = tables.STR[lang]["cell_more" if row["ours"] else "cell_more_other"]
+        extra = tables.more(title, tables.detail(tables.STR[lang], figure["detail"], row["ours"]))
     elif figure.get("fraction"):
         extra = tables.more(main_sets.rel.T[lang]["cell_detail"], f'<small class="benchmark-fraction">{figure["fraction"]}</small>')
     value = f'{float(100 * figure["value"]):.1f}%'
@@ -511,7 +512,7 @@ def system_figure(lang, config, set_id, lane, column):
     if not cell or cell.get("value") is None:
         raise main_sets.SetError(f"{set_id}: {lane} has no figure")
     notes = [f'<span class="row-note">{e(n[lang])}</span>' for n in config["sets"][set_id].get("view_notes", {}).get(lane, [])]
-    return {"value": Fraction(str(cell["value"])) / 100, "extra": tables.detail(tables.STR[lang], cell)}, notes
+    return {"value": Fraction(str(cell["value"])) / 100, "extra": tables.detail(tables.STR[lang], cell, ours=True)}, notes
 
 
 def old_books_rows(lang, config, scores):
