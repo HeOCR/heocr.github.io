@@ -49,16 +49,16 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(len(ours), 1, (lang, [r[1] for r in rows]))
                 self.assertNotIn("extra", ours[0][0])
                 self.assertEqual([r[1] for r in rows if r[1].lower().startswith("heocr") and "ours" not in r[0]], [], lang)
-                self.assertTrue(ours[0][1].startswith("heocr 0.4.1"), ours[0][1])
+                self.assertTrue(ours[0][1].startswith("heocr 0.4.2"), ours[0][1])
                 self.assertNotIn("0.4.0", ours[0][1])
         for word in ("model alone", "off-domain", "MEASURED v1"):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
-        allowed = {"heocr 0.4.1", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
+        allowed = {"heocr 0.4.2", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
-                   "heocr 0.4.1"}
+                   "heocr 0.4.2"}
         for table in re.findall(r"<table>.*?</table>", self.pages["en"], re.S):
             for _, _, label, _ in self.rows(table):
                 name = re.sub(r"<[^>]+>", "", re.split(r"<span class=\"star\"|<details|<span class=\"reader-access", label)[0]).strip()
@@ -130,7 +130,7 @@ class FourTablesTest(unittest.TestCase):
         for lang, paid in (("en", "Paid"), ("he", "בתשלום")):
             def row(section):
                 return next(r for r in self.rows(self.section(section, lang)) if r[1].startswith("OpenAI gpt-6.1-terra"))
-            for section, figures, best in (("old-books", ("13.36%",), (True,)), ("literature", ("2.91%", "35.89%"), (True, False))):
+            for section, figures, best in (("old-books", ("13.36%",), (False,)), ("literature", ("2.91%", "35.89%"), (True, False))):
                 classes, _, label, cells = row(section)
                 self.assertNotIn("extra", classes, section)                       # alone in its family: shown closed
                 self.assertIn(paid, label)
@@ -166,9 +166,10 @@ class FourTablesTest(unittest.TestCase):
 
     def test_the_combined_figure_comes_from_scorers_file_and_is_never_made_up(self):
         self.assertEqual(len(self.combined["source"]["sha256"]), 64)
-        for measure, wanted in (("P", "10.9%"), ("O", "3.3%")):
+        for measure in ("P", "O"):
+            value = self.combined["views"]["all"]["columns"]["all"][f.HEOCR][measure]["ratio"]
             row = next(r for r in self.rows(self.view("all", measure)) if "ours" in r[0])
-            self.assertIn(wanted, row[3])
+            self.assertIn(f"{value:.1%}", row[3])
         empty = {**self.combined, "views": {}}
         html = tables.page("en", self.data, self.config, self.scores, empty)
         body = html.split('data-docs="all" data-measure="P"')[1].split("<tbody>")[1].split("</tbody>")[0]
@@ -198,19 +199,19 @@ class FourTablesTest(unittest.TestCase):
 
     def test_the_two_measures_disagree_in_the_notes_of_the_choice_and_the_family_rows_match_scorers(self):
         notes = re.search(r'<details class="benchmark-notes.*?</details>', self.section("modern"), re.S).group(0)
-        for docs, said in (("all", False), ("office", False), ("official", False), ("hard", True)):     # by the combined file's leaders
+        for docs, said in (("all", True), ("office", False), ("official", True), ("hard", True)):     # by the combined file's leaders
             self.assertEqual(f'<p class="note docs-note" data-docs="{docs}">{m.TEXT["en"]["disagree"]}</p>' in notes, said, docs)
         css = (Path(tables.ROOT) / "site.css").read_text(encoding="utf-8")
         self.assertIn('#modern:has(#docs-all:checked) .docs-note[data-docs="all"] { display: block; }', css)
         shown = [r[1].split("Paid")[0].strip() for r in self.rows(self.view("all", "P")) if "extra" not in r[0]]
         self.assertEqual(sorted(s.replace("*", "") for s in shown),
-                         sorted(["heocr 0.4.1", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "OpenAI gpt-6.1-terra", "Rivok Full",
+                         sorted(["heocr 0.4.2", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "OpenAI gpt-6.1-terra", "Rivok Full",
                                  "Tesseract (Best)"]))
 
     def test_closed_a_table_is_our_row_and_the_best_of_each_family(self):
         shown = [r[1].split("Shown")[0] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]]
         self.assertEqual(sorted(re.split(r"Paid", s)[0].strip() for s in shown),            # the combined figure's family rows
-                         sorted(["heocr 0.4.1", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5",
+                         sorted(["heocr 0.4.2", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5",
                                  "OpenAI gpt-6.1-terra"]))
         letters = [r[1] for r in self.rows(self.view("office", "O")) if "extra" not in r[0]]
         self.assertEqual(sorted(r[1] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]), sorted(letters))
@@ -219,22 +220,28 @@ class FourTablesTest(unittest.TestCase):
         def marked(view, column, kind):
             return [name for classes, name, _, cells in self.rows(view)
                     if f"mk-{kind}" in re.findall(r"<td.*?</td>", cells, re.S)[column]]
-        for measure in f.MEASURES:                          # over everything the OpenAI reader leads, flagged for the official part
-            for column in range(3):
-                self.assertEqual([n.startswith("OpenAI gpt-6.1-terra") for n in marked(self.view("all", measure), column, "c")], [True])
-            row = next(r for r in self.rows(self.view("all", measure)) if r[1].startswith("OpenAI gpt-6.1-terra"))
-            self.assertIn("OpenAI models had a part in completing", row[2])
-            self.assertIn("Office documents: 5 of 52 photos", row[2].replace("&#x27;", "'"))
-        for measure in f.MEASURES:                      # the OpenAI reader leads the office documents, in every column: marked
-            for column in range(3):
+        openai, ours = "OpenAI gpt-6.1-terra", "heocr 0.4.2"
+        expected = {
+            ("all", "P"): (openai, openai, openai),
+            ("all", "O"): (ours, ours, openai),
+            ("office", "P"): (openai, openai, ours),
+            ("office", "O"): (openai, openai, ours),
+            ("official", "P"): (openai, openai, openai, openai),
+            ("official", "O"): (ours, "Claude Haiku 5.5", openai, ours),
+        }
+        for (docs, measure), winners in expected.items():
+            view = self.view(docs, measure)
+            for column, winner in enumerate(winners):
                 for kind in ("c", "o"):
-                    self.assertEqual([n.startswith("OpenAI gpt-6.1-terra") for n in marked(self.view("office", measure), column, kind)],
-                                     [True], (measure, column, kind))
-        for measure in f.MEASURES:                          # official publications: the OpenAI reader leads them as a whole, flagged
-            self.assertEqual([n.startswith("OpenAI gpt-6.1-terra") for n in marked(self.view("official", measure), 0, "c")], [True])
-            row = next(r for r in self.rows(self.view("official", measure)) if r[1].startswith("OpenAI gpt-6.1-terra"))
-            self.assertIn("OpenAI models had a part in completing", row[2])
-            self.assertIn('class="star"', row[2])
+                    actual = marked(view, column, kind)
+                    self.assertEqual([n.removesuffix(" Paid") for n in actual], [winner], (docs, measure, column, kind))
+        for measure in f.MEASURES:
+            all_row = next(r for r in self.rows(self.view("all", measure)) if r[1].startswith(openai))
+            self.assertIn("OpenAI models had a part in completing", all_row[2])
+            self.assertIn("Office documents: 5 of 52 photos", all_row[2].replace("&#x27;", "'"))
+            official_row = next(r for r in self.rows(self.view("official", measure)) if r[1].startswith(openai))
+            self.assertIn("OpenAI models had a part in completing", official_row[2])
+            self.assertIn('class="star"', official_row[2])
         self.assertNotIn("OpenAI models had a part in completing", self.view("office", "P"))
         self.assertTrue(marked(self.section("reports"), 0, "c")[0].startswith("heocr"))                 # higher is better there
         for column in (0, 1):                                                  # the pointed column too: closed and opened
@@ -277,47 +284,32 @@ class FourTablesTest(unittest.TestCase):
     def values(self, cells):
         return [re.sub(r"<[^>]+>", "", c.split("<details")[0]).split(" (")[0] for c in re.findall(r"<td.*?</td>", cells, re.S)]
 
-    def test_0_4_1_figures_and_the_literature_model_by_itself(self):
+    def test_old_books_and_literature_show_only_full_system_figures(self):
         old = next(r for r in self.rows(self.section("old-books")) if "ours" in r[0])
-        self.assertTrue(self.values(old[3])[0].startswith("13.60%"), self.values(old[3]))
-        _, _, label, cells = next(r for r in self.rows(self.section("literature")) if "ours" in r[0])
-        values = self.values(re.sub(r'<span class="reader-access row-tag figure-tag">[^<]*</span> ', "", cells))
-        self.assertTrue(values[0].startswith("3.85%") and values[1].startswith("17.09%"), values)
-        unpointed, pointed = re.findall(r"<td.*?</td>", cells, re.S)
-        self.assertIn('<span class="reader-access row-tag figure-tag">model alone</span>', unpointed)     # the visible tag, no asterisk
-        self.assertNotIn('class="star"', unpointed)
-        self.assertNotIn("row-tag", pointed)
-        self.assertIn("the model by itself, not the whole system", label)
-        self.assertNotIn("mk-", unpointed)                                                   # no longer the column's best
-        self.assertNotIn("5.54%", self.section("literature"))
+        value = self.config["cells"][f"p-hist-open|{f.HEOCR}|filtered"]["value"]
+        self.assertTrue(self.values(old[3])[0].startswith(f"{value:.2f}%"), self.values(old[3]))
+        for lang in self.pages:
+            _, _, label, cells = next(r for r in self.rows(self.section("literature", lang)) if "ours" in r[0])
+            values = [self.config["cells"][f"{name}|{f.HEOCR}|{view}"]["value"]
+                      for name, view in (("pby-h-open", "consonantal"), ("pby-h-pointed", "niqqud_kept"))]
+            self.assertEqual(self.values(cells), [f"{value:.2f}%" for value in values])
+            self.assertNotIn("figure-tag", cells)
+            self.assertNotIn("model alone", label)
 
-    def test_the_model_alone_figure_is_labelled_by_asterisk_or_by_a_visible_tag_as_set(self):
-        config = copy.deepcopy(self.config)
-        config["sets"]["pby-h-open"]["model_alone_label"] = "asterisk"
-        html = tables.page("he", self.data, config, self.scores, self.combined)
-        section = re.search(r'<section id="literature" .*?</section>', html, re.S).group(0)
-        cells = next(r for r in self.rows(section) if "ours" in r[0])[3]
-        unpointed = re.findall(r"<td.*?</td>", cells, re.S)[0]
-        self.assertIn('<span class="star" aria-hidden="true">*</span>', unpointed)
-        self.assertNotIn("row-tag", unpointed)
-        config["sets"]["pby-h-open"]["model_alone_label"] = "nothing"
-        with self.assertRaises(m.SetError):
-            tables.page("he", self.data, config, self.scores, self.combined)
-
-    def test_0_4_1_has_a_figure_in_every_choice_and_0_4_0_is_gone(self):
-        self.assertEqual([k for k in self.config["cells"] if "heocr-0.4.0" in k], [])
-        self.assertNotIn("heocr-0.4.0", json.dumps(self.combined))
-        for html in self.pages.values():
-            self.assertNotIn("0.4.0", html.split('<main id="main"')[1].split("</main>")[0])
-        for docs, wanted in (("all", "10.9%"), ("office", "0.9%"), ("official", "21.1%"), ("hard", "5.3%")):
+    def test_latest_heocr_has_a_figure_in_every_choice(self):
+        self.assertEqual([k for k in self.config["cells"] if "heocr-0.4.0" in k or "heocr-0.4.1" in k], [])
+        for docs in f.DOCS:
+            value = self.combined["views"][docs]["columns"]["all"][f.HEOCR]["P"]["ratio"]
             ours = next(r for r in self.rows(self.view(docs, "P")) if "ours" in r[0])
-            self.assertTrue(self.values(ours[3])[0].startswith(wanted), (docs, self.values(ours[3])))
+            self.assertTrue(self.values(ours[3])[0].startswith(f"{value:.1%}"), (docs, self.values(ours[3])))
             self.assertNotIn("in preparation", ours[3])
         office = next(r for r in self.rows(self.view("office", "P")) if "ours" in r[0])
-        self.assertIn("registered figure, pooled: 0.9%", office[3].replace("&#x27;", "'"))
+        value = self.data["cells"]["ph1|heocr|all"]["value"]
+        self.assertIn(f"registered figure, pooled: {value:.1f}%", office[3].replace("&#x27;", "'"))
         ucw = next(r for r in self.rows(self.section("reports")) if "ours" in r[0])
-        self.assertTrue(self.values(ucw[3])[0].startswith("73.1%"), self.values(ucw[3]))
-        for html in self.pages.values():                                               # no cell on the page waits for a figure
+        value = self.data["cells"]["ucw|heocr|fields"]["value"]
+        self.assertTrue(self.values(ucw[3])[0].startswith(f"{value:.1f}%"), self.values(ucw[3]))
+        for html in self.pages.values():
             self.assertNotIn('class="pending"', re.sub(r'<td class="num"><span class="pending">(?:not tested|לא נמדד)</span></td>', "",
                                                        html.split('<main id="main"')[1].split("</main>")[0]))
         self.assertNotIn("ahead of", self.pages["en"])
@@ -345,7 +337,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_who_scored_is_said_once_in_the_first_section_notes(self):
         for lang in ("he", "en"):
-            sentence = f.main_sets.TEXT[lang]["scored_by"]
+            sentence = f.TEXT[lang]["score_sessions"]
             self.assertEqual(self.pages[lang].replace("&#x27;", "'").count(sentence), 1, lang)
             notes = re.search(r'<details class="benchmark-notes.*?</details>', self.section("modern", lang), re.S).group(0)
             self.assertIn(sentence, notes.replace("&#x27;", "'"))

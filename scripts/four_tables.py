@@ -26,8 +26,9 @@ COLUMNS = {"all": ("all", "photo", "scan"), "office": ("all", "photo", "scan"),
            "official": ("all", "photo", "scan", "digital"), "hard": ("all", "flat", "angle", "crumpled", "lowlight")}
 SET_OF = {"office": "ph1", "official": "p-mod-open", "hard": "psv1"}
 # one system's key (also the key in scorer's combined file) -> its id on PH1 / PS-v1 and its lane on P-mod-open
+HEOCR = "heocr-0.4.2"
 SYSTEMS = {
-    "heocr-0.4.1": ("heocr", "heocr-0.4.1"), "rivok-full": ("rivok_tesseract", "rivok-full"),
+    HEOCR: ("heocr", HEOCR), "rivok-full": ("rivok_tesseract", "rivok-full"),
     "rivok-lite": ("rivok_tesseract_lite", "rivok-lite"), "rivok-paddle": ("rivok_paddle", "rivok-paddle-native"),
     "tessdata-best": ("stock_tesseract", "best"), "tessdata-fast": ("tesseract_fast", "fast"),
     "claude-haiku-5-5": ("claude_haiku", "claude-haiku-5-5"), "gemini-3-8-flash": ("gemini_flash", "gemini-3-8-flash"),
@@ -61,12 +62,13 @@ TEXT = {
         "literature_line": "{pages} pages, unpointed and pointed; character errors, lower is better.",
         "chars": "Character errors", "col_filtered": "Character errors", "col_all_lines": "All lines",
         "unpointed": "Unpointed", "pointed": "Pointed",
-        "model_itself": "the model by itself, not the whole system", "alone_tag": "model alone",
         "pbyh_intro": "Pages from public-domain Hebrew works in Project Ben-Yehuda, from printed books imaged from Internet Archive or Wikimedia Commons scans of the exact editions. The text has no vowel marks, and vowel marks and cantillation are removed from both sides before scoring.",
         "pbyh_intervals": "Intervals are 95%, from resampling works (28) and, separately, printed books (12). Pooled page CER, vowel marks and cantillation removed from both sides.",
         "lit_favours": "Each family's row is chosen by its result on this same set, which favours the other readers against our row (not in the unpointed literature column, where our figure is the literature model by itself).",
         "lit_choice": "In this table each family's row is chosen on the unpointed figure.",
         "notes": "Notes ({n})",
+        "score_sessions": "Earlier scoring used Claude sessions. A Codex session scored heocr 0.4.2. Claude Haiku is one of the compared readers.",
+        "c1_v01_order": "The project owner corrected reference line order and line breaks alone, without seeing any model output. There was no second check. He had seen some pooled v0 results, including order-free figures, before the correction, and saw no page-level results. Only line order and line breaks changed.",
         "ours_tag": "print kind chosen", "ours_old_kind": "Print kind chosen: old print.", "ours_lit_kind": "Print kind chosen: literature; pointed column: pointed.",
         "ours_old_about": "heocr as a system, with old print named by the user. Its figures on this set are in preparation.",
         "ours_lit_about": "heocr as a system, with literature named by the user: unpointed for one column, pointed for the other. Its figures on these sets are in preparation.",
@@ -96,12 +98,13 @@ TEXT = {
         "literature_line": "{pages} עמודים, ללא ניקוד ומנוקד; שגיאות תווים, נמוך עדיף.",
         "chars": "שגיאות תווים", "col_filtered": "שגיאות תווים", "col_all_lines": "כל השורות",
         "unpointed": "ללא ניקוד", "pointed": "מנוקד",
-        "model_itself": "המודל לבדו, לא המערכת המלאה", "alone_tag": "מודל לבדו",
         "pbyh_intro": "עמודים מיצירות ספרות עבריות (ללא ניקוד) מפרויקט בן-יהודה, שמקורם בסריקות של המהדורות המקוריות ב-Internet Archive וב-Wikimedia Commons. לפני חישוב הציונים הוסרו סימני ניקוד וטעמים הן מטקסט המקור והן מפלט המנועים.",
         "pbyh_intervals": "רווחי הסמך הם ברמת ביטחון של 95%, וחושבו בשתי דרכים: לפי יצירות (28 יצירות) ובנפרד לפי ספרים (12 ספרים). שיעור השגיאות (CER) מחושב במצטבר לפי עמוד, לאחר הסרת סימני ניקוד וטעמים משני הצדדים.",
         "lit_favours": "השורה של כל משפחה נבחרה לפי התוצאה שלה על אותה קבוצה עצמה, וזה מטיב עם המנועים האחרים לעומת השורה שלנו (לא בעמודת הספרות ללא ניקוד, שבה הנתון שלנו הוא מודל הספרות לבדו).",
         "lit_choice": "בטבלה הזו השורה של כל משפחה נבחרת לפי הנתון ללא ניקוד.",
         "notes": "הערות ({n})",
+        "score_sessions": "המדידות הקודמות חושבו בסשנים של Claude. מדידת heocr 0.4.2 חושבה בסשן של Codex. אחד המנועים המושווים הוא Claude Haiku.",
+        "c1_v01_order": "בעל הפרויקט תיקן לבדו את סדר השורות ומעברי השורה בתמלילי הייחוס, בלי לראות פלט של מודל. לא נערכה בדיקה נוספת. לפני התיקון הוא ראה חלק מהתוצאות המצטברות של גרסה 0, כולל המדד ללא סדר, ולא ראה תוצאות לפי עמוד. רק סדר השורות ומעברי השורה השתנו.",
         "ours_tag": "סוג הדפוס נבחר", "ours_old_kind": "סוג הדפוס שנבחר: ישן.", "ours_lit_kind": "סוג הדפוס שנבחר: ספרות; בעמודה המנוקדת: מנוקד.",
         "ours_old_about": "heocr כמערכת, כשהמשתמש מציין שזה דפוס ישן. הנתונים שלו על הקבוצה הזו בהכנה.",
         "ours_lit_about": "heocr כמערכת, כשהמשתמש מציין שזו ספרות: ללא ניקוד לעמודה אחת, ומנוקדת לאחרת. הנתונים שלו על הקבוצות האלה בהכנה.",
@@ -220,7 +223,7 @@ def behind_icon(full, about=""):
 def system_label(lang, data, config, system):
     sys_id, _ = SYSTEMS[system]
     entry = {s["id"]: s for s in data["systems"]}[sys_id]
-    ours = system == "heocr-0.4.1"
+    ours = system == HEOCR
     full = tables.rich(entry["name"][lang])
     if entry.get("about"):                                                    # a service: model and request settings
         about = behind_icon(full, f'<small class="benchmark-fraction">{tables.rich(entry["about"][lang])}</small>')
@@ -319,13 +322,15 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
                     found = {"value": old["values"]["cer"]} if column == "all" else old_capture(scores, old["id"], column)
                 figures[column] = found or {"status": "pending"}
             about = settings_only(lang, old["about"])
-            if delivered:                       # the columns hold the combined measure only, which was not computed for this reader
-                registered = f'<small class="benchmark-fraction">{e(TEXT[lang]["registered"])}: {main_sets.rel.percentage(old["values"]["cer"])}</small>'
+            if delivered:
+                pooled = config["cells"].get(f'p-mod-open|{old["id"]}|P')
                 figures = {column: {"status": "not_measured"} for column in columns}
-                about = about + registered
+                if pooled and measure == "P":
+                    registered = _from_cell(pooled)["value"]
+                    about += f'<small class="benchmark-fraction">{e(TEXT[lang]["registered"])}: {main_sets.rel.percentage(registered)}</small>'
             rows.append({**old, "name": short(NAMES.get(old["id"], old["plain"])), "about": behind_icon(short(old["plain"]), about),
                          "about_label": main_sets.TEXT[lang]["about"], "figures": figures, "rank": figures["all"].get("value"),
-                         "choice_rank": old["values"]["cer"], "notes": [], "visible": []})
+                         "choice_rank": figures["all"].get("value"), "notes": [], "visible": []})
     return mark_best(rows, columns, config["families"])
 
 
@@ -401,10 +406,10 @@ def modern_section(lang, data, config, scores, combined):
     controls = ('<div class="controls">'
                 + choice_inputs("docs", t["docs"], [(d, t["choice_" + d]) for d in DOCS], "all")
                 + choice_inputs("measure", t["measure"], [(m, t["measure_" + m]) for m in MEASURES], "P") + "</div>")
-    notes = notes_box(lang, [e(t["combined"]) if combined.get("views") else "", e(shared["choice_note"]), e(shared["scored_by"]), e(t["o_note"]),
-                             e(main_sets.benchmark_release_data.C1_ORDER_NOTE[lang]), main_sets.rel.ranking_line(lang, "first")],
+    notes = notes_box(lang, [e(t["combined"]) if combined.get("views") else "", e(shared["choice_note"]), e(t["score_sessions"]), e(t["o_note"]),
+                             e(t["c1_v01_order"]), main_sets.rel.ranking_line(lang, "first")],
                       by_choice=[leaders_line(lang, docs, data, config, combined, scores) for docs in DOCS])
-    return (f'<section id="modern" class="wrap domain">{anchors("modern")}{heading(lang, "modern", "PH1 · PS-v1 · P-mod-open v0")}'
+    return (f'<section id="modern" class="wrap domain">{anchors("modern")}{heading(lang, "modern", "PH1 · PS-v1 · P-mod-open v0.1")}'
             f'<p class="note">{e(t["lower"])}</p>{controls}{"".join(views)}{notes}</section>\n')
 
 
@@ -589,32 +594,18 @@ def literature_rows(lang, config, scores, version):
             entry["figures"][column] = figure
             entry["notes"] = entry["notes"] + [note.replace('<span class="row-note">', f'<span class="row-note">{e(t[column])}: ') for note in service["notes"]]
     ours = pending_row(lang, "ours_lit", columns, version)
-    set_config = config["sets"]["pby-h-open"]
-    alone = [r for r in main_sets.pbyh_rows(config, lang, scores, set_config) if r["id"] == set_config["heocr_model"]]
-    if len(alone) != 1:
-        raise main_sets.SetError("literature: the literature model is not measured on the unpointed set")
-    label = set_config.get("model_alone_label", "asterisk")
-    if label not in ("asterisk", "tag"):
-        raise main_sets.SetError("literature: model_alone_label is asterisk or tag")
-    ours["figures"]["unpointed"] = {"value": alone[0]["values"]["cer_b"], "extra": alone[0]["extras"].get("cer_b", ""),
-                                    "star": label == "asterisk", "alone_tag": t["alone_tag"] if label == "tag" else None}
-    ours["notes"] = [f'<span class="row-note">{e(t["model_itself"])}</span>']
-    filled = False
-    for column, set_id, primary in (("pointed", "pby-h-pointed", "niqqud_kept"),):
+    for column, set_id, primary in (("unpointed", "pby-h-open", "consonantal"),
+                                    ("pointed", "pby-h-pointed", "niqqud_kept")):
         lane = system_lane(config["sets"][set_id], version)
-        if not lane:
-            continue
-        figure, notes = system_figure(lang, config, set_id, lane, primary)
-        if column == "unpointed":
-            parts = []
-            for label, name in ((rt["interval_work"], "consonantal"), (rt["interval_book"], "consonantal_book")):
-                low, high = config["cells"][f"{set_id}|{lane}|{name}"]["interval"]
-                parts.append(f'{e(label)}{main_sets.rel.numbers(f"{low:.2f}–{high:.2f}")}')
-            figure = {**figure, "extra": f'<small class="benchmark-fraction">{"<br>".join(parts)}</small>'}
-        ours["figures"][column] = figure
-        ours["notes"] = ours["notes"] + [n.replace('<span class="row-note">', f'<span class="row-note">{e(t[column])}: ') for n in notes]
-        filled = True
-    if filled:
+        if lane:
+            figure, notes = system_figure(lang, config, set_id, lane, primary)
+            if column == "unpointed":
+                book, _ = system_figure(lang, config, set_id, lane, "consonantal_book")
+                figure["extra"] += (f'<small class="benchmark-fraction">{e(rt["interval_book"])}</small>'
+                                    f'{book["extra"]}')
+            ours["figures"][column] = figure
+            ours["notes"] += [n.replace('<span class="row-note">', f'<span class="row-note">{e(t[column])}: ') for n in notes]
+    if any("value" in figure for figure in ours["figures"].values()):
         ours["about"] = f'<small class="benchmark-fraction">{e(t["ours_lit_kind"])}</small>'
     out = [ours]
     for entry in merged.values():
@@ -625,8 +616,6 @@ def literature_rows(lang, config, scores, version):
         entry.pop("choice_rank", None)
         out.append(entry)
     ours["rank"] = ours["figures"]["unpointed"].get("value")
-    # when the figure's note is the row's only one, no asterisk stands at the name: the figure carries its own mark
-    ours["star_at_figure_only"] = len(ours["notes"]) == 1
     # a family's row is chosen on the first column, the larger set; a family with no figure there yet, on the second
     with_first = {r["family"] for r in out if r.get("family") and r.get("rank") is not None}
     for entry in out:
@@ -669,7 +658,7 @@ def page(lang, data, config, scores, combined):
     t, s = TEXT[lang], tables.STR[lang]
     version = combined["next_version"]
     toc = [(key, e(t[label]), e(code)) for key, label, code in (
-        ("modern", "modern", "PH1 · PS-v1 · P-mod-open v0"), ("reports", "reports", "UC-W"), ("old-books", "old", "P-hist-open v0.1"),
+        ("modern", "modern", "PH1 · PS-v1 · P-mod-open v0.1"), ("reports", "reports", "UC-W"), ("old-books", "old", "P-hist-open v0.1"),
         ("literature", "literature", "PBY-H v1 · PBY-H v0.1"))]
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
