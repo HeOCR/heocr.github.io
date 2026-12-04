@@ -35,13 +35,14 @@ COPY = {
             "פתחו את HeOCR Proofreader. לחצו על „פתיחת ספר” ובחרו את קובץ הניסיון מתוך „הורדות”.",
             "אם מופיע חלון „פרטי הספר”, אפשר להשאיר את הבחירות כפי שהן. לחצו על „המשך לעמוד”.",
             "כשהטיוטה מופיעה, לחצו על מילה והשוו לסריקה שלצדה. בדקו גם מילים ושורות שאין להן סימון.",
-            "תקנו לפי מה שמודפס. לחצו על „שמירה” אחרי תיקון, ועל „קראתי את העמוד” אחרי שבדקתם את העמוד.",
+            "תקנו לפי מה שמודפס. לחצו על „שמירה” או „שמירה, למקום הבא”. אם המילה כבר נכונה, אפשר ללחוץ על „נכון, למקום הבא”. בסוף לחצו על „קראתי את העמוד”.",
             "פתחו את תפריט שלוש הנקודות (…). בחרו „שמירה כ־Word” ואז „בחירת קובץ לשמירה”. שמרו ב„מסמכים” בשם שתזהו.",
         ),
         "captions": (
             "פתיחת ספר חדש מהספרייה.",
             "מילה מסומנת בטיוטה ובסריקה בזמן ההגהה.",
         ),
+        "enlarge": "הגדלת התמונה",
         "samples": "הקבצים לניסיון",
         "pick": "מספיק עמוד אחד. אם שי הציע לכם קובץ, התחילו בו. אחרת, נסו את העמוד הראשון של „בימים ההם”.",
         "pdf": "הורדת קובץ PDF",
@@ -55,6 +56,7 @@ COPY = {
             "נשלחים תמונת העמוד; הטקסט כפי שתיקנתם אותו, עם סוגי השורות, מספרי הפסקאות וסימני ההערות; סוג הדפוס; שם הספר כפי שהקלדתם אותו (ריק אם לא הקלדתם); גרסאות האפליקציה ונוסח ההסכמה; ומזהה עמוד אקראי. לא נשלחים שם ולא כתובת דואר אלקטרוני.",
             "עמודים שנתרמו משוחררים ברישיון CC0, ועמוד משוחרר רק אחרי שבדקנו שהספר שלו בנחלת הכלל.",
             "בחירה ב„לא” באפליקציה מוחקת את העמודים שממתינים לשליחה ומפסיקה את השליחה.",
+            "בלי מפתח, שום דבר לא יוצא מהמחשב שלכם מלבד העמודים שהסכמתם לתרום.",
         ),
         "privacy_link": "HeOCR Proofreader: מה היא שולחת",
         "feedback": "שמונה שאלות אחרי הניסיון",
@@ -121,13 +123,14 @@ COPY = {
             "Open HeOCR Proofreader. Click Open a book and choose the trial PDF from Downloads.",
             "If Book details opens, you can keep the choices as they are. Click Continue to page.",
             "When the draft appears, click a word and compare it with the scan. Check unmarked words and lines too.",
-            "Correct the draft to match the print. Click Save after a correction and I’ve read this page once you’ve checked the page.",
+            "Correct the draft to match the print. Click Save or Save, then next place. If the word is already right, click Correct, go to the next. When you finish, click I’ve read this page.",
             "Open the three-dot menu (…). Choose Save as Word, then Choose a file to save. Save it in Documents with a name you’ll recognize.",
         ),
         "captions": (
             "Opening a new book from the library.",
             "A selected word in the draft and the scan.",
         ),
+        "enlarge": "View larger image",
         "samples": "Trial files",
         "pick": "One page is enough. Start with the file Shay suggested, or try the first page of In Those Days.",
         "pdf": "Download PDF",
@@ -141,6 +144,7 @@ COPY = {
             "It sends the page's picture; the text as you corrected it, with line types, paragraph numbers and footnote marks; the kind of print; the book's title as you typed it (empty if you typed none); the versions of the app and of the consent text; and a random page ID. No name and no email address are sent.",
             "Donated pages are released under CC0, and a page is released only after we have checked that its book is in the public domain.",
             "Choosing “No” in the app clears the pages waiting to be sent and stops further sending.",
+            "Without a key, nothing leaves your computer except the pages you agreed to donate.",
         ),
         "privacy_link": "HeOCR Proofreader: what it sends",
         "feedback": "Eight questions after the trial",
@@ -232,7 +236,7 @@ def downloads(lang: str, version: dict) -> str:
             download = f'{RELEASES}/download/{version["tag"]}/{asset["name"]}'
             size = round(asset["size"] / 1_000_000)
             blocks.append(f'<a class="btn primary" href="{e(download)}">{e(t["download_" + system])}'
-                          f' <bdi>· {size} MB</bdi></a>')
+                          f' <bdi>({size} MB)</bdi></a>')
         blocks.append(f'<ol>{items(t[system + "_steps"])}</ol>')
         blocks.append(warning(t, system, drawing, base, asset["name"] if asset and system == "win" else ""))
         technical = f'<p>{e(t["win_system"])}</p>' if system == "win" else ""
@@ -286,7 +290,7 @@ def page(lang: str, version: dict, samples: list[dict]) -> str:
     head = head.replace("</head>", f'<link rel="stylesheet" href="{base}/proofreader.css">\n</head>')
     pictures = "".join(
         f'<figure><img src="{base}/{name}" alt="{e(caption)}" width="{width}" height="{height}" loading="lazy">'
-        f'<figcaption>{e(caption)}</figcaption></figure>'
+        f'<figcaption>{e(caption)} <a href="{base}/{name}">{e(t["enlarge"])}</a></figcaption></figure>'
         for (name, width, height), caption in zip(PHOTOS, t["captions"], strict=True) if (ASSETS / name).is_file()
     )
     donations = "\n".join(f"<p>{e(p)}</p>" for p in t["donation"])
