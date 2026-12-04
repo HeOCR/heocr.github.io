@@ -1,0 +1,27 @@
+.proofreader .download-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 14px;
+}
+
+.proofreader .download-row .btn { align-self: flex-start; }
+.proofreader .download-row p { flex: initial; }
+.proofreader .download-row details { margin-block-start: 12px; }
+.proofreader .download-row summary { cursor: pointer; }
+.proofreader .checksum { overflow-wrap: anywhere; }
+
+.proofreader .figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 14px;
+  margin-block-start: 20px;
+}
+
+.proofreader figure { margin: 0; }
+.proofreader figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+}
+.proofreader figcaption { margin-block-start: 6px; color: var(--muted); }
