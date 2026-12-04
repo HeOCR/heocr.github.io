@@ -10,17 +10,18 @@
     "he": {
       "title": "בימים ההם: סיפורו של זקן",
       "author": "יהודה שטיינברג",
-      "feature": "סיפור בדפוס ישן, עם פסקאות ארוכות ושורות דיאלוג קצרות.",
+      "feature": "סיפור בדפוס ישן עם דיאלוגים קצרים. בפתיחה יש שמועה על חטיפת ילדים לצבא ואזכור של אח שמת בילדותו.",
       "look": "בדקו שמקפי הדיאלוג ומעברי הפסקה נשמרים, גם במעבר לעמוד הבא.",
-      "time": "כ־10 דקות לשני עמודים."
+      "time": "כ־5 דקות לקריאת עמוד ולתיקון."
     },
     "en": {
       "title": "In Those Days: An Old Man’s Tale",
       "author": "Judah Steinberg",
-      "feature": "An unpointed story in old Hebrew type, with long paragraphs and short lines of dialogue.",
+      "feature": "An unpointed story with short passages of dialogue. The opening mentions rumors of children taken for military service and the death of a brother in childhood.",
       "look": "Check that dialogue dashes and paragraph breaks survive, including at the next page.",
-      "time": "About 10 minutes for two pages."
-    }
+      "time": "About 5 minutes to read and correct one page."
+    },
+    "difficulty": "starter"
   },
   {
     "file": "02-mishpahat-luria.pdf",
@@ -33,17 +34,18 @@
     "he": {
       "title": "משפחת לוריא",
       "author": "אברהם עפשטיין",
-      "feature": "מחקר היסטורי עם הערות קטנות בתחתית הדף, ובהן גם שמות בלועזית.",
+      "feature": "מחקר היסטורי עם הערות ושמות בלועזית. בעמוד השני הערה אחת תופסת חלק גדול מהעמוד.",
       "look": "בחרו סימן הערה בגוף הטקסט ובדקו שההערה שלו שלמה ומופיעה במקום הנכון ב־Word.",
-      "time": "כ־15 דקות לשני עמודים."
+      "time": "כ־10 דקות לקריאת עמוד ולתיקון."
     },
     "en": {
       "title": "The Luria Family",
       "author": "Abraham Epstein",
-      "feature": "Historical essays with small-print footnotes, some containing names in Latin script.",
+      "feature": "Historical essays with notes and names in Latin script. On the second page, one footnote occupies much of the page.",
       "look": "Pick a footnote reference and check that the note is complete and in the right place in Word.",
-      "time": "About 15 minutes for two pages."
-    }
+      "time": "About 10 minutes to read and correct one page."
+    },
+    "difficulty": "challenging"
   },
   {
     "file": "03-hadibuk.pdf",
@@ -56,16 +58,16 @@
     "he": {
       "title": "בין שני עולמות (הדיבוק)",
       "author": "ש׳ אנ־סקי, בתרגום חיים נחמן ביאליק",
-      "feature": "קטע מהמערכה הראשונה, מתוך כרך א׳ של „התקופה”. שמות הדוברים והוראות הבמה משובצים בין דברי הדמויות.",
+      "feature": "הקובץ נפתח באמצע המערכה הראשונה, בעמ׳ 226–227 בדפוס. שמות הדוברים והוראות הבמה מופיעים מיד.",
       "look": "עקבו אחר דמות אחת ובדקו ששמה, דבריה והוראות הבמה נשארים בסדר ובשורות הנכונים.",
-      "time": "כ־12 דקות לשני עמודים."
+      "time": "כ־6 דקות לקריאת עמוד ולתיקון."
     },
     "en": {
       "title": "Between Two Worlds (The Dybbuk)",
       "author": "S. An-sky, translated by Hayim Nahman Bialik",
-      "feature": "An excerpt from Act I in the first volume of Ha-Tekufah, with speaker labels and stage directions.",
+      "feature": "The excerpt starts inside Act I, on printed pages 226–227. Speaker labels and stage directions appear right away.",
       "look": "Follow one character and check the order and line breaks of their names, speeches and stage directions.",
-      "time": "About 12 minutes for two pages."
+      "time": "About 6 minutes to read and correct one page."
     }
   },
   {
@@ -79,16 +81,16 @@
     "he": {
       "title": "שירי ישרון",
       "author": "לורד ביירון, בתרגום שלמה מנדלקרן",
-      "feature": "עמודי התרגום העברי של שירים מנוקדים במלואם. עיטורים קטנים מפרידים בין שירים.",
+      "feature": "שירה מנוקדת. הקובץ כולל את העמודים בעברית מתוך מהדורה דו־לשונית, ולכן מספרי הדפוס מדלגים. הפתיחה מזכירה קבר, דם ומוות.",
       "look": "בדקו ניקוד בשתי שורות, את מקום ירידת השורה ואת ההפרדה בין שיר לשיר.",
-      "time": "כ־15 דקות לשני עמודים."
+      "time": "כ־8 דקות לקריאת עמוד ולתיקון."
     },
     "en": {
       "title": "Hebrew Melodies",
       "author": "Lord Byron, translated by Solomon Mandelkern",
-      "feature": "The fully pointed Hebrew pages of the edition. Small ornaments separate poems.",
+      "feature": "Pointed poetry. The excerpt contains the Hebrew pages of a bilingual edition, so the printed page numbers skip. The opening mentions a grave, blood and death.",
       "look": "Compare the vowel points in two lines, then check where the lines and poems end.",
-      "time": "About 15 minutes for two pages."
+      "time": "About 8 minutes to read and correct one page."
     }
   },
   {
@@ -102,17 +104,18 @@
     "he": {
       "title": "הדעת והמות",
       "author": "אברהם דב הכהן לבנזון (אד״ם הכהן)",
-      "feature": "שיר ארוך מתוך „כל שירי אד״ם ומיכ״ל”. לכל בית מספר, וגם בראש העמוד מודפס מספר.",
-      "look": "בדקו שמספרי הבתים נשארים מעל הבית המתאים, ושמספר העמוד מופיע בנפרד.",
-      "time": "כ־15 דקות לשני עמודים."
+      "feature": "שיר ארוך עם מספר לכל בית. בעמוד הראשון יש מספר עמוד בראש הדף וגם הערת שוליים בתחתיתו.",
+      "look": "בדקו שמספרי הבתים נשארו ליד הבתים, ושההערה ומספר העמוד מופיעים בנפרד.",
+      "time": "כ־8 דקות לקריאת עמוד ולתיקון."
     },
     "en": {
       "title": "Knowledge and Death",
       "author": "Abraham Dov Ber Lebensohn",
-      "feature": "A long poem from the collected poems of Adam and Mikhal, with stanza numbers and separate page numbers.",
-      "look": "Check that stanza numbers stay above their stanzas and the page number stays separate.",
-      "time": "About 15 minutes for two pages."
-    }
+      "feature": "A long poem with numbered stanzas. The first page also has a page number at the top and a footnote at the bottom.",
+      "look": "Check that stanza numbers stay with their stanzas and the footnote and page number stay separate.",
+      "time": "About 8 minutes to read and correct one page."
+    },
+    "difficulty": "challenging"
   },
   {
     "file": "06-perahim.pdf",
@@ -120,22 +123,23 @@
     "archive": "Internet Archive",
     "rights": "Public domain",
     "year": 1907,
-    "pages": 10,
-    "source_pages": "11-20",
+    "pages": 9,
+    "source_pages": "14-22",
     "he": {
       "title": "פרחים: החתול והתיש",
       "author": "יהודה שטיינברג",
-      "feature": "אגדה מנוקדת לילדים מתוך הכרך הרביעי של „פרחים”, עם שיחות בין הדמויות.",
-      "look": "השוו את הניקוד במילים קצרות ואת סימני הקריאה והדיבור לסריקה.",
-      "time": "כ־12 דקות לשני עמודים."
+      "feature": "קטע מנוקד מתוך מעשייה לילדים. הקובץ מתחיל בעמ׳ 4 בדפוס, באמצע העלילה.",
+      "look": "בדקו ניקוד ומקפי דיבור בסריקה. חפשו גם מילים או שורות שנעלמו מהטיוטה.",
+      "time": "כ־8 דקות לקריאת עמוד ולתיקון."
     },
     "en": {
       "title": "Perahim: The Cat and the Goat",
       "author": "Judah Steinberg",
-      "feature": "A pointed children’s tale from the fourth volume of Perahim, with dialogue.",
-      "look": "Compare the vowel points on short words, as well as exclamation marks and the punctuation in dialogue.",
-      "time": "About 12 minutes for two pages."
-    }
+      "feature": "A pointed children’s tale. The excerpt starts on printed page 4, partway through the story.",
+      "look": "Check vowel points and dialogue dashes in the scan. Look for missing words and lines too.",
+      "time": "About 8 minutes to read and correct one page."
+    },
+    "difficulty": "challenging"
   },
   {
     "file": "07-hamevaser.pdf",
@@ -146,19 +150,20 @@
     "pages": 10,
     "source_pages": "2-11",
     "he": {
-      "title": "המבשר, שנה ראשונה",
-      "author": "בעריכת יוסף כהן צדק",
-      "feature": "כתב עת מלבוב. מתחת לכותרת עוברים מדפוס לרוחב הדף לשני טורים צפופים.",
-      "look": "קראו את סוף הטור הימני ואת תחילת השמאלי. בדקו שבטיוטה וב־Word עוברים ביניהם במקום הנכון.",
-      "time": "כ־20 דקות לשני עמודים."
+      "title": "המבשר, גיליון ראשון",
+      "author": "בהוצאת אברהם יצחק מענקיש",
+      "feature": "כתב עת מלבוב שעובר מכותרת ברוחב הדף לשני טורים צפופים. בבדיקה, הטיוטה של העמוד השני הופיעה אחרי כארבע דקות והטורים התערבבו.",
+      "look": "התחילו בעמוד הראשון. בדקו אם הטקסט עובר מהטור הימני לשמאלי במקום הנכון.",
+      "time": "כ־10 דקות לקריאת עמוד ולתיקון, ועוד זמן להמתנה לטיוטה."
     },
     "en": {
-      "title": "Ha-Mevaser, first year",
-      "author": "Edited by Joseph Kohen-Tzedek",
-      "feature": "A periodical from Lviv, with full-width print above two close columns.",
-      "look": "Read the end of the right column and the start of the left. Check where the draft and Word move between them.",
-      "time": "About 20 minutes for two pages."
-    }
+      "title": "Ha-Mevaser, first issue",
+      "author": "Published by Abraham Isaac Menkes",
+      "feature": "A periodical from Lviv with a wide masthead and two close columns. In one trial, the second-page draft took about four minutes and mixed the columns.",
+      "look": "Start with page one. Check where the text moves from the right column to the left.",
+      "time": "About 10 minutes to read and correct a page, plus time to wait for the draft."
+    },
+    "difficulty": "advanced"
   },
   {
     "file": "08-hapodeh-umatsil.pdf",
@@ -171,16 +176,17 @@
     "he": {
       "title": "הפודה ומציל",
       "author": "שלמה כהן, בתרגום אליעזר יצחק שפירא",
-      "feature": "סיפור בסריקה עם שוליים כהים, כתמים ושורות שמתקרבות לקצה התמונה.",
+      "feature": "סריקה דהויה עם כתמים וקצה מהדף הסמוך. בפתיחה מרדכי מנסה להציל אדם ששוקל לשים קץ לחייו.",
       "look": "הגדילו את הסריקה, ובדקו אם אותיות חלשות ליד השוליים נעלמו או שהטיוטה סימנה אותן לבדיקה.",
-      "time": "כ־20 דקות לשני עמודים."
+      "time": "כ־10 דקות לקריאת עמוד ולתיקון."
     },
     "en": {
       "title": "The Ransomer and Rescuer",
       "author": "Salomon Kohn, translated by Eliezer Yitzhak Shapira",
-      "feature": "A story in a scan with uneven dark edges, stains and lines close to the edge of the image.",
+      "feature": "A faded scan with stains and a sliver of the facing page. The opening portrays Mordecai trying to save someone who is considering suicide.",
       "look": "Zoom in and check whether faint letters near the margins are missing from the draft or marked for review.",
-      "time": "About 20 minutes for two pages."
-    }
+      "time": "About 10 minutes to read and correct one page."
+    },
+    "difficulty": "challenging"
   }
 ]

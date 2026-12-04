@@ -16,36 +16,37 @@ ASSETS = ROOT / "assets" / "proofreader"
 REPO = "HeOCR/heocr-proofreader"
 RELEASES = f"https://github.com/{REPO}/releases"
 SHEET = "tester-questions.pdf"
+DRAWINGS = ("windows-warning.svg", "mac-warning.svg")
 PHOTOS = (("open-a-book.webp", 1160, 405), ("correct-a-word.webp", 1160, 760))
 COPY = {
     "he": {
         "title": "HeOCR Proofreader",
-        "intro": "‏HeOCR Proofreader היא תוכנה להגהת ספרים סרוקים בעברית. פותחים קובץ PDF או תמונות, והתוכנה מכינה טיוטת טקסט על המחשב. משווים את הטיוטה לסריקה שלצדה, רואים איפה נמצאת כל מילה ומתקנים לפי הדפוס. אחרי ההגהה שומרים את הספר כקובץ Word.",
+        "intro": "‏HeOCR Proofreader עוזרת לכם להגיה ספרים סרוקים בעברית. פתחו קובץ PDF או תמונות כדי לקבל טיוטת טקסט. השוו אותה לסריקה ותקנו לפי הדפוס. בסוף תוכלו לשמור את הטקסט בקובץ Word.",
         "download": "הורדה והתקנה",
         "download_win": "הורדה ל־Windows",
         "download_mac": "הורדה ל־Mac",
-        "availability": "קובצי ההתקנה יהיו זמינים בעמוד הגרסה.",
-        "win": "פתחו את קובץ ההתקנה במחשב עם Windows ‏64 ביט (x64) ופעלו לפי ההוראות שיופיעו.",
-        "smartscreen": "אם מופיע החלון הכחול ‎Windows protected your PC‎, ודאו שהקובץ הורד מעמוד הגרסה ושה־SHA-256 שלו תואם לערך שלמטה. לחצו על ‎More info‎ ואז על ‎Run anyway‎.",
-        "mac": "אותו קובץ מתאים ל־Mac עם שבב Apple ול־Mac עם מעבד Intel. פתחו את קובץ ה־DMG וגררו את HeOCR Proofreader לתיקייה Applications. בפתיחה הראשונה ייתכן ש־macOS יבקש אישור לפתוח תוכנה שהורדתם מהאינטרנט. לחצו על „פתח”.",
+        "availability": "כפתורי ההורדה יופיעו כשההתקנה תהיה זמינה. אם חסר כפתור למחשב שלכם, פנו לשי.",
         "release": "עמוד הגרסה ב־GitHub",
         "checksum": "בדיקת SHA-256",
-        "steps": "צעדים ראשונים",
+        "steps": "הגהה של עמוד אחד",
         "actions": (
-            "הורידו אחד מהקבצים לניסיון, ופתחו את HeOCR Proofreader.",
-            "לחצו על „פתיחת ספר” ובחרו את קובץ ה־PDF שהורדתם.",
-            "כשהטיוטה מופיעה, לחצו על מילה והשוו אותה לסריקה.",
-            "תקנו לפי מה שמודפס, גם אם האיות ישן, ובסיום לחצו על „קראתי את העמוד”.",
-            "שמרו ל־Word ובדקו שגם שם סדר הטקסט והפסקאות נכון.",
+            "פתחו את HeOCR Proofreader. לחצו על „פתיחת ספר” ובחרו את קובץ הניסיון מתוך „הורדות”.",
+            "אם מופיע חלון „פרטי הספר”, אפשר להשאיר את הבחירות כפי שהן. לחצו על „המשך לעמוד”.",
+            "כשהטיוטה מופיעה, לחצו על מילה והשוו לסריקה שלצדה. בדקו גם מילים ושורות שאין להן סימון.",
+            "תקנו לפי מה שמודפס. לחצו על „שמירה” אחרי תיקון, ועל „קראתי את העמוד” אחרי שבדקתם את העמוד.",
+            "פתחו את תפריט שלוש הנקודות (…). בחרו „שמירה כ־Word” ואז „בחירת קובץ לשמירה”. שמרו ב„מסמכים” בשם שתזהו.",
         ),
-        "captions": ("פתיחת ספר חדש מהספרייה.", "מילה מסומנת בטיוטה ובסריקה בזמן ההגהה."),
+        "captions": (
+            "פתיחת ספר חדש מהספרייה.",
+            "מילה מסומנת בטיוטה ובסריקה בזמן ההגהה.",
+        ),
         "samples": "הקבצים לניסיון",
-        "pick": "הסריקות כאן הן של יצירות בנחלת הכלל. בחרו קובץ שונה מזה שבחרו שאר המשתתפים. אפשר להתחיל בעמוד אחד ולציין עד איפה הגעתם.",
+        "pick": "מספיק עמוד אחד. אם שי הציע לכם קובץ, התחילו בו. אחרת, נסו את העמוד הראשון של „בימים ההם”.",
         "pdf": "הורדת קובץ PDF",
         "pages": "עמודים",
         "source": "סריקת המקור",
         "limits": "מגבלות שכדאי להכיר",
-        "limits_text": "ניקוד יכול להישמט או להופיע במקום שגוי. בשירה עם הערות, בדקו שההערות שייכות לשורות הנכונות וששורות השיר נשמרו כיחידות נפרדות. מספר של בית בשיר עלול להיקרא כסימן הערה. כששני טורים קרובים, הטיוטה עלולה לערבב ביניהם. עברו על הטיוטה מול הסריקה לפני השמירה ל־Word.",
+        "limits_text": "אפשר למצוא שורה חסרה גם בלי סימון. לפעמים ניקוד נשמט או זז, שורות שיר או דיבור מתחברות, והערת שוליים מתחלקת או עוברת למקום אחר. בטורים צפופים בדקו את סדר הקריאה. השוו לסריקה גם אחרי השמירה ל־Word.",
         "privacy": "תרומת עמודים",
         "donation": (
             "‏HeOCR Proofreader שולחת עמוד רק אם הסכמתם לתרום וסימנתם שהספר בנחלת הכלל.",
@@ -55,47 +56,83 @@ COPY = {
         ),
         "privacy_link": "HeOCR Proofreader: מה היא שולחת",
         "feedback": "שמונה שאלות אחרי הניסיון",
-        "reply": "שלחו לשי את התשובות בהודעה, גם אם ניסיתם רק עמוד אחד.",
+        "reply": "השיבו להודעה שבה שי שלח לכם את הקישור הזה. אפשר להשיב גם אם עצרתם בהתקנה או קראתם רק עמוד אחד.",
         "sheet": "הורדת דף השאלות (PDF)",
         "questions": (
-            "באיזה מחשב ובאיזה קובץ השתמשתם?",
-            "איפה עצרתם, ומה גרם לכם לעצור שם?",
+            "באיזה מחשב ניסיתם, ובאיזה קובץ פתחתם? אם נעצרתם בהתקנה, מה היה כתוב?",
+            "איפה עצרתם? מה גרם לכם לעצור שם?",
             "מה חיפשתם ולא מצאתם?",
-            "האם הטיוטה שינתה מילה או סימן שהיו נכונים בדפוס? אפשר לתת דוגמה?",
-            "האם מצאתם מילה או שורה מהסריקה שחסרה בטיוטה?",
-            "איך נראה הקובץ ששמרתם ב־Word? מה היה בו שונה מהסריקה?",
-            "כמה זמן לקחה הגהה של עמוד אחד?",
-            "האם הייתם ממשיכים להשתמש בתוכנה לספר שלם? למה?",
+            "האם הטיוטה שינתה מילה או סימן שהיו נכונים בדפוס? אפשר דוגמה?",
+            "האם מצאתם בסריקה מילה או שורה שחסרה בטיוטה, גם בלי סימון?",
+            "פתחתם את הקובץ שנשמר ל־Word? מה השתנה בסדר, בשורות או בהערות? אם לא יכולתם לפתוח, ספרו למה.",
+            "כמה זמן חיכיתם לטיוטה? כמה זמן קראתם ותיקנתם את העמוד?",
+            "הייתם ממשיכים לספר שלם? למה?",
         ),
+        "nav": "הורדת התוכנה להגהה",
+        "win_steps": (
+            "לחצו על כפתור ההורדה ל־Windows.",
+            "פתחו את תיקיית „הורדות”. לחצו פעמיים על הקובץ שמסתיים ב־‎.msi.",
+            "בחלון ההתקנה לחצו על „הבא” ופעלו לפי ההוראות. בסיום פתחו את HeOCR Proofreader מתפריט „התחל”.",
+        ),
+        "win_system": "מתאים למחשבי Windows מסוג x64. אם אינכם יודעים מה סוג המחשב, פתחו הגדרות › מערכת › אודות. שלחו לשי את מה שכתוב ליד „סוג מערכת”.",
+        "win_warning": "Windows מציג חלון כחול",
+        "win_intro": "אם אתם רואים את ההודעה „Windows הגן על המחשב שלך”, בדקו שהורדתם את הקובץ מהכפתור בעמוד הזה וששם הקובץ תואם. אם אינכם בטוחים, שלחו לשי את ההודעה לפני שתמשיכו.",
+        "win_warning_steps": (
+            "לחצו על „מידע נוסף” (More info).",
+            "בדקו את שם הקובץ שמופיע. אם הוא תואם, לחצו על „הפעל בכל זאת” (Run anyway).",
+        ),
+        "win_stop": "אם הכפתור חסר, אם מופיעה אזהרה אחרת, או אם מבקשים סיסמת מנהל, עצרו ושלחו לשי את נוסח ההודעה.",
+        "mac_steps": (
+            "לחצו על כפתור ההורדה ל־Mac. הקובץ מתאים למחשבים עם שבב Apple וגם עם מעבד Intel. דרוש macOS 13 ומעלה.",
+            "פתחו את תיקיית „הורדות”. לחצו פעמיים על הקובץ שמסתיים ב־‎.dmg.",
+            "בחלון שנפתח גררו את HeOCR Proofreader לתיקייה „יישומים” (Applications). פתחו את התוכנה משם.",
+            "אם המחשב שואל רק אם לפתוח תוכנה שהורדתם מהאינטרנט, בדקו שזה שם התוכנה ולחצו על „פתח”.",
+        ),
+        "mac_warning": "ה־Mac כותב שלא ניתן לפתוח את התוכנה",
+        "mac_intro": "שימו לב לנוסח ההודעה. אם כתוב שלא ניתן לאמת את המפתח או לבדוק את התוכנה, שלחו לשי את ההודעה. המשיכו רק אחרי ששי אישר שהקובץ שהורדתם תקין.",
+        "mac_warning_steps": (
+            "סגרו את ההודעה. פתחו „הגדרות המערכת” › „פרטיות ואבטחה” (Privacy & Security).",
+            "גללו אל „אבטחה”. אם מופיע השם HeOCR Proofreader, לחצו על „פתח בכל זאת” (Open Anyway).",
+            "כשתופיע שוב ההודעה עם השם HeOCR Proofreader, לחצו על „פתח” (Open).",
+        ),
+        "mac_stop": "אם כתוב שהקובץ פגום או מזיק, אם הכפתור חסר, או אם אינכם בטוחים, עצרו ושלחו לשי את נוסח ההודעה.",
+        "technical": "פרטי התקנה ובדיקת הקובץ",
+        "expected_file": "שם הקובץ להורדה",
+        "setup": "אפשר לנסות בלי חשבון ובלי מפתח. אם מופיעה שאלת תרומה, אפשר לבחור „לא עכשיו” ולהמשיך.",
+        "export_note": "הודעה על עמודים שטרם הושלמו צפויה בניסיון קצר. פתחו את הקובץ ששמרתם ובדקו את אותו עמוד. אם אין לכם תוכנה שקוראת קובצי Word, כתבו זאת בתשובה לשאלה 6.",
+        "other_samples": "עוד קבצים לניסיון",
+        "starter": "מתאים להתחלה",
+        "challenging": "מאתגר",
+        "advanced": "למתקדמים",
     },
     "en": {
         "title": "HeOCR Proofreader",
-        "intro": "HeOCR Proofreader helps you proofread scanned Hebrew books. Open a PDF or a set of images and the app prepares a draft on your computer. Compare it with the scan alongside it, locate each word and correct the draft to match the print. When you finish proofreading, save the book as a Word file.",
+        "intro": "HeOCR Proofreader helps you proofread scanned Hebrew books. Open a PDF or images to get a draft. Compare the draft with the scan and correct it to match the print. Save the text as a Word file when you finish.",
         "download": "Download and install",
         "download_win": "Download for Windows",
         "download_mac": "Download for Mac",
-        "availability": "The installers will be available on the release page.",
-        "win": "Open the installer on a 64-bit Windows (x64) computer and follow the instructions on screen.",
-        "smartscreen": "If the blue Windows protected your PC window opens, verify that you downloaded the file from the release page and that its SHA-256 matches the value below. Click More info, then Run anyway.",
-        "mac": "The same file works on Mac computers with Apple silicon and Intel processors. Open the DMG and drag HeOCR Proofreader into Applications. When you first start it, macOS may ask whether to open an app downloaded from the Internet. Click Open.",
+        "availability": "Download buttons will appear when the installers are ready. If there’s no button for your computer, contact Shay.",
         "release": "Release on GitHub",
         "checksum": "Check the SHA-256",
-        "steps": "First steps",
+        "steps": "Proofread one page",
         "actions": (
-            "Download a trial file below and open HeOCR Proofreader.",
-            "Click Open a book and choose the PDF you downloaded.",
-            "When the draft appears, click a word and compare it with the scan.",
-            "Correct the draft to match the print, including its spelling, and click I’ve read this page when you finish.",
-            "Save to Word and check that the reading order and paragraphs carry over.",
+            "Open HeOCR Proofreader. Click Open a book and choose the trial PDF from Downloads.",
+            "If Book details opens, you can keep the choices as they are. Click Continue to page.",
+            "When the draft appears, click a word and compare it with the scan. Check unmarked words and lines too.",
+            "Correct the draft to match the print. Click Save after a correction and I’ve read this page once you’ve checked the page.",
+            "Open the three-dot menu (…). Choose Save as Word, then Choose a file to save. Save it in Documents with a name you’ll recognize.",
         ),
-        "captions": ("Opening a new book from the library.", "A selected word in the draft and the scan."),
+        "captions": (
+            "Opening a new book from the library.",
+            "A selected word in the draft and the scan.",
+        ),
         "samples": "Trial files",
-        "pick": "The scans below are of works in the public domain. Choose a different file from the other participants. You can start with one page and say how far you got.",
+        "pick": "One page is enough. Start with the file Shay suggested, or try the first page of In Those Days.",
         "pdf": "Download PDF",
         "pages": "pages",
         "source": "Original scan",
         "limits": "Known limits",
-        "limits_text": "Vowel points (niqqud) can be missing or attached to the wrong letters. In verse with notes, check that the notes stay with the correct lines and the verse keeps its line breaks. A stanza number can be mistaken for a footnote mark. The draft may mix up columns that sit close together. Compare the draft with the scan before saving to Word.",
+        "limits_text": "A line can be missing without a mark. Vowel points can move or go missing, verse and dialogue lines can run together, and a footnote can split or move. Check the reading order in close columns. Compare the saved Word file with the scan, too.",
         "privacy": "Donating pages",
         "donation": (
             "HeOCR Proofreader sends a page only if you agreed to donate and marked the book as public domain.",
@@ -105,18 +142,54 @@ COPY = {
         ),
         "privacy_link": "HeOCR Proofreader: what it sends",
         "feedback": "Eight questions after the trial",
-        "reply": "Send your answers to Shay in a message, even if you only tried one page.",
+        "reply": "Reply to the message in which Shay sent this link, even if you stopped during installation or read just one page.",
         "sheet": "Download the questions (Hebrew PDF)",
         "questions": (
-            "Which computer and trial file did you use?",
-            "Where did you stop, and what made you stop there?",
+            "Which computer and trial file did you use? If installation stopped you, what did the message say?",
+            "Where did you stop? What made you stop there?",
             "What did you look for and have trouble finding?",
             "Did the draft change a word or mark that was correct in the print? Can you give an example?",
-            "Did you find a word or line in the scan that was missing from the draft?",
-            "How did the Word file look? What differed from the scan?",
-            "How long did you spend proofreading one page?",
-            "Would you keep using the app for a whole book? Why?",
+            "Did you spot a missing word or line, including one the draft did not mark?",
+            "Could you open the Word file? What changed in the order, lines or notes? If you couldn’t open it, say why.",
+            "How long did you wait for the draft? How long did you read and correct the page?",
+            "Would you continue with a whole book? Why?",
         ),
+        "nav": "Download the proofreader",
+        "win_steps": (
+            "Click Download for Windows.",
+            "Open Downloads. Double-click the file ending in .msi.",
+            "Click Next and follow the installer’s instructions. Then open HeOCR Proofreader from Start.",
+        ),
+        "win_system": "For x64 Windows PCs. If you’re unsure, open Settings › System › About. Send Shay what you see next to System type.",
+        "win_warning": "Windows shows a blue window",
+        "win_intro": "If the blue window says Windows protected your PC, check that you downloaded the file from this page and that its name matches. If you’re unsure, send Shay the message before continuing.",
+        "win_warning_steps": (
+            "Click More info.",
+            "Check the file name shown. If it matches, click Run anyway.",
+        ),
+        "win_stop": "If the button is missing, if you see a different warning, or if Windows asks for an administrator password, stop and send the message to Shay.",
+        "mac_steps": (
+            "Click Download for Mac. The same file works on Apple silicon and Intel. You need macOS 13 or later.",
+            "Open Downloads. Double-click the file ending in .dmg.",
+            "Drag HeOCR Proofreader into Applications. Open it from there.",
+            "If macOS only asks whether to open an app downloaded from the internet, check the app’s name and click Open.",
+        ),
+        "mac_warning": "Your Mac says the app can’t be opened",
+        "mac_intro": "Read the message. If macOS says it can’t verify the developer or check the app, send the message to Shay. Continue once Shay confirms your download.",
+        "mac_warning_steps": (
+            "Dismiss the alert. Open System Settings › Privacy & Security.",
+            "Scroll to Security. If HeOCR Proofreader is shown, click Open Anyway.",
+            "When the dialog names HeOCR Proofreader again, click Open.",
+        ),
+        "mac_stop": "If the message says the file is damaged or harmful, the button is missing, or you’re unsure, stop and send the message to Shay.",
+        "technical": "Installer details and checksum",
+        "expected_file": "Download file name",
+        "setup": "You can try the app without an account or a key. If asked about donating pages, you can choose Not now and continue.",
+        "export_note": "A warning about unfinished pages is expected in a short trial. Open the saved file and check the same page. If you have no app for opening Word files, say so in answer 6.",
+        "other_samples": "More trial files",
+        "starter": "Good for a first try",
+        "challenging": "Challenging",
+        "advanced": "For experienced readers",
     },
 }
 
@@ -129,46 +202,75 @@ def items(values: tuple[str, ...]) -> str:
     return "\n".join(f"<li>{e(value)}</li>" for value in values)
 
 
+def disclosure(title: str, body: str) -> str:
+    return f'<details class="fold"><summary>{e(title)}</summary>\n{body}\n</details>\n'
+
+
+def warning(t: dict, system: str, drawing: str, base: str, filename: str = "") -> str:
+    expected = f'<p>{e(t["expected_file"])} <bdi>{e(filename)}</bdi></p>' if filename else ""
+    return disclosure(
+        t[system + "_warning"],
+        f'<img class="install-drawing" src="{base}/{drawing}" alt="" width="168" height="64">'
+        f'<p>{e(t[system + "_intro"])}</p>{expected}'
+        f'<ol>{items(t[system + "_warning_steps"])}</ol><p>{e(t[system + "_stop"])}</p>',
+    )
+
+
 def downloads(lang: str, version: dict) -> str:
-    copy = COPY[lang]
+    t = COPY[lang]
+    base = f"{shell.prefix(lang)}assets/proofreader"
     blocks = []
-    for platform, title in (("windows", "Windows"), ("macos", "Mac")):
-        suffix = "win" if platform == "windows" else "mac"
+    if not all(version[system] for system in ("windows", "macos")):
+        blocks.append(f'<p class="note">{e(t["availability"])}</p>')
+    for system, title, platform, drawing in zip(("win", "mac"), ("Windows", "Mac"),
+                                                ("windows", "macos"), DRAWINGS, strict=True):
         asset = version[platform]
-        blocks.append(f'<article class="card"><h3 dir="ltr">{title}</h3><p>{e(copy[suffix])}</p>')
+        blocks.append(f'<div class="installer"><h3><bdi>{title}</bdi></h3>')
         if asset:
-            url = f'{RELEASES}/download/{version["tag"]}/{asset["name"]}'
+            download = f'{RELEASES}/download/{version["tag"]}/{asset["name"]}'
             size = round(asset["size"] / 1_000_000)
-            blocks.append(f'<a class="btn primary" href="{e(url)}">{e(copy["download_" + suffix])} '
-                          f'· <bdi>{size} MB</bdi></a>')
-            if platform == "windows" and not asset["signed"]:
-                blocks.append(f'<p>{e(copy["smartscreen"])}</p>')
-            blocks.append(f'<details><summary>{e(copy["checksum"])}</summary>'
-                          f'<p class="checksum"><code dir="ltr">{e(asset["sha256"])}</code></p></details>')
-        else:
-            blocks.append(f'<p class="note">{e(copy["availability"])}</p>')
-        blocks.append("</article>")
-    links = f'<p><a href="{RELEASES}/tag/{version["tag"]}">{e(copy["release"])}</a></p>' if all(
-        version[platform] for platform in ("windows", "macos")
-    ) else ""
-    return '<div class="download-row">\n' + "\n".join(blocks) + "\n</div>\n" + links
+            blocks.append(f'<a class="btn primary" href="{e(download)}">{e(t["download_" + system])}'
+                          f' <bdi>· {size} MB</bdi></a>')
+        blocks.append(f'<ol>{items(t[system + "_steps"])}</ol>')
+        blocks.append(warning(t, system, drawing, base, asset["name"] if asset and system == "win" else ""))
+        technical = f'<p>{e(t["win_system"])}</p>' if system == "win" else ""
+        if asset:
+            name = e(asset["name"])
+            if system == "win":
+                command = f'Get-FileHash "$env:USERPROFILE\\Downloads\\{asset["name"]}"'
+            else:
+                command = f'shasum -a 256 "$HOME/Downloads/{asset["name"]}"'
+            technical += (f'<p>{e(t["checksum"])} <bdi>{name}</bdi></p>'
+                          f'<pre><code>{e(command)}</code></pre>'
+                          f'<p class="checksum"><code dir="ltr">{e(asset["sha256"])}</code></p>'
+                          f'<p><a href="{RELEASES}/tag/{version["tag"]}">{e(t["release"])}</a></p>')
+        if technical:
+            blocks.append(disclosure(t["technical"], technical))
+        blocks.append("</div>")
+    return "\n".join(blocks)
+
+
+def sample_card(lang: str, row: dict) -> str:
+    t = COPY[lang]
+    base = f"{shell.prefix(lang)}assets/proofreader"
+    local = row[lang]
+    label = e(f'{t["pdf"]} · {local["title"]}')
+    difficulty = row.get("difficulty")
+    level = f'<p class="sample-level">{e(t[difficulty])}</p>' if difficulty else ""
+    return (
+        f'<article class="card">{level}<h3>{e(local["title"])}</h3>'
+        f'<p class="meta">{e(local["author"])} · {row["year"]} · {row["pages"]} {t["pages"]}</p>'
+        f'<p>{e(local["feature"])}</p><p>{e(local["look"])}</p>'
+        f'<p class="meta">{e(local["time"])}</p><div class="row">'
+        f'<a class="btn" href="{base}/samples/{e(row["file"])}" aria-label="{label}" download>{t["pdf"]}</a>'
+        f'<a href="{e(row["source"])}">{t["source"]} ({e(row["archive"])})</a></div></article>'
+    )
 
 
 def sample_cards(lang: str, samples: list[dict]) -> str:
-    copy, base = COPY[lang], f"{shell.prefix(lang)}assets/proofreader"
-    cards = []
-    for row in samples:
-        local = row[lang]
-        label = e(f'{copy["pdf"]} · {local["title"]}')
-        cards.append(
-            f'<article class="card"><h3>{e(local["title"])}</h3>'
-            f'<p class="meta">{e(local["author"])} · {row["year"]} · {row["pages"]} {copy["pages"]}</p>'
-            f'<p>{e(local["feature"])}</p><p>{e(local["look"])}</p>'
-            f'<p class="meta">{e(local["time"])}</p><div class="row">'
-            f'<a href="{base}/samples/{e(row["file"])}" aria-label="{label}" download>{copy["pdf"]}</a>'
-            f'<a href="{e(row["source"])}">{copy["source"]} ({e(row["archive"])})</a></div></article>'
-        )
-    return '<div class="grid">\n' + "\n".join(cards) + "\n</div>"
+    starter = next(row for row in samples if row.get("difficulty") == "starter")
+    more = "".join(sample_card(lang, row) for row in samples if row is not starter)
+    return sample_card(lang, starter) + disclosure(COPY[lang]["other_samples"], f'<div class="grid">{more}</div>')
 
 
 def section(copy: dict, key: str, body: str) -> str:
@@ -186,18 +288,21 @@ def page(lang: str, version: dict, samples: list[dict]) -> str:
         for (name, width, height), caption in zip(PHOTOS, t["captions"], strict=True) if (ASSETS / name).is_file()
     )
     donations = "\n".join(f"<p>{e(p)}</p>" for p in t["donation"])
-    privacy = f'<p><a href="privacy.html#proofreader">{e(t["privacy_link"])}</a></p>'
+    policy_file = ROOT / ("en" if lang == "en" else "") / "privacy.html"
+    privacy = (f'<p><a href="privacy.html#proofreader">{e(t["privacy_link"])}</a></p>'
+               if 'id="proofreader"' in policy_file.read_text(encoding="utf-8") else "")
     sheet = f'<p><a class="btn" href="{base}/{SHEET}" download>{e(t["sheet"])}</a></p>' if (ASSETS / SHEET).is_file() else ""
     return (
-        head + shell.header(lang, "proofreader", nav_items=("download", "rights"))
+        head + shell.header(lang, "proofreader", nav_items=(), section_link=("#download", t["nav"]))
         + shell.page_head(f'<bdi>{e(title)}</bdi>', f'<p class="lede">{e(t["intro"])}</p>')
         + '<main class="wrap doc proofreader" id="main">\n'
         + section(t, "download", downloads(lang, version))
-        + section(t, "steps", f'<ol>\n{items(t["actions"])}\n</ol>\n<div class="figures">{pictures}</div>')
         + section(t, "samples", f'<p>{e(t["pick"])}</p>\n' + sample_cards(lang, samples))
-        + section(t, "limits", f'<p>{e(t["limits_text"])}</p>')
-        + section(t, "privacy", donations + privacy)
+        + section(t, "steps", f'<p>{e(t["setup"])}</p><ol>\n{items(t["actions"])}\n</ol>'
+                  f'<p>{e(t["export_note"])}</p><div class="figures">{pictures}</div>')
         + section(t, "feedback", f'<p>{e(t["reply"])}</p><ol>\n{items(t["questions"])}\n</ol>{sheet}')
+        + disclosure(t["limits"], f'<p>{e(t["limits_text"])}</p>')
+        + disclosure(t["privacy"], donations + privacy)
         + "</main>\n" + shell.footer([], lang) + shell.tail(lang)
     )
 
@@ -236,7 +341,7 @@ def check_release(version: dict, samples: list[dict]) -> None:
             raise SystemExit(f'Unsupported trial excerpt: {row["file"]}')
         if not (ASSETS / "samples" / row["file"]).is_file():
             raise SystemExit(f'Missing trial excerpt: {row["file"]}')
-    for name in (*(photo[0] for photo in PHOTOS), SHEET):
+    for name in (*(photo[0] for photo in PHOTOS), *DRAWINGS, SHEET):
         if not (ASSETS / name).is_file():
             raise SystemExit(f"Missing page asset: {name}")
     for folder in (ROOT, ROOT / "en"):
