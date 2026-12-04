@@ -144,6 +144,8 @@ of the privacy page.
   the Hebrew and English cards. Each excerpt must have cleared the book and
   intake ID checks before download. The source PDF page list is in
   reading order and works directly with `qpdf --empty --pages SOURCE LIST -- EXCERPT`.
+  On page 2 of `08-hapodeh-umatsil.pdf`, move the left CropBox edge inward
+  by 11 PDF points to remove the facing page's print.
   Keep the exclusions in private custody.
 - Generate the one-page Hebrew questions PDF from the same copy as the site.
   Run `python3 scripts/build_proofreader.py --sheet-html > /tmp/proofreader-sheet.html`
