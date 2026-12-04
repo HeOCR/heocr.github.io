@@ -16,6 +16,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shell  # noqa: E402
 
+from build_download import DESKTOP_READY, DESKTOP_VERSION  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/HeOCR/heocr-desktop"
 RELEASES = f"{REPO}/releases"
@@ -30,8 +32,9 @@ T = {
         "lede": "For the HeOCR desktop app for macOS and Windows.",
         "sections": [
             ("Status", [
-                f"Version 0.4.1 is available from the <a href=\"{RELEASES}\">releases page</a>. The macOS app is signed "
-                "and notarized; the Windows installer is not yet code-signed.",
+                f'Version {DESKTOP_VERSION} is available from the <a href="{RELEASES}">releases page</a>. '
+                'The macOS app is signed and notarized; the Windows installer is not yet code-signed.'
+                if DESKTOP_READY else f'Available installers and their release notes are on the <a href="{RELEASES}">releases page</a>.',
             ]),
             ("What is signed", [
                 "Only installers built by GitHub Actions from the public source are signed, and each signing is approved by hand.",
@@ -56,8 +59,9 @@ T = {
         "lede": "לאפליקציית HeOCR למחשב, ל־macOS ול־Windows.",
         "sections": [
             ("מצב", [
-                f"גרסה 0.4.1 זמינה ב<a href=\"{RELEASES}\">עמוד הגרסאות</a>. האפליקציה ל־macOS חתומה ומאושרת "
-                "(notarized), והמתקין ל־Windows עוד לא חתום בחתימת קוד.",
+                f'גרסה {DESKTOP_VERSION} זמינה ב<a href="{RELEASES}">עמוד הגרסאות</a>. '
+                'האפליקציה ל־macOS חתומה ומאושרת (notarized), והמתקין ל־Windows עוד לא חתום בחתימת קוד.'
+                if DESKTOP_READY else f'המתקינים הזמינים והערות הגרסה נמצאים ב<a href="{RELEASES}">עמוד הגרסאות</a>.',
             ]),
             ("מה נחתם", [
                 "נחתמים רק מתקינים שנבנו ב־GitHub Actions מקוד המקור הפומבי, וכל חתימה מאושרת ידנית.",
