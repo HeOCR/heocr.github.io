@@ -75,7 +75,7 @@ COPY = {
         "nav": "הורדת התוכנה להגהה",
         "win_steps": (
             "לחצו על כפתור ההורדה ל־Windows.",
-            "פתחו את תיקיית „הורדות”. לחצו פעמיים על הקובץ שמסתיים ב־‎.msi. אם מופיע חלון כחול, פתחו את ההסבר שמתחת לרשימה.",
+            "פתחו את תיקיית „הורדות”. לחצו פעמיים על קובץ ההתקנה שזה עתה הורדתם. אם מופיע חלון כחול, פתחו את ההסבר שמתחת לרשימה.",
             "בחלון ההתקנה לחצו על „הבא” ופעלו לפי ההוראות. בסיום פתחו את HeOCR Proofreader מתפריט „התחל”.",
         ),
         "win_system": "מתאים למחשבי Windows מסוג x64. אם אינכם יודעים מה סוג המחשב, פתחו הגדרות › מערכת › אודות. שלחו לשי את מה שכתוב ליד „סוג מערכת”.",
@@ -88,7 +88,7 @@ COPY = {
         "win_stop": "אם הכפתור חסר, אם מופיעה אזהרה אחרת, או אם מבקשים סיסמת מנהל, עצרו ושלחו לשי את נוסח ההודעה.",
         "mac_steps": (
             "לחצו על כפתור ההורדה ל־Mac. הקובץ מתאים למחשבים עם שבב Apple וגם עם מעבד Intel. דרוש macOS 13 ומעלה.",
-            "פתחו את תיקיית „הורדות”. לחצו פעמיים על הקובץ שמסתיים ב־‎.dmg.",
+            "פתחו את תיקיית „הורדות”. לחצו פעמיים על קובץ ההתקנה שזה עתה הורדתם.",
             "בחלון שנפתח גררו את HeOCR Proofreader לתיקייה „יישומים” (Applications). פתחו את התוכנה משם.",
             "אם המחשב שואל רק אם לפתוח תוכנה שהורדתם מהאינטרנט, בדקו שזה שם התוכנה ולחצו על „פתח”. אם הוא כותב שלא ניתן לפתוח, פתחו את ההסבר שמתחת לרשימה.",
         ),
@@ -163,7 +163,7 @@ COPY = {
         "nav": "Download the proofreader",
         "win_steps": (
             "Click Download for Windows.",
-            "Open Downloads. Double-click the file ending in .msi. If a blue window appears, open the help below these steps.",
+            "Open Downloads. Double-click the installer you just downloaded. If a blue window appears, open the help below these steps.",
             "Click Next and follow the installer’s instructions. Then open HeOCR Proofreader from Start.",
         ),
         "win_system": "For x64 Windows PCs. If you’re unsure, open Settings › System › About. Send Shay what you see next to System type.",
@@ -176,7 +176,7 @@ COPY = {
         "win_stop": "If the button is missing, if you see a different warning, or if Windows asks for an administrator password, stop and send the message to Shay.",
         "mac_steps": (
             "Click Download for Mac. The same file works on Apple silicon and Intel. You need macOS 13 or later.",
-            "Open Downloads. Double-click the file ending in .dmg.",
+            "Open Downloads. Double-click the installer you just downloaded.",
             "Drag HeOCR Proofreader into Applications. Open it from there.",
             "If macOS only asks whether to open an app downloaded from the internet, check the app’s name and click Open. If it says the app can’t be opened, open the help below these steps.",
         ),
