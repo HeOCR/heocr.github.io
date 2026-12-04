@@ -56,9 +56,9 @@ DESKTOP_VERSION = "0.4.2"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     None),
+     "a168f2ca8e9fcd477fc1859d63f93c574a8c5625c4d9cc112f8f0f767025b686"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     None),
+     "2b5d5a22dd1499512f9a712229ffe7d6e0f6a960f5698a3b8722a65026b6dcaf"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
