@@ -44,22 +44,23 @@ QUICK_START = (
     f"  {MODEL_HUB}/resolve/{QUICK_START_VERSION}/phist_v2.traineddata\n"
     "tesseract page.png out -l phist_v2 --tessdata-dir ./tessdata --psm 3"
 )
-# The heocr package from PyPI (0.4.1). The default modern-print recognizer and the photo reader are in the wheel.
-# `--download-model auto` fetches the four measured models once (sha256 checked); `--ocr-model auto` is opt-in and experimental.
-PACKAGE_VERSION = "0.4.1"
+# The engine wheel includes the modern recognizer, photo detector and modern scan line reader.
+# Named print downloads add the shared print line reader. Automatic routing is opt-in.
+PACKAGE_VERSION = "0.4.2"
 PACKAGE_REPO = "https://github.com/HeOCR/heocr"
 PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
-# The desktop release (HeOCR/heocr-desktop v0.4.1): the files and their SHA-256 as attached to the release.
-DESKTOP_VERSION = "0.4.1"
+# Keep both digests empty while staging. Fill them from the verified public desktop release.
+DESKTOP_VERSION = "0.4.2"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "520fb3cbdd20ddf4471ae065a50104868c85cd611e3014cc24e04a9d1056a809"),
+     None),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "0b58cc308bf757e14cd674c4191607a83a7f3275b8cdd3082cfcfa55f7f5afd3"),
+     None),
 )
+DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
 T = {
     "en": {
@@ -78,8 +79,8 @@ T = {
         "variants": "MEASURED or FULL?",
         "variants_text": "MEASURED is the version our published held-out numbers belong to. FULL was also trained on our public test-set pages, so it has no independent score. It may be slightly stronger on similar material; this is not measured.",
         "package_text": "The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.",
-        "package_install": "Install it from PyPI. The default modern-print model and the photo reader are in the package, so nothing more is downloaded and it reads offline.",
-        "package_models": "For other print, run heocr --download-model auto once: it fetches HeOCR’s four measured models and checks each against its pinned SHA-256. Then choose the model: --ocr-model old-print, modern-literature or pointed. --ocr-model auto chooses for each document; it is experimental.",
+        "package_install": "The 0.4.2 wheel is about 24 MB. It includes the modern-print model, the photo detector and the new line reader for ordinary scans. Use --no-ocr-line-reader to turn the line reader off.",
+        "package_models": "For old, literary or pointed print, run heocr --download-model old-print, modern-literature or pointed. It fetches the selected model and a shared 31 MB line reader. Then use the same name with --ocr-model. Automatic routing is experimental.",
         "package_repo": "HeOCR/heocr on GitHub",
         "quick_start": "Quick start",
         "advanced": "Advanced: use the traineddata directly",
@@ -103,7 +104,9 @@ T = {
         "desktop_mac": "For macOS 13 or later, on Apple silicon and Intel. Signed and notarized by Apple.",
         "desktop_win": "For 64-bit Windows. This installer is not yet code-signed: when SmartScreen warns you, check the file against the SHA-256 below, then click More info and Run anyway.",
         "desktop_get": "Download {file}",
-        "desktop_about": "The app reads on your computer and sends nothing anywhere. Version 0.4.1 reads difficult phone photos and scanned forms better, with their tick boxes, and fixes faults of 0.4.0 with formulas and with the signs < and >. It starts on the modern-documents model; automatic model choice is experimental.",
+        "desktop_about": "Version 0.4.2 uses a new line reader for ordinary scans and improves order on pages with columns, tables and form fields. The app includes line readers for old, literary and pointed print and reads offline.",
+        "desktop_staging": "Desktop 0.4.2 installers are being prepared. Previous installers are on GitHub.",
+        "package_notes": "What’s new in 0.4.2",
         "notes": "Release notes",
         "releases": "Releases on GitHub",
         "code_signing": "Code signing policy",
@@ -125,8 +128,8 @@ T = {
         "variants": "MEASURED או FULL?",
         "variants_text": "MEASURED היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. FULL אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי. ייתכן שהיא מעט חזקה יותר על חומר דומה, אבל זה לא נמדד.",
         "package_text": "חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.",
-        "package_install": "התקינו אותה מ־PyPI. מודל ברירת המחדל לדפוס מודרני וקורא הצילומים כבר נמצאים בחבילה, ולכן אין עוד מה להוריד והיא קוראת בלי אינטרנט.",
-        "package_models": "לדפוס מסוג אחר הריצו פעם אחת ‎heocr --download-model auto‎. הפקודה מורידה את ארבעת המודלים המדודים של HeOCR ובודקת כל אחד מול ה־SHA-256 הקבוע שלו. אחר כך בחרו מודל: ‎--ocr-model old-print, ‏modern-literature או pointed. ‏‎--ocr-model auto בוחר מודל לכל מסמך, והוא ניסיוני.",
+        "package_install": "קובץ ה־wheel של גרסה 0.4.2 הוא כ־24 MB. הוא כולל את מודל הדפוס המודרני, את גלאי הטקסט לצילומים ואת קורא השורות החדש לסריקות רגילות. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader.",
+        "package_models": "לדפוס ישן, לספרות או לדפוס מנוקד, הריצו heocr --download-model עם old-print, modern-literature או pointed. הפקודה מורידה את המודל ואת קורא השורות המשותף, כ־31 MB. לאחר מכן בחרו באותו שם עם --ocr-model. בחירה אוטומטית עדיין ניסיונית.",
         "package_repo": "HeOCR/heocr ב־GitHub",
         "quick_start": "התחלה מהירה",
         "advanced": "מתקדם: שימוש ישיר בקובצי traineddata",
@@ -150,7 +153,9 @@ T = {
         "desktop_mac": "ל־macOS 13 ומעלה, במחשבי Apple silicon ו־Intel. חתומה ומאושרת (notarized) על ידי Apple.",
         "desktop_win": "ל־Windows ‏64 ביט. המתקין עוד לא חתום בחתימת קוד: כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמטה, ואז לחצו על More info ועל Run anyway.",
         "desktop_get": "הורדת {file}",
-        "desktop_about": "האפליקציה קוראת במחשב שלכם ולא שולחת דבר לשום מקום. גרסה 0.4.1 קוראת טוב יותר צילומים קשים וטפסים סרוקים, כולל תיבות הסימון, ומתקנת תקלות של 0.4.0 בנוסחאות ובסימנים < ו־>. היא מתחילה עם המודל למסמכים מודרניים; בחירת מודל אוטומטית היא ניסיונית.",
+        "desktop_about": "גרסה 0.4.2 מוסיפה קורא שורות לסריקות רגילות ומשפרת את סדר הקריאה בעמודים עם טורים, טבלאות ושדות בטפסים. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
+        "desktop_staging": "המתקינים של גרסת 0.4.2 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
+        "package_notes": "מה חדש בגרסה 0.4.2",
         "notes": "הערות הגרסה",
         "releases": "גרסאות ב־GitHub",
         "code_signing": "מדיניות חתימת קוד",
@@ -181,10 +186,14 @@ def page(lang: str) -> str:
         f'<div class="row"><a href="{DESKTOP_REPO}/releases/download/v{DESKTOP_VERSION}/{name}">'
         f'{text["desktop_get"].replace("{file}", f"<bdi dir=\"ltr\">{name}</bdi>")}</a></div>'
         f'<p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">{digest}</code></p></div>\n'
-        for platform, note, name, digest in DESKTOP_DOWNLOADS
+        for platform, note, name, digest in DESKTOP_DOWNLOADS if DESKTOP_READY
     ) + (
         f'<div class="card"><h3>Android</h3><p>{text["coming"]}</p>'
         f'<div class="row"><a href="{DESKTOP_REPO}/releases">{text["releases"]}</a></div></div>\n'
+    )
+    desktop_status = (
+        f'<p>{text["desktop_about"]} <a href="{DESKTOP_REPO}/releases/tag/v{DESKTOP_VERSION}">{text["notes"]}</a></p>\n'
+        if DESKTOP_READY else f'<p>{text["desktop_staging"]} <a href="{DESKTOP_REPO}/releases">{text["releases"]}</a></p>\n'
     )
     return (
         shell.head(lang, text["title"], text["about"], "download")
@@ -192,13 +201,13 @@ def page(lang: str) -> str:
         + '<main id="main" class="wrap doc">\n'
         + shell.page_head(text["title"], f'<p class="lede">{text["about"]}</p>')
         + f'<section id="apps">\n<h2>{text["apps"]}</h2>\n<div class="grid">\n{cards}</div>\n'
-          f'<p>{text["desktop_about"]} <a href="{DESKTOP_REPO}/releases/tag/v{DESKTOP_VERSION}">{text["notes"]}</a></p>\n'
-          f'<p><a href="code-signing.html">{text["code_signing"]}</a> · <a href="privacy.html">{text["privacy"]}</a></p>\n</section>\n'
+        + desktop_status
+        + f'<p><a href="code-signing.html">{text["code_signing"]}</a> · <a href="privacy.html">{text["privacy"]}</a></p>\n</section>\n'
         + f'<section id="choose">\n<h2>{text["compass"]}</h2>\n<ul class="compass">\n{compass}</ul>\n</section>\n'
         + f'<section id="quick-start">\n<h2>{text["quick_start"]}</h2>\n<p>{text["package_text"]}</p>\n'
           f'<p>{text["package_install"]}</p>\n<pre class="quick-start"><code>{escape(PACKAGE_INSTALL)}</code></pre>\n'
           f'<p>{text["package_models"]}</p>\n'
-          f'<p><a href="{PACKAGE_PYPI}">PyPI</a> · <a href="{PACKAGE_REPO}">{text["package_repo"]}</a></p>\n</section>\n'
+          f'<p><a href="{PACKAGE_PYPI}">PyPI</a> · <a href="{PACKAGE_REPO}/releases/tag/v{PACKAGE_VERSION}">{text["package_notes"]}</a> · <a href="{PACKAGE_REPO}">{text["package_repo"]}</a></p>\n</section>\n'
         + f'<section id="models">\n<h2>{text["models"]}</h2>\n<div class="grid">\n{"".join(model_cards)}</div>\n'
           f'<h3 id="variants">{text["variants"]}</h3>\n<p>{text["variants_text"]}</p>\n</section>\n'
         + f'<section id="tesseract">\n<h2>{text["advanced"]}</h2>\n'
