@@ -40,9 +40,10 @@ STR = {
         "reading": "Open the small ⓘ beside a row name to see what is in the system, and beside a figure to see what stands behind it: evaluations and interval where we have them.",
         "families": "Each set shows our row and the best of each other family; the button under a table shows everything measured on the set. Rows are in the order of the result.",
         "system": "System",
-        "parts": "What is in this system", "cell_more": "Evaluations and interval",
+        "parts": "What is in this system", "cell_more": "Evaluations and interval", "cell_more_other": "Interval",
         "evaluations": "Evaluations on this set", "interval": "Interval", "interval_plain": "Plain interval",
         "interval_adjusted": "Adjusted interval (for up to {of} evaluations)",
+        "interval_adjusted_other": "Adjusted interval",
         "part": {"detector": "Finding the text", "updown": "Which way up", "recognizer": "Reading model", "order": "Order of the text", "tables": "Tables"},
         "modes": "A dedicated mode, chosen by document type and fixed before testing", "example": "layout example",
         "recognizers": "Reading models alone (for researchers)", "recognizers_note": "The reading model of each system on its own, without the rest of the system.",
@@ -57,9 +58,10 @@ STR = {
         "reading": "ליד שם השורה אפשר לפתוח את ⓘ הקטן כדי לראות מה במערכת, וליד נתון כדי לראות על מה הוא מבוסס: מספר ההערכות והמרווח, היכן שיש.",
         "families": "בכל קבוצה מוצגים השורה שלנו והטוב ביותר מכל משפחה אחרת; הכפתור שמתחת לטבלה מציג את כל מה שנמדד על הקבוצה. השורות מסודרות לפי התוצאה.",
         "system": "מערכת",
-        "parts": "מה במערכת", "cell_more": "הערכות ומרווח",
+        "parts": "מה במערכת", "cell_more": "הערכות ומרווח", "cell_more_other": "מרווח",
         "evaluations": "הערכות על הקבוצה", "interval": "מרווח", "interval_plain": "מרווח רגיל",
         "interval_adjusted": "מרווח מותאם (עד {of} הערכות)",
+        "interval_adjusted_other": "מרווח מותאם",
         "part": {"detector": "איתור הטקסט", "updown": "איזה צד למעלה", "recognizer": "מודל הקריאה", "order": "סדר הטקסט", "tables": "טבלאות"},
         "modes": "מצב ייעודי, נבחר לפי סוג המסמך ונקבע לפני הבדיקה", "example": "דוגמת פריסה",
         "recognizers": "מודלי הקריאה לבדם (לחוקרים)", "recognizers_note": "מודל הקריאה של כל מערכת לבדו, בלי יתר המערכת.",
@@ -111,16 +113,19 @@ def figure(cell: dict | None) -> str:
     return PLACEHOLDER if value is None else f"{value:.1f}%"
 
 
-def detail(t: dict, cell: dict | None) -> str:
+def detail(t: dict, cell: dict | None, ours: bool = False) -> str:
+    """Behind a figure's icon. How many times a set has been evaluated is a fact about our own development: it is written on our
+    rows only, and beside another system's figure only its intervals stand."""
     cell = cell or {}
     n, interval = cell.get("evaluations"), cell.get("interval")
     interval_text = PLACEHOLDER if not interval else f"{interval[0]:.1f}–{interval[1]:.1f}%"
     adjusted = cell.get("adjusted_interval")
     extra = ""
     if adjusted:                                  # shown only where the scorer's file has one; the plain one is then named as plain
-        label = t["interval_adjusted"].format(of=cell.get("adjusted_of", "–"))
+        label = t["interval_adjusted"].format(of=cell.get("adjusted_of", "–")) if ours else t["interval_adjusted_other"]
         extra = f'<br>{e(label)}: {adjusted[0]:.1f}–{adjusted[1]:.1f}%'
-    return (f'<small class="benchmark-fraction">{e(t["evaluations"])}: {PLACEHOLDER if n is None else n}<br>'
+    count = f'{e(t["evaluations"])}: {PLACEHOLDER if n is None else n}<br>' if ours else ""
+    return (f'<small class="benchmark-fraction">{count}'
             f'{e(t["interval_plain"] if adjusted else t["interval"])}: {interval_text}{extra}</small>')
 
 

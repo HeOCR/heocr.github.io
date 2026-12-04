@@ -1056,19 +1056,19 @@
     },
     "p-hist-open|heocr-0.4.2|all": {
       "value": 12.81824023398551,
-      "evaluations": 2,
+      "evaluations": 5,
       "interval": [
         7.712734216493615,
         17.397074603264244
       ],
       "adjusted_interval": [
-        7.147940785727842,
-        17.73107635566535
+        6.633072246261708,
+        18.943694384780606
       ],
-      "adjusted_of": 2,
+      "adjusted_of": 5,
       "source": {
-        "path": "heldout-042/phist.json",
-        "sha256": "ddd350dc1f3ac604f933ca7762ff9ce9909853ae67c4e2296637cc33ec36d1cd",
+        "path": "heldout-042-n5/phist.json",
+        "sha256": "b7fb716c3c39b8935de85b2970078c27fdb6e27df0383d1198435d895910e762",
         "pointers": {
           "value": "/lanes/heocr-0.4.2/all_eligible/cer",
           "scale": 100,
@@ -1087,19 +1087,19 @@
     },
     "p-hist-open|heocr-0.4.2|filtered": {
       "value": 12.629263425253992,
-      "evaluations": 2,
+      "evaluations": 5,
       "interval": [
         7.7362380209494095,
         17.079638544041888
       ],
       "adjusted_interval": [
-        7.242598662984282,
-        17.510162405841214
+        6.713741313606815,
+        18.508501629386597
       ],
-      "adjusted_of": 2,
+      "adjusted_of": 5,
       "source": {
-        "path": "heldout-042/phist.json",
-        "sha256": "ddd350dc1f3ac604f933ca7762ff9ce9909853ae67c4e2296637cc33ec36d1cd",
+        "path": "heldout-042-n5/phist.json",
+        "sha256": "b7fb716c3c39b8935de85b2970078c27fdb6e27df0383d1198435d895910e762",
         "pointers": {
           "value": "/lanes/heocr-0.4.2/common_filtered/cer",
           "scale": 100,
@@ -1218,19 +1218,19 @@
     },
     "pby-h-open|heocr-0.4.2|consonantal": {
       "value": 3.7582420435076065,
-      "evaluations": 2,
+      "evaluations": 5,
       "interval": [
         1.805090761586046,
         5.8885073815882265
       ],
       "adjusted_interval": [
-        1.7014845648251287,
-        6.196618352546465
+        1.564521982047367,
+        6.700276467718329
       ],
-      "adjusted_of": 2,
+      "adjusted_of": 5,
       "source": {
-        "path": "heldout-042/pbyh.json",
-        "sha256": "c3a6346d93687bfffce0cd42ad2c6ccb1894a03c18140c46514be72a77285dcc",
+        "path": "heldout-042-n5/pbyh.json",
+        "sha256": "9d8cca90bd0e3fd1b37dc60ed85b9d32d9eea06d72210660c2eedbb65d7726b0",
         "pointers": {
           "value": "/lanes/heocr-0.4.2/consonantal/cer",
           "scale": 100,
@@ -1249,19 +1249,19 @@
     },
     "pby-h-open|heocr-0.4.2|consonantal_book": {
       "value": 3.7582420435076065,
-      "evaluations": 2,
+      "evaluations": 5,
       "interval": [
         1.808950471222243,
         7.128164556962026
       ],
       "adjusted_interval": [
-        1.6555343511450382,
-        7.535059021599801
+        1.5192058696590418,
+        8.320595896751415
       ],
-      "adjusted_of": 2,
+      "adjusted_of": 5,
       "source": {
-        "path": "heldout-042/pbyh.json",
-        "sha256": "c3a6346d93687bfffce0cd42ad2c6ccb1894a03c18140c46514be72a77285dcc",
+        "path": "heldout-042-n5/pbyh.json",
+        "sha256": "9d8cca90bd0e3fd1b37dc60ed85b9d32d9eea06d72210660c2eedbb65d7726b0",
         "pointers": {
           "value": "/lanes/heocr-0.4.2/consonantal/cer",
           "scale": 100,
@@ -1280,19 +1280,19 @@
     },
     "pby-h-pointed|heocr-0.4.2|niqqud_kept": {
       "value": 11.35313877808104,
-      "evaluations": 2,
+      "evaluations": 5,
       "interval": [
         8.901299856669796,
         13.724709784411276
       ],
       "adjusted_interval": [
-        8.475938899735844,
-        14.010876256925918
+        8.09656166357834,
+        14.385898407884762
       ],
-      "adjusted_of": 2,
+      "adjusted_of": 5,
       "source": {
-        "path": "heldout-042/pointed.json",
-        "sha256": "7f33e6568f723108bbae42c32db7c5f1398354d11585518f511afd5bbd98bb77",
+        "path": "heldout-042-n5/pointed.json",
+        "sha256": "0fa27a28948ebca9c3ec332ea49756ce18458a4c9d7b2bde1859d46acea0f88d",
         "pointers": {
           "value": "/lanes/heocr-0.4.2/niqqud_kept/cer",
           "scale": 100,
