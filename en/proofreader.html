@@ -49,22 +49,23 @@
 </div></div>
 <main class="wrap doc proofreader" id="main">
 <section id="download"><h2>Download and install</h2>
-<p class="note">Download buttons will appear when the installers are ready. If there’s no button for your computer, contact Shay.</p>
 <div class="installer"><h3><bdi>Windows</bdi></h3>
+<a class="btn primary" href="https://github.com/HeOCR/heocr-proofreader/releases/download/v0.1.0-beta.1/HeOCR-Proofreader-0.1.0-beta.1-windows-x64.msi">Download for Windows <bdi>(129 MB)</bdi></a>
 <ol><li>Click Download for Windows.</li>
 <li>Open Downloads. Double-click the installer you just downloaded. If a blue window appears, open the help below these steps.</li>
 <li>Click Next and follow the installer’s instructions. Then open HeOCR Proofreader from Start.</li></ol>
 <details class="fold"><summary>Windows shows a blue window</summary>
-<img class="install-drawing" src="../assets/proofreader/windows-warning.svg" alt="" width="168" height="64"><p>If the blue window says Windows protected your PC, check that you downloaded the file from this page and that its name matches. If you’re unsure, send Shay the message before continuing.</p><ol><li>Click More info.</li>
+<img class="install-drawing" src="../assets/proofreader/windows-warning.svg" alt="" width="168" height="64"><p>If the blue window says Windows protected your PC, check that you downloaded the file from this page and that its name matches. If you’re unsure, send Shay the message before continuing.</p><p>Download file name <bdi>HeOCR-Proofreader-0.1.0-beta.1-windows-x64.msi</bdi></p><ol><li>Click More info.</li>
 <li>Check the file name shown. If it matches, click Run anyway.</li></ol><p>If the button is missing, if you see a different warning, or if Windows asks for an administrator password, stop and send the message to Shay.</p>
 </details>
 
 <details class="fold"><summary>Installer details and checksum</summary>
-<p>For x64 Windows PCs. If you’re unsure, open Settings › System › About. Send Shay what you see next to System type.</p>
+<p>For x64 Windows PCs. If you’re unsure, open Settings › System › About. Send Shay what you see next to System type.</p><p>Check the SHA-256 <bdi>HeOCR-Proofreader-0.1.0-beta.1-windows-x64.msi</bdi></p><pre><code>Get-FileHash &quot;$env:USERPROFILE\Downloads\HeOCR-Proofreader-0.1.0-beta.1-windows-x64.msi&quot;</code></pre><p class="checksum"><code dir="ltr">db1f0a192091c970f16d60f2b7fed8f6fbce994fc7cb5ce48b52985eefabd6f1</code></p><p><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.1">Release on GitHub</a></p>
 </details>
 
 </div>
 <div class="installer"><h3><bdi>Mac</bdi></h3>
+<a class="btn primary" href="https://github.com/HeOCR/heocr-proofreader/releases/download/v0.1.0-beta.1/HeOCR-Proofreader-0.1.0-beta.1-macos.dmg">Download for Mac <bdi>(179 MB)</bdi></a>
 <ol><li>Click Download for Mac. The same file works on Apple silicon and Intel. You need macOS 13 or later.</li>
 <li>Open Downloads. Double-click the installer you just downloaded.</li>
 <li>Drag HeOCR Proofreader into Applications. Open it from there.</li>
@@ -73,6 +74,10 @@
 <img class="install-drawing" src="../assets/proofreader/mac-warning.svg" alt="" width="168" height="64"><p>Read the message. If macOS says it can’t verify the developer or check the app, send the message to Shay. Continue once Shay confirms your download.</p><ol><li>Dismiss the alert. Open System Settings › Privacy &amp; Security.</li>
 <li>Scroll to Security. If HeOCR Proofreader is shown, click Open Anyway.</li>
 <li>When the dialog names HeOCR Proofreader again, click Open.</li></ol><p>If the message says the file is damaged or harmful, the button is missing, or you’re unsure, stop and send the message to Shay.</p>
+</details>
+
+<details class="fold"><summary>Installer details and checksum</summary>
+<p>Check the SHA-256 <bdi>HeOCR-Proofreader-0.1.0-beta.1-macos.dmg</bdi></p><pre><code>shasum -a 256 &quot;$HOME/Downloads/HeOCR-Proofreader-0.1.0-beta.1-macos.dmg&quot;</code></pre><p class="checksum"><code dir="ltr">46985eecd189bd7fabe9e9b14e9e8d2b76b8aba38e22f0220b4b634f3d1fb8d0</code></p><p><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.1">Release on GitHub</a></p>
 </details>
 
 </div>
@@ -113,7 +118,7 @@
 <p>It sends the page&#x27;s picture; the text as you corrected it, with line types, paragraph numbers and footnote marks; the kind of print; the book&#x27;s title as you typed it (empty if you typed none); the versions of the app and of the consent text; and a random page ID. No name and no email address are sent.</p>
 <p>Donated pages are released under CC0, and a page is released only after we have checked that its book is in the public domain.</p>
 <p>Choosing “No” in the app clears the pages waiting to be sent and stops further sending.</p>
-<p>Without a key, nothing leaves your computer except the pages you agreed to donate.</p>
+<p>Without a key, nothing leaves your computer except the pages you agreed to donate.</p><p><a href="privacy.html#proofreader">HeOCR Proofreader: what it sends</a></p>
 </details>
 <section id="advanced"><h2>A difficult file for the brave</h2>
 <article class="card"><h3>Ha-Mevaser, first issue</h3><p class="meta">Published by Abraham Isaac Menkes · 1861 · 8 pages</p><p>On the first page of this newspaper, the app marks about 670 places to check and mixes up the columns.</p><div class="row"><a class="btn" href="../assets/proofreader/samples/07-hamevaser.pdf" aria-label="Download PDF · Ha-Mevaser, first issue" download>Download PDF</a><a href="https://commons.wikimedia.org/wiki/File:HaMevaser_(IE13905490).pdf">Original scan (Wikimedia Commons)</a></div></article>
