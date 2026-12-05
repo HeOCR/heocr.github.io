@@ -145,7 +145,7 @@ def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_li
     if section_link:
         href, label = section_link
         nav += f'<a href="{e(href)}">{e(label)}</a>'
-    cta = f'<a class="btn primary help-cta" href="{_rel(lang, lang, "help")}">{HELP_CTA[lang]}</a>\n' if HELP_LIVE else ""
+    cta = f'<a class="btn primary help-cta" style="white-space:nowrap;font-size:0.8rem;padding-inline:9px" href="{_rel(lang, lang, "help")}">{HELP_CTA[lang]}</a>\n' if HELP_LIVE else ""
     return (f'<a class="skip" href="#main">{t["skip"]}</a>\n<header class="site-header">\n<div class="wrap bar">\n'
             f'<a class="brand" href="{_rel(lang, lang, "home")}" aria-label="HeOCR">{MARK}<span dir="ltr">He<b>OCR</b></span></a>\n'
             f'<nav class="site-nav" aria-label="{t["nav_aria"]}">{nav}</nav>\n<div class="tools">\n{cta}'
