@@ -48,6 +48,15 @@ class LaunchPages(unittest.TestCase):
         self.assertEqual(digest, "41c943753c60548ce0fe82a1e673e6929e65c565e37421ebb682454698e7966c",
                          "benchmarks/chooser.json changed: new data needs eval's signature, then this digest")
 
+    def test_every_possible_sentence_has_a_case(self):
+        import itertools
+        cases = set(build_tool.load()["cases"]) | {"hand|handwriting|new|phone"}
+        for script, allowed in build_tool.RULES["allowed"].items():
+            for doc, age, capture in itertools.product(allowed["doc"], allowed["age"], allowed["capture"]):
+                self.assertIn(f"{doc}|{script}|{age}|{capture}", cases)
+        self.assertNotIn("pointed", build_tool.RULES["allowed"]["handwriting"]["doc"])
+        self.assertNotIn("pdf", build_tool.RULES["allowed"]["handwriting"]["capture"])
+
 
 if __name__ == "__main__":
     unittest.main()

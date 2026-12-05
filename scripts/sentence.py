@@ -1,10 +1,19 @@
 """Shared pieces of the one-big-sentence pages (help page, tool chooser)."""
 from __future__ import annotations
 
+import hashlib
 import json
 from html import escape as e
+from pathlib import Path
 
 import shell
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def versioned(name: str) -> str:
+    """The file's name with its content's digest, so a browser never runs an old script with a new page."""
+    return f"{name}?v={hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:10]}"
 
 
 def pick(name: str, label: str, options: list[tuple[str, str]], chosen: str) -> str:
@@ -22,8 +31,8 @@ def data_block(ident: str, data: object) -> str:
 def page(lang: str, page_key: str, title: str, desc: str, main: str, footer_lines: list[str], scripts: list[str], *, listed: bool) -> str:
     p = shell.prefix(lang)
     head = shell.head(lang, title, desc, page_key)
-    extra = f'<link rel="stylesheet" href="{p}sentence.css">\n' + ("" if listed else '<meta name="robots" content="noindex">\n')
+    extra = f'<link rel="stylesheet" href="{p}{versioned("sentence.css")}">\n' + ("" if listed else '<meta name="robots" content="noindex">\n')
     head = head.replace("</head>", extra + "</head>", 1).replace('<body class="site">', '<body class="site sentence-page">')
-    js = "".join(f'<script src="{p}{s}"></script>\n' for s in scripts)
+    js = "".join(f'<script src="{p}{versioned(s)}"></script>\n' for s in scripts)
     return (head + shell.header(lang, page_key) + f'<main id="main" class="wrap">\n{main}</main>\n'
             + shell.footer(footer_lines, lang) + js + shell.tail(lang))

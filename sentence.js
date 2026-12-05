@@ -9,6 +9,37 @@
     return v;
   }
   function show(s) { s.parentNode.querySelector(".pick-text").textContent = s.options[s.selectedIndex].text; }
+  /* Words that depend on one another: the page lists, for each value of the driving word, what the others may be.
+     An impossible word moves to what the visitor last had there, or the first possible one, and flashes. */
+  var block = document.getElementById("sentence-rules"), rules = block ? JSON.parse(block.textContent) : null;
+  var all = {}, memory = {};
+  picks.forEach(function (s) { all[s.name] = Array.prototype.slice.call(s.options); });
+  function settle(flash) {
+    if (!rules) return;
+    var driver = picks.filter(function (s) { return s.name === rules.driver; })[0];
+    var allowed = rules.allowed[driver.value];
+    picks.forEach(function (s) {
+      var can = allowed[s.name];
+      if (!can) return;
+      var had = s.value;
+      var options = all[s.name].filter(function (o) { return can.indexOf(o.value) !== -1; });
+      while (s.firstChild) s.removeChild(s.firstChild);
+      options.forEach(function (o) { s.appendChild(o); });
+      var want = can.indexOf(had) !== -1 ? had : [memory[s.name], (rules.fallback || {})[s.name], can[0]].filter(function (v) {
+        return can.indexOf(v) !== -1;
+      })[0];
+      s.value = want;
+      if (want !== had) {
+        if (can.indexOf(had) === -1 && had) memory[s.name] = had;
+        show(s);
+        if (flash) {
+          s.parentNode.classList.remove("changed");
+          void s.parentNode.offsetWidth;
+          s.parentNode.classList.add("changed");
+        }
+      }
+    });
+  }
   function announce() {
     document.dispatchEvent(new CustomEvent("sentence:change", { detail: values() }));
   }
@@ -18,11 +49,13 @@
     show(s);
     s.addEventListener("change", function () {
       show(s);
+      settle(true);
       var q = new URLSearchParams(values());
       history.replaceState(null, "", location.pathname + "?" + q.toString());
       announce();
     });
   });
+  settle(false);
   /* pages' own scripts load after this one and call this once they listen */
   window.sentenceStart = announce;
 })();
