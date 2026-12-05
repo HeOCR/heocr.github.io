@@ -34,3 +34,11 @@
 .tool-result .benchmark-table.many-columns thead th:not(:first-child) { white-space: normal; min-width: 6.2em; max-width: 7em; vertical-align: bottom; }
 .pick.changed { animation: pick-changed 1.4s ease-out; }
 @keyframes pick-changed { from { background: color-mix(in srgb, var(--accent) 30%, transparent); } to { background: transparent; } }
+/* A long word in the sentence breaks over two lines on a narrow screen rather than widening the page. */
+.pick { max-width: 100%; }
+.pick-text { white-space: normal; }
+@container site (max-width: 640px) {
+  .pick { white-space: normal; }
+  .glue { white-space: normal; }
+}
+.tool-result thead th .dir { white-space: normal; }
