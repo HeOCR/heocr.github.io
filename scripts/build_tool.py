@@ -29,7 +29,7 @@ STR = {
         "title": "באיזה כלי חילוץ טקסט כדאי לי להשתמש?",
         "desc": "בוחרים סוג מסמך, כתב, גיל ודרך צילום, ורואים מה מדדנו על מסמכים כאלה.",
         "labels": {"doc": "סוג המסמך", "script": "סוג הכתב", "age": "חדש או ישן", "capture": "איך צולם"},
-        "doc": {"forms": "טפסים וטבלאות", "office": "מסמכים משרדיים ומכתבים", "literature": "ספרי פרוזה ושירה", "pointed": "ספרים מנוקדים"},
+        "doc": {"forms": "טפסים וטבלאות", "office": "מסמכים משרדיים ומכתבים", "literature": "ספרי פרוזה ושירה", "pointed": "ספרים מנוקדים", "hand": "טקסטים קצרים"},
         "script": {"print": "בדפוס", "handwriting": "בכתב יד"},
         "age": {"new": "חדשים", "old": "ישנים"},
         "capture": {"scanner": "שנסרקו בסורק", "phone": "שצולמו בטלפון", "pdf": "מקובץ PDF דיגיטלי"},
@@ -43,7 +43,7 @@ STR = {
         "title": "Which text extraction tool should I use?",
         "desc": "Choose the kind of document, writing, age and capture, and see what we measured on documents like these.",
         "labels": {"doc": "Kind of document", "script": "Kind of writing", "age": "Recent or old", "capture": "How it was captured"},
-        "doc": {"forms": "forms and tables", "office": "office documents and letters", "literature": "literature: prose and poetry", "pointed": "pointed (niqqud) literature"},
+        "doc": {"forms": "forms and tables", "office": "office documents and letters", "literature": "literature: prose and poetry", "pointed": "pointed (niqqud) literature", "hand": "short texts"},
         "script": {"print": "print", "handwriting": "handwriting"},
         "age": {"new": "recent", "old": "old"},
         "capture": {"scanner": "and were scanned", "phone": "and were photographed by phone", "pdf": "and come as a digital PDF"},
@@ -54,6 +54,13 @@ STR = {
         "noscript": "This page shows the matching table with JavaScript. Every measurement is also on the benchmarks page.",
     },
 }
+# Which words can stand together. The kind of writing decides the others: the only handwriting set is single lines of recent
+# writing photographed by phone, so with handwriting there is one document word ("hand") and one age and capture.
+RULES = {"driver": "script",
+         "allowed": {"print": {"doc": ["forms", "office", "literature", "pointed"], "age": ["new", "old"], "capture": ["scanner", "phone", "pdf"]},
+                     "handwriting": {"doc": ["hand"], "age": ["new"], "capture": ["phone"]}},
+         "fallback": {"doc": "office"}}
+HAND_CASE = "office|handwriting|new|phone"            # the signed file's case that the one handwriting choice shows
 DEFAULT = {"doc": "office", "script": "print", "age": "new", "capture": "scanner"}
 
 
@@ -145,13 +152,15 @@ def render_table(lang: str, ident: str, table: dict) -> str:
 
 def build(lang: str, data: dict) -> str:
     t = STR[lang]
-    picks = [sentence.pick(name, t["labels"][name], [(v, t[name][v]) for v in values], DEFAULT[name]) for name, values in AXES]
+    picks = [sentence.pick(name, t["labels"][name], [(v, t[name][v]) for v in (*values, *(("hand",) if name == "doc" else ()))], DEFAULT[name])
+             for name, values in AXES]
     if lang == "he":                                  # "מ" is a prefix: it stays glued to the document word
         words = f'אני רוצה לחלץ טקסט <span class="glue">מ{picks[0]}</span> ' + " ".join(picks[1:])
     else:
         words = f'I want to extract text from {picks[0]} in {picks[1]} that are {picks[2]} {picks[3]}'
     cases = {k: {"table": c["table"], "exact": c["exact"], "also": c.get("also") or [], "why": c.get("why_" + lang),
                  "preset": c.get("preset_" + lang)} for k, c in data["cases"].items()}
+    cases["hand|handwriting|new|phone"] = cases[HAND_CASE]
     main = (
         f'<div class="stage">\n<h1 class="sentence">{words}</h1>\n</div>\n<div class="tool-result">\n'
         f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<p class="note" id="why" hidden></p>\n<p id="preset" hidden><strong>{e(t["preset"])}</strong> <span></span></p>\n'
@@ -159,6 +168,7 @@ def build(lang: str, data: dict) -> str:
         + "".join(render_table(lang, i, table) for i, table in data["tables"].items())
         + f'</div>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n<p><a href="benchmarks.html">{e(t["all"])}</a></p>\n</div>\n'
         + sentence.data_block("tool-data", cases)
+        + sentence.data_block("sentence-rules", RULES)
     )
     return sentence.page(lang, "tool", t["title"], t["desc"], main, [f'<p>{e(t["footer"])}</p>'], ["sentence.js", "tool.js"], listed=shell.HELP_LIVE)
 
