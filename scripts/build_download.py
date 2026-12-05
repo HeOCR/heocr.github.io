@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from html import escape
+import json
 import sys
 from pathlib import Path
 
@@ -62,6 +63,9 @@ DESKTOP_DOWNLOADS = (
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
+# The Proofreader's published installers, as on its own page (scripts/build_proofreader.py --sync-release keeps this file).
+PROOFREADER = json.loads((ROOT / "assets" / "proofreader" / "releases.json").read_text(encoding="utf-8"))
+PROOFREADER_REPO = "https://github.com/HeOCR/heocr-proofreader"
 T = {
     "en": {
         "title": "Download HeOCR",
@@ -104,6 +108,11 @@ T = {
         "desktop_mac": "For macOS 13 or later, on Apple silicon and Intel. Signed and notarized by Apple.",
         "desktop_win": "For 64-bit Windows. This installer is not yet code-signed: when SmartScreen warns you, check the file against the SHA-256 below, then click More info and Run anyway.",
         "desktop_get": "Download {file}",
+        "desktop_title": "HeOCR desktop app",
+        "desktop_what": "Drop in a PDF, a Word file or a picture of a page and get its text. For any document.",
+        "proof_title": "HeOCR Proofreader (trial version)",
+        "proof_what": "For proofreading a scanned Hebrew book: a draft of each page, the places worth checking marked, and a Word file at the end. For Windows and Mac.",
+        "proof_go": "Download, instructions and files to try",
         "desktop_about": "Version 0.4.2 uses a new line reader for ordinary scans and improves order on pages with columns, tables and form fields. The app includes line readers for old, literary and pointed print and reads offline.",
         "desktop_staging": "Desktop 0.4.2 installers are being prepared. Previous installers are on GitHub.",
         "package_notes": "What’s new in 0.4.2",
@@ -153,6 +162,11 @@ T = {
         "desktop_mac": "ל־macOS 13 ומעלה, במחשבי Apple silicon ו־Intel. חתומה ומאושרת (notarized) על ידי Apple.",
         "desktop_win": "ל־Windows ‏64 ביט. המתקין עוד לא חתום בחתימת קוד: כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמטה, ואז לחצו על More info ועל Run anyway.",
         "desktop_get": "הורדת {file}",
+        "desktop_title": "HeOCR לשולחן העבודה",
+        "desktop_what": "גוררים לתוכה קובץ PDF, קובץ Word או תמונה של עמוד, ומקבלים את הטקסט. לכל מסמך.",
+        "proof_title": "HeOCR Proofreader (גרסת ניסיון)",
+        "proof_what": "להגהת ספר עברי סרוק: טיוטה של כל עמוד, סימון המקומות שכדאי לבדוק, ובסוף קובץ Word. ל־Windows ול־Mac.",
+        "proof_go": "הורדה, הוראות וקבצים לניסיון",
         "desktop_about": "גרסה 0.4.2 מוסיפה קורא שורות לסריקות רגילות ומשפרת את סדר הקריאה בעמודים עם טורים, טבלאות ושדות בטפסים. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
         "desktop_staging": "המתקינים של גרסת 0.4.2 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
         "package_notes": "מה חדש בגרסה 0.4.2",
@@ -191,6 +205,17 @@ def page(lang: str) -> str:
         f'<div class="card"><h3>Android</h3><p>{text["coming"]}</p>'
         f'<div class="row"><a href="{DESKTOP_REPO}/releases">{text["releases"]}</a></div></div>\n'
     )
+    proof = PROOFREADER["tag"].removeprefix("v")
+    proof_files = "".join(
+        f'<a href="{PROOFREADER_REPO}/releases/download/{PROOFREADER["tag"]}/{escape(PROOFREADER[system]["name"])}">'
+        f'{text["desktop_get"].replace("{file}", f"<bdi dir=\"ltr\">{label}</bdi>")}</a>'
+        for system, label in (("windows", "Windows"), ("macos", "Mac")) if PROOFREADER.get(system)
+    )
+    proofreader = (
+        f'<h3 id="proofreader">{text["proof_title"]}</h3>\n'
+        f'<div class="card"><h3><bdi dir="ltr">HeOCR Proofreader {proof}</bdi></h3><p>{text["proof_what"]}</p>'
+        f'<div class="row"><a class="btn" href="proofreader.html">{text["proof_go"]}</a>{proof_files}</div></div>\n'
+    )
     desktop_status = (
         f'<p>{text["desktop_about"]} <a href="{DESKTOP_REPO}/releases/tag/v{DESKTOP_VERSION}">{text["notes"]}</a></p>\n'
         if DESKTOP_READY else f'<p>{text["desktop_staging"]} <a href="{DESKTOP_REPO}/releases">{text["releases"]}</a></p>\n'
@@ -200,8 +225,10 @@ def page(lang: str) -> str:
         + shell.header(lang, "download")
         + '<main id="main" class="wrap doc">\n'
         + shell.page_head(text["title"], f'<p class="lede">{text["about"]}</p>')
-        + f'<section id="apps">\n<h2>{text["apps"]}</h2>\n<div class="grid">\n{cards}</div>\n'
+        + f'<section id="apps">\n<h2>{text["apps"]}</h2>\n'
+        + f'<h3 id="desktop">{text["desktop_title"]}</h3>\n<p>{text["desktop_what"]}</p>\n<div class="grid">\n{cards}</div>\n'
         + desktop_status
+        + proofreader
         + f'<p><a href="code-signing.html">{text["code_signing"]}</a> · <a href="privacy.html">{text["privacy"]}</a></p>\n</section>\n'
         + f'<section id="choose">\n<h2>{text["compass"]}</h2>\n<ul class="compass">\n{compass}</ul>\n</section>\n'
         + f'<section id="quick-start">\n<h2>{text["quick_start"]}</h2>\n<p>{text["package_text"]}</p>\n'
