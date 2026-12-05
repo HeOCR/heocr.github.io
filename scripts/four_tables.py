@@ -43,7 +43,7 @@ PMOD_CAPTURE = {"photo": ("phone-a", "phone-b"), "digital": ("issuer-render",)}
 TEXT = {
     "en": {
         "title": "Benchmarks",
-        "lede": "Four kinds of documents. Each family shows its best system, and a button opens everything tested.",
+        "lede": "Four kinds of documents, and separately a wide set of real documents as simulated scans. For the four kinds, each family shows its best system, and a button opens everything tested.",
         "modern": "Modern documents", "reports": "Real reports", "old": "Old books", "literature": "Literature",
         "docs": "Documents", "measure": "What is measured",
         "choice_all": "All", "choice_office": "Office documents (PH1)", "choice_official": "Official publications (P-mod-open)", "choice_hard": "Photos in hard conditions (PS-v1)",
@@ -81,7 +81,7 @@ TEXT = {
     },
     "he": {
         "title": "מדדי ביצועים",
-        "lede": "ארבעה סוגי מסמכים. מכל משפחה מוצגת המערכת הטובה ביותר, וכפתור פותח את כל מה שנבדק.",
+        "lede": "ארבעה סוגי מסמכים, ובנפרד קבוצה רחבה של מסמכים אמיתיים בסריקה מדומה. בארבעת הסוגים מוצגת מכל משפחה המערכת הטובה ביותר, וכפתור פותח את כל מה שנבדק.",
         "modern": "מסמכים מודרניים", "reports": "דוחות אמיתיים", "old": "ספרים ישנים", "literature": "ספרות",
         "docs": "מסמכים", "measure": "מה נמדד",
         "choice_all": "הכול", "choice_office": "מסמכי משרד (PH1)", "choice_official": "פרסומים רשמיים (P-mod-open)", "choice_hard": "צילום בתנאים קשים (PS-v1)",
@@ -416,7 +416,8 @@ def modern_section(lang, data, config, scores, combined):
 
 # eval's wording, word for word; anything not written there needs eval's sign
 WIDE = {
-    "en": {"title": "Real documents, simulated scan", "lower": "Character errors, lower is better.",
+    "en": {"reader": "{{Modern MEASURED v1.0}}, a fine-tune of Rivok's Tesseract model; on scans, the line reader {{heocr_lines_modern}} rereads the lines it can handle",
+           "title": "Real documents, simulated scan", "lower": "Character errors, lower is better.",
            "set": "474 pages from 325 documents by 236 publishers.",
            "unresolved": "Without order, the difference between heocr and Rivok Full is unresolved.",
            "notes": ("These are real published documents (PDF or Word). Each page was turned into an image and processed to look like a scan; no paper was scanned.",
@@ -426,7 +427,8 @@ WIDE = {
                      "This set is shown on its own and does not enter the combined modern-documents figure.",
                      "So far only heocr and Rivok have been tested on this set.",
                      "Intervals are 95%, from resampling documents.")},
-    "he": {"title": "מסמכים אמיתיים, סריקה מדומה", "lower": "שגיאות תווים, נמוך עדיף.",
+    "he": {"reader": "{{Modern MEASURED v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr_lines_modern}} קורא שוב את השורות שהוא יכול לקרוא",
+           "title": "מסמכים אמיתיים, סריקה מדומה", "lower": "שגיאות תווים, נמוך עדיף.",
            "set": "474 עמודים מ־325 מסמכים של 236 מפרסמים.",
            "unresolved": "בלי סדר, ההבדל בין heocr ל־Rivok Full אינו חד־משמעי.",
            "notes": ("אלה מסמכים אמיתיים שפורסמו (PDF או Word). כל עמוד הומר לתמונה ועובד כך שייראה כמו סריקה; לא נסרק נייר.",
@@ -451,7 +453,7 @@ def wide_rows(lang, data, config, wide, measure):
             version, old = wide["version"], data["heocr_version"]
             full = tables.rich(entry["name"][lang].replace(old, version))
             row["name"] = short(f"heocr {version}")
-            row["about"] = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, entry["parts"]))
+            row["about"] = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, {**entry["parts"], "recognizer": WIDE[lang]["reader"]}))
         cell = wide["rows"][system][measure]
         detail = {"evaluations": wide["evaluations"], "interval": cell["interval"], "adjusted_interval": cell.get("adjusted"),
                   "adjusted_of": wide["evaluations"]}
