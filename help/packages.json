@@ -1,7 +1,7 @@
 {
  "note": "Ready print packages. ops fills verb print, the kits owner verb write. upload: {id} {verb} {device} {size} {lang} are replaced.",
  "upload": "https://review.heocr.org/contribute",
- "upload_open": false,
+ "upload_open": true,
  "packages": [
   {
    "id": "P-02-01",

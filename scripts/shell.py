@@ -37,7 +37,7 @@ LINKED_PAGES = PAGES | {"methodology": "methodology.html", "leaderboard": "leade
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
                        "help": "help.html", "tool": "which-tool.html"}
 # Launch switch: True puts the help button in every header and on the home page, and lets search engines list the help page.
-HELP_LIVE = False
+HELP_LIVE = True
 HELP_CTA = {"he": "אני רוצה לעזור!", "en": "I want to help!"}
 LANG_DIR = {"he": "", "en": "en/"}  # Hebrew is the default language: the root
 LANGS = ("he", "en")
