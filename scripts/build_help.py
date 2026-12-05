@@ -38,7 +38,7 @@ STR = {
             "copier": "העבירו כל עמוד במכונת צילום, ואז סרקו או צלמו את ההעתק, לא את המקור. הקוד צריך להופיע.",
         },
         "upload_step": "העלו את הקבצים, מהטלפון או מהמחשב.",
-        "get": "הורדת החבילה (PDF)", "another": "חבילה אחרת", "upload": "להעלאת התמונות", "package": "חבילה",
+        "get": "הורדת החבילה (PDF)", "another": "חבילה אחרת", "upload": "להעלאת התמונות", "package": "חבילה", "soon": "ההעלאה תיפתח ביום ראשון בבוקר.",
         "none": "החבילה לבחירה הזאת עוד בהכנה. נסו מספר עמודים אחר או חזרו בקרוב.",
         "fine": "ההשתתפות מגיל 18. אין צורך בשם, בטלפון או בדואר אלקטרוני. התמונות שתעלו ישוחררו לציבור ברישיון CC0, אחרי שתאשרו זאת בעמוד ההעלאה.",
         "why": "למה זה עוזר? כדי לקרוא סריקות וצילומים בעברית צריך הרבה דוגמאות של דפים אמיתיים, ממדפסות, טלפונים וסורקים שונים.",
@@ -60,7 +60,7 @@ STR = {
             "copier": "Photocopy each page, then scan or photograph the copy, not the original. The code must show.",
         },
         "upload_step": "Upload the files, from your phone or your computer.",
-        "get": "Download the package (PDF)", "another": "Another package", "upload": "Upload your pages", "package": "Package",
+        "get": "Download the package (PDF)", "another": "Another package", "upload": "Upload your pages", "package": "Package", "soon": "Uploading opens on Sunday morning.",
         "none": "The package for this choice is still being prepared. Try another number of pages, or come back soon.",
         "fine": "For ages 18 and over. No name, phone number or email needed. The images you upload are released to the public under CC0, after you agree on the upload page.",
         "why": "Why does it help? Reading Hebrew scans and photos takes many examples of real pages, from different printers, phones and scanners.",
@@ -104,13 +104,14 @@ def build(lang: str, data: dict) -> str:
         f'<li>{e(t[v + "_step"])}</li>\n<li>{e(t["capture"][d])}</li>\n<li>{e(t["upload_step"])}</li>\n</ol>\n'
         for v in VERBS for d in DEVICES
     )
-    upload = f'<a class="btn" id="upload" href="{e(data["upload"])}?lang={lang}">{e(t["upload"])}</a>' if data["upload"] else ""
+    upload = f'<a class="btn" id="upload" href="{e(data["upload"])}?lang={lang}">{e(t["upload"])}</a>' if data["upload"] and data["upload_open"] else ""
+    soon = "" if data["upload_open"] else f'<p class="warn">{e(t["soon"])}</p>\n'
     main = (
         f'<div class="stage">\n<h1 class="sentence">{words}</h1>\n</div>\n<div class="under">\n{steps}'
         f'<div id="package" hidden>\n<p class="actions"><a class="btn primary" id="get" href="#" download>{e(t["get"])}</a>'
         f'<button class="btn" id="another" type="button">{e(t["another"])}</button></p>\n<p class="pkg" id="pkg-name"></p>\n</div>\n'
         f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n'
-        + (f'<p class="actions">{upload}</p>\n' if upload else "")
+        + (f'<p class="actions">{upload}</p>\n' if upload else soon)
         + f'<p class="fine">{e(t["fine"])}</p>\n<p class="fine">{e(t["why"])}</p>\n</div>\n'
         + sentence.data_block("help-data", {"lang": lang, "labels": {"package": t["package"]}, "upload": data["upload"], "packages": data["packages"]})
     )
