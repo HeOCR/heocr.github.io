@@ -35,6 +35,19 @@ class LaunchPages(unittest.TestCase):
         table["best"] = {"c": ["a"]}
         self.assertEqual(build_tool.render_table("en", "x", table).count('class="benchmark-best"'), 1)
 
+    def test_a_licence_credit_keeps_its_link(self):
+        table = {"set_en": "set, CC BY 4.0: https://example.org/x · 3 lines", "source_url": "https://example.org/x"}
+        line = build_tool.set_line(table, "en")
+        self.assertIn('href="https://example.org/x"', line)
+        self.assertIn("CC BY 4.0", line)
+        self.assertTrue(line.endswith("· 3 lines"))
+
+    def test_the_chooser_data_is_the_signed_file(self):
+        import hashlib
+        digest = hashlib.sha256((ROOT / "benchmarks" / "chooser.json").read_bytes()).hexdigest()
+        self.assertEqual(digest, "41c943753c60548ce0fe82a1e673e6929e65c565e37421ebb682454698e7966c",
+                         "benchmarks/chooser.json changed: new data needs eval's signature, then this digest")
+
 
 if __name__ == "__main__":
     unittest.main()

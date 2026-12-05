@@ -98,6 +98,17 @@ def figure(value: float | None) -> str:
     return f"{value:.2f}%" if value < 20 else f"{value:.1f}%"
 
 
+def set_line(table: dict, lang: str) -> str:
+    """The line under the title. A table with a source address (a licence credit) shows it as a link."""
+    text, url = table["set_" + lang], table.get("source_url")
+    if not url:
+        return e(text)
+    if not url.startswith("https://"):
+        raise DataError(f"source address is not https: {url}")
+    link = f'<a class="source" href="{e(url)}" dir="ltr">{e(url.removeprefix("https://"))}</a>'
+    return link.join(e(part) for part in text.split(url)) if url in text else f"{e(text)} · {link}"
+
+
 def render_table(lang: str, ident: str, table: dict) -> str:
     """Rows in the file's order (best to worst); the file also says which figures are marked."""
     t, metrics, main = STR[lang], table["metrics"], table["main"]
@@ -123,10 +134,10 @@ def render_table(lang: str, ident: str, table: dict) -> str:
             cells += f'<td class="num"><strong class="benchmark-score">{text}</strong></td>'
         ours = ' class="ours"' if row["heocr"] else ""
         body.append(f'<tr{ours}><th scope="row"><bdi>{e(row["system_" + lang])}</bdi>{marks}{about}{paid}</th>{cells}</tr>')
-    wide = " benchmark-table-wide" if len(metrics) > 2 else ""
+    wide = " many-columns" if len(metrics) > 2 else ""            # too many to squeeze: the box scrolls sideways
     notes = "".join(f'<p class="note">({i}) {e(note)}</p>\n' for i, note in enumerate(footnotes, 1))
     notes += "".join(f'<p class="note">{e(note)}</p>\n' for note in table.get("notes_" + lang) or [])
-    return (f'<section data-table="{e(ident)}" hidden>\n<h2>{e(table["title_" + lang])}</h2>\n<p class="note">{e(table["set_" + lang])}</p>\n'
+    return (f'<section data-table="{e(ident)}" hidden>\n<h2>{e(table["title_" + lang])}</h2>\n<p class="note">{set_line(table, lang)}</p>\n'
             f'<div class="benchmark-table{wide}"><div class="tablewrap"><table><caption class="benchmark-sr-only">{e(table["title_" + lang])}</caption>'
             f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div></div>\n'
             f'<p class="note">* {e(t["main"])}</p>\n{notes}</section>\n')
@@ -143,8 +154,8 @@ def build(lang: str, data: dict) -> str:
                  "preset": c.get("preset_" + lang)} for k, c in data["cases"].items()}
     main = (
         f'<div class="stage">\n<h1 class="sentence">{words}</h1>\n</div>\n<div class="tool-result">\n'
-        f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<p class="note" id="why" hidden></p>\n<p class="note" id="near" hidden><strong>{e(t["near"])}</strong></p>\n'
-        f'<p id="preset" hidden><strong>{e(t["preset"])}</strong> <span></span></p>\n<div id="tables">\n'
+        f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<p class="note" id="why" hidden></p>\n<p id="preset" hidden><strong>{e(t["preset"])}</strong> <span></span></p>\n'
+        f'<p class="note" id="near" hidden><strong>{e(t["near"])}</strong></p>\n<div id="tables">\n'
         + "".join(render_table(lang, i, table) for i, table in data["tables"].items())
         + f'</div>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n<p><a href="benchmarks.html">{e(t["all"])}</a></p>\n</div>\n'
         + sentence.data_block("tool-data", cases)
