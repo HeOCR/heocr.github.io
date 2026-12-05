@@ -16,7 +16,10 @@ class LaunchPages(unittest.TestCase):
             self.assertEqual((ROOT / name).read_text(encoding="utf-8"), build_tool.build(lang, build_tool.load()))
 
     def test_every_print_choice_has_ten_packages(self):
-        packages = build_help.load()["packages"]
+        data = build_help.load()
+        packages = data["packages"]
+        if not packages and not data["upload_open"]:
+            self.skipTest("waiting for the published package list")
         for size in build_help.SIZES:
             for device in build_help.DEVICES:
                 got = [p for p in packages if p["verb"] == "print" and p["size"] == size and device in p["devices"]]

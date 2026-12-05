@@ -3,6 +3,8 @@
 # and the help page shows the upload button. Run from the repository root, only when
 #   (1) every package link in help/packages.json downloads and (2) review.heocr.org/contribute is open.
 set -e
+# never switch on without packages
+python3 -c 'import json,sys; sys.exit(0 if json.load(open("help/packages.json"))["packages"] else "no packages in help/packages.json")'
 sed -i.bak 's/^HELP_LIVE = False$/HELP_LIVE = True/' scripts/shell.py && rm scripts/shell.py.bak
 sed -i.bak 's/"upload_open": false/"upload_open": true/' help/packages.json && rm help/packages.json.bak
 grep -q '^HELP_LIVE = True$' scripts/shell.py
