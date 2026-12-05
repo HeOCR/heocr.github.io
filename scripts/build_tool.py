@@ -34,7 +34,7 @@ STR = {
         "age": {"new": "חדשים", "old": "ישנים"},
         "capture": {"scanner": "שנסרקו בסורק", "phone": "שצולמו בטלפון", "pdf": "מקובץ PDF דיגיטלי"},
         "none": "את הצירוף הזה עוד לא מדדנו.", "near": "הטבלה הקרובה ביותר שיש לנו:",
-        "system": "מערכת", "best": "הטוב בעמודה", "more": "פרטים", "preset": "ההגדרה של heocr למקרה הזה:",
+        "system": "מערכת", "paid": "בתשלום", "best": "הטוב בעמודה", "more": "פרטים", "preset": "ההגדרה של heocr למקרה הזה:",
         "low": "נמוך עדיף", "high": "גבוה עדיף", "main": "המדד הראשי",
         "all": "לכל מדדי הביצועים", "footer": "HeOCR: קוד, מודלים ונתונים פתוחים לקריאת עברית.",
         "noscript": "העמוד מציג את הטבלה המתאימה בעזרת JavaScript. כל המדידות נמצאות גם בעמוד מדדי הביצועים.",
@@ -48,7 +48,7 @@ STR = {
         "age": {"new": "recent", "old": "old"},
         "capture": {"scanner": "and were scanned", "phone": "and were photographed by phone", "pdf": "and come as a digital PDF"},
         "none": "We have not measured this combination yet.", "near": "The nearest table we have:",
-        "system": "System", "best": "best in the column", "more": "Details", "preset": "The heocr setting for this case:",
+        "system": "System", "paid": "paid", "best": "best in the column", "more": "Details", "preset": "The heocr setting for this case:",
         "low": "lower is better", "high": "higher is better", "main": "main measure",
         "all": "All benchmarks", "footer": "HeOCR: open code, models and data for reading Hebrew.",
         "noscript": "This page shows the matching table with JavaScript. Every measurement is also on the benchmarks page.",
@@ -70,56 +70,77 @@ def load(path: Path = DATA) -> dict:
     if set(data["cases"]) != set(keys()):
         raise DataError("the cases are not the 48 combinations")
     for key, case in data["cases"].items():
-        if case["table"] is not None and case["table"] not in data["tables"]:
-            raise DataError(f"{key}: no table {case['table']}")
+        for ident in [case["table"], *case.get("also", [])]:
+            if ident is not None and ident not in data["tables"]:
+                raise DataError(f"{key}: no table {ident}")
         if case["exact"] and case["table"] is None:
             raise DataError(f"{key}: exact without a table")
     for ident, table in data["tables"].items():
         columns = [m["key"] for m in table["metrics"]]
-        if table["main"] not in columns or not table["rows"]:
-            raise DataError(f"{ident}: no main measure or no rows")
+        ids = [row["id"] for row in table["rows"]]
+        if table["main"] not in columns or not ids or len(set(ids)) != len(ids):
+            raise DataError(f"{ident}: no main measure, no rows, or a row id twice")
+        if set(table["best"]) - set(columns) or any(set(v) - set(ids) for v in table["best"].values()):
+            raise DataError(f"{ident}: a best mark for a column or row the table does not have")
+        higher = next(m["better"] == "high" for m in table["metrics"] if m["key"] == table["main"])
+        ranked = [row["values"][table["main"]] for row in table["rows"] if row["values"].get(table["main"]) is not None]
+        if ranked != sorted(ranked, reverse=higher):
+            raise DataError(f"{ident}: rows are not from best to worst by the main measure")
         for row in table["rows"]:
             if set(row["values"]) - set(columns):
                 raise DataError(f"{ident}: a row has a column the table does not")
     return data
 
 
+def figure(value: float | None) -> str:
+    if value is None:
+        return "–"
+    return f"{value:.2f}%" if value < 20 else f"{value:.1f}%"
+
+
+def set_line(table: dict, lang: str) -> str:
+    """The line under the title. A table with a source address (a licence credit) shows it as a link."""
+    text, url = table["set_" + lang], table.get("source_url")
+    if not url:
+        return e(text)
+    if not url.startswith("https://"):
+        raise DataError(f"source address is not https: {url}")
+    link = f'<a class="source" href="{e(url)}" dir="ltr">{e(url.removeprefix("https://"))}</a>'
+    return link.join(e(part) for part in text.split(url)) if url in text else f"{e(text)} · {link}"
+
+
 def render_table(lang: str, ident: str, table: dict) -> str:
-    t, metrics = STR[lang], table["metrics"]
-    higher = {m["key"]: m["better"] == "high" for m in metrics}
-    best = {}
-    for key in higher:
-        values = [r["values"].get(key) for r in table["rows"] if r["values"].get(key) is not None]
-        best[key] = (max if higher[key] else min)(values) if values else None
-    main = table["main"]
-    sign = -1 if higher[main] else 1
-    rows = sorted(table["rows"], key=lambda r: (r["values"].get(main) is None, sign * (r["values"].get(main) or 0)))
+    """Rows in the file's order (best to worst); the file also says which figures are marked."""
+    t, metrics, main = STR[lang], table["metrics"], table["main"]
     head = f'<th scope="col">{e(t["system"])}</th>' + "".join(
-        f'<th scope="col">{e(m["label_" + lang])}{"*" if m["key"] == main else ""}<span class="dir{" up" if higher[m["key"]] else ""}">{e(t["high" if higher[m["key"]] else "low"])}</span></th>'
+        f'<th scope="col">{e(m["label_" + lang])}{"*" if m["key"] == main else ""}<span class="dir{" up" if m["better"] == "high" else ""}">{e(t["high" if m["better"] == "high" else "low"])}</span></th>'
         for m in metrics)
-    body = []
-    for row in rows:
+    body, footnotes = [], []
+    for row in table["rows"]:
+        marks = ""
+        for note in row.get("notes_" + lang) or []:
+            if note not in footnotes:
+                footnotes.append(note)
+            marks += f'<sup>({footnotes.index(note) + 1})</sup>'
         detail = row.get("detail_" + lang)
         about = (f'<details class="cell-more"><summary title="{e(t["more"])}" aria-label="{e(t["more"])}"></summary>'
-                 f'<small class="benchmark-fraction">{e(detail)}</small></details>') if detail else ""
+                 f'<small class="benchmark-fraction">{"<br>".join(e(part.strip()) for part in detail.split("|"))}</small></details>') if detail else ""
+        paid = f' <span class="reader-access">{e(t["paid"])}</span>' if row.get("paid") else ""
         cells = ""
         for m in metrics:
-            value = row["values"].get(m["key"])
-            if value is None:
-                text = "–"
-            else:
-                text = f"{value:.1f}%"
-                if value == best[m["key"]]:
-                    text = f'<span class="benchmark-best">{text}<span class="benchmark-sr-only"> ({e(t["best"])})</span></span>'
+            text = figure(row["values"].get(m["key"]))
+            if row["id"] in table["best"].get(m["key"], []):
+                text = f'<span class="benchmark-best">{text}<span class="benchmark-sr-only"> ({e(t["best"])})</span></span>'
             cells += f'<td class="num"><strong class="benchmark-score">{text}</strong></td>'
         ours = ' class="ours"' if row["heocr"] else ""
-        body.append(f'<tr{ours}><th scope="row"><bdi>{e(row["system_" + lang])}</bdi>{about}</th>{cells}</tr>')
-    wide = " benchmark-table-wide" if len(metrics) > 3 else ""
-    preset = f'<p class="note"><strong>{e(t["preset"])}</strong> <bdi>{e(table["preset_" + lang])}</bdi></p>\n' if table.get("preset_" + lang) else ""
-    return (f'<section data-table="{e(ident)}" hidden>\n<h2>{e(table["title_" + lang])}</h2>\n<p class="note">{e(table["set_" + lang])}</p>\n'
+        body.append(f'<tr{ours}><th scope="row"><bdi>{e(row["system_" + lang])}</bdi>{marks}{about}{paid}</th>{cells}</tr>')
+    wide = " many-columns" if len(metrics) > 2 else ""            # too many to squeeze: the box scrolls sideways
+    notes = "".join(f'<p class="note">({i}) {e(note)}</p>\n' for i, note in enumerate(footnotes, 1))
+    notes += "".join(f'<p class="note">{e(note)}</p>\n' for note in table.get("notes_" + lang) or [])
+    return (f'<section data-table="{e(ident)}" hidden>\n<h2>{e(table["title_" + lang])}</h2>\n<p class="note">{set_line(table, lang)}</p>\n'
             f'<div class="benchmark-table{wide}"><div class="tablewrap"><table><caption class="benchmark-sr-only">{e(table["title_" + lang])}</caption>'
             f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div></div>\n'
-            f'<p class="note">* {e(t["main"])}</p>\n{preset}</section>\n')
+            f'<p class="note">* {e(t["main"])}</p>\n{notes}</section>\n')
 
 
 def build(lang: str, data: dict) -> str:
@@ -129,12 +150,14 @@ def build(lang: str, data: dict) -> str:
         words = f'אני רוצה לחלץ טקסט <span class="glue">מ{picks[0]}</span> ' + " ".join(picks[1:])
     else:
         words = f'I want to extract text from {picks[0]} in {picks[1]} that are {picks[2]} {picks[3]}'
-    cases = {k: {"table": c["table"], "exact": c["exact"], "why": c.get("why_" + lang)} for k, c in data["cases"].items()}
+    cases = {k: {"table": c["table"], "exact": c["exact"], "also": c.get("also") or [], "why": c.get("why_" + lang),
+                 "preset": c.get("preset_" + lang)} for k, c in data["cases"].items()}
     main = (
         f'<div class="stage">\n<h1 class="sentence">{words}</h1>\n</div>\n<div class="tool-result">\n'
-        f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<p class="note" id="why" hidden></p>\n<p class="note" id="near" hidden><strong>{e(t["near"])}</strong></p>\n'
+        f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<p class="note" id="why" hidden></p>\n<p id="preset" hidden><strong>{e(t["preset"])}</strong> <span></span></p>\n'
+        f'<p class="note" id="near" hidden><strong>{e(t["near"])}</strong></p>\n<div id="tables">\n'
         + "".join(render_table(lang, i, table) for i, table in data["tables"].items())
-        + f'<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n<p><a href="benchmarks.html">{e(t["all"])}</a></p>\n</div>\n'
+        + f'</div>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n<p><a href="benchmarks.html">{e(t["all"])}</a></p>\n</div>\n'
         + sentence.data_block("tool-data", cases)
     )
     return sentence.page(lang, "tool", t["title"], t["desc"], main, [f'<p>{e(t["footer"])}</p>'], ["sentence.js", "tool.js"], listed=shell.HELP_LIVE)

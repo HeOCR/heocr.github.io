@@ -1,198 +1,3932 @@
 {
- "note": "Chooser page data (scorer; rows allowed by eval). 48 cases. table null = nothing measured yet.",
- "cases": {
-  "forms|print|new|scanner": {
-   "table": null,
-   "exact": false
+ "schema": "heocr.chooser.v1",
+ "status": "may show only as signed by eval, by sha256",
+ "heocr_version": "0.4.2",
+ "site_commit": "9603d39d5018c0f8cbd79e82283474b7a8252f22",
+ "builder_sha256": "ab1ceba541ae6d6783ee578ae8426296a5dc6dadce4f751288f480ce5676841e",
+ "units": "percent; intervals [low, high] in percent, 95% where given",
+ "presets": {
+  "default": {
+   "he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "app_he": "ברירת המחדל („מסמכים מודרניים”)",
+   "app_en": "the default (\"Modern documents\")",
+   "cli": [
+    "heocr FILE -o out.txt"
+   ]
   },
-  "forms|print|new|phone": {
-   "table": null,
-   "exact": false
+  "literature": {
+   "he": "באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature -o out.txt",
+   "en": "In the app: choose \"Literature\" in the model menu. Command line: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature -o out.txt",
+   "app_he": "בתפריט „קריאה עם” לבחור „ספרות”",
+   "app_en": "choose \"Literature\" in the model menu",
+   "cli": [
+    "heocr --download-model modern-literature",
+    "heocr FILE --ocr-model modern-literature -o out.txt"
+   ]
   },
-  "forms|print|new|pdf": {
-   "table": null,
-   "exact": false
+  "old": {
+   "he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt",
+   "en": "In the app: choose \"Old print\" in the model menu. Command line: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt",
+   "app_he": "בתפריט „קריאה עם” לבחור „דפוס ישן”",
+   "app_en": "choose \"Old print\" in the model menu",
+   "cli": [
+    "heocr --download-model old-print",
+    "heocr FILE --ocr-model old-print -o out.txt"
+   ]
   },
-  "forms|print|old|scanner": {
-   "table": null,
-   "exact": false
+  "pointed": {
+   "he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס מנוקד”. בשורת הפקודה: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt",
+   "en": "In the app: choose \"Pointed\" in the model menu. Command line: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt",
+   "app_he": "בתפריט „קריאה עם” לבחור „דפוס מנוקד”",
+   "app_en": "choose \"Pointed\" in the model menu",
+   "cli": [
+    "heocr --download-model pointed",
+    "heocr FILE --ocr-model pointed -o out.txt"
+   ]
   },
-  "forms|print|old|phone": {
-   "table": null,
-   "exact": false
-  },
-  "forms|print|old|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "forms|handwriting|new|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "forms|handwriting|new|phone": {
-   "table": null,
-   "exact": false
-  },
-  "forms|handwriting|new|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "forms|handwriting|old|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "forms|handwriting|old|phone": {
-   "table": null,
-   "exact": false
-  },
-  "forms|handwriting|old|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "office|print|new|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "office|print|new|phone": {
-   "table": null,
-   "exact": false
-  },
-  "office|print|new|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "office|print|old|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "office|print|old|phone": {
-   "table": null,
-   "exact": false
-  },
-  "office|print|old|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "office|handwriting|new|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "office|handwriting|new|phone": {
-   "table": null,
-   "exact": false
-  },
-  "office|handwriting|new|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "office|handwriting|old|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "office|handwriting|old|phone": {
-   "table": null,
-   "exact": false
-  },
-  "office|handwriting|old|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "literature|print|new|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "literature|print|new|phone": {
-   "table": null,
-   "exact": false
-  },
-  "literature|print|new|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "literature|print|old|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "literature|print|old|phone": {
-   "table": null,
-   "exact": false
-  },
-  "literature|print|old|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "literature|handwriting|new|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "literature|handwriting|new|phone": {
-   "table": null,
-   "exact": false
-  },
-  "literature|handwriting|new|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "literature|handwriting|old|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "literature|handwriting|old|phone": {
-   "table": null,
-   "exact": false
-  },
-  "literature|handwriting|old|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "pointed|print|new|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "pointed|print|new|phone": {
-   "table": null,
-   "exact": false
-  },
-  "pointed|print|new|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "pointed|print|old|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "pointed|print|old|phone": {
-   "table": null,
-   "exact": false
-  },
-  "pointed|print|old|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "pointed|handwriting|new|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "pointed|handwriting|new|phone": {
-   "table": null,
-   "exact": false
-  },
-  "pointed|handwriting|new|pdf": {
-   "table": null,
-   "exact": false
-  },
-  "pointed|handwriting|old|scanner": {
-   "table": null,
-   "exact": false
-  },
-  "pointed|handwriting|old|phone": {
-   "table": null,
-   "exact": false
-  },
-  "pointed|handwriting|old|pdf": {
-   "table": null,
-   "exact": false
+  "none": {
+   "he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong.",
+   "app_he": null,
+   "app_en": null,
+   "cli": []
   }
  },
- "tables": {}
+ "cases": {
+  "forms|handwriting|new|pdf": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.2.0.",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.2.0.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "forms|handwriting|new|phone": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.2.0.",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.2.0.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "forms|handwriting|new|scanner": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.2.0.",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.2.0.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "forms|handwriting|old|pdf": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.2.0), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.2.0); old hands differ a lot.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "forms|handwriting|old|phone": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.2.0), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.2.0); old hands differ a lot.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "forms|handwriting|old|scanner": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.2.0), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.2.0); old hands differ a lot.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "forms|print|new|pdf": {
+   "table": "reports_fields",
+   "exact": false,
+   "why_he": "עוד לא מדדנו טפסים בקובץ PDF דיגיטלי. המדידה הקרובה: דוחות אמיתיים סרוקים בקובצי PDF, שנקראו כתמונה. שכבת טקסט תקינה נקראת ישירות, ולא נמדדה.",
+   "why_en": "We have not measured forms in digital PDF files. Nearest: real scanned reports in PDF files, read as images. A good text layer is read directly and was not measured.",
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt"
+  },
+  "forms|print|new|phone": {
+   "table": "office_phone",
+   "exact": false,
+   "why_he": "עוד לא מדדנו צילומי טלפון של טפסים. המדידה הקרובה: מסמכי משרד מודפסים בצילום טלפון.",
+   "why_en": "We have not measured phone photos of forms. Nearest: phone photos of printed office documents.",
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "also": [
+    "reports_fields"
+   ]
+  },
+  "forms|print|new|scanner": {
+   "table": "reports_fields",
+   "exact": false,
+   "why_he": "עוד לא מדדנו טפסים סרוקים. המדידה הקרובה לטבלאות: דוחות אמיתיים סרוקים.",
+   "why_en": "We have not measured scanned forms. Nearest for tables: real scanned reports.",
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "also": [
+    "office_scan"
+   ]
+  },
+  "forms|print|old|pdf": {
+   "table": "old_print",
+   "exact": false,
+   "why_he": "עוד לא מדדנו את סוג המסמך הזה בדפוס ישן. המדידה הקרובה: עמודי דפוס ישן (ספרים, עיתונים, חוקים).",
+   "why_en": "We have not measured this kind of document in old print. Nearest: old printed pages (books, newspapers, laws).",
+   "preset": "old",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt",
+   "preset_en": "In the app: choose \"Old print\" in the model menu. Command line: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt"
+  },
+  "forms|print|old|phone": {
+   "table": "old_print",
+   "exact": false,
+   "why_he": "עוד לא מדדנו את סוג המסמך הזה בדפוס ישן. המדידה הקרובה: עמודי דפוס ישן (ספרים, עיתונים, חוקים).",
+   "why_en": "We have not measured this kind of document in old print. Nearest: old printed pages (books, newspapers, laws).",
+   "preset": "old",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt",
+   "preset_en": "In the app: choose \"Old print\" in the model menu. Command line: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt"
+  },
+  "forms|print|old|scanner": {
+   "table": "old_print",
+   "exact": false,
+   "why_he": "עוד לא מדדנו את סוג המסמך הזה בדפוס ישן. המדידה הקרובה: עמודי דפוס ישן (ספרים, עיתונים, חוקים).",
+   "why_en": "We have not measured this kind of document in old print. Nearest: old printed pages (books, newspapers, laws).",
+   "preset": "old",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt",
+   "preset_en": "In the app: choose \"Old print\" in the model menu. Command line: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt"
+  },
+  "literature|handwriting|new|pdf": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.2.0.",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.2.0.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "literature|handwriting|new|phone": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.2.0.",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.2.0.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "literature|handwriting|new|scanner": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.2.0.",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.2.0.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "literature|handwriting|old|pdf": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.2.0), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.2.0); old hands differ a lot.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "literature|handwriting|old|phone": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.2.0), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.2.0); old hands differ a lot.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "literature|handwriting|old|scanner": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.2.0), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.2.0); old hands differ a lot.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "literature|print|new|pdf": {
+   "table": "literature_old",
+   "exact": false,
+   "why_he": "עוד לא מדדנו ספרות בדפוס חדש. המדידה הקרובה: מהדורות ישנות, שנקראו בהגדרה „ספרות”. בהדפסה חדשה ונקייה כדאי להתחיל בברירת המחדל.",
+   "why_en": "We have not measured newly printed literature. Nearest: old editions, read with the Literature setting. For a new, clean print start with the default.",
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "also": [
+    "office_scan"
+   ]
+  },
+  "literature|print|new|phone": {
+   "table": "literature_old",
+   "exact": false,
+   "why_he": "עוד לא מדדנו ספרות בדפוס חדש. המדידה הקרובה: מהדורות ישנות, שנקראו בהגדרה „ספרות”. בהדפסה חדשה ונקייה כדאי להתחיל בברירת המחדל.",
+   "why_en": "We have not measured newly printed literature. Nearest: old editions, read with the Literature setting. For a new, clean print start with the default.",
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "also": [
+    "office_phone"
+   ]
+  },
+  "literature|print|new|scanner": {
+   "table": "literature_old",
+   "exact": false,
+   "why_he": "עוד לא מדדנו ספרות בדפוס חדש. המדידה הקרובה: מהדורות ישנות, שנקראו בהגדרה „ספרות”. בהדפסה חדשה ונקייה כדאי להתחיל בברירת המחדל.",
+   "why_en": "We have not measured newly printed literature. Nearest: old editions, read with the Literature setting. For a new, clean print start with the default.",
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "also": [
+    "office_scan"
+   ]
+  },
+  "literature|print|old|pdf": {
+   "table": "literature_old",
+   "exact": false,
+   "why_he": "מדדנו ספרות רק בסריקות של מהדורות ישנות.",
+   "why_en": "We measured literature only on scans of old editions.",
+   "preset": "literature",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature -o out.txt",
+   "preset_en": "In the app: choose \"Literature\" in the model menu. Command line: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature -o out.txt",
+   "also": [
+    "old_print"
+   ]
+  },
+  "literature|print|old|phone": {
+   "table": "literature_old",
+   "exact": false,
+   "why_he": "מדדנו ספרות רק בסריקות של מהדורות ישנות.",
+   "why_en": "We measured literature only on scans of old editions.",
+   "preset": "literature",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature -o out.txt",
+   "preset_en": "In the app: choose \"Literature\" in the model menu. Command line: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature -o out.txt",
+   "also": [
+    "old_print"
+   ]
+  },
+  "literature|print|old|scanner": {
+   "table": "literature_old",
+   "exact": true,
+   "preset": "literature",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature -o out.txt",
+   "preset_en": "In the app: choose \"Literature\" in the model menu. Command line: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature -o out.txt",
+   "also": [
+    "old_print"
+   ]
+  },
+  "office|handwriting|new|pdf": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.2.0.",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.2.0.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "office|handwriting|new|phone": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.2.0.",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.2.0.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "office|handwriting|new|scanner": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.2.0.",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.2.0.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "office|handwriting|old|pdf": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.2.0), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.2.0); old hands differ a lot.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "office|handwriting|old|phone": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.2.0), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.2.0); old hands differ a lot.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "office|handwriting|old|scanner": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.2.0), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.2.0); old hands differ a lot.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "office|print|new|pdf": {
+   "table": "official_digital",
+   "exact": false,
+   "why_he": "עוד לא מדדנו קבצי PDF של מסמכי משרד. המדידה הקרובה: עמודי פרסומים רשמיים מתוך PDF, שנקראו כתמונה. שכבת טקסט תקינה נקראת ישירות, ולא נמדדה.",
+   "why_en": "We have not measured office PDF files. Nearest: official publications' pages from PDF read as images. A good text layer is read directly and was not measured.",
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt"
+  },
+  "office|print|new|phone": {
+   "table": "office_phone",
+   "exact": true,
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "also": [
+    "hard_phone",
+    "official_phone"
+   ]
+  },
+  "office|print|new|scanner": {
+   "table": "office_scan",
+   "exact": true,
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "also": [
+    "official_scan"
+   ]
+  },
+  "office|print|old|pdf": {
+   "table": "old_print",
+   "exact": false,
+   "why_he": "עוד לא מדדנו את סוג המסמך הזה בדפוס ישן. המדידה הקרובה: עמודי דפוס ישן (ספרים, עיתונים, חוקים).",
+   "why_en": "We have not measured this kind of document in old print. Nearest: old printed pages (books, newspapers, laws).",
+   "preset": "old",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt",
+   "preset_en": "In the app: choose \"Old print\" in the model menu. Command line: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt"
+  },
+  "office|print|old|phone": {
+   "table": "old_print",
+   "exact": false,
+   "why_he": "עוד לא מדדנו את סוג המסמך הזה בדפוס ישן. המדידה הקרובה: עמודי דפוס ישן (ספרים, עיתונים, חוקים).",
+   "why_en": "We have not measured this kind of document in old print. Nearest: old printed pages (books, newspapers, laws).",
+   "preset": "old",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt",
+   "preset_en": "In the app: choose \"Old print\" in the model menu. Command line: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt"
+  },
+  "office|print|old|scanner": {
+   "table": "old_print",
+   "exact": false,
+   "why_he": "עוד לא מדדנו את סוג המסמך הזה בדפוס ישן. המדידה הקרובה: עמודי דפוס ישן (ספרים, עיתונים, חוקים).",
+   "why_en": "We have not measured this kind of document in old print. Nearest: old printed pages (books, newspapers, laws).",
+   "preset": "old",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt",
+   "preset_en": "In the app: choose \"Old print\" in the model menu. Command line: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt"
+  },
+  "pointed|handwriting|new|pdf": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.2.0.",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.2.0.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "pointed|handwriting|new|phone": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.2.0.",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.2.0.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "pointed|handwriting|new|scanner": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.2.0.",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.2.0.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "pointed|handwriting|old|pdf": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.2.0), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.2.0); old hands differ a lot.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "pointed|handwriting|old|phone": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.2.0), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.2.0); old hands differ a lot.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "pointed|handwriting|old|scanner": {
+   "table": "handwriting_lines",
+   "exact": false,
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.2.0), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.2.0); old hands differ a lot.",
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
+  },
+  "pointed|print|new|pdf": {
+   "table": "pointed_old",
+   "exact": false,
+   "why_he": "עוד לא מדדנו דפוס מנוקד חדש. המדידה הקרובה: ספרות מנוקדת ממהדורות ישנות (סריקות, שתי מהדורות).",
+   "why_en": "We have not measured newly printed pointed text. Nearest: pointed literature in old editions (scans, two editions).",
+   "preset": "pointed",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס מנוקד”. בשורת הפקודה: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt",
+   "preset_en": "In the app: choose \"Pointed\" in the model menu. Command line: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt"
+  },
+  "pointed|print|new|phone": {
+   "table": "pointed_old",
+   "exact": false,
+   "why_he": "עוד לא מדדנו דפוס מנוקד חדש. המדידה הקרובה: ספרות מנוקדת ממהדורות ישנות (סריקות, שתי מהדורות).",
+   "why_en": "We have not measured newly printed pointed text. Nearest: pointed literature in old editions (scans, two editions).",
+   "preset": "pointed",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס מנוקד”. בשורת הפקודה: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt",
+   "preset_en": "In the app: choose \"Pointed\" in the model menu. Command line: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt"
+  },
+  "pointed|print|new|scanner": {
+   "table": "pointed_old",
+   "exact": false,
+   "why_he": "עוד לא מדדנו דפוס מנוקד חדש. המדידה הקרובה: ספרות מנוקדת ממהדורות ישנות (סריקות, שתי מהדורות).",
+   "why_en": "We have not measured newly printed pointed text. Nearest: pointed literature in old editions (scans, two editions).",
+   "preset": "pointed",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס מנוקד”. בשורת הפקודה: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt",
+   "preset_en": "In the app: choose \"Pointed\" in the model menu. Command line: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt"
+  },
+  "pointed|print|old|pdf": {
+   "table": "pointed_old",
+   "exact": false,
+   "why_he": "מדדנו דפוס מנוקד רק בסריקות.",
+   "why_en": "We measured pointed print only on scans.",
+   "preset": "pointed",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס מנוקד”. בשורת הפקודה: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt",
+   "preset_en": "In the app: choose \"Pointed\" in the model menu. Command line: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt"
+  },
+  "pointed|print|old|phone": {
+   "table": "pointed_old",
+   "exact": false,
+   "why_he": "מדדנו דפוס מנוקד רק בסריקות.",
+   "why_en": "We measured pointed print only on scans.",
+   "preset": "pointed",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס מנוקד”. בשורת הפקודה: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt",
+   "preset_en": "In the app: choose \"Pointed\" in the model menu. Command line: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt"
+  },
+  "pointed|print|old|scanner": {
+   "table": "pointed_old",
+   "exact": true,
+   "preset": "pointed",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס מנוקד”. בשורת הפקודה: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt",
+   "preset_en": "In the app: choose \"Pointed\" in the model menu. Command line: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt"
+  }
+ },
+ "tables": {
+  "office_scan": {
+   "title_he": "מסמכי משרד מודפסים, סריקות",
+   "title_en": "Printed office documents, scans",
+   "set_he": "PH1 · 25 עמודים, 25 תמונות · heocr 0.4.2, נמדד ב-4.12.2026",
+   "set_en": "PH1 · 25 pages, 25 images · heocr 0.4.2, measured 4 December 2026",
+   "metrics": [
+    {
+     "key": "P",
+     "label_he": "שגיאות תווים, כולל סדר קריאה",
+     "label_en": "Character errors, reading order included",
+     "better": "low"
+    },
+    {
+     "key": "O",
+     "label_he": "אותיות בלבד, בלי סדר",
+     "label_en": "Letters only, no order",
+     "better": "low"
+    }
+   ],
+   "main": "P",
+   "rows": [
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.2",
+     "system_en": "heocr 0.4.2",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "P": 0.2795,
+      "O": 0.2119
+     },
+     "intervals": {
+      "P": [
+       0.1015,
+       0.5107
+      ],
+      "O": [
+       0.0817,
+       0.3898
+      ]
+     },
+     "detail_he": "heocr 0.4.2, נמדד ב-4.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.10–0.51% · הנתון הרשום של הקבוצה: 0.33% | אותיות בלבד, בלי סדר: מרווח 0.08–0.39% · הנתון הרשום של הקבוצה: 0.22%",
+     "notes_he": [
+      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
+     ],
+     "detail_en": "heocr 0.4.2, measured 4 December 2026 | Character errors, reading order included: interval 0.10–0.51% · the set's registered figure: 0.33% | Letters only, no order: interval 0.08–0.39% · the set's registered figure: 0.22%",
+     "notes_en": [
+      "The photo reader was developed after earlier results on these sets were known."
+     ]
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "system_he": "OpenAI gpt-6.1-terra",
+     "system_en": "OpenAI gpt-6.1-terra",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 0.3611,
+      "O": 0.4106
+     },
+     "intervals": {
+      "P": [
+       0.1926,
+       0.6043
+      ],
+      "O": [
+       0.2178,
+       0.685
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.19–0.60% · הנתון הרשום של הקבוצה: 0.35% | אותיות בלבד, בלי סדר: מרווח 0.22–0.69% · הנתון הרשום של הקבוצה: 0.40%",
+     "notes_he": [
+      "‏5 מתוך 52 צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
+     ],
+     "detail_en": "Character errors, reading order included: interval 0.19–0.60% · the set's registered figure: 0.35% | Letters only, no order: interval 0.22–0.69% · the set's registered figure: 0.40%",
+     "notes_en": [
+      "5 of 52 photos were over the service's size limit and were sent smaller. (counted over all 52 images of the set, scans and photos together)"
+     ]
+    },
+    {
+     "id": "rivok-full",
+     "system_he": "Rivok Full",
+     "system_en": "Rivok Full",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 1.1629,
+      "O": 1.2985
+     },
+     "intervals": {
+      "P": [
+       0.7143,
+       1.7276
+      ],
+      "O": [
+       0.7827,
+       1.9332
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.71–1.73% · הנתון הרשום של הקבוצה: 1.13% | אותיות בלבד, בלי סדר: מרווח 0.78–1.93% · הנתון הרשום של הקבוצה: 1.27%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 0.71–1.73% · the set's registered figure: 1.13% | Letters only, no order: interval 0.78–1.93% · the set's registered figure: 1.27%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-lite",
+     "system_he": "Rivok Lite",
+     "system_en": "Rivok Lite",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 2.7639,
+      "O": 3.0477
+     },
+     "intervals": {
+      "P": [
+       1.6451,
+       4.1873
+      ],
+      "O": [
+       1.7978,
+       4.6202
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 1.65–4.19% · הנתון הרשום של הקבוצה: 2.77% | אותיות בלבד, בלי סדר: מרווח 1.80–4.62% · הנתון הרשום של הקבוצה: 3.04%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 1.65–4.19% · the set's registered figure: 2.77% | Letters only, no order: interval 1.80–4.62% · the set's registered figure: 3.04%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-best",
+     "system_he": "Tesseract (Best)",
+     "system_en": "Tesseract (Best)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 3.8419,
+      "O": 4.3731
+     },
+     "intervals": {
+      "P": [
+       2.4899,
+       5.5061
+      ],
+      "O": [
+       2.7844,
+       6.3466
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 2.49–5.51% · הנתון הרשום של הקבוצה: 3.63% | אותיות בלבד, בלי סדר: מרווח 2.78–6.35% · הנתון הרשום של הקבוצה: 4.10%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 2.49–5.51% · the set's registered figure: 3.63% | Letters only, no order: interval 2.78–6.35% · the set's registered figure: 4.10%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-fast",
+     "system_he": "Tesseract (Fast)",
+     "system_en": "Tesseract (Fast)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 3.9004,
+      "O": 4.4903
+     },
+     "intervals": {
+      "P": [
+       2.5586,
+       5.5792
+      ],
+      "O": [
+       2.9295,
+       6.431
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 2.56–5.58% · הנתון הרשום של הקבוצה: 3.74% | אותיות בלבד, בלי סדר: מרווח 2.93–6.43% · הנתון הרשום של הקבוצה: 4.29%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 2.56–5.58% · the set's registered figure: 3.74% | Letters only, no order: interval 2.93–6.43% · the set's registered figure: 4.29%",
+     "notes_en": []
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "system_he": "Claude Haiku 5.5",
+     "system_en": "Claude Haiku 5.5",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 3.9278,
+      "O": 3.8702
+     },
+     "intervals": {
+      "P": [
+       1.8011,
+       6.4194
+      ],
+      "O": [
+       1.8063,
+       6.1971
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 1.80–6.42% · הנתון הרשום של הקבוצה: 4.05% | אותיות בלבד, בלי סדר: מרווח 1.81–6.20% · הנתון הרשום של הקבוצה: 3.90%",
+     "notes_he": [
+      "בצילום אחד המודל חזר על כמה שורות עד שנקטע; זה נספר כפי שהוחזר. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)",
+      "‏5 מתוך 52 צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
+     ],
+     "detail_en": "Character errors, reading order included: interval 1.80–6.42% · the set's registered figure: 4.05% | Letters only, no order: interval 1.81–6.20% · the set's registered figure: 3.90%",
+     "notes_en": [
+      "On one photo the model repeated a few lines until it was cut off; it counts as returned. (counted over all 52 images of the set, scans and photos together)",
+      "5 of 52 photos were over the service's size limit and were sent smaller. (counted over all 52 images of the set, scans and photos together)"
+     ]
+    },
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash",
+     "system_en": "Gemini 3.8 Flash",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 13.2725,
+      "O": 4.3382
+     },
+     "intervals": {
+      "P": [
+       3.2081,
+       26.4642
+      ],
+      "O": [
+       0.215,
+       12.3881
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 3.21–26.46% · הנתון הרשום של הקבוצה: 15.89% | אותיות בלבד, בלי סדר: מרווח 0.21–12.39% · הנתון הרשום של הקבוצה: 3.19%",
+     "notes_he": [
+      "מסנן הבטיחות של השירות סירב לקרוא 4 מתוך 52 תמונות; הן נספרות כריקות. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
+     ],
+     "detail_en": "Character errors, reading order included: interval 3.21–26.46% · the set's registered figure: 15.89% | Letters only, no order: interval 0.21–12.39% · the set's registered figure: 3.19%",
+     "notes_en": [
+      "The service's safety filter refused 4 of 52 images; they count as blank. (counted over all 52 images of the set, scans and photos together)"
+     ]
+    },
+    {
+     "id": "google-vision",
+     "system_he": "Google Vision",
+     "system_en": "Google Vision",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 17.7834,
+      "O": 0.5708
+     },
+     "intervals": {
+      "P": [
+       7.6021,
+       29.1343
+      ],
+      "O": [
+       0.2703,
+       0.9485
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.60–29.13% · הנתון הרשום של הקבוצה: 25.15% | אותיות בלבד, בלי סדר: מרווח 0.27–0.95% · הנתון הרשום של הקבוצה: 0.61%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 7.60–29.13% · the set's registered figure: 25.15% | Letters only, no order: interval 0.27–0.95% · the set's registered figure: 0.61%",
+     "notes_en": []
+    },
+    {
+     "id": "google-docai",
+     "system_he": "Google Document AI",
+     "system_en": "Google Document AI",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 17.9248,
+      "O": 1.1977
+     },
+     "intervals": {
+      "P": [
+       7.8543,
+       29.1652
+      ],
+      "O": [
+       0.5107,
+       2.0028
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.85–29.17% · הנתון הרשום של הקבוצה: 25.07% | אותיות בלבד, בלי סדר: מרווח 0.51–2.00% · הנתון הרשום של הקבוצה: 1.24%",
+     "notes_he": [
+      "‏5 מתוך 52 צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
+     ],
+     "detail_en": "Character errors, reading order included: interval 7.85–29.17% · the set's registered figure: 25.07% | Letters only, no order: interval 0.51–2.00% · the set's registered figure: 1.24%",
+     "notes_en": [
+      "5 of 52 photos were over the service's size limit and were sent smaller. (counted over all 52 images of the set, scans and photos together)"
+     ]
+    },
+    {
+     "id": "rivok-paddle",
+     "system_he": "Rivok Paddle",
+     "system_en": "Rivok Paddle",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 40.9045,
+      "O": 24.6741
+     },
+     "intervals": {
+      "P": [
+       31.6015,
+       49.8021
+      ],
+      "O": [
+       17.2054,
+       31.5365
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 31.60–49.80% · הנתון הרשום של הקבוצה: 44.58% | אותיות בלבד, בלי סדר: מרווח 17.21–31.54% · הנתון הרשום של הקבוצה: 21.12%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 31.60–49.80% · the set's registered figure: 44.58% | Letters only, no order: interval 17.21–31.54% · the set's registered figure: 21.12%",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "ב„אותיות בלבד, בלי סדר” שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
+    "נתון משולב שנקבע אחרי שהתוצאות היו ידועות; שגיאה של תמונה מוגבלת ל-100%.",
+    "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
+   ],
+   "notes_en": [
+    "In “Letters only, no order” the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
+    "Combined figure, set after the results were known; an image's error is capped at 100%.",
+    "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
+   ],
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "on_site": "benchmarks.html#modern (documents: office)",
+   "best": {
+    "P": [
+     "heocr"
+    ],
+    "O": [
+     "heocr"
+    ]
+   }
+  },
+  "office_phone": {
+   "title_he": "מסמכי משרד מודפסים, צילומי טלפון",
+   "title_en": "Printed office documents, phone photos",
+   "set_he": "PH1 · 25 עמודים, 27 תמונות · heocr 0.4.2, נמדד ב-4.12.2026",
+   "set_en": "PH1 · 25 pages, 27 images · heocr 0.4.2, measured 4 December 2026",
+   "metrics": [
+    {
+     "key": "P",
+     "label_he": "שגיאות תווים, כולל סדר קריאה",
+     "label_en": "Character errors, reading order included",
+     "better": "low"
+    },
+    {
+     "key": "O",
+     "label_he": "אותיות בלבד, בלי סדר",
+     "label_en": "Letters only, no order",
+     "better": "low"
+    }
+   ],
+   "main": "P",
+   "rows": [
+    {
+     "id": "gpt-6.1-terra",
+     "system_he": "OpenAI gpt-6.1-terra",
+     "system_en": "OpenAI gpt-6.1-terra",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 0.659,
+      "O": 0.7473
+     },
+     "intervals": {
+      "P": [
+       0.3674,
+       1.1137
+      ],
+      "O": [
+       0.4205,
+       1.2436
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.37–1.11% · הנתון הרשום של הקבוצה: 0.67% | אותיות בלבד, בלי סדר: מרווח 0.42–1.24% · הנתון הרשום של הקבוצה: 0.75%",
+     "notes_he": [
+      "‏5 מתוך 52 צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
+     ],
+     "detail_en": "Character errors, reading order included: interval 0.37–1.11% · the set's registered figure: 0.67% | Letters only, no order: interval 0.42–1.24% · the set's registered figure: 0.75%",
+     "notes_en": [
+      "5 of 52 photos were over the service's size limit and were sent smaller. (counted over all 52 images of the set, scans and photos together)"
+     ]
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.2",
+     "system_en": "heocr 0.4.2",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "P": 0.9813,
+      "O": 1.0979
+     },
+     "intervals": {
+      "P": [
+       0.5328,
+       1.5514
+      ],
+      "O": [
+       0.5934,
+       1.7298
+      ]
+     },
+     "detail_he": "heocr 0.4.2, נמדד ב-4.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.53–1.55% · הנתון הרשום של הקבוצה: 1.00% | אותיות בלבד, בלי סדר: מרווח 0.59–1.73% · הנתון הרשום של הקבוצה: 1.13%",
+     "notes_he": [
+      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
+     ],
+     "detail_en": "heocr 0.4.2, measured 4 December 2026 | Character errors, reading order included: interval 0.53–1.55% · the set's registered figure: 1.00% | Letters only, no order: interval 0.59–1.73% · the set's registered figure: 1.13%",
+     "notes_en": [
+      "The photo reader was developed after earlier results on these sets were known."
+     ]
+    },
+    {
+     "id": "rivok-full",
+     "system_he": "Rivok Full",
+     "system_en": "Rivok Full",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 11.5039,
+      "O": 10.6985
+     },
+     "intervals": {
+      "P": [
+       6.8529,
+       16.4701
+      ],
+      "O": [
+       6.2967,
+       15.3721
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.85–16.47% · הנתון הרשום של הקבוצה: 11.50% | אותיות בלבד, בלי סדר: מרווח 6.30–15.37% · הנתון הרשום של הקבוצה: 10.47%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 6.85–16.47% · the set's registered figure: 11.50% | Letters only, no order: interval 6.30–15.37% · the set's registered figure: 10.47%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-lite",
+     "system_he": "Rivok Lite",
+     "system_en": "Rivok Lite",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 13.1168,
+      "O": 12.5256
+     },
+     "intervals": {
+      "P": [
+       8.3372,
+       18.1222
+      ],
+      "O": [
+       8.0672,
+       17.3441
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.34–18.12% · הנתון הרשום של הקבוצה: 13.15% | אותיות בלבד, בלי סדר: מרווח 8.07–17.34% · הנתון הרשום של הקבוצה: 12.33%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 8.34–18.12% · the set's registered figure: 13.15% | Letters only, no order: interval 8.07–17.34% · the set's registered figure: 12.33%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-best",
+     "system_he": "Tesseract (Best)",
+     "system_en": "Tesseract (Best)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 13.9044,
+      "O": 13.4745
+     },
+     "intervals": {
+      "P": [
+       9.2137,
+       18.9224
+      ],
+      "O": [
+       8.9771,
+       18.4003
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.21–18.92% · הנתון הרשום של הקבוצה: 13.97% | אותיות בלבד, בלי סדר: מרווח 8.98–18.40% · הנתון הרשום של הקבוצה: 13.29%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 9.21–18.92% · the set's registered figure: 13.97% | Letters only, no order: interval 8.98–18.40% · the set's registered figure: 13.29%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-fast",
+     "system_he": "Tesseract (Fast)",
+     "system_en": "Tesseract (Fast)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 14.3033,
+      "O": 14.0097
+     },
+     "intervals": {
+      "P": [
+       9.4921,
+       19.3838
+      ],
+      "O": [
+       9.4068,
+       19.0161
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.49–19.38% · הנתון הרשום של הקבוצה: 14.30% | אותיות בלבד, בלי סדר: מרווח 9.41–19.02% · הנתון הרשום של הקבוצה: 13.76%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 9.49–19.38% · the set's registered figure: 14.30% | Letters only, no order: interval 9.41–19.02% · the set's registered figure: 13.76%",
+     "notes_en": []
+    },
+    {
+     "id": "google-vision",
+     "system_he": "Google Vision",
+     "system_en": "Google Vision",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 14.8364,
+      "O": 1.1947
+     },
+     "intervals": {
+      "P": [
+       5.9783,
+       25.1271
+      ],
+      "O": [
+       0.5143,
+       2.1664
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.98–25.13% · הנתון הרשום של הקבוצה: 19.09% | אותיות בלבד, בלי סדר: מרווח 0.51–2.17% · הנתון הרשום של הקבוצה: 1.27%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 5.98–25.13% · the set's registered figure: 19.09% | Letters only, no order: interval 0.51–2.17% · the set's registered figure: 1.27%",
+     "notes_en": []
+    },
+    {
+     "id": "google-docai",
+     "system_he": "Google Document AI",
+     "system_en": "Google Document AI",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 15.1171,
+      "O": 1.1009
+     },
+     "intervals": {
+      "P": [
+       6.2302,
+       25.8007
+      ],
+      "O": [
+       0.4951,
+       1.9252
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.23–25.80% · הנתון הרשום של הקבוצה: 19.31% | אותיות בלבד, בלי סדר: מרווח 0.50–1.93% · הנתון הרשום של הקבוצה: 1.05%",
+     "notes_he": [
+      "‏5 מתוך 52 צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
+     ],
+     "detail_en": "Character errors, reading order included: interval 6.23–25.80% · the set's registered figure: 19.31% | Letters only, no order: interval 0.50–1.93% · the set's registered figure: 1.05%",
+     "notes_en": [
+      "5 of 52 photos were over the service's size limit and were sent smaller. (counted over all 52 images of the set, scans and photos together)"
+     ]
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "system_he": "Claude Haiku 5.5",
+     "system_en": "Claude Haiku 5.5",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 23.9077,
+      "O": 24.3387
+     },
+     "intervals": {
+      "P": [
+       8.9818,
+       42.5121
+      ],
+      "O": [
+       9.0783,
+       43.4014
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.98–42.51% · הנתון הרשום של הקבוצה: 74.71% | אותיות בלבד, בלי סדר: מרווח 9.08–43.40% · הנתון הרשום של הקבוצה: 77.21%",
+     "notes_he": [
+      "בצילום אחד המודל חזר על כמה שורות עד שנקטע; זה נספר כפי שהוחזר. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)",
+      "‏5 מתוך 52 צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
+     ],
+     "detail_en": "Character errors, reading order included: interval 8.98–42.51% · the set's registered figure: 74.71% | Letters only, no order: interval 9.08–43.40% · the set's registered figure: 77.21%",
+     "notes_en": [
+      "On one photo the model repeated a few lines until it was cut off; it counts as returned. (counted over all 52 images of the set, scans and photos together)",
+      "5 of 52 photos were over the service's size limit and were sent smaller. (counted over all 52 images of the set, scans and photos together)"
+     ]
+    },
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash",
+     "system_en": "Gemini 3.8 Flash",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 26.9921,
+      "O": 23.9898
+     },
+     "intervals": {
+      "P": [
+       11.5838,
+       45.6867
+      ],
+      "O": [
+       8.646,
+       43.2416
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.58–45.69% · הנתון הרשום של הקבוצה: 25.68% | אותיות בלבד, בלי סדר: מרווח 8.65–43.24% · הנתון הרשום של הקבוצה: 21.70%",
+     "notes_he": [
+      "מסנן הבטיחות של השירות סירב לקרוא 4 מתוך 52 תמונות; הן נספרות כריקות. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
+     ],
+     "detail_en": "Character errors, reading order included: interval 11.58–45.69% · the set's registered figure: 25.68% | Letters only, no order: interval 8.65–43.24% · the set's registered figure: 21.70%",
+     "notes_en": [
+      "The service's safety filter refused 4 of 52 images; they count as blank. (counted over all 52 images of the set, scans and photos together)"
+     ]
+    },
+    {
+     "id": "rivok-paddle",
+     "system_he": "Rivok Paddle",
+     "system_en": "Rivok Paddle",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 40.9227,
+      "O": 27.8086
+     },
+     "intervals": {
+      "P": [
+       28.1424,
+       54.6947
+      ],
+      "O": [
+       16.0591,
+       42.2385
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 28.14–54.69% · הנתון הרשום של הקבוצה: 42.89% | אותיות בלבד, בלי סדר: מרווח 16.06–42.24% · הנתון הרשום של הקבוצה: 25.10%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 28.14–54.69% · the set's registered figure: 42.89% | Letters only, no order: interval 16.06–42.24% · the set's registered figure: 25.10%",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "ב„אותיות בלבד, בלי סדר” שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
+    "נתון משולב שנקבע אחרי שהתוצאות היו ידועות; שגיאה של תמונה מוגבלת ל-100%.",
+    "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
+   ],
+   "notes_en": [
+    "In “Letters only, no order” the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
+    "Combined figure, set after the results were known; an image's error is capped at 100%.",
+    "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
+   ],
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "on_site": "benchmarks.html#modern (documents: office)",
+   "best": {
+    "P": [
+     "gpt-6.1-terra"
+    ],
+    "O": [
+     "gpt-6.1-terra"
+    ]
+   }
+  },
+  "hard_phone": {
+   "title_he": "צילומי טלפון בתנאים קשים",
+   "title_en": "Phone photos in hard conditions",
+   "set_he": "PS-v1 · 12 עמודים, 144 צילומים · heocr 0.4.2, נמדד ב-4.12.2026",
+   "set_en": "PS-v1 · 12 pages, 144 photos · heocr 0.4.2, measured 4 December 2026",
+   "metrics": [
+    {
+     "key": "P",
+     "label_he": "שגיאות תווים, כולל סדר קריאה",
+     "label_en": "Character errors, reading order included",
+     "better": "low"
+    },
+    {
+     "key": "O",
+     "label_he": "אותיות בלבד, בלי סדר",
+     "label_en": "Letters only, no order",
+     "better": "low"
+    },
+    {
+     "key": "P_flat",
+     "label_he": "שטוח",
+     "label_en": "Flat",
+     "better": "low"
+    },
+    {
+     "key": "P_angle",
+     "label_he": "בזווית",
+     "label_en": "Angle",
+     "better": "low"
+    },
+    {
+     "key": "P_crumpled",
+     "label_he": "מקומט",
+     "label_en": "Crumpled",
+     "better": "low"
+    },
+    {
+     "key": "P_lowlight",
+     "label_he": "חשוך",
+     "label_en": "Dark",
+     "better": "low"
+    }
+   ],
+   "main": "P",
+   "rows": [
+    {
+     "id": "gpt-6.1-terra",
+     "system_he": "OpenAI gpt-6.1-terra",
+     "system_en": "OpenAI gpt-6.1-terra",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 4.6268,
+      "O": 4.7045,
+      "P_flat": 6.0552,
+      "P_angle": 6.5589,
+      "P_crumpled": 4.2389,
+      "P_lowlight": 1.6544
+     },
+     "intervals": {
+      "P": [
+       1.2221,
+       10.3332
+      ],
+      "O": [
+       1.0319,
+       11.0511
+      ],
+      "P_flat": [
+       1.0015,
+       12.4713
+      ],
+      "P_angle": [
+       1.1102,
+       16.2454
+      ],
+      "P_crumpled": [
+       0.7289,
+       10.5378
+      ],
+      "P_lowlight": [
+       0.2548,
+       4.1074
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 1.22–10.33% · הנתון הרשום של הקבוצה: 3.99% | אותיות בלבד, בלי סדר: מרווח 1.03–11.05% · הנתון הרשום של הקבוצה: 4.18% | שטוח: מרווח 1.00–12.47% · הנתון הרשום של הקבוצה: 5.55% | בזווית: מרווח 1.11–16.25% · הנתון הרשום של הקבוצה: 5.33% | מקומט: מרווח 0.73–10.54% · הנתון הרשום של הקבוצה: 3.56% | חשוך: מרווח 0.25–4.11% · הנתון הרשום של הקבוצה: 1.51%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 1.22–10.33% · the set's registered figure: 3.99% | Letters only, no order: interval 1.03–11.05% · the set's registered figure: 4.18% | Flat: interval 1.00–12.47% · the set's registered figure: 5.55% | Angle: interval 1.11–16.25% · the set's registered figure: 5.33% | Crumpled: interval 0.73–10.54% · the set's registered figure: 3.56% | Dark: interval 0.25–4.11% · the set's registered figure: 1.51%",
+     "notes_en": []
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.2",
+     "system_en": "heocr 0.4.2",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "P": 5.2888,
+      "O": 4.1721,
+      "P_flat": 4.7239,
+      "P_angle": 9.3535,
+      "P_crumpled": 4.4567,
+      "P_lowlight": 2.6212
+     },
+     "intervals": {
+      "P": [
+       2.6611,
+       8.7046
+      ],
+      "O": [
+       2.3416,
+       6.5243
+      ],
+      "P_flat": [
+       0.7036,
+       10.952
+      ],
+      "P_angle": [
+       4.3325,
+       16.349
+      ],
+      "P_crumpled": [
+       2.4143,
+       7.6225
+      ],
+      "P_lowlight": [
+       0.9841,
+       5.3582
+      ]
+     },
+     "detail_he": "heocr 0.4.2, נמדד ב-4.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 2.66–8.70% · הנתון הרשום של הקבוצה: 4.83% | אותיות בלבד, בלי סדר: מרווח 2.34–6.52% · הנתון הרשום של הקבוצה: 3.96% | שטוח: מרווח 0.70–10.95% · הנתון הרשום של הקבוצה: 4.56% | בזווית: מרווח 4.33–16.35% · הנתון הרשום של הקבוצה: 8.20% | מקומט: מרווח 2.41–7.62% · הנתון הרשום של הקבוצה: 4.01% | חשוך: מרווח 0.98–5.36% · הנתון הרשום של הקבוצה: 2.54%",
+     "notes_he": [
+      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
+     ],
+     "detail_en": "heocr 0.4.2, measured 4 December 2026 | Character errors, reading order included: interval 2.66–8.70% · the set's registered figure: 4.83% | Letters only, no order: interval 2.34–6.52% · the set's registered figure: 3.96% | Flat: interval 0.70–10.95% · the set's registered figure: 4.56% | Angle: interval 4.33–16.35% · the set's registered figure: 8.20% | Crumpled: interval 2.41–7.62% · the set's registered figure: 4.01% | Dark: interval 0.98–5.36% · the set's registered figure: 2.54%",
+     "notes_en": [
+      "The photo reader was developed after earlier results on these sets were known."
+     ]
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "system_he": "Claude Haiku 5.5",
+     "system_en": "Claude Haiku 5.5",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 17.1836,
+      "O": 16.0944,
+      "P_flat": 17.2704,
+      "P_angle": 9.759,
+      "P_crumpled": 39.6384,
+      "P_lowlight": 2.0667
+     },
+     "intervals": {
+      "P": [
+       13.7308,
+       20.6273
+      ],
+      "O": [
+       12.0718,
+       20.2364
+      ],
+      "P_flat": [
+       10.0807,
+       24.3074
+      ],
+      "P_angle": [
+       3.6667,
+       17.4995
+      ],
+      "P_crumpled": [
+       32.1795,
+       47.9685
+      ],
+      "P_lowlight": [
+       0.9771,
+       3.5452
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 13.73–20.63% · הנתון הרשום של הקבוצה: 17.57% | אותיות בלבד, בלי סדר: מרווח 12.07–20.24% · הנתון הרשום של הקבוצה: 16.42% | שטוח: מרווח 10.08–24.31% · הנתון הרשום של הקבוצה: 19.92% | בזווית: מרווח 3.67–17.50% · הנתון הרשום של הקבוצה: 9.42% | מקומט: מרווח 32.18–47.97% · הנתון הרשום של הקבוצה: 38.87% | חשוך: מרווח 0.98–3.55% · הנתון הרשום של הקבוצה: 2.09%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 13.73–20.63% · the set's registered figure: 17.57% | Letters only, no order: interval 12.07–20.24% · the set's registered figure: 16.42% | Flat: interval 10.08–24.31% · the set's registered figure: 19.92% | Angle: interval 3.67–17.50% · the set's registered figure: 9.42% | Crumpled: interval 32.18–47.97% · the set's registered figure: 38.87% | Dark: interval 0.98–3.55% · the set's registered figure: 2.09%",
+     "notes_en": []
+    },
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash",
+     "system_en": "Gemini 3.8 Flash",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 17.3978,
+      "O": 14.3981,
+      "P_flat": 16.8526,
+      "P_angle": 8.0755,
+      "P_crumpled": 34.969,
+      "P_lowlight": 9.6942
+     },
+     "intervals": {
+      "P": [
+       12.3533,
+       22.8093
+      ],
+      "O": [
+       10.5302,
+       18.5942
+      ],
+      "P_flat": [
+       7.33,
+       27.8827
+      ],
+      "P_angle": [
+       1.8833,
+       15.5403
+      ],
+      "P_crumpled": [
+       26.023,
+       42.8082
+      ],
+      "P_lowlight": [
+       1.6224,
+       19.2534
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 12.35–22.81% · הנתון הרשום של הקבוצה: 19.27% · תמונות שהשגיאה שלהן הוגבלה ל-100%: 1 | אותיות בלבד, בלי סדר: מרווח 10.53–18.59% · הנתון הרשום של הקבוצה: 15.34% · תמונות שהשגיאה שלהן הוגבלה ל-100%: 1 | שטוח: מרווח 7.33–27.88% · הנתון הרשום של הקבוצה: 22.34% | בזווית: מרווח 1.88–15.54% · הנתון הרשום של הקבוצה: 7.74% | מקומט: מרווח 26.02–42.81% · הנתון הרשום של הקבוצה: 33.26% | חשוך: מרווח 1.62–19.25% · הנתון הרשום של הקבוצה: 13.72%",
+     "notes_he": [
+      "מסנן הבטיחות של השירות סירב לקרוא 10 מתוך 144 תמונות; הן נספרות כריקות."
+     ],
+     "detail_en": "Character errors, reading order included: interval 12.35–22.81% · the set's registered figure: 19.27% · images capped at 100% error: 1 | Letters only, no order: interval 10.53–18.59% · the set's registered figure: 15.34% · images capped at 100% error: 1 | Flat: interval 7.33–27.88% · the set's registered figure: 22.34% | Angle: interval 1.88–15.54% · the set's registered figure: 7.74% | Crumpled: interval 26.02–42.81% · the set's registered figure: 33.26% | Dark: interval 1.62–19.25% · the set's registered figure: 13.72%",
+     "notes_en": [
+      "The service's safety filter refused 10 of 144 images; they count as blank."
+     ]
+    },
+    {
+     "id": "google-vision",
+     "system_he": "Google Vision",
+     "system_en": "Google Vision",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 20.8098,
+      "O": 3.6261,
+      "P_flat": 21.6267,
+      "P_angle": 22.4139,
+      "P_crumpled": 19.7635,
+      "P_lowlight": 19.4351
+     },
+     "intervals": {
+      "P": [
+       7.6592,
+       35.9725
+      ],
+      "O": [
+       1.9799,
+       5.8147
+      ],
+      "P_flat": [
+       7.5696,
+       37.0082
+      ],
+      "P_angle": [
+       9.9238,
+       36.6041
+      ],
+      "P_crumpled": [
+       6.2106,
+       35.2743
+      ],
+      "P_lowlight": [
+       5.3782,
+       35.8312
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.66–35.97% · הנתון הרשום של הקבוצה: 25.77% | אותיות בלבד, בלי סדר: מרווח 1.98–5.81% · הנתון הרשום של הקבוצה: 3.46% | שטוח: מרווח 7.57–37.01% · הנתון הרשום של הקבוצה: 27.11% | בזווית: מרווח 9.92–36.60% · הנתון הרשום של הקבוצה: 26.12% | מקומט: מרווח 6.21–35.27% · הנתון הרשום של הקבוצה: 24.89% | חשוך: מרווח 5.38–35.83% · הנתון הרשום של הקבוצה: 24.96%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 7.66–35.97% · the set's registered figure: 25.77% | Letters only, no order: interval 1.98–5.81% · the set's registered figure: 3.46% | Flat: interval 7.57–37.01% · the set's registered figure: 27.11% | Angle: interval 9.92–36.60% · the set's registered figure: 26.12% | Crumpled: interval 6.21–35.27% · the set's registered figure: 24.89% | Dark: interval 5.38–35.83% · the set's registered figure: 24.96%",
+     "notes_en": []
+    },
+    {
+     "id": "google-docai",
+     "system_he": "Google Document AI",
+     "system_en": "Google Document AI",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 21.2896,
+      "O": 4.7303,
+      "P_flat": 21.9682,
+      "P_angle": 22.7346,
+      "P_crumpled": 20.7969,
+      "P_lowlight": 19.6588
+     },
+     "intervals": {
+      "P": [
+       8.3033,
+       35.9873
+      ],
+      "O": [
+       2.712,
+       7.0584
+      ],
+      "P_flat": [
+       7.2786,
+       37.534
+      ],
+      "P_angle": [
+       11.2578,
+       35.4852
+      ],
+      "P_crumpled": [
+       7.9242,
+       35.7266
+      ],
+      "P_lowlight": [
+       5.7753,
+       35.7456
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.30–35.99% · הנתון הרשום של הקבוצה: 26.16% | אותיות בלבד, בלי סדר: מרווח 2.71–7.06% · הנתון הרשום של הקבוצה: 4.56% | שטוח: מרווח 7.28–37.53% · הנתון הרשום של הקבוצה: 27.67% | בזווית: מרווח 11.26–35.49% · הנתון הרשום של הקבוצה: 25.89% | מקומט: מרווח 7.92–35.73% · הנתון הרשום של הקבוצה: 25.85% | חשוך: מרווח 5.78–35.75% · הנתון הרשום של הקבוצה: 25.22%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 8.30–35.99% · the set's registered figure: 26.16% | Letters only, no order: interval 2.71–7.06% · the set's registered figure: 4.56% | Flat: interval 7.28–37.53% · the set's registered figure: 27.67% | Angle: interval 11.26–35.49% · the set's registered figure: 25.89% | Crumpled: interval 7.92–35.73% · the set's registered figure: 25.85% | Dark: interval 5.78–35.75% · the set's registered figure: 25.22%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-full",
+     "system_he": "Rivok Full",
+     "system_en": "Rivok Full",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 33.6069,
+      "O": 32.8467,
+      "P_flat": 30.4397,
+      "P_angle": 29.4993,
+      "P_crumpled": 33.2871,
+      "P_lowlight": 41.2016
+     },
+     "intervals": {
+      "P": [
+       27.6901,
+       40.1747
+      ],
+      "O": [
+       27.5699,
+       38.3111
+      ],
+      "P_flat": [
+       21.7401,
+       38.8764
+      ],
+      "P_angle": [
+       22.6175,
+       37.1978
+      ],
+      "P_crumpled": [
+       25.2214,
+       41.5882
+      ],
+      "P_lowlight": [
+       32.7966,
+       49.2706
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 27.69–40.17% · הנתון הרשום של הקבוצה: 32.09% | אותיות בלבד, בלי סדר: מרווח 27.57–38.31% · הנתון הרשום של הקבוצה: 31.59% | שטוח: מרווח 21.74–38.88% · הנתון הרשום של הקבוצה: 30.59% | בזווית: מרווח 22.62–37.20% · הנתון הרשום של הקבוצה: 27.99% | מקומט: מרווח 25.22–41.59% · הנתון הרשום של הקבוצה: 30.39% | חשוך: מרווח 32.80–49.27% · הנתון הרשום של הקבוצה: 39.40%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 27.69–40.17% · the set's registered figure: 32.09% | Letters only, no order: interval 27.57–38.31% · the set's registered figure: 31.59% | Flat: interval 21.74–38.88% · the set's registered figure: 30.59% | Angle: interval 22.62–37.20% · the set's registered figure: 27.99% | Crumpled: interval 25.22–41.59% · the set's registered figure: 30.39% | Dark: interval 32.80–49.27% · the set's registered figure: 39.40%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-lite",
+     "system_he": "Rivok Lite",
+     "system_en": "Rivok Lite",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 33.8431,
+      "O": 32.8932,
+      "P_flat": 30.3899,
+      "P_angle": 30.1906,
+      "P_crumpled": 33.15,
+      "P_lowlight": 41.6418
+     },
+     "intervals": {
+      "P": [
+       27.9518,
+       40.4152
+      ],
+      "O": [
+       27.5438,
+       38.3988
+      ],
+      "P_flat": [
+       21.8267,
+       38.7358
+      ],
+      "P_angle": [
+       23.3527,
+       37.8894
+      ],
+      "P_crumpled": [
+       25.145,
+       41.5252
+      ],
+      "P_lowlight": [
+       33.1187,
+       49.7011
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 27.95–40.42% · הנתון הרשום של הקבוצה: 32.27% | אותיות בלבד, בלי סדר: מרווח 27.54–38.40% · הנתון הרשום של הקבוצה: 31.60% | שטוח: מרווח 21.83–38.74% · הנתון הרשום של הקבוצה: 30.58% | בזווית: מרווח 23.35–37.89% · הנתון הרשום של הקבוצה: 28.50% | מקומט: מרווח 25.14–41.53% · הנתון הרשום של הקבוצה: 30.21% | חשוך: מרווח 33.12–49.70% · הנתון הרשום של הקבוצה: 39.79%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 27.95–40.42% · the set's registered figure: 32.27% | Letters only, no order: interval 27.54–38.40% · the set's registered figure: 31.60% | Flat: interval 21.83–38.74% · the set's registered figure: 30.58% | Angle: interval 23.35–37.89% · the set's registered figure: 28.50% | Crumpled: interval 25.14–41.53% · the set's registered figure: 30.21% | Dark: interval 33.12–49.70% · the set's registered figure: 39.79%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-fast",
+     "system_he": "Tesseract (Fast)",
+     "system_en": "Tesseract (Fast)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 35.649,
+      "O": 35.308,
+      "P_flat": 30.6528,
+      "P_angle": 33.8787,
+      "P_crumpled": 35.6386,
+      "P_lowlight": 42.4258
+     },
+     "intervals": {
+      "P": [
+       29.0804,
+       43.0837
+      ],
+      "O": [
+       29.1146,
+       42.4243
+      ],
+      "P_flat": [
+       21.8674,
+       38.9871
+      ],
+      "P_angle": [
+       26.1121,
+       42.8765
+      ],
+      "P_crumpled": [
+       27.4381,
+       44.3804
+      ],
+      "P_lowlight": [
+       33.6049,
+       51.1218
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 29.08–43.08% · הנתון הרשום של הקבוצה: 33.96% | אותיות בלבד, בלי סדר: מרווח 29.11–42.42% · הנתון הרשום של הקבוצה: 33.89% | שטוח: מרווח 21.87–38.99% · הנתון הרשום של הקבוצה: 30.65% | בזווית: מרווח 26.11–42.88% · הנתון הרשום של הקבוצה: 31.90% | מקומט: מרווח 27.44–44.38% · הנתון הרשום של הקבוצה: 32.77% | חשוך: מרווח 33.60–51.12% · הנתון הרשום של הקבוצה: 40.51%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 29.08–43.08% · the set's registered figure: 33.96% | Letters only, no order: interval 29.11–42.42% · the set's registered figure: 33.89% | Flat: interval 21.87–38.99% · the set's registered figure: 30.65% | Angle: interval 26.11–42.88% · the set's registered figure: 31.90% | Crumpled: interval 27.44–44.38% · the set's registered figure: 32.77% | Dark: interval 33.60–51.12% · the set's registered figure: 40.51%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-best",
+     "system_he": "Tesseract (Best)",
+     "system_en": "Tesseract (Best)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 35.7575,
+      "O": 35.0074,
+      "P_flat": 31.2543,
+      "P_angle": 34.1988,
+      "P_crumpled": 35.1437,
+      "P_lowlight": 42.4331
+     },
+     "intervals": {
+      "P": [
+       28.866,
+       43.4575
+      ],
+      "O": [
+       28.5284,
+       42.4215
+      ],
+      "P_flat": [
+       22.4259,
+       39.4412
+      ],
+      "P_angle": [
+       26.2699,
+       43.4813
+      ],
+      "P_crumpled": [
+       26.676,
+       44.0277
+      ],
+      "P_lowlight": [
+       33.46,
+       51.2888
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 28.87–43.46% · הנתון הרשום של הקבוצה: 33.93% | אותיות בלבד, בלי סדר: מרווח 28.53–42.42% · הנתון הרשום של הקבוצה: 33.47% | שטוח: מרווח 22.43–39.44% · הנתון הרשום של הקבוצה: 30.99% | בזווית: מרווח 26.27–43.48% · הנתון הרשום של הקבוצה: 32.30% | מקומט: מרווח 26.68–44.03% · הנתון הרשום של הקבוצה: 32.04% | חשוך: מרווח 33.46–51.29% · הנתון הרשום של הקבוצה: 40.40%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 28.87–43.46% · the set's registered figure: 33.93% | Letters only, no order: interval 28.53–42.42% · the set's registered figure: 33.47% | Flat: interval 22.43–39.44% · the set's registered figure: 30.99% | Angle: interval 26.27–43.48% · the set's registered figure: 32.30% | Crumpled: interval 26.68–44.03% · the set's registered figure: 32.04% | Dark: interval 33.46–51.29% · the set's registered figure: 40.40%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-paddle",
+     "system_he": "Rivok Paddle",
+     "system_en": "Rivok Paddle",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 42.1424,
+      "O": 30.0061,
+      "P_flat": 44.1189,
+      "P_angle": 36.6435,
+      "P_crumpled": 58.3766,
+      "P_lowlight": 29.4306
+     },
+     "intervals": {
+      "P": [
+       31.2692,
+       54.5454
+      ],
+      "O": [
+       25.6433,
+       35.9051
+      ],
+      "P_flat": [
+       32.4049,
+       56.1029
+      ],
+      "P_angle": [
+       23.566,
+       51.4278
+      ],
+      "P_crumpled": [
+       48.2158,
+       67.1569
+      ],
+      "P_lowlight": [
+       15.4104,
+       45.8904
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 31.27–54.55% · הנתון הרשום של הקבוצה: 45.54% | אותיות בלבד, בלי סדר: מרווח 25.64–35.91% · הנתון הרשום של הקבוצה: 29.45% · תמונות שהשגיאה שלהן הוגבלה ל-100%: 1 | שטוח: מרווח 32.40–56.10% · הנתון הרשום של הקבוצה: 47.67% | בזווית: מרווח 23.57–51.43% · הנתון הרשום של הקבוצה: 40.07% | מקומט: מרווח 48.22–67.16% · הנתון הרשום של הקבוצה: 60.49% | חשוך: מרווח 15.41–45.89% · הנתון הרשום של הקבוצה: 33.91%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 31.27–54.55% · the set's registered figure: 45.54% | Letters only, no order: interval 25.64–35.91% · the set's registered figure: 29.45% · images capped at 100% error: 1 | Flat: interval 32.40–56.10% · the set's registered figure: 47.67% | Angle: interval 23.57–51.43% · the set's registered figure: 40.07% | Crumpled: interval 48.22–67.16% · the set's registered figure: 60.49% | Dark: interval 15.41–45.89% · the set's registered figure: 33.91%",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "אדם אחד עם 3 טלפונים. העמודות לפי תנאי צילום הן שגיאות תווים כולל סדר.",
+    "ב„אותיות בלבד, בלי סדר” שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
+    "נתון משולב שנקבע אחרי שהתוצאות היו ידועות; שגיאה של תמונה מוגבלת ל-100%.",
+    "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
+   ],
+   "notes_en": [
+    "One person with 3 phones. The condition columns are character errors with order.",
+    "In “Letters only, no order” the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
+    "Combined figure, set after the results were known; an image's error is capped at 100%.",
+    "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
+   ],
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "on_site": "benchmarks.html#modern (documents: hard)",
+   "best": {
+    "P": [
+     "gpt-6.1-terra"
+    ],
+    "O": [
+     "google-vision"
+    ],
+    "P_flat": [
+     "heocr"
+    ],
+    "P_angle": [
+     "gpt-6.1-terra"
+    ],
+    "P_crumpled": [
+     "gpt-6.1-terra"
+    ],
+    "P_lowlight": [
+     "gpt-6.1-terra"
+    ]
+   }
+  },
+  "official_scan": {
+   "title_he": "פרסומים רשמיים, סריקות",
+   "title_en": "Official publications, scans",
+   "set_he": "P-mod-open v0.1 · 31 עמודים · heocr 0.4.2, נמדד ב-4.12.2026",
+   "set_en": "P-mod-open v0.1 · 31 pages · heocr 0.4.2, measured 4 December 2026",
+   "metrics": [
+    {
+     "key": "P",
+     "label_he": "שגיאות תווים, כולל סדר קריאה",
+     "label_en": "Character errors, reading order included",
+     "better": "low"
+    },
+    {
+     "key": "O",
+     "label_he": "אותיות בלבד, בלי סדר",
+     "label_en": "Letters only, no order",
+     "better": "low"
+    }
+   ],
+   "main": "P",
+   "rows": [
+    {
+     "id": "gpt-6.1-terra",
+     "system_he": "OpenAI gpt-6.1-terra",
+     "system_en": "OpenAI gpt-6.1-terra",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 5.3158,
+      "O": 2.6122
+     },
+     "intervals": {
+      "P": [
+       1.7131,
+       8.9231
+      ],
+      "O": [
+       1.0199,
+       4.4886
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 1.71–8.92% | אותיות בלבד, בלי סדר: מרווח 1.02–4.49%",
+     "notes_he": [
+      "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני."
+     ],
+     "detail_en": "Character errors, reading order included: interval 1.71–8.92% | Letters only, no order: interval 1.02–4.49%",
+     "notes_en": [
+      "OpenAI models had a part in completing some of the reference texts of the modern-print set."
+     ]
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "system_he": "Claude Haiku 5.5",
+     "system_en": "Claude Haiku 5.5",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 12.3729,
+      "O": 4.9888
+     },
+     "intervals": {
+      "P": [
+       4.9664,
+       19.0073
+      ],
+      "O": [
+       2.4599,
+       9.3386
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 4.97–19.01% | אותיות בלבד, בלי סדר: מרווח 2.46–9.34%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 4.97–19.01% | Letters only, no order: interval 2.46–9.34%",
+     "notes_en": []
+    },
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash",
+     "system_en": "Gemini 3.8 Flash",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 18.3916,
+      "O": 9.5298
+     },
+     "intervals": {
+      "P": [
+       6.7443,
+       31.5899
+      ],
+      "O": [
+       4.1598,
+       15.254
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.74–31.59% | אותיות בלבד, בלי סדר: מרווח 4.16–15.25%",
+     "notes_he": [
+      "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני."
+     ],
+     "detail_en": "Character errors, reading order included: interval 6.74–31.59% | Letters only, no order: interval 4.16–15.25%",
+     "notes_en": [
+      "A Gemini model had a part in building some of the reference texts of the modern-print set."
+     ]
+    },
+    {
+     "id": "google-vision",
+     "system_he": "Google Vision",
+     "system_en": "Google Vision",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 18.8121,
+      "O": 6.178
+     },
+     "intervals": {
+      "P": [
+       9.8319,
+       25.9477
+      ],
+      "O": [
+       3.3841,
+       10.7307
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.83–25.95% | אותיות בלבד, בלי סדר: מרווח 3.38–10.73%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 9.83–25.95% | Letters only, no order: interval 3.38–10.73%",
+     "notes_en": []
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.2",
+     "system_en": "heocr 0.4.2",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "P": 21.9722,
+      "O": 3.1099
+     },
+     "intervals": {
+      "P": [
+       9.8074,
+       31.7236
+      ],
+      "O": [
+       1.6651,
+       4.7277
+      ]
+     },
+     "detail_he": "heocr 0.4.2, נמדד ב-4.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 9.81–31.72% | אותיות בלבד, בלי סדר: מרווח 1.67–4.73%",
+     "notes_he": [
+      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
+     ],
+     "detail_en": "heocr 0.4.2, measured 4 December 2026 | Character errors, reading order included: interval 9.81–31.72% | Letters only, no order: interval 1.67–4.73%",
+     "notes_en": [
+      "The photo reader was developed after earlier results on these sets were known."
+     ]
+    },
+    {
+     "id": "rivok-full",
+     "system_he": "Rivok Full",
+     "system_en": "Rivok Full",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 22.3569,
+      "O": 6.1635
+     },
+     "intervals": {
+      "P": [
+       8.2998,
+       33.468
+      ],
+      "O": [
+       3.9551,
+       8.9291
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.30–33.47% | אותיות בלבד, בלי סדר: מרווח 3.96–8.93%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 8.30–33.47% | Letters only, no order: interval 3.96–8.93%",
+     "notes_en": []
+    },
+    {
+     "id": "google-docai",
+     "system_he": "Google Document AI",
+     "system_en": "Google Document AI",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 22.4894,
+      "O": 7.5276
+     },
+     "intervals": {
+      "P": [
+       14.3773,
+       30.9318
+      ],
+      "O": [
+       4.2444,
+       12.1735
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 14.38–30.93% | אותיות בלבד, בלי סדר: מרווח 4.24–12.17%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 14.38–30.93% | Letters only, no order: interval 4.24–12.17%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-paddle",
+     "system_he": "Rivok Paddle",
+     "system_en": "Rivok Paddle",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 22.6686,
+      "O": 10.5349
+     },
+     "intervals": {
+      "P": [
+       12.8443,
+       34.1641
+      ],
+      "O": [
+       7.8708,
+       13.4377
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 12.84–34.16% | אותיות בלבד, בלי סדר: מרווח 7.87–13.44%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 12.84–34.16% | Letters only, no order: interval 7.87–13.44%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-lite",
+     "system_he": "Rivok Lite",
+     "system_en": "Rivok Lite",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 23.5415,
+      "O": 7.6626
+     },
+     "intervals": {
+      "P": [
+       9.4939,
+       34.2517
+      ],
+      "O": [
+       5.2626,
+       10.0506
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.49–34.25% | אותיות בלבד, בלי סדר: מרווח 5.26–10.05%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 9.49–34.25% | Letters only, no order: interval 5.26–10.05%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-best",
+     "system_he": "Tesseract (Best)",
+     "system_en": "Tesseract (Best)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 24.2017,
+      "O": 9.3301
+     },
+     "intervals": {
+      "P": [
+       9.7107,
+       35.3515
+      ],
+      "O": [
+       6.1394,
+       13.0253
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.71–35.35% | אותיות בלבד, בלי סדר: מרווח 6.14–13.03%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 9.71–35.35% | Letters only, no order: interval 6.14–13.03%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-fast",
+     "system_he": "Tesseract (Fast)",
+     "system_en": "Tesseract (Fast)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 24.3812,
+      "O": 9.1741
+     },
+     "intervals": {
+      "P": [
+       9.7698,
+       35.5898
+      ],
+      "O": [
+       6.1235,
+       12.6081
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.77–35.59% | אותיות בלבד, בלי סדר: מרווח 6.12–12.61%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 9.77–35.59% | Letters only, no order: interval 6.12–12.61%",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "בכל סוגי הקלט בקבוצה זו, ההבדלים בין heocr ל־Rivok Full במדד הכולל סדר קריאה אינם חד־משמעיים.",
+    "ב„אותיות בלבד, בלי סדר” שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
+    "במדדים הכוללים סדר של P-mod-open v0.1, סדר השורות ומעברי השורה בתמלילי הייחוס תוקנו עבור כל המנועים. אדם אחד ערך את התיקון לאחר שראה תוצאות מצטברות קודמות, בלי לראות פלט של מודל או תוצאות לפי עמוד. לא נערכה בדיקה נוספת. המדדים ללא סדר משתמשים בשורות הייחוס המקוריות.",
+    "הפרסומים הרשמיים כוללים טקסט פומבי של הכנסת, שעשוי היה לשמש לאימון מנועים חיצוניים.",
+    "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
+    "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
+    "Kraken ו-Qwen3-VL נמדדו בקבוצה רק בנתון המצטבר ולכן אינם בטבלה הזו.",
+    "נתון משולב שנקבע אחרי שהתוצאות היו ידועות; שגיאה של תמונה מוגבלת ל-100%.",
+    "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
+   ],
+   "notes_en": [
+    "The differences in error rate including reading order are unresolved between heocr and Rivok Full across all capture types on this set.",
+    "In “Letters only, no order” the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
+    "P-mod-open v0.1 uses corrected reference line order and line breaks for every reader in the ordered figures. One person made the correction after seeing earlier pooled results, without seeing model output or page-level results. There was no second check. The order-free figures use the original reference lines.",
+    "The official publications include public Knesset text. It may have been used in training external readers.",
+    "A Gemini model had a part in building some of the reference texts of the modern-print set.",
+    "OpenAI models had a part in completing some of the reference texts of the modern-print set.",
+    "Kraken and Qwen3-VL were measured on this set only in the pooled figure, so they are not in this table.",
+    "Combined figure, set after the results were known; an image's error is capped at 100%.",
+    "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
+   ],
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "on_site": "benchmarks.html#modern (documents: official); the page marks no best in the ordered column",
+   "best": {
+    "P": [],
+    "O": [
+     "gpt-6.1-terra"
+    ]
+   }
+  },
+  "official_phone": {
+   "title_he": "פרסומים רשמיים, צילומי טלפון",
+   "title_en": "Official publications, phone photos",
+   "set_he": "P-mod-open v0.1 · 31 עמודים · heocr 0.4.2, נמדד ב-4.12.2026",
+   "set_en": "P-mod-open v0.1 · 31 pages · heocr 0.4.2, measured 4 December 2026",
+   "metrics": [
+    {
+     "key": "P",
+     "label_he": "שגיאות תווים, כולל סדר קריאה",
+     "label_en": "Character errors, reading order included",
+     "better": "low"
+    },
+    {
+     "key": "O",
+     "label_he": "אותיות בלבד, בלי סדר",
+     "label_en": "Letters only, no order",
+     "better": "low"
+    }
+   ],
+   "main": "P",
+   "rows": [
+    {
+     "id": "gpt-6.1-terra",
+     "system_he": "OpenAI gpt-6.1-terra",
+     "system_en": "OpenAI gpt-6.1-terra",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 4.0147,
+      "O": 3.5154
+     },
+     "intervals": {
+      "P": [
+       2.4195,
+       5.706
+      ],
+      "O": [
+       2.2354,
+       4.6598
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 2.42–5.71% | אותיות בלבד, בלי סדר: מרווח 2.24–4.66%",
+     "notes_he": [
+      "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני."
+     ],
+     "detail_en": "Character errors, reading order included: interval 2.42–5.71% | Letters only, no order: interval 2.24–4.66%",
+     "notes_en": [
+      "OpenAI models had a part in completing some of the reference texts of the modern-print set."
+     ]
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "system_he": "Claude Haiku 5.5",
+     "system_en": "Claude Haiku 5.5",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 8.5903,
+      "O": 2.6331
+     },
+     "intervals": {
+      "P": [
+       3.6157,
+       14.4146
+      ],
+      "O": [
+       1.4207,
+       3.4345
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 3.62–14.41% · הנתון הרשום של הקבוצה: 5.61% | אותיות בלבד, בלי סדר: מרווח 1.42–3.43%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 3.62–14.41% · the set's registered figure: 5.61% | Letters only, no order: interval 1.42–3.43%",
+     "notes_en": []
+    },
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash",
+     "system_en": "Gemini 3.8 Flash",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 16.1317,
+      "O": 9.1957
+     },
+     "intervals": {
+      "P": [
+       4.286,
+       29.4165
+      ],
+      "O": [
+       3.2932,
+       13.0041
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 4.29–29.42% · הנתון הרשום של הקבוצה: 10.13% | אותיות בלבד, בלי סדר: מרווח 3.29–13.00%",
+     "notes_he": [
+      "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני."
+     ],
+     "detail_en": "Character errors, reading order included: interval 4.29–29.42% · the set's registered figure: 10.13% | Letters only, no order: interval 3.29–13.00%",
+     "notes_en": [
+      "A Gemini model had a part in building some of the reference texts of the modern-print set."
+     ]
+    },
+    {
+     "id": "google-vision",
+     "system_he": "Google Vision",
+     "system_en": "Google Vision",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 16.5539,
+      "O": 7.3408
+     },
+     "intervals": {
+      "P": [
+       7.7898,
+       25.1587
+      ],
+      "O": [
+       4.0819,
+       12.6999
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.79–25.16% · הנתון הרשום של הקבוצה: 11.84% | אותיות בלבד, בלי סדר: מרווח 4.08–12.70%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 7.79–25.16% · the set's registered figure: 11.84% | Letters only, no order: interval 4.08–12.70%",
+     "notes_en": []
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.2",
+     "system_en": "heocr 0.4.2",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "P": 16.5988,
+      "O": 2.7421
+     },
+     "intervals": {
+      "P": [
+       3.161,
+       32.1545
+      ],
+      "O": [
+       2.2148,
+       3.568
+      ]
+     },
+     "detail_he": "heocr 0.4.2, נמדד ב-4.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 3.16–32.15% | אותיות בלבד, בלי סדר: מרווח 2.21–3.57%",
+     "notes_he": [
+      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
+     ],
+     "detail_en": "heocr 0.4.2, measured 4 December 2026 | Character errors, reading order included: interval 3.16–32.15% | Letters only, no order: interval 2.21–3.57%",
+     "notes_en": [
+      "The photo reader was developed after earlier results on these sets were known."
+     ]
+    },
+    {
+     "id": "rivok-paddle",
+     "system_he": "Rivok Paddle",
+     "system_en": "Rivok Paddle",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 19.6738,
+      "O": 10.7242
+     },
+     "intervals": {
+      "P": [
+       11.2816,
+       32.1586
+      ],
+      "O": [
+       9.3554,
+       11.7996
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.28–32.16% | אותיות בלבד, בלי סדר: מרווח 9.36–11.80%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 11.28–32.16% | Letters only, no order: interval 9.36–11.80%",
+     "notes_en": []
+    },
+    {
+     "id": "google-docai",
+     "system_he": "Google Document AI",
+     "system_en": "Google Document AI",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 20.1276,
+      "O": 9.4187
+     },
+     "intervals": {
+      "P": [
+       11.3917,
+       29.6715
+      ],
+      "O": [
+       5.2866,
+       14.4809
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.39–29.67% · הנתון הרשום של הקבוצה: 14.06% | אותיות בלבד, בלי סדר: מרווח 5.29–14.48%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 11.39–29.67% · the set's registered figure: 14.06% | Letters only, no order: interval 5.29–14.48%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-full",
+     "system_he": "Rivok Full",
+     "system_en": "Rivok Full",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 21.2822,
+      "O": 5.6973
+     },
+     "intervals": {
+      "P": [
+       5.4287,
+       36.1211
+      ],
+      "O": [
+       3.4699,
+       9.1624
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.43–36.12% · הנתון הרשום של הקבוצה: 13.80% | אותיות בלבד, בלי סדר: מרווח 3.47–9.16%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 5.43–36.12% · the set's registered figure: 13.80% | Letters only, no order: interval 3.47–9.16%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-fast",
+     "system_he": "Tesseract (Fast)",
+     "system_en": "Tesseract (Fast)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 21.7595,
+      "O": 7.157
+     },
+     "intervals": {
+      "P": [
+       5.8946,
+       36.8213
+      ],
+      "O": [
+       4.4064,
+       9.6794
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.89–36.82% · הנתון הרשום של הקבוצה: 14.14% | אותיות בלבד, בלי סדר: מרווח 4.41–9.68%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 5.89–36.82% · the set's registered figure: 14.14% | Letters only, no order: interval 4.41–9.68%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-lite",
+     "system_he": "Rivok Lite",
+     "system_en": "Rivok Lite",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 21.9905,
+      "O": 6.822
+     },
+     "intervals": {
+      "P": [
+       5.6551,
+       37.0979
+      ],
+      "O": [
+       3.8779,
+       9.9882
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.66–37.10% · הנתון הרשום של הקבוצה: 14.27% | אותיות בלבד, בלי סדר: מרווח 3.88–9.99%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 5.66–37.10% · the set's registered figure: 14.27% | Letters only, no order: interval 3.88–9.99%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-best",
+     "system_he": "Tesseract (Best)",
+     "system_en": "Tesseract (Best)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 22.0695,
+      "O": 7.2217
+     },
+     "intervals": {
+      "P": [
+       6.6249,
+       36.7028
+      ],
+      "O": [
+       4.9308,
+       9.5956
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.62–36.70% · הנתון הרשום של הקבוצה: 14.55% | אותיות בלבד, בלי סדר: מרווח 4.93–9.60%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 6.62–36.70% · the set's registered figure: 14.55% | Letters only, no order: interval 4.93–9.60%",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "בכל סוגי הקלט בקבוצה זו, ההבדלים בין heocr ל־Rivok Full במדד הכולל סדר קריאה אינם חד־משמעיים.",
+    "ב„אותיות בלבד, בלי סדר” שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
+    "במדדים הכוללים סדר של P-mod-open v0.1, סדר השורות ומעברי השורה בתמלילי הייחוס תוקנו עבור כל המנועים. אדם אחד ערך את התיקון לאחר שראה תוצאות מצטברות קודמות, בלי לראות פלט של מודל או תוצאות לפי עמוד. לא נערכה בדיקה נוספת. המדדים ללא סדר משתמשים בשורות הייחוס המקוריות.",
+    "הפרסומים הרשמיים כוללים טקסט פומבי של הכנסת, שעשוי היה לשמש לאימון מנועים חיצוניים.",
+    "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
+    "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
+    "Kraken ו-Qwen3-VL נמדדו בקבוצה רק בנתון המצטבר ולכן אינם בטבלה הזו.",
+    "נתון משולב שנקבע אחרי שהתוצאות היו ידועות; שגיאה של תמונה מוגבלת ל-100%.",
+    "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
+   ],
+   "notes_en": [
+    "The differences in error rate including reading order are unresolved between heocr and Rivok Full across all capture types on this set.",
+    "In “Letters only, no order” the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
+    "P-mod-open v0.1 uses corrected reference line order and line breaks for every reader in the ordered figures. One person made the correction after seeing earlier pooled results, without seeing model output or page-level results. There was no second check. The order-free figures use the original reference lines.",
+    "The official publications include public Knesset text. It may have been used in training external readers.",
+    "A Gemini model had a part in building some of the reference texts of the modern-print set.",
+    "OpenAI models had a part in completing some of the reference texts of the modern-print set.",
+    "Kraken and Qwen3-VL were measured on this set only in the pooled figure, so they are not in this table.",
+    "Combined figure, set after the results were known; an image's error is capped at 100%.",
+    "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
+   ],
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "on_site": "benchmarks.html#modern (documents: official); the page marks no best in the ordered column",
+   "best": {
+    "P": [],
+    "O": [
+     "claude-haiku-5-5"
+    ]
+   }
+  },
+  "official_digital": {
+   "title_he": "פרסומים רשמיים, עמודים מתוך PDF דיגיטלי",
+   "title_en": "Official publications, pages from digital PDF files",
+   "set_he": "P-mod-open v0.1 · 31 עמודים · heocr 0.4.2, נמדד ב-4.12.2026",
+   "set_en": "P-mod-open v0.1 · 31 pages · heocr 0.4.2, measured 4 December 2026",
+   "metrics": [
+    {
+     "key": "P",
+     "label_he": "שגיאות תווים, כולל סדר קריאה",
+     "label_en": "Character errors, reading order included",
+     "better": "low"
+    },
+    {
+     "key": "O",
+     "label_he": "אותיות בלבד, בלי סדר",
+     "label_en": "Letters only, no order",
+     "better": "low"
+    }
+   ],
+   "main": "P",
+   "rows": [
+    {
+     "id": "gpt-6.1-terra",
+     "system_he": "OpenAI gpt-6.1-terra",
+     "system_en": "OpenAI gpt-6.1-terra",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 8.6186,
+      "O": 8.504
+     },
+     "intervals": {
+      "P": [
+       0.1876,
+       14.2722
+      ],
+      "O": [
+       0.2309,
+       13.7139
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.19–14.27% | אותיות בלבד, בלי סדר: מרווח 0.23–13.71%",
+     "notes_he": [
+      "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני."
+     ],
+     "detail_en": "Character errors, reading order included: interval 0.19–14.27% | Letters only, no order: interval 0.23–13.71%",
+     "notes_en": [
+      "OpenAI models had a part in completing some of the reference texts of the modern-print set."
+     ]
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.2",
+     "system_en": "heocr 0.4.2",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "P": 15.51,
+      "O": 2.7021
+     },
+     "intervals": {
+      "P": [
+       6.4112,
+       42.0263
+      ],
+      "O": [
+       2.417,
+       3.4642
+      ]
+     },
+     "detail_he": "heocr 0.4.2, נמדד ב-4.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 6.41–42.03% | אותיות בלבד, בלי סדר: מרווח 2.42–3.46%",
+     "notes_he": [
+      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
+     ],
+     "detail_en": "heocr 0.4.2, measured 4 December 2026 | Character errors, reading order included: interval 6.41–42.03% | Letters only, no order: interval 2.42–3.46%",
+     "notes_en": [
+      "The photo reader was developed after earlier results on these sets were known."
+     ]
+    },
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash",
+     "system_en": "Gemini 3.8 Flash",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 18.4132,
+      "O": 14.5057
+     },
+     "intervals": {
+      "P": [
+       3.7523,
+       23.0684
+      ],
+      "O": [
+       4.157,
+       21.0932
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 3.75–23.07% · הנתון הרשום של הקבוצה: 26.42% | אותיות בלבד, בלי סדר: מרווח 4.16–21.09%",
+     "notes_he": [
+      "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני."
+     ],
+     "detail_en": "Character errors, reading order included: interval 3.75–23.07% · the set's registered figure: 26.42% | Letters only, no order: interval 4.16–21.09%",
+     "notes_en": [
+      "A Gemini model had a part in building some of the reference texts of the modern-print set."
+     ]
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "system_he": "Claude Haiku 5.5",
+     "system_en": "Claude Haiku 5.5",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 20.642,
+      "O": 14.187
+     },
+     "intervals": {
+      "P": [
+       11.6025,
+       55.3471
+      ],
+      "O": [
+       1.1547,
+       17.9983
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.60–55.35% · הנתון הרשום של הקבוצה: 19.09% | אותיות בלבד, בלי סדר: מרווח 1.15–18.00%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 11.60–55.35% · the set's registered figure: 19.09% | Letters only, no order: interval 1.15–18.00%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-full",
+     "system_he": "Rivok Full",
+     "system_en": "Rivok Full",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 20.6523,
+      "O": 9.9721
+     },
+     "intervals": {
+      "P": [
+       7.8263,
+       61.9137
+      ],
+      "O": [
+       3.3162,
+       61.2009
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.83–61.91% · הנתון הרשום של הקבוצה: 11.87% | אותיות בלבד, בלי סדר: מרווח 3.32–61.20%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 7.83–61.91% · the set's registered figure: 11.87% | Letters only, no order: interval 3.32–61.20%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-lite",
+     "system_he": "Rivok Lite",
+     "system_en": "Rivok Lite",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 21.1917,
+      "O": 10.6661
+     },
+     "intervals": {
+      "P": [
+       7.7192,
+       61.1632
+      ],
+      "O": [
+       4.2027,
+       60.97
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.72–61.16% · הנתון הרשום של הקבוצה: 12.27% | אותיות בלבד, בלי סדר: מרווח 4.20–60.97%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 7.72–61.16% · the set's registered figure: 12.27% | Letters only, no order: interval 4.20–60.97%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-fast",
+     "system_he": "Tesseract (Fast)",
+     "system_en": "Tesseract (Fast)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 21.572,
+      "O": 11.4429
+     },
+     "intervals": {
+      "P": [
+       8.0088,
+       61.3508
+      ],
+      "O": [
+       5.098,
+       61.8938
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.01–61.35% · הנתון הרשום של הקבוצה: 12.70% | אותיות בלבד, בלי סדר: מרווח 5.10–61.89%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 8.01–61.35% · the set's registered figure: 12.70% | Letters only, no order: interval 5.10–61.89%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-best",
+     "system_he": "Tesseract (Best)",
+     "system_en": "Tesseract (Best)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 21.7812,
+      "O": 11.6977
+     },
+     "intervals": {
+      "P": [
+       8.7218,
+       62.6642
+      ],
+      "O": [
+       5.401,
+       60.5081
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.72–62.66% · הנתון הרשום של הקבוצה: 13.08% | אותיות בלבד, בלי סדר: מרווח 5.40–60.51%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 8.72–62.66% · the set's registered figure: 13.08% | Letters only, no order: interval 5.40–60.51%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-paddle",
+     "system_he": "Rivok Paddle",
+     "system_en": "Rivok Paddle",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 24.3749,
+      "O": 7.714
+     },
+     "intervals": {
+      "P": [
+       16.3424,
+       49.3433
+      ],
+      "O": [
+       4.9459,
+       19.3995
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 16.34–49.34% | אותיות בלבד, בלי סדר: מרווח 4.95–19.40%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 16.34–49.34% | Letters only, no order: interval 4.95–19.40%",
+     "notes_en": []
+    },
+    {
+     "id": "google-docai",
+     "system_he": "Google Document AI",
+     "system_en": "Google Document AI",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 26.4874,
+      "O": 6.7547
+     },
+     "intervals": {
+      "P": [
+       11.257,
+       28.7254
+      ],
+      "O": [
+       2.7714,
+       7.3145
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.26–28.73% · הנתון הרשום של הקבוצה: 28.65% | אותיות בלבד, בלי סדר: מרווח 2.77–7.31%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 11.26–28.73% · the set's registered figure: 28.65% | Letters only, no order: interval 2.77–7.31%",
+     "notes_en": []
+    },
+    {
+     "id": "google-vision",
+     "system_he": "Google Vision",
+     "system_en": "Google Vision",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 27.7534,
+      "O": 4.6111
+     },
+     "intervals": {
+      "P": [
+       11.257,
+       30.1885
+      ],
+      "O": [
+       2.7714,
+       5.2155
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.26–30.19% · הנתון הרשום של הקבוצה: 29.67% | אותיות בלבד, בלי סדר: מרווח 2.77–5.22%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 11.26–30.19% · the set's registered figure: 29.67% | Letters only, no order: interval 2.77–5.22%",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "בכל סוגי הקלט בקבוצה זו, ההבדלים בין heocr ל־Rivok Full במדד הכולל סדר קריאה אינם חד־משמעיים.",
+    "ב„אותיות בלבד, בלי סדר” שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
+    "במדדים הכוללים סדר של P-mod-open v0.1, סדר השורות ומעברי השורה בתמלילי הייחוס תוקנו עבור כל המנועים. אדם אחד ערך את התיקון לאחר שראה תוצאות מצטברות קודמות, בלי לראות פלט של מודל או תוצאות לפי עמוד. לא נערכה בדיקה נוספת. המדדים ללא סדר משתמשים בשורות הייחוס המקוריות.",
+    "הפרסומים הרשמיים כוללים טקסט פומבי של הכנסת, שעשוי היה לשמש לאימון מנועים חיצוניים.",
+    "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
+    "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
+    "Kraken ו-Qwen3-VL נמדדו בקבוצה רק בנתון המצטבר ולכן אינם בטבלה הזו.",
+    "נתון משולב שנקבע אחרי שהתוצאות היו ידועות; שגיאה של תמונה מוגבלת ל-100%.",
+    "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
+   ],
+   "notes_en": [
+    "The differences in error rate including reading order are unresolved between heocr and Rivok Full across all capture types on this set.",
+    "In “Letters only, no order” the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
+    "P-mod-open v0.1 uses corrected reference line order and line breaks for every reader in the ordered figures. One person made the correction after seeing earlier pooled results, without seeing model output or page-level results. There was no second check. The order-free figures use the original reference lines.",
+    "The official publications include public Knesset text. It may have been used in training external readers.",
+    "A Gemini model had a part in building some of the reference texts of the modern-print set.",
+    "OpenAI models had a part in completing some of the reference texts of the modern-print set.",
+    "Kraken and Qwen3-VL were measured on this set only in the pooled figure, so they are not in this table.",
+    "Combined figure, set after the results were known; an image's error is capped at 100%.",
+    "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
+   ],
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "on_site": "benchmarks.html#modern (documents: official); the page marks no best in the ordered column",
+   "best": {
+    "P": [],
+    "O": [
+     "heocr"
+    ]
+   }
+  },
+  "reports_fields": {
+   "title_he": "דוחות אמיתיים סרוקים: כמה שדות נקראו נכון",
+   "title_en": "Real scanned reports: fields read correctly",
+   "set_he": "UC-W · 10 דוחות אמיתיים סרוקים, 335 עמודים (תמונות עמודים ב-300 DPI) · heocr 0.4.2, נמדד ב-4.12.2026",
+   "set_en": "UC-W · 10 real scanned reports, 335 pages (page images at 300 DPI) · heocr 0.4.2, measured 4 December 2026",
+   "metrics": [
+    {
+     "key": "fields",
+     "label_he": "שדות שנקראו נכון",
+     "label_en": "Fields read correctly",
+     "better": "high"
+    }
+   ],
+   "main": "fields",
+   "rows": [
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash",
+     "system_en": "Gemini 3.8 Flash",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "fields": 77.8353
+     },
+     "intervals": {
+      "fields": [
+       74.3671,
+       81.4073
+      ]
+     },
+     "detail_he": "שדות שנקראו נכון: מרווח 74.37–81.41% · מרווח מותאם 73.27–82.48%",
+     "notes_he": [],
+     "detail_en": "Fields read correctly: interval 74.37–81.41% · adjusted interval 73.27–82.48%",
+     "notes_en": []
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "system_he": "OpenAI gpt-6.1-terra",
+     "system_en": "OpenAI gpt-6.1-terra",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "fields": 77.7225
+     },
+     "intervals": {
+      "fields": [
+       74.3059,
+       81.2442
+      ]
+     },
+     "detail_he": "שדות שנקראו נכון: מרווח 74.31–81.24% · מרווח מותאם 73.17–82.43%",
+     "notes_he": [],
+     "detail_en": "Fields read correctly: interval 74.31–81.24% · adjusted interval 73.17–82.43%",
+     "notes_en": []
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "system_he": "Claude Haiku 5.5",
+     "system_en": "Claude Haiku 5.5",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "fields": 77.5633
+     },
+     "intervals": {
+      "fields": [
+       74.2252,
+       80.933
+      ]
+     },
+     "detail_he": "שדות שנקראו נכון: מרווח 74.23–80.93% · מרווח מותאם 73.25–82.22%",
+     "notes_he": [],
+     "detail_en": "Fields read correctly: interval 74.23–80.93% · adjusted interval 73.25–82.22%",
+     "notes_en": []
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.2",
+     "system_en": "heocr 0.4.2",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "fields": 73.1795
+     },
+     "intervals": {
+      "fields": [
+       69.7656,
+       76.7845
+      ]
+     },
+     "detail_he": "heocr 0.4.2, נמדד ב-4.12.2026 | שדות שנקראו נכון: הערכות על הקבוצה: 6 · מרווח 69.77–76.78% · מרווח מותאם 68.85–78.34%",
+     "notes_he": [],
+     "detail_en": "heocr 0.4.2, measured 4 December 2026 | Fields read correctly: evaluations on this set: 6 · interval 69.77–76.78% · adjusted interval 68.85–78.34%",
+     "notes_en": []
+    },
+    {
+     "id": "google-vision",
+     "system_he": "Google Vision",
+     "system_en": "Google Vision",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "fields": 72.9739
+     },
+     "intervals": {
+      "fields": [
+       69.7393,
+       76.3641
+      ]
+     },
+     "detail_he": "שדות שנקראו נכון: מרווח 69.74–76.36% · מרווח מותאם 68.84–77.66%",
+     "notes_he": [],
+     "detail_en": "Fields read correctly: interval 69.74–76.36% · adjusted interval 68.84–77.66%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-full",
+     "system_he": "Rivok Full",
+     "system_en": "Rivok Full",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "fields": 71.7867
+     },
+     "intervals": {
+      "fields": [
+       68.163,
+       75.3876
+      ]
+     },
+     "detail_he": "שדות שנקראו נכון: מרווח 68.16–75.39% · מרווח מותאם 67.45–76.65%",
+     "notes_he": [],
+     "detail_en": "Fields read correctly: interval 68.16–75.39% · adjusted interval 67.45–76.65%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-lite",
+     "system_he": "Rivok Lite",
+     "system_en": "Rivok Lite",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "fields": 71.6806
+     },
+     "intervals": {
+      "fields": [
+       68.0797,
+       75.1681
+      ]
+     },
+     "detail_he": "שדות שנקראו נכון: מרווח 68.08–75.17% · מרווח מותאם 67.34–76.15%",
+     "notes_he": [],
+     "detail_en": "Fields read correctly: interval 68.08–75.17% · adjusted interval 67.34–76.15%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-best",
+     "system_he": "Tesseract (Best)",
+     "system_en": "Tesseract (Best)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "fields": 69.0211
+     },
+     "intervals": {
+      "fields": [
+       65.5488,
+       72.3551
+      ]
+     },
+     "detail_he": "שדות שנקראו נכון: מרווח 65.55–72.36% · מרווח מותאם 64.82–73.41%",
+     "notes_he": [],
+     "detail_en": "Fields read correctly: interval 65.55–72.36% · adjusted interval 64.82–73.41%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-fast",
+     "system_he": "Tesseract (Fast)",
+     "system_en": "Tesseract (Fast)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "fields": 68.338
+     },
+     "intervals": {
+      "fields": [
+       64.8848,
+       71.4324
+      ]
+     },
+     "detail_he": "שדות שנקראו נכון: מרווח 64.88–71.43% · מרווח מותאם 64.12–72.13%",
+     "notes_he": [],
+     "detail_en": "Fields read correctly: interval 64.88–71.43% · adjusted interval 64.12–72.13%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-paddle",
+     "system_he": "Rivok Paddle",
+     "system_en": "Rivok Paddle",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "fields": 63.1516
+     },
+     "intervals": {
+      "fields": [
+       59.4602,
+       66.1741
+      ]
+     },
+     "detail_he": "שדות שנקראו נכון: מרווח 59.46–66.17% · מרווח מותאם 58.65–66.76%",
+     "notes_he": [],
+     "detail_en": "Fields read correctly: interval 59.46–66.17% · adjusted interval 58.65–66.76%",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "10 דוחות אמיתיים; שיעור השדות שנקראו נכון, גבוה עדיף. המסמכים פורסמו על ידי הממשלה. שירותים בתשלום קראו אותם לצורך המדידה; אנחנו לא מפיצים את המסמכים.",
+    "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
+   ],
+   "notes_en": [
+    "10 real reports; share of fields read correctly, higher is better. These documents were published by the government. Paid services read them for this measurement; we don't redistribute the documents.",
+    "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
+   ],
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "on_site": "benchmarks.html#reports",
+   "best": {
+    "fields": [
+     "gemini-3-8-flash"
+    ]
+   }
+  },
+  "old_print": {
+   "title_he": "דפוס ישן (ספרים, עיתונים, חוקים), סריקות",
+   "title_en": "Old print (books, newspapers, laws), scans",
+   "set_he": "P-hist-open v0.1 · 18 עמודים · heocr 0.4.2, נמדד ב-4.12.2026",
+   "set_en": "P-hist-open v0.1 · 18 pages · heocr 0.4.2, measured 4 December 2026",
+   "metrics": [
+    {
+     "key": "filtered",
+     "label_he": "שגיאות תווים",
+     "label_en": "Character errors",
+     "better": "low"
+    },
+    {
+     "key": "all",
+     "label_he": "כל השורות",
+     "label_en": "All lines",
+     "better": "low"
+    }
+   ],
+   "main": "filtered",
+   "rows": [
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.2, סוג הדפוס נבחר: דפוס ישן",
+     "system_en": "heocr 0.4.2, print kind chosen: old print",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "filtered": 12.6293,
+      "all": 12.8182
+     },
+     "intervals": {
+      "filtered": [
+       7.7362,
+       17.0796
+      ],
+      "all": [
+       7.7127,
+       17.3971
+      ]
+     },
+     "detail_he": "heocr 0.4.2, נמדד ב-4.12.2026 | שגיאות תווים: הערכות על הקבוצה: 5 · מרווח 7.74–17.08% · מרווח מותאם 6.71–18.51% | כל השורות: הערכות על הקבוצה: 5 · מרווח 7.71–17.40% · מרווח מותאם 6.63–18.94% | סוג הדפוס שנבחר: ישן.",
+     "notes_he": [],
+     "detail_en": "heocr 0.4.2, measured 4 December 2026 | Character errors: evaluations on this set: 5 · interval 7.74–17.08% · adjusted interval 6.71–18.51% | All lines: evaluations on this set: 5 · interval 7.71–17.40% · adjusted interval 6.63–18.94% | Print kind chosen: old print.",
+     "notes_en": []
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "system_he": "OpenAI gpt-6.1-terra",
+     "system_en": "OpenAI gpt-6.1-terra",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "filtered": 13.3618,
+      "all": 13.5339
+     },
+     "intervals": {
+      "filtered": [
+       7.9822,
+       18.4615
+      ],
+      "all": [
+       7.8565,
+       18.715
+      ]
+     },
+     "detail_he": "שגיאות תווים: מרווח 7.98–18.46% | כל השורות: מרווח 7.86–18.71%",
+     "notes_he": [
+      "מודלים של OpenAI הכריעו את טקסטי הייחוס של הקבוצה; המודל הזה עצמו הכריע בחלק מהמקומות שבמחלוקת."
+     ],
+     "detail_en": "Character errors: interval 7.98–18.46% | All lines: interval 7.86–18.71%",
+     "notes_en": [
+      "OpenAI models decided the reference texts of this set; this model itself settled some of the disputed places."
+     ]
+    },
+    {
+     "id": "rivok-full",
+     "system_he": "Rivok Full",
+     "system_en": "Rivok Full",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "filtered": 16.3734,
+      "all": 16.5939
+     },
+     "intervals": {
+      "filtered": null,
+      "all": null
+     },
+     "detail_he": "שגיאות תווים: 7,220 / 44,096 · כל השורות: 16.59% | כל השורות: 7,489 / 45,131",
+     "notes_he": [],
+     "detail_en": "Character errors: 7,220 / 44,096 · All lines: 16.59% | All lines: 7,489 / 45,131",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-lite",
+     "system_he": "Rivok Lite",
+     "system_en": "Rivok Lite",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "filtered": 17.2079,
+      "all": 17.4182
+     },
+     "intervals": {
+      "filtered": null,
+      "all": null
+     },
+     "detail_he": "שגיאות תווים: 7,588 / 44,096 · כל השורות: 17.42% | כל השורות: 7,861 / 45,131",
+     "notes_he": [],
+     "detail_en": "Character errors: 7,588 / 44,096 · All lines: 17.42% | All lines: 7,861 / 45,131",
+     "notes_en": []
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "system_he": "Claude Haiku 5.5",
+     "system_en": "Claude Haiku 5.5",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "filtered": 24.2539,
+      "all": 24.225
+     },
+     "intervals": {
+      "filtered": [
+       15.1581,
+       34.6297
+      ],
+      "all": [
+       14.9876,
+       34.4355
+      ]
+     },
+     "detail_he": "שגיאות תווים: מרווח 15.16–34.63% | כל השורות: מרווח 14.99–34.44%",
+     "notes_he": [],
+     "detail_en": "Character errors: interval 15.16–34.63% | All lines: interval 14.99–34.44%",
+     "notes_en": []
+    },
+    {
+     "id": "google-docai",
+     "system_he": "Google Document AI",
+     "system_en": "Google Document AI",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "filtered": 28.6307,
+      "all": 28.5347
+     },
+     "intervals": {
+      "filtered": null,
+      "all": null
+     },
+     "detail_he": "שגיאות תווים: 12,625 / 44,096 · כל השורות: 28.53% | כל השורות: 12,878 / 45,131",
+     "notes_he": [],
+     "detail_en": "Character errors: 12,625 / 44,096 · All lines: 28.53% | All lines: 12,878 / 45,131",
+     "notes_en": []
+    },
+    {
+     "id": "google-vision",
+     "system_he": "Google Vision",
+     "system_en": "Google Vision",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "filtered": 29.4471,
+      "all": 29.359
+     },
+     "intervals": {
+      "filtered": null,
+      "all": null
+     },
+     "detail_he": "שגיאות תווים: 12,985 / 44,096 · כל השורות: 29.36% | כל השורות: 13,250 / 45,131",
+     "notes_he": [],
+     "detail_en": "Character errors: 12,985 / 44,096 · All lines: 29.36% | All lines: 13,250 / 45,131",
+     "notes_en": []
+    },
+    {
+     "id": "google-drive",
+     "system_he": "Google Drive",
+     "system_en": "Google Drive",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "filtered": 30.5515,
+      "all": 30.4669
+     },
+     "intervals": {
+      "filtered": null,
+      "all": null
+     },
+     "detail_he": "שגיאות תווים: 13,472 / 44,096 · כל השורות: 30.47% | כל השורות: 13,750 / 45,131",
+     "notes_he": [],
+     "detail_en": "Character errors: 13,472 / 44,096 · All lines: 30.47% | All lines: 13,750 / 45,131",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-best",
+     "system_he": "Tesseract (Best)",
+     "system_en": "Tesseract (Best)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "filtered": 33.062,
+      "all": 33.0194
+     },
+     "intervals": {
+      "filtered": null,
+      "all": null
+     },
+     "detail_he": "שגיאות תווים: 14,579 / 44,096 · כל השורות: 33.02% | כל השורות: 14,902 / 45,131",
+     "notes_he": [],
+     "detail_en": "Character errors: 14,579 / 44,096 · All lines: 33.02% | All lines: 14,902 / 45,131",
+     "notes_en": []
+    },
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash",
+     "system_en": "Gemini 3.8 Flash",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "filtered": 33.8511,
+      "all": 33.5047
+     },
+     "intervals": {
+      "filtered": [
+       21.0967,
+       45.2444
+      ],
+      "all": [
+       20.7137,
+       44.9102
+      ]
+     },
+     "detail_he": "שגיאות תווים: מרווח 21.10–45.24% | כל השורות: מרווח 20.71–44.91%",
+     "notes_he": [
+      "מסנן הבטיחות של השירות סירב לקרוא 4 מתוך 30 תמונות; הן נספרות כריקות."
+     ],
+     "detail_en": "Character errors: interval 21.10–45.24% | All lines: interval 20.71–44.91%",
+     "notes_en": [
+      "The service's safety filter refused 4 of 30 images; they count as blank."
+     ]
+    },
+    {
+     "id": "rivok-paddle",
+     "system_he": "Rivok Paddle",
+     "system_en": "Rivok Paddle",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "filtered": 34.9578,
+      "all": 35.1554
+     },
+     "intervals": {
+      "filtered": null,
+      "all": null
+     },
+     "detail_he": "שגיאות תווים: 15,415 / 44,096 · כל השורות: 35.16% | כל השורות: 15,866 / 45,131",
+     "notes_he": [],
+     "detail_en": "Character errors: 15,415 / 44,096 · All lines: 35.16% | All lines: 15,866 / 45,131",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-fast",
+     "system_he": "Tesseract (Fast)",
+     "system_en": "Tesseract (Fast)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "filtered": 35.8536,
+      "all": 35.6097
+     },
+     "intervals": {
+      "filtered": null,
+      "all": null
+     },
+     "detail_he": "שגיאות תווים: 15,810 / 44,096 · כל השורות: 35.61% | כל השורות: 16,071 / 45,131",
+     "notes_he": [],
+     "detail_en": "Character errors: 15,810 / 44,096 · All lines: 35.61% | All lines: 16,071 / 45,131",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "סריקות של דפוס עברי היסטורי ללא ניקוד מתוך נחלת הכלל. הבדיקה מתבצעת על אזורים נבחרים מתוך העמודים הסרוקים.",
+    "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
+   ],
+   "notes_en": [
+    "Public-domain scans of pre-modern Hebrew print without vowel marks. The benchmark scores selected regions of the scanned pages.",
+    "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
+   ],
+   "preset": "old",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt",
+   "preset_en": "In the app: choose \"Old print\" in the model menu. Command line: heocr --download-model old-print ; heocr FILE --ocr-model old-print -o out.txt",
+   "on_site": "benchmarks.html#old-books",
+   "best": {
+    "filtered": [
+     "heocr"
+    ],
+    "all": [
+     "heocr"
+    ]
+   }
+  },
+  "literature_old": {
+   "title_he": "ספרות ללא ניקוד, מהדורות ישנות, סריקות",
+   "title_en": "Unpointed literature, old editions, scans",
+   "set_he": "PBY-H v1 · 96 עמודים, 28 יצירות, 12 ספרים · heocr 0.4.2, נמדד ב-4.12.2026",
+   "set_en": "PBY-H v1 · 96 pages, 28 works, 12 books · heocr 0.4.2, measured 4 December 2026",
+   "metrics": [
+    {
+     "key": "unpointed",
+     "label_he": "שגיאות תווים",
+     "label_en": "Character errors",
+     "better": "low"
+    }
+   ],
+   "main": "unpointed",
+   "rows": [
+    {
+     "id": "gpt-6.1-terra",
+     "system_he": "OpenAI gpt-6.1-terra",
+     "system_en": "OpenAI gpt-6.1-terra",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "unpointed": 2.9146
+     },
+     "intervals": {
+      "unpointed": null
+     },
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 1.95–4.29 · לפי ספר מודפס: 1.70–5.22",
+     "notes_he": [],
+     "detail_en": "Character errors: 95% interval by work: 1.95–4.29 · by printed book: 1.70–5.22",
+     "notes_en": []
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.2, סוג הדפוס נבחר: ספרות",
+     "system_en": "heocr 0.4.2, print kind chosen: literature",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "unpointed": 3.7582
+     },
+     "intervals": {
+      "unpointed": [
+       1.8051,
+       5.8885
+      ]
+     },
+     "detail_he": "heocr 0.4.2, נמדד ב-4.12.2026 | שגיאות תווים: הערכות על הקבוצה: 5 · מרווח 1.81–5.89% · מרווח מותאם 1.56–6.70% · לפי ספרים 1.81–7.13%",
+     "notes_he": [
+      "המערכת המלאה על הסט לאחר התיקון. התיקון הסתמך על תוצאות מסט המבחן."
+     ],
+     "detail_en": "heocr 0.4.2, measured 4 December 2026 | Character errors: evaluations on this set: 5 · interval 1.81–5.89% · adjusted interval 1.56–6.70% · by printed book 1.81–7.13%",
+     "notes_en": [
+      "Full system on the repaired set; the repair was informed by held-out results."
+     ]
+    },
+    {
+     "id": "rivok-lite",
+     "system_he": "Rivok Lite",
+     "system_en": "Rivok Lite",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "unpointed": 4.15
+     },
+     "intervals": {
+      "unpointed": null
+     },
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 3.15–5.59 · לפי ספר מודפס: 2.79–6.24",
+     "notes_he": [],
+     "detail_en": "Character errors: 95% interval by work: 3.15–5.59 · by printed book: 2.79–6.24",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-full",
+     "system_he": "Rivok Full",
+     "system_en": "Rivok Full",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "unpointed": 4.57
+     },
+     "intervals": {
+      "unpointed": null
+     },
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 3.49–6.10 · לפי ספר מודפס: 3.07–6.50",
+     "notes_he": [],
+     "detail_en": "Character errors: 95% interval by work: 3.49–6.10 · by printed book: 3.07–6.50",
+     "notes_en": []
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "system_he": "Claude Haiku 5.5",
+     "system_en": "Claude Haiku 5.5",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "unpointed": 4.8758
+     },
+     "intervals": {
+      "unpointed": null
+     },
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 3.40–6.52 · לפי ספר מודפס: 2.96–7.17",
+     "notes_he": [],
+     "detail_en": "Character errors: 95% interval by work: 3.40–6.52 · by printed book: 2.96–7.17",
+     "notes_en": []
+    },
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash",
+     "system_en": "Gemini 3.8 Flash",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "unpointed": 6.5164
+     },
+     "intervals": {
+      "unpointed": null
+     },
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 2.89–10.73 · לפי ספר מודפס: 2.69–12.44",
+     "notes_he": [
+      "מסנן הבטיחות של השירות סירב לקרוא 1 מתוך 96 תמונות; הן נספרות כריקות."
+     ],
+     "detail_en": "Character errors: 95% interval by work: 2.89–10.73 · by printed book: 2.69–12.44",
+     "notes_en": [
+      "The service's safety filter refused 1 of 96 images; they count as blank."
+     ]
+    },
+    {
+     "id": "tessdata-best",
+     "system_he": "Tesseract (Best)",
+     "system_en": "Tesseract (Best)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "unpointed": 7.18
+     },
+     "intervals": {
+      "unpointed": null
+     },
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 5.85–9.06 · לפי ספר מודפס: 5.49–10.19",
+     "notes_he": [],
+     "detail_en": "Character errors: 95% interval by work: 5.85–9.06 · by printed book: 5.49–10.19",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-fast",
+     "system_he": "Tesseract (Fast)",
+     "system_en": "Tesseract (Fast)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "unpointed": 7.45
+     },
+     "intervals": {
+      "unpointed": null
+     },
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 6.17–9.19 · לפי ספר מודפס: 5.91–10.50",
+     "notes_he": [],
+     "detail_en": "Character errors: 95% interval by work: 6.17–9.19 · by printed book: 5.91–10.50",
+     "notes_en": []
+    },
+    {
+     "id": "google-vision",
+     "system_he": "Google Vision",
+     "system_en": "Google Vision",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "unpointed": 12.68
+     },
+     "intervals": {
+      "unpointed": null
+     },
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 4.00–25.17 · לפי ספר מודפס: 3.85–30.29",
+     "notes_he": [],
+     "detail_en": "Character errors: 95% interval by work: 4.00–25.17 · by printed book: 3.85–30.29",
+     "notes_en": []
+    },
+    {
+     "id": "google-docai",
+     "system_he": "Google Document AI",
+     "system_en": "Google Document AI",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "unpointed": 13.3
+     },
+     "intervals": {
+      "unpointed": null
+     },
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 4.67–25.82 · לפי ספר מודפס: 4.46–30.66",
+     "notes_he": [],
+     "detail_en": "Character errors: 95% interval by work: 4.67–25.82 · by printed book: 4.46–30.66",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-paddle",
+     "system_he": "Rivok Paddle",
+     "system_en": "Rivok Paddle",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "unpointed": 16.91
+     },
+     "intervals": {
+      "unpointed": null
+     },
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 8.22–29.06 · לפי ספר מודפס: 7.91–33.78",
+     "notes_he": [],
+     "detail_en": "Character errors: 95% interval by work: 8.22–29.06 · by printed book: 7.91–33.78",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "עמודים מיצירות ספרות עבריות (ללא ניקוד) מפרויקט בן-יהודה, שמקורם בסריקות של המהדורות המקוריות ב-Internet Archive וב-Wikimedia Commons. לפני חישוב הציונים הוסרו סימני ניקוד וטעמים הן מטקסט המקור והן מפלט המנועים.",
+    "רווחי הסמך הם ברמת ביטחון של 95%, וחושבו בשתי דרכים: לפי יצירות (28 יצירות) ובנפרד לפי ספרים (12 ספרים). שיעור השגיאות (CER) מחושב במצטבר לפי עמוד, לאחר הסרת סימני ניקוד וטעמים משני הצדדים.",
+    "בעמודים ללא ניקוד, ההבדל בין heocr ל־Rivok Full אינו חד־משמעי. הנתונים בעמודים המנוקדים הם אומדנים ללא רווח סמך להפרש בין הקוראים.",
+    "465 שורות שבהן התגלה הבדל בין המהדורה המודפסת לבין טקסט הייחוס הוצאו מהבדיקה עבור כל המנועים.",
+    "טקסט הייחוס הוא גרסת הקריאה של פרויקט בן-יהודה (לאחר הגהה של מתנדבים), ולא תעתיק מדויק תו-לתו של הדפוס המקורי.",
+    "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
+   ],
+   "notes_en": [
+    "Pages from public-domain Hebrew works in Project Ben-Yehuda, from printed books imaged from Internet Archive or Wikimedia Commons scans of the exact editions. The text has no vowel marks, and vowel marks and cantillation are removed from both sides before scoring.",
+    "Intervals are 95%, from resampling works (28) and, separately, printed books (12). Pooled page CER, vowel marks and cantillation removed from both sides.",
+    "On unpointed pages, the difference between heocr and Rivok Full is unresolved. Pointed figures are point estimates without a paired interval.",
+    "465 lines where the printed edition and the reference text differ are left out for every reader.",
+    "The reference is Project Ben-Yehuda’s volunteer-proofread reading text, not a diplomatic transcription.",
+    "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
+   ],
+   "preset": "literature",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature -o out.txt",
+   "preset_en": "In the app: choose \"Literature\" in the model menu. Command line: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature -o out.txt",
+   "on_site": "benchmarks.html#literature; the page marks no best there",
+   "best": {
+    "unpointed": []
+   }
+  },
+  "pointed_old": {
+   "title_he": "ספרות מנוקדת, מהדורות ישנות, סריקות",
+   "title_en": "Pointed literature, old editions, scans",
+   "set_he": "PBY-H v0.1 מנוקד · 24 עמודים, 8 יצירות · heocr 0.4.2, נמדד ב-4.12.2026",
+   "set_en": "PBY-H v0.1 pointed · 24 pages, 8 works · heocr 0.4.2, measured 4 December 2026",
+   "metrics": [
+    {
+     "key": "pointed",
+     "label_he": "שגיאות תווים כולל ניקוד",
+     "label_en": "Character errors, points included",
+     "better": "low"
+    }
+   ],
+   "main": "pointed",
+   "rows": [
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash",
+     "system_en": "Gemini 3.8 Flash",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "pointed": 7.4375
+     },
+     "intervals": {
+      "pointed": null
+     },
+     "detail_he": "שגיאות תווים כולל ניקוד: מרווח: 6.0–9.1%",
+     "notes_he": [],
+     "detail_en": "Character errors, points included: Interval: 6.0–9.1%",
+     "notes_en": []
+    },
+    {
+     "id": "google-docai",
+     "system_he": "Google Document AI",
+     "system_en": "Google Document AI",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "pointed": 9.4951
+     },
+     "intervals": {
+      "pointed": null
+     },
+     "detail_he": "",
+     "notes_he": [],
+     "detail_en": "",
+     "notes_en": []
+    },
+    {
+     "id": "google-vision",
+     "system_he": "Google Vision",
+     "system_en": "Google Vision",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "pointed": 9.6683
+     },
+     "intervals": {
+      "pointed": null
+     },
+     "detail_he": "",
+     "notes_he": [],
+     "detail_en": "",
+     "notes_en": []
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.2, סוג הדפוס נבחר: דפוס מנוקד",
+     "system_en": "heocr 0.4.2, print kind chosen: pointed",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "pointed": 11.3531
+     },
+     "intervals": {
+      "pointed": [
+       8.9013,
+       13.7247
+      ]
+     },
+     "detail_he": "heocr 0.4.2, נמדד ב-4.12.2026 | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 5 · מרווח 8.90–13.72% · מרווח מותאם 8.10–14.39%",
+     "notes_he": [
+      "שתי מהדורות: 21 מתוך 24 עמודים מאותה מהדורה (קצנלסון, 1910)."
+     ],
+     "detail_en": "heocr 0.4.2, measured 4 December 2026 | Character errors, points included: evaluations on this set: 5 · interval 8.90–13.72% · adjusted interval 8.10–14.39%",
+     "notes_en": [
+      "On two book editions, 21 of 24 pages from one (Katzenelson 1910)."
+     ]
+    },
+    {
+     "id": "rivok-full",
+     "system_he": "Rivok Full",
+     "system_en": "Rivok Full",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "pointed": 19.1843
+     },
+     "intervals": {
+      "pointed": null
+     },
+     "detail_he": "",
+     "notes_he": [],
+     "detail_en": "",
+     "notes_en": []
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "system_he": "Claude Haiku 5.5",
+     "system_en": "Claude Haiku 5.5",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "pointed": 20.1921
+     },
+     "intervals": {
+      "pointed": null
+     },
+     "detail_he": "שגיאות תווים כולל ניקוד: מרווח: 16.3–23.9%",
+     "notes_he": [],
+     "detail_en": "Character errors, points included: Interval: 16.3–23.9%",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-lite",
+     "system_he": "Rivok Lite",
+     "system_en": "Rivok Lite",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "pointed": 23.3991
+     },
+     "intervals": {
+      "pointed": null
+     },
+     "detail_he": "",
+     "notes_he": [],
+     "detail_en": "",
+     "notes_en": []
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "system_he": "OpenAI gpt-6.1-terra",
+     "system_en": "OpenAI gpt-6.1-terra",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "pointed": 35.8912
+     },
+     "intervals": {
+      "pointed": null
+     },
+     "detail_he": "שגיאות תווים כולל ניקוד: מרווח: 29.8–40.0%",
+     "notes_he": [],
+     "detail_en": "Character errors, points included: Interval: 29.8–40.0%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-fast",
+     "system_he": "Tesseract (Fast)",
+     "system_en": "Tesseract (Fast)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "pointed": 42.1216
+     },
+     "intervals": {
+      "pointed": null
+     },
+     "detail_he": "",
+     "notes_he": [],
+     "detail_en": "",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-best",
+     "system_he": "Tesseract (Best)",
+     "system_en": "Tesseract (Best)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "pointed": 45.0556
+     },
+     "intervals": {
+      "pointed": null
+     },
+     "detail_he": "",
+     "notes_he": [],
+     "detail_en": "",
+     "notes_en": []
+    },
+    {
+     "id": "rivok-paddle",
+     "system_he": "Rivok Paddle",
+     "system_en": "Rivok Paddle",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "pointed": 46.6408
+     },
+     "intervals": {
+      "pointed": null
+     },
+     "detail_he": "",
+     "notes_he": [],
+     "detail_en": "",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "עמודי שירה מנוקדים בנחלת הכלל מפרויקט בן-יהודה, שנסרקו משתי מהדורות מודפסות ב-Internet Archive. טקסט הייחוס הוא הטקסט המוקלד מהפרויקט, כולל הניקוד המקורי שלו.",
+    "המדד העיקרי כאן הוא אחוז שגיאות התווים (CER) לעמוד, כולל סימני ניקוד.",
+    "המדידה מתבססת על שתי מהדורות בלבד, כש-21 מתוך 24 העמודים לקוחים מאותו ספר (כצנלסון, ורשה 1910) — כך שהתוצאות לא בהכרח מייצגות דפוס מנוקד אחר.",
+    "69 שורות שבהן התגלה הבדל בין המהדורה המודפסת לבין טקסט הייחוס הוצאו מהבדיקה עבור כל המנועים.",
+    "טקסט הייחוס הוא גרסת הקריאה של פרויקט בן-יהודה (לאחר הגהה של מתנדבים), ולא תעתיק מדויק תו-לתו של הדפוס המקורי.",
+    "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
+   ],
+   "notes_en": [
+    "Pages from public-domain pointed Hebrew works (poetry) in Project Ben-Yehuda, imaged from Internet Archive scans of two printed editions. The reference is Project Ben-Yehuda’s typed text, with the vowel points as typed there.",
+    "The primary metric is page character error rate (CER) with vowel points kept.",
+    "These results come from two printed editions, with 21 of the 24 pages from one (Katzenelson, Warsaw 1910), so they may not carry over to other pointed editions.",
+    "69 lines where the printed edition and the reference text differ are left out for every reader.",
+    "The reference is Project Ben-Yehuda’s volunteer-proofread reading text, not a diplomatic transcription.",
+    "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
+   ],
+   "preset": "pointed",
+   "preset_he": "באפליקציה: בתפריט „קריאה עם” לבחור „דפוס מנוקד”. בשורת הפקודה: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt",
+   "preset_en": "In the app: choose \"Pointed\" in the model menu. Command line: heocr --download-model pointed ; heocr FILE --ocr-model pointed -o out.txt",
+   "on_site": "benchmarks.html#literature; the page marks no best there",
+   "best": {
+    "pointed": []
+   }
+  },
+  "handwriting_lines": {
+   "title_he": "כתב יד מודרני: שורות בודדות בצילום טלפון",
+   "title_en": "Modern handwriting: single lines, phone photos",
+   "set_he": "ivrit.ai hebrew-handwriting-ocr-benchmark (חלק המבחן), ברישיון CC BY 4.0: https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark · 225 שורות מ-10 כותבים · נמדד ב-20.11.2026",
+   "set_en": "ivrit.ai hebrew-handwriting-ocr-benchmark (test split), CC BY 4.0: https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark · 225 lines by 10 writers · measured 20 November 2026",
+   "metrics": [
+    {
+     "key": "cer",
+     "label_he": "שגיאות תווים",
+     "label_en": "Character errors",
+     "better": "low"
+    },
+    {
+     "key": "wer",
+     "label_he": "שגיאות מילים",
+     "label_en": "Word errors",
+     "better": "low"
+    }
+   ],
+   "main": "cer",
+   "rows": [
+    {
+     "id": "tessdata-best",
+     "system_he": "Tesseract (Best)",
+     "system_en": "Tesseract (Best)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 75.4,
+      "wer": 111.8
+     },
+     "intervals": {
+      "cer": [
+       71.0,
+       80.4
+      ],
+      "wer": null
+     },
+     "detail_he": "שגיאות תווים: מרווח 71.00–80.40%",
+     "notes_he": [],
+     "detail_en": "Character errors: interval 71.00–80.40%",
+     "notes_en": []
+    },
+    {
+     "id": "tessdata-fast",
+     "system_he": "Tesseract (Fast)",
+     "system_en": "Tesseract (Fast)",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 79.3,
+      "wer": 113.5
+     },
+     "intervals": {
+      "cer": [
+       76.0,
+       83.3
+      ],
+      "wer": null
+     },
+     "detail_he": "שגיאות תווים: מרווח 76.00–83.30%",
+     "notes_he": [],
+     "detail_en": "Character errors: interval 76.00–83.30%",
+     "notes_en": []
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.2.0",
+     "system_en": "heocr 0.2.0",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "cer": 83.1,
+      "wer": 114.2
+     },
+     "intervals": {
+      "cer": [
+       79.3,
+       88.0
+      ],
+      "wer": null
+     },
+     "detail_he": "heocr 0.2.0 (לא 0.4.2) | שגיאות תווים: מרווח 79.30–88.00%",
+     "notes_he": [],
+     "detail_en": "heocr 0.2.0 (not 0.4.2) | Character errors: interval 79.30–88.00%",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "נמדד עם heocr 0.2.0; הגרסה הנוכחית לא נמדדה.",
+    "כל המנועים שנבדקו טועים ברוב התווים. שירותים בתשלום ומנועי Rivok לא נבדקו על הקבוצה.",
+    "שגיאת מילים יכולה לעבור 100% כשהמנוע ממציא מילים."
+   ],
+   "notes_en": [
+    "Measured with heocr 0.2.0; the current version isn't measured.",
+    "Every reader tested gets most characters wrong. Paid services and Rivok were not run on this set.",
+    "Word error can pass 100% when a reader invents words."
+   ],
+   "preset": "none",
+   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.2.0) רוב התווים היו שגויים.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong.",
+   "on_site": "benchmarks/results.json and the heocr README (heocr 0.2.0); not on the benchmark page",
+   "best": {
+    "cer": [
+     "tessdata-best"
+    ],
+    "wer": [
+     "tessdata-best"
+    ]
+   },
+   "source_url": "https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark"
+  }
+ }
 }

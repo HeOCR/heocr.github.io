@@ -22,17 +22,31 @@ class LaunchPages(unittest.TestCase):
                 got = [p for p in packages if p["verb"] == "print" and p["size"] == size and device in p["devices"]]
                 self.assertGreaterEqual(len(got), 10, (size, device))
 
-    def test_rows_are_ordered_and_best_marked(self):
-        table = {"title_he": "t", "title_en": "t", "set_he": "s", "set_en": "s", "main": "c",
+    def test_the_file_decides_the_marks_and_notes(self):
+        table = {"title_he": "t", "title_en": "t", "set_he": "s", "set_en": "s", "main": "c", "best": {"c": []},
                  "metrics": [{"key": "c", "label_he": "c", "label_en": "c", "better": "low"}],
-                 "rows": [{"system_he": "B", "system_en": "B", "heocr": False, "values": {"c": 5.0}},
-                          {"system_he": "N", "system_en": "N", "heocr": False, "values": {}},
-                          {"system_he": "A", "system_en": "A", "heocr": True, "values": {"c": 1.0}}]}
+                 "rows": [{"id": "a", "system_he": "A", "system_en": "A", "heocr": True, "values": {"c": 1.234}, "notes_en": ["n"]},
+                          {"id": "b", "system_he": "B", "system_en": "B", "heocr": False, "values": {"c": 41.26}, "notes_en": ["n"]}]}
         html = build_tool.render_table("en", "x", table)
-        self.assertLess(html.index(">A<"), html.index(">B<"))
-        self.assertLess(html.index(">B<"), html.index(">N<"))
-        self.assertEqual(html.count('class="benchmark-best"'), 1)
-        self.assertIn('<tr class="ours">', html)
+        self.assertNotIn('class="benchmark-best"', html)
+        self.assertIn("1.23%", html)
+        self.assertIn("41.3%", html)
+        self.assertEqual(html.count("<p class=\"note\">(1) n</p>"), 1)
+        table["best"] = {"c": ["a"]}
+        self.assertEqual(build_tool.render_table("en", "x", table).count('class="benchmark-best"'), 1)
+
+    def test_a_licence_credit_keeps_its_link(self):
+        table = {"set_en": "set, CC BY 4.0: https://example.org/x · 3 lines", "source_url": "https://example.org/x"}
+        line = build_tool.set_line(table, "en")
+        self.assertIn('href="https://example.org/x"', line)
+        self.assertIn("CC BY 4.0", line)
+        self.assertTrue(line.endswith("· 3 lines"))
+
+    def test_the_chooser_data_is_the_signed_file(self):
+        import hashlib
+        digest = hashlib.sha256((ROOT / "benchmarks" / "chooser.json").read_bytes()).hexdigest()
+        self.assertEqual(digest, "41c943753c60548ce0fe82a1e673e6929e65c565e37421ebb682454698e7966c",
+                         "benchmarks/chooser.json changed: new data needs eval's signature, then this digest")
 
 
 if __name__ == "__main__":
