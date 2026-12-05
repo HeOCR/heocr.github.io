@@ -39,6 +39,15 @@ LINKED_PAGES = PAGES | {"methodology": "methodology.html", "leaderboard": "leade
 # Launch switch: True puts the help button in every header and on the home page, and lets search engines list the help page.
 HELP_LIVE = True
 HELP_CTA = {"he": "אני רוצה לעזור!", "en": "I want to help!"}
+# The tool chooser (which-tool.html) is reached from the home hero, the benchmarks page and the download page's model choice.
+TOOL_ASK = {"he": "באיזה כלי כדאי לי להשתמש?", "en": "Which tool should I use?"}
+TOOL_HINT = {"he": "בוחרים את סוג המסמך ורואים את הטבלה המתאימה.", "en": "Pick your kind of document and see its table."}
+
+
+def tool_line(lang):
+    return f'<p><a href="{LINKED_PAGES["tool"]}">{TOOL_ASK[lang]}</a> {TOOL_HINT[lang]}</p>'
+
+
 LANG_DIR = {"he": "", "en": "en/"}  # Hebrew is the default language: the root
 LANGS = ("he", "en")
 
