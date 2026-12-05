@@ -241,6 +241,7 @@ def home_layout(lang: str, text: str) -> str:
         f'<p class="lede">{html.escape(t["intro"])}</p>\n'
         '<div class="links">\n'
         + (f'      <a class="btn primary" href="help.html">{shell.HELP_CTA[lang]}</a>\n' if shell.HELP_LIVE else "")
+        + f'      <a class="btn" href="which-tool.html">{shell.TOOL_ASK[lang]}</a>\n'
         + f'      <a class="btn{"" if shell.HELP_LIVE else " primary"}" href="download.html">{html.escape(t["download"])}</a>\n'
         f'      <a class="btn" href="benchmarks.html">{html.escape(t["bench"])}</a>\n'
         f'      <a class="btn" href="{ORG}">GitHub</a>\n'
