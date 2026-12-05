@@ -29,7 +29,7 @@ STR = {
         "title": "באיזה כלי חילוץ טקסט כדאי לי להשתמש?",
         "desc": "בוחרים סוג מסמך, כתב, גיל ודרך צילום, ורואים מה מדדנו על מסמכים כאלה.",
         "labels": {"doc": "סוג המסמך", "script": "סוג הכתב", "age": "חדש או ישן", "capture": "איך צולם"},
-        "doc": {"forms": "טפסים וטבלאות", "office": "מסמכים משרדיים ומכתבים", "literature": "ספרי פרוזה ושירה", "pointed": "ספרים מנוקדים", "hand": "קטעים בני שורה אחת"},
+        "doc": {"forms": "טפסים וטבלאות", "office": "מסמכים משרדיים ומכתבים", "literature": "ספרי פרוזה ושירה", "pointed": "ספרים מנוקדים", "hand": "שורות בודדות"},
         "script": {"print": "בדפוס", "handwriting": "בכתב יד"},
         "age": {"new": "חדשים", "old": "ישנים"},
         "capture": {"scanner": "שנסרקו בסורק", "phone": "שצולמו בטלפון", "pdf": "מקובץ PDF דיגיטלי"},
@@ -66,6 +66,12 @@ DEFAULT = {"doc": "office", "script": "print", "age": "new", "capture": "scanner
 
 class DataError(ValueError):
     pass
+
+
+def rules(lang: str) -> dict:
+    """The page's rules, with the words that change form: "שורות" is feminine, so with handwriting "new" is "חדשות"."""
+    forms = {"handwriting": {"age": {"new": "חדשות"}}} if lang == "he" else {}
+    return RULES | {"forms": forms}
 
 
 def keys() -> list[str]:
@@ -168,7 +174,7 @@ def build(lang: str, data: dict) -> str:
         + "".join(render_table(lang, i, table) for i, table in data["tables"].items())
         + f'</div>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n<p><a href="benchmarks.html">{e(t["all"])}</a></p>\n</div>\n'
         + sentence.data_block("tool-data", cases)
-        + sentence.data_block("sentence-rules", RULES)
+        + sentence.data_block("sentence-rules", rules(lang))
     )
     return sentence.page(lang, "tool", t["title"], t["desc"], main, [f'<p>{e(t["footer"])}</p>'], ["sentence.js", "tool.js"], listed=shell.HELP_LIVE)
 
