@@ -47,19 +47,19 @@ QUICK_START = (
 )
 # The engine wheel includes the modern recognizer, photo detector and modern scan line reader.
 # Named print downloads add the shared print line reader. Automatic routing is opt-in.
-PACKAGE_VERSION = "0.4.2"
+PACKAGE_VERSION = "0.4.3"
 PACKAGE_REPO = "https://github.com/HeOCR/heocr"
 PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.2"
+DESKTOP_VERSION = "0.4.3"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "a168f2ca8e9fcd477fc1859d63f93c574a8c5625c4d9cc112f8f0f767025b686"),
+     "079a5e3df73b5c1e27aa332ed49d7e33fab30646fa0cddd7fe34e990f8fa2c91"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "2b5d5a22dd1499512f9a712229ffe7d6e0f6a960f5698a3b8722a65026b6dcaf"),
+     "d1955c0a30568c62f71f1bbb4bc1849128622cf4e9f529634aae816024abf4a8"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
@@ -83,7 +83,7 @@ T = {
         "variants": "MEASURED or FULL?",
         "variants_text": "MEASURED is the version our published held-out numbers belong to. FULL was also trained on our public test-set pages, so it has no independent score. It may be slightly stronger on similar material; this is not measured.",
         "package_text": "The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.",
-        "package_install": "The 0.4.2 wheel is about 24 MB. It includes the modern-print model, the photo detector and the new line reader for ordinary scans. Use --no-ocr-line-reader to turn the line reader off.",
+        "package_install": "The 0.4.3 wheel is about 31 MB. It includes the modern-print model, the photo detector, the flattener for curled photographed sheets and the line reader for ordinary scans. Use --no-ocr-line-reader to turn the line reader off.",
         "package_models": "For old, literary or pointed print, run heocr --download-model old-print, modern-literature or pointed. It fetches the selected model and a shared 31 MB line reader. Then use the same name with --ocr-model. Automatic routing is experimental.",
         "package_repo": "HeOCR/heocr on GitHub",
         "quick_start": "Quick start",
@@ -113,9 +113,9 @@ T = {
         "proof_title": "HeOCR Proofreader (trial version)",
         "proof_what": "For proofreading a scanned Hebrew book: a draft of each page, the places worth checking marked, and a Word file at the end. For Windows and Mac.",
         "proof_go": "Download, instructions and files to try",
-        "desktop_about": "Version 0.4.2 uses a new line reader for ordinary scans and improves order on pages with columns, tables and form fields. The app includes line readers for old, literary and pointed print and reads offline.",
-        "desktop_staging": "Desktop 0.4.2 installers are being prepared. Previous installers are on GitHub.",
-        "package_notes": "What’s new in 0.4.2",
+        "desktop_about": "Version 0.4.3 flattens curled or folded photographed sheets before reading them and keeps ruled tables in rows and cells more often. In a ruled table on a faint scan a plus sign can come out as a minus, so check signed figures against the original. The app includes line readers for old, literary and pointed print and reads offline.",
+        "desktop_staging": "Desktop 0.4.3 installers are being prepared. Previous installers are on GitHub.",
+        "package_notes": "What’s new in 0.4.3",
         "notes": "Release notes",
         "releases": "Releases on GitHub",
         "code_signing": "Code signing policy",
@@ -137,7 +137,7 @@ T = {
         "variants": "MEASURED או FULL?",
         "variants_text": "MEASURED היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. FULL אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי. ייתכן שהיא מעט חזקה יותר על חומר דומה, אבל זה לא נמדד.",
         "package_text": "חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.",
-        "package_install": "קובץ ה־wheel של גרסה 0.4.2 הוא כ־24 MB. הוא כולל את מודל הדפוס המודרני, את גלאי הטקסט לצילומים ואת קורא השורות החדש לסריקות רגילות. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader.",
+        "package_install": "קובץ ה־wheel של גרסה 0.4.3 הוא כ־31 MB. הוא כולל את מודל הדפוס המודרני, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים ואת קורא השורות לסריקות רגילות. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader.",
         "package_models": "לדפוס ישן, לספרות או לדפוס מנוקד, הריצו heocr --download-model עם old-print, modern-literature או pointed. הפקודה מורידה את המודל ואת קורא השורות המשותף, כ־31 MB. לאחר מכן בחרו באותו שם עם --ocr-model. בחירה אוטומטית עדיין ניסיונית.",
         "package_repo": "HeOCR/heocr ב־GitHub",
         "quick_start": "התחלה מהירה",
@@ -167,9 +167,9 @@ T = {
         "proof_title": "HeOCR Proofreader (גרסת ניסיון)",
         "proof_what": "להגהת ספר עברי סרוק: טיוטה של כל עמוד, סימון המקומות שכדאי לבדוק, ובסוף קובץ Word. ל־Windows ול־Mac.",
         "proof_go": "הורדה, הוראות וקבצים לניסיון",
-        "desktop_about": "גרסה 0.4.2 מוסיפה קורא שורות לסריקות רגילות ומשפרת את סדר הקריאה בעמודים עם טורים, טבלאות ושדות בטפסים. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
-        "desktop_staging": "המתקינים של גרסת 0.4.2 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
-        "package_notes": "מה חדש בגרסה 0.4.2",
+        "desktop_about": "גרסה 0.4.3 מיישרת דף מצולם מעוקל או מקופל לפני הקריאה, ושומרת יותר טבלאות עם קווים בשורות ובתאים שלהן. בטבלה עם קווים בסריקה חיוורת, סימן פלוס עלול להיקרא כמינוס, ולכן בדקו מספרים עם סימן מול המקור. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
+        "desktop_staging": "המתקינים של גרסת 0.4.3 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
+        "package_notes": "מה חדש בגרסה 0.4.3",
         "notes": "הערות הגרסה",
         "releases": "גרסאות ב־GitHub",
         "code_signing": "מדיניות חתימת קוד",

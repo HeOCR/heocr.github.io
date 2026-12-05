@@ -52,11 +52,11 @@
 <h3 id="desktop">HeOCR desktop app</h3>
 <p>Drop in a PDF, a Word file or a picture of a page and get its text. For any document.</p>
 <div class="grid">
-<div class="card" id="macos"><h3><bdi dir="ltr">macOS 0.4.2</bdi></h3><p>For macOS 13 or later, on Apple silicon and Intel. Signed and notarized by Apple.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases/download/v0.4.2/HeOCR-0.4.2-macos.dmg">Download <bdi dir="ltr">HeOCR-0.4.2-macos.dmg</bdi></a></div><p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">a168f2ca8e9fcd477fc1859d63f93c574a8c5625c4d9cc112f8f0f767025b686</code></p></div>
-<div class="card" id="windows"><h3><bdi dir="ltr">Windows 0.4.2</bdi></h3><p>For 64-bit Windows. This installer is not yet code-signed: when SmartScreen warns you, check the file against the SHA-256 below, then click More info and Run anyway.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases/download/v0.4.2/HeOCR-0.4.2-windows-x64.msi">Download <bdi dir="ltr">HeOCR-0.4.2-windows-x64.msi</bdi></a></div><p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">2b5d5a22dd1499512f9a712229ffe7d6e0f6a960f5698a3b8722a65026b6dcaf</code></p></div>
+<div class="card" id="macos"><h3><bdi dir="ltr">macOS 0.4.3</bdi></h3><p>For macOS 13 or later, on Apple silicon and Intel. Signed and notarized by Apple.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases/download/v0.4.3/HeOCR-0.4.3-macos.dmg">Download <bdi dir="ltr">HeOCR-0.4.3-macos.dmg</bdi></a></div><p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">079a5e3df73b5c1e27aa332ed49d7e33fab30646fa0cddd7fe34e990f8fa2c91</code></p></div>
+<div class="card" id="windows"><h3><bdi dir="ltr">Windows 0.4.3</bdi></h3><p>For 64-bit Windows. This installer is not yet code-signed: when SmartScreen warns you, check the file against the SHA-256 below, then click More info and Run anyway.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases/download/v0.4.3/HeOCR-0.4.3-windows-x64.msi">Download <bdi dir="ltr">HeOCR-0.4.3-windows-x64.msi</bdi></a></div><p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">d1955c0a30568c62f71f1bbb4bc1849128622cf4e9f529634aae816024abf4a8</code></p></div>
 <div class="card"><h3>Android</h3><p>In development.</p><div class="row"><a href="https://github.com/HeOCR/heocr-desktop/releases">Releases on GitHub</a></div></div>
 </div>
-<p>Version 0.4.2 uses a new line reader for ordinary scans and improves order on pages with columns, tables and form fields. The app includes line readers for old, literary and pointed print and reads offline. <a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.2">Release notes</a></p>
+<p>Version 0.4.3 flattens curled or folded photographed sheets before reading them and keeps ruled tables in rows and cells more often. In a ruled table on a faint scan a plus sign can come out as a minus, so check signed figures against the original. The app includes line readers for old, literary and pointed print and reads offline. <a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.3">Release notes</a></p>
 <h3 id="proofreader">HeOCR Proofreader (trial version)</h3>
 <div class="card"><h3><bdi dir="ltr">HeOCR Proofreader 0.1.0-beta.3</bdi></h3><p>For proofreading a scanned Hebrew book: a draft of each page, the places worth checking marked, and a Word file at the end. For Windows and Mac.</p><div class="row"><a class="btn" href="proofreader.html">Download, instructions and files to try</a><a href="https://github.com/HeOCR/heocr-proofreader/releases/download/v0.1.0-beta.3/HeOCR-Proofreader-0.1.0-beta.3-windows-x64.msi">Download <bdi dir="ltr">Windows</bdi></a><a href="https://github.com/HeOCR/heocr-proofreader/releases/download/v0.1.0-beta.3/HeOCR-Proofreader-0.1.0-beta.3-macos.dmg">Download <bdi dir="ltr">Mac</bdi></a></div></div>
 <p><a href="code-signing.html">Code signing policy</a> · <a href="privacy.html">Privacy policy</a></p>
@@ -73,11 +73,11 @@
 <section id="quick-start">
 <h2>Quick start</h2>
 <p>The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.</p>
-<p>The 0.4.2 wheel is about 24 MB. It includes the modern-print model, the photo detector and the new line reader for ordinary scans. Use --no-ocr-line-reader to turn the line reader off.</p>
+<p>The 0.4.3 wheel is about 31 MB. It includes the modern-print model, the photo detector, the flattener for curled photographed sheets and the line reader for ordinary scans. Use --no-ocr-line-reader to turn the line reader off.</p>
 <pre class="quick-start"><code>pip install heocr
 heocr file.pdf -o out.txt</code></pre>
 <p>For old, literary or pointed print, run heocr --download-model old-print, modern-literature or pointed. It fetches the selected model and a shared 31 MB line reader. Then use the same name with --ocr-model. Automatic routing is experimental.</p>
-<p><a href="https://pypi.org/project/heocr/0.4.2/">PyPI</a> · <a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.2">What’s new in 0.4.2</a> · <a href="https://github.com/HeOCR/heocr">HeOCR/heocr on GitHub</a></p>
+<p><a href="https://pypi.org/project/heocr/0.4.3/">PyPI</a> · <a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.3">What’s new in 0.4.3</a> · <a href="https://github.com/HeOCR/heocr">HeOCR/heocr on GitHub</a></p>
 </section>
 <section id="models">
 <h2>OCR models</h2>
