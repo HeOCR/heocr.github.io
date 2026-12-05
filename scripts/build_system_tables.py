@@ -44,7 +44,7 @@ STR = {
         "evaluations": "Evaluations on this set", "interval": "Interval", "interval_plain": "Plain interval",
         "interval_adjusted": "Adjusted interval (for up to {of} evaluations)",
         "interval_adjusted_other": "Adjusted interval",
-        "part": {"detector": "Finding the text", "updown": "Which way up", "recognizer": "Reading model", "order": "Order of the text", "tables": "Tables"},
+        "part": {"detector": "Finding the text", "flatten": "Bent sheets", "updown": "Which way up", "recognizer": "Reading model", "order": "Order of the text", "tables": "Tables"},
         "modes": "A dedicated mode, chosen by document type and fixed before testing", "example": "layout example",
         "recognizers": "Reading models alone (for researchers)", "recognizers_note": "The reading model of each system on its own, without the rest of the system.",
         "recognizer": "Reading model", "toc_recognizers": "Reading models alone",
@@ -62,7 +62,7 @@ STR = {
         "evaluations": "הערכות על הקבוצה", "interval": "מרווח", "interval_plain": "מרווח רגיל",
         "interval_adjusted": "מרווח מותאם (עד {of} הערכות)",
         "interval_adjusted_other": "מרווח מותאם",
-        "part": {"detector": "איתור הטקסט", "updown": "איזה צד למעלה", "recognizer": "מודל הקריאה", "order": "סדר הטקסט", "tables": "טבלאות"},
+        "part": {"detector": "איתור הטקסט", "flatten": "גיליונות מעוקמים", "updown": "איזה צד למעלה", "recognizer": "מודל הקריאה", "order": "סדר הטקסט", "tables": "טבלאות"},
         "modes": "מצב ייעודי, נבחר לפי סוג המסמך ונקבע לפני הבדיקה", "example": "דוגמת פריסה",
         "recognizers": "מודלי הקריאה לבדם (לחוקרים)", "recognizers_note": "מודל הקריאה של כל מערכת לבדו, בלי יתר המערכת.",
         "recognizer": "מודל הקריאה", "toc_recognizers": "מודלי הקריאה לבדם",
@@ -133,7 +133,9 @@ def parts_detail(t: dict, lang: str, parts: dict, note: dict | None = None) -> s
     def value(p):
         v = parts.get(p)
         return PLACEHOLDER if not v else (v[lang] if isinstance(v, dict) else v)
-    items = "".join(f'<li>{e(t["part"][p])}: {rich(value(p))}</li>' for p in PARTS)
+    # bent sheets: a part only some systems have, listed after the detector and only where the data names it
+    names = [n for p in PARTS for n in ((p, "flatten") if p == "detector" and parts.get("flatten") else (p,))]
+    items = "".join(f'<li>{e(t["part"][p])}: {rich(value(p))}</li>' for p in names)
     extra = f'<li class="system-note">{rich(note[lang])}</li>' if note else ""
     return f'<small class="benchmark-fraction"><strong>{e(t["parts"])}</strong><ul class="system-parts">{items}{extra}</ul></small>'
 
