@@ -18,6 +18,7 @@ import shell
 
 ROOT = Path(__file__).resolve().parents[1]
 COMBINED = ROOT / "benchmarks" / "modern-documents.json"
+WIDE_SCAN = ROOT / "benchmarks" / "wide-scan.json"        # the wide set's scan row, as eval wrote it (file named inside)
 e = tables.e
 
 DOCS = ("all", "office", "official", "hard")
@@ -42,7 +43,7 @@ PMOD_CAPTURE = {"photo": ("phone-a", "phone-b"), "digital": ("issuer-render",)}
 TEXT = {
     "en": {
         "title": "Benchmarks",
-        "lede": "Four kinds of documents. Each family shows its best system, and a button opens everything tested.",
+        "lede": "Four kinds of documents, and separately a wide set of real documents as simulated scans. For the four kinds, each family shows its best system, and a button opens everything tested.",
         "modern": "Modern documents", "reports": "Real reports", "old": "Old books", "literature": "Literature",
         "docs": "Documents", "measure": "What is measured",
         "choice_all": "All", "choice_office": "Office documents (PH1)", "choice_official": "Official publications (P-mod-open)", "choice_hard": "Photos in hard conditions (PS-v1)",
@@ -80,7 +81,7 @@ TEXT = {
     },
     "he": {
         "title": "מדדי ביצועים",
-        "lede": "ארבעה סוגי מסמכים. מכל משפחה מוצגת המערכת הטובה ביותר, וכפתור פותח את כל מה שנבדק.",
+        "lede": "ארבעה סוגי מסמכים, ובנפרד קבוצה רחבה של מסמכים אמיתיים בסריקה מדומה. בארבעת הסוגים מוצגת מכל משפחה המערכת הטובה ביותר, וכפתור פותח את כל מה שנבדק.",
         "modern": "מסמכים מודרניים", "reports": "דוחות אמיתיים", "old": "ספרים ישנים", "literature": "ספרות",
         "docs": "מסמכים", "measure": "מה נמדד",
         "choice_all": "הכול", "choice_office": "מסמכי משרד (PH1)", "choice_official": "פרסומים רשמיים (P-mod-open)", "choice_hard": "צילום בתנאים קשים (PS-v1)",
@@ -413,6 +414,77 @@ def modern_section(lang, data, config, scores, combined):
             f'<p class="note">{e(t["lower"])}</p>{controls}{"".join(views)}{notes}</section>\n')
 
 
+# eval's wording, word for word; anything not written there needs eval's sign
+WIDE = {
+    "en": {"reader": "{{Modern MEASURED v1.0}}, a fine-tune of Rivok's Tesseract model; on scans, the line reader {{heocr_lines_modern}} rereads the lines it can handle",
+           "title": "Real documents, simulated scan", "lower": "Character errors, lower is better.",
+           "set": "474 pages from 325 documents by 236 publishers.",
+           "unresolved": "Without order, the difference between heocr and Rivok Full is unresolved.",
+           "notes": ("These are real published documents (PDF or Word). Each page was turned into an image and processed to look like a scan; no paper was scanned.",
+                     "143 pages come from documents of public bodies and 331 from public websites, used for private testing only. The pages themselves are not published.",
+                     "The reference text is taken from the file's text layer. Text inside pictures and logos is not part of it, for every system alike.",
+                     "Pages were chosen so that their reading order could be settled automatically, so complex layouts may be under-represented.",
+                     "This set is shown on its own and does not enter the combined modern-documents figure.",
+                     "So far only heocr and Rivok have been tested on this set.",
+                     "Intervals are 95%, from resampling documents.")},
+    "he": {"reader": "{{Modern MEASURED v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr_lines_modern}} קורא שוב את השורות שהוא יכול לקרוא",
+           "title": "מסמכים אמיתיים, סריקה מדומה", "lower": "שגיאות תווים, נמוך עדיף.",
+           "set": "474 עמודים מ־325 מסמכים של 236 מפרסמים.",
+           "unresolved": "בלי סדר, ההבדל בין heocr ל־Rivok Full אינו חד־משמעי.",
+           "notes": ("אלה מסמכים אמיתיים שפורסמו (PDF או Word). כל עמוד הומר לתמונה ועובד כך שייראה כמו סריקה; לא נסרק נייר.",
+                     "143 מהעמודים הם ממסמכים של גופים ציבוריים, ו־331 מאתרים ציבוריים, ששימשו לבדיקה פרטית בלבד. העמודים עצמם אינם מתפרסמים.",
+                     "טקסט הייחוס נלקח משכבת הטקסט של הקובץ. טקסט שבתוך תמונות וסמלילים אינו נכלל בו, לכל המערכות באותה מידה.",
+                     "נבחרו עמודים שאפשר לקבוע בהם את סדר הקריאה באופן אוטומטי, ולכן ייתכן שפריסות מורכבות מיוצגות כאן בחסר.",
+                     "הקבוצה מוצגת לבדה ואינה נכנסת לציון המשולב של המסמכים המודרניים.",
+                     "בקבוצה הזו נבדקו עד כה רק heocr ו־Rivok.",
+                     "המרווחים הם ברמת ביטחון של 95%, מדגימה חוזרת לפי מסמכים.")},
+}
+
+
+WIDE_ROWS = ("heocr", "rivok-full", "rivok-lite")
+
+
+def wide_rows(lang, data, config, wide, measure):
+    """One heocr row (the newest release) and the two Rivok models, with the names and icon text of the other tables."""
+    rows = []
+    for system, key in zip(WIDE_ROWS, (HEOCR, "rivok-full", "rivok-lite")):
+        entry, row = system_label(lang, data, config, key)
+        if system == "heocr":
+            version, old = wide["version"], data["heocr_version"]
+            full = tables.rich(entry["name"][lang].replace(old, version))
+            row["name"] = short(f"heocr {version}")
+            row["about"] = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, {**entry["parts"], "recognizer": WIDE[lang]["reader"]}))
+        cell = wide["rows"][system][measure]
+        detail = {"evaluations": wide["evaluations"], "interval": cell["interval"], "adjusted_interval": cell.get("adjusted"),
+                  "adjusted_of": wide["evaluations"]}
+        row["figures"] = {measure: {"value": cell["value"], "detail": detail}}
+        row["rank"], row["notes"], row["visible"] = cell["value"], [], []
+        row["family"] = system                      # three rows: all of them stand in the closed table
+        rows.append(row)
+    return mark_best(rows, [measure], WIDE_ROWS)
+
+
+def wide_section(lang, data, config, wide=None):
+    """Real documents with a simulated scan: its own section, never inside the modern tables or their combined figure."""
+    wide = json.loads(WIDE_SCAN.read_text(encoding="utf-8")) if wide is None else wide
+    t, w, views = TEXT[lang], WIDE[lang], []
+    for measure in MEASURES:
+        def cell(row, c):
+            figure = row["figures"][c]
+            title = tables.STR[lang]["cell_more" if row["ours"] else "cell_more_other"]
+            return (f'<td class="num"><strong class="benchmark-score">{score(lang, f"{figure["value"]:.1f}%", row.get("best", {}).get(c))}</strong>'
+                    f'{tables.more(title, tables.detail(tables.STR[lang], figure["detail"], row["ours"]))}</td>')
+        table = render(lang, f"wide-{measure}", f'{w["title"]} · {t["measure_" + measure]}', [measure], [t["measure_" + measure]],
+                       wide_rows(lang, data, config, wide, measure), cell, list(WIDE_ROWS))
+        under = f'<p class="note">{e(w["unresolved"])}</p>' if measure == "O" else ""
+        views.append(f'<div class="view" data-measure="{measure}"><p class="view-title">{e(t["measure_" + measure])}</p>{table}{under}</div>')
+    controls = ('<div class="controls">'
+                + choice_inputs("wide-measure", t["measure"], [(m, t["measure_" + m]) for m in MEASURES], "P") + "</div>")
+    return (f'<section id="wide" class="wrap domain"><h2>{e(w["title"])} <small class="set-code"><bdi dir="ltr">wide-modern v1</bdi></small></h2>'
+            f'<p class="note">{e(w["lower"])}</p><p class="note">{e(w["set"])}</p>{controls}{"".join(views)}'
+            f'{notes_box(lang, [e(n) for n in w["notes"]])}</section>\n')
+
+
 def reports_section(lang, data, config):
     bench = {b["id"]: b for b in data["benchmarks"]}["ucw"]
     columns = [c["id"] for c in bench["columns"]]
@@ -650,7 +722,7 @@ def script():
             "var s=document.getElementById('modern');if(s)s.scrollIntoView();}"
             "function write(){var d=document.querySelector('input[name=docs]:checked'),m=document.querySelector('input[name=measure]:checked');"
             "if(d&&m)history.replaceState(null,'','#docs='+d.value+'&measure='+m.value);}"
-            "document.querySelectorAll('.controls input').forEach(function(i){i.addEventListener('change',write);});"
+            "document.querySelectorAll('#modern .controls input').forEach(function(i){i.addEventListener('change',write);});"
             "window.addEventListener('hashchange',read);read();})();</script>\n")
 
 
@@ -660,12 +732,13 @@ def page(lang, data, config, scores, combined):
     toc = [(key, e(t[label]), e(code)) for key, label, code in (
         ("modern", "modern", "PH1 · PS-v1 · P-mod-open v0.1"), ("reports", "reports", "UC-W"), ("old-books", "old", "P-hist-open v0.1"),
         ("literature", "literature", "PBY-H v1 · PBY-H v0.1"))]
+    toc.insert(1, ("wide", e(WIDE[lang]["title"]), "wide-modern v1"))
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>' + shell.tool_line(lang)),
         shell.toc(lang, toc),
-        modern_section(lang, data, config, scores, combined), reports_section(lang, data, config),
+        modern_section(lang, data, config, scores, combined), wide_section(lang, data, config), reports_section(lang, data, config),
         old_books_section(lang, data, config, scores, version), literature_section(lang, config, scores, version),
         tables.models_section(s),
         "</main>\n", tables.redirect_script(lang), script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),

@@ -12,7 +12,7 @@ import fill_modern_documents as copier  # noqa: E402
 import four_tables as f  # noqa: E402
 import main_sets as m  # noqa: E402
 
-SECTIONS = ["modern", "reports", "old-books", "literature"]
+SECTIONS = ["modern", "wide", "reports", "old-books", "literature"]
 
 
 class FourTablesTest(unittest.TestCase):
@@ -37,7 +37,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_four_sections_and_old_links_still_land(self):
         for lang, html in self.pages.items():
-            self.assertEqual(re.findall(r'<section id="([^"]+)" class="wrap domain">', html)[:4], SECTIONS, lang)
+            self.assertEqual(re.findall(r'<section id="([^"]+)" class="wrap domain">', html)[:5], SECTIONS, lang)
             for old in f.LEGACY:
                 self.assertEqual(html.count(f'id="{old}"'), 1, (lang, old))
 
@@ -49,11 +49,28 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(len(ours), 1, (lang, [r[1] for r in rows]))
                 self.assertNotIn("extra", ours[0][0])
                 self.assertEqual([r[1] for r in rows if r[1].lower().startswith("heocr") and "ours" not in r[0]], [], lang)
-                self.assertTrue(ours[0][1].startswith("heocr 0.4.2"), ours[0][1])
+                wide = table in self.section("wide", lang)                # the wide set's scan row is the newest release
+                self.assertTrue(ours[0][1].startswith("heocr 0.4.3" if wide else "heocr 0.4.2"), ours[0][1])
                 self.assertNotIn("0.4.0", ours[0][1])
         for word in ("model alone", "off-domain", "MEASURED v1"):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
+
+    def test_the_wide_scan_section_shows_three_rows_and_the_unresolved_sentence_with_the_no_order_view_only(self):
+        for lang in ("he", "en"):
+            section = self.section("wide", lang)
+            order, letters = section.split('<div class="view" data-measure="O">')
+            for part, values in ((order, ["9.3%", "14.0%", "15.4%"]), (letters, ["7.0%", "7.2%", "8.8%"])):
+                found = self.rows(part)
+                self.assertEqual([r[1].strip().split(" ")[0] for r in found], ["heocr", "Rivok", "Rivok"])
+                self.assertEqual([re.search(r"[\d.]+%", re.sub(r"<[^>]+>", " ", r[3])).group(0) for r in found], values)
+                self.assertEqual(["mk-c" in r[3] for r in found], [True, False, False])
+            self.assertNotIn(f.WIDE[lang]["unresolved"].split(",")[0] + ",", order)
+            self.assertIn("Rivok Full", letters)
+            self.assertNotIn("0.4.2", section)
+            self.assertNotIn('class="extra"', section)               # all three rows stand, nothing behind a button
+            self.assertNotIn("show-all", section)
+        self.assertNotIn("wide", self.section("modern").split("<h2>")[0].replace('id="modern" class="wrap domain"', ""))
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
         allowed = {"heocr 0.4.2", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
@@ -62,7 +79,7 @@ class FourTablesTest(unittest.TestCase):
         for table in re.findall(r"<table>.*?</table>", self.pages["en"], re.S):
             for _, _, label, _ in self.rows(table):
                 name = re.sub(r"<[^>]+>", "", re.split(r"<span class=\"star\"|<details|<span class=\"reader-access", label)[0]).strip()
-                self.assertIn(name, allowed)
+                self.assertIn(name, allowed | ({"heocr 0.4.3"} if table in self.section("wide") else set()))
         self.assertIn("claude-haiku-5-5", self.section("modern"))
         self.assertIn('Rivok Tesseract</bdi>, defaults', self.section("modern"))
 
