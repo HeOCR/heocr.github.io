@@ -13,7 +13,10 @@
      An impossible word moves to what the visitor last had there, or the first possible one, and flashes. */
   var block = document.getElementById("sentence-rules"), rules = block ? JSON.parse(block.textContent) : null;
   var all = {}, memory = {};
-  picks.forEach(function (s) { all[s.name] = Array.prototype.slice.call(s.options); });
+  picks.forEach(function (s) {
+    all[s.name] = Array.prototype.slice.call(s.options);
+    all[s.name].forEach(function (o) { o.setAttribute("data-text", o.text); });
+  });
   function settle(flash) {
     if (!rules) return;
     var driver = picks.filter(function (s) { return s.name === rules.driver; })[0];
@@ -22,6 +25,8 @@
       var can = allowed[s.name];
       if (!can) return;
       var had = s.value;
+      var forms = ((rules.forms || {})[driver.value] || {})[s.name] || {};     /* a word's form can follow the driving word */
+      all[s.name].forEach(function (o) { o.text = forms[o.value] || o.getAttribute("data-text"); });
       var options = all[s.name].filter(function (o) { return can.indexOf(o.value) !== -1; });
       while (s.firstChild) s.removeChild(s.firstChild);
       options.forEach(function (o) { s.appendChild(o); });
@@ -29,9 +34,9 @@
         return can.indexOf(v) !== -1;
       })[0];
       s.value = want;
+      show(s);
       if (want !== had) {
         if (can.indexOf(had) === -1 && had) memory[s.name] = had;
-        show(s);
         if (flash) {
           s.parentNode.classList.remove("changed");
           void s.parentNode.offsetWidth;
