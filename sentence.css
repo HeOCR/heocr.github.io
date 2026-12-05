@@ -1,0 +1,27 @@
+/* The one-big-sentence pages (help, tool chooser). Tokens come from site.css. */
+.sentence-page .stage { padding-block: 44px 30px; text-align: center; }
+.sentence-page h1.sentence { font: 700 clamp(1.5rem, 1rem + 2.6cqi, 2.5rem)/2 var(--font-body); margin: 0 auto; max-width: 22em; }
+.pick { position: relative; display: inline-block; white-space: nowrap; color: var(--accent); border-bottom: 3px dotted var(--accent); line-height: 1.45; cursor: pointer; }
+.pick::after { content: ""; display: inline-block; margin-inline-start: 0.3em; vertical-align: 0.15em; border: 0.24em solid transparent; border-top-color: currentColor; border-bottom-width: 0; }
+.pick select { position: absolute; inset: -4px 0; width: 100%; opacity: 0; cursor: pointer; font: 500 1rem var(--font-body); color: var(--text); background: var(--bg); }
+.pick:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.under { max-width: 44em; margin: 0 auto; padding-block: 8px 48px; }
+.under ol { padding-inline-start: 1.3em; margin: 0 0 22px; }
+.under li { margin-block: 6px; }
+.under .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; }
+.site .under .actions .btn { min-height: 48px; padding-inline: 18px; }
+.site .under button.btn { cursor: pointer; }
+.under .pkg { color: var(--muted); font-size: var(--fs-small); margin: 0 0 14px; }
+.under .fine { color: var(--muted); font-size: var(--fs-small); }
+.under [hidden] { display: none !important; }
+.under .step-n { font-family: var(--font-display); }
+.tool-result { padding-block: 0 48px; }
+.tool-result [hidden] { display: none !important; }
+@container site (max-width: 640px) {
+  .sentence-page .stage { padding-block: 28px 18px; }
+  .site .under .actions .btn { width: 100%; justify-content: center; }
+}
+.tool-result section { padding-block: 8px 0; }
+.tool-result h2 { margin: 0 0 4px; }
+.tool-result thead th .dir { display: block; }
+.glue { white-space: nowrap; }
