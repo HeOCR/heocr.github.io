@@ -1,0 +1,198 @@
+{
+ "note": "Chooser page data (scorer; rows allowed by eval). 48 cases. table null = nothing measured yet.",
+ "cases": {
+  "forms|print|new|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "forms|print|new|phone": {
+   "table": null,
+   "exact": false
+  },
+  "forms|print|new|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "forms|print|old|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "forms|print|old|phone": {
+   "table": null,
+   "exact": false
+  },
+  "forms|print|old|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "forms|handwriting|new|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "forms|handwriting|new|phone": {
+   "table": null,
+   "exact": false
+  },
+  "forms|handwriting|new|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "forms|handwriting|old|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "forms|handwriting|old|phone": {
+   "table": null,
+   "exact": false
+  },
+  "forms|handwriting|old|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "office|print|new|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "office|print|new|phone": {
+   "table": null,
+   "exact": false
+  },
+  "office|print|new|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "office|print|old|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "office|print|old|phone": {
+   "table": null,
+   "exact": false
+  },
+  "office|print|old|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "office|handwriting|new|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "office|handwriting|new|phone": {
+   "table": null,
+   "exact": false
+  },
+  "office|handwriting|new|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "office|handwriting|old|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "office|handwriting|old|phone": {
+   "table": null,
+   "exact": false
+  },
+  "office|handwriting|old|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "literature|print|new|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "literature|print|new|phone": {
+   "table": null,
+   "exact": false
+  },
+  "literature|print|new|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "literature|print|old|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "literature|print|old|phone": {
+   "table": null,
+   "exact": false
+  },
+  "literature|print|old|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "literature|handwriting|new|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "literature|handwriting|new|phone": {
+   "table": null,
+   "exact": false
+  },
+  "literature|handwriting|new|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "literature|handwriting|old|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "literature|handwriting|old|phone": {
+   "table": null,
+   "exact": false
+  },
+  "literature|handwriting|old|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "pointed|print|new|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "pointed|print|new|phone": {
+   "table": null,
+   "exact": false
+  },
+  "pointed|print|new|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "pointed|print|old|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "pointed|print|old|phone": {
+   "table": null,
+   "exact": false
+  },
+  "pointed|print|old|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "pointed|handwriting|new|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "pointed|handwriting|new|phone": {
+   "table": null,
+   "exact": false
+  },
+  "pointed|handwriting|new|pdf": {
+   "table": null,
+   "exact": false
+  },
+  "pointed|handwriting|old|scanner": {
+   "table": null,
+   "exact": false
+  },
+  "pointed|handwriting|old|phone": {
+   "table": null,
+   "exact": false
+  },
+  "pointed|handwriting|old|pdf": {
+   "table": null,
+   "exact": false
+  }
+ },
+ "tables": {}
+}

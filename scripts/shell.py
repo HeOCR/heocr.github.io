@@ -34,7 +34,11 @@ PAGES = {
 }
 LINKED_PAGES = PAGES | {"methodology": "methodology.html", "leaderboard": "leaderboard.html",
                        "bench_models": "benchmarks-models.html",
-                       "proofreader": "proofreader.html"}  # the older per-model tables, behind the system tables
+                       "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
+                       "help": "help.html", "tool": "which-tool.html"}
+# Launch switch: True puts the help button in every header and on the home page, and lets search engines list the help page.
+HELP_LIVE = False
+HELP_CTA = {"he": "אני רוצה לעזור!", "en": "I want to help!"}
 LANG_DIR = {"he": "", "en": "en/"}  # Hebrew is the default language: the root
 LANGS = ("he", "en")
 
@@ -141,9 +145,10 @@ def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_li
     if section_link:
         href, label = section_link
         nav += f'<a href="{e(href)}">{e(label)}</a>'
+    cta = f'<a class="btn primary help-cta" href="{_rel(lang, lang, "help")}">{HELP_CTA[lang]}</a>\n' if HELP_LIVE else ""
     return (f'<a class="skip" href="#main">{t["skip"]}</a>\n<header class="site-header">\n<div class="wrap bar">\n'
             f'<a class="brand" href="{_rel(lang, lang, "home")}" aria-label="HeOCR">{MARK}<span dir="ltr">He<b>OCR</b></span></a>\n'
-            f'<nav class="site-nav" aria-label="{t["nav_aria"]}">{nav}</nav>\n<div class="tools">\n'
+            f'<nav class="site-nav" aria-label="{t["nav_aria"]}">{nav}</nav>\n<div class="tools">\n{cta}'
             f'<div class="lang-toggle" role="group" aria-label="{t["lang_aria"]}">\n'
             f'<span aria-current="page" lang="{lang}">{t["lang_name"]}</span>\n'
             f'        <a href="{_rel(lang, other, page)}" lang="{other}" hreflang="{other}">{STR[other]["lang_name"]}</a>\n</div>\n'

@@ -1,0 +1,846 @@
+{
+ "note": "Ready print packages. ops fills verb print, the kits owner verb write. upload: {id} {verb} {device} {size} {lang} are replaced.",
+ "upload": "https://review.heocr.org/contribute",
+ "packages": [
+  {
+   "id": "P-02-01",
+   "verb": "print",
+   "size": 2,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-02-01.pdf",
+   "code": "P-02-01",
+   "pages": 2,
+   "bytes": null
+  },
+  {
+   "id": "P-02-02",
+   "verb": "print",
+   "size": 2,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-02-02.pdf",
+   "code": "P-02-02",
+   "pages": 2,
+   "bytes": null
+  },
+  {
+   "id": "P-02-03",
+   "verb": "print",
+   "size": 2,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-02-03.pdf",
+   "code": "P-02-03",
+   "pages": 2,
+   "bytes": null
+  },
+  {
+   "id": "P-02-04",
+   "verb": "print",
+   "size": 2,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-02-04.pdf",
+   "code": "P-02-04",
+   "pages": 2,
+   "bytes": null
+  },
+  {
+   "id": "P-02-05",
+   "verb": "print",
+   "size": 2,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-02-05.pdf",
+   "code": "P-02-05",
+   "pages": 2,
+   "bytes": null
+  },
+  {
+   "id": "P-02-06",
+   "verb": "print",
+   "size": 2,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-02-06.pdf",
+   "code": "P-02-06",
+   "pages": 2,
+   "bytes": null
+  },
+  {
+   "id": "P-02-07",
+   "verb": "print",
+   "size": 2,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-02-07.pdf",
+   "code": "P-02-07",
+   "pages": 2,
+   "bytes": null
+  },
+  {
+   "id": "P-02-08",
+   "verb": "print",
+   "size": 2,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-02-08.pdf",
+   "code": "P-02-08",
+   "pages": 2,
+   "bytes": null
+  },
+  {
+   "id": "P-02-09",
+   "verb": "print",
+   "size": 2,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-02-09.pdf",
+   "code": "P-02-09",
+   "pages": 2,
+   "bytes": null
+  },
+  {
+   "id": "P-02-10",
+   "verb": "print",
+   "size": 2,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-02-10.pdf",
+   "code": "P-02-10",
+   "pages": 2,
+   "bytes": null
+  },
+  {
+   "id": "P-05-01",
+   "verb": "print",
+   "size": 5,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-05-01.pdf",
+   "code": "P-05-01",
+   "pages": 5,
+   "bytes": null
+  },
+  {
+   "id": "P-05-02",
+   "verb": "print",
+   "size": 5,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-05-02.pdf",
+   "code": "P-05-02",
+   "pages": 5,
+   "bytes": null
+  },
+  {
+   "id": "P-05-03",
+   "verb": "print",
+   "size": 5,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-05-03.pdf",
+   "code": "P-05-03",
+   "pages": 5,
+   "bytes": null
+  },
+  {
+   "id": "P-05-04",
+   "verb": "print",
+   "size": 5,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-05-04.pdf",
+   "code": "P-05-04",
+   "pages": 5,
+   "bytes": null
+  },
+  {
+   "id": "P-05-05",
+   "verb": "print",
+   "size": 5,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-05-05.pdf",
+   "code": "P-05-05",
+   "pages": 5,
+   "bytes": null
+  },
+  {
+   "id": "P-05-06",
+   "verb": "print",
+   "size": 5,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-05-06.pdf",
+   "code": "P-05-06",
+   "pages": 5,
+   "bytes": null
+  },
+  {
+   "id": "P-05-07",
+   "verb": "print",
+   "size": 5,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-05-07.pdf",
+   "code": "P-05-07",
+   "pages": 5,
+   "bytes": null
+  },
+  {
+   "id": "P-05-08",
+   "verb": "print",
+   "size": 5,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-05-08.pdf",
+   "code": "P-05-08",
+   "pages": 5,
+   "bytes": null
+  },
+  {
+   "id": "P-05-09",
+   "verb": "print",
+   "size": 5,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-05-09.pdf",
+   "code": "P-05-09",
+   "pages": 5,
+   "bytes": null
+  },
+  {
+   "id": "P-05-10",
+   "verb": "print",
+   "size": 5,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-05-10.pdf",
+   "code": "P-05-10",
+   "pages": 5,
+   "bytes": null
+  },
+  {
+   "id": "P-10-01",
+   "verb": "print",
+   "size": 10,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-10-01.pdf",
+   "code": "P-10-01",
+   "pages": 10,
+   "bytes": null
+  },
+  {
+   "id": "P-10-02",
+   "verb": "print",
+   "size": 10,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-10-02.pdf",
+   "code": "P-10-02",
+   "pages": 10,
+   "bytes": null
+  },
+  {
+   "id": "P-10-03",
+   "verb": "print",
+   "size": 10,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-10-03.pdf",
+   "code": "P-10-03",
+   "pages": 10,
+   "bytes": null
+  },
+  {
+   "id": "P-10-04",
+   "verb": "print",
+   "size": 10,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-10-04.pdf",
+   "code": "P-10-04",
+   "pages": 10,
+   "bytes": null
+  },
+  {
+   "id": "P-10-05",
+   "verb": "print",
+   "size": 10,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-10-05.pdf",
+   "code": "P-10-05",
+   "pages": 10,
+   "bytes": null
+  },
+  {
+   "id": "P-10-06",
+   "verb": "print",
+   "size": 10,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-10-06.pdf",
+   "code": "P-10-06",
+   "pages": 10,
+   "bytes": null
+  },
+  {
+   "id": "P-10-07",
+   "verb": "print",
+   "size": 10,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-10-07.pdf",
+   "code": "P-10-07",
+   "pages": 10,
+   "bytes": null
+  },
+  {
+   "id": "P-10-08",
+   "verb": "print",
+   "size": 10,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-10-08.pdf",
+   "code": "P-10-08",
+   "pages": 10,
+   "bytes": null
+  },
+  {
+   "id": "P-10-09",
+   "verb": "print",
+   "size": 10,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-10-09.pdf",
+   "code": "P-10-09",
+   "pages": 10,
+   "bytes": null
+  },
+  {
+   "id": "P-10-10",
+   "verb": "print",
+   "size": 10,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-10-10.pdf",
+   "code": "P-10-10",
+   "pages": 10,
+   "bytes": null
+  },
+  {
+   "id": "P-15-01",
+   "verb": "print",
+   "size": 15,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-15-01.pdf",
+   "code": "P-15-01",
+   "pages": 15,
+   "bytes": null
+  },
+  {
+   "id": "P-15-02",
+   "verb": "print",
+   "size": 15,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-15-02.pdf",
+   "code": "P-15-02",
+   "pages": 15,
+   "bytes": null
+  },
+  {
+   "id": "P-15-03",
+   "verb": "print",
+   "size": 15,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-15-03.pdf",
+   "code": "P-15-03",
+   "pages": 15,
+   "bytes": null
+  },
+  {
+   "id": "P-15-04",
+   "verb": "print",
+   "size": 15,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-15-04.pdf",
+   "code": "P-15-04",
+   "pages": 15,
+   "bytes": null
+  },
+  {
+   "id": "P-15-05",
+   "verb": "print",
+   "size": 15,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-15-05.pdf",
+   "code": "P-15-05",
+   "pages": 15,
+   "bytes": null
+  },
+  {
+   "id": "P-15-06",
+   "verb": "print",
+   "size": 15,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-15-06.pdf",
+   "code": "P-15-06",
+   "pages": 15,
+   "bytes": null
+  },
+  {
+   "id": "P-15-07",
+   "verb": "print",
+   "size": 15,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-15-07.pdf",
+   "code": "P-15-07",
+   "pages": 15,
+   "bytes": null
+  },
+  {
+   "id": "P-15-08",
+   "verb": "print",
+   "size": 15,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-15-08.pdf",
+   "code": "P-15-08",
+   "pages": 15,
+   "bytes": null
+  },
+  {
+   "id": "P-15-09",
+   "verb": "print",
+   "size": 15,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-15-09.pdf",
+   "code": "P-15-09",
+   "pages": 15,
+   "bytes": null
+  },
+  {
+   "id": "P-15-10",
+   "verb": "print",
+   "size": 15,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-15-10.pdf",
+   "code": "P-15-10",
+   "pages": 15,
+   "bytes": null
+  },
+  {
+   "id": "P-20-01",
+   "verb": "print",
+   "size": 20,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-20-01.pdf",
+   "code": "P-20-01",
+   "pages": 20,
+   "bytes": null
+  },
+  {
+   "id": "P-20-02",
+   "verb": "print",
+   "size": 20,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-20-02.pdf",
+   "code": "P-20-02",
+   "pages": 20,
+   "bytes": null
+  },
+  {
+   "id": "P-20-03",
+   "verb": "print",
+   "size": 20,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-20-03.pdf",
+   "code": "P-20-03",
+   "pages": 20,
+   "bytes": null
+  },
+  {
+   "id": "P-20-04",
+   "verb": "print",
+   "size": 20,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-20-04.pdf",
+   "code": "P-20-04",
+   "pages": 20,
+   "bytes": null
+  },
+  {
+   "id": "P-20-05",
+   "verb": "print",
+   "size": 20,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-20-05.pdf",
+   "code": "P-20-05",
+   "pages": 20,
+   "bytes": null
+  },
+  {
+   "id": "P-20-06",
+   "verb": "print",
+   "size": 20,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-20-06.pdf",
+   "code": "P-20-06",
+   "pages": 20,
+   "bytes": null
+  },
+  {
+   "id": "P-20-07",
+   "verb": "print",
+   "size": 20,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-20-07.pdf",
+   "code": "P-20-07",
+   "pages": 20,
+   "bytes": null
+  },
+  {
+   "id": "P-20-08",
+   "verb": "print",
+   "size": 20,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-20-08.pdf",
+   "code": "P-20-08",
+   "pages": 20,
+   "bytes": null
+  },
+  {
+   "id": "P-20-09",
+   "verb": "print",
+   "size": 20,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-20-09.pdf",
+   "code": "P-20-09",
+   "pages": 20,
+   "bytes": null
+  },
+  {
+   "id": "P-20-10",
+   "verb": "print",
+   "size": 20,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-20-10.pdf",
+   "code": "P-20-10",
+   "pages": 20,
+   "bytes": null
+  },
+  {
+   "id": "P-30-01",
+   "verb": "print",
+   "size": 30,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-30-01.pdf",
+   "code": "P-30-01",
+   "pages": 30,
+   "bytes": null
+  },
+  {
+   "id": "P-30-02",
+   "verb": "print",
+   "size": 30,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-30-02.pdf",
+   "code": "P-30-02",
+   "pages": 30,
+   "bytes": null
+  },
+  {
+   "id": "P-30-03",
+   "verb": "print",
+   "size": 30,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-30-03.pdf",
+   "code": "P-30-03",
+   "pages": 30,
+   "bytes": null
+  },
+  {
+   "id": "P-30-04",
+   "verb": "print",
+   "size": 30,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-30-04.pdf",
+   "code": "P-30-04",
+   "pages": 30,
+   "bytes": null
+  },
+  {
+   "id": "P-30-05",
+   "verb": "print",
+   "size": 30,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-30-05.pdf",
+   "code": "P-30-05",
+   "pages": 30,
+   "bytes": null
+  },
+  {
+   "id": "P-30-06",
+   "verb": "print",
+   "size": 30,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-30-06.pdf",
+   "code": "P-30-06",
+   "pages": 30,
+   "bytes": null
+  },
+  {
+   "id": "P-30-07",
+   "verb": "print",
+   "size": 30,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-30-07.pdf",
+   "code": "P-30-07",
+   "pages": 30,
+   "bytes": null
+  },
+  {
+   "id": "P-30-08",
+   "verb": "print",
+   "size": 30,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-30-08.pdf",
+   "code": "P-30-08",
+   "pages": 30,
+   "bytes": null
+  },
+  {
+   "id": "P-30-09",
+   "verb": "print",
+   "size": 30,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-30-09.pdf",
+   "code": "P-30-09",
+   "pages": 30,
+   "bytes": null
+  },
+  {
+   "id": "P-30-10",
+   "verb": "print",
+   "size": 30,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://github.com/HeOCR/heocr.github.io/releases/download/print-packages-20261206/P-30-10.pdf",
+   "code": "P-30-10",
+   "pages": 30,
+   "bytes": null
+  }
+ ]
+}
