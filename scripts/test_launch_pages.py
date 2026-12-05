@@ -15,15 +15,16 @@ class LaunchPages(unittest.TestCase):
         for lang, name in (("he", "which-tool.html"), ("en", "en/which-tool.html")):
             self.assertEqual((ROOT / name).read_text(encoding="utf-8"), build_tool.build(lang, build_tool.load()))
 
-    def test_every_print_choice_has_ten_packages(self):
+    def test_every_choice_has_ten_packages(self):
         data = build_help.load()
         packages = data["packages"]
         if not packages and not data["upload_open"]:
             self.skipTest("waiting for the published package list")
-        for size in build_help.SIZES:
-            for device in build_help.DEVICES:
-                got = [p for p in packages if p["verb"] == "print" and p["size"] == size and device in p["devices"]]
-                self.assertGreaterEqual(len(got), 10, (size, device))
+        for verb in build_help.VERBS:
+            for size in build_help.SIZES:
+                for device in build_help.DEVICES:
+                    got = [p for p in packages if p["verb"] == verb and p["size"] == size and device in p["devices"]]
+                    self.assertGreaterEqual(len(got), 10, (verb, size, device))
 
     def test_the_file_decides_the_marks_and_notes(self):
         table = {"title_he": "t", "title_en": "t", "set_he": "s", "set_en": "s", "main": "c", "best": {"c": []},

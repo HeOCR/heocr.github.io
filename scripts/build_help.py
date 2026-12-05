@@ -32,10 +32,11 @@ STR = {
         "device": {"phone": "בטלפון", "scanner": "בסורק", "copier": "במכונת צילום"},
         "print_step": "הורידו את הקובץ והדפיסו אותו על נייר A4, בגודל מלא (100%), בצד אחד של הדף.",
         "write_step": "הורידו את הקובץ, הדפיסו על נייר A4 בגודל מלא (100%), והעתיקו בכתב ידכם את הטקסט המודפס במקום המסומן.",
+        "cover": "את דף ההוראות, הראשון בקובץ, אין צורך לצלם.", "sheets": "{n} עמודים ודף הוראות",
         "capture": {
             "phone": "צלמו כל עמוד בנפרד בטלפון. כל הדף צריך להיכנס לתמונה, כולל הקוד שעליו. צילום רגיל מספיק.",
             "scanner": "סרקו את העמודים בסורק, כל עמוד בנפרד. כל הדף צריך להופיע, כולל הקוד שעליו.",
-            "copier": "העבירו כל עמוד במכונת צילום, ואז סרקו או צלמו את ההעתק, לא את המקור. הקוד צריך להופיע.",
+            "copier": "סרקו את העמודים במכונת הצילום, כל עמוד בנפרד. אם המכונה רק מעתיקה, צלמו או סרקו את ההעתק. הקוד צריך להופיע.",
         },
         "upload_step": "העלו את הקבצים, מהטלפון או מהמחשב.",
         "get": "הורדת החבילה (PDF)", "another": "חבילה אחרת", "upload": "להעלאת התמונות", "package": "חבילה", "soon": "ההעלאה תיפתח ביום ראשון בבוקר.",
@@ -54,10 +55,11 @@ STR = {
         "device": {"phone": "with my phone", "scanner": "with a scanner", "copier": "with a photocopier"},
         "print_step": "Download the file and print it on A4 paper at full size (100%), one side of each sheet.",
         "write_step": "Download the file, print it on A4 at full size (100%), and copy the printed Hebrew text by hand in the marked space.",
+        "cover": "The first sheet, the instructions, does not need to be photographed.", "sheets": "{n} pages and an instruction sheet",
         "capture": {
             "phone": "Photograph each page separately with your phone. The whole sheet must be in the picture, with its code. An ordinary photo is fine.",
             "scanner": "Scan the pages, each one separately. The whole sheet must show, with its code.",
-            "copier": "Photocopy each page, then scan or photograph the copy, not the original. The code must show.",
+            "copier": "Scan the pages on the photocopier, each one separately. If it only copies, photograph or scan the copy. The code must show.",
         },
         "upload_step": "Upload the files, from your phone or your computer.",
         "get": "Download the package (PDF)", "another": "Another package", "upload": "Upload your pages", "package": "Package", "soon": "Uploading opens on Sunday morning.",
@@ -101,7 +103,7 @@ def build(lang: str, data: dict) -> str:
     ))
     steps = "".join(
         f'<ol data-steps="{v}-{d}"{"" if (v, d) == ("print", "phone") else " hidden"}>\n'
-        f'<li>{e(t[v + "_step"])}</li>\n<li>{e(t["capture"][d])}</li>\n<li>{e(t["upload_step"])}</li>\n</ol>\n'
+        f'<li>{e(t[v + "_step"])}</li>\n<li>{e(t["capture"][d])} {e(t["cover"])}</li>\n<li>{e(t["upload_step"])}</li>\n</ol>\n'
         for v in VERBS for d in DEVICES
     )
     upload = f'<a class="btn" id="upload" href="{e(data["upload"])}?lang={lang}">{e(t["upload"])}</a>' if data["upload"] and data["upload_open"] else ""
@@ -113,7 +115,7 @@ def build(lang: str, data: dict) -> str:
         f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n'
         + (f'<p class="actions">{upload}</p>\n' if upload else soon)
         + f'<p class="fine">{e(t["fine"])}</p>\n<p class="fine">{e(t["why"])}</p>\n</div>\n'
-        + sentence.data_block("help-data", {"lang": lang, "labels": {"package": t["package"]}, "upload": data["upload"], "packages": data["packages"]})
+        + sentence.data_block("help-data", {"lang": lang, "labels": {"package": t["package"], "sheets": t["sheets"]}, "upload": data["upload"], "packages": data["packages"]})
     )
     return sentence.page(lang, "help", t["title"], t["desc"], main, [f'<p>{e(t["footer"])}</p>'], ["sentence.js", "help.js"], listed=shell.HELP_LIVE)
 

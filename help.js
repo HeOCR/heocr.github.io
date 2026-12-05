@@ -18,8 +18,8 @@
     var i = isNaN(last) ? Math.floor(Math.random() * list.length) : (last + step) % list.length;
     seen(key, i);
     current = list[i];
-    get.href = current.url;
-    name.textContent = data.labels.package + " " + current.code;
+    get.href = current.url + "?download=true";              /* Hugging Face then sends it as a file */
+    name.textContent = data.labels.package + " " + current.code + " · " + data.labels.sheets.replace("{n}", current.pages);
     another.hidden = list.length < 2;
     if (upload) {
       upload.href = data.upload + "?package=" + encodeURIComponent(current.id) + "&lang=" + data.lang;
