@@ -1,5 +1,5 @@
 """The models table shared by the home page and the download page: what a page is read with, where each model lives (pinned
-revisions from heocr 0.4.4's models.py), whether it ships in the package, and its licence."""
+revisions from heocr 0.4.5's models.py), whether it ships in the package, and its licence."""
 from __future__ import annotations
 
 import html
@@ -20,7 +20,7 @@ T = {
 }
 
 HF = "https://huggingface.co/HeOCR"
-# (names with their links, where, licence): the pins of heocr 0.4.4's models.py; "order" ships inside the wheel (no Hugging Face repo), n2 is the proofreader's, at its repo's current revision
+# (names with their links, where, licence): the pins of heocr 0.4.5's models.py; "order" ships inside the wheel (no Hugging Face repo), n2 is the proofreader's, at its repo's current revision
 MODEL_ROWS = (
     ((("heocr-lines-modern", f"{HF}/heocr-lines-modern/tree/9d25e1cbe2dcfea9a436e52e2617c31d744fcf8d"),), "package", "Apache-2.0"),
     ((("heocr-lines-print", f"{HF}/heocr-lines-print/tree/bc8d98f74892b8d7b8365a956a54cebb1ac99b0c"),), "download", "Apache-2.0"),
@@ -30,7 +30,7 @@ MODEL_ROWS = (
       ("pointed", f"{HF}/heocr-pointed-measured/tree/b95796498e6049fdda45af1faf6afba455524019"), "MEASURED"), "download", "Apache-2.0"),
     ((("heocr-uvdoc-int8", f"{HF}/heocr-uvdoc-int8/tree/38c989780fa2738c9797c0b43f47287e4bd7638d"), "UVDOC"), "package", "MIT"),
     ((("PP-OCRv5 mobile", "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/tree/e6f4fa85f00e168c862bc462aebca69eef9b3d3d"), "PADDLE"), "package", "Apache-2.0"),
-    ((("order", "https://github.com/HeOCR/heocr/blob/v0.4.4/src/heocr/models_data/order.onnx"),), "package", "Apache-2.0"),
+    ((("order", "https://github.com/HeOCR/heocr/blob/v0.4.5/src/heocr/models_data/order.onnx"),), "package", "Apache-2.0"),
     ((("heocr-lines-n2", f"{HF}/heocr-lines-n2/tree/5b66854542f8f5561bd4212e465cffc0139741e5"),), "app", "Apache-2.0"),
 )
 

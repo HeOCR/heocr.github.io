@@ -2,7 +2,7 @@
  "schema": "heocr.chooser.v1",
  "status": "may show only as signed by eval, by sha256",
  "heocr_version": "0.4.5",
- "site_commit": "2cdc895cab3702e21206104128f86311a3fcd717",
+ "site_commit": "90d3cb4799fdfd5f0731a7ada0ccb5841cb8fa42",
  "builder_sha256": "49d67259d4dbcc6fecfa4b91a1344572e36fda2f3adf36946ed6f08fc8aa9ba0",
  "units": "percent; intervals [low, high] in percent, 95% where given",
  "presets": {
@@ -554,12 +554,12 @@
      },
      "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.15–0.39% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.24% | אותיות בלבד, בלי סדר: מרווח 0.14–0.44% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.25%",
      "notes_he": [
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
+      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
       "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
      ],
      "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors, reading order included: interval 0.15–0.39% · the set's registered figure, pooled over all characters (errors not capped): 0.24% | Letters only, no order: interval 0.14–0.44% · the set's registered figure, pooled over all characters (errors not capped): 0.25%",
      "notes_en": [
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice.",
+      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
       "The photo reader was developed after earlier results on these sets were known."
      ]
     },
@@ -913,12 +913,12 @@
      },
      "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.56–1.57% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.02% | אותיות בלבד, בלי סדר: מרווח 0.62–1.75% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.15%",
      "notes_he": [
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
+      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
       "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
      ],
      "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors, reading order included: interval 0.56–1.57% · the set's registered figure, pooled over all characters (errors not capped): 1.02% | Letters only, no order: interval 0.62–1.75% · the set's registered figure, pooled over all characters (errors not capped): 1.15%",
      "notes_en": [
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice.",
+      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
       "The photo reader was developed after earlier results on these sets were known."
      ]
     },
@@ -1266,12 +1266,12 @@
      },
      "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 2.22–6.08% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.66% | אותיות בלבד, בלי סדר: מרווח 2.34–6.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.92% | שטוח: מרווח 0.53–8.48% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.30% | בזווית: מרווח 3.30–14.63% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.99% | מקומט: מרווח 2.34–4.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.91% | חשוך: מרווח 0.81–1.98% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.44%",
      "notes_he": [
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
+      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
       "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
      ],
      "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors, reading order included: interval 2.22–6.08% · the set's registered figure, pooled over all characters (errors not capped): 3.66% | Letters only, no order: interval 2.34–6.35% · the set's registered figure, pooled over all characters (errors not capped): 3.92% | Flat: interval 0.53–8.48% · the set's registered figure, pooled over all characters (errors not capped): 3.30% | Angle: interval 3.30–14.63% · the set's registered figure, pooled over all characters (errors not capped): 6.99% | Crumpled: interval 2.34–4.16% · the set's registered figure, pooled over all characters (errors not capped): 2.91% | Dark: interval 0.81–1.98% · the set's registered figure, pooled over all characters (errors not capped): 1.44%",
      "notes_en": [
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice.",
+      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
       "The photo reader was developed after earlier results on these sets were known."
      ]
     },
@@ -3064,11 +3064,11 @@
      },
      "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים: הערכות על הקבוצה: 8 · מרווח 7.74–17.08% · מרווח מותאם 6.47–19.22% | כל השורות: הערכות על הקבוצה: 8 · מרווח 7.71–17.40% · מרווח מותאם 6.39–19.32% | סוג הדפוס שנבחר: ישן.",
      "notes_he": [
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
+      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
      ],
      "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors: evaluations on this set: 8 · interval 7.74–17.08% · adjusted interval 6.47–19.22% | All lines: evaluations on this set: 8 · interval 7.71–17.40% · adjusted interval 6.39–19.32% | Print kind chosen: old print.",
      "notes_en": [
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice."
+      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice."
      ]
     },
     {
@@ -3361,12 +3361,12 @@
      "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים: הערכות על הקבוצה: 8 · מרווח 1.64–4.28% · מרווח מותאם 1.45–4.82% · לפי ספרים 1.59–4.90%",
      "notes_he": [
       "המערכת המלאה על הסט לאחר התיקון. התיקון הסתמך על תוצאות מסט המבחן.",
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
+      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
      ],
      "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors: evaluations on this set: 8 · interval 1.64–4.28% · adjusted interval 1.45–4.82% · by printed book 1.59–4.90%",
      "notes_en": [
       "Full system on the repaired set; the repair was informed by held-out results.",
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice."
+      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice."
      ]
     },
     {
@@ -3651,11 +3651,11 @@
      },
      "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 8 · מרווח 8.92–13.82% · מרווח מותאם 7.89–14.60%",
      "notes_he": [
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
+      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
      ],
      "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors, points included: evaluations on this set: 8 · interval 8.92–13.82% · adjusted interval 7.89–14.60%",
      "notes_en": [
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice."
+      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice."
      ]
     },
     {

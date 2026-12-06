@@ -27,10 +27,6 @@
           "he": "{{Modern MEASURED v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr_lines_modern}} קורא שוב את השורות שהוא יכול לקרוא",
           "en": "Modern MEASURED v1.0, a fine-tune of Rivok's Tesseract model; on scans, the line reader heocr_lines_modern rereads the lines it can handle"
         },
-        "order": {
-          "he": "רשת סדר קריאה נלמדת בעמודים סרוקים; הכללים של {{heocr}} בשאר העמודים",
-          "en": "A learned reading-order network on scanned pages; heocr's own rules on other pages"
-        },
         "tables": {
           "he": "הכללים של {{heocr}}",
           "en": "heocr's own rules"
@@ -43,20 +39,20 @@
       "view_notes": [
         {
           "set": "ph1",
-          "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice.",
-          "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
+          "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
+          "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
           "values": []
         },
         {
           "set": "psv1",
-          "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice.",
-          "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
+          "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
+          "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
           "values": []
         },
         {
           "set": "ucw",
-          "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice.",
-          "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
+          "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
+          "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
           "values": []
         }
       ]
