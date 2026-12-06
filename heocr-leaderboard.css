@@ -203,3 +203,11 @@
   .lb-bottom .btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .lb * { transition: none !important; } }
+
+/* eval's rules (2026-12-06): self-reported rows, a trained-on-the-set flag, provenance and history */
+.lb-self { display: inline-block; padding: 0 5px; border: 1px dashed var(--lb-line-strong); border-radius: 4px; color: var(--lb-muted); font: 600 0.68rem/1.5 var(--lb-mono, monospace); white-space: nowrap; }
+.lb-flag { display: inline-block; margin-inline-start: 6px; padding: 0 5px; border: 1px solid var(--lb-line-strong); border-radius: 4px; color: var(--lb-muted); font: 600 0.66rem/1.5 var(--lb-mono, monospace); vertical-align: middle; }
+.lb-prov { margin: 8px 0 0; font-size: var(--fs-micro, 0.76rem); color: var(--lb-muted); max-width: 70em; }
+.lb-history { margin-top: 28px; }
+.lb-history h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.lb-history ul { margin: 0; padding-inline-start: 1.2em; font-size: var(--fs-small, 0.85rem); }
