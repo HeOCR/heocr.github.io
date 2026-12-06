@@ -3,7 +3,7 @@
  "status": "may show only as signed by eval, by sha256",
  "heocr_version": "0.4.4",
  "site_commit": "921447498976e2f120d0baa7b3d7bd94ee09f421",
- "builder_sha256": "a9a2d9a8b224c97f0e87356a2026dafda6b3568c5f16d486f6061c9c6f29b4a0",
+ "builder_sha256": "e884a07772c362e5aded64e85e7adba2211691c93a214b9bcbf0c11d91e55eee",
  "units": "percent; intervals [low, high] in percent, 95% where given",
  "presets": {
   "default": {
@@ -3819,8 +3819,8 @@
   "handwriting_lines": {
    "title_he": "כתב יד מודרני: שורות בודדות בצילום טלפון",
    "title_en": "Modern handwriting: single lines, phone photos",
-   "set_he": "ivrit.ai hebrew-handwriting-ocr-benchmark (חלק המבחן), ברישיון CC BY 4.0: https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark · 225 שורות מ-10 כותבים · נמדד ב-20.11.2026",
-   "set_en": "ivrit.ai hebrew-handwriting-ocr-benchmark (test split), CC BY 4.0: https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark · 225 lines by 10 writers · measured 20 November 2026",
+   "set_he": "ivrit.ai hebrew-handwriting-ocr-benchmark (חלק המבחן), ברישיון ivrit.ai (CC BY 4.0, שימוש מוגבל לאימון בינה מלאכותית או למחקר אקדמי; צריך לאשר את תנאיו כדי לקרוא את הנתונים): https://www.ivrit.ai/en/the-license/ · https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark · 225 שורות מ-10 כותבים · נמדד ב-20.11.2026",
+   "set_en": "ivrit.ai hebrew-handwriting-ocr-benchmark (test split), under the ivrit.ai licence (CC BY 4.0, use limited to AI training or academic research; its terms must be accepted to read the data): https://www.ivrit.ai/en/the-license/ · https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark · 225 lines by 10 writers · measured 20 November 2026",
    "metrics": [
     {
      "key": "cer",
