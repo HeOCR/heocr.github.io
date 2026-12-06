@@ -1,0 +1,203 @@
+{
+ "schema": "heocr.pmod_registered.v1",
+ "source": {
+  "path": "heldout-044/modern.json",
+  "sha256": "9ac82f9ea2ed2f9a902678e66d80928dcd73a673163c7c1c7336cb4ce7e637fe",
+  "pointer": "/pmod/lanes/<lane>/P/filtered/<column>/{edits,chars,cer}",
+  "references": "P-mod-open v0.1",
+  "columns": {
+   "scan": "scanner + archive + issuer-scan",
+   "photo": "iphone + pixel",
+   "digital": "issuer-render"
+  }
+ },
+ "lanes": {
+  "best": {
+   "scan": {
+    "edits": 4423,
+    "chars": 22828,
+    "cer": 0.19375328543893464
+   },
+   "photo": {
+    "edits": 5300,
+    "chars": 36262,
+    "cer": 0.14615851304395786
+   },
+   "digital": {
+    "edits": 1570,
+    "chars": 11455,
+    "cer": 0.13705805325185508
+   }
+  },
+  "claude-haiku-5-5": {
+   "scan": {
+    "edits": 2411,
+    "chars": 22828,
+    "cer": 0.10561591028561416
+   },
+   "photo": {
+    "edits": 2077,
+    "chars": 36262,
+    "cer": 0.057277590866471786
+   },
+   "digital": {
+    "edits": 2100,
+    "chars": 11455,
+    "cer": 0.18332605848974248
+   }
+  },
+  "fast": {
+   "scan": {
+    "edits": 4452,
+    "chars": 22828,
+    "cer": 0.1950236551603294
+   },
+   "photo": {
+    "edits": 5128,
+    "chars": 36262,
+    "cer": 0.14141525563951243
+   },
+   "digital": {
+    "edits": 1528,
+    "chars": 11455,
+    "cer": 0.13339153208206023
+   }
+  },
+  "gemini-3-8-flash": {
+   "scan": {
+    "edits": 2988,
+    "chars": 22828,
+    "cer": 0.13089188715612407
+   },
+   "photo": {
+    "edits": 3586,
+    "chars": 36262,
+    "cer": 0.09889140146710054
+   },
+   "digital": {
+    "edits": 2895,
+    "chars": 11455,
+    "cer": 0.2527280663465735
+   }
+  },
+  "google-docai": {
+   "scan": {
+    "edits": 4174,
+    "chars": 22828,
+    "cer": 0.1828456281759243
+   },
+   "photo": {
+    "edits": 5192,
+    "chars": 36262,
+    "cer": 0.14318018862721307
+   },
+   "digital": {
+    "edits": 3264,
+    "chars": 11455,
+    "cer": 0.284941073766914
+   }
+  },
+  "google-vision": {
+   "scan": {
+    "edits": 3517,
+    "chars": 22828,
+    "cer": 0.1540651831084633
+   },
+   "photo": {
+    "edits": 4357,
+    "chars": 36262,
+    "cer": 0.12015332855330649
+   },
+   "digital": {
+    "edits": 3391,
+    "chars": 11455,
+    "cer": 0.29602793539938893
+   }
+  },
+  "gpt-6.1-terra": {
+   "scan": {
+    "edits": 1196,
+    "chars": 22828,
+    "cer": 0.05239179954441914
+   },
+   "photo": {
+    "edits": 1252,
+    "chars": 36262,
+    "cer": 0.03452650157189344
+   },
+   "digital": {
+    "edits": 803,
+    "chars": 11455,
+    "cer": 0.07010039284155391
+   }
+  },
+  "heocr-0.4.4": {
+   "scan": {
+    "edits": 3849,
+    "chars": 22828,
+    "cer": 0.1686087261258104
+   },
+   "photo": {
+    "edits": 3385,
+    "chars": 36262,
+    "cer": 0.09334840880260327
+   },
+   "digital": {
+    "edits": 1443,
+    "chars": 11455,
+    "cer": 0.1259711916193802
+   }
+  },
+  "rivok-full": {
+   "scan": {
+    "edits": 3983,
+    "chars": 22828,
+    "cer": 0.17447871035570353
+   },
+   "photo": {
+    "edits": 5007,
+    "chars": 36262,
+    "cer": 0.13807842920964095
+   },
+   "digital": {
+    "edits": 1468,
+    "chars": 11455,
+    "cer": 0.12815364469663904
+   }
+  },
+  "rivok-lite": {
+   "scan": {
+    "edits": 4255,
+    "chars": 22828,
+    "cer": 0.1863939022253373
+   },
+   "photo": {
+    "edits": 5183,
+    "chars": 36262,
+    "cer": 0.14293199492581765
+   },
+   "digital": {
+    "edits": 1489,
+    "chars": 11455,
+    "cer": 0.12998690528153645
+   }
+  },
+  "rivok-paddle-native": {
+   "scan": {
+    "edits": 4261,
+    "chars": 22828,
+    "cer": 0.18665673734010862
+   },
+   "photo": {
+    "edits": 5255,
+    "chars": 36262,
+    "cer": 0.14491754453698086
+   },
+   "digital": {
+    "edits": 3309,
+    "chars": 11455,
+    "cer": 0.28886948930597994
+   }
+  }
+ }
+}

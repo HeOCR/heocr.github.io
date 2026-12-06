@@ -19,6 +19,7 @@ import shell
 
 ROOT = Path(__file__).resolve().parents[1]
 COMBINED = ROOT / "benchmarks" / "modern-documents.json"
+REGISTERED_V01 = ROOT / "benchmarks" / "pmod-registered-v01.json"   # the set's pooled figure per capture type, P-mod-open v0.1
 WIDE_SCAN = ROOT / "benchmarks" / "wide-scan.json"        # the wide set's scan row, as eval wrote it (file named inside)
 e = tables.e
 
@@ -153,6 +154,10 @@ def _from_cell(cell):
     return None if not cell or cell.get("value") is None else {"value": Fraction(str(cell["value"])) / 100, "detail": cell}
 
 
+def registered_v01():
+    return json.loads(REGISTERED_V01.read_text(encoding="utf-8"))
+
+
 def _from_counts(edits, chars):
     return None if not chars else {"value": Fraction(edits, chars), "fraction": f"{edits:,} / {chars:,}"}
 
@@ -169,9 +174,9 @@ def published(docs, column, system, measure, data, config, scores):
     if docs == "official":
         if column == "all":
             return _from_cell(config["cells"].get(f"p-mod-open|{lane}|{measure}"))
-        # "scanned" in the definition holds more capture types than the published scanner figure, so it is not shown yet
-        old = config["sets"]["p-mod-open"]["lanes"].get(lane, {}).get("old")
-        return old_capture(scores, old, column) if old and measure == "P" and column != "scan" else None
+        # the set's registered figure per capture type: P-mod-open v0.1, pooled (benchmarks/pmod-registered-v01.json, from eval's reproduced file)
+        found = registered_v01()["lanes"].get(lane, {}).get(column) if measure == "P" else None
+        return _from_counts(found["edits"], found["chars"]) if found else None
     return None
 
 
