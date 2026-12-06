@@ -1,0 +1,232 @@
+"""Build the open leaderboard: open-leaderboard.html and open-leaderboard-submit.html (Hebrew at the root, English under en/).
+
+    python3 scripts/build_open_leaderboard.py                 # writes the pages from open-leaderboard/results.json (real, signed data)
+    python3 scripts/build_open_leaderboard.py --preview DIR --data FILE   # writes into DIR, for example data, never into the site
+
+The page is static: the table is rendered here in full, and heocr-leaderboard.js only sorts, filters and folds. The data file's rows are
+real results (eval decides the sets and signs; scorer supplies the first rows); a file marked "example": true is refused for the site.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shell  # noqa: E402
+from openlb import T, ARROW, esc  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "open-leaderboard" / "results.json"
+OUTPUT = {"he": "open-leaderboard.html", "en": "en/open-leaderboard.html"}
+OUTPUT_SUBMIT = {"he": "open-leaderboard-submit.html", "en": "en/open-leaderboard-submit.html"}
+D = SETS = RANKED = SYS = BEST = None
+
+
+def prepare(data: dict) -> None:
+    """Average rank: rank within each set (ties share the mean place), then the mean over the sets a system has; needs two sets."""
+    global D, SETS, RANKED, SYS, BEST
+    D, SETS = data, list(data["sets"])
+    RANKED = [s for s in SETS if not s.get("soon")]
+    SYS = data["systems"]
+    for s in RANKED:
+        vals = sorted((x["scores"].get(s["k"]), x["id"]) for x in SYS if x["scores"].get(s["k"]) is not None)
+        for x in SYS:
+            v = x["scores"].get(s["k"])
+            if v is None:
+                continue
+            less = sum(1 for w, _ in vals if w < v)
+            same = sum(1 for w, _ in vals if w == v)
+            x.setdefault("ranks", {})[s["k"]] = less + (same + 1) / 2
+    for x in SYS:
+        r = list(x.get("ranks", {}).values())
+        x["avg"] = round(sum(r) / len(r), 2) if len(r) >= 2 else None
+    SYS.sort(key=lambda x: (x["avg"] is None, x["avg"] if x["avg"] is not None else 0))
+    BEST = {s["k"]: min((x["scores"][s["k"]] for x in SYS if x["scores"].get(s["k"]) is not None), default=None) for s in RANKED}
+
+
+SORT_AR = '<svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5"/></svg>'
+CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>'
+NOTE_ICO = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12v10l-4 4H4z"/><path d="M12 17v-4h4M7 7h6M7 10h4"/></svg>'
+INFO = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg>'
+
+
+def fdate(d): y, m, dd = d.split("-"); return f"{dd}.{m}.{y}"
+def fsize(p):
+    if p is None: return None
+    return f"{p/1e9:g}B" if p >= 1e9 else f"{p/1e6:g}M"
+def pct(v): return f"{v:.1f}%"
+
+
+def table(l):
+    t = T[l]
+    head = [f'<th class="lb-pos" scope="col" role="columnheader"><span class="benchmark-sr-only">{t["pos"]}</span>#</th>',
+            f'<th class="lb-sys" scope="col" role="columnheader">{t["system"]}</th>',
+            f'<th scope="col" role="columnheader" data-k="avg" aria-sort="ascending"><button class="lb-sort" type="button">{t["avg"]}{SORT_AR}</button></th>']
+    for s in SETS:
+        sub = s.get(l + "_sub") or s["id"]
+        if s.get("soon"):
+            head.append(f'<th scope="col" role="columnheader" class="lb-soon">{s[l]}<small>{sub}</small></th>')
+        else:
+            head.append(f'<th scope="col" role="columnheader" data-k="{s["k"]}" data-set><button class="lb-sort" type="button"><span>{s[l]}<small>{sub}</small></span>{SORT_AR}</button></th>')
+    head += [f'<th scope="col" role="columnheader" data-k="size" data-first="desc"><button class="lb-sort" type="button">{t["size"]}{SORT_AR}</button></th>',
+             f'<th scope="col" role="columnheader" data-k="date" data-first="desc"><button class="lb-sort" type="button">{t["date"]}{SORT_AR}</button></th>']
+    rows = []
+    pos, last = 0, None
+    for i, x in enumerate(SYS):
+        if x["avg"] is None or x["avg"] != last: pos = i + 1
+        last = x["avg"]
+        tags = f'<span class="reader-access{" reader-access-open" if x["type"] == "open" else ""}{" reader-access-free-closed" if x["type"] == "free-closed" else ""}">{t["type"][x["type"]]}</span><span class="lb-run">{t["run"][x["run"]]}</span>'
+        if x.get("ours"): tags += '<span class="lb-ours">HeOCR</span>'
+        if x["verified"]: tags += f'<span class="lb-ok" title="{t["legend_ok"]}">{CHECK}{t["verified_word"]}</span>'
+        nid = f"n-{l}-{x['id']}"
+        name = f'{esc(x["name"])} {x["version"]}'
+        cells = [f'<td class="lb-pos{" top" if x["avg"] is not None and pos <= 3 else ""}" role="cell"><span>{pos if x["avg"] is not None else "–"}</span></td>',
+                 f'<th class="lb-sys" scope="row" role="rowheader"><div class="lb-sysrow"><div><span class="lb-name" dir="ltr">{esc(x["name"])} <span class="lb-ver">{x["version"]}</span></span>'
+                 f'<div class="lb-tags">{tags}</div></div><button class="lb-notes-btn" type="button" hidden aria-expanded="true" aria-controls="{nid}" aria-label="{t["notes_for"].format(name=name)}" title="{t["notes_for"].format(name=name)}">{NOTE_ICO}</button></div></th>',
+                 f'<td class="num lb-avg" role="cell" data-k="avg" data-v="{x["avg"] if x["avg"] is not None else ""}" data-label="{t["avg"]}"' + (f' title="{t["unranked"]}"' if x["avg"] is None else "") + f'>{("%.1f" % x["avg"]) if x["avg"] is not None else "<span class=lb-none>–</span>"}</td>']
+        for s in SETS:
+            if s.get("soon"):
+                cells.append(f'<td class="lb-soon" role="cell" aria-label="{s[l]}: {s.get(l + "_sub")}">·</td>'); continue
+            v = x["scores"].get(s["k"])
+            lab = s.get(l + "_short") or s[l]
+            if v is None:
+                cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="" data-label="{esc(lab)}"><span class="lb-none" title="{t["legend_none"]}">—</span><span class="benchmark-sr-only">{t["legend_none"]}</span></td>')
+            else:
+                best = v == BEST[s["k"]]
+                cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="{v}" data-label="{esc(lab)}"><span class="lb-v{" benchmark-best" if best else ""}"><bdi dir="ltr">{pct(v)}</bdi>'
+                             + (f'<span class="benchmark-sr-only"> ({t["best"]})</span>' if best else "") + '</span></td>')
+        sz = fsize(x["params"])
+        cells.append(f'<td class="num lb-meta" role="cell" data-k="size" data-v="{x["params"] or ""}" data-label="{t["size"]}">' + (f'<bdi dir="ltr">{sz}</bdi>' if sz else f'<span title="{t["nosize"]}">—</span>') + '</td>')
+        cells.append(f'<td class="num lb-meta" role="cell" data-k="date" data-v="{x["date"].replace("-", "")}" data-label="{t["date"]}"><bdi dir="ltr">{fdate(x["date"])}</bdi></td>')
+        trained = t["trained"].get(x["trained_on_sets"]) or t["trained_yes"].format(s=x["trained_on_sets"])
+        note = (f'<dl class="lb-note"><dt>{t["n_settings"]}</dt><dd dir="auto">{esc(x["settings"])}</dd><dt>{t["n_by"]}</dt><dd dir="auto">{esc(x["by"])}</dd>'
+                f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{t["n_verified_yes"].format(d=fdate(x["verified"])) if x["verified"] else t["notverified_word"]}</dd>'
+                f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd><dt>{t["n_files"]}</dt><dd><a href="{esc(x.get("files_url") or D["links"]["space"])}" dir="ltr">{t["files"]}</a></dd></dl>')
+        ncols = 3 + len(SETS) + 2
+        rows.append(f'<tbody class="lb-entry" role="rowgroup" data-type="{x["type"]}" data-run="{x["run"]}"><tr class="lb-row" role="row">{"".join(cells)}</tr>'
+                    f'<tr class="lb-note-row" role="row" id="{nid}"><td colspan="{ncols}" role="cell">{note}</td></tr></tbody>')
+    opts = [("avg", t["avg"])] + [(s["k"], s[l] + (f' ({s.get(l + "_sub")})' if s.get(l + "_sub") else "")) for s in RANKED] + [("size:desc", t["size"]), ("date:desc", t["date"])]
+    controls = (f'<div class="lb-controls" data-js hidden><fieldset class="lb-filters"><legend>{t["filters"]}</legend>'
+                f'<button type="button" class="lb-chipbtn" data-filter="open" aria-pressed="false">{t["f_open"]}</button>'
+                f'<button type="button" class="lb-chipbtn" data-filter="local" aria-pressed="false">{t["f_local"]}</button>'
+                f'<button type="button" class="lb-chipbtn" data-filter="nopaid" aria-pressed="false">{t["f_nopaid"]}</button></fieldset>'
+                f'<label class="lb-sortsel">{t["sortby"]} <select id="lb-sortsel">' + "".join(f'<option value="{k}">{v}</option>' for k, v in opts) + '</select></label>'
+                f'<span class="lb-count" data-tpl="{t["count"]}">{t["count"].format(n=len(SYS), t=len(SYS))}</span><span class="lb-live benchmark-sr-only" aria-live="polite"></span></div>')
+    legend = (f'<p class="lb-legend"><span><span class="benchmark-best">2.9%</span>{t["legend_best"]}</span><span class="lb-ok">{CHECK}{t["verified_word"]}</span><span>{t["legend_ok"]}</span>'
+              f'<span><span class="lb-none">—</span>{t["legend_none"]}</span><span>{t["legend_avg"]}</span></p>')
+    return (controls + f'<p class="lb-metric">{t["metric"]}</p>'
+            + f'<div class="lb-tablewrap" role="region" aria-labelledby="lb-cap" tabindex="0"><table class="lb-table" role="table"><caption id="lb-cap" class="benchmark-sr-only">{t["caption"]}</caption>'
+            + f'<thead role="rowgroup"><tr role="row">{"".join(head)}</tr></thead>{"".join(rows)}</table></div>' + legend)
+
+
+def main_board(l, root):
+    t = T[l]
+    lead = SYS[0]
+    nver = sum(1 for x in SYS if x["verified"])
+    return f'''<main id="main" class="lb" data-best-label="{t["best"]}">
+<div class="lb-band"><div class="wrap page-head">
+<p class="lb-kicker">{t["kicker"]}</p>
+<div class="lb-head-grid"><div>
+<h1><span class="bb" data-tag="{t["tag"]}">{t["title"]}</span></h1>
+<p class="lede">{t["lede"]}</p>
+<div class="lb-actions"><a class="btn primary" href="open-leaderboard-submit.html">{t["submit"]}</a><a class="btn" href="open-leaderboard-submit.html#step-1">{t["getsets"]}</a><a class="lb-textlink" href="open-leaderboard-submit.html#step-2">{t["format"]}</a></div>
+</div>
+<div><div class="lb-leader"><span class="k">{t["leader_k"]}</span><span class="who"><span class="num1">1</span><span dir="ltr">{esc(lead["name"])} <span class="v">{lead["version"]}</span></span></span>
+<span class="sub">{t["leader_sub"].format(a=f'<b>{lead["avg"]:.1f}</b>', v=(t["verified_word"] if lead["verified"] else t["notverified_word"]))}</span></div>
+<p class="lb-stats"><span>{t["stats"].format(n=len(SYS), v=nver, d=fdate(D["updated"]))}</span></p></div>
+</div>
+<p class="lb-caveat">{INFO}<span>{t["caveat"]}</span></p>
+</div></div>
+<div class="wrap">
+{f'<p class="lb-example">{t["example"]}</p>' if D.get("example") else ""}
+{table(l)}
+<div class="lb-bottom"><p>{t["bottom"]}<span class="sub">{t["bottom_sub"]}</span></p><a class="btn primary" href="open-leaderboard-submit.html">{t["submit"]}</a></div>
+</div>
+</main>'''
+
+
+def main_submit(l, root):
+    t = T[l]
+    sets = "".join(f'<li><span>{s[l]}{(" · " + s.get(l + "_sub")) if s.get(l + "_sub") and not s.get("soon") else ""}</span>' + (f'<span class="soon">{s.get(l + "_sub")}</span>' if s.get("soon") else f'<code dir="ltr">{s["id"]}</code>') + '</li>' for s in SETS)
+    code1 = D["format_example"]
+    code2 = D["score_command"]
+    fields = "".join(f"<li>{f}</li>" for f in t["s3fields"])
+    return f'''<main id="main" class="lb lb-submit">
+<div class="lb-band"><div class="wrap page-head">
+<p class="lb-kicker"><a href="open-leaderboard.html">{t["s_back"]}</a></p>
+<h1><span class="bb" data-tag="{t["s_tag"]}">{t["s_title"]}</span></h1>
+<p class="lede">{t["s_lede"]}</p>
+</div></div>
+<div class="wrap">
+<ol class="lb-steps">
+<li id="step-1"><span class="n"><b>1</b>{t["step"]} 1</span><h2>{t["s1"]}</h2><p>{t["s1p"]}</p><ul class="lb-sets">{sets}</ul>
+<div class="go"><a class="btn" href="{esc(D["links"]["sets"])}">{t["s1go"]}</a></div></li>
+<li id="step-2"><span class="n"><b>2</b>{t["step"]} 2</span><h2>{t["s2"]}</h2><p>{t["s2p"]}</p><pre class="lb-code">{esc(code1)}</pre><p>{t["s2check"]}</p><pre class="lb-code">{esc(code2)}</pre>
+<div class="go"><a href="{esc(D["links"]["format"])}">{t["s2fmt"]}</a><a href="{esc(D["links"]["score"])}">{t["s2score"]}</a></div></li>
+<li id="step-3"><span class="n"><b>3</b>{t["step"]} 3</span><h2>{t["s3"]}</h2><p>{t["s3p"]}</p><ul class="lb-fields">{fields}</ul>
+<div class="go"><a class="btn primary" href="{esc(D["links"]["space"])}">{t["s3go"]}</a></div></li>
+</ol>
+<div class="lb-after"><section><h2>{t["after"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["after_list"])}</ol></section>
+<section><h2>{t["rules"]}</h2><ul>{"".join(f"<li>{x}</li>" for x in t["rules_list"])}</ul></section></div>
+<p class="lb-caveat" style="margin-top:36px">{INFO}<span>{t["held"]}</span></p>
+</div>
+</main>'''
+
+
+
+
+def stylesheet(lang: str) -> str:
+    p = shell.prefix(lang)
+    return f'<link rel="stylesheet" href="{p}{shell._versioned("heocr-leaderboard.css")}">\n'
+
+
+def page(lang: str, key: str, title: str, desc: str, main: str) -> str:
+    p = shell.prefix(lang)
+    head = shell.head(lang, esc(title), esc(desc), key).replace("</head>", stylesheet(lang) + "</head>", 1)
+    return (head + shell.header(lang, key) + main + "\n" + shell.footer(['<p><a href="./">HeOCR</a></p>'], lang)
+            + f'<script src="{p}{shell._versioned("heocr-leaderboard.js")}"></script>\n' + shell.tail(lang))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data", type=Path, default=DATA)
+    ap.add_argument("--preview", type=Path, help="write here instead of the site (needed for example data)")
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    if not a.data.is_file():
+        sys.exit(f"build_open_leaderboard: {a.data} does not exist: the board is built only from real, signed results")
+    data = json.loads(a.data.read_text(encoding="utf-8"))
+    if data.get("example") and not a.preview:
+        sys.exit("build_open_leaderboard: example data is never written into the site (use --preview DIR)")
+    if not data.get("systems"):
+        sys.exit("build_open_leaderboard: no systems in the data file")
+    if not a.preview:
+        links = data.get("links") or {}
+        missing = [k for k in ("sets", "space", "format", "score") if not links.get(k)]
+        missing += [k for k in ("format_example", "score_command") if not data.get(k)]
+        missing += [f"id of set {s['k']}" for s in data["sets"] if not s.get("soon") and not s.get("id")]
+        if missing:
+            sys.exit("build_open_leaderboard: the data file lacks: " + ", ".join(missing))
+    prepare(data)
+    out = (a.preview or ROOT).resolve()
+    stale = []
+    for lang in shell.LANGS:
+        t = T[lang]
+        for key, name, title, body in (("open_lb", OUTPUT[lang], t["page_title"], main_board(lang, shell.prefix(lang))),
+                                       ("open_lb_submit", OUTPUT_SUBMIT[lang], t["s_page_title"], main_submit(lang, shell.prefix(lang)))):
+            text = page(lang, key, title, t["desc"], body)
+            path = out / name
+            if a.check:
+                if not path.is_file() or path.read_text(encoding="utf-8") != text:
+                    stale.append(name)
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8")
+    if stale:
+        sys.exit("out of date: " + ", ".join(stale))
+
+
+if __name__ == "__main__":
+    main()

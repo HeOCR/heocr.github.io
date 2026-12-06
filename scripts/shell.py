@@ -35,9 +35,12 @@ PAGES = {
 LINKED_PAGES = PAGES | {"methodology": "methodology.html", "leaderboard": "leaderboard.html",
                        "bench_models": "benchmarks-models.html",
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
-                       "help": "help.html", "tool": "which-tool.html"}
+                       "help": "help.html", "tool": "which-tool.html",
+                       "open_lb": "open-leaderboard.html", "open_lb_submit": "open-leaderboard-submit.html"}
 # Launch switch: True puts the help button in every header and on the home page, and lets search engines list the help page.
 HELP_LIVE = True
+# The open leaderboard: True writes its four small links (footer, benchmarks, help, datasets). Only with real, signed data (eval).
+OPEN_LB_LIVE = False
 CODE_SIGNING = {"he": "מדיניות חתימת קוד", "en": "Code signing policy"}
 HELP_CTA = {"he": "אני רוצה לעזור!", "en": "I want to help!"}
 # The tool chooser (which-tool.html) is reached from the home hero, the benchmarks page and the download page's model choice.
@@ -119,6 +122,7 @@ def head_assets(lang: str, title: str, desc: str | None, page: str) -> str:
         f'<link href="{FONTS}" rel="stylesheet">',
         f'<link rel="stylesheet" href="{p}site.css">',
         f'<link rel="stylesheet" href="{p}{_versioned("heocr-cta.css")}">',
+        *([f'<link rel="stylesheet" href="{p}{_versioned("heocr-leaderboard.css")}">'] if OPEN_LB_LIVE else []),
         f'<script>(function(){{try{{if(localStorage.getItem("{STORAGE_KEY}")==="dark")document.documentElement.dataset.theme="dark"}}catch(e){{}}}})()</script>',
         f'<link rel="icon" href="{p}favicon.svg" type="image/svg+xml">',
         f'<link rel="icon" href="{p}favicon.ico" sizes="48x48">',
@@ -180,6 +184,9 @@ def partner(lang: str) -> str:
     links = [f'<a href="rights.html">{STR[lang]["nav"]["rights"]}</a>', f'<a href="code-signing.html">{CODE_SIGNING[lang]}</a>']
     if HELP_LIVE:
         links.append(f'<a href="help.html">{HELP_CTA[lang]}</a>')
+    if OPEN_LB_LIVE:
+        import openlb
+        links.append(f'<a href="open-leaderboard.html">{openlb.T[lang]["x_footer"]}</a>')
     link = f'<p>{" · ".join(links)}</p>'                       # Shay: the same line on every page
     return (link + f'<p class="foot-partner"><span>{STR[lang]["partner"]}</span>'
             f'<a href="{DATAHACK_URL}"><img class="dh-day" src="{prefix(lang)}assets/datahack-logo-dark-blue.svg" '

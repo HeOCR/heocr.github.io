@@ -16,6 +16,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cta  # noqa: E402
+import openlb  # noqa: E402
 import shell  # noqa: E402
 
 
@@ -289,7 +290,8 @@ def card(row: dict, lang: str, relatives: list[dict] | None = None) -> str:
         f'        <h4><bdi dir="ltr">{escape(row["title"])}</bdi></h4>',
         f'        <p>{escape(row["description"][lang])}</p>',
         f'        <div class="catalog-licence">{escape(" · ".join(details))}{edition_html}</div>',
-        stats_html + f'        <div class="row" dir="ltr">{release_links(row, latest_only=True)}</div>',
+        stats_html + (f"        {openlb.chip(lang)}\n" if shell.OPEN_LB_LIVE and row["id"] in openlb.OPEN_SET_DATASETS else "")
+        + f'        <div class="row" dir="ltr">{release_links(row, latest_only=True)}</div>',
         version_history(row, relatives or [], lang) + '      </article>',
     ])
 
