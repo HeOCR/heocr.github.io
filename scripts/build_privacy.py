@@ -26,13 +26,13 @@ T = {
     "en": {
         "title": "Privacy policy",
         "desc": "The HeOCR apps collect no data: documents are read on your device and never sent anywhere.",
-        "lede": "For the HeOCR apps: HeOCR for macOS and Windows, and HeOCR for Android.",
+        "lede": "For the HeOCR apps: HeOCR for macOS and Windows, and HeOCR for Android (in development).",
         "short": "<strong>The HeOCR apps collect no personal data, and send nothing anywhere.</strong> There is no account, no analytics, no telemetry, no advertising, no crash reporting and no update check. HeOCR Proofreader is a separate app: <a href=\"#proofreader\">what it sends</a>.",
         "sections": [
             ("Your documents", [
                 "Documents, photos and images you open in HeOCR are read on your own device, and never leave it.",
-                "The desktop app refuses every network connection itself. The Android app has no internet permission, so Android blocks every connection it might try.",
-                "On Android, a file you open or share to HeOCR is copied into the app's private storage to be read, and replaced by the next one. Removing the app removes it.",
+                "The desktop app refuses every network connection itself. The Android app, which is in development, is planned without an internet permission, so that Android would block every connection it might try.",
+                "On Android (in development), a file you open or share to HeOCR is copied into the app's private storage to be read, and replaced by the next one. Removing the app removes it.",
             ]),
             ("The camera (Android)", [
                 "HeOCR asks for the camera only when you tap “Take a photo”. The photo is read on your phone, kept only in the app's private storage, and replaced by the next one.",
@@ -59,13 +59,13 @@ T = {
     "he": {
         "title": "מדיניות פרטיות",
         "desc": "אפליקציות HeOCR אינן אוספות מידע: המסמכים נקראים במכשיר שלכם ולא נשלחים לשום מקום.",
-        "lede": "לאפליקציות HeOCR: ‏HeOCR ל־macOS ול־Windows, ו־HeOCR ל־Android.",
+        "lede": "לאפליקציות HeOCR: ‏HeOCR ל־macOS ול־Windows, ו־HeOCR ל־Android (בפיתוח).",
         "short": "<strong>אפליקציות HeOCR אינן אוספות מידע אישי, ואינן שולחות דבר לשום מקום.</strong> אין חשבון, אין אנליטיקה, אין טלמטריה, אין פרסומות, אין דיווח קריסות ואין בדיקת עדכונים. ‏HeOCR Proofreader היא אפליקציה נפרדת: <a href=\"#proofreader\">מה היא שולחת</a>.",
         "sections": [
             ("המסמכים שלכם", [
                 "מסמכים, צילומים ותמונות שאתם פותחים ב־HeOCR נקראים במכשיר שלכם, ולא יוצאים ממנו.",
-                "אפליקציית המחשב חוסמת בעצמה כל חיבור לרשת. לאפליקציית Android אין הרשאת אינטרנט, כך ש־Android חוסמת כל חיבור שהיא עלולה לנסות.",
-                "ב־Android, קובץ שאתם פותחים או משתפים ל־HeOCR מועתק לאחסון הפרטי של האפליקציה כדי להיקרא, ומוחלף בקובץ הבא. הסרת האפליקציה מוחקת אותו.",
+                "אפליקציית המחשב חוסמת בעצמה כל חיבור לרשת. לאפליקציית Android, שנמצאת בפיתוח, מתוכננת בלי הרשאת אינטרנט, כך ש־Android תחסום כל חיבור שהיא עלולה לנסות.",
+                "ב־Android (בפיתוח), קובץ שאתם פותחים או משתפים ל־HeOCR מועתק לאחסון הפרטי של האפליקציה כדי להיקרא, ומוחלף בקובץ הבא. הסרת האפליקציה מוחקת אותו.",
             ]),
             ("המצלמה (Android)", [
                 "HeOCR מבקשת גישה למצלמה רק כשאתם לוחצים על „צילום”. הצילום נקרא בטלפון, נשמר רק באחסון הפרטי של האפליקציה, ומוחלף בצילום הבא.",

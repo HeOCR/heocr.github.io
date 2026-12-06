@@ -45,18 +45,15 @@ python3 scripts/build_datasets.py --check
 
 ## Benchmarks page
 
-The P-mod-open v0 benchmark and methodology pages are generated in Hebrew and English
-from the pinned [published scores](benchmarks/c1-public-scores.json). Regenerate the
-four checked-in pages with the standard builder.
+`benchmarks.html` and `en/benchmarks.html` are generated from the data files in `benchmarks/` by `scripts/build_system_tables.py`
+(layout: `scripts/four_tables.py`); the tool chooser pages by `scripts/build_tool.py`. They report registered held-out sets of real
+documents and photographs, and only eval-signed bytes are published. The older per-model page and the v0 leaderboard page are retired:
+their addresses redirect to the benchmarks page (`scripts/build_redirects.py`).
 
 ```
-python3 scripts/build_benchmarks.py
-python3 scripts/build_benchmarks.py --check
+python3 scripts/build_system_tables.py
+python3 scripts/build_system_tables.py --check
 ```
-
-The pages use registered held-out measurements on real documents and photographs.
-The v0 dataset, redistribution scope, and exact score definitions are documented
-in [the published benchmark dataset](https://huggingface.co/datasets/HeOCR/p-mod-open-v0).
 
 The maintainer approved the four new Hebrew release-status strings on 2026-11-20: “All strings approved”.
 
