@@ -270,10 +270,10 @@ def page(lang: str) -> str:
         + f'<section id="apps">\n<h2>{text["apps"]}</h2>\n'
         + f'<h3 id="desktop">{text["desktop_title"]}</h3>\n<p>{text["desktop_what"]}</p>\n<div class="grid">\n{cards}</div>\n'
         + desktop_status
+        + cta.download_lead(lang)
         + f'<p class="note">{text["android"]}</p>\n'
         + proofreader
         + '</section>\n'
-        + f'<section id="choose">\n<h2>{text["compass"]}</h2>\n<ul class="compass">\n{choices}</ul>\n{cta.download_lead(lang)}</section>\n'
         + f'<section id="quick-start">\n<h2>{text["quick_start"]}</h2>\n<p>{text["package_text"]}</p>\n'
           f'<p>{text["package_install"]}</p>\n<pre class="quick-start"><code>{escape(PACKAGE_INSTALL)}</code></pre>\n'
           f'<ul>\n{steps}</ul>\n'
