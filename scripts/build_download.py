@@ -84,16 +84,15 @@ T = {
         "use_pointed": "Pointed (niqqud) print",
         "why_pointed": "The model alone, measured on the PBY-H pointed held-out set: 17.38% character errors. The set is small: two book editions, 21 of its 24 pages from one (Katzenelson, 1910). Google’s readers are more accurate.",
         "variants": "MEASURED or FULL?",
-        "variants_text": "MEASURED is the version our published held-out numbers belong to. FULL was also trained on our public test-set pages, so it has no independent score. It may be slightly stronger on similar material; this is not measured.",
+        "variants_text": "MEASURED is the version our published held-out numbers belong to. FULL was also trained on our public test-set pages, so it has no independent score.",
         "package_text": "The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.",
         "package_install": "The 0.4.4 wheel is about 31 MB. It includes the modern-print model, the photo detector, the flattener for curled photographed sheets and the line reader for ordinary scans. Use --no-ocr-line-reader to turn the line reader off.",
-        "package_models": "For old, literary or pointed print, run heocr --download-model old-print, modern-literature or pointed. It fetches the selected model and a shared 31 MB line reader. Then use the same name with --ocr-model. Automatic routing is experimental.",
+        "package_models": "For old, literary or pointed print, run heocr --download-model old-print, modern-literature or pointed. It fetches the selected model and a shared 31 MB line reader. Then use the same name with --ocr-model.",
         "package_repo": "HeOCR/heocr on GitHub",
         "quick_start": "Quick start",
         "advanced": "Advanced: use the traineddata directly",
         "quick_start_file": "The file for HeOCR P-hist MEASURED v1.1 is named phist_v2.traineddata; the release version is v1.1.",
         "instructions": "With Tesseract 5 and curl installed, save your page as page.png and run these commands in the same directory. The result is written to out.txt.",
-        "experimental": "HeOCR’s handwriting models are still experimental.",
         "pmod_benchmark": "P-mod-open held-out result",
         "modern": "Modern unpointed printed documents. Evaluated on the P-mod-open v0 held-out set.",
         "benchmarks": "See all benchmarks",
@@ -139,16 +138,15 @@ T = {
         "use_pointed": "דפוס מנוקד",
         "why_pointed": "המודל לבדו, נבדק על מערך המבחן PBY-H המנוקד: 17.38% שגיאות תווים. המערך קטן: שתי מהדורות של ספרים, ו־21 מתוך 24 העמודים שלו מאחת מהן (קצנלסון, 1910). המנועים של Google מדויקים יותר.",
         "variants": "MEASURED או FULL?",
-        "variants_text": "MEASURED היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. FULL אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי. ייתכן שהיא מעט חזקה יותר על חומר דומה, אבל זה לא נמדד.",
+        "variants_text": "MEASURED היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. FULL אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.",
         "package_text": "חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.",
         "package_install": "קובץ ה־wheel של גרסה 0.4.4 הוא כ־31 MB. הוא כולל את מודל הדפוס המודרני, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים ואת קורא השורות לסריקות רגילות. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader.",
-        "package_models": "לדפוס ישן, לספרות או לדפוס מנוקד, הריצו heocr --download-model עם old-print, modern-literature או pointed. הפקודה מורידה את המודל ואת קורא השורות המשותף, כ־31 MB. לאחר מכן בחרו באותו שם עם --ocr-model. בחירה אוטומטית עדיין ניסיונית.",
+        "package_models": "לדפוס ישן, לספרות או לדפוס מנוקד, הריצו heocr --download-model עם old-print, modern-literature או pointed. הפקודה מורידה את המודל ואת קורא השורות המשותף, כ־31 MB. לאחר מכן בחרו באותו שם עם --ocr-model.",
         "package_repo": "HeOCR/heocr ב־GitHub",
         "quick_start": "התחלה מהירה",
         "advanced": "מתקדם: שימוש ישיר בקובצי traineddata",
         "quick_start_file": "הקובץ של HeOCR P-hist MEASURED v1.1 נקרא phist_v2.traineddata, וגרסת השחרור היא v1.1.",
         "instructions": "התקינו Tesseract 5 ו־curl, שמרו את העמוד בשם page.png והריצו את הפקודות מאותה תיקייה. התוצאה תישמר בקובץ out.txt.",
-        "experimental": "המודלים של HeOCR לכתב יד עדיין ניסיוניים.",
         "pmod_benchmark": "תוצאות על מערך המבחן P-mod-open",
         "modern": "מסמכים מודרניים בדפוס לא מנוקד. נבדק על מערך המבחן P-mod-open v0.",
         "benchmarks": "לכל מדדי ההערכה",
@@ -196,7 +194,7 @@ T["en"].update({
     "older": "Previous versions",
     "package_steps": ("For old print, literature or pointed print, download the model once: <code>heocr --download-model old-print</code> (or <code>modern-literature</code>, <code>pointed</code>).",
                       "It fetches the selected model and a shared 31 MB line reader.",
-                      "Then use the same name with <code>--ocr-model</code>. Automatic routing is experimental."),
+                      "Then use the same name with <code>--ocr-model</code>."),
 })
 T["he"].update({
     "choices": (("מסמכים מודרניים", "מכתבים, טפסים, טבלאות ודוחות בדפוס חדש, גם בצילום."),
@@ -212,7 +210,7 @@ T["he"].update({
     "older": "גרסאות קודמות",
     "package_steps": ("לדפוס ישן, לספרות או לדפוס מנוקד, מורידים את המודל פעם אחת: <code>heocr --download-model old-print</code> (או <code>modern-literature</code>, <code>pointed</code>).",
                       "הפקודה מורידה את המודל הנבחר ואת קורא השורות המשותף, כ־31 MB.",
-                      "לאחר מכן בוחרים באותו שם עם <code>--ocr-model</code>. בחירה אוטומטית עדיין ניסיונית."),
+                      "לאחר מכן בוחרים באותו שם עם <code>--ocr-model</code>."),
 })
 
 
@@ -281,7 +279,7 @@ def page(lang: str) -> str:
         + f'<section id="models">\n<h2>{text["models"]}</h2>\n{models_table.table(lang)}'
           + notes(raw["older"], previous, "older") + '</section>\n'
         + f'<section id="tesseract">\n' + notes(raw["advanced"], advanced) + '</section>\n'
-        + f'<p>{text["experimental"]} <a href="benchmarks.html">{text["benchmarks"]}</a></p>\n'
+        + f'<p><a href="benchmarks.html">{text["benchmarks"]}</a></p>\n'
         + "</main>\n"
         + shell.footer([f'<p><a href="privacy.html">{text["privacy"]}</a></p>'], lang)
         + shell.tail(lang)

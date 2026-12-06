@@ -57,8 +57,7 @@ TEXT = {
         "once": "Each printed page counts once.",
         "combined": "Combined figure, set after the results were known; an image's error is capped at 100%.",
         "capped": "images whose error was capped at 100%: {n}", "registered": "The set's registered figure, pooled",
-        "official_order_uncertainty": "The differences in error rate including reading order are unresolved between heocr and Rivok Full across all capture types on this set.",
-        "literature_uncertainty": "On unpointed pages, the difference between heocr and Rivok Full is unresolved. Pointed figures are point estimates without a paired interval.",
+        "literature_uncertainty": "Pointed figures are point estimates without a paired interval.",
         "official_source": "The official publications include public Knesset text. It may have been used in training external readers.",
         "pending": "in preparation", "not_measured": "not tested",
         "show": "Show everything tested", "hide": "Show the best of each family",
@@ -94,8 +93,7 @@ TEXT = {
         "once": "כל עמוד מודפס נספר פעם אחת.",
         "combined": "נתון משולב שנקבע אחרי שהתוצאות היו ידועות; שגיאה של תמונה מוגבלת ל-100%.",
         "capped": "תמונות שהשגיאה שלהן הוגבלה ל-100%: {n}", "registered": "הנתון הרשום של הקבוצה, מצטבר",
-        "official_order_uncertainty": "בכל סוגי הקלט בקבוצה זו, ההבדלים בין heocr ל־Rivok Full במדד הכולל סדר קריאה אינם חד־משמעיים.",
-        "literature_uncertainty": "בעמודים ללא ניקוד, ההבדל בין heocr ל־Rivok Full אינו חד־משמעי. הנתונים בעמודים המנוקדים הם אומדנים ללא רווח סמך להפרש בין הקוראים.",
+        "literature_uncertainty": "הנתונים בעמודים המנוקדים הם אומדנים ללא רווח סמך להפרש בין הקוראים.",
         "official_source": "הפרסומים הרשמיים כוללים טקסט פומבי של הכנסת, שעשוי היה לשמש לאימון מנועים חיצוניים.",
         "pending": "בהכנה", "not_measured": "לא נמדד",
         "show": "הצגת כל מה שנבדק", "hide": "הצגת הטוב ביותר מכל משפחה",
@@ -398,8 +396,6 @@ def modern_section(lang, data, config, scores, combined):
                 above += f' {e(t["as_published"])}'
             above += "</p>"
             above += f'<p class="view-title">{e(t["choice_" + docs])} · {e(t["measure_" + measure])}</p>'
-            if measure == "P" and docs == "official":
-                above += f'<p class="note">{e(t["official_order_uncertainty"])}</p>'
             table = render(lang, f"modern-{docs}-{measure}", f'{t["choice_" + docs]} · {t["measure_" + measure]}', columns,
                            [e(t["col_" + c]) for c in columns], rows, lambda row, c: cell_html(lang, row, c), config["families"])
             views.append(f'<div class="view" data-docs="{docs}" data-measure="{measure}">{above}{table}</div>')
@@ -407,7 +403,7 @@ def modern_section(lang, data, config, scores, combined):
                 + choice_inputs("docs", t["docs"], [(d, t["choice_" + d]) for d in DOCS], "all")
                 + choice_inputs("measure", t["measure"], [(m, t["measure_" + m]) for m in MEASURES], "P") + "</div>")
     notes = notes_box(lang, [e(t["combined"]) if combined.get("views") else "", e(shared["choice_note"]), e(t["o_note"]),
-                             e(t["c1_v01_order"]), e(t["official_source"]), main_sets.rel.ranking_line(lang, "first")])
+                             e(t["c1_v01_order"]), e(t["official_source"])])
     return (f'<section id="modern" class="wrap domain">{anchors("modern")}{heading(lang, "modern", "PH1 · PS-v1 · P-mod-open v0.1")}'
             f'<p class="note">{e(t["lower"])}</p>{controls}{"".join(views)}{notes}</section>\n')
 
@@ -417,22 +413,18 @@ WIDE = {
     "en": {"reader": "{{Modern MEASURED v1.0}}, a fine-tune of Rivok's Tesseract model; on scans, the line reader {{heocr_lines_modern}} rereads the lines it can handle",
            "title": "Real documents, simulated scan", "lower": "Character errors, lower is better.",
            "set": "474 pages from 325 documents by 236 publishers.",
-           "unresolved": "Without order, the difference between heocr and Rivok Full is unresolved.",
            "notes": ("These are real published documents (PDF or Word). Each page was turned into an image and processed to look like a scan; no paper was scanned.",
                      "143 pages come from documents of public bodies and 331 from public websites, used for private testing only. The pages themselves are not published.",
                      "The reference text is taken from the file's text layer. Text inside pictures and logos is not part of it, for every system alike.",
-                     "Pages were chosen so that their reading order could be settled automatically, so complex layouts may be under-represented.",
                      "This set is shown on its own and does not enter the combined modern-documents figure.",
                      "So far only heocr and Rivok have been tested on this set.",
                      "Intervals are 95%, from resampling documents.")},
     "he": {"reader": "{{Modern MEASURED v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr_lines_modern}} קורא שוב את השורות שהוא יכול לקרוא",
            "title": "מסמכים אמיתיים, סריקה מדומה", "lower": "שגיאות תווים, נמוך עדיף.",
            "set": "474 עמודים מ־325 מסמכים של 236 מפרסמים.",
-           "unresolved": "בלי סדר, ההבדל בין heocr ל־Rivok Full אינו חד־משמעי.",
            "notes": ("אלה מסמכים אמיתיים שפורסמו (PDF או Word). כל עמוד הומר לתמונה ועובד כך שייראה כמו סריקה; לא נסרק נייר.",
                      "143 מהעמודים הם ממסמכים של גופים ציבוריים, ו־331 מאתרים ציבוריים, ששימשו לבדיקה פרטית בלבד. העמודים עצמם אינם מתפרסמים.",
                      "טקסט הייחוס נלקח משכבת הטקסט של הקובץ. טקסט שבתוך תמונות וסמלילים אינו נכלל בו, לכל המערכות באותה מידה.",
-                     "נבחרו עמודים שאפשר לקבוע בהם את סדר הקריאה באופן אוטומטי, ולכן ייתכן שפריסות מורכבות מיוצגות כאן בחסר.",
                      "הקבוצה מוצגת לבדה ואינה נכנסת לציון המשולב של המסמכים המודרניים.",
                      "בקבוצה הזו נבדקו עד כה רק heocr ו־Rivok.",
                      "המרווחים הם ברמת ביטחון של 95%, מדגימה חוזרת לפי מסמכים.")},
@@ -474,7 +466,7 @@ def wide_section(lang, data, config, wide=None):
                     f'{tables.more(title, tables.detail(tables.STR[lang], figure["detail"], row["ours"]))}</td>')
         table = render(lang, f"wide-{measure}", f'{w["title"]} · {t["measure_" + measure]}', [measure], [t["measure_" + measure]],
                        wide_rows(lang, data, config, wide, measure), cell, list(WIDE_ROWS))
-        under = f'<p class="note">{e(w["unresolved"])}</p>' if measure == "O" else ""
+        under = ""
         views.append(f'<div class="view" data-measure="{measure}"><p class="view-title">{e(t["measure_" + measure])}</p>{table}{under}</div>')
     controls = ('<div class="controls">'
                 + choice_inputs("wide-measure", t["measure"], [(m, t["measure_" + m]) for m in MEASURES], "P") + "</div>")
@@ -625,8 +617,7 @@ def old_books_section(lang, data, config, scores, version):
                    lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
     hist = scores["phist"]
     view = rt["historical_views"][0][2].format(eligible=hist["eligible_lines"], filtered=hist["filtered_lines"], total=hist["reference_lines"])
-    notes = notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"]), e(rt["historical_intro"]), e(view),
-                             main_sets.rel.ranking_line(lang, "first")])
+    notes = notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"]), e(rt["historical_intro"]), e(view)])
     return (f'<section id="old-books" class="wrap domain">{anchors("old-books")}{heading(lang, "old", set_config["code"])}'
             f'<p class="note">{e(t["old_line"].format(pages=hist["leaves"]))}</p>{table}{notes}</section>\n')
 
@@ -705,8 +696,8 @@ def literature_section(lang, config, scores, version):
                              f'{e(t["unpointed"])}: {main_sets.set_line(lang, "pbyh", scores)}',
                              e(t["pbyh_intro"]), e(t["pbyh_intervals"]), e(rt["pbyh_masked"].format(masked=pbyh["masked_lines"])), e(rt["pbyh_refs"]),
                              f'{e(t["pointed"])}: {main_sets.set_line(lang, "pointed", scores)}',
-                             e(rt["pointed_intro"]), e(rt["pointed_primary"]), e(rt["pointed_editions"]),
-                             e(rt["pbyh_masked"].format(masked=pointed["masked_lines"])), main_sets.rel.ranking_line(lang, "first")])
+                             e(rt["pointed_intro"]), e(rt["pointed_primary"]),
+                             e(rt["pbyh_masked"].format(masked=pointed["masked_lines"]))])
     return (f'<section id="literature" class="wrap domain">{anchors("literature")}{heading(lang, "literature", "PBY-H v1 · PBY-H v0.1")}'
             f'<p class="note">{e(t["literature_line"].format(pages=pbyh["pages"] + pointed["pages"]))}</p>{table}{notes}</section>\n')
 

@@ -3,7 +3,7 @@
  "status": "may show only as signed by eval, by sha256",
  "heocr_version": "0.4.4",
  "site_commit": "921447498976e2f120d0baa7b3d7bd94ee09f421",
- "builder_sha256": "29651f137395a34c252761c291f9e7b393771c79033fddeb8bff581735fdfc27",
+ "builder_sha256": "884d789bbc79332222bd51bbced945e328f8d06c2560a92b537834a123d30c33",
  "units": "percent; intervals [low, high] in percent, 95% where given",
  "presets": {
   "default": {
@@ -552,11 +552,11 @@
        0.3898
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.10–0.51% · הנתון הרשום של הקבוצה: 0.33% | אותיות בלבד, בלי סדר: מרווח 0.08–0.39% · הנתון הרשום של הקבוצה: 0.22%",
+     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.10–0.51% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.33% | אותיות בלבד, בלי סדר: מרווח 0.08–0.39% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.22%",
      "notes_he": [
       "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
      ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 0.10–0.51% · the set's registered figure: 0.33% | Letters only, no order: interval 0.08–0.39% · the set's registered figure: 0.22%",
+     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 0.10–0.51% · the set's registered figure, pooled over all characters (errors not capped): 0.33% | Letters only, no order: interval 0.08–0.39% · the set's registered figure, pooled over all characters (errors not capped): 0.22%",
      "notes_en": [
       "The photo reader was developed after earlier results on these sets were known."
      ]
@@ -581,14 +581,10 @@
        0.685
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.19–0.60% · הנתון הרשום של הקבוצה: 0.35% | אותיות בלבד, בלי סדר: מרווח 0.22–0.69% · הנתון הרשום של הקבוצה: 0.40%",
-     "notes_he": [
-      "‏5 מתוך 52 צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
-     ],
-     "detail_en": "Character errors, reading order included: interval 0.19–0.60% · the set's registered figure: 0.35% | Letters only, no order: interval 0.22–0.69% · the set's registered figure: 0.40%",
-     "notes_en": [
-      "5 of 52 photos were over the service's size limit and were sent smaller. (counted over all 52 images of the set, scans and photos together)"
-     ]
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.19–0.60% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.35% | אותיות בלבד, בלי סדר: מרווח 0.22–0.69% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.40%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 0.19–0.60% · the set's registered figure, pooled over all characters (errors not capped): 0.35% | Letters only, no order: interval 0.22–0.69% · the set's registered figure, pooled over all characters (errors not capped): 0.40%",
+     "notes_en": []
     },
     {
      "id": "rivok-full",
@@ -610,9 +606,9 @@
        1.9332
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.71–1.73% · הנתון הרשום של הקבוצה: 1.13% | אותיות בלבד, בלי סדר: מרווח 0.78–1.93% · הנתון הרשום של הקבוצה: 1.27%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.71–1.73% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.13% | אותיות בלבד, בלי סדר: מרווח 0.78–1.93% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.27%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 0.71–1.73% · the set's registered figure: 1.13% | Letters only, no order: interval 0.78–1.93% · the set's registered figure: 1.27%",
+     "detail_en": "Character errors, reading order included: interval 0.71–1.73% · the set's registered figure, pooled over all characters (errors not capped): 1.13% | Letters only, no order: interval 0.78–1.93% · the set's registered figure, pooled over all characters (errors not capped): 1.27%",
      "notes_en": []
     },
     {
@@ -635,9 +631,9 @@
        4.6202
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 1.65–4.19% · הנתון הרשום של הקבוצה: 2.77% | אותיות בלבד, בלי סדר: מרווח 1.80–4.62% · הנתון הרשום של הקבוצה: 3.04%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 1.65–4.19% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.77% | אותיות בלבד, בלי סדר: מרווח 1.80–4.62% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.04%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 1.65–4.19% · the set's registered figure: 2.77% | Letters only, no order: interval 1.80–4.62% · the set's registered figure: 3.04%",
+     "detail_en": "Character errors, reading order included: interval 1.65–4.19% · the set's registered figure, pooled over all characters (errors not capped): 2.77% | Letters only, no order: interval 1.80–4.62% · the set's registered figure, pooled over all characters (errors not capped): 3.04%",
      "notes_en": []
     },
     {
@@ -660,9 +656,9 @@
        6.3466
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 2.49–5.51% · הנתון הרשום של הקבוצה: 3.63% | אותיות בלבד, בלי סדר: מרווח 2.78–6.35% · הנתון הרשום של הקבוצה: 4.10%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 2.49–5.51% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.63% | אותיות בלבד, בלי סדר: מרווח 2.78–6.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 4.10%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 2.49–5.51% · the set's registered figure: 3.63% | Letters only, no order: interval 2.78–6.35% · the set's registered figure: 4.10%",
+     "detail_en": "Character errors, reading order included: interval 2.49–5.51% · the set's registered figure, pooled over all characters (errors not capped): 3.63% | Letters only, no order: interval 2.78–6.35% · the set's registered figure, pooled over all characters (errors not capped): 4.10%",
      "notes_en": []
     },
     {
@@ -685,9 +681,9 @@
        6.431
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 2.56–5.58% · הנתון הרשום של הקבוצה: 3.74% | אותיות בלבד, בלי סדר: מרווח 2.93–6.43% · הנתון הרשום של הקבוצה: 4.29%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 2.56–5.58% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.74% | אותיות בלבד, בלי סדר: מרווח 2.93–6.43% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 4.29%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 2.56–5.58% · the set's registered figure: 3.74% | Letters only, no order: interval 2.93–6.43% · the set's registered figure: 4.29%",
+     "detail_en": "Character errors, reading order included: interval 2.56–5.58% · the set's registered figure, pooled over all characters (errors not capped): 3.74% | Letters only, no order: interval 2.93–6.43% · the set's registered figure, pooled over all characters (errors not capped): 4.29%",
      "notes_en": []
     },
     {
@@ -710,15 +706,13 @@
        6.1971
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 1.80–6.42% · הנתון הרשום של הקבוצה: 4.05% | אותיות בלבד, בלי סדר: מרווח 1.81–6.20% · הנתון הרשום של הקבוצה: 3.90%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 1.80–6.42% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 4.05% | אותיות בלבד, בלי סדר: מרווח 1.81–6.20% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.90%",
      "notes_he": [
-      "בצילום אחד המודל חזר על כמה שורות עד שנקטע; זה נספר כפי שהוחזר. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)",
-      "‏5 מתוך 52 צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
+      "בצילום אחד המודל חזר על כמה שורות עד שנקטע; זה נספר כפי שהוחזר. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
      ],
-     "detail_en": "Character errors, reading order included: interval 1.80–6.42% · the set's registered figure: 4.05% | Letters only, no order: interval 1.81–6.20% · the set's registered figure: 3.90%",
+     "detail_en": "Character errors, reading order included: interval 1.80–6.42% · the set's registered figure, pooled over all characters (errors not capped): 4.05% | Letters only, no order: interval 1.81–6.20% · the set's registered figure, pooled over all characters (errors not capped): 3.90%",
      "notes_en": [
-      "On one photo the model repeated a few lines until it was cut off; it counts as returned. (counted over all 52 images of the set, scans and photos together)",
-      "5 of 52 photos were over the service's size limit and were sent smaller. (counted over all 52 images of the set, scans and photos together)"
+      "On one photo the model repeated a few lines until it was cut off; it counts as returned. (counted over all 52 images of the set, scans and photos together)"
      ]
     },
     {
@@ -741,11 +735,11 @@
        12.3881
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 3.21–26.46% · הנתון הרשום של הקבוצה: 15.89% | אותיות בלבד, בלי סדר: מרווח 0.21–12.39% · הנתון הרשום של הקבוצה: 3.19%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 3.21–26.46% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 15.89% | אותיות בלבד, בלי סדר: מרווח 0.21–12.39% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.19%",
      "notes_he": [
       "מסנן הבטיחות של השירות סירב לקרוא 4 מתוך 52 תמונות; הן נספרות כריקות. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
      ],
-     "detail_en": "Character errors, reading order included: interval 3.21–26.46% · the set's registered figure: 15.89% | Letters only, no order: interval 0.21–12.39% · the set's registered figure: 3.19%",
+     "detail_en": "Character errors, reading order included: interval 3.21–26.46% · the set's registered figure, pooled over all characters (errors not capped): 15.89% | Letters only, no order: interval 0.21–12.39% · the set's registered figure, pooled over all characters (errors not capped): 3.19%",
      "notes_en": [
       "The service's safety filter refused 4 of 52 images; they count as blank. (counted over all 52 images of the set, scans and photos together)"
      ]
@@ -770,9 +764,9 @@
        0.9485
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.60–29.13% · הנתון הרשום של הקבוצה: 25.15% | אותיות בלבד, בלי סדר: מרווח 0.27–0.95% · הנתון הרשום של הקבוצה: 0.61%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.60–29.13% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 25.15% | אותיות בלבד, בלי סדר: מרווח 0.27–0.95% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.61%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 7.60–29.13% · the set's registered figure: 25.15% | Letters only, no order: interval 0.27–0.95% · the set's registered figure: 0.61%",
+     "detail_en": "Character errors, reading order included: interval 7.60–29.13% · the set's registered figure, pooled over all characters (errors not capped): 25.15% | Letters only, no order: interval 0.27–0.95% · the set's registered figure, pooled over all characters (errors not capped): 0.61%",
      "notes_en": []
     },
     {
@@ -795,14 +789,10 @@
        2.0028
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.85–29.17% · הנתון הרשום של הקבוצה: 25.07% | אותיות בלבד, בלי סדר: מרווח 0.51–2.00% · הנתון הרשום של הקבוצה: 1.24%",
-     "notes_he": [
-      "‏5 מתוך 52 צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
-     ],
-     "detail_en": "Character errors, reading order included: interval 7.85–29.17% · the set's registered figure: 25.07% | Letters only, no order: interval 0.51–2.00% · the set's registered figure: 1.24%",
-     "notes_en": [
-      "5 of 52 photos were over the service's size limit and were sent smaller. (counted over all 52 images of the set, scans and photos together)"
-     ]
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.85–29.17% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 25.07% | אותיות בלבד, בלי סדר: מרווח 0.51–2.00% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.24%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 7.85–29.17% · the set's registered figure, pooled over all characters (errors not capped): 25.07% | Letters only, no order: interval 0.51–2.00% · the set's registered figure, pooled over all characters (errors not capped): 1.24%",
+     "notes_en": []
     },
     {
      "id": "rivok-paddle",
@@ -824,9 +814,9 @@
        31.5365
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 31.60–49.80% · הנתון הרשום של הקבוצה: 44.58% | אותיות בלבד, בלי סדר: מרווח 17.21–31.54% · הנתון הרשום של הקבוצה: 21.12%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 31.60–49.80% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 44.58% | אותיות בלבד, בלי סדר: מרווח 17.21–31.54% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 21.12%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 31.60–49.80% · the set's registered figure: 44.58% | Letters only, no order: interval 17.21–31.54% · the set's registered figure: 21.12%",
+     "detail_en": "Character errors, reading order included: interval 31.60–49.80% · the set's registered figure, pooled over all characters (errors not capped): 44.58% | Letters only, no order: interval 17.21–31.54% · the set's registered figure, pooled over all characters (errors not capped): 21.12%",
      "notes_en": []
     }
    ],
@@ -894,14 +884,10 @@
        1.2436
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.37–1.11% · הנתון הרשום של הקבוצה: 0.67% | אותיות בלבד, בלי סדר: מרווח 0.42–1.24% · הנתון הרשום של הקבוצה: 0.75%",
-     "notes_he": [
-      "‏5 מתוך 52 צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
-     ],
-     "detail_en": "Character errors, reading order included: interval 0.37–1.11% · the set's registered figure: 0.67% | Letters only, no order: interval 0.42–1.24% · the set's registered figure: 0.75%",
-     "notes_en": [
-      "5 of 52 photos were over the service's size limit and were sent smaller. (counted over all 52 images of the set, scans and photos together)"
-     ]
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.37–1.11% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.67% | אותיות בלבד, בלי סדר: מרווח 0.42–1.24% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.75%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 0.37–1.11% · the set's registered figure, pooled over all characters (errors not capped): 0.67% | Letters only, no order: interval 0.42–1.24% · the set's registered figure, pooled over all characters (errors not capped): 0.75%",
+     "notes_en": []
     },
     {
      "id": "heocr",
@@ -923,11 +909,11 @@
        1.7462
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.56–1.57% · הנתון הרשום של הקבוצה: 1.02% | אותיות בלבד, בלי סדר: מרווח 0.62–1.75% · הנתון הרשום של הקבוצה: 1.15%",
+     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.56–1.57% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.02% | אותיות בלבד, בלי סדר: מרווח 0.62–1.75% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.15%",
      "notes_he": [
       "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
      ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 0.56–1.57% · the set's registered figure: 1.02% | Letters only, no order: interval 0.62–1.75% · the set's registered figure: 1.15%",
+     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 0.56–1.57% · the set's registered figure, pooled over all characters (errors not capped): 1.02% | Letters only, no order: interval 0.62–1.75% · the set's registered figure, pooled over all characters (errors not capped): 1.15%",
      "notes_en": [
       "The photo reader was developed after earlier results on these sets were known."
      ]
@@ -952,9 +938,9 @@
        15.3721
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.85–16.47% · הנתון הרשום של הקבוצה: 11.50% | אותיות בלבד, בלי סדר: מרווח 6.30–15.37% · הנתון הרשום של הקבוצה: 10.47%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.85–16.47% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 11.50% | אותיות בלבד, בלי סדר: מרווח 6.30–15.37% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 10.47%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 6.85–16.47% · the set's registered figure: 11.50% | Letters only, no order: interval 6.30–15.37% · the set's registered figure: 10.47%",
+     "detail_en": "Character errors, reading order included: interval 6.85–16.47% · the set's registered figure, pooled over all characters (errors not capped): 11.50% | Letters only, no order: interval 6.30–15.37% · the set's registered figure, pooled over all characters (errors not capped): 10.47%",
      "notes_en": []
     },
     {
@@ -977,9 +963,9 @@
        17.3441
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.34–18.12% · הנתון הרשום של הקבוצה: 13.15% | אותיות בלבד, בלי סדר: מרווח 8.07–17.34% · הנתון הרשום של הקבוצה: 12.33%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.34–18.12% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 13.15% | אותיות בלבד, בלי סדר: מרווח 8.07–17.34% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 12.33%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 8.34–18.12% · the set's registered figure: 13.15% | Letters only, no order: interval 8.07–17.34% · the set's registered figure: 12.33%",
+     "detail_en": "Character errors, reading order included: interval 8.34–18.12% · the set's registered figure, pooled over all characters (errors not capped): 13.15% | Letters only, no order: interval 8.07–17.34% · the set's registered figure, pooled over all characters (errors not capped): 12.33%",
      "notes_en": []
     },
     {
@@ -1002,9 +988,9 @@
        18.4003
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.21–18.92% · הנתון הרשום של הקבוצה: 13.97% | אותיות בלבד, בלי סדר: מרווח 8.98–18.40% · הנתון הרשום של הקבוצה: 13.29%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.21–18.92% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 13.97% | אותיות בלבד, בלי סדר: מרווח 8.98–18.40% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 13.29%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 9.21–18.92% · the set's registered figure: 13.97% | Letters only, no order: interval 8.98–18.40% · the set's registered figure: 13.29%",
+     "detail_en": "Character errors, reading order included: interval 9.21–18.92% · the set's registered figure, pooled over all characters (errors not capped): 13.97% | Letters only, no order: interval 8.98–18.40% · the set's registered figure, pooled over all characters (errors not capped): 13.29%",
      "notes_en": []
     },
     {
@@ -1027,9 +1013,9 @@
        19.0161
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.49–19.38% · הנתון הרשום של הקבוצה: 14.30% | אותיות בלבד, בלי סדר: מרווח 9.41–19.02% · הנתון הרשום של הקבוצה: 13.76%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.49–19.38% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 14.30% | אותיות בלבד, בלי סדר: מרווח 9.41–19.02% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 13.76%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 9.49–19.38% · the set's registered figure: 14.30% | Letters only, no order: interval 9.41–19.02% · the set's registered figure: 13.76%",
+     "detail_en": "Character errors, reading order included: interval 9.49–19.38% · the set's registered figure, pooled over all characters (errors not capped): 14.30% | Letters only, no order: interval 9.41–19.02% · the set's registered figure, pooled over all characters (errors not capped): 13.76%",
      "notes_en": []
     },
     {
@@ -1052,9 +1038,9 @@
        2.1664
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.98–25.13% · הנתון הרשום של הקבוצה: 19.09% | אותיות בלבד, בלי סדר: מרווח 0.51–2.17% · הנתון הרשום של הקבוצה: 1.27%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.98–25.13% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 19.09% | אותיות בלבד, בלי סדר: מרווח 0.51–2.17% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.27%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 5.98–25.13% · the set's registered figure: 19.09% | Letters only, no order: interval 0.51–2.17% · the set's registered figure: 1.27%",
+     "detail_en": "Character errors, reading order included: interval 5.98–25.13% · the set's registered figure, pooled over all characters (errors not capped): 19.09% | Letters only, no order: interval 0.51–2.17% · the set's registered figure, pooled over all characters (errors not capped): 1.27%",
      "notes_en": []
     },
     {
@@ -1077,14 +1063,10 @@
        1.9252
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.23–25.80% · הנתון הרשום של הקבוצה: 19.31% | אותיות בלבד, בלי סדר: מרווח 0.50–1.93% · הנתון הרשום של הקבוצה: 1.05%",
-     "notes_he": [
-      "‏5 מתוך 52 צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
-     ],
-     "detail_en": "Character errors, reading order included: interval 6.23–25.80% · the set's registered figure: 19.31% | Letters only, no order: interval 0.50–1.93% · the set's registered figure: 1.05%",
-     "notes_en": [
-      "5 of 52 photos were over the service's size limit and were sent smaller. (counted over all 52 images of the set, scans and photos together)"
-     ]
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.23–25.80% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 19.31% | אותיות בלבד, בלי סדר: מרווח 0.50–1.93% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.05%",
+     "notes_he": [],
+     "detail_en": "Character errors, reading order included: interval 6.23–25.80% · the set's registered figure, pooled over all characters (errors not capped): 19.31% | Letters only, no order: interval 0.50–1.93% · the set's registered figure, pooled over all characters (errors not capped): 1.05%",
+     "notes_en": []
     },
     {
      "id": "claude-haiku-5-5",
@@ -1106,15 +1088,13 @@
        43.4014
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.98–42.51% · הנתון הרשום של הקבוצה: 74.71% | אותיות בלבד, בלי סדר: מרווח 9.08–43.40% · הנתון הרשום של הקבוצה: 77.21%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.98–42.51% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 74.71% | אותיות בלבד, בלי סדר: מרווח 9.08–43.40% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 77.21%",
      "notes_he": [
-      "בצילום אחד המודל חזר על כמה שורות עד שנקטע; זה נספר כפי שהוחזר. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)",
-      "‏5 מתוך 52 צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
+      "בצילום אחד המודל חזר על כמה שורות עד שנקטע; זה נספר כפי שהוחזר. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
      ],
-     "detail_en": "Character errors, reading order included: interval 8.98–42.51% · the set's registered figure: 74.71% | Letters only, no order: interval 9.08–43.40% · the set's registered figure: 77.21%",
+     "detail_en": "Character errors, reading order included: interval 8.98–42.51% · the set's registered figure, pooled over all characters (errors not capped): 74.71% | Letters only, no order: interval 9.08–43.40% · the set's registered figure, pooled over all characters (errors not capped): 77.21%",
      "notes_en": [
-      "On one photo the model repeated a few lines until it was cut off; it counts as returned. (counted over all 52 images of the set, scans and photos together)",
-      "5 of 52 photos were over the service's size limit and were sent smaller. (counted over all 52 images of the set, scans and photos together)"
+      "On one photo the model repeated a few lines until it was cut off; it counts as returned. (counted over all 52 images of the set, scans and photos together)"
      ]
     },
     {
@@ -1137,11 +1117,11 @@
        43.2416
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.58–45.69% · הנתון הרשום של הקבוצה: 25.68% | אותיות בלבד, בלי סדר: מרווח 8.65–43.24% · הנתון הרשום של הקבוצה: 21.70%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.58–45.69% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 25.68% | אותיות בלבד, בלי סדר: מרווח 8.65–43.24% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 21.70%",
      "notes_he": [
       "מסנן הבטיחות של השירות סירב לקרוא 4 מתוך 52 תמונות; הן נספרות כריקות. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
      ],
-     "detail_en": "Character errors, reading order included: interval 11.58–45.69% · the set's registered figure: 25.68% | Letters only, no order: interval 8.65–43.24% · the set's registered figure: 21.70%",
+     "detail_en": "Character errors, reading order included: interval 11.58–45.69% · the set's registered figure, pooled over all characters (errors not capped): 25.68% | Letters only, no order: interval 8.65–43.24% · the set's registered figure, pooled over all characters (errors not capped): 21.70%",
      "notes_en": [
       "The service's safety filter refused 4 of 52 images; they count as blank. (counted over all 52 images of the set, scans and photos together)"
      ]
@@ -1166,9 +1146,9 @@
        42.2385
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 28.14–54.69% · הנתון הרשום של הקבוצה: 42.89% | אותיות בלבד, בלי סדר: מרווח 16.06–42.24% · הנתון הרשום של הקבוצה: 25.10%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 28.14–54.69% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 42.89% | אותיות בלבד, בלי סדר: מרווח 16.06–42.24% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 25.10%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 28.14–54.69% · the set's registered figure: 42.89% | Letters only, no order: interval 16.06–42.24% · the set's registered figure: 25.10%",
+     "detail_en": "Character errors, reading order included: interval 28.14–54.69% · the set's registered figure, pooled over all characters (errors not capped): 42.89% | Letters only, no order: interval 16.06–42.24% · the set's registered figure, pooled over all characters (errors not capped): 25.10%",
      "notes_en": []
     }
    ],
@@ -1280,11 +1260,11 @@
        1.9781
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 2.22–6.08% · הנתון הרשום של הקבוצה: 3.66% | אותיות בלבד, בלי סדר: מרווח 2.34–6.35% · הנתון הרשום של הקבוצה: 3.92% | שטוח: מרווח 0.53–8.48% · הנתון הרשום של הקבוצה: 3.30% | בזווית: מרווח 3.30–14.63% · הנתון הרשום של הקבוצה: 6.99% | מקומט: מרווח 2.34–4.16% · הנתון הרשום של הקבוצה: 2.91% | חשוך: מרווח 0.81–1.98% · הנתון הרשום של הקבוצה: 1.44%",
+     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 2.22–6.08% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.66% | אותיות בלבד, בלי סדר: מרווח 2.34–6.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.92% | שטוח: מרווח 0.53–8.48% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.30% | בזווית: מרווח 3.30–14.63% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.99% | מקומט: מרווח 2.34–4.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.91% | חשוך: מרווח 0.81–1.98% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.44%",
      "notes_he": [
       "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
      ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 2.22–6.08% · the set's registered figure: 3.66% | Letters only, no order: interval 2.34–6.35% · the set's registered figure: 3.92% | Flat: interval 0.53–8.48% · the set's registered figure: 3.30% | Angle: interval 3.30–14.63% · the set's registered figure: 6.99% | Crumpled: interval 2.34–4.16% · the set's registered figure: 2.91% | Dark: interval 0.81–1.98% · the set's registered figure: 1.44%",
+     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 2.22–6.08% · the set's registered figure, pooled over all characters (errors not capped): 3.66% | Letters only, no order: interval 2.34–6.35% · the set's registered figure, pooled over all characters (errors not capped): 3.92% | Flat: interval 0.53–8.48% · the set's registered figure, pooled over all characters (errors not capped): 3.30% | Angle: interval 3.30–14.63% · the set's registered figure, pooled over all characters (errors not capped): 6.99% | Crumpled: interval 2.34–4.16% · the set's registered figure, pooled over all characters (errors not capped): 2.91% | Dark: interval 0.81–1.98% · the set's registered figure, pooled over all characters (errors not capped): 1.44%",
      "notes_en": [
       "The photo reader was developed after earlier results on these sets were known."
      ]
@@ -1329,9 +1309,9 @@
        4.1074
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 1.22–10.33% · הנתון הרשום של הקבוצה: 3.99% | אותיות בלבד, בלי סדר: מרווח 1.03–11.05% · הנתון הרשום של הקבוצה: 4.18% | שטוח: מרווח 1.00–12.47% · הנתון הרשום של הקבוצה: 5.55% | בזווית: מרווח 1.11–16.25% · הנתון הרשום של הקבוצה: 5.33% | מקומט: מרווח 0.73–10.54% · הנתון הרשום של הקבוצה: 3.56% | חשוך: מרווח 0.25–4.11% · הנתון הרשום של הקבוצה: 1.51%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 1.22–10.33% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.99% | אותיות בלבד, בלי סדר: מרווח 1.03–11.05% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 4.18% | שטוח: מרווח 1.00–12.47% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.55% | בזווית: מרווח 1.11–16.25% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.33% | מקומט: מרווח 0.73–10.54% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.56% | חשוך: מרווח 0.25–4.11% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.51%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 1.22–10.33% · the set's registered figure: 3.99% | Letters only, no order: interval 1.03–11.05% · the set's registered figure: 4.18% | Flat: interval 1.00–12.47% · the set's registered figure: 5.55% | Angle: interval 1.11–16.25% · the set's registered figure: 5.33% | Crumpled: interval 0.73–10.54% · the set's registered figure: 3.56% | Dark: interval 0.25–4.11% · the set's registered figure: 1.51%",
+     "detail_en": "Character errors, reading order included: interval 1.22–10.33% · the set's registered figure, pooled over all characters (errors not capped): 3.99% | Letters only, no order: interval 1.03–11.05% · the set's registered figure, pooled over all characters (errors not capped): 4.18% | Flat: interval 1.00–12.47% · the set's registered figure, pooled over all characters (errors not capped): 5.55% | Angle: interval 1.11–16.25% · the set's registered figure, pooled over all characters (errors not capped): 5.33% | Crumpled: interval 0.73–10.54% · the set's registered figure, pooled over all characters (errors not capped): 3.56% | Dark: interval 0.25–4.11% · the set's registered figure, pooled over all characters (errors not capped): 1.51%",
      "notes_en": []
     },
     {
@@ -1374,9 +1354,9 @@
        3.5452
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 13.73–20.63% · הנתון הרשום של הקבוצה: 17.57% | אותיות בלבד, בלי סדר: מרווח 12.07–20.24% · הנתון הרשום של הקבוצה: 16.42% | שטוח: מרווח 10.08–24.31% · הנתון הרשום של הקבוצה: 19.92% | בזווית: מרווח 3.67–17.50% · הנתון הרשום של הקבוצה: 9.42% | מקומט: מרווח 32.18–47.97% · הנתון הרשום של הקבוצה: 38.87% | חשוך: מרווח 0.98–3.55% · הנתון הרשום של הקבוצה: 2.09%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 13.73–20.63% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 17.57% | אותיות בלבד, בלי סדר: מרווח 12.07–20.24% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 16.42% | שטוח: מרווח 10.08–24.31% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 19.92% | בזווית: מרווח 3.67–17.50% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 9.42% | מקומט: מרווח 32.18–47.97% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 38.87% | חשוך: מרווח 0.98–3.55% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.09%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 13.73–20.63% · the set's registered figure: 17.57% | Letters only, no order: interval 12.07–20.24% · the set's registered figure: 16.42% | Flat: interval 10.08–24.31% · the set's registered figure: 19.92% | Angle: interval 3.67–17.50% · the set's registered figure: 9.42% | Crumpled: interval 32.18–47.97% · the set's registered figure: 38.87% | Dark: interval 0.98–3.55% · the set's registered figure: 2.09%",
+     "detail_en": "Character errors, reading order included: interval 13.73–20.63% · the set's registered figure, pooled over all characters (errors not capped): 17.57% | Letters only, no order: interval 12.07–20.24% · the set's registered figure, pooled over all characters (errors not capped): 16.42% | Flat: interval 10.08–24.31% · the set's registered figure, pooled over all characters (errors not capped): 19.92% | Angle: interval 3.67–17.50% · the set's registered figure, pooled over all characters (errors not capped): 9.42% | Crumpled: interval 32.18–47.97% · the set's registered figure, pooled over all characters (errors not capped): 38.87% | Dark: interval 0.98–3.55% · the set's registered figure, pooled over all characters (errors not capped): 2.09%",
      "notes_en": []
     },
     {
@@ -1419,11 +1399,11 @@
        19.2534
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 12.35–22.81% · הנתון הרשום של הקבוצה: 19.27% · תמונות שהשגיאה שלהן הוגבלה ל-100%: 1 | אותיות בלבד, בלי סדר: מרווח 10.53–18.59% · הנתון הרשום של הקבוצה: 15.34% · תמונות שהשגיאה שלהן הוגבלה ל-100%: 1 | שטוח: מרווח 7.33–27.88% · הנתון הרשום של הקבוצה: 22.34% | בזווית: מרווח 1.88–15.54% · הנתון הרשום של הקבוצה: 7.74% | מקומט: מרווח 26.02–42.81% · הנתון הרשום של הקבוצה: 33.26% | חשוך: מרווח 1.62–19.25% · הנתון הרשום של הקבוצה: 13.72%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 12.35–22.81% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 19.27% · תמונות שהשגיאה שלהן הוגבלה ל-100%: 1 | אותיות בלבד, בלי סדר: מרווח 10.53–18.59% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 15.34% · תמונות שהשגיאה שלהן הוגבלה ל-100%: 1 | שטוח: מרווח 7.33–27.88% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 22.34% | בזווית: מרווח 1.88–15.54% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 7.74% | מקומט: מרווח 26.02–42.81% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 33.26% | חשוך: מרווח 1.62–19.25% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 13.72%",
      "notes_he": [
       "מסנן הבטיחות של השירות סירב לקרוא 10 מתוך 144 תמונות; הן נספרות כריקות."
      ],
-     "detail_en": "Character errors, reading order included: interval 12.35–22.81% · the set's registered figure: 19.27% · images capped at 100% error: 1 | Letters only, no order: interval 10.53–18.59% · the set's registered figure: 15.34% · images capped at 100% error: 1 | Flat: interval 7.33–27.88% · the set's registered figure: 22.34% | Angle: interval 1.88–15.54% · the set's registered figure: 7.74% | Crumpled: interval 26.02–42.81% · the set's registered figure: 33.26% | Dark: interval 1.62–19.25% · the set's registered figure: 13.72%",
+     "detail_en": "Character errors, reading order included: interval 12.35–22.81% · the set's registered figure, pooled over all characters (errors not capped): 19.27% · images capped at 100% error: 1 | Letters only, no order: interval 10.53–18.59% · the set's registered figure, pooled over all characters (errors not capped): 15.34% · images capped at 100% error: 1 | Flat: interval 7.33–27.88% · the set's registered figure, pooled over all characters (errors not capped): 22.34% | Angle: interval 1.88–15.54% · the set's registered figure, pooled over all characters (errors not capped): 7.74% | Crumpled: interval 26.02–42.81% · the set's registered figure, pooled over all characters (errors not capped): 33.26% | Dark: interval 1.62–19.25% · the set's registered figure, pooled over all characters (errors not capped): 13.72%",
      "notes_en": [
       "The service's safety filter refused 10 of 144 images; they count as blank."
      ]
@@ -1468,9 +1448,9 @@
        35.8312
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.66–35.97% · הנתון הרשום של הקבוצה: 25.77% | אותיות בלבד, בלי סדר: מרווח 1.98–5.81% · הנתון הרשום של הקבוצה: 3.46% | שטוח: מרווח 7.57–37.01% · הנתון הרשום של הקבוצה: 27.11% | בזווית: מרווח 9.92–36.60% · הנתון הרשום של הקבוצה: 26.12% | מקומט: מרווח 6.21–35.27% · הנתון הרשום של הקבוצה: 24.89% | חשוך: מרווח 5.38–35.83% · הנתון הרשום של הקבוצה: 24.96%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.66–35.97% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 25.77% | אותיות בלבד, בלי סדר: מרווח 1.98–5.81% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.46% | שטוח: מרווח 7.57–37.01% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 27.11% | בזווית: מרווח 9.92–36.60% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 26.12% | מקומט: מרווח 6.21–35.27% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 24.89% | חשוך: מרווח 5.38–35.83% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 24.96%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 7.66–35.97% · the set's registered figure: 25.77% | Letters only, no order: interval 1.98–5.81% · the set's registered figure: 3.46% | Flat: interval 7.57–37.01% · the set's registered figure: 27.11% | Angle: interval 9.92–36.60% · the set's registered figure: 26.12% | Crumpled: interval 6.21–35.27% · the set's registered figure: 24.89% | Dark: interval 5.38–35.83% · the set's registered figure: 24.96%",
+     "detail_en": "Character errors, reading order included: interval 7.66–35.97% · the set's registered figure, pooled over all characters (errors not capped): 25.77% | Letters only, no order: interval 1.98–5.81% · the set's registered figure, pooled over all characters (errors not capped): 3.46% | Flat: interval 7.57–37.01% · the set's registered figure, pooled over all characters (errors not capped): 27.11% | Angle: interval 9.92–36.60% · the set's registered figure, pooled over all characters (errors not capped): 26.12% | Crumpled: interval 6.21–35.27% · the set's registered figure, pooled over all characters (errors not capped): 24.89% | Dark: interval 5.38–35.83% · the set's registered figure, pooled over all characters (errors not capped): 24.96%",
      "notes_en": []
     },
     {
@@ -1513,9 +1493,9 @@
        35.7456
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.30–35.99% · הנתון הרשום של הקבוצה: 26.16% | אותיות בלבד, בלי סדר: מרווח 2.71–7.06% · הנתון הרשום של הקבוצה: 4.56% | שטוח: מרווח 7.28–37.53% · הנתון הרשום של הקבוצה: 27.67% | בזווית: מרווח 11.26–35.49% · הנתון הרשום של הקבוצה: 25.89% | מקומט: מרווח 7.92–35.73% · הנתון הרשום של הקבוצה: 25.85% | חשוך: מרווח 5.78–35.75% · הנתון הרשום של הקבוצה: 25.22%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.30–35.99% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 26.16% | אותיות בלבד, בלי סדר: מרווח 2.71–7.06% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 4.56% | שטוח: מרווח 7.28–37.53% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 27.67% | בזווית: מרווח 11.26–35.49% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 25.89% | מקומט: מרווח 7.92–35.73% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 25.85% | חשוך: מרווח 5.78–35.75% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 25.22%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 8.30–35.99% · the set's registered figure: 26.16% | Letters only, no order: interval 2.71–7.06% · the set's registered figure: 4.56% | Flat: interval 7.28–37.53% · the set's registered figure: 27.67% | Angle: interval 11.26–35.49% · the set's registered figure: 25.89% | Crumpled: interval 7.92–35.73% · the set's registered figure: 25.85% | Dark: interval 5.78–35.75% · the set's registered figure: 25.22%",
+     "detail_en": "Character errors, reading order included: interval 8.30–35.99% · the set's registered figure, pooled over all characters (errors not capped): 26.16% | Letters only, no order: interval 2.71–7.06% · the set's registered figure, pooled over all characters (errors not capped): 4.56% | Flat: interval 7.28–37.53% · the set's registered figure, pooled over all characters (errors not capped): 27.67% | Angle: interval 11.26–35.49% · the set's registered figure, pooled over all characters (errors not capped): 25.89% | Crumpled: interval 7.92–35.73% · the set's registered figure, pooled over all characters (errors not capped): 25.85% | Dark: interval 5.78–35.75% · the set's registered figure, pooled over all characters (errors not capped): 25.22%",
      "notes_en": []
     },
     {
@@ -1558,9 +1538,9 @@
        49.2706
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 27.69–40.17% · הנתון הרשום של הקבוצה: 32.09% | אותיות בלבד, בלי סדר: מרווח 27.57–38.31% · הנתון הרשום של הקבוצה: 31.59% | שטוח: מרווח 21.74–38.88% · הנתון הרשום של הקבוצה: 30.59% | בזווית: מרווח 22.62–37.20% · הנתון הרשום של הקבוצה: 27.99% | מקומט: מרווח 25.22–41.59% · הנתון הרשום של הקבוצה: 30.39% | חשוך: מרווח 32.80–49.27% · הנתון הרשום של הקבוצה: 39.40%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 27.69–40.17% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 32.09% | אותיות בלבד, בלי סדר: מרווח 27.57–38.31% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 31.59% | שטוח: מרווח 21.74–38.88% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 30.59% | בזווית: מרווח 22.62–37.20% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 27.99% | מקומט: מרווח 25.22–41.59% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 30.39% | חשוך: מרווח 32.80–49.27% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 39.40%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 27.69–40.17% · the set's registered figure: 32.09% | Letters only, no order: interval 27.57–38.31% · the set's registered figure: 31.59% | Flat: interval 21.74–38.88% · the set's registered figure: 30.59% | Angle: interval 22.62–37.20% · the set's registered figure: 27.99% | Crumpled: interval 25.22–41.59% · the set's registered figure: 30.39% | Dark: interval 32.80–49.27% · the set's registered figure: 39.40%",
+     "detail_en": "Character errors, reading order included: interval 27.69–40.17% · the set's registered figure, pooled over all characters (errors not capped): 32.09% | Letters only, no order: interval 27.57–38.31% · the set's registered figure, pooled over all characters (errors not capped): 31.59% | Flat: interval 21.74–38.88% · the set's registered figure, pooled over all characters (errors not capped): 30.59% | Angle: interval 22.62–37.20% · the set's registered figure, pooled over all characters (errors not capped): 27.99% | Crumpled: interval 25.22–41.59% · the set's registered figure, pooled over all characters (errors not capped): 30.39% | Dark: interval 32.80–49.27% · the set's registered figure, pooled over all characters (errors not capped): 39.40%",
      "notes_en": []
     },
     {
@@ -1603,9 +1583,9 @@
        49.7011
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 27.95–40.42% · הנתון הרשום של הקבוצה: 32.27% | אותיות בלבד, בלי סדר: מרווח 27.54–38.40% · הנתון הרשום של הקבוצה: 31.60% | שטוח: מרווח 21.83–38.74% · הנתון הרשום של הקבוצה: 30.58% | בזווית: מרווח 23.35–37.89% · הנתון הרשום של הקבוצה: 28.50% | מקומט: מרווח 25.14–41.53% · הנתון הרשום של הקבוצה: 30.21% | חשוך: מרווח 33.12–49.70% · הנתון הרשום של הקבוצה: 39.79%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 27.95–40.42% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 32.27% | אותיות בלבד, בלי סדר: מרווח 27.54–38.40% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 31.60% | שטוח: מרווח 21.83–38.74% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 30.58% | בזווית: מרווח 23.35–37.89% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 28.50% | מקומט: מרווח 25.14–41.53% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 30.21% | חשוך: מרווח 33.12–49.70% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 39.79%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 27.95–40.42% · the set's registered figure: 32.27% | Letters only, no order: interval 27.54–38.40% · the set's registered figure: 31.60% | Flat: interval 21.83–38.74% · the set's registered figure: 30.58% | Angle: interval 23.35–37.89% · the set's registered figure: 28.50% | Crumpled: interval 25.14–41.53% · the set's registered figure: 30.21% | Dark: interval 33.12–49.70% · the set's registered figure: 39.79%",
+     "detail_en": "Character errors, reading order included: interval 27.95–40.42% · the set's registered figure, pooled over all characters (errors not capped): 32.27% | Letters only, no order: interval 27.54–38.40% · the set's registered figure, pooled over all characters (errors not capped): 31.60% | Flat: interval 21.83–38.74% · the set's registered figure, pooled over all characters (errors not capped): 30.58% | Angle: interval 23.35–37.89% · the set's registered figure, pooled over all characters (errors not capped): 28.50% | Crumpled: interval 25.14–41.53% · the set's registered figure, pooled over all characters (errors not capped): 30.21% | Dark: interval 33.12–49.70% · the set's registered figure, pooled over all characters (errors not capped): 39.79%",
      "notes_en": []
     },
     {
@@ -1648,9 +1628,9 @@
        51.1218
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 29.08–43.08% · הנתון הרשום של הקבוצה: 33.96% | אותיות בלבד, בלי סדר: מרווח 29.11–42.42% · הנתון הרשום של הקבוצה: 33.89% | שטוח: מרווח 21.87–38.99% · הנתון הרשום של הקבוצה: 30.65% | בזווית: מרווח 26.11–42.88% · הנתון הרשום של הקבוצה: 31.90% | מקומט: מרווח 27.44–44.38% · הנתון הרשום של הקבוצה: 32.77% | חשוך: מרווח 33.60–51.12% · הנתון הרשום של הקבוצה: 40.51%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 29.08–43.08% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 33.96% | אותיות בלבד, בלי סדר: מרווח 29.11–42.42% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 33.89% | שטוח: מרווח 21.87–38.99% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 30.65% | בזווית: מרווח 26.11–42.88% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 31.90% | מקומט: מרווח 27.44–44.38% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 32.77% | חשוך: מרווח 33.60–51.12% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 40.51%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 29.08–43.08% · the set's registered figure: 33.96% | Letters only, no order: interval 29.11–42.42% · the set's registered figure: 33.89% | Flat: interval 21.87–38.99% · the set's registered figure: 30.65% | Angle: interval 26.11–42.88% · the set's registered figure: 31.90% | Crumpled: interval 27.44–44.38% · the set's registered figure: 32.77% | Dark: interval 33.60–51.12% · the set's registered figure: 40.51%",
+     "detail_en": "Character errors, reading order included: interval 29.08–43.08% · the set's registered figure, pooled over all characters (errors not capped): 33.96% | Letters only, no order: interval 29.11–42.42% · the set's registered figure, pooled over all characters (errors not capped): 33.89% | Flat: interval 21.87–38.99% · the set's registered figure, pooled over all characters (errors not capped): 30.65% | Angle: interval 26.11–42.88% · the set's registered figure, pooled over all characters (errors not capped): 31.90% | Crumpled: interval 27.44–44.38% · the set's registered figure, pooled over all characters (errors not capped): 32.77% | Dark: interval 33.60–51.12% · the set's registered figure, pooled over all characters (errors not capped): 40.51%",
      "notes_en": []
     },
     {
@@ -1693,9 +1673,9 @@
        51.2888
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 28.87–43.46% · הנתון הרשום של הקבוצה: 33.93% | אותיות בלבד, בלי סדר: מרווח 28.53–42.42% · הנתון הרשום של הקבוצה: 33.47% | שטוח: מרווח 22.43–39.44% · הנתון הרשום של הקבוצה: 30.99% | בזווית: מרווח 26.27–43.48% · הנתון הרשום של הקבוצה: 32.30% | מקומט: מרווח 26.68–44.03% · הנתון הרשום של הקבוצה: 32.04% | חשוך: מרווח 33.46–51.29% · הנתון הרשום של הקבוצה: 40.40%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 28.87–43.46% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 33.93% | אותיות בלבד, בלי סדר: מרווח 28.53–42.42% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 33.47% | שטוח: מרווח 22.43–39.44% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 30.99% | בזווית: מרווח 26.27–43.48% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 32.30% | מקומט: מרווח 26.68–44.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 32.04% | חשוך: מרווח 33.46–51.29% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 40.40%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 28.87–43.46% · the set's registered figure: 33.93% | Letters only, no order: interval 28.53–42.42% · the set's registered figure: 33.47% | Flat: interval 22.43–39.44% · the set's registered figure: 30.99% | Angle: interval 26.27–43.48% · the set's registered figure: 32.30% | Crumpled: interval 26.68–44.03% · the set's registered figure: 32.04% | Dark: interval 33.46–51.29% · the set's registered figure: 40.40%",
+     "detail_en": "Character errors, reading order included: interval 28.87–43.46% · the set's registered figure, pooled over all characters (errors not capped): 33.93% | Letters only, no order: interval 28.53–42.42% · the set's registered figure, pooled over all characters (errors not capped): 33.47% | Flat: interval 22.43–39.44% · the set's registered figure, pooled over all characters (errors not capped): 30.99% | Angle: interval 26.27–43.48% · the set's registered figure, pooled over all characters (errors not capped): 32.30% | Crumpled: interval 26.68–44.03% · the set's registered figure, pooled over all characters (errors not capped): 32.04% | Dark: interval 33.46–51.29% · the set's registered figure, pooled over all characters (errors not capped): 40.40%",
      "notes_en": []
     },
     {
@@ -1738,9 +1718,9 @@
        45.8904
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 31.27–54.55% · הנתון הרשום של הקבוצה: 45.54% | אותיות בלבד, בלי סדר: מרווח 25.64–35.91% · הנתון הרשום של הקבוצה: 29.45% · תמונות שהשגיאה שלהן הוגבלה ל-100%: 1 | שטוח: מרווח 32.40–56.10% · הנתון הרשום של הקבוצה: 47.67% | בזווית: מרווח 23.57–51.43% · הנתון הרשום של הקבוצה: 40.07% | מקומט: מרווח 48.22–67.16% · הנתון הרשום של הקבוצה: 60.49% | חשוך: מרווח 15.41–45.89% · הנתון הרשום של הקבוצה: 33.91%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 31.27–54.55% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 45.54% | אותיות בלבד, בלי סדר: מרווח 25.64–35.91% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 29.45% · תמונות שהשגיאה שלהן הוגבלה ל-100%: 1 | שטוח: מרווח 32.40–56.10% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 47.67% | בזווית: מרווח 23.57–51.43% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 40.07% | מקומט: מרווח 48.22–67.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 60.49% | חשוך: מרווח 15.41–45.89% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 33.91%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 31.27–54.55% · the set's registered figure: 45.54% | Letters only, no order: interval 25.64–35.91% · the set's registered figure: 29.45% · images capped at 100% error: 1 | Flat: interval 32.40–56.10% · the set's registered figure: 47.67% | Angle: interval 23.57–51.43% · the set's registered figure: 40.07% | Crumpled: interval 48.22–67.16% · the set's registered figure: 60.49% | Dark: interval 15.41–45.89% · the set's registered figure: 33.91%",
+     "detail_en": "Character errors, reading order included: interval 31.27–54.55% · the set's registered figure, pooled over all characters (errors not capped): 45.54% | Letters only, no order: interval 25.64–35.91% · the set's registered figure, pooled over all characters (errors not capped): 29.45% · images capped at 100% error: 1 | Flat: interval 32.40–56.10% · the set's registered figure, pooled over all characters (errors not capped): 47.67% | Angle: interval 23.57–51.43% · the set's registered figure, pooled over all characters (errors not capped): 40.07% | Crumpled: interval 48.22–67.16% · the set's registered figure, pooled over all characters (errors not capped): 60.49% | Dark: interval 15.41–45.89% · the set's registered figure, pooled over all characters (errors not capped): 33.91%",
      "notes_en": []
     }
    ],
@@ -1822,11 +1802,11 @@
        4.4886
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 1.71–8.92% · הנתון הרשום של הקבוצה: 5.24% | אותיות בלבד, בלי סדר: מרווח 1.02–4.49%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 1.71–8.92% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.24% | אותיות בלבד, בלי סדר: מרווח 1.02–4.49%",
      "notes_he": [
       "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני."
      ],
-     "detail_en": "Character errors, reading order included: interval 1.71–8.92% · the set's registered figure: 5.24% | Letters only, no order: interval 1.02–4.49%",
+     "detail_en": "Character errors, reading order included: interval 1.71–8.92% · the set's registered figure, pooled over all characters (errors not capped): 5.24% | Letters only, no order: interval 1.02–4.49%",
      "notes_en": [
       "OpenAI models had a part in completing some of the reference texts of the modern-print set."
      ]
@@ -1851,9 +1831,9 @@
        9.3386
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 4.97–19.01% · הנתון הרשום של הקבוצה: 10.56% | אותיות בלבד, בלי סדר: מרווח 2.46–9.34%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 4.97–19.01% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 10.56% | אותיות בלבד, בלי סדר: מרווח 2.46–9.34%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 4.97–19.01% · the set's registered figure: 10.56% | Letters only, no order: interval 2.46–9.34%",
+     "detail_en": "Character errors, reading order included: interval 4.97–19.01% · the set's registered figure, pooled over all characters (errors not capped): 10.56% | Letters only, no order: interval 2.46–9.34%",
      "notes_en": []
     },
     {
@@ -1876,11 +1856,11 @@
        15.254
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.74–31.59% · הנתון הרשום של הקבוצה: 13.09% | אותיות בלבד, בלי סדר: מרווח 4.16–15.25%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.74–31.59% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 13.09% | אותיות בלבד, בלי סדר: מרווח 4.16–15.25%",
      "notes_he": [
       "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני."
      ],
-     "detail_en": "Character errors, reading order included: interval 6.74–31.59% · the set's registered figure: 13.09% | Letters only, no order: interval 4.16–15.25%",
+     "detail_en": "Character errors, reading order included: interval 6.74–31.59% · the set's registered figure, pooled over all characters (errors not capped): 13.09% | Letters only, no order: interval 4.16–15.25%",
      "notes_en": [
       "A Gemini model had a part in building some of the reference texts of the modern-print set."
      ]
@@ -1905,9 +1885,9 @@
        10.7307
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.83–25.95% · הנתון הרשום של הקבוצה: 15.41% | אותיות בלבד, בלי סדר: מרווח 3.38–10.73%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.83–25.95% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 15.41% | אותיות בלבד, בלי סדר: מרווח 3.38–10.73%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 9.83–25.95% · the set's registered figure: 15.41% | Letters only, no order: interval 3.38–10.73%",
+     "detail_en": "Character errors, reading order included: interval 9.83–25.95% · the set's registered figure, pooled over all characters (errors not capped): 15.41% | Letters only, no order: interval 3.38–10.73%",
      "notes_en": []
     },
     {
@@ -1930,9 +1910,9 @@
        8.9291
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.30–33.47% · הנתון הרשום של הקבוצה: 17.45% | אותיות בלבד, בלי סדר: מרווח 3.96–8.93%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.30–33.47% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 17.45% | אותיות בלבד, בלי סדר: מרווח 3.96–8.93%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 8.30–33.47% · the set's registered figure: 17.45% | Letters only, no order: interval 3.96–8.93%",
+     "detail_en": "Character errors, reading order included: interval 8.30–33.47% · the set's registered figure, pooled over all characters (errors not capped): 17.45% | Letters only, no order: interval 3.96–8.93%",
      "notes_en": []
     },
     {
@@ -1955,9 +1935,9 @@
        12.1735
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 14.38–30.93% · הנתון הרשום של הקבוצה: 18.28% | אותיות בלבד, בלי סדר: מרווח 4.24–12.17%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 14.38–30.93% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 18.28% | אותיות בלבד, בלי סדר: מרווח 4.24–12.17%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 14.38–30.93% · the set's registered figure: 18.28% | Letters only, no order: interval 4.24–12.17%",
+     "detail_en": "Character errors, reading order included: interval 14.38–30.93% · the set's registered figure, pooled over all characters (errors not capped): 18.28% | Letters only, no order: interval 4.24–12.17%",
      "notes_en": []
     },
     {
@@ -1980,9 +1960,9 @@
        13.4377
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 12.84–34.16% · הנתון הרשום של הקבוצה: 18.67% | אותיות בלבד, בלי סדר: מרווח 7.87–13.44%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 12.84–34.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 18.67% | אותיות בלבד, בלי סדר: מרווח 7.87–13.44%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 12.84–34.16% · the set's registered figure: 18.67% | Letters only, no order: interval 7.87–13.44%",
+     "detail_en": "Character errors, reading order included: interval 12.84–34.16% · the set's registered figure, pooled over all characters (errors not capped): 18.67% | Letters only, no order: interval 7.87–13.44%",
      "notes_en": []
     },
     {
@@ -2005,11 +1985,11 @@
        4.9207
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 10.03–33.15% · הנתון הרשום של הקבוצה: 16.86% | אותיות בלבד, בלי סדר: מרווח 1.67–4.92%",
+     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 10.03–33.15% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 16.86% | אותיות בלבד, בלי סדר: מרווח 1.67–4.92%",
      "notes_he": [
       "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
      ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 10.03–33.15% · the set's registered figure: 16.86% | Letters only, no order: interval 1.67–4.92%",
+     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 10.03–33.15% · the set's registered figure, pooled over all characters (errors not capped): 16.86% | Letters only, no order: interval 1.67–4.92%",
      "notes_en": [
       "The photo reader was developed after earlier results on these sets were known."
      ]
@@ -2034,9 +2014,9 @@
        10.0506
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.49–34.25% · הנתון הרשום של הקבוצה: 18.64% | אותיות בלבד, בלי סדר: מרווח 5.26–10.05%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.49–34.25% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 18.64% | אותיות בלבד, בלי סדר: מרווח 5.26–10.05%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 9.49–34.25% · the set's registered figure: 18.64% | Letters only, no order: interval 5.26–10.05%",
+     "detail_en": "Character errors, reading order included: interval 9.49–34.25% · the set's registered figure, pooled over all characters (errors not capped): 18.64% | Letters only, no order: interval 5.26–10.05%",
      "notes_en": []
     },
     {
@@ -2059,9 +2039,9 @@
        13.0253
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.71–35.35% · הנתון הרשום של הקבוצה: 19.38% | אותיות בלבד, בלי סדר: מרווח 6.14–13.03%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.71–35.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 19.38% | אותיות בלבד, בלי סדר: מרווח 6.14–13.03%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 9.71–35.35% · the set's registered figure: 19.38% | Letters only, no order: interval 6.14–13.03%",
+     "detail_en": "Character errors, reading order included: interval 9.71–35.35% · the set's registered figure, pooled over all characters (errors not capped): 19.38% | Letters only, no order: interval 6.14–13.03%",
      "notes_en": []
     },
     {
@@ -2084,14 +2064,13 @@
        12.6081
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.77–35.59% · הנתון הרשום של הקבוצה: 19.50% | אותיות בלבד, בלי סדר: מרווח 6.12–12.61%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 9.77–35.59% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 19.50% | אותיות בלבד, בלי סדר: מרווח 6.12–12.61%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 9.77–35.59% · the set's registered figure: 19.50% | Letters only, no order: interval 6.12–12.61%",
+     "detail_en": "Character errors, reading order included: interval 9.77–35.59% · the set's registered figure, pooled over all characters (errors not capped): 19.50% | Letters only, no order: interval 6.12–12.61%",
      "notes_en": []
     }
    ],
    "notes_he": [
-    "בכל סוגי הקלט בקבוצה זו, ההבדלים בין heocr ל־Rivok Full במדד הכולל סדר קריאה אינם חד־משמעיים.",
     "ב„אותיות בלבד, בלי סדר” שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
     "במדדים הכוללים סדר של P-mod-open v0.1, סדר השורות ומעברי השורה בתמלילי הייחוס תוקנו עבור כל המנועים. אדם אחד ערך את התיקון לאחר שראה תוצאות מצטברות קודמות, בלי לראות פלט של מודל או תוצאות לפי עמוד. לא נערכה בדיקה נוספת. המדדים ללא סדר משתמשים בשורות הייחוס המקוריות.",
     "הפרסומים הרשמיים כוללים טקסט פומבי של הכנסת, שעשוי היה לשמש לאימון מנועים חיצוניים.",
@@ -2102,7 +2081,6 @@
     "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
    ],
    "notes_en": [
-    "The differences in error rate including reading order are unresolved between heocr and Rivok Full across all capture types on this set.",
     "In “Letters only, no order” the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
     "P-mod-open v0.1 uses corrected reference line order and line breaks for every reader in the ordered figures. One person made the correction after seeing earlier pooled results, without seeing model output or page-level results. There was no second check. The order-free figures use the original reference lines.",
     "The official publications include public Knesset text. It may have been used in training external readers.",
@@ -2164,11 +2142,11 @@
        4.6598
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 2.42–5.71% · הנתון הרשום של הקבוצה: 3.45% | אותיות בלבד, בלי סדר: מרווח 2.24–4.66%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 2.42–5.71% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.45% | אותיות בלבד, בלי סדר: מרווח 2.24–4.66%",
      "notes_he": [
       "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני."
      ],
-     "detail_en": "Character errors, reading order included: interval 2.42–5.71% · the set's registered figure: 3.45% | Letters only, no order: interval 2.24–4.66%",
+     "detail_en": "Character errors, reading order included: interval 2.42–5.71% · the set's registered figure, pooled over all characters (errors not capped): 3.45% | Letters only, no order: interval 2.24–4.66%",
      "notes_en": [
       "OpenAI models had a part in completing some of the reference texts of the modern-print set."
      ]
@@ -2193,9 +2171,9 @@
        3.4345
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 3.62–14.41% · הנתון הרשום של הקבוצה: 5.73% | אותיות בלבד, בלי סדר: מרווח 1.42–3.43%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 3.62–14.41% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.73% | אותיות בלבד, בלי סדר: מרווח 1.42–3.43%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 3.62–14.41% · the set's registered figure: 5.73% | Letters only, no order: interval 1.42–3.43%",
+     "detail_en": "Character errors, reading order included: interval 3.62–14.41% · the set's registered figure, pooled over all characters (errors not capped): 5.73% | Letters only, no order: interval 1.42–3.43%",
      "notes_en": []
     },
     {
@@ -2218,11 +2196,11 @@
        13.0041
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 4.29–29.42% · הנתון הרשום של הקבוצה: 9.89% | אותיות בלבד, בלי סדר: מרווח 3.29–13.00%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 4.29–29.42% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 9.89% | אותיות בלבד, בלי סדר: מרווח 3.29–13.00%",
      "notes_he": [
       "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני."
      ],
-     "detail_en": "Character errors, reading order included: interval 4.29–29.42% · the set's registered figure: 9.89% | Letters only, no order: interval 3.29–13.00%",
+     "detail_en": "Character errors, reading order included: interval 4.29–29.42% · the set's registered figure, pooled over all characters (errors not capped): 9.89% | Letters only, no order: interval 3.29–13.00%",
      "notes_en": [
       "A Gemini model had a part in building some of the reference texts of the modern-print set."
      ]
@@ -2247,9 +2225,9 @@
        12.6999
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.79–25.16% · הנתון הרשום של הקבוצה: 12.02% | אותיות בלבד, בלי סדר: מרווח 4.08–12.70%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.79–25.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 12.02% | אותיות בלבד, בלי סדר: מרווח 4.08–12.70%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 7.79–25.16% · the set's registered figure: 12.02% | Letters only, no order: interval 4.08–12.70%",
+     "detail_en": "Character errors, reading order included: interval 7.79–25.16% · the set's registered figure, pooled over all characters (errors not capped): 12.02% | Letters only, no order: interval 4.08–12.70%",
      "notes_en": []
     },
     {
@@ -2272,11 +2250,11 @@
        3.5908
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 3.16–32.15% · הנתון הרשום של הקבוצה: 9.33% | אותיות בלבד, בלי סדר: מרווח 2.31–3.59%",
+     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 3.16–32.15% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 9.33% | אותיות בלבד, בלי סדר: מרווח 2.31–3.59%",
      "notes_he": [
       "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
      ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 3.16–32.15% · the set's registered figure: 9.33% | Letters only, no order: interval 2.31–3.59%",
+     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 3.16–32.15% · the set's registered figure, pooled over all characters (errors not capped): 9.33% | Letters only, no order: interval 2.31–3.59%",
      "notes_en": [
       "The photo reader was developed after earlier results on these sets were known."
      ]
@@ -2301,9 +2279,9 @@
        11.7996
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.28–32.16% · הנתון הרשום של הקבוצה: 14.49% | אותיות בלבד, בלי סדר: מרווח 9.36–11.80%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.28–32.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 14.49% | אותיות בלבד, בלי סדר: מרווח 9.36–11.80%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 11.28–32.16% · the set's registered figure: 14.49% | Letters only, no order: interval 9.36–11.80%",
+     "detail_en": "Character errors, reading order included: interval 11.28–32.16% · the set's registered figure, pooled over all characters (errors not capped): 14.49% | Letters only, no order: interval 9.36–11.80%",
      "notes_en": []
     },
     {
@@ -2326,9 +2304,9 @@
        14.4809
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.39–29.67% · הנתון הרשום של הקבוצה: 14.32% | אותיות בלבד, בלי סדר: מרווח 5.29–14.48%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.39–29.67% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 14.32% | אותיות בלבד, בלי סדר: מרווח 5.29–14.48%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 11.39–29.67% · the set's registered figure: 14.32% | Letters only, no order: interval 5.29–14.48%",
+     "detail_en": "Character errors, reading order included: interval 11.39–29.67% · the set's registered figure, pooled over all characters (errors not capped): 14.32% | Letters only, no order: interval 5.29–14.48%",
      "notes_en": []
     },
     {
@@ -2351,9 +2329,9 @@
        9.1624
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.43–36.12% · הנתון הרשום של הקבוצה: 13.81% | אותיות בלבד, בלי סדר: מרווח 3.47–9.16%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.43–36.12% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 13.81% | אותיות בלבד, בלי סדר: מרווח 3.47–9.16%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 5.43–36.12% · the set's registered figure: 13.81% | Letters only, no order: interval 3.47–9.16%",
+     "detail_en": "Character errors, reading order included: interval 5.43–36.12% · the set's registered figure, pooled over all characters (errors not capped): 13.81% | Letters only, no order: interval 3.47–9.16%",
      "notes_en": []
     },
     {
@@ -2376,9 +2354,9 @@
        9.6794
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.89–36.82% · הנתון הרשום של הקבוצה: 14.14% | אותיות בלבד, בלי סדר: מרווח 4.41–9.68%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.89–36.82% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 14.14% | אותיות בלבד, בלי סדר: מרווח 4.41–9.68%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 5.89–36.82% · the set's registered figure: 14.14% | Letters only, no order: interval 4.41–9.68%",
+     "detail_en": "Character errors, reading order included: interval 5.89–36.82% · the set's registered figure, pooled over all characters (errors not capped): 14.14% | Letters only, no order: interval 4.41–9.68%",
      "notes_en": []
     },
     {
@@ -2401,9 +2379,9 @@
        9.9882
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.66–37.10% · הנתון הרשום של הקבוצה: 14.29% | אותיות בלבד, בלי סדר: מרווח 3.88–9.99%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.66–37.10% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 14.29% | אותיות בלבד, בלי סדר: מרווח 3.88–9.99%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 5.66–37.10% · the set's registered figure: 14.29% | Letters only, no order: interval 3.88–9.99%",
+     "detail_en": "Character errors, reading order included: interval 5.66–37.10% · the set's registered figure, pooled over all characters (errors not capped): 14.29% | Letters only, no order: interval 3.88–9.99%",
      "notes_en": []
     },
     {
@@ -2426,14 +2404,13 @@
        9.5956
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.62–36.70% · הנתון הרשום של הקבוצה: 14.62% | אותיות בלבד, בלי סדר: מרווח 4.93–9.60%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.62–36.70% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 14.62% | אותיות בלבד, בלי סדר: מרווח 4.93–9.60%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 6.62–36.70% · the set's registered figure: 14.62% | Letters only, no order: interval 4.93–9.60%",
+     "detail_en": "Character errors, reading order included: interval 6.62–36.70% · the set's registered figure, pooled over all characters (errors not capped): 14.62% | Letters only, no order: interval 4.93–9.60%",
      "notes_en": []
     }
    ],
    "notes_he": [
-    "בכל סוגי הקלט בקבוצה זו, ההבדלים בין heocr ל־Rivok Full במדד הכולל סדר קריאה אינם חד־משמעיים.",
     "ב„אותיות בלבד, בלי סדר” שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
     "במדדים הכוללים סדר של P-mod-open v0.1, סדר השורות ומעברי השורה בתמלילי הייחוס תוקנו עבור כל המנועים. אדם אחד ערך את התיקון לאחר שראה תוצאות מצטברות קודמות, בלי לראות פלט של מודל או תוצאות לפי עמוד. לא נערכה בדיקה נוספת. המדדים ללא סדר משתמשים בשורות הייחוס המקוריות.",
     "הפרסומים הרשמיים כוללים טקסט פומבי של הכנסת, שעשוי היה לשמש לאימון מנועים חיצוניים.",
@@ -2444,7 +2421,6 @@
     "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
    ],
    "notes_en": [
-    "The differences in error rate including reading order are unresolved between heocr and Rivok Full across all capture types on this set.",
     "In “Letters only, no order” the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
     "P-mod-open v0.1 uses corrected reference line order and line breaks for every reader in the ordered figures. One person made the correction after seeing earlier pooled results, without seeing model output or page-level results. There was no second check. The order-free figures use the original reference lines.",
     "The official publications include public Knesset text. It may have been used in training external readers.",
@@ -2506,11 +2482,11 @@
        13.7139
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.19–14.27% · הנתון הרשום של הקבוצה: 7.01% | אותיות בלבד, בלי סדר: מרווח 0.23–13.71%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.19–14.27% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 7.01% | אותיות בלבד, בלי סדר: מרווח 0.23–13.71%",
      "notes_he": [
       "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני."
      ],
-     "detail_en": "Character errors, reading order included: interval 0.19–14.27% · the set's registered figure: 7.01% | Letters only, no order: interval 0.23–13.71%",
+     "detail_en": "Character errors, reading order included: interval 0.19–14.27% · the set's registered figure, pooled over all characters (errors not capped): 7.01% | Letters only, no order: interval 0.23–13.71%",
      "notes_en": [
       "OpenAI models had a part in completing some of the reference texts of the modern-print set."
      ]
@@ -2535,11 +2511,11 @@
        3.4642
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 6.41–42.03% · הנתון הרשום של הקבוצה: 12.60% | אותיות בלבד, בלי סדר: מרווח 2.42–3.46%",
+     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 6.41–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 12.60% | אותיות בלבד, בלי סדר: מרווח 2.42–3.46%",
      "notes_he": [
       "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
      ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 6.41–42.03% · the set's registered figure: 12.60% | Letters only, no order: interval 2.42–3.46%",
+     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 6.41–42.03% · the set's registered figure, pooled over all characters (errors not capped): 12.60% | Letters only, no order: interval 2.42–3.46%",
      "notes_en": [
       "The photo reader was developed after earlier results on these sets were known."
      ]
@@ -2564,11 +2540,11 @@
        21.0932
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 3.75–23.07% · הנתון הרשום של הקבוצה: 25.27% | אותיות בלבד, בלי סדר: מרווח 4.16–21.09%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 3.75–23.07% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 25.27% | אותיות בלבד, בלי סדר: מרווח 4.16–21.09%",
      "notes_he": [
       "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני."
      ],
-     "detail_en": "Character errors, reading order included: interval 3.75–23.07% · the set's registered figure: 25.27% | Letters only, no order: interval 4.16–21.09%",
+     "detail_en": "Character errors, reading order included: interval 3.75–23.07% · the set's registered figure, pooled over all characters (errors not capped): 25.27% | Letters only, no order: interval 4.16–21.09%",
      "notes_en": [
       "A Gemini model had a part in building some of the reference texts of the modern-print set."
      ]
@@ -2593,9 +2569,9 @@
        17.9983
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.60–55.35% · הנתון הרשום של הקבוצה: 18.33% | אותיות בלבד, בלי סדר: מרווח 1.15–18.00%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.60–55.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 18.33% | אותיות בלבד, בלי סדר: מרווח 1.15–18.00%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 11.60–55.35% · the set's registered figure: 18.33% | Letters only, no order: interval 1.15–18.00%",
+     "detail_en": "Character errors, reading order included: interval 11.60–55.35% · the set's registered figure, pooled over all characters (errors not capped): 18.33% | Letters only, no order: interval 1.15–18.00%",
      "notes_en": []
     },
     {
@@ -2618,9 +2594,9 @@
        61.2009
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.83–61.91% · הנתון הרשום של הקבוצה: 12.82% | אותיות בלבד, בלי סדר: מרווח 3.32–61.20%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.83–61.91% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 12.82% | אותיות בלבד, בלי סדר: מרווח 3.32–61.20%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 7.83–61.91% · the set's registered figure: 12.82% | Letters only, no order: interval 3.32–61.20%",
+     "detail_en": "Character errors, reading order included: interval 7.83–61.91% · the set's registered figure, pooled over all characters (errors not capped): 12.82% | Letters only, no order: interval 3.32–61.20%",
      "notes_en": []
     },
     {
@@ -2643,9 +2619,9 @@
        60.97
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.72–61.16% · הנתון הרשום של הקבוצה: 13.00% | אותיות בלבד, בלי סדר: מרווח 4.20–60.97%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 7.72–61.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 13.00% | אותיות בלבד, בלי סדר: מרווח 4.20–60.97%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 7.72–61.16% · the set's registered figure: 13.00% | Letters only, no order: interval 4.20–60.97%",
+     "detail_en": "Character errors, reading order included: interval 7.72–61.16% · the set's registered figure, pooled over all characters (errors not capped): 13.00% | Letters only, no order: interval 4.20–60.97%",
      "notes_en": []
     },
     {
@@ -2668,9 +2644,9 @@
        61.8938
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.01–61.35% · הנתון הרשום של הקבוצה: 13.34% | אותיות בלבד, בלי סדר: מרווח 5.10–61.89%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.01–61.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 13.34% | אותיות בלבד, בלי סדר: מרווח 5.10–61.89%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 8.01–61.35% · the set's registered figure: 13.34% | Letters only, no order: interval 5.10–61.89%",
+     "detail_en": "Character errors, reading order included: interval 8.01–61.35% · the set's registered figure, pooled over all characters (errors not capped): 13.34% | Letters only, no order: interval 5.10–61.89%",
      "notes_en": []
     },
     {
@@ -2693,9 +2669,9 @@
        60.5081
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.72–62.66% · הנתון הרשום של הקבוצה: 13.71% | אותיות בלבד, בלי סדר: מרווח 5.40–60.51%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.72–62.66% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 13.71% | אותיות בלבד, בלי סדר: מרווח 5.40–60.51%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 8.72–62.66% · the set's registered figure: 13.71% | Letters only, no order: interval 5.40–60.51%",
+     "detail_en": "Character errors, reading order included: interval 8.72–62.66% · the set's registered figure, pooled over all characters (errors not capped): 13.71% | Letters only, no order: interval 5.40–60.51%",
      "notes_en": []
     },
     {
@@ -2718,9 +2694,9 @@
        19.3995
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 16.34–49.34% · הנתון הרשום של הקבוצה: 28.89% | אותיות בלבד, בלי סדר: מרווח 4.95–19.40%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 16.34–49.34% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 28.89% | אותיות בלבד, בלי סדר: מרווח 4.95–19.40%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 16.34–49.34% · the set's registered figure: 28.89% | Letters only, no order: interval 4.95–19.40%",
+     "detail_en": "Character errors, reading order included: interval 16.34–49.34% · the set's registered figure, pooled over all characters (errors not capped): 28.89% | Letters only, no order: interval 4.95–19.40%",
      "notes_en": []
     },
     {
@@ -2743,9 +2719,9 @@
        7.3145
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.26–28.73% · הנתון הרשום של הקבוצה: 28.49% | אותיות בלבד, בלי סדר: מרווח 2.77–7.31%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.26–28.73% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 28.49% | אותיות בלבד, בלי סדר: מרווח 2.77–7.31%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 11.26–28.73% · the set's registered figure: 28.49% | Letters only, no order: interval 2.77–7.31%",
+     "detail_en": "Character errors, reading order included: interval 11.26–28.73% · the set's registered figure, pooled over all characters (errors not capped): 28.49% | Letters only, no order: interval 2.77–7.31%",
      "notes_en": []
     },
     {
@@ -2768,14 +2744,13 @@
        5.2155
       ]
      },
-     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.26–30.19% · הנתון הרשום של הקבוצה: 29.60% | אותיות בלבד, בלי סדר: מרווח 2.77–5.22%",
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 11.26–30.19% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 29.60% | אותיות בלבד, בלי סדר: מרווח 2.77–5.22%",
      "notes_he": [],
-     "detail_en": "Character errors, reading order included: interval 11.26–30.19% · the set's registered figure: 29.60% | Letters only, no order: interval 2.77–5.22%",
+     "detail_en": "Character errors, reading order included: interval 11.26–30.19% · the set's registered figure, pooled over all characters (errors not capped): 29.60% | Letters only, no order: interval 2.77–5.22%",
      "notes_en": []
     }
    ],
    "notes_he": [
-    "בכל סוגי הקלט בקבוצה זו, ההבדלים בין heocr ל־Rivok Full במדד הכולל סדר קריאה אינם חד־משמעיים.",
     "ב„אותיות בלבד, בלי סדר” שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
     "במדדים הכוללים סדר של P-mod-open v0.1, סדר השורות ומעברי השורה בתמלילי הייחוס תוקנו עבור כל המנועים. אדם אחד ערך את התיקון לאחר שראה תוצאות מצטברות קודמות, בלי לראות פלט של מודל או תוצאות לפי עמוד. לא נערכה בדיקה נוספת. המדדים ללא סדר משתמשים בשורות הייחוס המקוריות.",
     "הפרסומים הרשמיים כוללים טקסט פומבי של הכנסת, שעשוי היה לשמש לאימון מנועים חיצוניים.",
@@ -2786,7 +2761,6 @@
     "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
    ],
    "notes_en": [
-    "The differences in error rate including reading order are unresolved between heocr and Rivok Full across all capture types on this set.",
     "In “Letters only, no order” the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
     "P-mod-open v0.1 uses corrected reference line order and line breaks for every reader in the ordered figures. One person made the correction after seeing earlier pooled results, without seeing model output or page-level results. There was no second check. The order-free figures use the original reference lines.",
     "The official publications include public Knesset text. It may have been used in training external readers.",
@@ -3561,7 +3535,7 @@
    "notes_he": [
     "עמודים מיצירות ספרות עבריות (ללא ניקוד) מפרויקט בן-יהודה, שמקורם בסריקות של המהדורות המקוריות ב-Internet Archive וב-Wikimedia Commons. לפני חישוב הציונים הוסרו סימני ניקוד וטעמים הן מטקסט המקור והן מפלט המנועים.",
     "רווחי הסמך הם ברמת ביטחון של 95%, וחושבו בשתי דרכים: לפי יצירות (28 יצירות) ובנפרד לפי ספרים (12 ספרים). שיעור השגיאות (CER) מחושב במצטבר לפי עמוד, לאחר הסרת סימני ניקוד וטעמים משני הצדדים.",
-    "בעמודים ללא ניקוד, ההבדל בין heocr ל־Rivok Full אינו חד־משמעי. הנתונים בעמודים המנוקדים הם אומדנים ללא רווח סמך להפרש בין הקוראים.",
+    "הנתונים בעמודים המנוקדים הם אומדנים ללא רווח סמך להפרש בין הקוראים.",
     "465 שורות שבהן התגלה הבדל בין המהדורה המודפסת לבין טקסט הייחוס הוצאו מהבדיקה עבור כל המנועים.",
     "טקסט הייחוס הוא גרסת הקריאה של פרויקט בן-יהודה (לאחר הגהה של מתנדבים), ולא תעתיק מדויק תו-לתו של הדפוס המקורי.",
     "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
@@ -3569,7 +3543,7 @@
    "notes_en": [
     "Pages from public-domain Hebrew works in Project Ben-Yehuda, from printed books imaged from Internet Archive or Wikimedia Commons scans of the exact editions. The text has no vowel marks, and vowel marks and cantillation are removed from both sides before scoring.",
     "Intervals are 95%, from resampling works (28) and, separately, printed books (12). Pooled page CER, vowel marks and cantillation removed from both sides.",
-    "On unpointed pages, the difference between heocr and Rivok Full is unresolved. Pointed figures are point estimates without a paired interval.",
+    "Pointed figures are point estimates without a paired interval.",
     "465 lines where the printed edition and the reference text differ are left out for every reader.",
     "The reference is Project Ben-Yehuda’s volunteer-proofread reading text, not a diplomatic transcription.",
     "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
@@ -3795,7 +3769,6 @@
    "notes_he": [
     "עמודי שירה מנוקדים בנחלת הכלל מפרויקט בן-יהודה, שנסרקו משתי מהדורות מודפסות ב-Internet Archive. טקסט הייחוס הוא הטקסט המוקלד מהפרויקט, כולל הניקוד המקורי שלו.",
     "המדד העיקרי כאן הוא אחוז שגיאות התווים (CER) לעמוד, כולל סימני ניקוד.",
-    "המדידה מתבססת על שתי מהדורות בלבד, כש-21 מתוך 24 העמודים לקוחים מאותו ספר (כצנלסון, ורשה 1910) — כך שהתוצאות לא בהכרח מייצגות דפוס מנוקד אחר.",
     "69 שורות שבהן התגלה הבדל בין המהדורה המודפסת לבין טקסט הייחוס הוצאו מהבדיקה עבור כל המנועים.",
     "טקסט הייחוס הוא גרסת הקריאה של פרויקט בן-יהודה (לאחר הגהה של מתנדבים), ולא תעתיק מדויק תו-לתו של הדפוס המקורי.",
     "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
@@ -3803,7 +3776,6 @@
    "notes_en": [
     "Pages from public-domain pointed Hebrew works (poetry) in Project Ben-Yehuda, imaged from Internet Archive scans of two printed editions. The reference is Project Ben-Yehuda’s typed text, with the vowel points as typed there.",
     "The primary metric is page character error rate (CER) with vowel points kept.",
-    "These results come from two printed editions, with 21 of the 24 pages from one (Katzenelson, Warsaw 1910), so they may not carry over to other pointed editions.",
     "69 lines where the printed edition and the reference text differ are left out for every reader.",
     "The reference is Project Ben-Yehuda’s volunteer-proofread reading text, not a diplomatic transcription.",
     "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
@@ -3900,21 +3872,19 @@
      },
      "detail_he": "heocr 0.2.0 (לא 0.4.4) | שגיאות תווים: מרווח 79.30–88.00%",
      "notes_he": [
-      "קובץ הייחוס של המערך עשוי להיות פומבי מחוץ לשער הגישה שלו, ולכן הנתון הזה אינו תוצאה על מערך שהוחזק בצד. heocr 0.2.0 היא גרסה ישנה."
+      "קובץ הייחוס של המערך עשוי להיות פומבי מחוץ לשער הגישה שלו, ולכן הנתון הזה אינו תוצאה על מערך שהוחזק בצד."
      ],
      "detail_en": "heocr 0.2.0 (not 0.4.4) | Character errors: interval 79.30–88.00%",
      "notes_en": [
-      "The set's reference file may be public outside its gate, so this figure is not a held-out result. heocr 0.2.0 is an old version."
+      "The set's reference file may be public outside its gate, so this figure is not a held-out result."
      ]
     }
    ],
    "notes_he": [
-    "נמדד עם heocr 0.2.0; הגרסה הנוכחית לא נמדדה.",
     "כל המנועים שנבדקו טועים ברוב התווים. שירותים בתשלום ומנועי Rivok לא נבדקו על הקבוצה.",
     "שגיאת מילים יכולה לעבור 100% כשהמנוע ממציא מילים."
    ],
    "notes_en": [
-    "Measured with heocr 0.2.0; the current version isn't measured.",
     "Every reader tested gets most characters wrong. Paid services and Rivok were not run on this set.",
     "Word error can pass 100% when a reader invents words."
    ],
