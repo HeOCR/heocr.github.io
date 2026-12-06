@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sentence  # noqa: E402
+import build_release_benchmark as rel  # noqa: E402
 import cta  # noqa: E402
 import shell  # noqa: E402
 
@@ -123,6 +124,9 @@ def set_line(table: dict, lang: str) -> str:
     return link.join(e(part) for part in text.split(url)) if url in text else f"{e(text)} · {link}"
 
 
+NOTES = {"he": "הערות ({n})", "en": "Notes ({n})"}        # as on the benchmarks page
+
+
 def render_table(lang: str, ident: str, table: dict) -> str:
     """Rows in the file's order (best to worst); the file also says which figures are marked."""
     t, metrics, main = STR[lang], table["metrics"], table["main"]
@@ -149,8 +153,9 @@ def render_table(lang: str, ident: str, table: dict) -> str:
         ours = ' class="ours"' if row["heocr"] else ""
         body.append(f'<tr{ours}><th scope="row"><bdi>{e(row["system_" + lang])}</bdi>{marks}{about}{paid}</th>{cells}</tr>')
     wide = " many-columns" if len(metrics) > 2 else ""            # too many to squeeze: the box scrolls sideways
-    notes = "".join(f'<p class="note">({i}) {e(note)}</p>\n' for i, note in enumerate(footnotes, 1))
-    notes += "".join(f'<p class="note">{e(note)}</p>\n' for note in table.get("notes_" + lang) or [])
+    items = [f'<p class="note">({i}) {e(note)}</p>' for i, note in enumerate(footnotes, 1)]
+    items += [f'<p class="note">{e(note)}</p>' for note in table.get("notes_" + lang) or []]
+    notes = rel.notes_details(NOTES[lang].format(n=len(items)), "".join(items), "table") + "\n" if items else ""       # the same box as the benchmarks page
     return (f'<section data-table="{e(ident)}" hidden>\n<h2>{e(table["title_" + lang])}</h2>\n<p class="note">{set_line(table, lang)}</p>\n'
             f'<div class="benchmark-table{wide}"><div class="tablewrap"><table><caption class="benchmark-sr-only">{e(table["title_" + lang])}</caption>'
             f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div></div>\n'
