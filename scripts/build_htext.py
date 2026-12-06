@@ -36,6 +36,7 @@ T = {
         "lede_strong": "Open Hebrew text for training OCR recognizers.",
         "lede_pointer": "Looking to extract text from a file or an image? Go to the <a href=\"download.html\">download page</a>. This page is for people who build or train models.",
         "lede": "htext holds {lines} lines of Hebrew text, plain and with niqqud. Every work or document carries its own rights record: its status in Israel and in the US, its licence and its credit line. htext is published as three releases, one per licence (CC0, CC BY, CC BY-SA), so you can pick the terms you need; the core release, htext-cc0, can be used without conditions.",
+        "total_note": "The total adds the line counts the three releases above publish on Hugging Face (htext-cc0, htext-by, htext-by-sa).",
         "updated": "Updated {d}. Figures come from each corpus card and are rebuilt from <a href=\"{json}\">corpora.json</a>.",
         "toc": [("releases", "Releases"), ("what", "What htext is"), ("corpora", "Corpora"), ("rights", "Rights"), ("use", "Download and use"),
                 ("credit", "Credit"), ("licence", "Licence")],
@@ -57,7 +58,7 @@ T = {
         "c_in": "Release",
         "planned_h": "Planned sources",
         "planned_p": "Sources being prepared. Each is published only after its rights are checked entry by entry.",
-        "repo_lines": "{n} lines ({u} unpointed + {p} pointed)", "repo_lines_plain": "{n} lines", "repo_versions": "{k} versions", "repo_latest": "latest {t}", "count_rule": "Line counts add up every live version of a repository, pointed and unpointed lines counted separately; the Israel + US variant is a subset and is not added. index.html uses the same counts.",
+        "repo_lines": "{n} lines ({u} unpointed + {p} pointed)", "repo_lines_plain": "{n} lines", "repo_versions": "{k} versions", "repo_latest": "latest {t}", "count_rule": "Per-corpus line counts add up every live version of a repository as built, pointed and unpointed lines counted separately; the Israel + US variant is a subset and is not added. They can differ slightly from a release’s published total, which counts the merged release after de-duplication and rights checks.",
         "c_source": "Source", "c_release": "Release", "c_card": "Corpus card", "c_prev": "Earlier version", "c_issues": "known issues", "c_withdrawn": "withdrawn {d}: its files overlapped HeOCR's evaluation text", "c_withdrawn_rights": "withdrawn {d}: replaced after a rights re-check of some works", "c_status_withdrawn": "withdrawn", "c_zenodo": "Zenodo (DOI)", "c_zenodo_all": "all versions", "c_hf": "Hugging Face", "c_hf_filtered": "Corrected check: zero shared 6-grams across 16 evaluation pools for these exact text files", "c_hf_same": "the same files as the GitHub release", "c_works": "{w} of {c} catalogue works have lines in this corpus; {u} also in the Israel + US variant.",
         "th_file": "File", "th_variant": "Variant", "th_subset": "Subset", "th_lines": "Lines", "th_works": "Works", "th_laws": "Laws", "th_books": "Books", "th_size": "Size",
         "th_pages": "Articles", "th_sittings": "Sittings",
@@ -95,6 +96,7 @@ T = {
         "lede_strong": "טקסט עברי פתוח לאימון מנועי זיהוי תווים (OCR).",
         "lede_pointer": "מחפשים לחלץ טקסט מקובץ או מתמונה? עברו ל<a href=\"download.html\">עמוד ההורדה</a>. העמוד הזה מיועד למי שבונה או מאמן מודלים.",
         "lede": "htext מרכז {lines} שורות טקסט עברי, עם ניקוד ובלעדיו. לכל יצירה או מסמך יש רישום זכויות משלו: מעמדו בישראל ובארה\"ב, הרישיון שלו ושורת הקרדיט שלו. htext מתפרסם בשלוש גרסאות, אחת לכל רישיון (CC0,‏ CC BY,‏ CC BY-SA), כדי שתוכלו לבחור את התנאים שמתאימים לכם; גרסת הליבה, htext-cc0, ניתנת לשימוש בלי תנאים.",
+        "total_note": "הסכום מחבר את מספרי השורות ששלוש הגרסאות שלמעלה מפרסמות ב־Hugging Face (htext-cc0, htext-by, htext-by-sa).",
         "updated": "עודכן ב־{d}. המספרים לקוחים מכרטיס כל מאגר ונבנים מחדש מתוך <a href=\"{json}\">corpora.json</a>.",
         "toc": [("releases", "גרסאות"), ("what", "מה זה htext"), ("corpora", "מאגרים"), ("rights", "זכויות"), ("use", "הורדה ושימוש"),
                 ("credit", "קרדיט"), ("licence", "רישיון")],
@@ -116,7 +118,7 @@ T = {
         "c_in": "גרסת htext",
         "planned_h": "מקורות מתוכננים",
         "planned_p": "מקורות בהכנה. כל אחד מתפרסם רק אחרי שזכויותיו נבדקו פריט אחר פריט.",
-        "repo_lines": "{n} שורות ({u} ללא ניקוד + {p} מנוקדות)", "repo_lines_plain": "{n} שורות", "repo_versions": "{k} גרסאות", "repo_latest": "אחרונה: {t}", "count_rule": "מספרי השורות מחברים את כל הגרסאות הפעילות של כל מאגר, ושורות מנוקדות ולא מנוקדות נספרות בנפרד; גרסת ישראל + ארה\"ב היא תת־קבוצה ואינה נוספת. דף הבית משתמש באותם מספרים.",
+        "repo_lines": "{n} שורות ({u} ללא ניקוד + {p} מנוקדות)", "repo_lines_plain": "{n} שורות", "repo_versions": "{k} גרסאות", "repo_latest": "אחרונה: {t}", "count_rule": "מספרי השורות לכל מאגר מחברים את כל הגרסאות הפעילות שלו כפי שנבנו, ושורות מנוקדות ולא מנוקדות נספרות בנפרד; גרסת ישראל + ארה\"ב היא תת־קבוצה ואינה נוספת. ייתכן שהם יהיו שונים מעט מהסכום שמפורסם לכל גרסה, שסופר את הגרסה המאוחדת אחרי הסרת כפילויות ובדיקות זכויות.",
         "c_source": "מקור", "c_release": "גרסה", "c_card": "כרטיס המאגר", "c_prev": "גרסה קודמת", "c_issues": "בעיות ידועות", "c_withdrawn": "הוסרה ב־{d}: הקבצים שלה חפפו לטקסט ההערכה של HeOCR", "c_withdrawn_rights": "הוסרה ב־{d}: הוחלפה אחרי בדיקה חוזרת של הזכויות בחלק מהיצירות", "c_status_withdrawn": "הוסר", "c_zenodo": "Zenodo (DOI)", "c_zenodo_all": "כל הגרסאות", "c_hf": "Hugging Face", "c_hf_filtered": "בבדיקה המתוקנת נמצאו אפס רצפים משותפים של שש מילים מול 16 מאגרי הערכה, עבור קובצי הטקסט האלה", "c_hf_same": "אותם קבצים כמו בגרסה ב־GitHub", "c_works": "ל־{w} מתוך {c} יצירות בקטלוג יש שורות במאגר; ל־{u} מהן גם בגרסת ישראל + ארה\"ב.",
         "th_file": "קובץ", "th_variant": "גרסה", "th_subset": "סוג", "th_lines": "שורות", "th_works": "יצירות", "th_laws": "חוקים", "th_books": "ספרים", "th_size": "גודל",
         "th_pages": "ערכים", "th_sittings": "ישיבות",
@@ -365,6 +367,10 @@ def page(lang: str, R: dict, catalog: dict) -> str:
     C = R["corpora"]
     live = [c for c in C if not c.get("withdrawn")]
     counts = line_counts(R)
+    by_id = {row["id"]: row for row in catalog["datasets"]}
+    published = [by_id.get(f"HeOCR/{r['name']}") for r in R["releases"]]
+    if all(row and row["counts"]["lines"] is not None for row in published):       # the headline is the three published releases' own totals
+        counts = {**counts, "total": {**counts["total"], "lines": sum(row["counts"]["lines"] for row in published)}}
     out = []
     w = out.append
     w(shell.head(lang, e(t["title"]), e(t["desc"]), "htext"))
@@ -392,7 +398,8 @@ def page(lang: str, R: dict, catalog: dict) -> str:
       + (f'<div class="stat"><b>{n(works)}</b><span>{works_label}</span></div>' if all_works_known else '')
       + f'<div class="stat"><b>{mb(lang, bytes_)}</b><span>{t["stat_bytes"]}</span></div>'
       f'<div class="stat"><b>{len(live)}</b><span>{t["stat_corpus"] if len(live) == 1 else t["stat_corpora"]}</span></div>'
-      "</div>\n</section>\n")
+      "</div>\n")
+    w(f'<p class="note">{e(t["total_note"])}</p>\n</section>\n')
     rel = {r["id"]: r for r in R["releases"]}
     # --- 2. Corpora
     w(f'<section id="corpora">\n<h2>{e(t["corpora_h"])}</h2>\n')
