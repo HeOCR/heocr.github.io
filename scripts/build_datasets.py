@@ -15,6 +15,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cta  # noqa: E402
 import shell  # noqa: E402
 
 
@@ -415,7 +416,7 @@ def page(data: dict, lang: str) -> str:
     return "".join([
         shell.head(lang, escape(t["title"]), escape(t["desc"]), "datasets"),
         shell.header(lang, "datasets"),
-        shell.page_head(escape(t["title"]), f'<p class="lede">{escape(t["desc"])}</p>'),
+        shell.page_head(escape(t["title"]), f'<p class="lede">{escape(t["desc"])}</p>' + cta.datasets_lead(lang)),
         '<main id="main" class="wrap home">\n',
         catalog(data, lang, summary=False), "\n",
         "</main>\n",

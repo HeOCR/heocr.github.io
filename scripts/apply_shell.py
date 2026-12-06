@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cta  # noqa: E402
 import shell  # noqa: E402
 from build_datasets import LICENSES, load_catalog  # noqa: E402
 from build_download import COMPASS, DESKTOP_READY, DESKTOP_VERSION, FAMILIES, T as DOWNLOAD  # noqa: E402
@@ -240,13 +241,12 @@ def home_layout(lang: str, text: str) -> str:
         f'{tag}\n<h1><span class="bb" data-tag="h1 · 0.99">HeOCR</span></h1>\n'
         f'<p class="lede">{html.escape(t["intro"])}</p>\n'
         '<div class="links">\n'
-        + (f'      <a class="btn primary" href="help.html">{shell.HELP_CTA[lang]}</a>\n' if shell.HELP_LIVE else "")
-        + f'      <a class="btn" href="which-tool.html">{shell.TOOL_ASK[lang]}</a>\n'
         + f'      <a class="btn{"" if shell.HELP_LIVE else " primary"}" href="download.html">{html.escape(t["download"])}</a>\n'
         f'      <a class="btn" href="benchmarks.html">{html.escape(t["bench"])}</a>\n'
         f'      <a class="btn" href="{ORG}">GitHub</a>\n'
         '    </div>\n'
-        f'<div class="flow" aria-label="{t["flow_aria"]}">{flow}</div>\n'
+        + (cta.doors(lang) if shell.HELP_LIVE else "")
+        + f'<div class="flow" aria-label="{t["flow_aria"]}">{flow}</div>\n'
         '</div>\n</div>\n'
     )
     text = re.sub(r'<div class="home-hero band gridband">.*?</div>\n</div>\n(?=<main)', lambda _: hero, text, count=1, flags=re.S)

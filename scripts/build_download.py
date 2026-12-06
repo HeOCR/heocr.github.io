@@ -8,6 +8,7 @@ import json
 import sys
 from pathlib import Path
 
+import cta
 import shell
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -230,7 +231,7 @@ def page(lang: str) -> str:
         + desktop_status
         + proofreader
         + f'<p><a href="code-signing.html">{text["code_signing"]}</a> · <a href="privacy.html">{text["privacy"]}</a></p>\n</section>\n'
-        + f'<section id="choose">\n<h2>{text["compass"]}</h2>\n<ul class="compass">\n{compass}</ul>\n{shell.tool_line(lang)}\n</section>\n'
+        + f'<section id="choose">\n<h2>{text["compass"]}</h2>\n<ul class="compass">\n{compass}</ul>\n{cta.download_lead(lang)}</section>\n'
         + f'<section id="quick-start">\n<h2>{text["quick_start"]}</h2>\n<p>{text["package_text"]}</p>\n'
           f'<p>{text["package_install"]}</p>\n<pre class="quick-start"><code>{escape(PACKAGE_INSTALL)}</code></pre>\n'
           f'<p>{text["package_models"]}</p>\n'

@@ -14,6 +14,7 @@ from pathlib import Path
 import build_system_tables as tables
 import main_sets
 import reader_access
+import cta
 import shell
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -736,10 +737,10 @@ def page(lang, data, config, scores, combined):
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
-        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>' + shell.tool_line(lang)),
+        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>' + cta.bench_lead(lang)),
         shell.toc(lang, toc),
         modern_section(lang, data, config, scores, combined), wide_section(lang, data, config), reports_section(lang, data, config),
         old_books_section(lang, data, config, scores, version), literature_section(lang, config, scores, version),
         tables.models_section(s),
-        "</main>\n", tables.redirect_script(lang), script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
+        f'<div class="wrap">{cta.next_help(lang, "bench_next")}</div>\n</main>\n', tables.redirect_script(lang), script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])
