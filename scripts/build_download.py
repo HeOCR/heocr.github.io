@@ -55,13 +55,13 @@ PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.4"
+DESKTOP_VERSION = "0.4.5"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "77a2823fa87f2fdb10ea2b8d1767485784de4f605660da17030524e0ec072827"),
+     "6a21db7a203b706dac07e10dae5b14ace89e83322274a702d84e595c187d8b32"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "ca26253fbfda488f1caa9071b5999057404593e114d0c2af59c9f40313525178"),
+     "278a6f68e63a502c20801b751b08a6d5b7b5d143cf75b2d7c856a4bd2b49db05"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
@@ -115,8 +115,8 @@ T = {
         "proof_title": "HeOCR Proofreader (trial version)",
         "proof_what": "For proofreading a scanned Hebrew book: a draft of each page, the places worth checking marked, and a Word file at the end. For Windows and Mac.",
         "proof_go": "Download, instructions and files to try",
-        "desktop_about": "Version 0.4.4 checks the sign of a figure in a ruled table against the ink on the page, and shades only the cells whose reading is unsure. A misread figure is shaded, not corrected, so check signed figures against the original. The app includes line readers for old, literary and pointed print and reads offline.",
-        "desktop_staging": "Desktop 0.4.4 installers are being prepared. Previous installers are on GitHub.",
+        "desktop_about": "Version 0.4.5 puts the lines of scans and photos in order with a small network, and reads forms with fields side by side one field per line. In a ruled table, only cells whose reading is unsure are shaded. A misread figure is shaded, not corrected, so check signed figures against the original. The app includes line readers for old, literary and pointed print and reads offline.",
+        "desktop_staging": "Desktop 0.4.5 installers are being prepared. Previous installers are on GitHub.",
         "package_notes": "What’s new in 0.4.5",
         "notes": "Release notes",
         "releases": "Releases on GitHub",
@@ -169,8 +169,8 @@ T = {
         "proof_title": "HeOCR Proofreader (גרסת ניסיון)",
         "proof_what": "להגהת ספר עברי סרוק: טיוטה של כל עמוד, סימון המקומות שכדאי לבדוק, ובסוף קובץ Word. ל־Windows ול־Mac.",
         "proof_go": "הורדה, הוראות וקבצים לניסיון",
-        "desktop_about": "גרסה 0.4.4 בודקת את הסימן של מספר בטבלה עם קווים מול הדיו בדף, ומצלילה רק תאים שהקריאה שלהם לא בטוחה. מספר שנקרא לא נכון מוצלל אבל לא מתוקן, ולכן בדקו מספרים עם סימן מול המקור. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
-        "desktop_staging": "המתקינים של גרסת 0.4.4 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
+        "desktop_about": "גרסה 0.4.5 קובעת את סדר השורות בסריקות ובצילומים בעזרת רשת קטנה, ובטפסים עם שדות זה לצד זה קוראת כל שדה בשורה משלו. בטבלה עם קווים מוצללים רק תאים שהקריאה שלהם לא בטוחה. מספר שנקרא לא נכון מוצלל אבל לא מתוקן, ולכן בדקו מספרים עם סימן מול המקור. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
+        "desktop_staging": "המתקינים של גרסת 0.4.5 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
         "package_notes": "מה חדש בגרסה 0.4.5",
         "notes": "הערות הגרסה",
         "releases": "גרסאות ב־GitHub",
@@ -188,7 +188,7 @@ T["en"].update({
     "desktop_win": "For 64-bit Windows.",
     "win_warn_title": "Windows will show a warning: how to continue?",
     "win_warn": "This installer is not yet code-signed. When SmartScreen warns you, check the file against the SHA-256 above, then click More info and Run anyway.",
-    "desktop_new": "What’s new in 0.4.4",
+    "desktop_new": "What’s new in 0.4.5",
     "android": "Android: in development.",
     "proof_dl": "Download for {os}",
     "older": "Previous versions",
@@ -204,7 +204,7 @@ T["he"].update({
     "desktop_win": "ל־Windows ‏64 ביט.",
     "win_warn_title": "Windows יציג אזהרה — איך ממשיכים?",
     "win_warn": "המתקין עוד לא חתום בחתימת קוד. כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמעלה, ואז לחצו על More info ועל Run anyway.",
-    "desktop_new": "מה חדש ב־0.4.4",
+    "desktop_new": "מה חדש ב־0.4.5",
     "android": "Android: בפיתוח.",
     "proof_dl": "הורדה ל־{os}",
     "older": "גרסאות קודמות",
