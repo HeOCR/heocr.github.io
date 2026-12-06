@@ -78,12 +78,12 @@ HOME = {
         ),
         "help": "Want to help? Open an issue or a pull request in any of the repositories.",
         "demo": "What it looks like",
-        "demo_caption": "Six lines of rabbinic print from Sefer ehilat Mosheh (Lublin, 1906; public domain), as scanned by the University of Toronto for the Internet Archive. Beside them, the text heocr 0.4.4 read on its old-print route, unedited, mistakes included.",
-        "demo_note": "An illustration, not a measurement. The page is in none of our training, development or test sets.",
-        "demo_alt": "A scanned strip of six lines of Hebrew rabbinic print",
+        "demo_caption": "Part of a page of Divrei HaKnesset (sitting 138 of the First Knesset, Jerusalem, 10 May 1950): a scan with two columns and a table. Beside it, the text heocr 0.4.5 read from this image with its default settings, unedited, mistakes included.",
+        "demo_note": "An illustration, not a measurement. The image is in none of our sets.",
+        "demo_alt": "A scan of a page from a 1950 Knesset record: two columns of Hebrew text and a table",
         "demo_about": "About this example",
-        "demo_source": "The page on the Internet Archive",
-        "demo_model": "The model",
+        "demo_source": "The record on the Knesset site",
+        "demo_model": "heocr 0.4.5",
     },
     "he": {
         "intro": "HeOCR הוא פרויקט קוד פתוח שמחלץ טקסט בעברית מכל סוג של מסמך — קובצי PDF ו-Office, דפי אינטרנט, סריקות וצילומים. הקוד, המודלים והנתונים זמינים לכולם, והכול רץ מקומית על המחשב או הטלפון שלכם.",
@@ -131,12 +131,12 @@ HOME = {
         ),
         "help": "רוצים לתרום לפרויקט? פתחו Issue או Pull Request באחד המאגרים שלנו ב-GitHub.",
         "demo": "איך זה נראה",
-        "demo_caption": "שש שורות בדפוס רבני מתוך Sefer ehilat Mosheh (לובלין, 1906, נחלת הכלל), מתוך סריקה של אוניברסיטת טורונטו ב-Internet Archive. לצידן מופיע הפלט של heocr 0.4.4 במסלול הדפוס הישן בדיוק כפי שהתקבל — כולל הטעויות.",
-        "demo_note": "זאת דוגמה להמחשה בלבד, לא מדד ביצועים. העמוד הזה לא הופיע בשום שלב בנתוני האימון, הפיתוח או הבדיקה שלנו.",
-        "demo_alt": "רצועה סרוקה של שש שורות בדפוס רבני עברי",
+        "demo_caption": "חלק מעמוד של דברי הכנסת (ישיבה קל״ח של הכנסת הראשונה, ירושלים, 10 במאי 1950): סריקה בשני טורים ובטבלה. לצידה מופיע הטקסט ש־heocr 0.4.5 קרא מהתמונה הזאת בהגדרות ברירת המחדל, בדיוק כפי שהתקבל — כולל הטעויות.",
+        "demo_note": "זאת דוגמה להמחשה בלבד, לא מדד ביצועים. התמונה הזאת אינה נמצאת באף אחת מקבוצות הנתונים שלנו.",
+        "demo_alt": "סריקה של עמוד מפרוטוקול של הכנסת מ־1950: שני טורי טקסט בעברית וטבלה",
         "demo_about": "על הדוגמה",
-        "demo_source": "העמוד ב־Internet Archive",
-        "demo_model": "המודל",
+        "demo_source": "הפרוטוקול באתר הכנסת",
+        "demo_model": "heocr 0.4.5",
     },
 }
 
@@ -212,12 +212,12 @@ def demo_section(lang: str) -> str:
     if hashlib.sha256((ROOT / image["path"]).read_bytes()).hexdigest() != image["sha256"]:
         raise SystemExit(f"{image['path']} is not the cleared demo image")
     width, height = image["px"]
-    lines = "".join(f"        <p>{html.escape(line)}</p>\n" for line in demo["output"])
+    read = html.escape("\n".join(demo["output"]))      # as heocr gave it: line breaks and blank lines kept
     return (
-        f'\n  <section id="demo">\n    <h2>{html.escape(t["demo"])}</h2>\n    <div class="grid">\n'
+        f'\n  <section id="demo" class="demo-wide">\n    <h2>{html.escape(t["demo"])}</h2>\n    <div class="grid">\n'
         f'      <div class="card">\n        <img src="{shell.prefix(lang)}{image["path"]}" width="{width}" height="{height}" '
         f'alt="{html.escape(t["demo_alt"])}" style="width: 100%; height: auto">\n      </div>\n'
-        f'      <div class="card" lang="he" dir="rtl">\n{lines}      </div>\n    </div>\n'
+        f'      <div class="card read" lang="he" dir="rtl">{read}</div>\n    </div>\n'
         f'    <details class="demo-more"><summary title="{html.escape(t["demo_about"])}" aria-label="{html.escape(t["demo_about"])}"></summary>\n'
         f'      <p class="sub">{html.escape(t["demo_caption"])}</p>\n'
         f'      <p class="sub">{html.escape(t["demo_note"])} <a href="{demo["source"]["url"]}">{html.escape(t["demo_source"])}</a> · '
@@ -257,7 +257,7 @@ def home_layout(lang: str, text: str) -> str:
     )
     start = (f'\n  <section id="start">\n    <h2>{html.escape(t["start"])}</h2>\n'
              f'    <div class="grid">\n{cards}    </div>\n  </section>\n')
-    text = re.sub(r'(<main id="main" class="wrap home">\n)(?:\n  <section id="demo">.*?^  </section>\n)?'
+    text = re.sub(r'(<main id="main" class="wrap home">\n)(?:\n  <section id="demo"[^>]*>.*?^  </section>\n)?'
                   r'(?:\n  <section id="start">.*?^  </section>\n)?',
                   lambda m: m[1] + demo_section(lang) + start, text, count=1, flags=re.M | re.S)
     groups = "".join(

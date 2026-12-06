@@ -1,50 +1,56 @@
 {
   "schema": "heocr.site-demo.v1",
-  "purpose": "Home page illustration (site review 2, ARCH-02 §2). Not a measurement.",
+  "purpose": "Home page illustration (Shay, 2026-12-06: candidate A): reading order on a two-column scan with a table. Not a measurement.",
   "image": {
-    "path": "demo/seferehilatmoshe00bria-n0100-crop6.png",
-    "sha256": "781599253584c872106f76b32523cf146511367df4c6b784092fc7d63ceaf1a7",
+    "path": "demo/knesset-138-1950-p1344-crop.png",
+    "sha256": "8431764bfa2efd1e8fab9c919bb50a0ddea22c2d5a30fc65530aa247aa67b5de",
     "px": [
-      935,
-      410
+      2380,
+      958
     ],
-    "crop_of": "seferehilatmoshe00bria-n0100 (2189x3039, sha256 02b6bc0dc391bbb2bd37145b4fd82ab6d98b02ca31cd503f430d2997ebbc479a), box 1040,584,1975,994"
+    "crop_of": "page 1344 (PDF page 3) of 1_ptm_250039.pdf, rendered at 400 dpi, box 120,2062,2500,3020"
   },
   "source": {
-    "title": "Sefer ehilat Mosheh",
-    "creator": "Moses Eliakim Briah (d. 1825)",
-    "printed": "Lublin, 1906",
-    "scan": "University of Toronto, on the Internet Archive",
-    "url": "https://archive.org/details/seferehilatmoshe00bria/page/n100",
-    "licence": "Public domain (US: published 1906; Israel: author d. 1825)"
+    "title": "Divrei HaKnesset, sitting 138 of the First Knesset",
+    "creator": "The Knesset of Israel",
+    "printed": "Jerusalem, 10 May 1950",
+    "scan": "Knesset archive",
+    "url": "https://fs.knesset.gov.il/1/Plenum/1_ptm_250039.pdf",
+    "pdf_sha256": "30a0d95e144838166fd55fa0f8205b9668cba3b55e832a741009953cb3e3a1fa",
+    "licence": "No copyright in Knesset records (Israel Copyright Act 2007, s.6)"
   },
   "clearance": {
-    "by": "clean[claude/claude-code#shay-macbook-m4]@heocr/opensource",
-    "date": "2026-11-28",
-    "receipt_sha256": "75b788257ffe22f90797ea12ddce2a6c65d863cfc269315d1ba2e46db448b8c7",
-    "verdict": "0 hits in training lineage, DEV rosters, test and evaluation sets, reservations, synthetic pools and held media"
+    "by": "eval + clean",
+    "date": "2026-12-06",
+    "receipt_sha256": null,
+    "verdict": "eval: no match in the wide set, P-mod-open, PDF-D T by sha/url (2026-12-06); training lineage: clean's receipt pending (the page says only that the image is in none of our sets)"
   },
   "model": {
-    "name": "heocr 0.4.4, old-print route (line reader heocr-lines-print)",
-    "file": "heocr_lines_print.onnx",
-    "sha256": "6cfe4d23cc823aab4c2dee4de704555bbb4adbc3982cfe1793a8356ae4036ff8",
-    "url": "https://huggingface.co/HeOCR/heocr-lines-print/tree/bc8d98f74892b8d7b8365a956a54cebb1ac99b0c"
+    "name": "heocr 0.4.5, defaults",
+    "url": "https://pypi.org/project/heocr/0.4.5/"
   },
-  "command": "heocr --download-model old-print, then heocr seferehilatmoshe00bria-n0100-crop6.png --ocr-model old-print",
-  "tesseract": "5.5.3",
+  "package": "https://pypi.org/project/heocr/0.4.5/",
+  "command": "heocr page.png -o out.txt",
   "output": [
-    "שירות. ותיבת ל'\"י גי' מ' ומורה על מלכות",
-    "(חסר שורה) וע\"ד שאמר הה'\"ק אאמו\"ר",
-    "זצלה\"ה על מה דאיתא בגמרא. שאמרו",
-    "שמעי' ואבטליון להכה'\"ג ויתין בני עממיא",
-    "לשלם דעבדין עובדיהו דאהרן וכו' דידוע",
-    "כה\"ג ההוא לא הי' במדריגה זו לעשות"
-  ],
-  "line_finder": {
-    "name": "HeOCR P-hist MEASURED v1.1",
-    "file": "heocr_phist_measured",
-    "sha256": "d30f49a830390e90177240b55515c3ba4cd2646250dc34799bc2b4963f3fddd8",
-    "url": "https://huggingface.co/HeOCR/heocr-p-hist-measured/tree/43999beffe4e4cd88ee80317f237194ce782123b"
-  },
-  "package": "https://pypi.org/project/heocr/0.4.4/"
+    "דונות מ-82,838.000 ל״י ל-112,970,000 ל״י — בערך",
+    "ב-30 מיליון לירות, כלומר, ב-36.4%. האשראי גדל גם",
+    "הוא בערך ב-36.5%, מ-46,776,000 ל-63,844,000 ל״י.",
+    "",
+    "ניסיתי להתאים גם את המספרים האלה לשנת התקציב, אם כי חשבון זה אינו לעת-עתה אלא אומדנה, מאחר התחלת 1950, בלי שינויים ניכרים — בממוצע 180. גם במשך השנה הזאת לא היה כל שינוי במהירות המחזור.",
+    "",
+    "אם ניקח כיסוד לחישובים את דצמבר 1948, נק-",
+    "בל את הסיכום הבא:",
+    "דצמבר יולי דצמבר",
+    "1948 1949 1949",
+    "שטרי-כסף מחוץ לבאנקים 100 146 158",
+    "פקדונות עובר-ושב 100 120 126",
+    "אספקת כסף לקהל 100 128 136",
+    "הלוואות ושטרות שניכו לפרטים 100 122 130",
+    "גידול האוכלוסיה הכוללת 100 122 133",
+    "גידול האוכלוסיה מחוץ למחנות 100 117 128",
+    "שטרי-כסף 100 125 125",
+    "שטרי-כסף מחוץ למחנות 100 119 131",
+    "שטרי-כסף מחוץ לבאנקים 100 119 119",
+    "שטרי-כסף מחוץ לבאנקים ומחוץ למחנות 100 127 127"
+  ]
 }
