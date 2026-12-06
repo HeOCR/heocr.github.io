@@ -871,6 +871,11 @@ details.demo-more > summary:focus-visible { outline: 2px solid var(--accent); ou
 .models-table th, .models-table td { white-space: normal; }
 .models-table th[scope="row"] { font-weight: 600; }
 
-/* Home demo: a wide scan, then what heocr read from it, stacked; the output is shown exactly as given */
-#demo.demo-wide .grid { grid-template-columns: 1fr; }
-#demo.demo-wide .read { white-space: pre-wrap; line-height: 1.6; }
+/* Home demo: a wide scan and what heocr read from it; the output is shown exactly as given */
+/* two equal boxes in one row (image | heocr's text); the text box is as tall as the image and scrolls; stacked on a phone */
+#demo.demo-wide .grid { grid-template-columns: 1fr 1fr; align-items: stretch; }
+#demo.demo-wide .read { white-space: pre-wrap; line-height: 1.6; overflow: auto; contain: size; min-height: 12em; }
+@container site (max-width: 640px) {
+  #demo.demo-wide .grid { grid-template-columns: 1fr; }
+  #demo.demo-wide .read { contain: none; max-height: 20em; min-height: 0; }
+}
