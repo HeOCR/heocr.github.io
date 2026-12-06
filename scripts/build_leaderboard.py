@@ -336,18 +336,13 @@ def main():
         parser.error("Results JSON does not match its SHA-256.")
     data = validate(json.loads(raw))
     for lang in shell.LANGS:
-        path = out / shell.site_path(lang, "leaderboard")
         text = page(lang, data)
         try:
             reader_access.check_classified(text)
         except ValueError as exc:
             parser.error(str(exc))
-        if args.check:
-            if not path.is_file() or path.read_text(encoding="utf-8") != text:
-                parser.error(f"Stale leaderboard rendering ({lang}).")
-        else:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf-8")
+        # leaderboard.html is retired (Shay, 2026-12-06): its address redirects to the benchmarks page (build_redirects.py);
+        # the page is still rendered here so the data and its classification stay checked.
 
 
 if __name__ == "__main__":

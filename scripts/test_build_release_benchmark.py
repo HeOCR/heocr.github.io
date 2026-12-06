@@ -656,15 +656,11 @@ class ReleaseBuilderTest(unittest.TestCase):
             for url in re.findall(r'\b(?:href|src)="([^"#?:]+)(?:[#?][^"]*)?"', page):
                 target = (root / path).parent / url
                 self.assertTrue(target.is_file() or (target / "index.html").is_file(), (path, url))
-        # The live pages link to it, and no navigation does.
-        for live in ("benchmarks-models.html", "en/benchmarks-models.html"):
+        # The per-model pages are retired (Shay, 2026-12-06): their addresses redirect to the benchmarks page, and no live page links the snapshot.
+        for live in ("benchmarks-models.html", "en/benchmarks-models.html", "leaderboard.html", "en/leaderboard.html"):
             markup = (root / live).read_text(encoding="utf-8")
-            if live == "benchmarks-models.html":  # the Hebrew page drops the pointer (owner review)
-                self.assertNotIn(f'href="{builder.ARCHIVE_PAGE}"', markup)
-            else:
-                self.assertIn(f'href="{builder.ARCHIVE_PAGE}"', markup)
-            self.assertTrue(((root / live).parent / builder.ARCHIVE_PAGE).is_file())
-            self.assertNotIn("archive/", markup.split("<main", 1)[0])
+            self.assertIn('<meta http-equiv="refresh" content="0; url=benchmarks.html">', markup)
+            self.assertNotIn("archive/", markup)
 
     def test_google_rows_say_how_each_set_ran_them(self):
         """Lead and eval, 2026-11-29: the vendor rows carry what is needed to replicate each set's run."""

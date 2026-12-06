@@ -741,6 +741,5 @@ def page(lang, data, config, scores, combined):
         shell.toc(lang, toc),
         modern_section(lang, data, config, scores, combined), wide_section(lang, data, config), reports_section(lang, data, config),
         old_books_section(lang, data, config, scores, version), literature_section(lang, config, scores, version),
-        tables.models_section(s),
-        f'<div class="wrap">{cta.next_help(lang, "bench_next")}</div>\n</main>\n', tables.redirect_script(lang), script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
+        f'<div class="wrap">{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])

@@ -1229,7 +1229,7 @@ def write_pages(output_dir, data, public_pages, *, check, historical=None, api_r
                          pointed=pointed, pbyh_v0=pbyh_v0, unified=unified, row_notes=row_notes)
         if strict:
             reader_access.check_classified(benchmark)
-        for key, output in (("bench_models", benchmark), ("methodology", build_methodology.page(lang))):
+        for key, output in (("methodology", build_methodology.page(lang)),):          # the per-model page is retired: its address redirects (build_redirects.py)
             relative = shell.site_path(lang, key)
             path = output_dir / relative
             if check:
