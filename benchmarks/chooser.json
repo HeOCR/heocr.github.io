@@ -3,7 +3,7 @@
  "status": "may show only as signed by eval, by sha256",
  "heocr_version": "0.4.4",
  "site_commit": "921447498976e2f120d0baa7b3d7bd94ee09f421",
- "builder_sha256": "884d789bbc79332222bd51bbced945e328f8d06c2560a92b537834a123d30c33",
+ "builder_sha256": "64fba84d34d830b8ef0c77de951ad8c2098220b4290da3c6e1d6d797ebb15f83",
  "units": "percent; intervals [low, high] in percent, 95% where given",
  "presets": {
   "default": {
@@ -3638,13 +3638,9 @@
       ]
      },
      "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 7 · מרווח 8.92–13.82% · מרווח מותאם 7.96–14.56%",
-     "notes_he": [
-      "שתי מהדורות: 21 מתוך 24 עמודים מאותה מהדורה (קצנלסון, 1910)."
-     ],
+     "notes_he": [],
      "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, points included: evaluations on this set: 7 · interval 8.92–13.82% · adjusted interval 7.96–14.56%",
-     "notes_en": [
-      "On two book editions, 21 of 24 pages from one (Katzenelson 1910)."
-     ]
+     "notes_en": []
     },
     {
      "id": "rivok-full",
