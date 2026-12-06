@@ -48,7 +48,7 @@ T = {
             "computes rights per entry, cleans and cuts the text, and checks that no line overlaps HeOCR's evaluation text. "
             "Only the files a card lists are published.",
         ],
-        "stat_lines": "lines", "stat_works": "works", "stat_works_laws": "works and laws", "stat_works_laws_books": "works, laws and books", "stat_corpora": "corpora", "stat_corpus": "corpus", "stat_bytes": "of text",
+        "stat_lines": "lines", "stat_works": "works", "stat_works_laws": "works and laws", "stat_works_laws_books": "works, laws and books", "stat_corpora": "corpus versions", "stat_corpus": "corpus version", "stat_bytes": "of text",
         "corpora_h": "Text sources",
         "versions": "Versions",
         "releases_h": "Releases",
@@ -107,7 +107,7 @@ T = {
             "מנקה וחותכת את הטקסט, ובודקת ששום שורה אינה חופפת לטקסט ההערכה של HeOCR. "
             "רק הקבצים שהכרטיס מונה מתפרסמים.",
         ],
-        "stat_lines": "שורות", "stat_works": "יצירות", "stat_works_laws": "יצירות וחוקים", "stat_works_laws_books": "יצירות, חוקים וספרים", "stat_corpora": "מאגרים", "stat_corpus": "מאגר", "stat_bytes": "טקסט",
+        "stat_lines": "שורות", "stat_works": "יצירות", "stat_works_laws": "יצירות וחוקים", "stat_works_laws_books": "יצירות, חוקים וספרים", "stat_corpora": "גרסאות מאגר", "stat_corpus": "גרסת מאגר", "stat_bytes": "טקסט",
         "corpora_h": "מקורות הטקסט",
         "versions": "גרסאות",
         "releases_h": "גרסאות",
