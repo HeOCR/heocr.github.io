@@ -1,0 +1,9 @@
+{
+ "schema": "heocr.site_dataset_totals.v1",
+ "as_of": "2026-12-06",
+ "source": "ops's per-release table of every published dataset release, counted once (heocr-ops, 2026-12-06)",
+ "images": 649572,
+ "images_parts": {"real_line_image_pairs": 587173, "synthetic_line_image_pairs": 60167, "page_images": 2232},
+ "source_pages_at_least": 5348,
+ "note": "Text lines are not here: they are the three htext releases' own totals (htext-cc0, htext-by, htext-by-sa) from catalog.json, as on htext.html."
+}

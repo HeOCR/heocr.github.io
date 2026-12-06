@@ -37,9 +37,9 @@ COPY = {
     "en": {
         "title": "Datasets",
         "source": "Catalog as of {date}. Rights and permitted uses are stated with each release.",
-        "coverage": "The dataset count includes superseded releases and collections. The content totals count current source releases once, with possible overlap between sources. Reported source pages include separately counted subsets.",
+        "coverage": "The dataset count includes superseded releases and collections. Images count every published release once: line-image pairs (real and synthetic) and page images; merged unions and copies are not counted again. Text lines are the three htext releases’ own totals, as on the htext page. Source pages are a floor: only some datasets state them.",
         "stats": {"datasets": "datasets", "documents": "documents or works", "pages": "source pages",
-                  "images": "images", "lines": "lines", "words": "words", "characters": "characters", "bytes": "bytes"},
+                  "images": "images", "lines": "lines", "text_lines": "text lines", "pages_min": "source pages (at least)", "words": "words", "characters": "characters", "bytes": "bytes"},
         "one_document": "document or work",
         "approval": "Access requires approval",
         "current": "Current release",
@@ -60,9 +60,9 @@ COPY = {
     "he": {
         "title": "מאגרי נתונים",
         "source": "הקטלוג מעודכן ל-{date}. תנאי השימוש וזכויות היוצרים מפורטים לצד כל גרסה.",
-        "coverage": "מספר המאגרים כולל גם גרסאות שהוחלפו ואוספים מאוחדים. סכומי התוכן סופרים כל גרסת מקור עדכנית פעם אחת, וייתכן שיש חפיפה בין המקורות. ספירת עמודי המקור כוללת גם נתונים שדווחו רק לחלק ממאגר.",
+        "coverage": "מספר המאגרים כולל גם גרסאות שהוחלפו ואוספים מאוחדים. התמונות סופרות כל גרסה שפורסמה פעם אחת: זוגות שורה־ותמונה (אמיתיים וסינתטיים) ותמונות עמודים; איחודים והעתקים אינם נספרים שוב. שורות הטקסט הן סכומי שלוש גרסאות htext עצמן, כמו בעמוד htext. עמודי המקור הם רף תחתון: רק חלק מהמאגרים מציינים אותם.",
         "stats": {"datasets": "מאגרים", "documents": "מסמכים או יצירות", "pages": "עמודי מקור",
-                  "images": "תמונות", "lines": "שורות", "words": "מילים", "characters": "תווים", "bytes": "בתים"},
+                  "images": "תמונות", "lines": "שורות", "text_lines": "שורות טקסט", "pages_min": "עמודי מקור (לפחות)", "words": "מילים", "characters": "תווים", "bytes": "בתים"},
         "one_document": "מסמך או יצירה",
         "approval": "הגישה דורשת אישור",
         "current": "הגרסה העדכנית",
@@ -342,9 +342,10 @@ def catalog(data: dict, lang: str, *, summary: bool) -> str:
         row for row in entries
         if row.get("status") != "superseded" and not row.get("duplicates_sources")
     ]
-    fields = [("datasets", len(entries))] + [
-        (name, sum_reported(current, name)) for name in ("images", "lines", "pages")
-    ]
+    totals_file = json.loads((Path(__file__).resolve().parents[1] / "datasets" / "site-totals.json").read_text(encoding="utf-8"))
+    htext_lines = sum(by_id[f"HeOCR/htext-{name}"]["counts"]["lines"] for name in ("cc0", "by", "by-sa"))     # the same total as htext.html
+    fields = [("datasets", len(entries)), ("images", totals_file["images"]), ("text_lines", htext_lines),
+              ("pages_min", totals_file["source_pages_at_least"])]
     totals = " · ".join(statistic(name, count, lang) for name, count in fields if count is not None)
     as_of = data["as_of"]
     if lang == "he":  # Hebrew pages write dates as DD.MM.YYYY (owner review)
