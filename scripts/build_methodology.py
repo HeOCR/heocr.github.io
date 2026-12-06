@@ -17,7 +17,7 @@ T = {
             ]),
             ("Sets in use today", [
                 "The benchmarks page reports PH1 (office documents, photographed and scanned), PS-v1 (photographs in hard conditions), P-mod-open v0.1 (official publications), UC-W (real reports), P-hist-open v0.1 (old books), PBY-H v1 and PBY-H pointed v0.1 (literature), and wide-modern v1 (real documents as simulated scans).",
-                "Each is a registered held-out set. The number of evaluations on the set is shown with every heocr figure.",
+                "Each is a registered held-out set. The number of evaluations on the set is shown beside heocr’s figure for each set.",
             ]),
             ("Source separation", ["A source is assigned to training or test, never both. Evaluation material is held out from training, tuning and model selection. Set documentation will describe sources, licences, reference creation, sampling and limitations without disclosing private material."]),
             ("Contamination policy", ["The same image, physical source or edition is excluded from training when it is in a test set. The same text in another format may be used in training; it is tagged. Results will be reported both including and excluding those tagged examples, with the distinction made clear."]),
@@ -33,7 +33,7 @@ T = {
             ]),
             ("הקבוצות שבשימוש היום", [
                 "עמוד מדדי הביצועים מדווח על PH1 (מסמכי משרד, בצילום ובסריקה), PS-v1 (צילום בתנאים קשים), P-mod-open v0.1 (פרסומים רשמיים), UC-W (דוחות אמיתיים), P-hist-open v0.1 (ספרים ישנים), PBY-H v1 ו־PBY-H מנוקד v0.1 (ספרות), ו־wide-modern v1 (מסמכים אמיתיים בסריקה מדומה).",
-                "כל אחת מהן קבוצה רשומה שהוחזקה בצד. מספר ההערכות על הקבוצה מוצג עם כל נתון של heocr.",
+                "כל אחת מהן קבוצה רשומה שהוחזקה בצד. מספר ההערכות על הקבוצה מוצג ליד הנתון של heocr בכל קבוצה.",
             ]),
             ("הפרדה בין מקורות", ["כל מקור משויך לאימון או למבחן, לעולם לא לשניהם. חומר ההערכה מוחזק בצד ואינו משמש לאימון, לכוונון או לבחירת מודל. תיעוד הקבוצה יתאר את המקורות, הרישיונות, יצירת טקסטי הייחוס, הדגימה והמגבלות בלי לחשוף חומר פרטי."]),
             ("מדיניות זיהום נתונים", ["אותה תמונה, אותו מקור פיזי או אותה מהדורה לא ייכללו באימון אם הם בקבוצת המבחן. מותר להשתמש באותו טקסט בפורמט אחר לאימון, והוא מתויג. התוצאות ידווחו גם עם הדוגמאות המתויגות וגם בלעדיהן, תוך הבהרת ההבדל."]),
