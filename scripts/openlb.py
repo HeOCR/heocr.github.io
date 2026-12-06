@@ -97,6 +97,45 @@ T = {
 }
 
 
+T["he"].update({
+  "metric": "<b>המדד:</b> שגיאות תווים כולל סדר הקריאה (נמוך עדיף). הטבלה ממוינת לפי הדירוג הממוצע; אפשר למיין לפי כל עמודה.",
+  "metric_line": "ב{s}: שגיאות תווים בשורה.",
+  "caveat": 'אלה מערכים פתוחים, ולכן אף שורה כאן אינה עדות לביצועים על עמודים שלא נראו. התוצאות על מערכים חתומים נמצאות ב<a href="benchmarks.html">עמוד מדדי הביצועים</a>.',
+  "trained_flag": "אומן", "trained_flag_title": "הוצהר שהמערכת אומנה על המערך הזה: מוצגת, לא מדורגת",
+  "ours": "שלנו", "run_by_us": "הורצה בידי HeOCR", "self_reported": "דיווח עצמי", "self_reported_long": "דיווח עצמי: טרם שוחזר",
+  "trained": {"yes": "כן (לא מדורגת במערך הזה)", "no": "לא", "unknown": "לא ידוע"},
+  "verified_word": "אומת", "legend_ok": "אומת: שחזרנו את התוצאה בעצמנו",
+  "n_verified_yes": "שוחזר בידי צוות HeOCR ב־{d}",
+  "prov_script": "סקריפט הניקוד {v} (sha256 {sha}…)", "prov_set": "{s}: גרסת המערך {r}",
+  "outputs_cc0": "קובצי הפלט מתפרסמים ב־CC0.", "history_link": "היסטוריה: שורות שירדו",
+  "history_h": "היסטוריה", "history_none": "עדיין לא ירדו שורות.",
+  "s1p": "המערכים הפתוחים: תמונות של עמודים ומזהה לכל תמונה. מותר להתאמן עליהם, ובהגשה מצהירים על כל מערך אם עשיתם זאת.",
+  "s2p": "מריצים את המערכת על כל תמונה ושומרים את הקריאה המלאה בסדר הקריאה שלה: קובץ JSONL אחד לכל מערך, שורה לכל מזהה תמונה, כל מזהה פעם אחת. קובץ נוסף, system.json, מתאר את המערכת.",
+  "s3p": "ב־Space מעלים את קובצי הפלט ואת system.json (עד 20 MB לקובץ, עד שלוש העלאות ביום לכל מגיש). הפרטים שיופיעו בטבלה:",
+  "s3fields": ["שם וגרסה", "פתוחה, חינמית־סגורה או בתשלום", "מקומית או בענן", "הגדרות ופקודה או קונטיינר", "הצהרה על כל מערך: אומנה, לא אומנה או לא ידוע", "שם המגיש או הארגון", "אישור שהפלט ב־CC0"],
+  "after_list": ["ה־Space בודק את הפורמט ומנקד בסקריפט הציבורי; תוצאה לא תקינה נדחית עם הסיבה.", "אחרי בדיקה קצרה השורה נכנסת לטבלה כ״דיווח עצמי״, עם התאריך ושם המגיש.", "אנחנו מנסים לשחזר אותה תוך 14 ימים. אם שחזרנו, היא מקבלת ✓ אומת; אם סירבנו או נכשלנו, היא מסומנת ״לא אומת״."],
+  "rules_list": ["שורה אחת לכל גרסה של מערכת בכל מערך. הגשה חוזרת לפני האימות מחליפה את השורה; גרסה חדשה היא שורה חדשה.", "ההצהרה על אימון חובה לכל מערך: ״אומנה״ מוצגת ולא מדורגת, ללא סימן כחול; ״לא ידוע״ מוצגת כך.", "שורה יורדת אם השחזור נכשל, אם ההצהרה הוכחה כוזבת, אם הפלט אינו של המערכת שהוצהרה, לבקשת המגיש, בתלונת זכויות או כשהקובץ הפר את הכללים. הסיבה והתאריך מופיעים בהיסטוריה.", "קובצי הפלט מתפרסמים ב־CC0."],
+})
+T["en"].update({
+  "metric": "<b>The measure:</b> character errors including reading order (lower is better). Sorted by average rank; any column can be sorted.",
+  "metric_line": "On {s}: line character errors.",
+  "caveat": 'These are open sets, so no row here is evidence of performance on unseen pages. Results on sealed sets are on the <a href="benchmarks.html">benchmarks page</a>.',
+  "trained_flag": "trained", "trained_flag_title": "Declared trained on this set: shown, not ranked",
+  "ours": "ours", "run_by_us": "run by HeOCR", "self_reported": "self-reported", "self_reported_long": "Self-reported: not reproduced yet",
+  "trained": {"yes": "Yes (not ranked on this set)", "no": "No", "unknown": "Not known"},
+  "verified_word": "verified", "legend_ok": "Verified: we reproduced the result ourselves",
+  "n_verified_yes": "Reproduced by the HeOCR team on {d}",
+  "prov_script": "Scoring script {v} (sha256 {sha}…)", "prov_set": "{s}: set release {r}",
+  "outputs_cc0": "Output files are published under CC0.", "history_link": "History: rows that came down",
+  "history_h": "History", "history_none": "No row has come down yet.",
+  "s1p": "The open sets: page images with an id for each image. You may train on them; the submission asks you to declare, for each set, whether you did.",
+  "s2p": "Run your system on every image and save its whole reading, in its own reading order: one JSONL file per set, one line per image id, every id once. A second file, system.json, describes the system.",
+  "s3p": "In the Space, upload the output files and system.json (up to 20 MB per file, at most three uploads a day per submitter). The details that appear in the table:",
+  "s3fields": ["Name and version", "Open, free-closed or paid", "Local or cloud", "Settings and command or container", "A declaration per set: trained, not trained or not known", "Submitter or organisation", "Confirmation that the output is CC0"],
+  "after_list": ["The Space checks the format and scores with the public script; a malformed file is refused with the reason.", "After a short check the row enters the table as “self-reported”, with the date and who submitted it.", "We try to reproduce it within 14 days. If we do, it gets ✓ verified; if we decline or fail, it is marked “not verified”."],
+  "rules_list": ["One row per system version per set. A resubmission before verification replaces the row; a new version is a new row.", "The training declaration is mandatory for every set: “trained” is shown and not ranked, with no blue mark; “not known” is shown as such.", "A row comes down if its reproduction fails, if its declaration is shown false, if the output is not from the declared system, at the submitter's request, on a rights complaint, or if the file broke the rules. The reason and date are in the history.", "Output files are published under CC0."],
+})
+
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 

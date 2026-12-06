@@ -24,6 +24,10 @@ OUTPUT_SUBMIT = {"he": "open-leaderboard-submit.html", "en": "en/open-leaderboar
 D = SETS = RANKED = SYS = BEST = None
 
 
+def trained_on(x: dict, k: str) -> bool:
+    return (x.get("trained") or {}).get(k) == "yes"
+
+
 def prepare(data: dict) -> None:
     """Average rank: rank within each set (ties share the mean place), then the mean over the sets a system has; needs two sets."""
     global D, SETS, RANKED, SYS, BEST
@@ -31,11 +35,11 @@ def prepare(data: dict) -> None:
     RANKED = [s for s in SETS if not s.get("soon")]
     SYS = data["systems"]
     for s in RANKED:
-        vals = sorted((x["scores"].get(s["k"]), x["id"]) for x in SYS if x["scores"].get(s["k"]) is not None)
+        vals = sorted((x["scores"].get(s["k"]), x["id"]) for x in SYS if x["scores"].get(s["k"]) is not None and not trained_on(x, s["k"]))
         for x in SYS:
             v = x["scores"].get(s["k"])
-            if v is None:
-                continue
+            if v is None or trained_on(x, s["k"]):
+                continue                      # a row declared trained on the set is shown, marked, not ranked
             less = sum(1 for w, _ in vals if w < v)
             same = sum(1 for w, _ in vals if w == v)
             x.setdefault("ranks", {})[s["k"]] = less + (same + 1) / 2
@@ -43,7 +47,7 @@ def prepare(data: dict) -> None:
         r = list(x.get("ranks", {}).values())
         x["avg"] = round(sum(r) / len(r), 2) if len(r) >= 2 else None
     SYS.sort(key=lambda x: (x["avg"] is None, x["avg"] if x["avg"] is not None else 0))
-    BEST = {s["k"]: min((x["scores"][s["k"]] for x in SYS if x["scores"].get(s["k"]) is not None), default=None) for s in RANKED}
+    BEST = {s["k"]: min((x["scores"][s["k"]] for x in SYS if x["scores"].get(s["k"]) is not None and not trained_on(x, s["k"])), default=None) for s in RANKED}
 
 
 SORT_AR = '<svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5"/></svg>'
@@ -78,8 +82,10 @@ def table(l):
         if x["avg"] is None or x["avg"] != last: pos = i + 1
         last = x["avg"]
         tags = f'<span class="reader-access{" reader-access-open" if x["type"] == "open" else ""}{" reader-access-free-closed" if x["type"] == "free-closed" else ""}">{t["type"][x["type"]]}</span><span class="lb-run">{t["run"][x["run"]]}</span>'
-        if x.get("ours"): tags += '<span class="lb-ours">HeOCR</span>'
+        if x.get("ours"): tags += f'<span class="lb-ours">{t["ours"]}</span>'
+        if x.get("run_by") == "heocr": tags += f'<span class="lb-run">{t["run_by_us"]}</span>'
         if x["verified"]: tags += f'<span class="lb-ok" title="{t["legend_ok"]}">{CHECK}{t["verified_word"]}</span>'
+        else: tags += f'<span class="lb-self">{t["self_reported"]}</span>'
         nid = f"n-{l}-{x['id']}"
         name = f'{esc(x["name"])} {x["version"]}'
         cells = [f'<td class="lb-pos{" top" if x["avg"] is not None and pos <= 3 else ""}" role="cell"><span>{pos if x["avg"] is not None else "–"}</span></td>',
@@ -94,15 +100,17 @@ def table(l):
             if v is None:
                 cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="" data-label="{esc(lab)}"><span class="lb-none" title="{t["legend_none"]}">—</span><span class="benchmark-sr-only">{t["legend_none"]}</span></td>')
             else:
-                best = v == BEST[s["k"]]
+                flagged = trained_on(x, s["k"])
+                best = v == BEST[s["k"]] and not flagged
                 cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="{v}" data-label="{esc(lab)}"><span class="lb-v{" benchmark-best" if best else ""}"><bdi dir="ltr">{pct(v)}</bdi>'
-                             + (f'<span class="benchmark-sr-only"> ({t["best"]})</span>' if best else "") + '</span></td>')
+                             + (f'<span class="benchmark-sr-only"> ({t["best"]})</span>' if best else "")
+                             + (f'<span class="lb-flag" title="{t["trained_flag_title"]}">{t["trained_flag"]}</span>' if flagged else "") + '</span></td>')
         sz = fsize(x["params"])
         cells.append(f'<td class="num lb-meta" role="cell" data-k="size" data-v="{x["params"] or ""}" data-label="{t["size"]}">' + (f'<bdi dir="ltr">{sz}</bdi>' if sz else f'<span title="{t["nosize"]}">—</span>') + '</td>')
         cells.append(f'<td class="num lb-meta" role="cell" data-k="date" data-v="{x["date"].replace("-", "")}" data-label="{t["date"]}"><bdi dir="ltr">{fdate(x["date"])}</bdi></td>')
-        trained = t["trained"].get(x["trained_on_sets"]) or t["trained_yes"].format(s=x["trained_on_sets"])
+        trained = "<br>".join(f'{esc(s[l])}: {t["trained"][(x.get("trained") or {}).get(s["k"], "unknown")]}' for s in RANKED if x["scores"].get(s["k"]) is not None)
         note = (f'<dl class="lb-note"><dt>{t["n_settings"]}</dt><dd dir="auto">{esc(x["settings"])}</dd><dt>{t["n_by"]}</dt><dd dir="auto">{esc(x["by"])}</dd>'
-                f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{t["n_verified_yes"].format(d=fdate(x["verified"])) if x["verified"] else t["notverified_word"]}</dd>'
+                f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{t["n_verified_yes"].format(d=fdate(x["verified"])) if x["verified"] else t["self_reported_long"]}</dd>'
                 f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd><dt>{t["n_files"]}</dt><dd><a href="{esc(x.get("files_url") or D["links"]["space"])}" dir="ltr">{t["files"]}</a></dd></dl>')
         ncols = 3 + len(SETS) + 2
         rows.append(f'<tbody class="lb-entry" role="rowgroup" data-type="{x["type"]}" data-run="{x["run"]}"><tr class="lb-row" role="row">{"".join(cells)}</tr>'
@@ -116,15 +124,37 @@ def table(l):
                 f'<span class="lb-count" data-tpl="{t["count"]}">{t["count"].format(n=len(SYS), t=len(SYS))}</span><span class="lb-live benchmark-sr-only" aria-live="polite"></span></div>')
     legend = (f'<p class="lb-legend"><span><span class="benchmark-best">2.9%</span>{t["legend_best"]}</span><span class="lb-ok">{CHECK}{t["verified_word"]}</span><span>{t["legend_ok"]}</span>'
               f'<span><span class="lb-none">—</span>{t["legend_none"]}</span><span>{t["legend_avg"]}</span></p>')
-    return (controls + f'<p class="lb-metric">{t["metric"]}</p>'
+    line_sets = [s for s in RANKED if s.get("measure") == "line"]
+    metric = t["metric"] + "".join(" " + t["metric_line"].format(s=esc(s[l])) for s in line_sets)
+    return (controls + f'<p class="lb-metric">{metric}</p>'
             + f'<div class="lb-tablewrap" role="region" aria-labelledby="lb-cap" tabindex="0"><table class="lb-table" role="table"><caption id="lb-cap" class="benchmark-sr-only">{t["caption"]}</caption>'
-            + f'<thead role="rowgroup"><tr role="row">{"".join(head)}</tr></thead>{"".join(rows)}</table></div>' + legend)
+            + f'<thead role="rowgroup"><tr role="row">{"".join(head)}</tr></thead>{"".join(rows)}</table></div>' + legend + provenance(l))
+
+
+def provenance(l):
+    """The script version, each set's release, the attributions, and the history (eval's rules, section 4 and 5)."""
+    t = T[l]
+    sc = D["script"]
+    bits = [t["prov_script"].format(v=esc(sc["version"]), sha=esc(sc["sha256"][:12]))]
+    bits += [t["prov_set"].format(s=esc(s[l]), r=esc(s["release"])) for s in RANKED]
+    out = f'<p class="lb-prov">{" · ".join(bits)}</p>'
+    for s in RANKED:
+        if s.get("attribution"):
+            out += f'<p class="lb-prov">{esc(s["attribution"])}</p>'
+    out += f'<p class="lb-prov">{t["outputs_cc0"]} <a href="#history">{t["history_link"]}</a></p>'
+    hist = D.get("history") or []
+    rows = "".join(f'<li><span dir="auto">{esc(h["name"])}</span> · <bdi dir="ltr">{fdate(h["date"])}</bdi> · {esc(h["reason"])}</li>' for h in hist)
+    out += f'<section id="history" class="lb-history"><h2>{t["history_h"]}</h2>' + (f"<ul>{rows}</ul>" if rows else f'<p>{t["history_none"]}</p>') + '</section>'
+    return out
 
 
 def main_board(l, root):
     t = T[l]
-    lead = SYS[0]
+    ranked = [x for x in SYS if x["avg"] is not None]
+    lead = ranked[0] if ranked else None
     nver = sum(1 for x in SYS if x["verified"])
+    leader = (f'<div class="lb-leader"><span class="k">{t["leader_k"]}</span><span class="who"><span class="num1">1</span><span dir="ltr">{esc(lead["name"])} <span class="v">{lead["version"]}</span></span></span>'
+              f'<span class="sub">{t["leader_sub"].format(a="<b>%.1f</b>" % lead["avg"], v=(t["verified_word"] if lead["verified"] else t["self_reported"]))}</span></div>') if lead else ""
     return f'''<main id="main" class="lb" data-best-label="{t["best"]}">
 <div class="lb-band"><div class="wrap page-head">
 <p class="lb-kicker">{t["kicker"]}</p>
@@ -133,9 +163,7 @@ def main_board(l, root):
 <p class="lede">{t["lede"]}</p>
 <div class="lb-actions"><a class="btn primary" href="open-leaderboard-submit.html">{t["submit"]}</a><a class="btn" href="open-leaderboard-submit.html#step-1">{t["getsets"]}</a><a class="lb-textlink" href="open-leaderboard-submit.html#step-2">{t["format"]}</a></div>
 </div>
-<div><div class="lb-leader"><span class="k">{t["leader_k"]}</span><span class="who"><span class="num1">1</span><span dir="ltr">{esc(lead["name"])} <span class="v">{lead["version"]}</span></span></span>
-<span class="sub">{t["leader_sub"].format(a=f'<b>{lead["avg"]:.1f}</b>', v=(t["verified_word"] if lead["verified"] else t["notverified_word"]))}</span></div>
-<p class="lb-stats"><span>{t["stats"].format(n=len(SYS), v=nver, d=fdate(D["updated"]))}</span></p></div>
+<div>{leader}<p class="lb-stats"><span>{t["stats"].format(n=len(SYS), v=nver, d=fdate(D["updated"]))}</span></p></div>
 </div>
 <p class="lb-caveat">{INFO}<span>{t["caveat"]}</span></p>
 </div></div>
