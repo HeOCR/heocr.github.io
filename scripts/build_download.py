@@ -73,14 +73,15 @@ T = {
         "models": "OCR models",
         "about": "HeOCR models are available now for modern printed documents (modern v1.0), historical unpointed print (P-hist v1.1), unpointed literary print (literature v1.0) and pointed literary print (pointed v1.0). Apache 2.0.",
         "compass": "Which model for your document?",
+        "compass_note": "Each figure is for the model file alone, an earlier Tesseract model run through heocr 0.3.0a2. The current release, heocr 0.4.4, reads with more parts: its figures, and every other reader’s, are on the <a href=\"benchmarks.html\">benchmarks page</a>.",
         "use_modern": "Modern printed document, unpointed",
-        "why_modern": "Evaluated on the P-mod-open v0 held-out set.",
+        "why_modern": "The model alone, measured on the P-mod-open v0 held-out set: 14.77% character errors, not shown better than Rivok Tesseract Full (14.80%).",
         "use_phist": "Old book, newspaper or law, unpointed",
-        "why_phist": "Lowest error of every reader we measured on the P-hist-open v0.1 held-out set (C2), Google’s included.",
+        "why_phist": "The model alone, measured on the P-hist-open v0.1 held-out set (C2): 14.07% character errors.",
         "use_literature": "Literary print, unpointed",
-        "why_literature": "Lowest error on the PBY-H v1 held-out set (corrected run); not shown better than Rivok Tesseract Lite.",
+        "why_literature": "The model alone, measured on the PBY-H v1 held-out set (corrected run): 3.85% character errors; not shown better than Rivok Tesseract Lite.",
         "use_pointed": "Pointed (niqqud) print",
-        "why_pointed": "Lowest error among the open readers we measured, statistically level with Rivok Tesseract Full, on a small set (8 works). Google’s readers are more accurate.",
+        "why_pointed": "The model alone, measured on the PBY-H pointed held-out set: 17.38% character errors. The set is small: two book editions, 21 of its 24 pages from one (Katzenelson, 1910). Google’s readers are more accurate.",
         "variants": "MEASURED or FULL?",
         "variants_text": "MEASURED is the version our published held-out numbers belong to. FULL was also trained on our public test-set pages, so it has no independent score. It may be slightly stronger on similar material; this is not measured.",
         "package_text": "The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.",
@@ -127,14 +128,15 @@ T = {
         "models": "מודלים לזיהוי תווים",
         "about": "מודלים של HeOCR זמינים להורדה למסמכים מודרניים בדפוס (modern v1.0), לדפוס היסטורי לא מנוקד (P-hist v1.1), לספרות בדפוס לא מנוקד (literature v1.0) ולספרות בדפוס מנוקד (pointed v1.0), ברישיון Apache 2.0.",
         "compass": "איזה מודל מתאים למסמך שלכם?",
+        "compass_note": "כל נתון מתייחס לקובץ המודל לבדו, מודל Tesseract קודם שהורץ דרך heocr 0.3.0a2. הגרסה הנוכחית, heocr 0.4.4, קוראת עם עוד חלקים: הנתונים שלה ושל כל מנוע אחר נמצאים ב<a href=\"benchmarks.html\">עמוד מדדי הביצועים</a>.",
         "use_modern": "מסמך מודפס מודרני, ללא ניקוד",
-        "why_modern": "נבדק על מערך המבחן P-mod-open v0.",
+        "why_modern": "המודל לבדו, נבדק על מערך המבחן P-mod-open v0: 14.77% שגיאות תווים; לא הוכח שהוא טוב יותר מ־Rivok Tesseract Full (14.80%).",
         "use_phist": "ספר, עיתון או חוק ישן, ללא ניקוד",
-        "why_phist": "שיעור השגיאות הנמוך ביותר מבין כל המנועים שבדקנו על מערך המבחן P-hist-open v0.1 (C2), כולל אלה של Google.",
+        "why_phist": "המודל לבדו, נבדק על מערך המבחן P-hist-open v0.1 (C2): 14.07% שגיאות תווים.",
         "use_literature": "ספרות בדפוס, ללא ניקוד",
-        "why_literature": "שיעור השגיאות הנמוך ביותר על מערך המבחן PBY-H v1 (ההרצה המתוקנת); לא הוכח שהוא טוב יותר מ־Rivok Tesseract Lite.",
+        "why_literature": "המודל לבדו, נבדק על מערך המבחן PBY-H v1 (ההרצה המתוקנת): 3.85% שגיאות תווים; לא הוכח שהוא טוב יותר מ־Rivok Tesseract Lite.",
         "use_pointed": "דפוס מנוקד",
-        "why_pointed": "שיעור השגיאות הנמוך ביותר מבין המנועים הפתוחים שבדקנו, שקול סטטיסטית ל־Rivok Tesseract Full, במערך קטן (8 יצירות). המנועים של Google מדויקים יותר.",
+        "why_pointed": "המודל לבדו, נבדק על מערך המבחן PBY-H המנוקד: 17.38% שגיאות תווים. המערך קטן: שתי מהדורות של ספרים, ו־21 מתוך 24 העמודים שלו מאחת מהן (קצנלסון, 1910). המנועים של Google מדויקים יותר.",
         "variants": "MEASURED או FULL?",
         "variants_text": "MEASURED היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. FULL אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי. ייתכן שהיא מעט חזקה יותר על חומר דומה, אבל זה לא נמדד.",
         "package_text": "חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.",
@@ -231,7 +233,7 @@ def page(lang: str) -> str:
         + desktop_status
         + proofreader
         + f'<p><a href="code-signing.html">{text["code_signing"]}</a> · <a href="privacy.html">{text["privacy"]}</a></p>\n</section>\n'
-        + f'<section id="choose">\n<h2>{text["compass"]}</h2>\n<ul class="compass">\n{compass}</ul>\n{cta.download_lead(lang)}</section>\n'
+        + f'<section id="choose">\n<h2>{text["compass"]}</h2>\n<ul class="compass">\n{compass}</ul>\n<p class="note">{text["compass_note"]}</p>\n{cta.download_lead(lang)}</section>\n'
         + f'<section id="quick-start">\n<h2>{text["quick_start"]}</h2>\n<p>{text["package_text"]}</p>\n'
           f'<p>{text["package_install"]}</p>\n<pre class="quick-start"><code>{escape(PACKAGE_INSTALL)}</code></pre>\n'
           f'<p>{text["package_models"]}</p>\n'
