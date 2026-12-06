@@ -102,15 +102,27 @@
 
   <section id="models">
     <h2>Models and pipeline</h2>
-    <p class="sub">Four HeOCR OCR models for Tesseract 5, one for each kind of printed document.</p>
-    <p><a href="download.html#models">Get the OCR weights</a></p>
-    <div class="meta"><span>Apache-2.0</span></div>
-    <ul>
-      <li><strong>Modern printed document, unpointed:</strong> <a href="download.html#modern-v10"><bdi dir="ltr">HeOCR modern MEASURED v1.0</bdi></a> · <a href="https://huggingface.co/HeOCR/heocr-modern-measured/tree/v1.0">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24615080">Zenodo</a></li>
-      <li><strong>Old book, newspaper or law, unpointed:</strong> <a href="download.html#phist-v11"><bdi dir="ltr">HeOCR P-hist MEASURED v1.1</bdi></a> · <a href="https://huggingface.co/HeOCR/heocr-p-hist-measured/tree/v1.1">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24581274">Zenodo</a></li>
-      <li><strong>Literary print, unpointed:</strong> <a href="download.html#literature-v10"><bdi dir="ltr">HeOCR literature MEASURED v1.0</bdi></a> · <a href="https://huggingface.co/HeOCR/heocr-literature-measured/tree/v1.0">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24620176">Zenodo</a></li>
-      <li><strong>Pointed (niqqud) print:</strong> <a href="download.html#pointed-v10"><bdi dir="ltr">HeOCR pointed MEASURED v1.0</bdi></a> · <a href="https://huggingface.co/HeOCR/heocr-pointed-measured/tree/v1.0">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24620184">Zenodo</a></li>
-    </ul>
+    <p class="sub">heocr picks a route for each page: a file with a text layer (digital PDF, Word) is read directly; a scan or photo goes through four steps:</p>
+    <ol>
+      <li>Straightening: the page&#x27;s direction, tilt, and flattening a folded sheet in a photo.</li>
+      <li>Lines and tables: finding the lines, columns and cells.</li>
+      <li>Reading: our own neural model reads each line, and Tesseract with HeOCR models checks it.</li>
+      <li>Reading order: columns, tables, footnotes and headings in the right order.</li>
+    </ol>
+    <div class="tablewrap models-table"><table>
+      <thead><tr><th scope="col">What</th><th scope="col">Model</th><th scope="col">In the package?</th><th scope="col">Licence</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Reading modern documents</th><td><a href="https://huggingface.co/HeOCR/heocr-lines-modern/tree/9d25e1cbe2dcfea9a436e52e2617c31d744fcf8d"><bdi dir="ltr">heocr-lines-modern</bdi></a></td><td>In the package</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+        <tr><th scope="row">Old print, Rashi, literature and pointed</th><td><a href="https://huggingface.co/HeOCR/heocr-lines-print/tree/bc8d98f74892b8d7b8365a956a54cebb1ac99b0c"><bdi dir="ltr">heocr-lines-print</bdi></a></td><td>One-time download</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+        <tr><th scope="row">Tesseract for modern documents</th><td><a href="https://huggingface.co/HeOCR/heocr-modern-measured/tree/4641f621ca4a212c5acf1d007f72b716bc2ca10f"><bdi dir="ltr">heocr modern MEASURED</bdi></a></td><td>In the package</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+        <tr><th scope="row">Tesseract for old print, literature and pointed</th><td><bdi dir="ltr"><a href="https://huggingface.co/HeOCR/heocr-p-hist-measured/tree/43999beffe4e4cd88ee80317f237194ce782123b"><bdi dir="ltr">P-hist</bdi></a>, <a href="https://huggingface.co/HeOCR/heocr-literature-measured/tree/93cf3723b25ba9ca91a67d90d25add7dcc3b3954"><bdi dir="ltr">literature</bdi></a>, <a href="https://huggingface.co/HeOCR/heocr-pointed-measured/tree/b95796498e6049fdda45af1faf6afba455524019"><bdi dir="ltr">pointed</bdi></a> <bdi dir="ltr">MEASURED</bdi></bdi></td><td>One-time download</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+        <tr><th scope="row">Flattening a curled sheet</th><td><a href="https://huggingface.co/HeOCR/heocr-uvdoc-int8/tree/38c989780fa2738c9797c0b43f47287e4bd7638d"><bdi dir="ltr">heocr-uvdoc-int8</bdi></a> (based on UVDoc)</td><td>In the package</td><td><bdi dir="ltr">MIT</bdi></td></tr>
+        <tr><th scope="row">Finding lines in photos</th><td><a href="https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/tree/e6f4fa85f00e168c862bc462aebca69eef9b3d3d"><bdi dir="ltr">PP-OCRv5 mobile</bdi></a> <bdi dir="ltr">(PaddlePaddle)</bdi></td><td>In the package</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+        <tr><th scope="row">Reading order (experimental, off by default)</th><td><a href="https://github.com/HeOCR/heocr/blob/v0.4.4/src/heocr/models_data/order.onnx"><bdi dir="ltr">order</bdi></a></td><td>In the package</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+        <tr><th scope="row">Reading for the proofreading app</th><td><a href="https://huggingface.co/HeOCR/heocr-lines-n2/tree/5b66854542f8f5561bd4212e465cffc0139741e5"><bdi dir="ltr">heocr-lines-n2</bdi></a></td><td>In the app</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+      </tbody>
+    </table></div>
+    <p class="sub">Everything runs locally. The names will soon be updated to one pattern: heocr-&lt;role&gt;-&lt;domain&gt; with a version number.</p>
   </section>
 
   <section id="datasets">
