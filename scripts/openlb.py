@@ -1,0 +1,115 @@
+"""The open leaderboard's texts and its small links on other pages (Shay's design, 2026-12-06; texts.md in the design package).
+
+Nothing here is a result: the board is rendered by build_open_leaderboard.py from a data file of real, eval-signed results.
+The small links are written into the other pages only while shell.OPEN_LB_LIVE is True.
+"""
+from __future__ import annotations
+
+from html import escape as esc
+
+T = {
+ "he": {
+  "title": "טבלת הדירוג הפתוחה", "tag": "h1 · open", "kicker": "זירה פתוחה · כל אחד יכול להגיש",
+  "lede": "מי הכי טוב בזיהוי טקסט עברי עכשיו? חוקרים, חברות ופרויקטים אחרים מגישים כאן תוצאות, וכולם נבחנים על אותם מערכים פתוחים ובאותו מדד.",
+  "submit": "הגשת תוצאה", "getsets": "הורדת המערכים", "format": "הפורמט וסקריפט הניקוד",
+  "leader_k": "בראש הטבלה עכשיו", "avg": "דירוג ממוצע", "leader_sub": "דירוג ממוצע {a} · {v}",
+  "verified_word": "אומת", "notverified_word": "לא אומת עדיין",
+  "stats": "{n} מערכות · {v} אומתו · עודכן {d}",
+  "caveat": 'אלה מערכים פתוחים: כל אחד יכול להתאמן עליהם, ולכן זה לא מבחן על נתונים שלא נראו. התוצאות על מערכים חתומים, שרק אנחנו מודדים, נמצאות ב<a href="benchmarks.html">עמוד מדדי הביצועים</a>.',
+  "example": "נתוני דוגמה: כל השמות והמספרים בעמוד הזה הומצאו לצורך העיצוב.",
+  "filters": "סינון", "f_open": "פתוחות בלבד", "f_local": "רצות מקומית", "f_nopaid": "בלי מערכות בתשלום",
+  "count": "מוצגות {n} מתוך {t} מערכות", "sortby": "מיון לפי",
+  "metric": "<b>המדד בכל המערכים:</b> שיעור שגיאות התווים, כולל סדר הקריאה. נמוך עדיף. הטבלה ממוינת לפי הדירוג הממוצע; אפשר למיין לפי כל עמודה.",
+  "caption": "תוצאות טבלת הדירוג הפתוחה: שיעור שגיאות התווים בכל מערך, ודירוג ממוצע",
+  "pos": "מקום", "system": "מערכת", "size": "גודל", "date": "הוגש",
+  "type": {"open": "פתוח", "free-closed": "חינמי, סגור", "paid": "בתשלום"}, "run": {"local": "מקומי", "cloud": "בענן"},
+  "notes_for": "הערות על {name}", "n_settings": "הגדרות", "n_by": "הגיש", "n_date": "הוגש", "n_verified": "אומת",
+  "n_verified_yes": "שוחזר בידי צוות HeOCR ב־{d}", "n_trained": "אימון על המערכים",
+  "trained": {"no": "לא, לפי ההצהרה", "unknown": "לא צוין"}, "trained_yes": "כן: {s}", "n_files": "קובצי הפלט",
+  "files": "ב־Hugging Face", "nosize": "לא פורסם", "best": "הנמוך בעמודה",
+  "unranked": "צריך תוצאות בשני מערכים לפחות",
+  "legend_best": "הנמוך בעמודה, מבין המוצגות", "legend_ok": "שחזרנו את התוצאה בעצמנו", "legend_none": "לא הוגשה תוצאה", "legend_avg": "דירוג ממוצע: המקום הממוצע בין המערכים שהמערכת הגישה, משניים ומעלה",
+  "bottom": "רוצים לראות את המערכת שלכם כאן?", "bottom_sub": "שלושה צעדים: מורידים את המערכים, מריצים, ומעלים ב־Space.",
+  "page_title": "טבלת הדירוג הפתוחה",
+  "desc": "טבלת דירוג פתוחה למערכות זיהוי טקסט בעברית: כל אחד יכול להגיש, על מערכים פתוחים.",
+  # submit page
+  "s_title": "הגשת תוצאה", "s_tag": "h1 · submit",
+  "s_lede": "כל אחד יכול להגיש מערכת: חוקרים, חברות ופרויקטים אחרים. מורידים את המערכים, מריצים, ומעלים. ה־Space מנקד את הקבצים, והתוצאה נכנסת לטבלה.",
+  "s_back": "לטבלת הדירוג", "step": "צעד",
+  "s1": "הורדת המערכים", "s1p": "ארבעה מערכים פתוחים: תמונות של עמודים ומזהה לכל עמוד. מותר להתאמן עליהם, ובטופס מציינים אם עשיתם זאת.",
+  "s1go": "כל המערכים ב־Hugging Face",
+  "s2": "הרצה ושמירה בפורמט", "s2p": "מריצים את המערכת על כל עמוד ושומרים את הטקסט בסדר הקריאה: קובץ JSONL אחד לכל מערך, שורה לכל עמוד.",
+  "s2check": "אפשר לבדוק את הציון אצלכם לפני שמגישים:", "s2fmt": "מפרט הפורמט", "s2score": "סקריפט הניקוד",
+  "s3": "העלאה ב־Space", "s3p": "ב־Space ב־Hugging Face מעלים את קובצי הפלט וממלאים כמה פרטים, שיופיעו בטבלה:",
+  "s3fields": ["שם וגרסה", "פתוחה או בתשלום", "מקומית או בענן", "גודל", "הגדרות", "האם אימנתם על המערכים", "שם המגיש"],
+  "s3go": "פתיחת ה־Space",
+  "after": "מה קורה אחר כך", "after_list": ["ה־Space מנקד את הקבצים ומראה לכם את הציון בכל מערך.", "אחרי בדיקה קצרה התוצאה נכנסת לטבלה, עם התאריך ושם המגיש.", "כשאנחנו משחזרים את התוצאה בעצמנו, היא מקבלת את הסימן ✓ אומת."],
+  "rules": "כללים", "rules_list": ["כל גרסה של מערכת היא שורה משלה. גרסה חדשה לא מוחקת את הקודמת.", "מצהירים אם המערכת אומנה על המערכים האלה. ההצהרה מופיעה בהערות של השורה.", "תוצאה שלא נצליח לשחזר, או שלא הוגשה לפי הכללים, עשויה לרדת מהטבלה.", "התוצאות מתפרסמות ב־CC0, גם כמאגר נתונים."],
+  "held": 'התוצאות על מערכים חתומים, שלא ניתן להתאמן עליהם, נמצאות ב<a href="benchmarks.html">עמוד מדדי הביצועים</a>. את אלה רק אנחנו מודדים.',
+  "s_page_title": "הגשת תוצאה לטבלת הדירוג הפתוחה",
+  # cross-links
+  "x_bench_lead": "רוצים להשוות מערכת משלכם?", "x_bench": "טבלת הדירוג הפתוחה",
+  "x_help_lead": "יש לכם מערכת OCR?", "x_help": "הגישו תוצאה לטבלת הדירוג הפתוחה",
+  "x_chip": "בשימוש בטבלת הדירוג הפתוחה", "x_footer": "טבלת הדירוג הפתוחה",
+ },
+ "en": {
+  "title": "Open leaderboard", "tag": "h1 · open", "kicker": "An open arena · anyone can submit",
+  "lede": "Who’s best at Hebrew OCR right now? Researchers, companies and other projects submit results here, and every system is tested on the same open sets with the same measure.",
+  "submit": "Submit a result", "getsets": "Download the sets", "format": "Format and scoring script",
+  "leader_k": "On top right now", "avg": "Average rank", "leader_sub": "Average rank {a} · {v}",
+  "verified_word": "Verified", "notverified_word": "Not verified yet",
+  "stats": "{n} systems · {v} verified · updated {d}",
+  "caveat": 'These are open sets: anyone can train on them, so this is not a held-out test. Results on sealed sets, which only we measure, are on the <a href="benchmarks.html">benchmarks page</a>.',
+  "example": "Example data: every name and number on this page is invented for the design.",
+  "filters": "Show", "f_open": "Open only", "f_local": "Runs locally", "f_nopaid": "No paid systems",
+  "count": "Showing {n} of {t} systems", "sortby": "Sort by",
+  "metric": "<b>The measure on every set:</b> character error rate, reading order included. Lower is better. Sorted by average rank; any column can be sorted.",
+  "caption": "Open leaderboard results: character error rate on each set, and average rank",
+  "pos": "Place", "system": "System", "size": "Size", "date": "Submitted",
+  "type": {"open": "Open", "free-closed": "Free, closed", "paid": "Paid"}, "run": {"local": "Local", "cloud": "Cloud"},
+  "notes_for": "Notes on {name}", "n_settings": "Settings", "n_by": "Submitted by", "n_date": "Submitted", "n_verified": "Verified",
+  "n_verified_yes": "Reproduced by the HeOCR team on {d}", "n_trained": "Trained on these sets",
+  "trained": {"no": "No, as declared", "unknown": "Not stated"}, "trained_yes": "Yes: {s}", "n_files": "Output files",
+  "files": "On Hugging Face", "nosize": "Not published", "best": "lowest in the column",
+  "unranked": "Needs results on at least two sets",
+  "legend_best": "Lowest in the column, among those shown", "legend_ok": "We reproduced the result ourselves", "legend_none": "No result submitted", "legend_avg": "Average rank: the mean place across the sets a system submitted, two or more",
+  "bottom": "Want to see your system here?", "bottom_sub": "Three steps: download the sets, run, and upload in the Space.",
+  "page_title": "Open leaderboard",
+  "desc": "An open leaderboard for Hebrew OCR systems: anyone can submit, on open sets.",
+  "s_title": "Submit a result", "s_tag": "h1 · submit",
+  "s_lede": "Anyone can submit a system: researchers, companies and other projects. Download the sets, run your system, upload. The Space scores the files and the result goes into the table.",
+  "s_back": "Back to the leaderboard", "step": "Step",
+  "s1": "Download the sets", "s1p": "Four open sets: page images with an id for each page. You may train on them; the form asks whether you did.",
+  "s1go": "All sets on Hugging Face",
+  "s2": "Run and save in the format", "s2p": "Run your system on every page and save the text in reading order: one JSONL file per set, one line per page.",
+  "s2check": "You can check your score before submitting:", "s2fmt": "Format specification", "s2score": "Scoring script",
+  "s3": "Upload in the Space", "s3p": "In the Hugging Face Space, upload the output files and fill in a few details, which appear in the table:",
+  "s3fields": ["Name and version", "Open or paid", "Local or cloud", "Size", "Settings", "Trained on these sets?", "Submitted by"],
+  "s3go": "Open the Space",
+  "after": "What happens next", "after_list": ["The Space scores the files and shows you the score on each set.", "After a short check the result goes into the table, with the date and who submitted it.", "When we reproduce the result ourselves, it gets the ✓ Verified mark."],
+  "rules": "Rules", "rules_list": ["Each version of a system is its own row. A new version doesn’t replace the old one.", "Declare whether the system was trained on these sets. The declaration shows in the row’s notes.", "A result we can’t reproduce, or one not submitted by the rules, may be taken down.", "Results are published under CC0, also as a dataset."],
+  "held": 'Results on sealed sets, which can’t be trained on, are on the <a href="benchmarks.html">benchmarks page</a>. Only we measure those.',
+  "s_page_title": "Submit a result to the open leaderboard",
+  "x_bench_lead": "Want to compare your own system?", "x_bench": "The open leaderboard",
+  "x_help_lead": "Have an OCR system?", "x_help": "Submit a result to the open leaderboard",
+  "x_chip": "Used in the open leaderboard", "x_footer": "Open leaderboard",
+ },
+}
+
+
+ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+
+
+def xlink(l, lead, label, href):
+    ar = ARROW.replace(' class="arrow"', "")
+    return f'<p class="lb-xlink"><span>{T[l][lead]}</span><a href="{href}">{T[l][label]}{ar}</a></p>'
+
+
+
+
+# the dataset cards of the open sets the board uses (eval decides which; add a card id here when a set gets one)
+OPEN_SET_DATASETS = ("HeOCR/p-mod-open-v0",)
+
+
+def chip(l):
+    return f'<a class="lb-chip" href="open-leaderboard.html">{T[l]["x_chip"]}</a>'

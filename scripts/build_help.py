@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cta  # noqa: E402
+import openlb  # noqa: E402
 import sentence  # noqa: E402
 import shell  # noqa: E402
 
@@ -116,6 +117,7 @@ def build(lang: str, data: dict) -> str:
         f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n'
         + (f'<p class="actions">{upload}</p>\n' if upload else soon)
         + f'<p class="fine">{e(t["fine"])}</p>\n<p class="fine">{e(t["why"])}</p>\n</div>\n'
+        + (openlb.xlink(lang, "x_help_lead", "x_help", "open-leaderboard-submit.html") + "\n" if shell.OPEN_LB_LIVE else "")
         + cta.next_ask(lang, "help_next")
         + sentence.data_block("help-data", {"lang": lang, "labels": {"package": t["package"], "sheets": t["sheets"]}, "upload": data["upload"], "packages": data["packages"]})
     )
