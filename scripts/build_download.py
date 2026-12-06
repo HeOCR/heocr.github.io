@@ -54,13 +54,13 @@ PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.3"
+DESKTOP_VERSION = "0.4.4"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "079a5e3df73b5c1e27aa332ed49d7e33fab30646fa0cddd7fe34e990f8fa2c91"),
+     "77a2823fa87f2fdb10ea2b8d1767485784de4f605660da17030524e0ec072827"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "d1955c0a30568c62f71f1bbb4bc1849128622cf4e9f529634aae816024abf4a8"),
+     "ca26253fbfda488f1caa9071b5999057404593e114d0c2af59c9f40313525178"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
@@ -114,8 +114,8 @@ T = {
         "proof_title": "HeOCR Proofreader (trial version)",
         "proof_what": "For proofreading a scanned Hebrew book: a draft of each page, the places worth checking marked, and a Word file at the end. For Windows and Mac.",
         "proof_go": "Download, instructions and files to try",
-        "desktop_about": "Version 0.4.3 flattens curled or folded photographed sheets before reading them and keeps ruled tables in rows and cells more often. In a ruled table on a faint scan a plus sign can come out as a minus, so check signed figures against the original. The app includes line readers for old, literary and pointed print and reads offline.",
-        "desktop_staging": "Desktop 0.4.3 installers are being prepared. Previous installers are on GitHub.",
+        "desktop_about": "Version 0.4.4 checks the sign of a figure in a ruled table against the ink on the page, and shades only the cells whose reading is unsure. A misread figure is shaded, not corrected, so check signed figures against the original. The app includes line readers for old, literary and pointed print and reads offline.",
+        "desktop_staging": "Desktop 0.4.4 installers are being prepared. Previous installers are on GitHub.",
         "package_notes": "What’s new in 0.4.4",
         "notes": "Release notes",
         "releases": "Releases on GitHub",
@@ -168,8 +168,8 @@ T = {
         "proof_title": "HeOCR Proofreader (גרסת ניסיון)",
         "proof_what": "להגהת ספר עברי סרוק: טיוטה של כל עמוד, סימון המקומות שכדאי לבדוק, ובסוף קובץ Word. ל־Windows ול־Mac.",
         "proof_go": "הורדה, הוראות וקבצים לניסיון",
-        "desktop_about": "גרסה 0.4.3 מיישרת דף מצולם מעוקל או מקופל לפני הקריאה, ושומרת יותר טבלאות עם קווים בשורות ובתאים שלהן. בטבלה עם קווים בסריקה חיוורת, סימן פלוס עלול להיקרא כמינוס, ולכן בדקו מספרים עם סימן מול המקור. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
-        "desktop_staging": "המתקינים של גרסת 0.4.3 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
+        "desktop_about": "גרסה 0.4.4 בודקת את הסימן של מספר בטבלה עם קווים מול הדיו בדף, ומצלילה רק תאים שהקריאה שלהם לא בטוחה. מספר שנקרא לא נכון מוצלל אבל לא מתוקן, ולכן בדקו מספרים עם סימן מול המקור. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
+        "desktop_staging": "המתקינים של גרסת 0.4.4 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
         "package_notes": "מה חדש בגרסה 0.4.4",
         "notes": "הערות הגרסה",
         "releases": "גרסאות ב־GitHub",
