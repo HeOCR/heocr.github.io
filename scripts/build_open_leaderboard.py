@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -86,10 +87,10 @@ def table(l):
         if x.get("run_by") == "heocr": tags += f'<span class="lb-run">{t["run_by_us"]}</span>'
         if x["verified"]: tags += f'<span class="lb-ok" title="{t["legend_ok"]}">{CHECK}{t["verified_word"]}</span>'
         else: tags += f'<span class="lb-self">{t["self_reported"]}</span>'
-        nid = f"n-{l}-{x['id']}"
-        name = f'{esc(x["name"])} {x["version"]}'
+        nid = "n-" + l + "-" + re.sub(r"[^A-Za-z0-9_-]", "-", str(x["id"]))
+        name = f'{esc(x["name"])} {esc(x["version"])}'
         cells = [f'<td class="lb-pos{" top" if x["avg"] is not None and pos <= 3 else ""}" role="cell"><span>{pos if x["avg"] is not None else "–"}</span></td>',
-                 f'<th class="lb-sys" scope="row" role="rowheader"><div class="lb-sysrow"><div><span class="lb-name" dir="ltr">{esc(x["name"])} <span class="lb-ver">{x["version"]}</span></span>'
+                 f'<th class="lb-sys" scope="row" role="rowheader"><div class="lb-sysrow"><div><span class="lb-name" dir="ltr">{esc(x["name"])} <span class="lb-ver">{esc(x["version"])}</span></span>'
                  f'<div class="lb-tags">{tags}</div></div><button class="lb-notes-btn" type="button" hidden aria-expanded="true" aria-controls="{nid}" aria-label="{t["notes_for"].format(name=name)}" title="{t["notes_for"].format(name=name)}">{NOTE_ICO}</button></div></th>',
                  f'<td class="num lb-avg" role="cell" data-k="avg" data-v="{x["avg"] if x["avg"] is not None else ""}" data-label="{t["avg"]}"' + (f' title="{t["unranked"]}"' if x["avg"] is None else "") + f'>{("%.1f" % x["avg"]) if x["avg"] is not None else "<span class=lb-none>–</span>"}</td>']
         for s in SETS:
@@ -153,7 +154,7 @@ def main_board(l, root):
     ranked = [x for x in SYS if x["avg"] is not None]
     lead = ranked[0] if ranked else None
     nver = sum(1 for x in SYS if x["verified"])
-    leader = (f'<div class="lb-leader"><span class="k">{t["leader_k"]}</span><span class="who"><span class="num1">1</span><span dir="ltr">{esc(lead["name"])} <span class="v">{lead["version"]}</span></span></span>'
+    leader = (f'<div class="lb-leader"><span class="k">{t["leader_k"]}</span><span class="who"><span class="num1">1</span><span dir="ltr">{esc(lead["name"])} <span class="v">{esc(lead["version"])}</span></span></span>'
               f'<span class="sub">{t["leader_sub"].format(a="<b>%.1f</b>" % lead["avg"], v=(t["verified_word"] if lead["verified"] else t["self_reported"]))}</span></div>') if lead else ""
     return f'''<main id="main" class="lb" data-best-label="{t["best"]}">
 <div class="lb-band"><div class="wrap page-head">
