@@ -9,13 +9,13 @@ T = {
         "models_head": ("What", "Model", "In the package?", "Licence"),
         "models_package": "In the package", "models_download": "One-time download", "models_app": "In the app",
         "models_rows": ("Reading modern documents", "Old print, Rashi, literature and pointed", "Tesseract for modern documents", "Tesseract for old print, literature and pointed",
-                        "Flattening a curled sheet", "Finding lines in photos", "Reading order (experimental, off by default)", "Reading for the proofreading app"),
+                        "Flattening a curled sheet", "Finding lines in photos", "Reading order", "Reading for the proofreading app"),
     },
     "he": {
         "models_head": ("מה", "מודל", "בחבילה?", "רישיון"),
         "models_package": "בחבילה", "models_download": "הורדה חד־פעמית", "models_app": "באפליקציה",
         "models_rows": ("קריאת מסמכים מודרניים", "דפוס ישן, רש\"י, ספרות ומנוקד", "Tesseract למסמכים מודרניים", "Tesseract לדפוס ישן, לספרות ולמנוקד",
-                        "יישור דף מקופל", "איתור שורות בצילומים", "סדר קריאה (ניסיוני, כבוי כברירת מחדל)", "קריאה לאפליקציית ההגהה"),
+                        "יישור דף מקופל", "איתור שורות בצילומים", "סדר קריאה", "קריאה לאפליקציית ההגהה"),
     },
 }
 
