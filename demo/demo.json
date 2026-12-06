@@ -25,19 +25,26 @@
     "verdict": "0 hits in training lineage, DEV rosters, test and evaluation sets, reservations, synthetic pools and held media"
   },
   "model": {
-    "name": "HeOCR P-hist MEASURED v1.1",
-    "file": "phist_v2.traineddata",
-    "sha256": "d30f49a830390e90177240b55515c3ba4cd2646250dc34799bc2b4963f3fddd8",
-    "url": "https://huggingface.co/HeOCR/heocr-p-hist-measured/tree/v1.1"
+    "name": "heocr 0.4.4, old-print route (line reader heocr-lines-print)",
+    "file": "heocr_lines_print.onnx",
+    "sha256": "6cfe4d23cc823aab4c2dee4de704555bbb4adbc3982cfe1793a8356ae4036ff8",
+    "url": "https://huggingface.co/HeOCR/heocr-lines-print/tree/bc8d98f74892b8d7b8365a956a54cebb1ac99b0c"
   },
-  "command": "tesseract seferehilatmoshe00bria-n0100-crop6.png - -l phist_v2 --tessdata-dir ./tessdata --psm 6",
+  "command": "heocr --download-model old-print, then heocr seferehilatmoshe00bria-n0100-crop6.png --ocr-model old-print",
   "tesseract": "5.5.3",
   "output": [
-    "שירות. ותיבת נ\"י גי' מ' ומורה ענ מנכות",
-    "(חסר שורה) וע\"ד שאמר הה\"ק אאמו\"ר",
+    "שירות. ותיבת ל'\"י גי' מ' ומורה על מלכות",
+    "(חסר שורה) וע\"ד שאמר הה'\"ק אאמו\"ר",
     "זצלה\"ה על מה דאיתא בגמרא. שאמרו",
-    "שמעי' ואבטליון להכה\"ג ויתין בני עממיא",
+    "שמעי' ואבטליון להכה'\"ג ויתין בני עממיא",
     "לשלם דעבדין עובדיהו דאהרן וכו' דידוע",
     "כה\"ג ההוא לא הי' במדריגה זו לעשות"
-  ]
+  ],
+  "line_finder": {
+    "name": "HeOCR P-hist MEASURED v1.1",
+    "file": "heocr_phist_measured",
+    "sha256": "d30f49a830390e90177240b55515c3ba4cd2646250dc34799bc2b4963f3fddd8",
+    "url": "https://huggingface.co/HeOCR/heocr-p-hist-measured/tree/43999beffe4e4cd88ee80317f237194ce782123b"
+  },
+  "package": "https://pypi.org/project/heocr/0.4.4/"
 }
