@@ -3,7 +3,7 @@
  "status": "may show only as signed by eval, by sha256",
  "heocr_version": "0.4.4",
  "site_commit": "921447498976e2f120d0baa7b3d7bd94ee09f421",
- "builder_sha256": "e884a07772c362e5aded64e85e7adba2211691c93a214b9bcbf0c11d91e55eee",
+ "builder_sha256": "29651f137395a34c252761c291f9e7b393771c79033fddeb8bff581735fdfc27",
  "units": "percent; intervals [low, high] in percent, 95% where given",
  "presets": {
   "default": {
@@ -3899,9 +3899,13 @@
       "wer": null
      },
      "detail_he": "heocr 0.2.0 (לא 0.4.4) | שגיאות תווים: מרווח 79.30–88.00%",
-     "notes_he": [],
+     "notes_he": [
+      "קובץ הייחוס של המערך עשוי להיות פומבי מחוץ לשער הגישה שלו, ולכן הנתון הזה אינו תוצאה על מערך שהוחזק בצד. heocr 0.2.0 היא גרסה ישנה."
+     ],
      "detail_en": "heocr 0.2.0 (not 0.4.4) | Character errors: interval 79.30–88.00%",
-     "notes_en": []
+     "notes_en": [
+      "The set's reference file may be public outside its gate, so this figure is not a held-out result. heocr 0.2.0 is an old version."
+     ]
     }
    ],
    "notes_he": [
