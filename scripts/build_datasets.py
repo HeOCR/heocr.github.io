@@ -15,6 +15,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cta  # noqa: E402
 import shell  # noqa: E402
 
 
