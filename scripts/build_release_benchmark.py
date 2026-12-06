@@ -49,7 +49,7 @@ HIGHER_BETTER = {"mark_recall"}
 T = {
     "en": {
         "lang": "en",
-        "title": "HeOCR benchmarks", "lede": "A comparison of Hebrew OCR engines on real documents set aside for testing.",
+        "title": "Older per-model benchmarks", "lede": "Older per-model tables: earlier Tesseract model files, scored before heocr 0.4, on the first versions of the test sets (for example P-mod-open v0, not v0.1). The current system results, for heocr 0.4.4 and every other reader, are on the benchmarks page. A comparison of Hebrew OCR engines on real documents set aside for testing.",
         "open": "Open held-out sets", "open_text": "Open sets are designed so others can evaluate their readers independently.",
         "closed": "Closed held-out sets", "closed_text": "Closed sets may include private sources. They will also be reported, but cannot be independently reproduced in full.",
         "modern": "Modern unpointed print",
@@ -159,7 +159,7 @@ T = {
     },
     "he": {
         "lang": "he",
-        "title": "מדדי ביצועים של HeOCR", "lede": "השוואה בין מנועי OCR לעברית על מסמכים אמיתיים שנשמרו במיוחד לבדיקה (ולא שימשו לאימון).",
+        "title": "מדדי ביצועים ישנים לפי מודל", "lede": "טבלאות ישנות לפי מודל: קובצי מודל קודמים של Tesseract, שנמדדו לפני heocr 0.4, על הגרסאות הראשונות של מערכי המבחן (למשל P-mod-open v0, לא v0.1). התוצאות הנוכחיות של המערכת, heocr 0.4.4 וכל מנוע אחר, נמצאות בעמוד מדדי הביצועים. השוואה בין מנועי OCR לעברית על מסמכים אמיתיים שנשמרו במיוחד לבדיקה (ולא שימשו לאימון).",
         "open": "קבוצות פתוחות שהוחזקו בצד", "open_text": "קבוצות פתוחות נועדו לאפשר הערכה עצמאית של מנועי זיהוי.",
         "closed": "קבוצות סגורות שהוחזקו בצד", "closed_text": "מערכי בדיקה סגורים עשויים לכלול מסמכים פרטיים. נפרסם גם את התוצאות שלהם, אך לא ניתן יהיה לשחזר את הבדיקה באופן עצמאי ומלא.",
         "modern": "דפוס מודרני ללא ניקוד",
