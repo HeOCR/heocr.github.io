@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import cta
+import models_table
 import shell
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,7 +72,7 @@ T = {
     "en": {
         "title": "Download HeOCR",
         "models": "OCR models",
-        "about": "HeOCR models are available now for modern printed documents (modern v1.0), historical unpointed print (P-hist v1.1), unpointed literary print (literature v1.0) and pointed literary print (pointed v1.0). Apache 2.0.",
+        "about": "HeOCR for desktop (Mac and Windows), the proofreading app and the heocr Python package. All free, open and running locally.",
         "compass": "Which model for your document?",
         "compass_note": "Each figure is for the model file alone, an earlier Tesseract model scored before heocr 0.4. The current release, heocr 0.4.4, reads with more parts: its figures, and every other reader’s, are on the <a href=\"benchmarks.html\">benchmarks page</a>.",
         "use_modern": "Modern printed document, unpointed",
@@ -126,7 +127,7 @@ T = {
     "he": {
         "title": "הורדת HeOCR",
         "models": "מודלים לזיהוי תווים",
-        "about": "מודלים של HeOCR זמינים להורדה למסמכים מודרניים בדפוס (modern v1.0), לדפוס היסטורי לא מנוקד (P-hist v1.1), לספרות בדפוס לא מנוקד (literature v1.0) ולספרות בדפוס מנוקד (pointed v1.0), ברישיון Apache 2.0.",
+        "about": "HeOCR למחשב (Mac ו־Windows), אפליקציית ההגהה וחבילת heocr לפייתון. הכול חינמי, פתוח ורץ מקומית.",
         "compass": "איזה מודל מתאים למסמך שלכם?",
         "compass_note": "כל נתון מתייחס לקובץ המודל לבדו, מודל Tesseract קודם שנמדד לפני heocr 0.4. הגרסה הנוכחית, heocr 0.4.4, קוראת עם עוד חלקים: הנתונים שלה ושל כל מנוע אחר נמצאים ב<a href=\"benchmarks.html\">עמוד מדדי הביצועים</a>.",
         "use_modern": "מסמך מודפס מודרני, ללא ניקוד",
@@ -181,48 +182,86 @@ T = {
 }
 
 
+T["en"].update({
+    "choices": (("Modern documents", "Letters, forms, tables and reports in modern print, photos too."),
+                ("Old print", "Old books, newspapers and laws, Rashi script included."),
+                ("Literature", "Prose and poetry in print, without niqqud."),
+                ("Pointed", "Text with niqqud.")),
+    "desktop_win": "For 64-bit Windows.",
+    "win_warn_title": "Windows will show a warning: how to continue?",
+    "win_warn": "This installer is not yet code-signed. When SmartScreen warns you, check the file against the SHA-256 above, then click More info and Run anyway.",
+    "desktop_new": "What’s new in 0.4.4",
+    "android": "Android: in development.",
+    "proof_dl": "Download for {os}",
+    "older": "Previous versions",
+    "package_steps": ("For old print, literature or pointed print, download the model once: <code>heocr --download-model old-print</code> (or <code>modern-literature</code>, <code>pointed</code>).",
+                      "It fetches the selected model and a shared 31 MB line reader.",
+                      "Then use the same name with <code>--ocr-model</code>. Automatic routing is experimental."),
+})
+T["he"].update({
+    "choices": (("מסמכים מודרניים", "מכתבים, טפסים, טבלאות ודוחות בדפוס חדש, גם בצילום."),
+                ("דפוס ישן", "ספרים, עיתונים וחוקים ישנים, כולל דפוס רש״י."),
+                ("ספרות", "פרוזה ושירה בדפוס, בלי ניקוד."),
+                ("מנוקד", "טקסט עם ניקוד.")),
+    "desktop_win": "ל־Windows ‏64 ביט.",
+    "win_warn_title": "Windows יציג אזהרה — איך ממשיכים?",
+    "win_warn": "המתקין עוד לא חתום בחתימת קוד. כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמעלה, ואז לחצו על More info ועל Run anyway.",
+    "desktop_new": "מה חדש ב־0.4.4",
+    "android": "Android: בפיתוח.",
+    "proof_dl": "הורדה ל־{os}",
+    "older": "גרסאות קודמות",
+    "package_steps": ("לדפוס ישן, לספרות או לדפוס מנוקד, מורידים את המודל פעם אחת: <code>heocr --download-model old-print</code> (או <code>modern-literature</code>, <code>pointed</code>).",
+                      "הפקודה מורידה את המודל הנבחר ואת קורא השורות המשותף, כ־31 MB.",
+                      "לאחר מכן בוחרים באותו שם עם <code>--ocr-model</code>. בחירה אוטומטית עדיין ניסיונית."),
+})
+
+
+def notes(summary: str, body: str, ident: str = "") -> str:
+    """The site's collapsed box (the benchmarks page's notes box)."""
+    ident = f' id="{ident}"' if ident else ""
+    return (f'<details class="benchmark-notes"{ident}><summary>{escape(summary)}</summary>'
+            f'<div class="benchmark-notes-body">{body}</div></details>\n')
+
+
 def page(lang: str) -> str:
-    text = {key: escape(value) for key, value in T[lang].items()}
+    raw = T[lang]
+    text = {key: escape(value) if isinstance(value, str) else value for key, value in raw.items()}
+    older = [r for r in MODEL_RELEASES if r[2] in ("phist-v10", "phist-full-v11", "phist-full-v10")]
     model_cards = []
-    for title, version, anchor, description, hub, doi, result, result_label in MODEL_RELEASES:
-        benchmark = (f'<a href="{result}">{text[result_label]}</a>'
-                     if result else "")
+    for title, version, anchor, description, hub, doi, result, result_label in older:
+        benchmark = f'<a href="{result}">{text[result_label]}</a>' if result else ""
         model_cards.append(
             f'<div class="card" id="{anchor}"><h3><bdi dir="ltr">{title} {version}</bdi></h3>'
             f'<p>{text[description]}</p>'
             f'<div class="row"><a href="{hub}/tree/{version}">Hugging Face</a>'
             f'<a href="https://doi.org/{doi}">Zenodo</a>{benchmark}</div></div>\n'
         )
-    titles = {anchor: f"{title} {version}" for title, version, anchor, *_ in MODEL_RELEASES}
-    compass = "".join(
-        f'<li><strong>{text[use]}:</strong> <a href="#{anchor}"><bdi dir="ltr">{titles[anchor]}</bdi></a>. {text[why]}</li>\n'
-        for anchor, use, why in COMPASS
-    )
-    cards = "".join(
-        f'<div class="card" id="{platform.lower()}"><h3><bdi dir="ltr">{platform} {DESKTOP_VERSION}</bdi></h3><p>{text[note]}</p>'
-        f'<div class="row"><a href="{DESKTOP_REPO}/releases/download/v{DESKTOP_VERSION}/{name}">'
-        f'{text["desktop_get"].replace("{file}", f"<bdi dir=\"ltr\">{name}</bdi>")}</a></div>'
-        f'<p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">{digest}</code></p></div>\n'
-        for platform, note, name, digest in DESKTOP_DOWNLOADS if DESKTOP_READY
-    ) + (
-        f'<div class="card"><h3>Android</h3><p>{text["coming"]}</p>'
-        f'<div class="row"><a href="{DESKTOP_REPO}/releases">{text["releases"]}</a></div></div>\n'
-    )
+    choices = "".join(f"<li><strong>{escape(name)}:</strong> {escape(line)}</li>\n" for name, line in raw["choices"])
+    cards = ""
+    for platform, note, name, digest in DESKTOP_DOWNLOADS if DESKTOP_READY else ():
+        warn = notes(raw["win_warn_title"], f'<p>{escape(raw["win_warn"])}</p>') if platform == "Windows" else ""
+        cards += (f'<div class="card" id="{platform.lower()}"><h3><bdi dir="ltr">{platform} {DESKTOP_VERSION}</bdi></h3><p>{text[note]}</p>'
+                  f'<div class="row"><a href="{DESKTOP_REPO}/releases/download/v{DESKTOP_VERSION}/{name}">'
+                  f'{text["desktop_get"].replace("{file}", f"<bdi dir=\"ltr\">{name}</bdi>")}</a></div>'
+                  f'<p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">{digest}</code></p>{warn}</div>\n')
     proof = PROOFREADER["tag"].removeprefix("v")
-    proof_files = "".join(
+    proof_links = f'<a href="proofreader.html">{text["proof_go"]}</a>' + "".join(
         f'<a href="{PROOFREADER_REPO}/releases/download/{PROOFREADER["tag"]}/{escape(PROOFREADER[system]["name"])}">'
-        f'{text["desktop_get"].replace("{file}", f"<bdi dir=\"ltr\">{label}</bdi>")}</a>'
+        f'{text["proof_dl"].replace("{os}", label)}</a>'
         for system, label in (("windows", "Windows"), ("macos", "Mac")) if PROOFREADER.get(system)
     )
     proofreader = (
         f'<h3 id="proofreader">{text["proof_title"]}</h3>\n'
         f'<div class="card"><h3><bdi dir="ltr">HeOCR Proofreader {proof}</bdi></h3><p>{text["proof_what"]}</p>'
-        f'<div class="row"><a class="btn" href="proofreader.html">{text["proof_go"]}</a>{proof_files}</div></div>\n'
+        f'<div class="row">{proof_links}</div></div>\n'
     )
-    desktop_status = (
-        f'<p>{text["desktop_about"]} <a href="{DESKTOP_REPO}/releases/tag/v{DESKTOP_VERSION}">{text["notes"]}</a></p>\n'
-        if DESKTOP_READY else f'<p>{text["desktop_staging"]} <a href="{DESKTOP_REPO}/releases">{text["releases"]}</a></p>\n'
-    )
+    desktop_status = (f'<p><a href="{DESKTOP_REPO}/releases/tag/v{DESKTOP_VERSION}">{text["desktop_new"]}</a></p>\n'
+                      if DESKTOP_READY else f'<p>{text["desktop_staging"]} <a href="{DESKTOP_REPO}/releases">{text["releases"]}</a></p>\n')
+    steps = "".join(f"<li>{s}</li>\n" for s in raw["package_steps"])
+    tess = text["instructions"].replace("Tesseract 5", '<a href="' + TESSERACT + '">Tesseract 5</a>', 1)
+    advanced = (f'<p>{tess}</p>\n'
+                f'<pre class="quick-start"><code>{escape(QUICK_START)}</code></pre>\n<p class="note">{text["quick_start_file"]}</p>')
+    previous = (f'<div class="grid">\n{"".join(model_cards)}</div>\n<h3 id="variants">{text["variants"]}</h3>\n<p>{text["variants_text"]}</p>')
     return (
         shell.head(lang, text["title"], text["about"], "download")
         + shell.header(lang, "download")
@@ -231,22 +270,20 @@ def page(lang: str) -> str:
         + f'<section id="apps">\n<h2>{text["apps"]}</h2>\n'
         + f'<h3 id="desktop">{text["desktop_title"]}</h3>\n<p>{text["desktop_what"]}</p>\n<div class="grid">\n{cards}</div>\n'
         + desktop_status
+        + f'<p class="note">{text["android"]}</p>\n'
         + proofreader
-        + f'<p><a href="code-signing.html">{text["code_signing"]}</a> · <a href="privacy.html">{text["privacy"]}</a></p>\n</section>\n'
-        + f'<section id="choose">\n<h2>{text["compass"]}</h2>\n<ul class="compass">\n{compass}</ul>\n<p class="note">{text["compass_note"]}</p>\n{cta.download_lead(lang)}</section>\n'
+        + '</section>\n'
+        + f'<section id="choose">\n<h2>{text["compass"]}</h2>\n<ul class="compass">\n{choices}</ul>\n{cta.download_lead(lang)}</section>\n'
         + f'<section id="quick-start">\n<h2>{text["quick_start"]}</h2>\n<p>{text["package_text"]}</p>\n'
           f'<p>{text["package_install"]}</p>\n<pre class="quick-start"><code>{escape(PACKAGE_INSTALL)}</code></pre>\n'
-          f'<p>{text["package_models"]}</p>\n'
+          f'<ul>\n{steps}</ul>\n'
           f'<p><a href="{PACKAGE_PYPI}">PyPI</a> · <a href="{PACKAGE_REPO}/releases/tag/v{PACKAGE_VERSION}">{text["package_notes"]}</a> · <a href="{PACKAGE_REPO}">{text["package_repo"]}</a></p>\n</section>\n'
-        + f'<section id="models">\n<h2>{text["models"]}</h2>\n<div class="grid">\n{"".join(model_cards)}</div>\n'
-          f'<h3 id="variants">{text["variants"]}</h3>\n<p>{text["variants_text"]}</p>\n</section>\n'
-        + f'<section id="tesseract">\n<h2>{text["advanced"]}</h2>\n'
-          f'<p>{text["instructions"].replace("Tesseract 5", f'<a href="{TESSERACT}">Tesseract 5</a>', 1)}</p>\n'
-          f'<pre class="quick-start"><code>{escape(QUICK_START)}</code></pre>\n'
-          f'<p class="note">{text["quick_start_file"]}</p>\n</section>\n'
+        + f'<section id="models">\n<h2>{text["models"]}</h2>\n{models_table.table(lang)}'
+          + notes(raw["older"], previous, "older") + '</section>\n'
+        + f'<section id="tesseract">\n' + notes(raw["advanced"], advanced) + '</section>\n'
         + f'<p>{text["experimental"]} <a href="benchmarks.html">{text["benchmarks"]}</a></p>\n'
         + "</main>\n"
-        + shell.footer([], lang)
+        + shell.footer([f'<p><a href="privacy.html">{text["privacy"]}</a></p>'], lang)
         + shell.tail(lang)
     )
 
