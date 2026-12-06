@@ -214,7 +214,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_order_uncertainty_is_visible_in_both_languages_and_family_rows_are_preserved(self):
         for lang in ("en", "he"):
-            for docs, key in (("all", "scan_order_uncertainty"), ("official", "official_order_uncertainty")):
+            for docs, key in (("official", "official_order_uncertainty"),):          # the scan sentence was removed (Shay, 2026-12-06)
                 self.assertIn(f.TEXT[lang][key], self.view(docs, "P", lang))
                 self.assertNotIn(f.TEXT[lang][key], self.view(docs, "O", lang))
         shown = [r[1].split("Paid")[0].strip() for r in self.rows(self.view("all", "P")) if "extra" not in r[0]]
