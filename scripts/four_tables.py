@@ -338,13 +338,7 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
             rows.append({**old, "name": short(NAMES.get(old["id"], old["plain"])), "about": behind_icon(short(old["plain"]), about),
                          "about_label": main_sets.TEXT[lang]["about"], "figures": figures, "rank": figures["all"].get("value"),
                          "choice_rank": figures["all"].get("value"), "notes": [], "visible": []})
-    marked = columns
-    if measure == "P":
-        if docs == "official":
-            marked = ()
-        elif docs == "all":
-            marked = tuple(column for column in columns if column != "scan")
-    return mark_best(rows, marked, config["families"])
+    return mark_best(rows, columns, config["families"])        # Shay 12-06: the best of every column of every table, the unresolved sentences stay beside them
 
 
 def counts(data, scores, combined):
@@ -700,8 +694,9 @@ def literature_rows(lang, config, scores, version):
 def literature_section(lang, config, scores, version):
     t, rt = TEXT[lang], main_sets.rel.T[lang]
     columns = ("unpointed", "pointed")
+    rows = mark_best(literature_rows(lang, config, scores, version), columns, config["families"])
     table = render(lang, "literature-table", t["literature"], columns, [e(t["unpointed"]), e(t["pointed"])],
-                   literature_rows(lang, config, scores, version), lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
+                   rows, lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
     pbyh, pointed = scores["pbyh"], scores["pointed"]
     notes = notes_box(lang, [e(t["lit_favours"]), e(t["literature_uncertainty"]),
                              f'{e(t["unpointed"])}: {main_sets.set_line(lang, "pbyh", scores)}',

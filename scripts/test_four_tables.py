@@ -236,11 +236,11 @@ class FourTablesTest(unittest.TestCase):
                     if f"mk-{kind}" in re.findall(r"<td.*?</td>", cells, re.S)[column]]
         openai, ours = "OpenAI gpt-6.1-terra", "heocr 0.4.4"
         expected = {
-            ("all", "P"): (openai, openai, None),
+            ("all", "P"): (openai, openai, openai),
             ("all", "O"): (ours, ours, openai),
             ("office", "P"): (openai, openai, ours),
             ("office", "O"): (openai, openai, ours),
-            ("official", "P"): (None, None, None, None),
+            ("official", "P"): (openai, openai, openai, openai),
             ("official", "O"): (ours, "Claude Haiku 5.5", openai, ours),
         }
         for (docs, measure), winners in expected.items():
@@ -259,9 +259,10 @@ class FourTablesTest(unittest.TestCase):
         self.assertNotIn("OpenAI models had a part in completing", self.view("office", "P"))
         reports = [n.removesuffix(" Paid") for n in marked(self.section("reports"), 0, "c")]
         self.assertEqual(reports, ["Gemini 3.8 Flash"])                                      # higher is better there
-        for column in (0, 1):
+        lowest = {0: "heocr 0.4.4 print kind chosen", 1: "Gemini 3.8 Flash"}            # Shay 12-06: literature marks its best too
+        for column, winner in lowest.items():
             for kind in ("c", "o"):
-                self.assertEqual(marked(self.section("literature"), column, kind), [])
+                self.assertEqual([n.removesuffix(" Paid") for n in marked(self.section("literature"), column, kind)], [winner], (column, kind))
 
     def test_ps_v1_and_old_print_have_the_new_rows_with_their_notes(self):
         hard = self.view("hard", "P")
