@@ -244,7 +244,7 @@ def page(lang: str) -> str:
           f'<p class="note">{text["quick_start_file"]}</p>\n</section>\n'
         + f'<p>{text["experimental"]} <a href="benchmarks.html">{text["benchmarks"]}</a></p>\n'
         + "</main>\n"
-        + shell.footer([f'<p><a href="code-signing.html">{text["code_signing"]}</a></p>'], lang)
+        + shell.footer([], lang)
         + shell.tail(lang)
     )
 

@@ -38,6 +38,7 @@ LINKED_PAGES = PAGES | {"methodology": "methodology.html", "leaderboard": "leade
                        "help": "help.html", "tool": "which-tool.html"}
 # Launch switch: True puts the help button in every header and on the home page, and lets search engines list the help page.
 HELP_LIVE = True
+CODE_SIGNING = {"he": "מדיניות חתימת קוד", "en": "Code signing policy"}
 HELP_CTA = {"he": "אני רוצה לעזור!", "en": "I want to help!"}
 # The tool chooser (which-tool.html) is reached from the home hero, the benchmarks page and the download page's model choice.
 TOOL_ASK = {"he": "באיזה כלי כדאי לי להשתמש?", "en": "Which tool should I use?"}
@@ -176,7 +177,10 @@ DATAHACK_URL = "https://datahack.org.il"
 
 def partner(lang: str) -> str:
     """The partnership strip, the footer's last line on every page (DataHack logo from assets/)."""
-    link = f'<p><a href="help.html">{HELP_CTA[lang]}</a></p>' if HELP_LIVE else ""
+    links = [f'<a href="rights.html">{STR[lang]["nav"]["rights"]}</a>', f'<a href="code-signing.html">{CODE_SIGNING[lang]}</a>']
+    if HELP_LIVE:
+        links.append(f'<a href="help.html">{HELP_CTA[lang]}</a>')
+    link = f'<p>{" · ".join(links)}</p>'                       # Shay: the same line on every page
     return (link + f'<p class="foot-partner"><span>{STR[lang]["partner"]}</span>'
             f'<a href="{DATAHACK_URL}"><img class="dh-day" src="{prefix(lang)}assets/datahack-logo-dark-blue.svg" '
             'alt="DataHack" width="120" height="20">'
