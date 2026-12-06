@@ -338,13 +338,7 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
             rows.append({**old, "name": short(NAMES.get(old["id"], old["plain"])), "about": behind_icon(short(old["plain"]), about),
                          "about_label": main_sets.TEXT[lang]["about"], "figures": figures, "rank": figures["all"].get("value"),
                          "choice_rank": figures["all"].get("value"), "notes": [], "visible": []})
-    marked = columns
-    if measure == "P":
-        if docs == "official":
-            marked = ()
-        elif docs == "all":
-            marked = tuple(column for column in columns if column != "scan")
-    return mark_best(rows, marked, config["families"])
+    return mark_best(rows, columns, config["families"])        # Shay 12-06: the best of every column of every table, the unresolved sentences stay beside them
 
 
 def counts(data, scores, combined):

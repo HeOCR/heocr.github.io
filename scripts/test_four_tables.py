@@ -236,11 +236,11 @@ class FourTablesTest(unittest.TestCase):
                     if f"mk-{kind}" in re.findall(r"<td.*?</td>", cells, re.S)[column]]
         openai, ours = "OpenAI gpt-6.1-terra", "heocr 0.4.4"
         expected = {
-            ("all", "P"): (openai, openai, None),
+            ("all", "P"): (openai, openai, openai),
             ("all", "O"): (ours, ours, openai),
             ("office", "P"): (openai, openai, ours),
             ("office", "O"): (openai, openai, ours),
-            ("official", "P"): (None, None, None, None),
+            ("official", "P"): (openai, openai, openai, openai),
             ("official", "O"): (ours, "Claude Haiku 5.5", openai, ours),
         }
         for (docs, measure), winners in expected.items():
