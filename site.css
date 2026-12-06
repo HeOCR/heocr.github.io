@@ -863,3 +863,7 @@ details.demo-more > summary::before { content: "\24D8"; }
 details.demo-more > summary:hover, details.demo-more[open] > summary { color: var(--text); }
 details.demo-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @container site (max-width: 640px) { details.demo-more > summary { min-width: 44px; min-height: 44px; } }
+
+/* Home: the models table wraps its text (the plain table style keeps cells on one line) */
+.models-table th, .models-table td { white-space: normal; }
+.models-table th[scope="row"] { font-weight: 600; }
