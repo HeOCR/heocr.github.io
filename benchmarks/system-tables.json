@@ -214,15 +214,6 @@
           "expect": {
             "capped": 1
           }
-        },
-        {
-          "set": "ph1",
-          "en": "{resized} of {images} photos were over the service's size limit and were sent smaller.",
-          "he": "‏{resized} מתוך {images} צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה.",
-          "values": [
-            "resized",
-            "images"
-          ]
         }
       ]
     },
@@ -283,18 +274,7 @@
       "about": {
         "en": "Document AI OCR, processor version {{pretrained-ocr-v2.1-2024-08-07}}; {{REST}}; field mask {{text,pages.pageNumber}}; imageless mode; human review skipped; no language hint.",
         "he": "{{Document AI OCR}}, גרסת מעבד {{pretrained-ocr-v2.1-2024-08-07}}; {{REST}}; מסכת שדות {{text,pages.pageNumber}}; מצב {{imageless}}; בלי בדיקה אנושית; בלי רמז לשפה."
-      },
-      "view_notes": [
-        {
-          "set": "ph1",
-          "en": "{resized} of {images} photos were over the service's size limit and were sent smaller.",
-          "he": "‏{resized} מתוך {images} צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה.",
-          "values": [
-            "resized",
-            "images"
-          ]
-        }
-      ]
+      }
     },
     {
       "id": "openai_terra",
@@ -307,18 +287,7 @@
       "about": {
         "en": "Model {{gpt-6.1-terra}}; reasoning effort: low; up to 128,000 output tokens; images at original detail; one image per request, with a fixed transcription prompt.",
         "he": "מודל {{gpt-6.1-terra}}; {{reasoning effort: low}}; עד 128,000 אסימוני פלט; תמונות ברמת הפירוט המקורית; תמונה אחת בכל בקשה, עם הנחיית תמלול קבועה."
-      },
-      "view_notes": [
-        {
-          "set": "ph1",
-          "en": "{resized} of {images} photos were over the service's size limit and were sent smaller.",
-          "he": "‏{resized} מתוך {images} צילומים חרגו ממגבלת הגודל של השירות ונשלחו בהקטנה.",
-          "values": [
-            "resized",
-            "images"
-          ]
-        }
-      ]
+      }
     }
   ],
   "recognizers": [

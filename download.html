@@ -72,7 +72,7 @@ heocr file.pdf -o out.txt</code></pre>
 <ul>
 <li>לדפוס ישן, לספרות או לדפוס מנוקד, מורידים את המודל פעם אחת: <code>heocr --download-model old-print</code> (או <code>modern-literature</code>, <code>pointed</code>).</li>
 <li>הפקודה מורידה את המודל הנבחר ואת קורא השורות המשותף, כ־31 MB.</li>
-<li>לאחר מכן בוחרים באותו שם עם <code>--ocr-model</code>. בחירה אוטומטית עדיין ניסיונית.</li>
+<li>לאחר מכן בוחרים באותו שם עם <code>--ocr-model</code>.</li>
 </ul>
 <p><a href="https://pypi.org/project/heocr/0.4.4/">PyPI</a> · <a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.4">מה חדש בגרסה 0.4.4</a> · <a href="https://github.com/HeOCR/heocr">HeOCR/heocr ב־GitHub</a></p>
 </section>
@@ -97,7 +97,7 @@ heocr file.pdf -o out.txt</code></pre>
 <div class="card" id="phist-full-v10"><h3><bdi dir="ltr">HeOCR P-hist FULL v1.0-full</bdi></h3><p>אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.</p><div class="row"><a href="https://huggingface.co/HeOCR/heocr-p-hist-full/tree/v1.0-full">Hugging Face</a><a href="https://doi.org/10.5281/zenodo.24582845">Zenodo</a></div></div>
 </div>
 <h3 id="variants">MEASURED או FULL?</h3>
-<p>MEASURED היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. FULL אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי. ייתכן שהיא מעט חזקה יותר על חומר דומה, אבל זה לא נמדד.</p></div></details>
+<p>MEASURED היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. FULL אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.</p></div></details>
 </section>
 <section id="tesseract">
 <details class="benchmark-notes"><summary>מתקדם: שימוש ישיר בקובצי traineddata</summary><div class="benchmark-notes-body"><p>התקינו <a href="https://github.com/tesseract-ocr/tesseract">Tesseract 5</a> ו־curl, שמרו את העמוד בשם page.png והריצו את הפקודות מאותה תיקייה. התוצאה תישמר בקובץ out.txt.</p>
@@ -107,7 +107,7 @@ curl -fL -o tessdata/phist_v2.traineddata \
 tesseract page.png out -l phist_v2 --tessdata-dir ./tessdata --psm 3</code></pre>
 <p class="note">הקובץ של HeOCR P-hist MEASURED v1.1 נקרא phist_v2.traineddata, וגרסת השחרור היא v1.1.</p></div></details>
 </section>
-<p>המודלים של HeOCR לכתב יד עדיין ניסיוניים. <a href="benchmarks.html">לכל מדדי ההערכה</a></p>
+<p><a href="benchmarks.html">לכל מדדי ההערכה</a></p>
 </main>
 <footer class="site-footer">
 <div class="wrap foot">

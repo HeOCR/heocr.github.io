@@ -54,7 +54,7 @@ class SystemTablesTest(unittest.TestCase):
 
     def test_a_note_without_its_count_or_with_another_count_fails(self):
         entry = next(s for s in self.data["systems"] if s["id"] == "claude_haiku")
-        for change in (lambda c: c.pop("ph1|claude_haiku|n:resized"), lambda c: c["ph1|claude_haiku|n:capped"].update(value=2)):
+        for change in (lambda c: c.pop("ph1|claude_haiku|n:capped"), lambda c: c["ph1|claude_haiku|n:capped"].update(value=2)):
             data = json.loads(json.dumps(self.data))
             change(data["cells"])
             with self.assertRaises(b.DataError):

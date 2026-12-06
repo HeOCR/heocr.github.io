@@ -72,7 +72,7 @@ heocr file.pdf -o out.txt</code></pre>
 <ul>
 <li>For old print, literature or pointed print, download the model once: <code>heocr --download-model old-print</code> (or <code>modern-literature</code>, <code>pointed</code>).</li>
 <li>It fetches the selected model and a shared 31 MB line reader.</li>
-<li>Then use the same name with <code>--ocr-model</code>. Automatic routing is experimental.</li>
+<li>Then use the same name with <code>--ocr-model</code>.</li>
 </ul>
 <p><a href="https://pypi.org/project/heocr/0.4.4/">PyPI</a> · <a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.4">What’s new in 0.4.4</a> · <a href="https://github.com/HeOCR/heocr">HeOCR/heocr on GitHub</a></p>
 </section>
@@ -97,7 +97,7 @@ heocr file.pdf -o out.txt</code></pre>
 <div class="card" id="phist-full-v10"><h3><bdi dir="ltr">HeOCR P-hist FULL v1.0-full</bdi></h3><p>Also trained on our public test-set pages, so it has no independent score.</p><div class="row"><a href="https://huggingface.co/HeOCR/heocr-p-hist-full/tree/v1.0-full">Hugging Face</a><a href="https://doi.org/10.5281/zenodo.24582845">Zenodo</a></div></div>
 </div>
 <h3 id="variants">MEASURED or FULL?</h3>
-<p>MEASURED is the version our published held-out numbers belong to. FULL was also trained on our public test-set pages, so it has no independent score. It may be slightly stronger on similar material; this is not measured.</p></div></details>
+<p>MEASURED is the version our published held-out numbers belong to. FULL was also trained on our public test-set pages, so it has no independent score.</p></div></details>
 </section>
 <section id="tesseract">
 <details class="benchmark-notes"><summary>Advanced: use the traineddata directly</summary><div class="benchmark-notes-body"><p>With <a href="https://github.com/tesseract-ocr/tesseract">Tesseract 5</a> and curl installed, save your page as page.png and run these commands in the same directory. The result is written to out.txt.</p>
@@ -107,7 +107,7 @@ curl -fL -o tessdata/phist_v2.traineddata \
 tesseract page.png out -l phist_v2 --tessdata-dir ./tessdata --psm 3</code></pre>
 <p class="note">The file for HeOCR P-hist MEASURED v1.1 is named phist_v2.traineddata; the release version is v1.1.</p></div></details>
 </section>
-<p>HeOCR’s handwriting models are still experimental. <a href="benchmarks.html">See all benchmarks</a></p>
+<p><a href="benchmarks.html">See all benchmarks</a></p>
 </main>
 <footer class="site-footer">
 <div class="wrap foot">

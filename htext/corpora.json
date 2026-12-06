@@ -427,8 +427,8 @@
         "url": "https://he.wikisource.org"
       },
       "description": {
-        "en": "12,953 unpointed training lines from 39 pinned revisions of Orchot Tzadikim, Sefer HaYirah and Tomer Devorah. This increment adds to v1. Print collation is pending.",
-        "he": "12,953 שורות אימון ללא ניקוד מתוך 39 גרסאות מקובעות של אורחות צדיקים, ספר היראה ותומר דבורה. המאגר מוסיף ל־v1. השוואה למהדורות הדפוס עדיין ממתינה."
+        "en": "12,953 unpointed training lines from 39 pinned revisions of Orchot Tzadikim, Sefer HaYirah and Tomer Devorah. This increment adds to v1.",
+        "he": "12,953 שורות אימון ללא ניקוד מתוך 39 גרסאות מקובעות של אורחות צדיקים, ספר היראה ותומר דבורה. המאגר מוסיף ל־v1."
       },
       "rights_basis": {
         "en": "CC BY-SA 4.0 with attribution by source revision in the NOTICE and rights index.",
@@ -563,7 +563,7 @@
         "url": "https://he.wikisource.org"
       },
       "description": {
-        "en": "79,429 Hebrew training lines from four historical works and 137 pinned Wikisource revisions. Print collation is pending.",
+        "en": "79,429 Hebrew training lines from four historical works and 137 pinned Wikisource revisions.",
         "he": "79,429 שורות אימון בעברית מארבע יצירות היסטוריות ומ־137 גרסאות קבועות בוויקיטקסט. השוואה למהדורות דפוס טרם בוצעה."
       },
       "rights_basis": {
@@ -988,11 +988,7 @@
         "tag": "sefaria-v3-cc0",
         "date": "2026-11-27"
       },
-      "withdrawn": true,
-      "withdrawal_reason": {
-        "en": "The replacement removes material reserved for evaluation.",
-        "he": "בגרסה המחליפה הוסר חומר ששוריין להערכה."
-      }
+      "withdrawn": true
     },
     {
       "id": "sefaria-v3-by",

@@ -239,8 +239,7 @@ def version_history(row: dict, relatives: list[dict], lang: str) -> str:
     for release in (row, *relatives):
         for previous in release.get("withdrawn_versions", []):
             entries.append(
-                f'<bdi dir="ltr">{escape(previous["label"])}</bdi> · {escape(COPY[lang]["withdrawn"])}. '
-                f'{escape(previous["reason"][lang])}'
+                f'<bdi dir="ltr">{escape(previous["label"])}</bdi> · {escape(COPY[lang]["withdrawn"])}.'
             )
     for release in (*relatives, row):
         entries.extend(earlier_links(release))

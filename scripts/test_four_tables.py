@@ -64,7 +64,8 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual([r[1].strip().split(" ")[0] for r in found], ["heocr", "Rivok", "Rivok"])
                 self.assertEqual([re.search(r"[\d.]+%", re.sub(r"<[^>]+>", " ", r[3])).group(0) for r in found], values)
                 self.assertEqual(["mk-c" in r[3] for r in found], [True, False, False])
-            self.assertNotIn(f.WIDE[lang]["unresolved"].split(",")[0] + ",", order)
+            self.assertNotIn("unresolved", section)
+            self.assertNotIn("חד־משמעי", section)
             self.assertIn("Rivok Full", letters)
             self.assertNotIn("0.4.2", section)
             self.assertNotIn('class="extra"', section)               # all three rows stand, nothing behind a button
@@ -214,9 +215,8 @@ class FourTablesTest(unittest.TestCase):
 
     def test_order_uncertainty_is_visible_in_both_languages_and_family_rows_are_preserved(self):
         for lang in ("en", "he"):
-            for docs, key in (("official", "official_order_uncertainty"),):          # the scan sentence was removed (Shay, 2026-12-06)
-                self.assertIn(f.TEXT[lang][key], self.view(docs, "P", lang))
-                self.assertNotIn(f.TEXT[lang][key], self.view(docs, "O", lang))
+            for gone in ("אינם חד־משמעיים", "אינו חד־משמעי", "are unresolved", "is unresolved"):          # Shay, 2026-12-06: removed everywhere
+                self.assertNotIn(gone, self.pages[lang])
         shown = [r[1].split("Paid")[0].strip() for r in self.rows(self.view("all", "P")) if "extra" not in r[0]]
         self.assertEqual(sorted(s.replace("*", "") for s in shown),
                          sorted(["heocr 0.4.4", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "OpenAI gpt-6.1-terra", "Rivok Full",
@@ -252,7 +252,6 @@ class FourTablesTest(unittest.TestCase):
         for measure in f.MEASURES:
             all_row = next(r for r in self.rows(self.view("all", measure)) if r[1].startswith(openai))
             self.assertIn("OpenAI models had a part in completing", all_row[2])
-            self.assertIn("Office documents: 5 of 52 photos", all_row[2].replace("&#x27;", "'"))
             official_row = next(r for r in self.rows(self.view("official", measure)) if r[1].startswith(openai))
             self.assertIn("OpenAI models had a part in completing", official_row[2])
             self.assertIn('class="star"', official_row[2])
@@ -276,7 +275,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_notes_sit_behind_an_asterisk_and_are_read_when_the_table_is_opened(self):
         view = self.view("office", "P")
-        for start in ("Claude Haiku", "Gemini", "Google Document AI"):
+        for start in ("Claude Haiku", "Gemini"):
             label = next(r[2] for r in self.rows(view) if r[1].startswith(start))
             self.assertIn('<span class="star" aria-hidden="true">*</span>', label)
             self.assertIn("star-note", label)
@@ -338,7 +337,7 @@ class FourTablesTest(unittest.TestCase):
                           "registered test", "cautious check", "Held-out results only", "registered result", "automated check couldn't",
                           "Ran natively", "רשימת ההרצה", "JPEG", "ברשומת ההרצה", "תיאורי", "המבחן שהוגדר מראש", "מערך בדיקה סגור"):
                 self.assertNotIn(words, body, (lang, words))
-        for kept in ("safety filter refused", "were sent smaller", "repeated a few lines", "had a part in building", "low effort",
+        for kept in ("safety filter refused", "repeated a few lines", "had a part in building", "low effort",
                      "full system", "print kind chosen"):
             self.assertIn(kept, self.pages["en"].replace("&#x27;", "'"), kept)
 
