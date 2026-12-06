@@ -8,6 +8,7 @@ Every view is in the page: without JavaScript the controls still switch them (CS
 from __future__ import annotations
 
 import json
+import re
 from fractions import Fraction
 from pathlib import Path
 
@@ -691,6 +692,16 @@ def literature_section(lang, config, scores, version):
     rows = mark_best(literature_rows(lang, config, scores, version), columns, config["families"])
     table = render(lang, "literature-table", t["literature"], columns, [e(t["unpointed"]), e(t["pointed"])],
                    rows, lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
+    # each row carries its two figures, so the Show buttons can re-sort the rows on the visible column (script below)
+    ordered_rows = main_sets.ordered(rows)
+    head, _, body = table.partition("<tbody>")
+    cells = iter(ordered_rows)
+    def tag(match):
+        row = next(cells)
+        values = "".join(f' data-{k}="{float(row["figures"][c]["value"]):.6f}"' for k, c in (("u", "unpointed"), ("p", "pointed")) if "value" in row["figures"].get(c, {}))
+        return match.group(0)[:-1] + values + ">"
+    body = re.sub(r"<tr(?: class=\"[^\"]*\")?>", tag, body)
+    table = head + "<tbody>" + body
     pbyh, pointed = scores["pbyh"], scores["pointed"]
     notes = notes_box(lang, [e(t["lit_favours"]), e(t["literature_uncertainty"]),
                              f'{e(t["unpointed"])}: {main_sets.set_line(lang, "pbyh", scores)}',
@@ -714,7 +725,12 @@ def script():
             "function write(){var d=document.querySelector('input[name=docs]:checked'),m=document.querySelector('input[name=measure]:checked');"
             "if(d&&m)history.replaceState(null,'','#docs='+d.value+'&measure='+m.value);}"
             "document.querySelectorAll('#modern .controls input').forEach(function(i){i.addEventListener('change',write);});"
-            "window.addEventListener('hashchange',read);read();})();</script>\n")
+            "window.addEventListener('hashchange',read);read();})();"
+            "(function(){var b=document.querySelector('#literature-table tbody');if(!b)return;var rows=[].slice.call(b.rows);rows.forEach(function(r,i){r._i=i;});"
+            "function apply(){var c=document.querySelector('input[name=lit]:checked');var k=c&&c.value==='unpointed'?'u':c&&c.value==='pointed'?'p':null;var a=rows.slice();"
+            "if(k)a.sort(function(x,y){var u=parseFloat(x.getAttribute('data-'+k)),v=parseFloat(y.getAttribute('data-'+k)),nu=isNaN(u),nv=isNaN(v);"
+            "if(nu||nv)return nu===nv?x._i-y._i:(nu?1:-1);return u===v?x._i-y._i:u-v;});a.forEach(function(r){b.appendChild(r);});}"
+            "document.querySelectorAll('input[name=lit]').forEach(function(i){i.addEventListener('change',apply);});apply();})();</script>\n")
 
 
 def page(lang, data, config, scores, combined):
