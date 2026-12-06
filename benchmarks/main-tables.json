@@ -182,16 +182,7 @@
       },
       "columns": [
         "niqqud_kept"
-      ],
-      "view_notes": {
-        "heocr-0.4.4": [
-          {
-            "en": "On two book editions, 21 of 24 pages from one (Katzenelson 1910).",
-            "he": "שתי מהדורות: 21 מתוך 24 עמודים מאותה מהדורה (קצנלסון, 1910).",
-            "values": []
-          }
-        ]
-      }
+      ]
     }
   },
   "cells": {
