@@ -36,7 +36,9 @@ GROUPS = {
 COPY = {
     "en": {
         "title": "Datasets",
-        "source": "Catalog as of {date}. Rights and permitted uses are stated with each release.",
+        "source": "Catalog as of {date}; totals as of {totals_date}. Rights and permitted uses are stated with each release.",
+        "partial_scope": "part {scope} only",
+        "unverified": "Not yet verified: the 9,880 images of nonlegislative-phone-heavy-v1 (taken from the catalog) and the 95 pages of phone photos (in the source-page floor).",
         "coverage": "The dataset count includes superseded releases and collections. Images count every published release once: line-image pairs (real and synthetic) and page images; merged unions and copies are not counted again. Text lines are the three htext releases’ own totals, as on the htext page. Source pages are a floor: only some datasets state them.",
         "stats": {"datasets": "datasets", "documents": "documents or works", "pages": "source pages",
                   "images": "images", "lines": "lines", "text_lines": "text lines", "pages_min": "source pages (at least)", "words": "words", "characters": "characters", "bytes": "bytes"},
@@ -59,7 +61,9 @@ COPY = {
     },
     "he": {
         "title": "מאגרי נתונים",
-        "source": "הקטלוג מעודכן ל-{date}. תנאי השימוש וזכויות היוצרים מפורטים לצד כל גרסה.",
+        "source": "הקטלוג מעודכן ל-{date}; הסכומים מעודכנים ל-{totals_date}. תנאי השימוש וזכויות היוצרים מפורטים לצד כל גרסה.",
+        "partial_scope": "חלק {scope} בלבד",
+        "unverified": "טרם אומתו: 9,880 התמונות של nonlegislative-phone-heavy-v1 (נלקחו מהקטלוג) ו־95 עמודי צילומי הטלפון (שנכללים ברף התחתון של עמודי המקור).",
         "coverage": "מספר המאגרים כולל גם גרסאות שהוחלפו ואוספים מאוחדים. התמונות סופרות כל גרסה שפורסמה פעם אחת: זוגות שורה־ותמונה (אמיתיים וסינתטיים) ותמונות עמודים; איחודים והעתקים אינם נספרים שוב. שורות הטקסט הן סכומי שלוש גרסאות htext עצמן, כמו בעמוד htext. עמודי המקור הם רף תחתון: רק חלק מהמאגרים מציינים אותם.",
         "stats": {"datasets": "מאגרים", "documents": "מסמכים או יצירות", "pages": "עמודי מקור",
                   "images": "תמונות", "lines": "שורות", "text_lines": "שורות טקסט", "pages_min": "עמודי מקור (לפחות)", "words": "מילים", "characters": "תווים", "bytes": "בתים"},
@@ -265,7 +269,7 @@ def card(row: dict, lang: str, relatives: list[dict] | None = None) -> str:
     for key, value in {**row["counts"], **row.get("release_counts", {})}.items():
         if key == "pages" and (partial := row["partial_pages"]):
             subset = f'<bdi dir="ltr">{escape(partial["scope"])}</bdi>'
-            stats.append(statistic(key, partial["count"], lang) + f" ({subset})")
+            stats.append(statistic(key, partial["count"], lang) + " (" + COPY[lang]["partial_scope"].replace("{scope}", subset) + ")")
         elif value is not None:
             stats.append(statistic(key, value, lang))
     stats_html = ('        <div class="meta catalog-counts">' +
@@ -348,12 +352,15 @@ def catalog(data: dict, lang: str, *, summary: bool) -> str:
               ("pages_min", totals_file["source_pages_at_least"])]
     totals = " · ".join(statistic(name, count, lang) for name, count in fields if count is not None)
     as_of = data["as_of"]
+    totals_as_of = totals_file["as_of"]
     if lang == "he":  # Hebrew pages write dates as DD.MM.YYYY (owner review)
         year, month, day = as_of.split("-")
         as_of = f"{day}.{month}.{year}"
+        year, month, day = totals_as_of.split("-")
+        totals_as_of = f"{day}.{month}.{year}"
     date = f'<bdi dir="ltr">{escape(as_of)}</bdi>'
     head = [
-        f'    <p class="sub">{escape(t["source"]).replace("{date}", date)}</p>',
+        f'    <p class="sub">{escape(t["source"]).replace("{date}", date).replace("{totals_date}", f'<bdi dir="ltr">{escape(totals_as_of)}</bdi>')}</p>',
         f'    <p class="catalog-totals"><strong>{totals}</strong></p>',
     ]
     if summary:
@@ -372,7 +379,7 @@ def catalog(data: dict, lang: str, *, summary: bool) -> str:
             '    <div class="grid">', *cards, '    </div>',
             f'    <p><a href="datasets.html">{escape(t["full"])}</a></p>', '  </section>',
         ])
-    lines = ['  <section id="datasets">', *head, f'    <p class="sub">{escape(t["coverage"])}</p>']
+    lines = ['  <section id="datasets">', *head, f'    <p class="sub">{escape(t["coverage"])} {escape(t["unverified"])}</p>']
     for key, group in GROUPS.items():
         title = escape(group[lang])
         if key == "synthetic":
