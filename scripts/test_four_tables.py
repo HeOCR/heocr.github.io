@@ -33,7 +33,7 @@ class FourTablesTest(unittest.TestCase):
 
     def rows(self, html):
         return [(set(classes.split()), re.sub(r"<[^>]+>", "", label.split("<details")[0]).replace("*", ""), label, cells)
-                for classes, label, cells in re.findall(r'<tr(?: class="([^"]*)")?><th scope="row">(.*?)</th>(.*?)</tr>', html, re.S)]
+                for classes, label, cells in re.findall(r'<tr(?: class="([^"]*)")?(?: data-[a-z]="[^"]*")*><th scope="row">(.*?)</th>(.*?)</tr>', html, re.S)]
 
     def test_four_sections_and_old_links_still_land(self):
         for lang, html in self.pages.items():
@@ -289,6 +289,19 @@ class FourTablesTest(unittest.TestCase):
 
     def values(self, cells):
         return [re.sub(r"<[^>]+>", "", c.split("<details")[0]).split(" (")[0] for c in re.findall(r"<td.*?</td>", cells, re.S)]
+
+    def test_literature_rows_carry_their_figures_for_the_filter_sort(self):
+        for lang in ("en", "he"):
+            section = self.section("literature", lang)
+            tbody = section.split("<tbody>")[1]
+            trs = re.findall(r"<tr[^>]*>", tbody)
+            self.assertTrue(trs)
+            self.assertTrue(all("data-u=" in tr for tr in trs), "every row has its unpointed figure")
+            self.assertIn("data-p=", tbody)
+            self.assertIn("input[name=lit]", self.page_script(lang))
+
+    def page_script(self, lang):
+        return f.script()
 
     def test_old_books_and_literature_show_only_full_system_figures(self):
         old = next(r for r in self.rows(self.section("old-books")) if "ours" in r[0])
