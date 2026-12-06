@@ -1,9 +1,9 @@
 {
  "schema": "heocr.chooser.v1",
  "status": "may show only as signed by eval, by sha256",
- "heocr_version": "0.4.4",
- "site_commit": "921447498976e2f120d0baa7b3d7bd94ee09f421",
- "builder_sha256": "64fba84d34d830b8ef0c77de951ad8c2098220b4290da3c6e1d6d797ebb15f83",
+ "heocr_version": "0.4.5",
+ "site_commit": "2cdc895cab3702e21206104128f86311a3fcd717",
+ "builder_sha256": "49d67259d4dbcc6fecfa4b91a1344572e36fda2f3adf36946ed6f08fc8aa9ba0",
  "units": "percent; intervals [low, high] in percent, 95% where given",
  "presets": {
   "default": {
@@ -514,8 +514,8 @@
   "office_scan": {
    "title_he": "מסמכי משרד מודפסים, סריקות",
    "title_en": "Printed office documents, scans",
-   "set_he": "PH1 · 25 עמודים, 25 תמונות · heocr 0.4.4, נמדד ב-6.12.2026",
-   "set_en": "PH1 · 25 pages, 25 images · heocr 0.4.4, measured 6 December 2026",
+   "set_he": "PH1 · 25 עמודים, 25 תמונות · heocr 0.4.5, נמדד ב-6.12.2026",
+   "set_en": "PH1 · 25 pages, 25 images · heocr 0.4.5, measured 6 December 2026",
    "metrics": [
     {
      "key": "P",
@@ -534,30 +534,32 @@
    "rows": [
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.4",
-     "system_en": "heocr 0.4.4",
+     "system_he": "heocr 0.4.5",
+     "system_en": "heocr 0.4.5",
      "heocr": true,
      "paid": false,
      "values": {
-      "P": 0.2795,
-      "O": 0.2119
+      "P": 0.2527,
+      "O": 0.2581
      },
      "intervals": {
       "P": [
-       0.1015,
-       0.5107
+       0.1484,
+       0.3936
       ],
       "O": [
-       0.0817,
-       0.3898
+       0.1352,
+       0.4357
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.10–0.51% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.33% | אותיות בלבד, בלי סדר: מרווח 0.08–0.39% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.22%",
+     "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.15–0.39% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.24% | אותיות בלבד, בלי סדר: מרווח 0.14–0.44% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.25%",
      "notes_he": [
+      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
       "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
      ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 0.10–0.51% · the set's registered figure, pooled over all characters (errors not capped): 0.33% | Letters only, no order: interval 0.08–0.39% · the set's registered figure, pooled over all characters (errors not capped): 0.22%",
+     "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors, reading order included: interval 0.15–0.39% · the set's registered figure, pooled over all characters (errors not capped): 0.24% | Letters only, no order: interval 0.14–0.44% · the set's registered figure, pooled over all characters (errors not capped): 0.25%",
      "notes_en": [
+      "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice.",
       "The photo reader was developed after earlier results on these sets were known."
      ]
     },
@@ -846,8 +848,8 @@
   "office_phone": {
    "title_he": "מסמכי משרד מודפסים, צילומי טלפון",
    "title_en": "Printed office documents, phone photos",
-   "set_he": "PH1 · 25 עמודים, 27 תמונות · heocr 0.4.4, נמדד ב-6.12.2026",
-   "set_en": "PH1 · 25 pages, 27 images · heocr 0.4.4, measured 6 December 2026",
+   "set_he": "PH1 · 25 עמודים, 27 תמונות · heocr 0.4.5, נמדד ב-6.12.2026",
+   "set_en": "PH1 · 25 pages, 27 images · heocr 0.4.5, measured 6 December 2026",
    "metrics": [
     {
      "key": "P",
@@ -891,8 +893,8 @@
     },
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.4",
-     "system_en": "heocr 0.4.4",
+     "system_he": "heocr 0.4.5",
+     "system_en": "heocr 0.4.5",
      "heocr": true,
      "paid": false,
      "values": {
@@ -909,12 +911,14 @@
        1.7462
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.56–1.57% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.02% | אותיות בלבד, בלי סדר: מרווח 0.62–1.75% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.15%",
+     "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.56–1.57% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.02% | אותיות בלבד, בלי סדר: מרווח 0.62–1.75% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.15%",
      "notes_he": [
+      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
       "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
      ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 0.56–1.57% · the set's registered figure, pooled over all characters (errors not capped): 1.02% | Letters only, no order: interval 0.62–1.75% · the set's registered figure, pooled over all characters (errors not capped): 1.15%",
+     "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors, reading order included: interval 0.56–1.57% · the set's registered figure, pooled over all characters (errors not capped): 1.02% | Letters only, no order: interval 0.62–1.75% · the set's registered figure, pooled over all characters (errors not capped): 1.15%",
      "notes_en": [
+      "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice.",
       "The photo reader was developed after earlier results on these sets were known."
      ]
     },
@@ -1178,8 +1182,8 @@
   "hard_phone": {
    "title_he": "צילומי טלפון בתנאים קשים",
    "title_en": "Phone photos in hard conditions",
-   "set_he": "PS-v1 · 12 עמודים, 144 צילומים · heocr 0.4.4, נמדד ב-6.12.2026",
-   "set_en": "PS-v1 · 12 pages, 144 photos · heocr 0.4.4, measured 6 December 2026",
+   "set_he": "PS-v1 · 12 עמודים, 144 צילומים · heocr 0.4.5, נמדד ב-6.12.2026",
+   "set_en": "PS-v1 · 12 pages, 144 photos · heocr 0.4.5, measured 6 December 2026",
    "metrics": [
     {
      "key": "P",
@@ -1222,8 +1226,8 @@
    "rows": [
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.4",
-     "system_en": "heocr 0.4.4",
+     "system_he": "heocr 0.4.5",
+     "system_en": "heocr 0.4.5",
      "heocr": true,
      "paid": false,
      "values": {
@@ -1260,12 +1264,14 @@
        1.9781
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 2.22–6.08% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.66% | אותיות בלבד, בלי סדר: מרווח 2.34–6.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.92% | שטוח: מרווח 0.53–8.48% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.30% | בזווית: מרווח 3.30–14.63% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.99% | מקומט: מרווח 2.34–4.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.91% | חשוך: מרווח 0.81–1.98% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.44%",
+     "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 2.22–6.08% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.66% | אותיות בלבד, בלי סדר: מרווח 2.34–6.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.92% | שטוח: מרווח 0.53–8.48% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.30% | בזווית: מרווח 3.30–14.63% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.99% | מקומט: מרווח 2.34–4.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.91% | חשוך: מרווח 0.81–1.98% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.44%",
      "notes_he": [
+      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
       "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
      ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 2.22–6.08% · the set's registered figure, pooled over all characters (errors not capped): 3.66% | Letters only, no order: interval 2.34–6.35% · the set's registered figure, pooled over all characters (errors not capped): 3.92% | Flat: interval 0.53–8.48% · the set's registered figure, pooled over all characters (errors not capped): 3.30% | Angle: interval 3.30–14.63% · the set's registered figure, pooled over all characters (errors not capped): 6.99% | Crumpled: interval 2.34–4.16% · the set's registered figure, pooled over all characters (errors not capped): 2.91% | Dark: interval 0.81–1.98% · the set's registered figure, pooled over all characters (errors not capped): 1.44%",
+     "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors, reading order included: interval 2.22–6.08% · the set's registered figure, pooled over all characters (errors not capped): 3.66% | Letters only, no order: interval 2.34–6.35% · the set's registered figure, pooled over all characters (errors not capped): 3.92% | Flat: interval 0.53–8.48% · the set's registered figure, pooled over all characters (errors not capped): 3.30% | Angle: interval 3.30–14.63% · the set's registered figure, pooled over all characters (errors not capped): 6.99% | Crumpled: interval 2.34–4.16% · the set's registered figure, pooled over all characters (errors not capped): 2.91% | Dark: interval 0.81–1.98% · the set's registered figure, pooled over all characters (errors not capped): 1.44%",
      "notes_en": [
+      "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice.",
       "The photo reader was developed after earlier results on these sets were known."
      ]
     },
@@ -1764,8 +1770,8 @@
   "official_scan": {
    "title_he": "פרסומים רשמיים, סריקות",
    "title_en": "Official publications, scans",
-   "set_he": "P-mod-open v0.1 · תמונות סריקה של 22 מתוך 31 עמודי הקבוצה · heocr 0.4.4, נמדד ב-6.12.2026",
-   "set_en": "P-mod-open v0.1 · scan images of 22 of the set's 31 pages · heocr 0.4.4, measured 6 December 2026",
+   "set_he": "P-mod-open v0.1 · תמונות סריקה של 22 מתוך 31 עמודי הקבוצה · heocr 0.4.5, נמדד ב-6.12.2026",
+   "set_en": "P-mod-open v0.1 · scan images of 22 of the set's 31 pages · heocr 0.4.5, measured 6 December 2026",
    "metrics": [
     {
      "key": "P",
@@ -1835,6 +1841,35 @@
      "notes_he": [],
      "detail_en": "Character errors, reading order included: interval 4.97–19.01% · the set's registered figure, pooled over all characters (errors not capped): 10.56% | Letters only, no order: interval 2.46–9.34%",
      "notes_en": []
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.5",
+     "system_en": "heocr 0.4.5",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "P": 13.3223,
+      "O": 3.0891
+     },
+     "intervals": {
+      "P": [
+       4.4582,
+       23.7493
+      ],
+      "O": [
+       1.5044,
+       5.0329
+      ]
+     },
+     "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 4.46–23.75% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 10.28% | אותיות בלבד, בלי סדר: מרווח 1.50–5.03%",
+     "notes_he": [
+      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
+     ],
+     "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors, reading order included: interval 4.46–23.75% · the set's registered figure, pooled over all characters (errors not capped): 10.28% | Letters only, no order: interval 1.50–5.03%",
+     "notes_en": [
+      "The photo reader was developed after earlier results on these sets were known."
+     ]
     },
     {
      "id": "gemini-3-8-flash",
@@ -1966,35 +2001,6 @@
      "notes_en": []
     },
     {
-     "id": "heocr",
-     "system_he": "heocr 0.4.4",
-     "system_en": "heocr 0.4.4",
-     "heocr": true,
-     "paid": false,
-     "values": {
-      "P": 22.8171,
-      "O": 3.1978
-     },
-     "intervals": {
-      "P": [
-       10.031,
-       33.1535
-      ],
-      "O": [
-       1.6651,
-       4.9207
-      ]
-     },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 10.03–33.15% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 16.86% | אותיות בלבד, בלי סדר: מרווח 1.67–4.92%",
-     "notes_he": [
-      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
-     ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 10.03–33.15% · the set's registered figure, pooled over all characters (errors not capped): 16.86% | Letters only, no order: interval 1.67–4.92%",
-     "notes_en": [
-      "The photo reader was developed after earlier results on these sets were known."
-     ]
-    },
-    {
      "id": "rivok-lite",
      "system_he": "Rivok Lite",
      "system_en": "Rivok Lite",
@@ -2104,8 +2110,8 @@
   "official_phone": {
    "title_he": "פרסומים רשמיים, צילומי טלפון",
    "title_en": "Official publications, phone photos",
-   "set_he": "P-mod-open v0.1 · צילומי טלפון של 17 מתוך 31 עמודי הקבוצה · heocr 0.4.4, נמדד ב-6.12.2026",
-   "set_en": "P-mod-open v0.1 · phone photos of 17 of the set's 31 pages · heocr 0.4.4, measured 6 December 2026",
+   "set_he": "P-mod-open v0.1 · צילומי טלפון של 17 מתוך 31 עמודי הקבוצה · heocr 0.4.5, נמדד ב-6.12.2026",
+   "set_en": "P-mod-open v0.1 · phone photos of 17 of the set's 31 pages · heocr 0.4.5, measured 6 December 2026",
    "metrics": [
     {
      "key": "P",
@@ -2177,6 +2183,35 @@
      "notes_en": []
     },
     {
+     "id": "heocr",
+     "system_he": "heocr 0.4.5",
+     "system_en": "heocr 0.4.5",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "P": 11.4326,
+      "O": 2.6902
+     },
+     "intervals": {
+      "P": [
+       2.8543,
+       25.3953
+      ],
+      "O": [
+       2.2409,
+       3.3621
+      ]
+     },
+     "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 2.85–25.40% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.18% | אותיות בלבד, בלי סדר: מרווח 2.24–3.36%",
+     "notes_he": [
+      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
+     ],
+     "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors, reading order included: interval 2.85–25.40% · the set's registered figure, pooled over all characters (errors not capped): 6.18% | Letters only, no order: interval 2.24–3.36%",
+     "notes_en": [
+      "The photo reader was developed after earlier results on these sets were known."
+     ]
+    },
+    {
      "id": "gemini-3-8-flash",
      "system_he": "Gemini 3.8 Flash",
      "system_en": "Gemini 3.8 Flash",
@@ -2229,35 +2264,6 @@
      "notes_he": [],
      "detail_en": "Character errors, reading order included: interval 7.79–25.16% · the set's registered figure, pooled over all characters (errors not capped): 12.02% | Letters only, no order: interval 4.08–12.70%",
      "notes_en": []
-    },
-    {
-     "id": "heocr",
-     "system_he": "heocr 0.4.4",
-     "system_en": "heocr 0.4.4",
-     "heocr": true,
-     "paid": false,
-     "values": {
-      "P": 16.8717,
-      "O": 2.797
-     },
-     "intervals": {
-      "P": [
-       3.161,
-       32.1545
-      ],
-      "O": [
-       2.306,
-       3.5908
-      ]
-     },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 3.16–32.15% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 9.33% | אותיות בלבד, בלי סדר: מרווח 2.31–3.59%",
-     "notes_he": [
-      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
-     ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 3.16–32.15% · the set's registered figure, pooled over all characters (errors not capped): 9.33% | Letters only, no order: interval 2.31–3.59%",
-     "notes_en": [
-      "The photo reader was developed after earlier results on these sets were known."
-     ]
     },
     {
      "id": "rivok-paddle",
@@ -2444,8 +2450,8 @@
   "official_digital": {
    "title_he": "פרסומים רשמיים, עמודים מתוך PDF דיגיטלי",
    "title_en": "Official publications, pages from digital PDF files",
-   "set_he": "P-mod-open v0.1 · קובצי PDF דיגיטליים של 9 מתוך 31 עמודי הקבוצה · heocr 0.4.4, נמדד ב-6.12.2026",
-   "set_en": "P-mod-open v0.1 · digital PDF files of 9 of the set's 31 pages · heocr 0.4.4, measured 6 December 2026",
+   "set_he": "P-mod-open v0.1 · קובצי PDF דיגיטליים של 9 מתוך 31 עמודי הקבוצה · heocr 0.4.5, נמדד ב-6.12.2026",
+   "set_en": "P-mod-open v0.1 · digital PDF files of 9 of the set's 31 pages · heocr 0.4.5, measured 6 December 2026",
    "metrics": [
     {
      "key": "P",
@@ -2462,6 +2468,35 @@
    ],
    "main": "P",
    "rows": [
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.5",
+     "system_en": "heocr 0.4.5",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "P": 6.5006,
+      "O": 1.6889
+     },
+     "intervals": {
+      "P": [
+       0.5086,
+       42.0263
+      ],
+      "O": [
+       0.7033,
+       3.4642
+      ]
+     },
+     "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.51–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.37% | אותיות בלבד, בלי סדר: מרווח 0.70–3.46%",
+     "notes_he": [
+      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
+     ],
+     "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors, reading order included: interval 0.51–42.03% · the set's registered figure, pooled over all characters (errors not capped): 5.37% | Letters only, no order: interval 0.70–3.46%",
+     "notes_en": [
+      "The photo reader was developed after earlier results on these sets were known."
+     ]
+    },
     {
      "id": "gpt-6.1-terra",
      "system_he": "OpenAI gpt-6.1-terra",
@@ -2489,35 +2524,6 @@
      "detail_en": "Character errors, reading order included: interval 0.19–14.27% · the set's registered figure, pooled over all characters (errors not capped): 7.01% | Letters only, no order: interval 0.23–13.71%",
      "notes_en": [
       "OpenAI models had a part in completing some of the reference texts of the modern-print set."
-     ]
-    },
-    {
-     "id": "heocr",
-     "system_he": "heocr 0.4.4",
-     "system_en": "heocr 0.4.4",
-     "heocr": true,
-     "paid": false,
-     "values": {
-      "P": 15.51,
-      "O": 2.7021
-     },
-     "intervals": {
-      "P": [
-       6.4112,
-       42.0263
-      ],
-      "O": [
-       2.417,
-       3.4642
-      ]
-     },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 6.41–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 12.60% | אותיות בלבד, בלי סדר: מרווח 2.42–3.46%",
-     "notes_he": [
-      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות."
-     ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, reading order included: interval 6.41–42.03% · the set's registered figure, pooled over all characters (errors not capped): 12.60% | Letters only, no order: interval 2.42–3.46%",
-     "notes_en": [
-      "The photo reader was developed after earlier results on these sets were known."
      ]
     },
     {
@@ -2784,8 +2790,8 @@
   "reports_fields": {
    "title_he": "דוחות אמיתיים סרוקים: כמה שדות נקראו נכון",
    "title_en": "Real scanned reports: fields read correctly",
-   "set_he": "UC-W · 10 דוחות אמיתיים סרוקים, 335 עמודים (תמונות עמודים ב-300 DPI) · heocr 0.4.4, נמדד ב-6.12.2026",
-   "set_en": "UC-W · 10 real scanned reports, 335 pages (page images at 300 DPI) · heocr 0.4.4, measured 6 December 2026",
+   "set_he": "UC-W · 10 דוחות אמיתיים סרוקים, 335 עמודים (תמונות עמודים ב-300 DPI) · heocr 0.4.5, נמדד ב-6.12.2026",
+   "set_en": "UC-W · 10 real scanned reports, 335 pages (page images at 300 DPI) · heocr 0.4.5, measured 6 December 2026",
    "metrics": [
     {
      "key": "fields",
@@ -2858,22 +2864,22 @@
     },
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.4",
-     "system_en": "heocr 0.4.4",
+     "system_he": "heocr 0.4.5",
+     "system_en": "heocr 0.4.5",
      "heocr": true,
      "paid": false,
      "values": {
-      "fields": 73.1795
+      "fields": 76.4558
      },
      "intervals": {
       "fields": [
-       69.7656,
-       76.7845
+       72.9099,
+       80.1189
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שדות שנקראו נכון: הערכות על הקבוצה: 8 · מרווח 69.77–76.78% · מרווח מותאם 68.83–78.43%",
+     "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שדות שנקראו נכון: הערכות על הקבוצה: 9 · מרווח 72.91–80.12% · מרווח מותאם 71.59–81.57%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Fields read correctly: evaluations on this set: 8 · interval 69.77–76.78% · adjusted interval 68.83–78.43%",
+     "detail_en": "heocr 0.4.5, measured 6 December 2026 | Fields read correctly: evaluations on this set: 9 · interval 72.91–80.12% · adjusted interval 71.59–81.57%",
      "notes_en": []
     },
     {
@@ -3018,8 +3024,8 @@
   "old_print": {
    "title_he": "דפוס ישן (ספרים, עיתונים, חוקים), סריקות",
    "title_en": "Old print (books, newspapers, laws), scans",
-   "set_he": "P-hist-open v0.1 · 18 עמודים · heocr 0.4.4, נמדד ב-6.12.2026",
-   "set_en": "P-hist-open v0.1 · 18 pages · heocr 0.4.4, measured 6 December 2026",
+   "set_he": "P-hist-open v0.1 · 18 עמודים · heocr 0.4.5, נמדד ב-6.12.2026",
+   "set_en": "P-hist-open v0.1 · 18 pages · heocr 0.4.5, measured 6 December 2026",
    "metrics": [
     {
      "key": "filtered",
@@ -3038,8 +3044,8 @@
    "rows": [
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.4, סוג הדפוס נבחר: דפוס ישן",
-     "system_en": "heocr 0.4.4, print kind chosen: old print",
+     "system_he": "heocr 0.4.5, סוג הדפוס נבחר: דפוס ישן",
+     "system_en": "heocr 0.4.5, print kind chosen: old print",
      "heocr": true,
      "paid": false,
      "values": {
@@ -3056,10 +3062,14 @@
        17.3971
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים: הערכות על הקבוצה: 7 · מרווח 7.74–17.08% · מרווח מותאם 6.51–18.87% | כל השורות: הערכות על הקבוצה: 7 · מרווח 7.71–17.40% · מרווח מותאם 6.40–19.31% | סוג הדפוס שנבחר: ישן.",
-     "notes_he": [],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors: evaluations on this set: 7 · interval 7.74–17.08% · adjusted interval 6.51–18.87% | All lines: evaluations on this set: 7 · interval 7.71–17.40% · adjusted interval 6.40–19.31% | Print kind chosen: old print.",
-     "notes_en": []
+     "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים: הערכות על הקבוצה: 8 · מרווח 7.74–17.08% · מרווח מותאם 6.47–19.22% | כל השורות: הערכות על הקבוצה: 8 · מרווח 7.71–17.40% · מרווח מותאם 6.39–19.32% | סוג הדפוס שנבחר: ישן.",
+     "notes_he": [
+      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
+     ],
+     "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors: evaluations on this set: 8 · interval 7.74–17.08% · adjusted interval 6.47–19.22% | All lines: evaluations on this set: 8 · interval 7.71–17.40% · adjusted interval 6.39–19.32% | Print kind chosen: old print.",
+     "notes_en": [
+      "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice."
+     ]
     },
     {
      "id": "gpt-6.1-terra",
@@ -3321,8 +3331,8 @@
   "literature_old": {
    "title_he": "ספרות ללא ניקוד, מהדורות ישנות, סריקות",
    "title_en": "Unpointed literature, old editions, scans",
-   "set_he": "PBY-H v1 · 96 עמודים, 28 יצירות, 12 ספרים · heocr 0.4.4, נמדד ב-6.12.2026",
-   "set_en": "PBY-H v1 · 96 pages, 28 works, 12 books · heocr 0.4.4, measured 6 December 2026",
+   "set_he": "PBY-H v1 · 96 עמודים, 28 יצירות, 12 ספרים · heocr 0.4.5, נמדד ב-6.12.2026",
+   "set_en": "PBY-H v1 · 96 pages, 28 works, 12 books · heocr 0.4.5, measured 6 December 2026",
    "metrics": [
     {
      "key": "unpointed",
@@ -3335,26 +3345,28 @@
    "rows": [
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.4, סוג הדפוס נבחר: ספרות",
-     "system_en": "heocr 0.4.4, print kind chosen: literature",
+     "system_he": "heocr 0.4.5, סוג הדפוס נבחר: ספרות",
+     "system_en": "heocr 0.4.5, print kind chosen: literature",
      "heocr": true,
      "paid": false,
      "values": {
-      "unpointed": 2.8938
+      "unpointed": 2.8808
      },
      "intervals": {
       "unpointed": [
-       1.6581,
-       4.2881
+       1.6442,
+       4.278
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים: הערכות על הקבוצה: 7 · מרווח 1.66–4.29% · מרווח מותאם 1.47–4.81% · לפי ספרים 1.60–4.90%",
+     "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים: הערכות על הקבוצה: 8 · מרווח 1.64–4.28% · מרווח מותאם 1.45–4.82% · לפי ספרים 1.59–4.90%",
      "notes_he": [
-      "המערכת המלאה על הסט לאחר התיקון. התיקון הסתמך על תוצאות מסט המבחן."
+      "המערכת המלאה על הסט לאחר התיקון. התיקון הסתמך על תוצאות מסט המבחן.",
+      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
      ],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors: evaluations on this set: 7 · interval 1.66–4.29% · adjusted interval 1.47–4.81% · by printed book 1.60–4.90%",
+     "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors: evaluations on this set: 8 · interval 1.64–4.28% · adjusted interval 1.45–4.82% · by printed book 1.59–4.90%",
      "notes_en": [
-      "Full system on the repaired set; the repair was informed by held-out results."
+      "Full system on the repaired set; the repair was informed by held-out results.",
+      "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice."
      ]
     },
     {
@@ -3559,8 +3571,8 @@
   "pointed_old": {
    "title_he": "ספרות מנוקדת, מהדורות ישנות, סריקות",
    "title_en": "Pointed literature, old editions, scans",
-   "set_he": "PBY-H v0.1 מנוקד · 24 עמודים, 8 יצירות · heocr 0.4.4, נמדד ב-6.12.2026",
-   "set_en": "PBY-H v0.1 pointed · 24 pages, 8 works · heocr 0.4.4, measured 6 December 2026",
+   "set_he": "PBY-H v0.1 מנוקד · 24 עמודים, 8 יצירות · heocr 0.4.5, נמדד ב-6.12.2026",
+   "set_en": "PBY-H v0.1 pointed · 24 pages, 8 works · heocr 0.4.5, measured 6 December 2026",
    "metrics": [
     {
      "key": "pointed",
@@ -3624,8 +3636,8 @@
     },
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.4, סוג הדפוס נבחר: דפוס מנוקד",
-     "system_en": "heocr 0.4.4, print kind chosen: pointed",
+     "system_he": "heocr 0.4.5, סוג הדפוס נבחר: דפוס מנוקד",
+     "system_en": "heocr 0.4.5, print kind chosen: pointed",
      "heocr": true,
      "paid": false,
      "values": {
@@ -3637,10 +3649,14 @@
        13.8219
       ]
      },
-     "detail_he": "heocr 0.4.4, נמדד ב-6.12.2026 | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 7 · מרווח 8.92–13.82% · מרווח מותאם 7.96–14.56%",
-     "notes_he": [],
-     "detail_en": "heocr 0.4.4, measured 6 December 2026 | Character errors, points included: evaluations on this set: 7 · interval 8.92–13.82% · adjusted interval 7.96–14.56%",
-     "notes_en": []
+     "detail_he": "heocr 0.4.5, נמדד ב-6.12.2026 | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 8 · מרווח 8.92–13.82% · מרווח מותאם 7.89–14.60%",
+     "notes_he": [
+      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט המבחן הייתה ידועה ואחרי בדיקה פנימית שנכשלה בעמודים מוסתרים; המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
+     ],
+     "detail_en": "heocr 0.4.5, measured 6 December 2026 | Character errors, points included: evaluations on this set: 8 · interval 8.92–13.82% · adjusted interval 7.89–14.60%",
+     "notes_en": [
+      "The reading order of scanned pages was chosen after a held-out result was known, and after a failed internal check on hidden pages; these figures are not independent support for that choice."
+     ]
     },
     {
      "id": "rivok-full",
@@ -3866,11 +3882,11 @@
       ],
       "wer": null
      },
-     "detail_he": "heocr 0.2.0 (לא 0.4.4) | שגיאות תווים: מרווח 79.30–88.00%",
+     "detail_he": "heocr 0.2.0 (לא 0.4.5) | שגיאות תווים: מרווח 79.30–88.00%",
      "notes_he": [
       "קובץ הייחוס של המערך עשוי להיות פומבי מחוץ לשער הגישה שלו, ולכן הנתון הזה אינו תוצאה על מערך שהוחזק בצד."
      ],
-     "detail_en": "heocr 0.2.0 (not 0.4.4) | Character errors: interval 79.30–88.00%",
+     "detail_en": "heocr 0.2.0 (not 0.4.5) | Character errors: interval 79.30–88.00%",
      "notes_en": [
       "The set's reference file may be public outside its gate, so this figure is not a held-out result."
      ]
