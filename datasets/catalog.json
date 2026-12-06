@@ -710,7 +710,7 @@
     },
     {
       "id": "HeOCR/htext-cc0",
-      "revision": "92feb8354d93f6cda76840b9ecffbc4bb8aed3d7",
+      "revision": "e7aee62785f66f86a03113f3e537f141885c2fe6",
       "group": "text",
       "title": "htext-cc0",
       "description": {
@@ -723,16 +723,20 @@
         {
           "id": "10.5281/zenodo.24770908",
           "label": "v1.1"
+        },
+        {
+          "id": "10.5281/zenodo.24888533",
+          "label": "v1.2"
         }
       ],
       "counts": {
         "documents": null,
         "pages": null,
         "images": null,
-        "lines": 74309920,
+        "lines": 74308202,
         "words": null,
         "characters": null,
-        "bytes": 1254053641
+        "bytes": 1253197556
       },
       "partial_pages": null,
       "duplicates_sources": true
