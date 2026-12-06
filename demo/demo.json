@@ -22,8 +22,8 @@
   "clearance": {
     "by": "eval + clean",
     "date": "2026-12-06",
-    "receipt_sha256": null,
-    "verdict": "eval: no match in the wide set, P-mod-open, PDF-D T by sha/url (2026-12-06); training lineage: clean's receipt pending (the page says only that the image is in none of our sets)"
+    "receipt_sha256": "1e747c2173e827c7d8d7fe9fdad9dbe4f8ba7f70d5b165df8ae4505d1b4f837b",
+    "verdict": "clean: no hit for the PDF sha, the crop sha, the id or the URL in the lineage records searched (reservations incl. PDF-D T, htext, modern/pipeline/ops/synth-gen/lead manifests); test and sealed folders not opened, no pixel join. eval: PDF in no registered set (2026-12-06). Note: the sitting's document text is part of the htext Knesset text corpus, so the reference text is not independent of our text training."
   },
   "model": {
     "name": "heocr 0.4.5, defaults",
