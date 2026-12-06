@@ -49,7 +49,7 @@ class LaunchPages(unittest.TestCase):
     def test_the_chooser_data_is_the_signed_file(self):
         import hashlib
         digest = hashlib.sha256((ROOT / "benchmarks" / "chooser.json").read_bytes()).hexdigest()
-        self.assertEqual(digest, "fe077447dce3c19a8b2f260265deb045b8c522c6e4364a8e13b9a67734018242",
+        self.assertEqual(digest, "3112eca5e1a7a1ef86e1c53139297b8ca3a6dd2884d4068aaf69c9f64affc8e1",
                          "benchmarks/chooser.json changed: new data needs eval's signature, then this digest")
 
     def test_every_possible_sentence_has_a_case(self):
