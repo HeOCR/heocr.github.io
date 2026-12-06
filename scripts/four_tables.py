@@ -57,7 +57,6 @@ TEXT = {
         "once": "Each printed page counts once.",
         "combined": "Combined figure, set after the results were known; an image's error is capped at 100%.",
         "capped": "images whose error was capped at 100%: {n}", "registered": "The set's registered figure, pooled",
-        "scan_order_uncertainty": "For scanned pages, the difference in error rate including reading order is unresolved between heocr and Rivok Full.",
         "official_order_uncertainty": "The differences in error rate including reading order are unresolved between heocr and Rivok Full across all capture types on this set.",
         "literature_uncertainty": "On unpointed pages, the difference between heocr and Rivok Full is unresolved. Pointed figures are point estimates without a paired interval.",
         "official_source": "The official publications include public Knesset text. It may have been used in training external readers.",
@@ -95,7 +94,6 @@ TEXT = {
         "once": "כל עמוד מודפס נספר פעם אחת.",
         "combined": "נתון משולב שנקבע אחרי שהתוצאות היו ידועות; שגיאה של תמונה מוגבלת ל-100%.",
         "capped": "תמונות שהשגיאה שלהן הוגבלה ל-100%: {n}", "registered": "הנתון הרשום של הקבוצה, מצטבר",
-        "scan_order_uncertainty": "בסריקות, ההבדל בין heocr ל־Rivok Full במדד הכולל סדר קריאה אינו חד־משמעי.",
         "official_order_uncertainty": "בכל סוגי הקלט בקבוצה זו, ההבדלים בין heocr ל־Rivok Full במדד הכולל סדר קריאה אינם חד־משמעיים.",
         "literature_uncertainty": "בעמודים ללא ניקוד, ההבדל בין heocr ל־Rivok Full אינו חד־משמעי. הנתונים בעמודים המנוקדים הם אומדנים ללא רווח סמך להפרש בין הקוראים.",
         "official_source": "הפרסומים הרשמיים כוללים טקסט פומבי של הכנסת, שעשוי היה לשמש לאימון מנועים חיצוניים.",
@@ -400,9 +398,8 @@ def modern_section(lang, data, config, scores, combined):
                 above += f' {e(t["as_published"])}'
             above += "</p>"
             above += f'<p class="view-title">{e(t["choice_" + docs])} · {e(t["measure_" + measure])}</p>'
-            if measure == "P" and docs in {"all", "official"}:
-                note = t["scan_order_uncertainty"] if docs == "all" else t["official_order_uncertainty"]
-                above += f'<p class="note">{e(note)}</p>'
+            if measure == "P" and docs == "official":
+                above += f'<p class="note">{e(t["official_order_uncertainty"])}</p>'
             table = render(lang, f"modern-{docs}-{measure}", f'{t["choice_" + docs]} · {t["measure_" + measure]}', columns,
                            [e(t["col_" + c]) for c in columns], rows, lambda row, c: cell_html(lang, row, c), config["families"])
             views.append(f'<div class="view" data-docs="{docs}" data-measure="{measure}">{above}{table}</div>')
