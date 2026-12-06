@@ -27,7 +27,7 @@ COLUMNS = {"all": ("all", "photo", "scan"), "office": ("all", "photo", "scan"),
            "official": ("all", "photo", "scan", "digital"), "hard": ("all", "flat", "angle", "crumpled", "lowlight")}
 SET_OF = {"office": "ph1", "official": "p-mod-open", "hard": "psv1"}
 # one system's key (also the key in scorer's combined file) -> its id on PH1 / PS-v1 and its lane on P-mod-open
-HEOCR = "heocr-0.4.3"
+HEOCR = "heocr-0.4.4"
 SYSTEMS = {
     HEOCR: ("heocr", HEOCR), "rivok-full": ("rivok_tesseract", "rivok-full"),
     "rivok-lite": ("rivok_tesseract_lite", "rivok-lite"), "rivok-paddle": ("rivok_paddle", "rivok-paddle-native"),

@@ -79,7 +79,7 @@
           "old": "tessdata-fast"
         },
         "gpt-6.1-terra": {},
-        "heocr-0.4.3": {
+        "heocr-0.4.4": {
           "system": "heocr"
         }
       },
@@ -100,7 +100,7 @@
         "claude-haiku-5-5": {},
         "gemini-3-8-flash": {},
         "gpt-6.1-terra": {},
-        "heocr-0.4.3": {
+        "heocr-0.4.4": {
           "system": true
         }
       },
@@ -138,7 +138,7 @@
         "claude-haiku-5-5": {},
         "gemini-3-8-flash": {},
         "gpt-6.1-terra": {},
-        "heocr-0.4.3": {
+        "heocr-0.4.4": {
           "system": true
         }
       },
@@ -157,7 +157,7 @@
             ]
           }
         ],
-        "heocr-0.4.3": [
+        "heocr-0.4.4": [
           {
             "en": "Full system on the repaired set; the repair was informed by held-out results.",
             "he": "המערכת המלאה על הסט לאחר התיקון. התיקון הסתמך על תוצאות מסט המבחן.",
@@ -176,7 +176,7 @@
         "claude-haiku-5-5": {},
         "gemini-3-8-flash": {},
         "gpt-6.1-terra": {},
-        "heocr-0.4.3": {
+        "heocr-0.4.4": {
           "system": true
         }
       },
@@ -184,7 +184,7 @@
         "niqqud_kept"
       ],
       "view_notes": {
-        "heocr-0.4.3": [
+        "heocr-0.4.4": [
           {
             "en": "On two book editions, 21 of 24 pages from one (Katzenelson 1910).",
             "he": "שתי מהדורות: 21 מתוך 24 עמודים מאותה מהדורה (קצנלסון, 1910).",
@@ -1092,218 +1092,218 @@
         }
       }
     },
-    "p-hist-open|heocr-0.4.3|all": {
+    "p-hist-open|heocr-0.4.4|all": {
       "value": 12.81824023398551,
-      "evaluations": 6,
+      "evaluations": 7,
       "interval": [
         7.712734216493615,
         17.397074603264244
       ],
       "adjusted_interval": [
-        6.5657568238213395,
-        19.027981377966075
+        6.396655343611184,
+        19.30972772593634
       ],
-      "adjusted_of": 6,
+      "adjusted_of": 7,
       "source": {
-        "path": "heldout-043/phist.json",
-        "sha256": "6a3a7fa85d1122b376bcd860925e570a8ccc5f2aff3de4edc65f2ab0220b797f",
+        "path": "heldout-044/phist.json",
+        "sha256": "becb91d803438af1280b1b90ac5d3ff0fcf1737fc596900c0e6d558555c50484",
         "pointers": {
-          "value": "/lanes/heocr-0.4.3/all_eligible/cer",
+          "value": "/lanes/heocr-0.4.4-candidate/all_eligible/cer",
           "scale": 100,
           "evaluations": "/n_evaluations",
           "interval": [
-            "/lanes/heocr-0.4.3/all_eligible/ci95/0",
-            "/lanes/heocr-0.4.3/all_eligible/ci95/1"
+            "/lanes/heocr-0.4.4-candidate/all_eligible/ci95/0",
+            "/lanes/heocr-0.4.4-candidate/all_eligible/ci95/1"
           ],
           "adjusted_interval": [
-            "/lanes/heocr-0.4.3/all_eligible/adjusted_ci95/0",
-            "/lanes/heocr-0.4.3/all_eligible/adjusted_ci95/1"
+            "/lanes/heocr-0.4.4-candidate/all_eligible/adjusted_ci95/0",
+            "/lanes/heocr-0.4.4-candidate/all_eligible/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
       }
     },
-    "p-hist-open|heocr-0.4.3|filtered": {
+    "p-hist-open|heocr-0.4.4|filtered": {
       "value": 12.629263425253992,
-      "evaluations": 6,
+      "evaluations": 7,
       "interval": [
         7.7362380209494095,
         17.079638544041888
       ],
       "adjusted_interval": [
-        6.528885535675792,
-        18.699815014331307
+        6.508309643560025,
+        18.86893834236332
       ],
-      "adjusted_of": 6,
+      "adjusted_of": 7,
       "source": {
-        "path": "heldout-043/phist.json",
-        "sha256": "6a3a7fa85d1122b376bcd860925e570a8ccc5f2aff3de4edc65f2ab0220b797f",
+        "path": "heldout-044/phist.json",
+        "sha256": "becb91d803438af1280b1b90ac5d3ff0fcf1737fc596900c0e6d558555c50484",
         "pointers": {
-          "value": "/lanes/heocr-0.4.3/common_filtered/cer",
+          "value": "/lanes/heocr-0.4.4-candidate/common_filtered/cer",
           "scale": 100,
           "evaluations": "/n_evaluations",
           "interval": [
-            "/lanes/heocr-0.4.3/common_filtered/ci95/0",
-            "/lanes/heocr-0.4.3/common_filtered/ci95/1"
+            "/lanes/heocr-0.4.4-candidate/common_filtered/ci95/0",
+            "/lanes/heocr-0.4.4-candidate/common_filtered/ci95/1"
           ],
           "adjusted_interval": [
-            "/lanes/heocr-0.4.3/common_filtered/adjusted_ci95/0",
-            "/lanes/heocr-0.4.3/common_filtered/adjusted_ci95/1"
+            "/lanes/heocr-0.4.4-candidate/common_filtered/adjusted_ci95/0",
+            "/lanes/heocr-0.4.4-candidate/common_filtered/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
       }
     },
-    "p-mod-open|heocr-0.4.3|O": {
+    "p-mod-open|heocr-0.4.4|O": {
       "value": 2.760336249785555,
-      "evaluations": 4,
+      "evaluations": 5,
       "interval": [
         2.1735596306411757,
         3.6975639908965747
       ],
       "adjusted_interval": [
-        2.019606471534641,
-        4.066029070081591
+        2.0091476399459287,
+        4.098196392785571
       ],
-      "adjusted_of": 4,
+      "adjusted_of": 5,
       "source": {
-        "path": "heldout-043/modern.json",
-        "sha256": "ca01b8226b0ca435e58dd6ce82947e6788a7551f61f910904c9b88eca20283ce",
+        "path": "heldout-044/modern.json",
+        "sha256": "9ac82f9ea2ed2f9a902678e66d80928dcd73a673163c7c1c7336cb4ce7e637fe",
         "pointers": {
-          "value": "/pmod/lanes/heocr-0.4.3/O/filtered/pooled/cer",
+          "value": "/pmod/lanes/heocr-0.4.4-candidate/O/filtered/pooled/cer",
           "scale": 100,
           "evaluations": "/pmod/n_evaluations",
           "interval": [
-            "/pmod/lanes/heocr-0.4.3/O/filtered/pooled/ci95/0",
-            "/pmod/lanes/heocr-0.4.3/O/filtered/pooled/ci95/1"
+            "/pmod/lanes/heocr-0.4.4-candidate/O/filtered/pooled/ci95/0",
+            "/pmod/lanes/heocr-0.4.4-candidate/O/filtered/pooled/ci95/1"
           ],
           "adjusted_interval": [
-            "/pmod/lanes/heocr-0.4.3/O/filtered/pooled/adjusted_ci95/0",
-            "/pmod/lanes/heocr-0.4.3/O/filtered/pooled/adjusted_ci95/1"
+            "/pmod/lanes/heocr-0.4.4-candidate/O/filtered/pooled/adjusted_ci95/0",
+            "/pmod/lanes/heocr-0.4.4-candidate/O/filtered/pooled/adjusted_ci95/1"
           ],
           "adjusted_of": "/pmod/n_evaluations"
         }
       }
     },
-    "p-mod-open|heocr-0.4.3|P": {
+    "p-mod-open|heocr-0.4.4|P": {
       "value": 12.299950386278262,
-      "evaluations": 4,
+      "evaluations": 5,
       "interval": [
         6.209498712343535,
         20.450855106387465
       ],
       "adjusted_interval": [
-        4.68365083008186,
-        23.110438282317322
+        4.6073186716047125,
+        23.57290522041979
       ],
-      "adjusted_of": 4,
+      "adjusted_of": 5,
       "source": {
-        "path": "heldout-043/modern.json",
-        "sha256": "ca01b8226b0ca435e58dd6ce82947e6788a7551f61f910904c9b88eca20283ce",
+        "path": "heldout-044/modern.json",
+        "sha256": "9ac82f9ea2ed2f9a902678e66d80928dcd73a673163c7c1c7336cb4ce7e637fe",
         "pointers": {
-          "value": "/pmod/lanes/heocr-0.4.3/P/filtered/pooled/cer",
+          "value": "/pmod/lanes/heocr-0.4.4-candidate/P/filtered/pooled/cer",
           "scale": 100,
           "evaluations": "/pmod/n_evaluations",
           "interval": [
-            "/pmod/lanes/heocr-0.4.3/P/filtered/pooled/ci95/0",
-            "/pmod/lanes/heocr-0.4.3/P/filtered/pooled/ci95/1"
+            "/pmod/lanes/heocr-0.4.4-candidate/P/filtered/pooled/ci95/0",
+            "/pmod/lanes/heocr-0.4.4-candidate/P/filtered/pooled/ci95/1"
           ],
           "adjusted_interval": [
-            "/pmod/lanes/heocr-0.4.3/P/filtered/pooled/adjusted_ci95/0",
-            "/pmod/lanes/heocr-0.4.3/P/filtered/pooled/adjusted_ci95/1"
+            "/pmod/lanes/heocr-0.4.4-candidate/P/filtered/pooled/adjusted_ci95/0",
+            "/pmod/lanes/heocr-0.4.4-candidate/P/filtered/pooled/adjusted_ci95/1"
           ],
           "adjusted_of": "/pmod/n_evaluations"
         }
       }
     },
-    "pby-h-open|heocr-0.4.3|consonantal": {
-      "value": 2.8840662478583665,
-      "evaluations": 6,
+    "pby-h-open|heocr-0.4.4|consonantal": {
+      "value": 2.8938009449145943,
+      "evaluations": 7,
       "interval": [
-        1.6525012963004713,
-        4.287456021179503
+        1.6581098578302853,
+        4.2881494483768146
       ],
       "adjusted_interval": [
-        1.461287270295459,
-        4.787346623573492
+        1.4672871267150929,
+        4.808886834426372
       ],
-      "adjusted_of": 6,
+      "adjusted_of": 7,
       "source": {
-        "path": "heldout-043/pbyh.json",
-        "sha256": "d33150b66159b8fdbfc6f2f31c5d631e4fb0dd108eddcec69fbcc8b722596438",
+        "path": "heldout-044/pbyh.json",
+        "sha256": "f4208fe19d7dac3006dd43db38d5a49abefea3ad06258c8af38fb3f1b165b5ee",
         "pointers": {
-          "value": "/lanes/heocr-0.4.3/consonantal/cer",
+          "value": "/lanes/heocr-0.4.4-candidate/consonantal/cer",
           "scale": 100,
           "evaluations": "/n_evaluations",
           "interval": [
-            "/lanes/heocr-0.4.3/consonantal/cer_ci95_by_work/0",
-            "/lanes/heocr-0.4.3/consonantal/cer_ci95_by_work/1"
+            "/lanes/heocr-0.4.4-candidate/consonantal/cer_ci95_by_work/0",
+            "/lanes/heocr-0.4.4-candidate/consonantal/cer_ci95_by_work/1"
           ],
           "adjusted_interval": [
-            "/lanes/heocr-0.4.3/consonantal/adjusted_ci95_by_work/0",
-            "/lanes/heocr-0.4.3/consonantal/adjusted_ci95_by_work/1"
+            "/lanes/heocr-0.4.4-candidate/consonantal/adjusted_ci95_by_work/0",
+            "/lanes/heocr-0.4.4-candidate/consonantal/adjusted_ci95_by_work/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
       }
     },
-    "pby-h-open|heocr-0.4.3|consonantal_book": {
-      "value": 2.8840662478583665,
-      "evaluations": 6,
+    "pby-h-open|heocr-0.4.4|consonantal_book": {
+      "value": 2.8938009449145943,
+      "evaluations": 7,
       "interval": [
-        1.5895130985792847,
-        4.892020646035357
+        1.6005399411849779,
+        4.8957021787310495
       ],
       "adjusted_interval": [
-        1.353927212163814,
-        5.735961222765113
+        1.3400211452877973,
+        5.762289040500444
       ],
-      "adjusted_of": 6,
+      "adjusted_of": 7,
       "source": {
-        "path": "heldout-043/pbyh.json",
-        "sha256": "d33150b66159b8fdbfc6f2f31c5d631e4fb0dd108eddcec69fbcc8b722596438",
+        "path": "heldout-044/pbyh.json",
+        "sha256": "f4208fe19d7dac3006dd43db38d5a49abefea3ad06258c8af38fb3f1b165b5ee",
         "pointers": {
-          "value": "/lanes/heocr-0.4.3/consonantal/cer",
+          "value": "/lanes/heocr-0.4.4-candidate/consonantal/cer",
           "scale": 100,
           "evaluations": "/n_evaluations",
           "interval": [
-            "/lanes/heocr-0.4.3/consonantal/cer_ci95_by_book/0",
-            "/lanes/heocr-0.4.3/consonantal/cer_ci95_by_book/1"
+            "/lanes/heocr-0.4.4-candidate/consonantal/cer_ci95_by_book/0",
+            "/lanes/heocr-0.4.4-candidate/consonantal/cer_ci95_by_book/1"
           ],
           "adjusted_interval": [
-            "/lanes/heocr-0.4.3/consonantal/adjusted_ci95_by_book/0",
-            "/lanes/heocr-0.4.3/consonantal/adjusted_ci95_by_book/1"
+            "/lanes/heocr-0.4.4-candidate/consonantal/adjusted_ci95_by_book/0",
+            "/lanes/heocr-0.4.4-candidate/consonantal/adjusted_ci95_by_book/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
       }
     },
-    "pby-h-pointed|heocr-0.4.3|niqqud_kept": {
-      "value": 11.35313877808104,
-      "evaluations": 6,
+    "pby-h-pointed|heocr-0.4.4|niqqud_kept": {
+      "value": 11.39512912030233,
+      "evaluations": 7,
       "interval": [
-        8.901299856669796,
-        13.724709784411276
+        8.915762368953468,
+        13.821877507354907
       ],
       "adjusted_interval": [
-        7.970460911637383,
-        14.456481135599553
+        7.963147410358566,
+        14.562869867610273
       ],
-      "adjusted_of": 6,
+      "adjusted_of": 7,
       "source": {
-        "path": "heldout-043/pointed.json",
-        "sha256": "2500582e0e8ef88ce7b3795fa593c697ba5f9fe073012f0792bfd95bf039ea0b",
+        "path": "heldout-044/pointed.json",
+        "sha256": "5cedb167eec9263e1cc3a40d2f3aa04754d5b07a47d366cacd14188bf8c30635",
         "pointers": {
-          "value": "/lanes/heocr-0.4.3/niqqud_kept/cer",
+          "value": "/lanes/heocr-0.4.4-candidate/niqqud_kept/cer",
           "scale": 100,
           "evaluations": "/n_evaluations",
           "interval": [
-            "/lanes/heocr-0.4.3/niqqud_kept/ci95/0",
-            "/lanes/heocr-0.4.3/niqqud_kept/ci95/1"
+            "/lanes/heocr-0.4.4-candidate/niqqud_kept/ci95/0",
+            "/lanes/heocr-0.4.4-candidate/niqqud_kept/ci95/1"
           ],
           "adjusted_interval": [
-            "/lanes/heocr-0.4.3/niqqud_kept/adjusted_ci95/0",
-            "/lanes/heocr-0.4.3/niqqud_kept/adjusted_ci95/1"
+            "/lanes/heocr-0.4.4-candidate/niqqud_kept/adjusted_ci95/0",
+            "/lanes/heocr-0.4.4-candidate/niqqud_kept/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }

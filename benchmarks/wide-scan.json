@@ -1,9 +1,9 @@
 {
- "source": "eval's text and numbers, wide-scan-row.md sha256 b34c7265f96a42c08933f3f6f0ed7d02c3f58e846802af096e5c549f1c74f7a8 (restricted-eval#2955, #2957)",
- "version": "0.4.3",
- "evaluations": 3,
+ "source": "eval's text and numbers, wide-scan-row-044.md sha256 d4836516d806bdad4e6196df61f90995a72f0dc71ce74549602822ef4e9f27b3 (restricted-eval#2962, #2964)",
+ "version": "0.4.4",
+ "evaluations": 4,
  "rows": {
-  "heocr":      {"P": {"value": 9.3, "interval": [7.9, 10.8], "adjusted": [7.6, 11.1]}, "O": {"value": 7.0, "interval": [6.0, 8.1], "adjusted": [5.7, 8.4]}},
+  "heocr":      {"P": {"value": 9.3, "interval": [7.9, 10.8], "adjusted": [7.5, 11.2]}, "O": {"value": 7.0, "interval": [6.0, 8.1], "adjusted": [5.7, 8.4]}},
   "rivok-full": {"P": {"value": 14.0, "interval": [11.9, 16.4]}, "O": {"value": 7.2, "interval": [6.2, 8.3]}},
   "rivok-lite": {"P": {"value": 15.4, "interval": [13.1, 17.7]}, "O": {"value": 8.8, "interval": [7.7, 10.1]}}
  }
