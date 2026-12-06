@@ -76,6 +76,7 @@ HOME = {
         "demo_caption": "Six lines of rabbinic print from Sefer ehilat Mosheh (Lublin, 1906; public domain), as scanned by the University of Toronto for the Internet Archive. Beside them, the text HeOCR P-hist MEASURED v1.1 read, unedited, mistakes included.",
         "demo_note": "An illustration, not a measurement. The page is in none of our training, development or test sets.",
         "demo_alt": "A scanned strip of six lines of Hebrew rabbinic print",
+        "demo_about": "About this example",
         "demo_source": "The page on the Internet Archive",
         "demo_model": "The model",
     },
@@ -124,6 +125,7 @@ HOME = {
         "demo_caption": "שש שורות בדפוס רבני מתוך Sefer ehilat Mosheh (לובלין, 1906, נחלת הכלל), מתוך סריקה של אוניברסיטת טורונטו ב-Internet Archive. לצידן מופיע הפלט של HeOCR P-hist MEASURED v1.1 בדיוק כפי שהתקבל — כולל הטעויות.",
         "demo_note": "זאת דוגמה להמחשה בלבד, לא מדד ביצועים. העמוד הזה לא הופיע בשום שלב בנתוני האימון, הפיתוח או הבדיקה שלנו.",
         "demo_alt": "רצועה סרוקה של שש שורות בדפוס רבני עברי",
+        "demo_about": "על הדוגמה",
         "demo_source": "העמוד ב־Internet Archive",
         "demo_model": "המודל",
     },
@@ -219,9 +221,10 @@ def demo_section(lang: str) -> str:
         f'      <div class="card">\n        <img src="{shell.prefix(lang)}{image["path"]}" width="{width}" height="{height}" '
         f'alt="{html.escape(t["demo_alt"])}" style="width: 100%; height: auto">\n      </div>\n'
         f'      <div class="card" lang="he" dir="rtl">\n{lines}      </div>\n    </div>\n'
-        f'    <p class="sub">{html.escape(t["demo_caption"])}</p>\n'
-        f'    <p class="sub">{html.escape(t["demo_note"])} <a href="{demo["source"]["url"]}">{html.escape(t["demo_source"])}</a> · '
-        f'<a href="{demo["model"]["url"]}">{html.escape(t["demo_model"])}</a></p>\n  </section>\n'
+        f'    <details class="demo-more"><summary title="{html.escape(t["demo_about"])}" aria-label="{html.escape(t["demo_about"])}"></summary>\n'
+        f'      <p class="sub">{html.escape(t["demo_caption"])}</p>\n'
+        f'      <p class="sub">{html.escape(t["demo_note"])} <a href="{demo["source"]["url"]}">{html.escape(t["demo_source"])}</a> · '
+        f'<a href="{demo["model"]["url"]}">{html.escape(t["demo_model"])}</a></p>\n    </details>\n  </section>\n'
     )
 
 
