@@ -11,6 +11,7 @@ import re
 from urllib.error import HTTPError, URLError
 import urllib.request
 
+import cta
 import shell
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -317,7 +318,7 @@ def page(lang: str, version: dict, samples: list[dict]) -> str:
         + disclosure(t["limits"], f'<p>{e(t["limits_text"])}</p>')
         + disclosure(t["privacy"], donations + privacy)
         + section(t, "advanced", advanced)
-        + "</main>\n" + shell.footer([], lang) + shell.tail(lang)
+        + cta.next_help(lang, "proofreader_next") + "</main>\n" + shell.footer([], lang) + shell.tail(lang)
     )
 
 

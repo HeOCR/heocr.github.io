@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+Hebrew:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="heocr-cta.css?v=21988e13fd">
 <script>(function(){try{if(localStorage.getItem("heocr-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}})()</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -35,9 +36,8 @@
 <header class="site-header">
 <div class="wrap bar">
 <a class="brand" href="./" aria-label="HeOCR"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
-<nav class="site-nav" aria-label="ניווט באתר"><a href="download.html">הורדה</a><a href="benchmarks.html">מדדי ביצועים</a><a href="datasets.html">מאגרי נתונים</a><a href="htext.html">מאגרי טקסט</a><a href="rights.html">זכויות והסרה</a></nav>
+<nav class="site-nav" aria-label="ניווט באתר"><a href="download.html">הורדה</a><a href="benchmarks.html">מדדי ביצועים</a><a href="datasets.html">מאגרי נתונים</a><a href="htext.html">מאגרי טקסט</a><a href="rights.html">זכויות והסרה</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>אני רוצה לעזור!</a></nav>
 <div class="tools">
-<a class="btn primary help-cta" style="white-space:nowrap;font-size:0.8rem;padding-inline:9px" href="help.html">אני רוצה לעזור!</a>
 <div class="lang-toggle" role="group" aria-label="שפה / Language">
 <span aria-current="page" lang="he">עברית</span>
         <a href="en/" lang="en" hreflang="en">English</a>
@@ -53,12 +53,11 @@
 <h1><span class="bb" data-tag="h1 · 0.99">HeOCR</span></h1>
 <p class="lede">HeOCR הוא פרויקט קוד פתוח שמחלץ טקסט בעברית מכל סוג של מסמך — קובצי PDF ו-Office, דפי אינטרנט, סריקות וצילומים. הקוד, המודלים והנתונים זמינים לכולם, והכול רץ מקומית על המחשב או הטלפון שלכם.</p>
 <div class="links">
-      <a class="btn primary" href="help.html">אני רוצה לעזור!</a>
-      <a class="btn" href="which-tool.html">באיזה כלי כדאי לי להשתמש?</a>
       <a class="btn" href="download.html">הורדה</a>
       <a class="btn" href="benchmarks.html">מדדי ביצועים</a>
       <a class="btn" href="https://github.com/HeOCR">GitHub</a>
     </div>
+<div class="cta-doors"><a class="cta-ask" href="which-tool.html"><span class="cta-q" aria-hidden="true">?</span><span class="cta-body"><span class="cta-title">באיזה כלי כדאי לי להשתמש?</span><span class="cta-sentence" aria-hidden="true">אני רוצה לחלץ טקסט מ<span class="cta-pick">מסמכים משרדיים</span> <span class="cta-pick">בדפוס חדש</span></span><span class="cta-go">תשובה קצרה וטבלת השוואה <svg class="cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><a class="cta-help" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4M6.5 13h2"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill, var(--cta-accent))"/><path d="M15.5 11.5h2"/></svg><span class="cta-body"><span class="cta-title">אני רוצה לעזור!</span><span class="cta-line">מדפיסים כמה עמודים, מצלמים בטלפון ומעלים. התמונות שלכם מלמדות את HeOCR לקרוא עברית.</span></span><svg class="cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <div class="flow" aria-label="איך החלקים מתחברים"><span class="step">סריקות וטקסטים פתוחים</span> ← <span class="step">מחוללים</span> ← <span class="step">מאגרי נתונים</span> ← <span class="step">מודלים מאומנים</span> ← <span class="step">כלים ויישומים</span></div>
 </div>
 </div>
@@ -222,7 +221,7 @@
 <p>קרדיט לטקסטים: <a href="https://benyehuda.org">מתנדבי פרויקט בן-יהודה</a>. קרדיט לסריקות: <a href="https://www.nli.org.il">הספרייה הלאומית</a> והספריות השותפות ב-<a href="https://archive.org">Internet Archive</a>.</p>
 <p><a href="rights.html">זכויות והסרה</a> · <a href="code-signing.html">מדיניות חתימת קוד</a></p>
 <!-- shell:partner -->
-<p class="foot-partner"><span>בשיתוף עמותת דאטה-האק</span><a href="https://datahack.org.il"><img class="dh-day" src="assets/datahack-logo-dark-blue.svg" alt="DataHack" width="120" height="20"><img class="dh-night" src="assets/datahack-logo-white.png" alt="DataHack" width="126" height="20"></a></p>
+<p><a href="help.html">אני רוצה לעזור!</a></p><p class="foot-partner"><span>בשיתוף עמותת דאטה-האק</span><a href="https://datahack.org.il"><img class="dh-day" src="assets/datahack-logo-dark-blue.svg" alt="DataHack" width="120" height="20"><img class="dh-night" src="assets/datahack-logo-white.png" alt="DataHack" width="126" height="20"></a></p>
 <!-- /shell:partner -->
 </div>
 </div>

@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+Hebrew:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../heocr-cta.css?v=21988e13fd">
 <script>(function(){try{if(localStorage.getItem("heocr-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}})()</script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
@@ -33,9 +34,8 @@
 <header class="site-header">
 <div class="wrap bar">
 <a class="brand" href="./" aria-label="HeOCR"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
-<nav class="site-nav" aria-label="Site"><a href="#download">Download the proofreader</a></nav>
+<nav class="site-nav" aria-label="Site"><a href="#download">Download the proofreader</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>I want to help!</a></nav>
 <div class="tools">
-<a class="btn primary help-cta" style="white-space:nowrap;font-size:0.8rem;padding-inline:9px" href="help.html">I want to help!</a>
 <div class="lang-toggle" role="group" aria-label="Language / שפה">
 <span aria-current="page" lang="en">English</span>
         <a href="../proofreader.html" lang="he" hreflang="he">עברית</a>
@@ -125,12 +125,13 @@
 <section id="advanced"><h2>A difficult file for the brave</h2>
 <article class="card"><h3>Ha-Mevaser, first issue</h3><p class="meta">Published by Abraham Isaac Menkes · 1861 · 8 pages</p><p>On the first page of this newspaper, the app marks about 670 places to check and mixes up the columns.</p><div class="row"><a class="btn" href="../assets/proofreader/samples/07-hamevaser.pdf" aria-label="Download PDF · Ha-Mevaser, first issue" download>Download PDF</a><a href="https://commons.wikimedia.org/wiki/File:HaMevaser_(IE13905490).pdf">Original scan (Wikimedia Commons)</a></div></article>
 </section>
+<aside class="cta-next" aria-label="You can help without proofreading too: print and photograph pages."><p>You can help without proofreading too: print and photograph pages.</p><a class="cta-help" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4M6.5 13h2"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill, var(--cta-accent))"/><path d="M15.5 11.5h2"/></svg><span class="cta-body"><span class="cta-title">I want to help!</span><span class="cta-line">Print a few pages, photograph them with your phone and upload them. Your photos teach HeOCR to read Hebrew.</span></span><svg class="cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></aside>
 </main>
 <footer class="site-footer">
 <div class="wrap foot">
 <div class="foot-brand">He<b>OCR</b></div>
 <div class="foot-text">
-<p class="foot-partner"><span>In partnership with DataHack</span><a href="https://datahack.org.il"><img class="dh-day" src="../assets/datahack-logo-dark-blue.svg" alt="DataHack" width="120" height="20"><img class="dh-night" src="../assets/datahack-logo-white.png" alt="DataHack" width="126" height="20"></a></p>
+<p><a href="help.html">I want to help!</a></p><p class="foot-partner"><span>In partnership with DataHack</span><a href="https://datahack.org.il"><img class="dh-day" src="../assets/datahack-logo-dark-blue.svg" alt="DataHack" width="120" height="20"><img class="dh-night" src="../assets/datahack-logo-white.png" alt="DataHack" width="126" height="20"></a></p>
 </div>
 </div>
 </footer>

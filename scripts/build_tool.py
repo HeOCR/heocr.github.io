@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sentence  # noqa: E402
+import cta  # noqa: E402
 import shell  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -173,6 +174,7 @@ def build(lang: str, data: dict) -> str:
         f'<p class="note" id="near" hidden><strong>{e(t["near"])}</strong></p>\n<div id="tables">\n'
         + "".join(render_table(lang, i, table) for i, table in data["tables"].items())
         + f'</div>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n<p><a href="benchmarks.html">{e(t["all"])}</a></p>\n</div>\n'
+        + cta.next_help(lang, "tool_next")
         + sentence.data_block("tool-data", cases)
         + sentence.data_block("sentence-rules", rules(lang))
     )

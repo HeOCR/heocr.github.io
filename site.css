@@ -849,7 +849,6 @@ html { scroll-padding-top: 84px; }
   .site-header .brand { margin-inline-end: auto; }
   .site-header .lang-toggle { order: 1; }
   .site-header .theme-toggle { order: 2; }
-  .site-header .help-cta { order: 3; flex: none; }
   .site-header .site-nav { order: 4; flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: 0; }
   .site-header .site-nav::-webkit-scrollbar { display: none; }
   .site-header .site-nav a { flex: none; padding-inline: 8px; white-space: nowrap; }

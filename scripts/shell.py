@@ -44,9 +44,6 @@ TOOL_ASK = {"he": "באיזה כלי כדאי לי להשתמש?", "en": "Which 
 TOOL_HINT = {"he": "בוחרים את סוג המסמך ורואים את הטבלה המתאימה.", "en": "Pick your kind of document and see its table."}
 
 
-def tool_line(lang):
-    return f'<p><a href="{LINKED_PAGES["tool"]}">{TOOL_ASK[lang]}</a> {TOOL_HINT[lang]}</p>'
-
 
 LANG_DIR = {"he": "", "en": "en/"}  # Hebrew is the default language: the root
 LANGS = ("he", "en")
@@ -105,6 +102,12 @@ def page_url(lang: str, page: str) -> str:
     return f"{SITE}/{site_path(lang, page)}".replace("index.html", "")
 
 
+def _versioned(name: str) -> str:
+    import hashlib
+    from pathlib import Path
+    return f"{name}?v={hashlib.sha256((Path(__file__).resolve().parents[1] / name).read_bytes()).hexdigest()[:10]}"
+
+
 def head_assets(lang: str, title: str, desc: str | None, page: str) -> str:
     """Everything in <head> after the title: fonts, stylesheet, theme script, icons, link previews."""
     p = prefix(lang)
@@ -114,6 +117,7 @@ def head_assets(lang: str, title: str, desc: str | None, page: str) -> str:
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
         f'<link href="{FONTS}" rel="stylesheet">',
         f'<link rel="stylesheet" href="{p}site.css">',
+        f'<link rel="stylesheet" href="{p}{_versioned("heocr-cta.css")}">',
         f'<script>(function(){{try{{if(localStorage.getItem("{STORAGE_KEY}")==="dark")document.documentElement.dataset.theme="dark"}}catch(e){{}}}})()</script>',
         f'<link rel="icon" href="{p}favicon.svg" type="image/svg+xml">',
         f'<link rel="icon" href="{p}favicon.ico" sizes="48x48">',
@@ -154,10 +158,12 @@ def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_li
     if section_link:
         href, label = section_link
         nav += f'<a href="{e(href)}">{e(label)}</a>'
-    cta = f'<a class="btn primary help-cta" style="white-space:nowrap;font-size:0.8rem;padding-inline:9px" href="{_rel(lang, lang, "help")}">{HELP_CTA[lang]}</a>\n' if HELP_LIVE else ""
+    if HELP_LIVE:                                   # the design's small help link, last in the nav; the stylesheet hides it on a phone
+        import cta
+        nav += cta.help_small(lang, current=(page == "help"))
     return (f'<a class="skip" href="#main">{t["skip"]}</a>\n<header class="site-header">\n<div class="wrap bar">\n'
             f'<a class="brand" href="{_rel(lang, lang, "home")}" aria-label="HeOCR">{MARK}<span dir="ltr">He<b>OCR</b></span></a>\n'
-            f'<nav class="site-nav" aria-label="{t["nav_aria"]}">{nav}</nav>\n<div class="tools">\n{cta}'
+            f'<nav class="site-nav" aria-label="{t["nav_aria"]}">{nav}</nav>\n<div class="tools">\n'
             f'<div class="lang-toggle" role="group" aria-label="{t["lang_aria"]}">\n'
             f'<span aria-current="page" lang="{lang}">{t["lang_name"]}</span>\n'
             f'        <a href="{_rel(lang, other, page)}" lang="{other}" hreflang="{other}">{STR[other]["lang_name"]}</a>\n</div>\n'
@@ -170,7 +176,8 @@ DATAHACK_URL = "https://datahack.org.il"
 
 def partner(lang: str) -> str:
     """The partnership strip, the footer's last line on every page (DataHack logo from assets/)."""
-    return (f'<p class="foot-partner"><span>{STR[lang]["partner"]}</span>'
+    link = f'<p><a href="help.html">{HELP_CTA[lang]}</a></p>' if HELP_LIVE else ""
+    return (link + f'<p class="foot-partner"><span>{STR[lang]["partner"]}</span>'
             f'<a href="{DATAHACK_URL}"><img class="dh-day" src="{prefix(lang)}assets/datahack-logo-dark-blue.svg" '
             'alt="DataHack" width="120" height="20">'
             f'<img class="dh-night" src="{prefix(lang)}assets/datahack-logo-white.png" alt="DataHack" '
