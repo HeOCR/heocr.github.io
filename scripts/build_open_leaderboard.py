@@ -182,6 +182,9 @@ def main_submit(l, root):
     code1 = D["format_example"]
     code2 = D["score_command"]
     fields = "".join(f"<li>{f}</li>" for f in t["s3fields"])
+    space = D["links"].get("space")
+    space_button = (f'<a class="btn primary" href="{esc(space)}">{t["s3go"]}</a>' if space
+                    else f'<span class="btn" aria-disabled="true">{t["s3soon"]}</span>')      # unlinked until ops and lead say the Space is open
     return f'''<main id="main" class="lb lb-submit">
 <div class="lb-band"><div class="wrap page-head">
 <p class="lb-kicker"><a href="open-leaderboard.html">{t["s_back"]}</a></p>
@@ -195,7 +198,7 @@ def main_submit(l, root):
 <li id="step-2"><span class="n"><b>2</b>{t["step"]} 2</span><h2>{t["s2"]}</h2><p>{t["s2p"]}</p><pre class="lb-code">{esc(code1)}</pre><p>{t["s2check"]}</p><pre class="lb-code">{esc(code2)}</pre>
 <div class="go"><a href="{esc(D["links"]["format"])}">{t["s2fmt"]}</a><a href="{esc(D["links"]["score"])}">{t["s2score"]}</a></div></li>
 <li id="step-3"><span class="n"><b>3</b>{t["step"]} 3</span><h2>{t["s3"]}</h2><p>{t["s3p"]}</p><ul class="lb-fields">{fields}</ul>
-<div class="go"><a class="btn primary" href="{esc(D["links"]["space"])}">{t["s3go"]}</a></div></li>
+<div class="go">{space_button}</div></li>
 </ol>
 <div class="lb-after"><section><h2>{t["after"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["after_list"])}</ol></section>
 <section><h2>{t["rules"]}</h2><ul>{"".join(f"<li>{x}</li>" for x in t["rules_list"])}</ul></section></div>
@@ -233,7 +236,7 @@ def main():
         sys.exit("build_open_leaderboard: no systems in the data file")
     if not a.preview:
         links = data.get("links") or {}
-        missing = [k for k in ("sets", "space", "format", "score") if not links.get(k)]
+        missing = [k for k in ("sets", "format", "score") if not links.get(k)]          # "space" may be absent: the button then says it opens soon
         missing += [k for k in ("format_example", "score_command") if not data.get(k)]
         missing += [f"id of set {s['k']}" for s in data["sets"] if not s.get("soon") and not s.get("id")]
         if missing:

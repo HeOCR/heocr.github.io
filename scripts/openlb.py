@@ -136,6 +136,21 @@ T["en"].update({
   "rules_list": ["One row per system version per set. A resubmission before verification replaces the row; a new version is a new row.", "The training declaration is mandatory for every set: “trained” is shown and not ranked, with no blue mark; “not known” is shown as such.", "A row comes down if its reproduction fails, if its declaration is shown false, if the output is not from the declared system, at the submitter's request, on a rights complaint, or if the file broke the rules. The reason and date are in the history.", "Output files are published under CC0."],
 })
 
+T["he"].update({
+  "s2p": "מריצים את המערכת על כל תמונה ושומרים את הקריאה המלאה בסדר הקריאה שלה. מארזים קובץ ZIP אחד לכל מערך, ובו קובץ טקסט אחד בקידוד UTF-8 לכל מזהה תמונה, בשם <מזהה התמונה>.txt: כל מזהה פעם אחת, בלי קבצים נוספים, עד 20 MB.",
+  "s3p": "ב־Space מעלים את ה־ZIP וממלאים טופס. ה־Space בונה ממנו את הפרטים שיופיעו בטבלה (קובץ metadata בתוך ה־ZIP מתעלמים ממנו). עד שלוש העלאות ביום לכל מגיש.",
+  "s3fields": ["שם וגרסה", "פתוחה, חינמית־סגורה או בתשלום", "מקומית או בענן", "הגדרות", "פקודה או קונטיינר", "הצהרה על כל מערך: אומנה, לא אומנה או לא ידוע", "שם ציבורי של המגיש או הארגון", "הסכמה לפרסום הפלט ב־CC0"],
+  "s3soon": "ה־Space יפתח בקרוב",
+  "after_list": ["ה־Space בודק את הקובץ ומנקד בסקריפט הציבורי. קובץ נדחה עם הסיבה: מזהה חסר, מזהה לא מוכר או חוזר, קובץ נוסף, גדול מ־20 MB או פורמט שגוי.", "אחרי בדיקה קצרה השורה נכנסת לטבלה כ״דיווח עצמי״, עם התאריך ושם המגיש.", "אנחנו מנסים לשחזר אותה תוך 14 ימים. אם שחזרנו, היא מקבלת ✓ אומת; אם סירבנו או נכשלנו, היא מסומנת ״לא אומת״."],
+})
+T["en"].update({
+  "s2p": "Run your system on every image and save its whole reading, in its own reading order. Pack one ZIP per set with one UTF-8 text file per image id, named <image id>.txt: every id once, no extra files, up to 20 MB.",
+  "s3p": "In the Space, upload the ZIP and fill in a form. The Space builds the details that appear in the table from it (a metadata file inside the ZIP is ignored). At most three uploads a day per submitter.",
+  "s3fields": ["Name and version", "Open, free-closed or paid", "Local or cloud", "Settings", "Command or container", "A declaration per set: trained, not trained or not known", "Public name of the submitter or organisation", "Consent to publish the output under CC0"],
+  "s3soon": "The Space opens soon",
+  "after_list": ["The Space checks the file and scores it with the public script. A file is refused with the reason: a missing id, an unknown or repeated id, an extra file, more than 20 MB, or the wrong format.", "After a short check the row enters the table as “self-reported”, with the date and who submitted it.", "We try to reproduce it within 14 days. If we do, it gets ✓ verified; if we decline or fail, it is marked “not verified”."],
+})
+
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 
