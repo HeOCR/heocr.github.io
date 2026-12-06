@@ -32,6 +32,7 @@ GROUPS = {
     "text": {"en": "Text corpora", "he": "מאגרי טקסט"},
     "synthetic": {"en": "Synthetic and mixed training data", "he": "נתוני אימון סינתטיים ומשולבים"},
     "benchmarks": {"en": "Benchmarks", "he": "מאגרי הערכה"},
+    "contributors": {"en": "For contributors", "he": "למתנדבים"},
 }
 COPY = {
     "en": {
@@ -90,6 +91,8 @@ LICENSES = {
     "cc-by-4.0": {"en": "CC BY 4.0", "he": "CC BY 4.0"},
     "cc-by-sa-4.0": {"en": "CC BY-SA 4.0", "he": "CC BY-SA 4.0"},
     "apache-2.0": {"en": "Apache-2.0", "he": "Apache-2.0"},
+    "mixed-per-page": {"en": "No single licence: each page keeps its source’s licence (made-up pages CC0 1.0; official gazette pages public domain in Israel; literary excerpts public domain in Israel).",
+                       "he": "אין רישיון אחד: כל עמוד שומר את רישיון המקור שלו (עמודים בדויים ב־CC0 1.0; עמודי רשומות בנחלת הכלל בישראל; קטעי ספרות בנחלת הכלל בישראל)."},
     "mixed-benchmark": {"en": "CC0 for HeOCR captures and annotations. Source rights vary.",
                         "he": "תצלומי HeOCR והתיוגים ב־CC0. זכויות המקור משתנות לפי פריט."},
     "gazette": {"en": "CC0 annotations and metadata. Official source terms apply.",

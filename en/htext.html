@@ -47,7 +47,7 @@
 <h1><span class="bb" data-tag="h1 · 0.99">htext</span></h1>
 <p class="lede"><b>Open Hebrew text for training OCR recognizers.</b></p>
 <p class="note">Looking to extract text from a file or an image? Go to the <a href="download.html">download page</a>. This page is for people who build or train models.</p>
-<p class="lede">htext holds 80,181,424 lines of Hebrew text, plain and with niqqud. Every work or document carries its own rights record: its status in Israel and in the US, its licence and its credit line. htext is published as three releases, one per licence (CC0, CC BY, CC BY-SA), so you can pick the terms you need; the core release, htext-cc0, can be used without conditions.</p>
+<p class="lede">htext holds 80,179,706 lines of Hebrew text, plain and with niqqud. Every work or document carries its own rights record: its status in Israel and in the US, its licence and its credit line. htext is published as three releases, one per licence (CC0, CC BY, CC BY-SA), so you can pick the terms you need; the core release, htext-cc0, can be used without conditions.</p>
 <p class="note">Updated 2026-12-03. Figures come from each corpus card and are rebuilt from <a href="../htext/corpora.json">corpora.json</a>.</p>
 </div></div>
 <nav class="wrap" aria-label="On this page"><div class="toc"><a href="#releases">Releases</a><a href="#what">What htext is</a><a href="#corpora">Corpora</a><a href="#rights">Rights</a><a href="#use">Download and use</a><a href="#credit">Credit</a><a href="#licence">Licence</a></div></nav>
@@ -58,9 +58,10 @@
 <div class="grid">
 <article class="card catalog-card"><h3><bdi dir="ltr">htext-cc0</bdi></h3>
 <p>Public-domain text, CC0 text, and official texts that are not protected by copyright (laws, regulations, Knesset records, under section 6 of the Israeli Copyright Act).</p>
-<div class="catalog-licence"><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · <bdi dir="ltr">v1.1</bdi></div>
-<div class="meta"><span><bdi dir="ltr">74,309,920</bdi> lines</span></div>
-<div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-cc0/tree/92feb8354d93f6cda76840b9ecffbc4bb8aed3d7">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24770908">Zenodo</a></div>
+<div class="catalog-licence"><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · <bdi dir="ltr">v1.2</bdi></div>
+<div class="meta"><span><bdi dir="ltr">74,308,202</bdi> lines</span></div>
+<div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-cc0/tree/e7aee62785f66f86a03113f3e537f141885c2fe6">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24888533">Zenodo</a></div>
+        <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v1.1</bdi> · <a href="https://doi.org/10.5281/zenodo.24770908">Zenodo</a></li></ul></details>
 </article>
 <article class="card catalog-card"><h3><bdi dir="ltr">htext-by</bdi></h3>
 <p>Text whose source licence asks only for attribution (CC BY or equivalent).</p>
@@ -81,8 +82,8 @@
 <h2>What htext is</h2>
 <p>htext collects Hebrew text whose rights are clear enough to publish openly, and turns it into training lines for <a href="https://github.com/HeOCR/hocrsyngen">hocrsyngen</a>, HeOCR's synthetic page generator. The generator renders each line onto synthetic pages, so the recognizers learn real Hebrew vocabulary, spelling and punctuation, not only made-up text.</p>
 <p>Each source has its own builder, its own corpus and its own card. A build reads a pinned copy of the source, computes rights per entry, cleans and cuts the text, and checks that no line overlaps HeOCR's evaluation text. Only the files a card lists are published.</p>
-<div class="stats"><div class="stat"><b>80,181,424</b><span>lines</span></div><div class="stat"><b><span dir="ltr">3,873.7 MB</span></b><span>of text</span></div><div class="stat"><b>17</b><span>corpus versions</span></div></div>
-<p class="note">The total adds the line counts of the three published releases (htext-cc0, htext-by, htext-by-sa); they are de-duplicated builds from component versions that differ slightly from today’s source repositories (they include 98,682 lines of a withdrawn Project Ben-Yehuda version; the Knesset-laws part comes from an older commit and the BY-SA release is de-duplicated), so the per-source counts add up to 12,182 fewer in net.</p>
+<div class="stats"><div class="stat"><b>80,179,706</b><span>lines</span></div><div class="stat"><b><span dir="ltr">3,873.7 MB</span></b><span>of text</span></div><div class="stat"><b>17</b><span>corpus versions</span></div></div>
+<p class="note">The total adds the line counts of the three published releases (htext-cc0 v1.2, htext-by, htext-by-sa); they are de-duplicated builds from component versions that differ slightly from today’s source repositories, so the per-source counts differ from it slightly.</p>
 </section>
 <section id="corpora">
 <h2>Text sources</h2>
