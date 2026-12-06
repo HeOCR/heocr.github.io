@@ -64,10 +64,10 @@ TEXT = {
         "o_note": "In \u201cLetters only, no order\u201d the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
         "office_prefix": "Office documents: ", "lower": "Character errors, lower is better.",
         "reports_line": "10 real reports; share of fields read correctly, higher is better. These documents were published by the government. Paid services read them for this measurement; we don't redistribute the documents.",
-        "old_line": "{pages} pages of old print; character errors, lower is better.",
+        "old_line": "{pages} pages of old print; character errors, lower is better. Unpointed text only: the set's pages and regions are unpointed body text.",
         "literature_line": "{pages} pages, unpointed and pointed; character errors, lower is better.",
         "chars": "Character errors", "col_filtered": "Character errors", "col_all_lines": "All lines",
-        "unpointed": "Unpointed", "pointed": "Pointed",
+        "unpointed": "Unpointed", "pointed": "Pointed", "lit_show": "Show", "lit_both": "Both",
         "pbyh_intro": "Pages from public-domain Hebrew works in Project Ben-Yehuda, from printed books imaged from Internet Archive or Wikimedia Commons scans of the exact editions. The text has no vowel marks, and vowel marks and cantillation are removed from both sides before scoring.",
         "pbyh_intervals": "Intervals are 95%, from resampling works (28) and, separately, printed books (12). Pooled page CER, vowel marks and cantillation removed from both sides.",
         "lit_favours": "Both heocr figures measure the full system, with the print kind selected. Other families are represented by the reader with the lowest error on the unpointed pages.",
@@ -100,10 +100,10 @@ TEXT = {
         "o_note": "ב\u201eאותיות בלבד, בלי סדר\u201d שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
         "office_prefix": "מסמכי משרד: ", "lower": "שגיאות תווים, נמוך עדיף.",
         "reports_line": "10 דוחות אמיתיים; שיעור השדות שנקראו נכון, גבוה עדיף. המסמכים פורסמו על ידי הממשלה. שירותים בתשלום קראו אותם לצורך המדידה; אנחנו לא מפיצים את המסמכים.",
-        "old_line": "{pages} עמודים בדפוס ישן; שגיאות תווים, נמוך עדיף.",
+        "old_line": "{pages} עמודים בדפוס ישן; שגיאות תווים, נמוך עדיף. טקסט ללא ניקוד בלבד: העמודים והאזורים שנבדקו הם גוף טקסט ללא ניקוד.",
         "literature_line": "{pages} עמודים, ללא ניקוד ומנוקד; שגיאות תווים, נמוך עדיף.",
         "chars": "שגיאות תווים", "col_filtered": "שגיאות תווים", "col_all_lines": "כל השורות",
-        "unpointed": "ללא ניקוד", "pointed": "מנוקד",
+        "unpointed": "ללא ניקוד", "pointed": "מנוקד", "lit_show": "הצגה", "lit_both": "שניהם",
         "pbyh_intro": "עמודים מיצירות ספרות עבריות (ללא ניקוד) מפרויקט בן-יהודה, שמקורם בסריקות של המהדורות המקוריות ב-Internet Archive וב-Wikimedia Commons. לפני חישוב הציונים הוסרו סימני ניקוד וטעמים הן מטקסט המקור והן מפלט המנועים.",
         "pbyh_intervals": "רווחי הסמך הם ברמת ביטחון של 95%, וחושבו בשתי דרכים: לפי יצירות (28 יצירות) ובנפרד לפי ספרים (12 ספרים). שיעור השגיאות (CER) מחושב במצטבר לפי עמוד, לאחר הסרת סימני ניקוד וטעמים משני הצדדים.",
         "lit_favours": "שני הנתונים של heocr מתייחסים למערכת המלאה, עם בחירה של סוג הדפוס. בכל משפחה אחרת מוצג המנוע עם שיעור השגיאות הנמוך ביותר בעמודים ללא ניקוד.",
@@ -698,8 +698,9 @@ def literature_section(lang, config, scores, version):
                              f'{e(t["pointed"])}: {main_sets.set_line(lang, "pointed", scores)}',
                              e(rt["pointed_intro"]), e(rt["pointed_primary"]),
                              e(rt["pbyh_masked"].format(masked=pointed["masked_lines"]))])
+    controls = ('<div class="controls">' + choice_inputs("lit", t["lit_show"], [("both", t["lit_both"]), ("unpointed", t["unpointed"]), ("pointed", t["pointed"])], "both") + "</div>")
     return (f'<section id="literature" class="wrap domain">{anchors("literature")}{heading(lang, "literature", "PBY-H v1 · PBY-H v0.1")}'
-            f'<p class="note">{e(t["literature_line"].format(pages=pbyh["pages"] + pointed["pages"]))}</p>{table}{notes}</section>\n')
+            f'<p class="note">{e(t["literature_line"].format(pages=pbyh["pages"] + pointed["pages"]))}</p>{controls}{table}{notes}</section>\n')
 
 
 def script():

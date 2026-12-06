@@ -788,6 +788,9 @@ details.show-all[open] .when-open { display: inline; }
 #wide .view { display: none; }
 #wide .view-title { display: none; font-weight: 600; margin-block-end: 4px; }
 #wide:has(#wide-measure-P:checked) .view[data-measure="P"], #wide:has(#wide-measure-O:checked) .view[data-measure="O"] { display: block; }
+#literature:has(#lit-unpointed:checked) #literature-table :is(th, td):nth-child(3) { display: none; }
+#literature:has(#lit-pointed:checked) #literature-table :is(th, td):nth-child(2) { display: none; }
+@supports not selector(:has(*)) { #literature .controls { display: none; } }
 @supports not selector(:has(*)) { #wide .controls { display: none; } #wide .view, #wide .view-title { display: block; } }
 .benchmark-table .pending { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
 .legacy-anchor { display: block; position: relative; inset-block-start: -12px; }
