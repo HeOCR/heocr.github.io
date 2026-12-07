@@ -777,9 +777,10 @@ def external_table(lang, card):
                 figure["extra"] = tables.detail(tables.STR[lang], cell)
             figures[column] = figure
         overlap = entry.get("overlap")
-        disclosure = [f'<span class="row-note">* {e(overlap[lang])}</span>'] if overlap else []
+        disclosure = f'<small class="benchmark-fraction">* {e(overlap[lang])}</small>' if overlap else ""
         rows.append({"id": i, "family": str(i), "name": short(entry["name"][lang]) if isinstance(entry["name"], dict) else short(entry["name"]), "ours": entry.get("ours", False),
-                     "paid": entry.get("paid", False), "about": "", "star": bool(disclosure), "visible": disclosure,
+                     "paid": entry.get("paid", False), "about": disclosure, "about_label": main_sets.TEXT[lang]["about"],
+                     "star": bool(disclosure), "visible": [],
                      "rank": figures[1].get("value"), "figures": figures,
                      "choice_rank": next(figure["value"] for figure in figures.values() if "value" in figure)})
     families = [row["family"] for row in rows]
@@ -821,7 +822,10 @@ def external_section(lang, cards):
             content = (f'<p>{e(t["no_printed"])}.</p><p class="note">{e(t["checked"])}'
                        f'<time datetime="{e(checked)}" dir="ltr">{e(checked)}</time>.</p>')
         elif card.get("results"):
-            content = external_table(lang, card) + "".join(f'<p class="note">{e(note[lang])}</p>' for note in card["results"].get("notes", []))
+            content = external_table(lang, card)
+            notes = card["results"].get("notes", [])
+            if notes:
+                content += notes_box(lang, [e(note[lang]) for note in notes])
         else:
             content = f'<p>{e(t["soon"])}</p>'
         rendered.append(f'<article class="external-card" id="external-{e(card_id)}"><h3>{short(name)}</h3>'
