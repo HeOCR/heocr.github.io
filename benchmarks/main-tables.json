@@ -18,7 +18,8 @@
     "gemini",
     "openai",
     "mistral",
-    "dicta"
+    "dicta",
+    "gemma"
   ],
   "readers": {
     "google-vision": "google",
@@ -40,7 +41,8 @@
     "qwen3-vl-2b": null,
     "gpt-6.1-terra": "openai",
     "mistral-ocr-4": "mistral",
-    "dictarashi": "dicta"
+    "dictarashi": "dicta",
+    "gemma-4-31b-it": "gemma"
   },
   "sets": {
     "p-mod-open": {
@@ -86,7 +88,10 @@
         "heocr-0.4.6": {
           "system": "heocr"
         },
-        "mistral-ocr-4": {}
+        "mistral-ocr-4": {},
+        "gemma-4-31b-it": {
+          "paid": false
+        }
       },
       "earlier": {
         "paddle": {
@@ -1597,6 +1602,44 @@
           "interval": [
             "/pmod/figures/P/filtered/pooled/ci95/0",
             "/pmod/figures/P/filtered/pooled/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-mod-open|gemma-4-31b-it|O": {
+      "value": 810.94184251158,
+      "interval": [
+        217.65256263644866,
+        1563.3602050716913
+      ],
+      "source": {
+        "path": "gemma-20261207/result-gemma-pmod.json",
+        "sha256": "f5ad54ad71402fbc111eedac9a994d477c27138f5070ef7d3eb8c9af575fc9b9",
+        "pointers": {
+          "value": "/figures/O/filtered/pooled/cer",
+          "scale": 100,
+          "interval": [
+            "/figures/O/filtered/pooled/ci95/0",
+            "/figures/O/filtered/pooled/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-mod-open|gemma-4-31b-it|P": {
+      "value": 776.1797434261819,
+      "interval": [
+        217.8908283897401,
+        1459.2787481112837
+      ],
+      "source": {
+        "path": "gemma-20261207/result-gemma-pmod.json",
+        "sha256": "f5ad54ad71402fbc111eedac9a994d477c27138f5070ef7d3eb8c9af575fc9b9",
+        "pointers": {
+          "value": "/figures/P/filtered/pooled/cer",
+          "scale": 100,
+          "interval": [
+            "/figures/P/filtered/pooled/ci95/0",
+            "/figures/P/filtered/pooled/ci95/1"
           ]
         }
       }
