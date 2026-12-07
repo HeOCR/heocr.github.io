@@ -49,17 +49,26 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(len(ours), 1, (lang, [r[1] for r in rows]))
                 self.assertNotIn("extra", ours[0][0])
                 self.assertEqual([r[1] for r in rows if r[1].lower().startswith("heocr") and "ours" not in r[0]], [], lang)
-                self.assertTrue(ours[0][1].startswith("heocr 0.4.5"), ours[0][1])
+                self.assertTrue(ours[0][1].startswith("heocr 0.4.6"), ours[0][1])
                 self.assertNotIn("0.4.0", ours[0][1])
         for word in ("model alone", "off-domain", "MEASURED v1"):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
 
+    def test_the_wide_and_reports_sections_carry_heocr_row_notes_in_both_languages(self):
+        for lang, order, wide_order, calibration, reports in (
+                ("en", "chosen after a held-out result was known", "chosen after a result on this set was known", "tuned on calibration pages",
+                 "tuned on other reports from the same collection"),
+                ("he", "שתוצאה מסט מבחן סגור הייתה ידועה", "שתוצאה על הקבוצה הזאת הייתה ידועה", "כוונו על עמודי כיול", "כוונו על דוחות אחרים מאותו אוסף")):
+            wide, ucw = self.section("wide", lang), self.section("reports", lang)
+            self.assertEqual((wide.count(wide_order), wide.count(calibration)), (2, 2))       # one table per measure
+            self.assertEqual((ucw.count(order), ucw.count(reports), ucw.count(calibration)), (1, 1, 0))
+
     def test_the_wide_scan_section_shows_three_rows_and_the_unresolved_sentence_with_the_no_order_view_only(self):
         for lang in ("he", "en"):
             section = self.section("wide", lang)
             order, letters = section.split('<div class="view" data-measure="O">')
-            for part, values in ((order, ["8.5%", "14.0%", "15.4%"]), (letters, ["6.8%", "7.2%", "8.8%"])):
+            for part, values in ((order, ["8.4%", "14.0%", "15.4%"]), (letters, ["6.7%", "7.2%", "8.8%"])):
                 found = self.rows(part)
                 self.assertEqual([r[1].strip().split(" ")[0] for r in found], ["heocr", "Rivok", "Rivok"])
                 self.assertEqual([re.search(r"[\d.]+%", re.sub(r"<[^>]+>", " ", r[3])).group(0) for r in found], values)
@@ -73,13 +82,13 @@ class FourTablesTest(unittest.TestCase):
         self.assertNotIn("wide", self.section("modern").split("<h2>")[0].replace('id="modern" class="wrap domain"', ""))
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
-        allowed = {"heocr 0.4.5", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
+        allowed = {"heocr 0.4.6", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
-                   "heocr 0.4.5"}
+                   "heocr 0.4.6"}
         for table in re.findall(r"<table>.*?</table>", self.pages["en"], re.S):
             for _, _, label, _ in self.rows(table):
                 name = re.sub(r"<[^>]+>", "", re.split(r"<span class=\"star\"|<details|<span class=\"reader-access", label)[0]).strip()
-                self.assertIn(name, allowed | ({"heocr 0.4.5"} if table in self.section("wide") else set()))
+                self.assertIn(name, allowed | ({"heocr 0.4.6"} if table in self.section("wide") else set()))
         self.assertIn("claude-haiku-5-5", self.section("modern"))
         self.assertIn('Rivok Tesseract</bdi>, defaults', self.section("modern"))
 
@@ -137,7 +146,7 @@ class FourTablesTest(unittest.TestCase):
         def best(measure, column):
             return [name for _, name, _, cells in self.rows(self.view("hard", measure))
                     if "mk-c" in re.findall(r"<td.*?</td>", cells, re.S)[column]]
-        self.assertEqual([n.startswith("heocr 0.4.5") for n in best("P", 0)], [True])
+        self.assertEqual([n.startswith("heocr 0.4.6") for n in best("P", 0)], [True])
         self.assertEqual([n.startswith("Google Vision") for n in best("O", 0)], [True])
         row = next(r for r in self.rows(self.view("hard", "P")) if r[1].startswith("OpenAI gpt-6.1-terra"))
         self.assertNotIn('class="star"', row[2])                                     # no flag and no row note on this set
@@ -219,13 +228,13 @@ class FourTablesTest(unittest.TestCase):
                 self.assertNotIn(gone, self.pages[lang])
         shown = [r[1].split("Paid")[0].strip() for r in self.rows(self.view("all", "P")) if "extra" not in r[0]]
         self.assertEqual(sorted(s.replace("*", "") for s in shown),
-                         sorted(["heocr 0.4.5", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "OpenAI gpt-6.1-terra", "Rivok Full",
+                         sorted(["heocr 0.4.6", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "OpenAI gpt-6.1-terra", "Rivok Full",
                                  "Tesseract (Best)"]))
 
     def test_closed_a_table_is_our_row_and_the_best_of_each_family(self):
         shown = [r[1].split("Shown")[0] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]]
         self.assertEqual(sorted(re.split(r"Paid", s)[0].strip() for s in shown),            # the combined figure's family rows
-                         sorted(["heocr 0.4.5", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5",
+                         sorted(["heocr 0.4.6", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5",
                                  "OpenAI gpt-6.1-terra"]))
         letters = [r[1] for r in self.rows(self.view("office", "O")) if "extra" not in r[0]]
         self.assertEqual(sorted(r[1] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]), sorted(letters))
@@ -234,7 +243,7 @@ class FourTablesTest(unittest.TestCase):
         def marked(view, column, kind):
             return [name for classes, name, _, cells in self.rows(view)
                     if f"mk-{kind}" in re.findall(r"<td.*?</td>", cells, re.S)[column]]
-        openai, ours = "OpenAI gpt-6.1-terra", "heocr 0.4.5"
+        openai, ours = "OpenAI gpt-6.1-terra", "heocr 0.4.6"
         expected = {
             ("all", "P"): (openai, openai, openai),
             ("all", "O"): (ours, ours, openai),
@@ -258,7 +267,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertNotIn("OpenAI models had a part in completing", self.view("office", "P"))
         reports = [n.removesuffix(" Paid") for n in marked(self.section("reports"), 0, "c")]
         self.assertEqual(reports, ["Gemini 3.8 Flash"])                                      # higher is better there
-        lowest = {0: "heocr 0.4.5 print kind chosen", 1: "Gemini 3.8 Flash"}            # Shay 12-06: literature marks its best too
+        lowest = {0: "heocr 0.4.6 print kind chosen", 1: "Gemini 3.8 Flash"}            # Shay 12-06: literature marks its best too
         for column, winner in lowest.items():
             for kind in ("c", "o"):
                 self.assertEqual([n.removesuffix(" Paid") for n in marked(self.section("literature"), column, kind)], [winner], (column, kind))

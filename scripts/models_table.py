@@ -1,5 +1,5 @@
 """The models table shared by the home page and the download page: what a page is read with, where each model lives (pinned
-revisions from heocr 0.4.5's models.py), whether it ships in the package, and its licence."""
+revisions for heocr 0.4.6), whether it ships in the package, and its licence."""
 from __future__ import annotations
 
 import html
@@ -20,18 +20,20 @@ T = {
 }
 
 HF = "https://huggingface.co/HeOCR"
-# (names with their links, where, licence): the pins of heocr 0.4.5's models.py; "order" ships inside the wheel (no Hugging Face repo), n2 is the proofreader's, at its repo's current revision
+OLD_PRINT_HUB = f"{HF}/heocr-tess-oldprint"
+OLD_PRINT_REVISION = "d0b76e181a541ff8f94fab0b00fe95bd95a4f284"
+# Names and model card revisions from pipeline's 0.4.6 naming handoff. The order network ships inside the wheel.
 MODEL_ROWS = (
-    ((("heocr-lines-modern", f"{HF}/heocr-lines-modern/tree/9d25e1cbe2dcfea9a436e52e2617c31d744fcf8d"),), "package", "Apache-2.0"),
-    ((("heocr-lines-print", f"{HF}/heocr-lines-print/tree/bc8d98f74892b8d7b8365a956a54cebb1ac99b0c"),), "download", "Apache-2.0"),
-    ((("heocr modern MEASURED", f"{HF}/heocr-modern-measured/tree/4641f621ca4a212c5acf1d007f72b716bc2ca10f"),), "package", "Apache-2.0"),
-    ((("P-hist", f"{HF}/heocr-p-hist-measured/tree/43999beffe4e4cd88ee80317f237194ce782123b"),
-      ("literature", f"{HF}/heocr-literature-measured/tree/93cf3723b25ba9ca91a67d90d25add7dcc3b3954"),
-      ("pointed", f"{HF}/heocr-pointed-measured/tree/b95796498e6049fdda45af1faf6afba455524019"), "MEASURED"), "download", "Apache-2.0"),
-    ((("heocr-uvdoc-int8", f"{HF}/heocr-uvdoc-int8/tree/38c989780fa2738c9797c0b43f47287e4bd7638d"), "UVDOC"), "package", "MIT"),
+    ((("heocr-reader-modern v1.0", f"{HF}/heocr-reader-modern/tree/569a601b9349deb7ed743b28cb3a5d204966f0a5"),), "package", "Apache-2.0"),
+    ((("heocr-reader-print v1.0", f"{HF}/heocr-reader-print/tree/bc5a1b2608617bbeff88907edf6bf00f683d4a21"),), "download", "Apache-2.0"),
+    ((("heocr-tess-modern v1.0", f"{HF}/heocr-tess-modern/tree/d3a9c4214bfd04ff9701e724057853d272703c92"),), "package", "Apache-2.0"),
+    ((("heocr-tess-oldprint v1.1", f"{OLD_PRINT_HUB}/tree/{OLD_PRINT_REVISION}"),
+      ("heocr-tess-literature v1.0", f"{HF}/heocr-tess-literature/tree/3d0ac705c1160de30655d981e66474e9c396e2b2"),
+      ("heocr-tess-pointed v1.0", f"{HF}/heocr-tess-pointed/tree/729d1dd7202b29dae8985bcaa229788aa13c0256"), "MEASURED"), "download", "Apache-2.0"),
+    ((("heocr-flatten-uvdoc v1.0", f"{HF}/heocr-flatten-uvdoc/tree/0ba4107b4c4fbd58336e398a102c027c9e6276af"), "UVDOC"), "package", "MIT"),
     ((("PP-OCRv5 mobile", "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/tree/e6f4fa85f00e168c862bc462aebca69eef9b3d3d"), "PADDLE"), "package", "Apache-2.0"),
-    ((("order", "https://github.com/HeOCR/heocr/blob/v0.4.5/src/heocr/models_data/order.onnx"),), "package", "Apache-2.0"),
-    ((("heocr-lines-n2", f"{HF}/heocr-lines-n2/tree/5b66854542f8f5561bd4212e465cffc0139741e5"),), "app", "Apache-2.0"),
+    ((("heocr-order v1.0", "https://github.com/HeOCR/heocr/blob/v0.4.6/src/heocr/models_data/order.onnx"),), "package", "Apache-2.0"),
+    ((("heocr-reader-literature v1.0", f"{HF}/heocr-reader-literature/tree/63cf8292158e39846b64795730564657df670491"),), "app", "Apache-2.0"),
 )
 
 

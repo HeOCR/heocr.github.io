@@ -1,10 +1,73 @@
 {
- "source": "scorer's result file results-wide-046/result.json sha256 451616cea5ab8868b48222fefdebf4d8d4022bc7b2446b377cdd369772520982 (c046a, the release's reading; eval reproduced every cell, restricted-eval#3030); the two Rivok rows are as eval wrote them for 0.4.4 (wide-scan-row-044.md sha256 d4836516d806bdad4e6196df61f90995a72f0dc71ce74549602822ef4e9f27b3). Tags: heldout_informed_order; shaped after the document gate's failure on hidden pages.",
- "version": "0.4.5",
- "evaluations": 5,
- "rows": {
-  "heocr":      {"P": {"value": 8.5, "interval": [7.2, 9.9], "adjusted": [6.8, 10.3]}, "O": {"value": 6.8, "interval": [5.7, 7.9], "adjusted": [5.4, 8.2]}},
-  "rivok-full": {"P": {"value": 14.0, "interval": [11.9, 16.4]}, "O": {"value": 7.2, "interval": [6.2, 8.3]}},
-  "rivok-lite": {"P": {"value": 15.4, "interval": [13.1, 17.7]}, "O": {"value": 8.8, "interval": [7.7, 10.1]}}
- }
+  "source": "scorer's result file results-047-wide/result.json sha256 1329badecf0afb039bcbca2119f95b0c8033f6c135829f890e3a257d6c77da9f (heocr 0.4.6 as read from wheel sha256 4726ed8add921429ee735a83375154e4bf0f3f2f04333c3401e50ca9bed840e7; the release wheel was not yet published when this was built; eval reproduced every cell, restricted-eval#3056); the two Rivok rows are as eval wrote them for 0.4.4 (wide-scan-row-044.md sha256 d4836516d806bdad4e6196df61f90995a72f0dc71ce74549602822ef4e9f27b3). Tags: tuned_on_calibration; shaped after DEV pages; heldout_informed_order; shaped after the document gate's failure on hidden pages.",
+  "version": "0.4.6",
+  "evaluations": 6,
+  "rows": {
+    "heocr": {
+      "P": {
+        "value": 8.4,
+        "interval": [
+          7.1,
+          9.8
+        ],
+        "adjusted": [
+          6.7,
+          10.3
+        ]
+      },
+      "O": {
+        "value": 6.7,
+        "interval": [
+          5.7,
+          7.8
+        ],
+        "adjusted": [
+          5.4,
+          8.3
+        ]
+      }
+    },
+    "rivok-full": {
+      "P": {
+        "value": 14.0,
+        "interval": [
+          11.9,
+          16.4
+        ]
+      },
+      "O": {
+        "value": 7.2,
+        "interval": [
+          6.2,
+          8.3
+        ]
+      }
+    },
+    "rivok-lite": {
+      "P": {
+        "value": 15.4,
+        "interval": [
+          13.1,
+          17.7
+        ]
+      },
+      "O": {
+        "value": 8.8,
+        "interval": [
+          7.7,
+          10.1
+        ]
+      }
+    }
+  },
+  "view_notes": [
+    {
+      "en": "The reading order of scanned pages was chosen after a result on this set was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
+      "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה על הקבוצה הזאת הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
+    },
+    {
+      "en": "Some of this version's changes were tuned on calibration pages and shaped after development pages.",
+      "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
+    }
+  ]
 }
