@@ -16,7 +16,9 @@
     "tesseract",
     "claude",
     "gemini",
-    "openai"
+    "openai",
+    "mistral",
+    "dicta"
   ],
   "readers": {
     "google-vision": "google",
@@ -36,7 +38,9 @@
     "gemini-3-8-flash": "gemini",
     "kraken-7-2": null,
     "qwen3-vl-2b": null,
-    "gpt-6.1-terra": "openai"
+    "gpt-6.1-terra": "openai",
+    "mistral-ocr-4": "mistral",
+    "dictarashi": "dicta"
   },
   "sets": {
     "p-mod-open": {
@@ -116,6 +120,16 @@
         "gpt-6.1-terra": {},
         "heocr-0.4.6": {
           "system": true
+        },
+        "mistral-ocr-4": {},
+        "dictarashi": {
+          "paid": false,
+          "visible": [
+            {
+              "en": "Made for Rashi script",
+              "he": "נבנה לדפוס רש\"י"
+            }
+          ]
         }
       },
       "columns": [
@@ -151,6 +165,20 @@
             "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
             "values": []
           }
+        ],
+        "mistral-ocr-4": [
+          {
+            "en": "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us.",
+            "he": "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו.",
+            "values": []
+          }
+        ],
+        "dictarashi": [
+          {
+            "en": "Model: DictaRashi, by Dicta and Bar-Ilan University, licence CC BY-NC 4.0. Run offline on our Mac.",
+            "he": "המודל: DictaRashi, של דיקטה ואוניברסיטת בר־אילן, ברישיון CC BY-NC 4.0. הורץ בלי רשת במחשב Mac שלנו.",
+            "values": []
+          }
         ]
       }
     },
@@ -166,7 +194,8 @@
         "gpt-6.1-terra": {},
         "heocr-0.4.6": {
           "system": true
-        }
+        },
+        "mistral-ocr-4": {}
       },
       "columns": [
         "consonantal",
@@ -199,6 +228,13 @@
             "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
             "values": []
           }
+        ],
+        "mistral-ocr-4": [
+          {
+            "en": "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us.",
+            "he": "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו.",
+            "values": []
+          }
         ]
       }
     },
@@ -214,6 +250,16 @@
         "gpt-6.1-terra": {},
         "heocr-0.4.6": {
           "system": true
+        },
+        "mistral-ocr-4": {},
+        "dictarashi": {
+          "paid": false,
+          "visible": [
+            {
+              "en": "Made for Rashi script",
+              "he": "נבנה לדפוס רש\"י"
+            }
+          ]
         }
       },
       "columns": [
@@ -229,6 +275,20 @@
           {
             "en": "Some of this version's changes were tuned on calibration pages and shaped after development pages.",
             "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
+            "values": []
+          }
+        ],
+        "mistral-ocr-4": [
+          {
+            "en": "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us.",
+            "he": "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו.",
+            "values": []
+          }
+        ],
+        "dictarashi": [
+          {
+            "en": "Model: DictaRashi, by Dicta and Bar-Ilan University, licence CC BY-NC 4.0. Run offline on our Mac.",
+            "he": "המודל: DictaRashi, של דיקטה ואוניברסיטת בר־אילן, ברישיון CC BY-NC 4.0. הורץ בלי רשת במחשב Mac שלנו.",
             "values": []
           }
         ]
@@ -1347,6 +1407,158 @@
             "/lanes/heocr-0.4.6-candidate/niqqud_kept/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "p-hist-open|dictarashi|all": {
+      "value": 14.69721477476679,
+      "interval": [
+        9.730149193952139,
+        19.312276038823892
+      ],
+      "source": {
+        "path": "dictarashi-20261207/dictarashi-phist.json",
+        "sha256": "6569579080736dcf4919fa044b0fdcc54e55d415e655a394d1c8deacb46a14b4",
+        "pointers": {
+          "value": "/figures/all_eligible/cer",
+          "scale": 100,
+          "interval": [
+            "/figures/all_eligible/ci95/0",
+            "/figures/all_eligible/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|dictarashi|filtered": {
+      "value": 14.461629172714078,
+      "interval": [
+        9.564885496183207,
+        19.122189215242667
+      ],
+      "source": {
+        "path": "dictarashi-20261207/dictarashi-phist.json",
+        "sha256": "6569579080736dcf4919fa044b0fdcc54e55d415e655a394d1c8deacb46a14b4",
+        "pointers": {
+          "value": "/figures/common_filtered/cer",
+          "scale": 100,
+          "interval": [
+            "/figures/common_filtered/ci95/0",
+            "/figures/common_filtered/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|mistral-ocr-4|all": {
+      "value": 14.681704371717888,
+      "interval": [
+        8.657736468015308,
+        20.268078030579552
+      ],
+      "source": {
+        "path": "mistral-20261206/mistral-phist.json",
+        "sha256": "3f2acd5184e1ae9a8008467d668f5b51193ee4c43d31adf2592b88ed41a43b73",
+        "pointers": {
+          "value": "/figures/all_eligible/cer",
+          "scale": 100,
+          "interval": [
+            "/figures/all_eligible/ci95/0",
+            "/figures/all_eligible/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-hist-open|mistral-ocr-4|filtered": {
+      "value": 14.502449201741655,
+      "interval": [
+        8.705983524938897,
+        20.034843205574912
+      ],
+      "source": {
+        "path": "mistral-20261206/mistral-phist.json",
+        "sha256": "3f2acd5184e1ae9a8008467d668f5b51193ee4c43d31adf2592b88ed41a43b73",
+        "pointers": {
+          "value": "/figures/common_filtered/cer",
+          "scale": 100,
+          "interval": [
+            "/figures/common_filtered/ci95/0",
+            "/figures/common_filtered/ci95/1"
+          ]
+        }
+      }
+    },
+    "pby-h-open|mistral-ocr-4|consonantal": {
+      "value": 12.5214163335237,
+      "interval": [
+        3.1114857907743,
+        25.83004055469098
+      ],
+      "source": {
+        "path": "mistral-20261206/mistral-pbyh.clean.json",
+        "sha256": "0cc901628281ec553e57f67f0e59f2615f41f46affe17c17e0e8517ba52472d8",
+        "pointers": {
+          "value": "/figures/consonantal/cer",
+          "scale": 100,
+          "interval": [
+            "/figures/consonantal/cer_ci95_by_work/0",
+            "/figures/consonantal/cer_ci95_by_work/1"
+          ]
+        }
+      }
+    },
+    "pby-h-open|mistral-ocr-4|consonantal_book": {
+      "value": 12.5214163335237,
+      "interval": [
+        2.954540252248953,
+        31.79237774188262
+      ],
+      "source": {
+        "path": "mistral-20261206/mistral-pbyh.clean.json",
+        "sha256": "0cc901628281ec553e57f67f0e59f2615f41f46affe17c17e0e8517ba52472d8",
+        "pointers": {
+          "value": "/figures/consonantal/cer",
+          "scale": 100,
+          "interval": [
+            "/figures/consonantal/cer_ci95_by_book/0",
+            "/figures/consonantal/cer_ci95_by_book/1"
+          ]
+        }
+      }
+    },
+    "pby-h-pointed|dictarashi|niqqud_kept": {
+      "value": 51.642872139407935,
+      "interval": [
+        49.406648784849224,
+        54.6037536035771
+      ],
+      "source": {
+        "path": "dictarashi-20261207/dictarashi-pointed.json",
+        "sha256": "559755fc657570011d48ba4733d01e9a5e9f9dbcf06419c9e66df2476bff3f51",
+        "pointers": {
+          "value": "/figures/niqqud_kept/cer",
+          "scale": 100,
+          "interval": [
+            "/figures/niqqud_kept/ci95/0",
+            "/figures/niqqud_kept/ci95/1"
+          ]
+        }
+      }
+    },
+    "pby-h-pointed|mistral-ocr-4|niqqud_kept": {
+      "value": 25.761074952760865,
+      "interval": [
+        18.30310731200185,
+        32.62846961740435
+      ],
+      "source": {
+        "path": "mistral-20261206/mistral-pointed.json",
+        "sha256": "1f4c324a51da2edd7ce9e374955577f3a47eb8f1a7ffecf55c0e5ccf17df4825",
+        "pointers": {
+          "value": "/figures/niqqud_kept/cer",
+          "scale": 100,
+          "interval": [
+            "/figures/niqqud_kept/ci95/0",
+            "/figures/niqqud_kept/ci95/1"
+          ]
         }
       }
     }

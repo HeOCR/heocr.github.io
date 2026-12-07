@@ -115,12 +115,12 @@ class FourTablesTest(unittest.TestCase):
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
         allowed = {"heocr 0.4.6", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
-                   "heocr 0.4.6"}
+                   "Mistral OCR 4.1", "DictaRashi", "heocr 0.4.6"}
         our_tables = self.pages["en"].split('<section id="external-benchmarks"', 1)[0]
         for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
             for _, _, label, _ in self.rows(table):
                 name = re.sub(r"<[^>]+>", "", re.split(r"<span class=\"star\"|<details|<span class=\"reader-access", label)[0]).strip()
-                self.assertIn(name, allowed | ({"Mistral OCR 4.1"} if table in self.section("wide") else set()))
+                self.assertIn(name, allowed)
         self.assertIn("claude-haiku-5-5", self.section("modern"))
         self.assertIn('Rivok Tesseract</bdi>, defaults', self.section("modern"))
 
@@ -337,9 +337,25 @@ class FourTablesTest(unittest.TestCase):
             tbody = section.split("<tbody>")[1]
             trs = re.findall(r"<tr[^>]*>", tbody)
             self.assertTrue(trs)
-            self.assertTrue(all("data-u=" in tr for tr in trs), "every row has its unpointed figure")
+            self.assertEqual(sum("data-u=" not in tr for tr in trs), 1, "only DictaRashi was not run on the unpointed pages")
+            self.assertTrue(all("data-u=" in tr or "data-p=" in tr for tr in trs))
             self.assertIn("data-p=", tbody)
             self.assertIn("input[name=lit]", self.page_script(lang))
+
+    def test_rows_of_the_readers_added_later(self):
+        for lang, label, note in (("en", "Made for Rashi script", "paid service; run by HeOCR"),
+                                  ("he", "נבנה לדפוס רש", "שירות בתשלום; הורץ על ידי HeOCR")):
+            for name in ("old-books", "literature"):
+                section = self.section(name, lang)
+                dicta = next(tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "DictaRashi" in tr)
+                self.assertIn(label, dicta)
+                self.assertIn("CC BY-NC 4.0", dicta)
+                self.assertNotIn('class="reader-access', dicta)                  # a free model, not a paid service
+                mistral = next(tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "Mistral OCR 4.1" in tr)
+                self.assertEqual(mistral.count(note), 1, name)                    # once, though it holds for both columns
+            self.assertIn("Mistral OCR 4.1", self.section("reports", lang))
+            self.assertNotIn("DictaRashi", self.section("reports", lang))
+            self.assertNotIn("Mistral", self.section("modern", lang))             # not reproduced there yet: no row
 
     def page_script(self, lang):
         return f.script()

@@ -322,6 +322,27 @@
         "en": "Model {{gpt-6.1-terra}}; reasoning effort: low; up to 128,000 output tokens; images at original detail; one image per request, with a fixed transcription prompt.",
         "he": "מודל {{gpt-6.1-terra}}; {{reasoning effort: low}}; עד 128,000 אסימוני פלט; תמונות ברמת הפירוט המקורית; תמונה אחת בכל בקשה, עם הנחיית תמלול קבועה."
       }
+    },
+    {
+      "id": "mistral_ocr",
+      "family": "mistral",
+      "paid": true,
+      "name": {
+        "en": "{{Mistral OCR 4.1}}",
+        "he": "{{Mistral OCR 4.1}}"
+      },
+      "about": {
+        "en": "Model {{mistral-ocr-4}}, OCR endpoint; one image per request; no other setting.",
+        "he": "מודל {{mistral-ocr-4}}, בממשק ה־{{OCR}}; תמונה אחת בכל בקשה; בלי הגדרה נוספת."
+      },
+      "view_notes": [
+        {
+          "set": "ucw",
+          "en": "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us.",
+          "he": "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו.",
+          "values": []
+        }
+      ]
     }
   ],
   "recognizers": [
@@ -6379,6 +6400,25 @@
             "/lanes/a/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
+        }
+      }
+    },
+    "ucw|mistral_ocr|fields": {
+      "value": 77.69598089932352,
+      "interval": [
+        74.2042305872812,
+        81.301201529219
+      ],
+      "source": {
+        "path": "mistral-20261206/mistral-ucw.json",
+        "sha256": "5c6d8becde8f188380fbccdd4dbde1ddcacf0e4be5ad1c3b6a6c8733d9a52e1b",
+        "pointers": {
+          "value": "/figures/field_recall_pct",
+          "scale": 1,
+          "interval": [
+            "/figures/ci95/0",
+            "/figures/ci95/1"
+          ]
         }
       }
     }
