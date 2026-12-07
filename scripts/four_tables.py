@@ -41,9 +41,10 @@ SYSTEMS = {
     "google-vision": ("google_vision", "google-vision"), "google-docai": ("google_docai", "google-docai"),
     "gpt-6.1-terra": ("openai_terra", "gpt-6.1-terra"),
     "mistral-ocr-4": ("mistral_ocr", "mistral-ocr-4"),
+    "gemma-4-31b-it": ("gemma_4_31b", "gemma-4-31b-it"),
 }
 # measured on some choices only so far: a row only where the choice has a figure for it, never a row of empty cells
-WHERE_MEASURED = ("gpt-6.1-terra", "mistral-ocr-4")
+WHERE_MEASURED = ("gpt-6.1-terra", "mistral-ocr-4", "gemma-4-31b-it")
 PMOD_CAPTURE = {"photo": ("phone-a", "phone-b"), "digital": ("issuer-render",)}
 
 TEXT = {
@@ -126,7 +127,7 @@ NAMES = {
     "tessdata-best": "Tesseract (Best)", "best": "Tesseract (Best)", "tessdata-fast": "Tesseract (Fast)", "fast": "Tesseract (Fast)",
     "google-vision": "Google Vision", "google-docai": "Google Document AI", "google-docai-ocr": "Google Document AI",
     "google-drive-ocr": "Google Drive", "google-drive": "Google Drive", "claude-haiku-5-5": "Claude Haiku 5.5",
-    "gemini-3-8-flash": "Gemini 3.8 Flash", "gpt-6.1-terra": "OpenAI gpt-6.1-terra", "mistral-ocr-4": "Mistral OCR 4.1", "dictarashi": "DictaRashi", "kraken-7-2": "Kraken", "qwen3-vl-2b": "Qwen3-VL-2B",
+    "gemini-3-8-flash": "Gemini 3.8 Flash", "gpt-6.1-terra": "OpenAI gpt-6.1-terra", "mistral-ocr-4": "Mistral OCR 4.1", "dictarashi": "DictaRashi", "gemma-4-31b-it": "Gemma 4 31B", "kraken-7-2": "Kraken", "qwen3-vl-2b": "Qwen3-VL-2B",
 }
 # where an old link to one set should land: its section, and for section 1 the choice that shows the set
 LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open": ("modern", "official"), "ucw": ("reports", None),
@@ -324,7 +325,8 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
         # a family's row is chosen once, on the combined figure's main measure; until it is there, on the view's own
         chosen = figure_of("all", "all", system, "P", data, config, scores, combined).get("value")
         row["choice_rank"] = chosen if chosen is not None else figure_of(docs, "all", system, "P", data, config, scores, combined).get("value")
-        row["visible"], row["notes"] = [], star_notes(lang, docs, data, system, entry)
+        row["notes"] = star_notes(lang, docs, data, system, entry)
+        row["visible"] = [f'<span class="row-note">{e(label[lang])}</span>' for label in entry.get("visible", [])]      # in view on the row
         rows.append(row)
     if docs == "official":                                               # a reader not measured on all three has no row in "all"
         delivered = "official" in combined.get("views", {})

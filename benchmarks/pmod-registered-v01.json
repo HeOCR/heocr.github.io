@@ -215,6 +215,23 @@
     "chars": 11455,
     "cer": 0.2381492797904845
    }
+  },
+  "gemma-4-31b-it": {
+   "scan": {
+    "edits": 151564,
+    "chars": 22828,
+    "cer": 6.639390222533731
+   },
+   "photo": {
+    "edits": 368700,
+    "chars": 36262,
+    "cer": 10.167668633831559
+   },
+   "digital": {
+    "edits": 27292,
+    "chars": 11455,
+    "cer": 2.382540375381929
+   }
   }
  },
  "added": [
@@ -223,6 +240,13 @@
    "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
    "lanes": [
     "mistral-ocr-4"
+   ]
+  },
+  {
+   "path": "gemma-20261207/result-gemma-pmod.json",
+   "sha256": "f5ad54ad71402fbc111eedac9a994d477c27138f5070ef7d3eb8c9af575fc9b9",
+   "lanes": [
+    "gemma-4-31b-it"
    ]
   }
  ]

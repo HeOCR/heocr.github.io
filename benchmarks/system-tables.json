@@ -347,6 +347,29 @@
         "en": "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us.",
         "he": "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו."
       }
+    },
+    {
+      "id": "gemma_4_31b",
+      "family": "gemma",
+      "paid": false,
+      "name": {
+        "en": "{{Gemma 4 31B}}",
+        "he": "{{Gemma 4 31B}}"
+      },
+      "about": {
+        "en": "{{google/gemma-4-31B-it}}, licence {{Apache-2.0}}; the fixed transcription prompt; greedy; one attempt per image.",
+        "he": "{{google/gemma-4-31B-it}}, ברישיון {{Apache-2.0}}; הנחיית התמלול הקבועה; פענוח חמדני; ניסיון אחד לכל תמונה."
+      },
+      "visible": [
+        {
+          "en": "General vision-language model, not trained for Hebrew OCR by us",
+          "he": "מודל ראייה־שפה כללי, שלא אומן על ידינו ל־OCR בעברית"
+        }
+      ],
+      "every_view_note": {
+        "en": "Model google/gemma-4-31B-it, revision 842da3794eaa0b77d5f08bae87a17459d91ff475; run on a rented GPU. Errors are capped at 100% per image; the cap touched 11 of 65 images (order included) and 12 of 65 (letters only). On 11 of the 65 images the output is a very long run of mostly repeated text, which the set's registered figure counts in full.",
+        "he": "מודל google/gemma-4-31B-it, גרסה 842da3794eaa0b77d5f08bae87a17459d91ff475; הורץ על GPU שכור. השגיאה בכל תמונה מוגבלת ל־100%; ההגבלה נגעה ב־11 מתוך 65 תמונות (כולל סדר) וב־12 מתוך 65 (אותיות בלבד). ב־11 מתוך 65 התמונות הפלט הוא רצף ארוך מאוד של טקסט שרובו חוזר על עצמו, והמדד הרשום של הקבוצה סופר אותו במלואו."
+      }
     }
   ],
   "recognizers": [

@@ -121,7 +121,7 @@ class FourTablesTest(unittest.TestCase):
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
         allowed = {"heocr 0.4.6", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
-                   "Mistral OCR 4.1", "DictaRashi", "heocr 0.4.6"}
+                   "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "heocr 0.4.6"}
         our_tables = self.pages["en"].split('<section id="external-benchmarks"', 1)[0]
         for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
             for _, _, label, _ in self.rows(table):
@@ -361,6 +361,20 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(mistral.count(note), 1, name)                    # once, though it holds for both columns
             self.assertIn("Mistral OCR 4.1", self.section("reports", lang))
             self.assertNotIn("DictaRashi", self.section("reports", lang))
+
+    def test_gemma_is_a_row_of_the_official_publications_only(self):
+        for lang, label, cap in (("en", "not trained for Hebrew OCR by us", "Errors are capped at 100% per image"),
+                                 ("he", "שלא אומן על ידינו", "השגיאה בכל תמונה מוגבלת")):
+            section = self.section("modern", lang)
+            rows = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "Gemma 4 31B" in tr]
+            self.assertEqual(len(rows), 2)                                       # one view of documents, two measures
+            for tr in rows:
+                self.assertEqual((tr.count(label), tr.count(cap)), (1, 1))
+                self.assertNotIn('class="reader-access', tr)                      # an open model, not a paid service
+                self.assertNotIn('class="pending"', tr)
+            for docs in ("all", "office", "hard"):
+                self.assertNotIn("Gemma 4 31B", self.view(docs, "P"))
+            self.assertNotIn("Gemma 4 31B", self.section("reports", lang))
 
     def test_mistral_on_the_modern_documents_views(self):
         for lang, note in (("en", "paid service; run by HeOCR"), ("he", "שירות בתשלום; הורץ על ידי HeOCR")):
