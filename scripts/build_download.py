@@ -41,15 +41,17 @@ MODEL_RELEASES = (
 COMPASS = (("modern-v10", "use_modern", "why_modern"), ("phist-v11", "use_phist", "why_phist"),
            ("literature-v10", "use_literature", "why_literature"), ("pointed-v10", "use_pointed", "why_pointed"))
 FAMILIES = tuple(next(r for r in MODEL_RELEASES if r[2] == anchor) for anchor, _, _ in COMPASS)
+QUICK_START_MODEL = f"heocr-tess-oldprint-{QUICK_START_VERSION}"
 QUICK_START = (
     "mkdir -p tessdata\n"
-    "curl -fL -o tessdata/phist_v2.traineddata \\\n"
-    f"  {MODEL_HUB}/resolve/{QUICK_START_VERSION}/phist_v2.traineddata\n"
-    "tesseract page.png out -l phist_v2 --tessdata-dir ./tessdata --psm 3"
+    f"curl -fL -o tessdata/{QUICK_START_MODEL}.traineddata \\\n"
+    f"  {models_table.OLD_PRINT_HUB}/resolve/{models_table.OLD_PRINT_REVISION}/{QUICK_START_MODEL}.traineddata\n"
+    f"tesseract page.png out -l {QUICK_START_MODEL} --tessdata-dir ./tessdata --psm 3"
 )
 # The engine wheel includes the modern recognizer, photo detector and modern scan line reader.
 # Named print downloads add the shared print line reader. Automatic routing is opt-in.
-PACKAGE_VERSION = "0.4.5"
+PACKAGE_VERSION = "0.4.6"
+PACKAGE_WHEEL_MB = 33  # The release wheel is 32,602,105 bytes.
 PACKAGE_REPO = "https://github.com/HeOCR/heocr"
 PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
@@ -74,7 +76,7 @@ T = {
         "models": "OCR models",
         "about": "HeOCR for desktop (Mac and Windows), the proofreading app and the heocr Python package. All free, open and running locally.",
         "compass": "Which model for your document?",
-        "compass_note": "Each figure is for the model file alone, an earlier Tesseract model scored before heocr 0.4. The current release, heocr 0.4.5, reads with more parts: its figures, and every other reader’s, are on the <a href=\"benchmarks.html\">benchmarks page</a>.",
+        "compass_note": f"Each figure is for the model file alone, an earlier Tesseract model scored before heocr 0.4. The current release, heocr {PACKAGE_VERSION}, reads with more parts: its figures, and every other reader’s, are on the <a href=\"benchmarks.html\">benchmarks page</a>.",
         "use_modern": "Modern printed document, unpointed",
         "why_modern": "The model alone, measured on the P-mod-open v0 held-out set: 14.77% character errors, not shown better than Rivok Tesseract Full (14.80%).",
         "use_phist": "Old book, newspaper or law, unpointed",
@@ -86,12 +88,12 @@ T = {
         "variants": "MEASURED or FULL?",
         "variants_text": "MEASURED is the version our published held-out numbers belong to. FULL was also trained on our public test-set pages, so it has no independent score.",
         "package_text": "The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.",
-        "package_install": "The 0.4.5 wheel is about 33 MB. It includes the modern-print model, the photo detector, the flattener for curled photographed sheets and the line reader for ordinary scans. Use --no-ocr-line-reader to turn the line reader off.",
+        "package_install": f"The {PACKAGE_VERSION} wheel is about {PACKAGE_WHEEL_MB} MB. It includes the modern-print model, the photo detector, the flattener for curled photographed sheets and the line reader for ordinary scans. Use --no-ocr-line-reader to turn the line reader off.",
         "package_models": "For old, literary or pointed print, run heocr --download-model old-print, modern-literature or pointed. It fetches the selected model and a shared 31 MB line reader. Then use the same name with --ocr-model.",
         "package_repo": "HeOCR/heocr on GitHub",
         "quick_start": "Quick start",
         "advanced": "Advanced: use the traineddata directly",
-        "quick_start_file": "The file for HeOCR P-hist MEASURED v1.1 is named phist_v2.traineddata; the release version is v1.1.",
+        "quick_start_file": f"This downloads {QUICK_START_MODEL}.traineddata, the measured model for old print.",
         "instructions": "With Tesseract 5 and curl installed, save your page as page.png and run these commands in the same directory. The result is written to out.txt.",
         "pmod_benchmark": "P-mod-open held-out result",
         "modern": "Modern unpointed printed documents. Evaluated on the P-mod-open v0 held-out set.",
@@ -117,7 +119,7 @@ T = {
         "proof_go": "Download, instructions and files to try",
         "desktop_about": "Version 0.4.5 puts the lines of scanned pages in order with a small network, and reads forms with fields side by side one field per line. In a ruled table, only cells whose reading is unsure are shaded. A misread figure is shaded, not corrected, so check signed figures against the original. The app includes line readers for old, literary and pointed print and reads offline.",
         "desktop_staging": "Desktop 0.4.5 installers are being prepared. Previous installers are on GitHub.",
-        "package_notes": "What’s new in 0.4.5",
+        "package_notes": f"What’s new in {PACKAGE_VERSION}",
         "notes": "Release notes",
         "releases": "Releases on GitHub",
         "code_signing": "Code signing policy",
@@ -128,7 +130,7 @@ T = {
         "models": "מודלים לזיהוי תווים",
         "about": "HeOCR למחשב (Mac ו־Windows), אפליקציית ההגהה וחבילת heocr לפייתון. הכול חינמי, פתוח ורץ מקומית.",
         "compass": "איזה מודל מתאים למסמך שלכם?",
-        "compass_note": "כל נתון מתייחס לקובץ המודל לבדו, מודל Tesseract קודם שנמדד לפני heocr 0.4. הגרסה הנוכחית, heocr 0.4.5, קוראת עם עוד חלקים: הנתונים שלה ושל כל מנוע אחר נמצאים ב<a href=\"benchmarks.html\">עמוד מדדי הביצועים</a>.",
+        "compass_note": f"כל נתון מתייחס לקובץ המודל לבדו, מודל Tesseract קודם שנמדד לפני heocr 0.4. הגרסה הנוכחית, heocr {PACKAGE_VERSION}, קוראת עם עוד חלקים: הנתונים שלה ושל כל מנוע אחר נמצאים ב<a href=\"benchmarks.html\">עמוד מדדי הביצועים</a>.",
         "use_modern": "מסמך מודפס מודרני, ללא ניקוד",
         "why_modern": "המודל לבדו, נבדק על מערך המבחן P-mod-open v0: 14.77% שגיאות תווים; לא הוכח שהוא טוב יותר מ־Rivok Tesseract Full (14.80%).",
         "use_phist": "ספר, עיתון או חוק ישן, ללא ניקוד",
@@ -140,12 +142,12 @@ T = {
         "variants": "MEASURED או FULL?",
         "variants_text": "MEASURED היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. FULL אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.",
         "package_text": "חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.",
-        "package_install": "קובץ ה־wheel של גרסה 0.4.5 הוא כ־33 MB. הוא כולל את מודל הדפוס המודרני, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים ואת קורא השורות לסריקות רגילות. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader.",
+        "package_install": f"קובץ ה־wheel של גרסה {PACKAGE_VERSION} הוא כ־{PACKAGE_WHEEL_MB} MB. הוא כולל את מודל הדפוס המודרני, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים ואת קורא השורות לסריקות רגילות. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader.",
         "package_models": "לדפוס ישן, לספרות או לדפוס מנוקד, הריצו heocr --download-model עם old-print, modern-literature או pointed. הפקודה מורידה את המודל ואת קורא השורות המשותף, כ־31 MB. לאחר מכן בחרו באותו שם עם --ocr-model.",
         "package_repo": "HeOCR/heocr ב־GitHub",
         "quick_start": "התחלה מהירה",
         "advanced": "מתקדם: שימוש ישיר בקובצי traineddata",
-        "quick_start_file": "הקובץ של HeOCR P-hist MEASURED v1.1 נקרא phist_v2.traineddata, וגרסת השחרור היא v1.1.",
+        "quick_start_file": f"הפקודה מורידה את הקובץ {QUICK_START_MODEL}.traineddata, המודל שנמדד לדפוס ישן.",
         "instructions": "התקינו Tesseract 5 ו־curl, שמרו את העמוד בשם page.png והריצו את הפקודות מאותה תיקייה. התוצאה תישמר בקובץ out.txt.",
         "pmod_benchmark": "תוצאות על מערך המבחן P-mod-open",
         "modern": "מסמכים מודרניים בדפוס לא מנוקד. נבדק על מערך המבחן P-mod-open v0.",
@@ -171,7 +173,7 @@ T = {
         "proof_go": "הורדה, הוראות וקבצים לניסיון",
         "desktop_about": "גרסה 0.4.5 קובעת את סדר השורות בעמודים סרוקים בעזרת רשת קטנה, ובטפסים עם שדות זה לצד זה קוראת כל שדה בשורה משלו. בטבלה עם קווים מוצללים רק תאים שהקריאה שלהם לא בטוחה. מספר שנקרא לא נכון מוצלל אבל לא מתוקן, ולכן בדקו מספרים עם סימן מול המקור. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
         "desktop_staging": "המתקינים של גרסת 0.4.5 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
-        "package_notes": "מה חדש בגרסה 0.4.5",
+        "package_notes": f"מה חדש בגרסה {PACKAGE_VERSION}",
         "notes": "הערות הגרסה",
         "releases": "גרסאות ב־GitHub",
         "code_signing": "מדיניות חתימת קוד",

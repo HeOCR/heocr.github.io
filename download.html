@@ -66,7 +66,7 @@
 <section id="quick-start">
 <h2>התחלה מהירה</h2>
 <p>חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.</p>
-<p>קובץ ה־wheel של גרסה 0.4.5 הוא כ־33 MB. הוא כולל את מודל הדפוס המודרני, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים ואת קורא השורות לסריקות רגילות. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader.</p>
+<p>קובץ ה־wheel של גרסה 0.4.6 הוא כ־33 MB. הוא כולל את מודל הדפוס המודרני, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים ואת קורא השורות לסריקות רגילות. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader.</p>
 <pre class="quick-start"><code>pip install heocr
 heocr file.pdf -o out.txt</code></pre>
 <ul>
@@ -74,21 +74,21 @@ heocr file.pdf -o out.txt</code></pre>
 <li>הפקודה מורידה את המודל הנבחר ואת קורא השורות המשותף, כ־31 MB.</li>
 <li>לאחר מכן בוחרים באותו שם עם <code>--ocr-model</code>.</li>
 </ul>
-<p><a href="https://pypi.org/project/heocr/0.4.5/">PyPI</a> · <a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.5">מה חדש בגרסה 0.4.5</a> · <a href="https://github.com/HeOCR/heocr">HeOCR/heocr ב־GitHub</a></p>
+<p><a href="https://pypi.org/project/heocr/0.4.6/">PyPI</a> · <a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.6">מה חדש בגרסה 0.4.6</a> · <a href="https://github.com/HeOCR/heocr">HeOCR/heocr ב־GitHub</a></p>
 </section>
 <section id="models">
 <h2>מודלים לזיהוי תווים</h2>
 <div class="tablewrap models-table"><table>
       <thead><tr><th scope="col">מה</th><th scope="col">מודל</th><th scope="col">בחבילה?</th><th scope="col">רישיון</th></tr></thead>
       <tbody>
-        <tr><th scope="row">קריאת מסמכים מודרניים</th><td><a href="https://huggingface.co/HeOCR/heocr-lines-modern/tree/9d25e1cbe2dcfea9a436e52e2617c31d744fcf8d"><bdi dir="ltr">heocr-lines-modern</bdi></a></td><td>בחבילה</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
-        <tr><th scope="row">דפוס ישן, רש&quot;י, ספרות ומנוקד</th><td><a href="https://huggingface.co/HeOCR/heocr-lines-print/tree/bc8d98f74892b8d7b8365a956a54cebb1ac99b0c"><bdi dir="ltr">heocr-lines-print</bdi></a></td><td>הורדה חד־פעמית</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
-        <tr><th scope="row">Tesseract למסמכים מודרניים</th><td><a href="https://huggingface.co/HeOCR/heocr-modern-measured/tree/4641f621ca4a212c5acf1d007f72b716bc2ca10f"><bdi dir="ltr">heocr modern MEASURED</bdi></a></td><td>בחבילה</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
-        <tr><th scope="row">Tesseract לדפוס ישן, לספרות ולמנוקד</th><td><bdi dir="ltr"><a href="https://huggingface.co/HeOCR/heocr-p-hist-measured/tree/43999beffe4e4cd88ee80317f237194ce782123b"><bdi dir="ltr">P-hist</bdi></a>, <a href="https://huggingface.co/HeOCR/heocr-literature-measured/tree/93cf3723b25ba9ca91a67d90d25add7dcc3b3954"><bdi dir="ltr">literature</bdi></a>, <a href="https://huggingface.co/HeOCR/heocr-pointed-measured/tree/b95796498e6049fdda45af1faf6afba455524019"><bdi dir="ltr">pointed</bdi></a> <bdi dir="ltr">MEASURED</bdi></bdi></td><td>הורדה חד־פעמית</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
-        <tr><th scope="row">יישור דף מקופל</th><td><a href="https://huggingface.co/HeOCR/heocr-uvdoc-int8/tree/38c989780fa2738c9797c0b43f47287e4bd7638d"><bdi dir="ltr">heocr-uvdoc-int8</bdi></a> (על בסיס UVDoc)</td><td>בחבילה</td><td><bdi dir="ltr">MIT</bdi></td></tr>
+        <tr><th scope="row">קריאת מסמכים מודרניים</th><td><a href="https://huggingface.co/HeOCR/heocr-reader-modern/tree/569a601b9349deb7ed743b28cb3a5d204966f0a5"><bdi dir="ltr">heocr-reader-modern v1.0</bdi></a></td><td>בחבילה</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+        <tr><th scope="row">דפוס ישן, רש&quot;י, ספרות ומנוקד</th><td><a href="https://huggingface.co/HeOCR/heocr-reader-print/tree/bc5a1b2608617bbeff88907edf6bf00f683d4a21"><bdi dir="ltr">heocr-reader-print v1.0</bdi></a></td><td>הורדה חד־פעמית</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+        <tr><th scope="row">Tesseract למסמכים מודרניים</th><td><a href="https://huggingface.co/HeOCR/heocr-tess-modern/tree/d3a9c4214bfd04ff9701e724057853d272703c92"><bdi dir="ltr">heocr-tess-modern v1.0</bdi></a></td><td>בחבילה</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+        <tr><th scope="row">Tesseract לדפוס ישן, לספרות ולמנוקד</th><td><bdi dir="ltr"><a href="https://huggingface.co/HeOCR/heocr-tess-oldprint/tree/d0b76e181a541ff8f94fab0b00fe95bd95a4f284"><bdi dir="ltr">heocr-tess-oldprint v1.1</bdi></a>, <a href="https://huggingface.co/HeOCR/heocr-tess-literature/tree/3d0ac705c1160de30655d981e66474e9c396e2b2"><bdi dir="ltr">heocr-tess-literature v1.0</bdi></a>, <a href="https://huggingface.co/HeOCR/heocr-tess-pointed/tree/729d1dd7202b29dae8985bcaa229788aa13c0256"><bdi dir="ltr">heocr-tess-pointed v1.0</bdi></a> <bdi dir="ltr">MEASURED</bdi></bdi></td><td>הורדה חד־פעמית</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+        <tr><th scope="row">יישור דף מקופל</th><td><a href="https://huggingface.co/HeOCR/heocr-flatten-uvdoc/tree/0ba4107b4c4fbd58336e398a102c027c9e6276af"><bdi dir="ltr">heocr-flatten-uvdoc v1.0</bdi></a> (על בסיס UVDoc)</td><td>בחבילה</td><td><bdi dir="ltr">MIT</bdi></td></tr>
         <tr><th scope="row">איתור שורות בצילומים</th><td><a href="https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/tree/e6f4fa85f00e168c862bc462aebca69eef9b3d3d"><bdi dir="ltr">PP-OCRv5 mobile</bdi></a> <bdi dir="ltr">(PaddlePaddle)</bdi></td><td>בחבילה</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
-        <tr><th scope="row">סדר קריאה</th><td><a href="https://github.com/HeOCR/heocr/blob/v0.4.5/src/heocr/models_data/order.onnx"><bdi dir="ltr">order</bdi></a></td><td>בחבילה</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
-        <tr><th scope="row">קריאה לאפליקציית ההגהה</th><td><a href="https://huggingface.co/HeOCR/heocr-lines-n2/tree/5b66854542f8f5561bd4212e465cffc0139741e5"><bdi dir="ltr">heocr-lines-n2</bdi></a></td><td>באפליקציה</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+        <tr><th scope="row">סדר קריאה</th><td><a href="https://github.com/HeOCR/heocr/blob/v0.4.6/src/heocr/models_data/order.onnx"><bdi dir="ltr">heocr-order v1.0</bdi></a></td><td>בחבילה</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
+        <tr><th scope="row">קריאה לאפליקציית ההגהה</th><td><a href="https://huggingface.co/HeOCR/heocr-reader-literature/tree/63cf8292158e39846b64795730564657df670491"><bdi dir="ltr">heocr-reader-literature v1.0</bdi></a></td><td>באפליקציה</td><td><bdi dir="ltr">Apache-2.0</bdi></td></tr>
       </tbody>
     </table></div>
 <details class="benchmark-notes" id="older"><summary>גרסאות קודמות</summary><div class="benchmark-notes-body"><div class="grid">
@@ -102,10 +102,10 @@ heocr file.pdf -o out.txt</code></pre>
 <section id="tesseract">
 <details class="benchmark-notes"><summary>מתקדם: שימוש ישיר בקובצי traineddata</summary><div class="benchmark-notes-body"><p>התקינו <a href="https://github.com/tesseract-ocr/tesseract">Tesseract 5</a> ו־curl, שמרו את העמוד בשם page.png והריצו את הפקודות מאותה תיקייה. התוצאה תישמר בקובץ out.txt.</p>
 <pre class="quick-start"><code>mkdir -p tessdata
-curl -fL -o tessdata/phist_v2.traineddata \
-  https://huggingface.co/HeOCR/heocr-p-hist-measured/resolve/v1.1/phist_v2.traineddata
-tesseract page.png out -l phist_v2 --tessdata-dir ./tessdata --psm 3</code></pre>
-<p class="note">הקובץ של HeOCR P-hist MEASURED v1.1 נקרא phist_v2.traineddata, וגרסת השחרור היא v1.1.</p></div></details>
+curl -fL -o tessdata/heocr-tess-oldprint-v1.1.traineddata \
+  https://huggingface.co/HeOCR/heocr-tess-oldprint/resolve/d0b76e181a541ff8f94fab0b00fe95bd95a4f284/heocr-tess-oldprint-v1.1.traineddata
+tesseract page.png out -l heocr-tess-oldprint-v1.1 --tessdata-dir ./tessdata --psm 3</code></pre>
+<p class="note">הפקודה מורידה את הקובץ heocr-tess-oldprint-v1.1.traineddata, המודל שנמדד לדפוס ישן.</p></div></details>
 </section>
 <p><a href="benchmarks.html">לכל מדדי ההערכה</a></p>
 </main>

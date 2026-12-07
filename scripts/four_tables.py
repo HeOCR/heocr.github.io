@@ -31,7 +31,7 @@ COLUMNS = {"all": ("all", "photo", "scan"), "office": ("all", "photo", "scan"),
            "official": ("all", "photo", "scan", "digital"), "hard": ("all", "flat", "angle", "crumpled", "lowlight")}
 SET_OF = {"office": "ph1", "official": "p-mod-open", "hard": "psv1"}
 # one system's key (also the key in scorer's combined file) -> its id on PH1 / PS-v1 and its lane on P-mod-open
-HEOCR = "heocr-0.4.5"
+HEOCR = "heocr-0.4.6"
 SYSTEMS = {
     HEOCR: ("heocr", HEOCR), "rivok-full": ("rivok_tesseract", "rivok-full"),
     "rivok-lite": ("rivok_tesseract_lite", "rivok-lite"), "rivok-paddle": ("rivok_paddle", "rivok-paddle-native"),
@@ -450,6 +450,8 @@ def wide_rows(lang, data, config, wide, measure):
                   "adjusted_of": wide["evaluations"]}
         row["figures"] = {measure: {"value": cell["value"], "detail": detail}}
         row["rank"], row["notes"], row["visible"] = cell["value"], [], []
+        if system == "heocr":
+            row["visible"] = [f'<span class="row-note">{e(note[lang])}</span>' for note in wide.get("view_notes", [])]      # always in view: no button here
         row["family"] = system                      # three rows: all of them stand in the closed table
         rows.append(row)
     return mark_best(rows, [measure], WIDE_ROWS)
@@ -485,10 +487,10 @@ def reports_section(lang, data, config):
         found = {c: data["cells"].get(tables.cell_key("ucw", sys_id, c)) for c in columns}
         if sys_id != "heocr" and not any(f and f.get("value") is not None for f in found.values()):
             continue                                                       # not run on this set: no row
-        _, row = system_label(lang, data, config, system)
+        entry, row = system_label(lang, data, config, system)
         row["figures"] = {c: _from_cell(found[c]) or {"status": "pending"} for c in columns}
         row["rank"] = row["figures"][columns[0]].get("value")
-        row["notes"], row["visible"] = [], []
+        row["notes"], row["visible"] = tables.view_notes(lang, data, "ucw", entry), []
         rows.append(row)
     mark_best(rows, columns, config["families"], higher=True)
     table = render(lang, "ucw-systems", bench["title"][lang], columns, [e(c["label"][lang]) for c in bench["columns"]], rows,

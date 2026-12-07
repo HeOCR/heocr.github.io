@@ -36,7 +36,7 @@ COPY = {
             'בדקו את תגובת הניקוד ובקשו בדיקה. אפשר להגיש פעם אחת לכל צמד של מנוע וגרסה. לאחר המיזוג, התוצאה תסומן ״הוגש עצמאית, טרם אומת״ עד להרצה חוזרת של <bdi>HeOCR</bdi>.',
         ),
         "instructions": "הוראות הגשה ודוגמה",
-        "vintage": "זו טבלת הדירוג הרשומה של P-mod-open v0 מ־2026-11-23. התוצאות הנוכחיות של המערכת, heocr 0.4.5 וכל מנוע אחר, על P-mod-open v0.1, נמצאות ב<a href=\"benchmarks.html\">עמוד מדדי הביצועים</a>. מנועים מקומיים נמדדו על 65 תמונות מקור, ומנועים מתארחים על 56 תמונות מקור תואמות־פיקסלים, ולכן אי אפשר להשוות ביניהם ישירות. הערה על סדר שורות הייחוס שבהמשך נכתבה לפני שנמדדה ההשפעה: מאז קיימים P-mod-open v0.1 עם סדר מתוקן ומדד שאינו תלוי בסדר, והם בעמוד מדדי הביצועים.",
+        "vintage": "זו טבלת הדירוג הרשומה של P-mod-open v0 מ־2026-11-23. התוצאות הנוכחיות של המערכת, heocr 0.4.6 וכל מנוע אחר, על P-mod-open v0.1, נמצאות ב<a href=\"benchmarks.html\">עמוד מדדי הביצועים</a>. מנועים מקומיים נמדדו על 65 תמונות מקור, ומנועים מתארחים על 56 תמונות מקור תואמות־פיקסלים, ולכן אי אפשר להשוות ביניהם ישירות. הערה על סדר שורות הייחוס שבהמשך נכתבה לפני שנמדדה ההשפעה: מאז קיימים P-mod-open v0.1 עם סדר מתוקן ומדד שאינו תלוי בסדר, והם בעמוד מדדי הביצועים.",
         "scope": "{pages} עמודים · {carriers} גרסאות מקור",
     },
     "en": {
@@ -53,7 +53,7 @@ COPY = {
             'Read the score comment and request review. One entry per reader and version is accepted. After the lead merges it, the row is self-submitted, unverified until HeOCR reruns it.',
         ),
         "instructions": "Submission instructions and example",
-        "vintage": "This is the registered P-mod-open v0 leaderboard of 2026-11-23. Current system results, for heocr 0.4.5 and every other reader on P-mod-open v0.1, are on the <a href=\"benchmarks.html\">benchmarks page</a>. Local readers were measured on 65 carrier images and hosted readers on 56 pixel-matched carrier images, so their figures are not directly comparable. The reference-order note further down was written before its effect was measured: P-mod-open v0.1 (corrected order) and an order-free measure now exist, and are on the benchmarks page.",
+        "vintage": "This is the registered P-mod-open v0 leaderboard of 2026-11-23. Current system results, for heocr 0.4.6 and every other reader on P-mod-open v0.1, are on the <a href=\"benchmarks.html\">benchmarks page</a>. Local readers were measured on 65 carrier images and hosted readers on 56 pixel-matched carrier images, so their figures are not directly comparable. The reference-order note further down was written before its effect was measured: P-mod-open v0.1 (corrected order) and an order-free measure now exist, and are on the benchmarks page.",
         "scope": "{pages} pages · {carriers} carriers",
     },
 }
