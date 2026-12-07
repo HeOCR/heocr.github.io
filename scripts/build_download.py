@@ -66,6 +66,10 @@ DESKTOP_DOWNLOADS = (
      "278a6f68e63a502c20801b751b08a6d5b7b5d143cf75b2d7c856a4bd2b49db05"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
+ANDROID_VERSION = "0.4.6"
+ANDROID_TAG = f"android-v{ANDROID_VERSION}"
+ANDROID_APK = f"HeOCR-android-{ANDROID_VERSION}-arm64.apk"
+ANDROID_SHA256 = "58a50510c8010c10b268004cd01837ff3d06d1336b300c8c1547a44526563605"
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
 # The Proofreader's published installers, as on its own page (scripts/build_proofreader.py --sync-release keeps this file).
 PROOFREADER = json.loads((ROOT / "assets" / "proofreader" / "releases.json").read_text(encoding="utf-8"))
@@ -191,7 +195,16 @@ T["en"].update({
     "win_warn_title": "Windows will show a warning: how to continue?",
     "win_warn": "This installer is not yet code-signed. When SmartScreen warns you, check the file against the SHA-256 above, then click More info and Run anyway.",
     "desktop_new": "What’s new in 0.4.5",
-    "android": "Android: in development.",
+    "android_title": "Android (beta)",
+    "android_get": "Download APK",
+    "android_checksum": "SHA-256 file",
+    "android_offline": "HeOCR has no internet permission.",
+    "android_install": "Installation instructions",
+    "android_steps": (
+        "Download and open the APK on your phone.",
+        "If Android asks, go to Settings and temporarily allow installation from the browser or file manager that opened it. On Android 7, use Unknown sources in Security settings.",
+        "Return to the installer. You can turn off the permission again after installation. The previous beta can update in place.",
+    ),
     "proof_dl": "Download for {os}",
     "older": "Previous versions",
     "package_steps": ("For old print, literature or pointed print, download the model once: <code>heocr --download-model old-print</code> (or <code>modern-literature</code>, <code>pointed</code>).",
@@ -207,7 +220,16 @@ T["he"].update({
     "win_warn_title": "Windows יציג אזהרה — איך ממשיכים?",
     "win_warn": "המתקין עוד לא חתום בחתימת קוד. כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמעלה, ואז לחצו על More info ועל Run anyway.",
     "desktop_new": "מה חדש ב־0.4.5",
-    "android": "Android: בפיתוח.",
+    "android_title": "אנדרואיד (גרסת בטא)",
+    "android_get": "הורדת APK",
+    "android_checksum": "קובץ SHA-256",
+    "android_offline": "לאפליקציה אין הרשאת אינטרנט.",
+    "android_install": "הוראות התקנה",
+    "android_steps": (
+        "הורידו את קובץ ה־APK ופתחו אותו בטלפון.",
+        "אם Android מבקשת הרשאה, פתחו את ההגדרות ואפשרו זמנית התקנה ממקור זה לדפדפן או למנהל הקבצים שממנו פתחתם את הקובץ. ב־Android 7 ההרשאה נקראת ״מקורות לא מוכרים״ ומופיעה בהגדרות האבטחה.",
+        "חזרו להתקנה. בסיום אפשר לכבות שוב את ההרשאה. מי שכבר התקין את גרסת הבטא הקודמת יכול לעדכן בלי להסיר אותה.",
+    ),
     "proof_dl": "הורדה ל־{os}",
     "older": "גרסאות קודמות",
     "package_steps": ("לדפוס ישן, לספרות או לדפוס מנוקד, מורידים את המודל פעם אחת: <code>heocr --download-model old-print</code> (או <code>modern-literature</code>, <code>pointed</code>).",
@@ -221,6 +243,24 @@ def notes(summary: str, body: str, ident: str = "") -> str:
     ident = f' id="{ident}"' if ident else ""
     return (f'<details class="benchmark-notes"{ident}><summary>{escape(summary)}</summary>'
             f'<div class="benchmark-notes-body">{body}</div></details>\n')
+
+
+def android_card(lang: str) -> str:
+    text = T[lang]
+    apk = f"{DESKTOP_REPO}/releases/download/{ANDROID_TAG}/{ANDROID_APK}"
+    release = f"{DESKTOP_REPO}/releases/tag/{ANDROID_TAG}"
+    steps = "".join(f"<li>{escape(step)}</li>" for step in text["android_steps"])
+    install = notes(text["android_install"], f"<ol>{steps}</ol>")
+    return (
+        f'<article class="card" id="android"><h3>{escape(text["android_title"])}</h3>\n'
+        f'<p><bdi dir="ltr">v{ANDROID_VERSION} · Android 7.0+ · ARM64 · 52.8 MB</bdi></p>\n'
+        f'<p>{escape(text["android_offline"])}</p>\n'
+        f'<div class="row"><a class="btn primary" href="{apk}">{escape(text["android_get"])}</a>'
+        f'<a href="{apk}.sha256">{escape(text["android_checksum"])}</a>'
+        f'<a href="{release}">{escape(text["notes"])}</a></div>\n'
+        f'{install}<p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" '
+        f'dir="ltr">{ANDROID_SHA256}</code></p></article>\n'
+    )
 
 
 def page(lang: str) -> str:
@@ -271,7 +311,7 @@ def page(lang: str) -> str:
         + f'<h3 id="desktop">{text["desktop_title"]}</h3>\n<p>{text["desktop_what"]}</p>\n<div class="grid">\n{cards}</div>\n'
         + desktop_status
         + cta.download_lead(lang)
-        + f'<p class="note">{text["android"]}</p>\n'
+        + android_card(lang)
         + proofreader
         + '</section>\n'
         + f'<section id="quick-start">\n<h2>{text["quick_start"]}</h2>\n<p>{text["package_text"]}</p>\n'
