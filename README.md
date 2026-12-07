@@ -113,6 +113,36 @@ python3 scripts/build_leaderboard.py --check
 The site, Hugging Face Space, and results dataset share the same results
 snapshot. Future snapshots are proposed through the submission repository.
 
+### Open leaderboard and submission guide
+
+The new open leaderboard and the Hebrew and English submission guides are
+built by `scripts/build_open_leaderboard.py`. Only the exact approved release
+data belongs at `open-leaderboard/results.json`. The JSON specifies the set
+release identity, download links under `links.sets` and `links.zenodo`, the
+public scorer link and its SHA-256, a scoring command and the reviewed rows.
+Add `links.submit` once the upload form is ready to open. Keep the preview
+directory outside the site checkout.
+
+```sh
+python3 scripts/build_open_leaderboard.py --data /path/to/results.json --sha256 <digest> --preview ../open-leaderboard-preview
+python3 scripts/build_open_leaderboard.py --data /path/to/results.json --sha256 <digest> --preview ../open-leaderboard-preview --check
+```
+
+Review the two board pages, the two guides, the exact JSON, and the guide's
+example assets together. Record their SHA-256 values for eval. Keep
+`OPEN_LB_LIVE` off until eval signs the final files. Once signed, copy the
+approved results JSON into place, enable the switch, rebuild the four pages
+with `--sha256 <digest>` and verify that they match the signed preview. Run
+`apply_shell.py`, `build_system_tables.py`, `build_help.py` and
+`build_datasets.py` to update the links, then run their `--check` commands.
+
+The practice ZIP contains only untouched output from heocr 0.4.6. Its
+[example manifest](assets/open-leaderboard/example/manifest.json) records the
+two invented PNGs, the OCR command and the checksums for the wheel, the inputs,
+the two UTF-8 text files and the ZIP. Run the command once per image ID with
+heocr 0.4.6 and Tesseract available, then place both text files at the ZIP root.
+The practice assets are CC0.
+
 ## Benchmarks page: four tables
 
 `benchmarks.html` and `en/benchmarks.html` (built by `scripts/build_system_tables.py`; the layout is `scripts/four_tables.py`) have four sections: **modern documents** (PH1, PS-v1 and P-mod-open v0.1 in one table under two controls: which documents, and what is measured), **real reports** (UC-W), **old books** (P-hist-open v0.1) and **literature** (PBY-H v1 and v0.1, one column each). The older per-model tables stay on `benchmarks-models.html`.

@@ -122,7 +122,7 @@ def head_assets(lang: str, title: str, desc: str | None, page: str) -> str:
         f'<link href="{FONTS}" rel="stylesheet">',
         f'<link rel="stylesheet" href="{p}site.css">',
         f'<link rel="stylesheet" href="{p}{_versioned("heocr-cta.css")}">',
-        *([f'<link rel="stylesheet" href="{p}{_versioned("heocr-leaderboard.css")}">'] if OPEN_LB_LIVE else []),
+        *([f'<link rel="stylesheet" href="{p}{_versioned("heocr-leaderboard.css")}">'] if OPEN_LB_LIVE or page in ("open_lb", "open_lb_submit") else []),
         f'<script>(function(){{try{{if(localStorage.getItem("{STORAGE_KEY}")==="dark")document.documentElement.dataset.theme="dark"}}catch(e){{}}}})()</script>',
         f'<link rel="icon" href="{p}favicon.svg" type="image/svg+xml">',
         f'<link rel="icon" href="{p}favicon.ico" sizes="48x48">',
@@ -179,12 +179,12 @@ def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_li
 DATAHACK_URL = "https://datahack.org.il"
 
 
-def partner(lang: str) -> str:
+def partner(lang: str, *, leaderboard: bool = False) -> str:
     """The partnership strip, the footer's last line on every page (DataHack logo from assets/)."""
     links = [f'<a href="rights.html">{STR[lang]["nav"]["rights"]}</a>', f'<a href="code-signing.html">{CODE_SIGNING[lang]}</a>']
     if HELP_LIVE:
         links.append(f'<a href="help.html">{HELP_CTA[lang]}</a>')
-    if OPEN_LB_LIVE:
+    if OPEN_LB_LIVE or leaderboard:
         import openlb
         links.append(f'<a href="open-leaderboard.html">{openlb.T[lang]["x_footer"]}</a>')
     link = f'<p>{" · ".join(links)}</p>'                       # Shay: the same line on every page
@@ -195,10 +195,10 @@ def partner(lang: str) -> str:
             'width="126" height="20"></a></p>')
 
 
-def footer(lines: list[str], lang: str) -> str:
+def footer(lines: list[str], lang: str, *, leaderboard: bool = False) -> str:
     """The footer: the brand, then the page's own lines (each a ready <p>…</p>), then the partnership strip."""
     return ('<footer class="site-footer">\n<div class="wrap foot">\n<div class="foot-brand">He<b>OCR</b></div>\n'
-            '<div class="foot-text">\n' + "\n".join([*lines, partner(lang)]) + '\n</div>\n</div>\n</footer>\n')
+            '<div class="foot-text">\n' + "\n".join([*lines, partner(lang, leaderboard=leaderboard)]) + '\n</div>\n</div>\n</footer>\n')
 
 
 def tail(lang: str) -> str:

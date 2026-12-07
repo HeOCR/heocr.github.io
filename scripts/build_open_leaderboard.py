@@ -1,6 +1,6 @@
 """Build the open leaderboard: open-leaderboard.html and open-leaderboard-submit.html (Hebrew at the root, English under en/).
 
-    python3 scripts/build_open_leaderboard.py                 # writes the pages from open-leaderboard/results.json (real, signed data)
+    python3 scripts/build_open_leaderboard.py --sha256 HEX    # writes the pages from open-leaderboard/results.json (real, signed data)
     python3 scripts/build_open_leaderboard.py --preview DIR --data FILE   # writes into DIR, for example data, never into the site
 
 The page is static: the table is rendered here in full, and heocr-leaderboard.js only sorts, filters and folds. The data file's rows are
@@ -9,6 +9,7 @@ real results (eval decides the sets and signs; scorer supplies the first rows); 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -22,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "open-leaderboard" / "results.json"
 OUTPUT = {"he": "open-leaderboard.html", "en": "en/open-leaderboard.html"}
 OUTPUT_SUBMIT = {"he": "open-leaderboard-submit.html", "en": "en/open-leaderboard-submit.html"}
+EXAMPLE = "assets/open-leaderboard/example/"
 D = SETS = RANKED = SYS = BEST = None
 
 
@@ -155,8 +157,10 @@ def table(l):
 def provenance(l):
     """The script version, each set's release, the attributions, and the history (eval's rules, section 4 and 5)."""
     t = T[l]
-    sc = D["script"]
-    bits = [t["prov_script"].format(v=esc(sc["version"]), sha=esc(sc["sha256"][:12]))]
+    bits = []
+    if not D.get("example"):
+        sc = D["script"]
+        bits.append(t["prov_script"].format(v=esc(sc["version"]), sha=esc(sc["sha256"])))
     bits += [t["prov_set"].format(s=esc(s[l]), r=esc(s["release"])) for s in RANKED]
     out = f'<p class="lb-prov">{" · ".join(bits)}</p>'
     for s in RANKED:
@@ -200,10 +204,14 @@ def main_board(l, root):
 def main_submit(l, root):
     t = T[l]
     sets = "".join(f'<li><span>{s[l]}{(" · " + s.get(l + "_sub")) if s.get(l + "_sub") and not s.get("soon") else ""}</span>' + (f'<span class="soon">{s.get(l + "_sub")}</span>' if s.get("soon") else f'<code dir="ltr">{s["id"]}</code>') + '</li>' for s in SETS)
-    code1 = D["format_example"]
-    code2 = D["score_command"]
+    links = D.get("links", {})
+    score = links.get("score")
+    score_help = (f'<p>{t["s2check"]}</p><pre class="lb-code">{esc(D["score_command"])}</pre>'
+                  f'<div class="go"><a href="{esc(score)}">{t["s2score"]}</a></div>' if score else "")
+    release_links = "".join(f'<a class="btn" href="{esc(links[key])}">{t[label]}</a>'
+                            for key, label in (("sets", "s1go"), ("zenodo", "s1zenodo")) if links.get(key))
     fields = "".join(f"<li>{f}</li>" for f in t["s3fields"])
-    space = D["links"].get("space")
+    space = links.get("submit") or links.get("space")
     space_button = (f'<a class="btn primary" href="{esc(space)}">{t["s3go"]}</a>' if space
                     else f'<span class="btn" aria-disabled="true">{t["s3soon"]}</span>')      # unlinked until ops and lead say the Space is open
     return f'''<main id="main" class="lb lb-submit">
@@ -215,12 +223,20 @@ def main_submit(l, root):
 <div class="wrap">
 <ol class="lb-steps">
 <li id="step-1"><span class="n"><b>1</b>{t["step"]} 1</span><h2>{t["s1"]}</h2><p>{t["s1p"]}</p><ul class="lb-sets">{sets}</ul>
-<div class="go"><a class="btn" href="{esc(D["links"]["sets"])}">{t["s1go"]}</a></div></li>
-<li id="step-2"><span class="n"><b>2</b>{t["step"]} 2</span><h2>{t["s2"]}</h2><p>{t["s2p"]}</p><pre class="lb-code">{esc(code1)}</pre><p>{t["s2check"]}</p><pre class="lb-code">{esc(code2)}</pre>
-<div class="go"><a href="{esc(D["links"]["format"])}">{t["s2fmt"]}</a><a href="{esc(D["links"]["score"])}">{t["s2score"]}</a></div></li>
+<div class="go">{release_links or t["s1pending"]}</div></li>
+<li id="step-2"><span class="n"><b>2</b>{t["step"]} 2</span><h2>{t["s2"]}</h2><p>{t["s2p"]}</p><pre class="lb-code">{esc(t["zip_example"])}</pre>
+<p>{t["zip_rules"]}</p>{score_help}</li>
 <li id="step-3"><span class="n"><b>3</b>{t["step"]} 3</span><h2>{t["s3"]}</h2><p>{t["s3p"]}</p><ul class="lb-fields">{fields}</ul>
 <div class="go">{space_button}</div></li>
 </ol>
+<section class="lb-guide-example">
+<h2>{t["demo_heading"]}</h2>
+<p>{t["demo_intro"]}</p>
+<p><a class="btn" href="{root}{EXAMPLE}heocr-0.4.6-example.zip" download>{t["demo_zip"]}</a></p>
+<p>{t["demo_sources"]} <a href="{root}{EXAMPLE}demo-garden.png"><bdi dir="ltr">demo-garden.png</bdi></a> ·
+<a href="{root}{EXAMPLE}demo-lantern.png"><bdi dir="ltr">demo-lantern.png</bdi></a> ·
+<a href="{root}{EXAMPLE}manifest.json">{t["demo_manifest"]}</a></p>
+</section>
 <div class="lb-after"><section><h2>{t["after"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["after_list"])}</ol></section>
 <section><h2>{t["rules"]}</h2><ul>{"".join(f"<li>{x}</li>" for x in t["rules_list"])}</ul></section></div>
 <p class="lb-caveat" style="margin-top:36px">{INFO}<span>{t["held"]}</span></p>
@@ -230,15 +246,10 @@ def main_submit(l, root):
 
 
 
-def stylesheet(lang: str) -> str:
-    p = shell.prefix(lang)
-    return f'<link rel="stylesheet" href="{p}{shell._versioned("heocr-leaderboard.css")}">\n'
-
-
 def page(lang: str, key: str, title: str, desc: str, main: str) -> str:
     p = shell.prefix(lang)
-    head = shell.head(lang, esc(title), esc(desc), key).replace("</head>", stylesheet(lang) + "</head>", 1)
-    return (head + shell.header(lang, key) + main + "\n" + shell.footer(['<p><a href="./">HeOCR</a></p>'], lang)
+    head = shell.head(lang, esc(title), esc(desc), key)
+    return (head + shell.header(lang, key) + main + "\n" + shell.footer(['<p><a href="./">HeOCR</a></p>'], lang, leaderboard=True)
             + f'<script src="{p}{shell._versioned("heocr-leaderboard.js")}"></script>\n' + shell.tail(lang))
 
 
@@ -246,11 +257,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", type=Path, default=DATA)
     ap.add_argument("--preview", type=Path, help="write here instead of the site (needed for example data)")
+    ap.add_argument("--sha256", help="expected SHA-256 of the results JSON (required for release data)")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     if not a.data.is_file():
         sys.exit(f"build_open_leaderboard: {a.data} does not exist: the board is built only from real, signed results")
-    data = json.loads(a.data.read_text(encoding="utf-8"))
+    raw = a.data.read_bytes()
+    data = json.loads(raw)
     out = (a.preview or ROOT).resolve()
     if a.preview and out.is_relative_to(ROOT):
         sys.exit("build_open_leaderboard: write previews outside the site checkout")
@@ -260,11 +273,18 @@ def main():
         sys.exit("build_open_leaderboard: publication is closed (use --preview DIR)")
     if not data.get("systems"):
         sys.exit("build_open_leaderboard: no systems in the data file")
-    if not a.preview:
+    if a.sha256 is not None and hashlib.sha256(raw).hexdigest() != a.sha256:
+        sys.exit("build_open_leaderboard: results JSON SHA-256 does not match")
+    if not data.get("example"):
+        if a.sha256 is None:
+            sys.exit("build_open_leaderboard: --sha256 is required for release data")
         links = data.get("links") or {}
-        missing = [k for k in ("sets", "format", "score") if not links.get(k)]          # "space" may be absent: the button then says it opens soon
-        missing += [k for k in ("format_example", "score_command") if not data.get(k)]
-        missing += [f"id of set {s['k']}" for s in data["sets"] if not s.get("soon") and not s.get("id")]
+        missing = [k for k in ("sets", "zenodo", "score") if not links.get(k)]
+        if not data.get("score_command"):
+            missing.append("score_command")
+        missing += [f"release identity for {s['k']}" for s in data["sets"] if not s.get("soon") and not (s.get("id") and s.get("release"))]
+        if not re.fullmatch(r"[0-9a-f]{64}", str(data.get("script", {}).get("sha256", ""))):
+            missing.append("scorer SHA-256")
         if missing:
             sys.exit("build_open_leaderboard: the data file lacks: " + ", ".join(missing))
     prepare(data)

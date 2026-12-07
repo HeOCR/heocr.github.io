@@ -1,0 +1,31 @@
+{
+  "purpose": "Invented inputs for demonstrating the submission format",
+  "license": "CC0-1.0",
+  "system": "heocr",
+  "version": "0.4.6",
+  "run": "local",
+  "wheel_sha256": "f9567a423f649b58bf3156af55b9f253a4d11aec79d572800a3a7661b417572e",
+  "command": "heocr --format text --no-repairs --no-join-paragraphs --ocr-model modern-documents -o <image-id>.txt <image-id>.png",
+  "runtime": {
+    "python": "3.12.11",
+    "tesseract": "5.5.3"
+  },
+  "archive": "heocr-0.4.6-example.zip",
+  "archive_sha256": "fb787a47168d5cafb471e4dc63691f839ff829e502ffdcfda9654d356c877b95",
+  "images": [
+    {
+      "id": "demo-garden",
+      "file": "demo-garden.png",
+      "sha256": "584734ee28041289dbb83b4f38a8431d32188a6a27e39c0e13868c6db2db4754",
+      "output": "demo-garden.txt",
+      "output_sha256": "4d0a1ec04a1cb5f3691be2999e2362922253ef936bcf1b51fcd34466df19f2da"
+    },
+    {
+      "id": "demo-lantern",
+      "file": "demo-lantern.png",
+      "sha256": "e669fb9f79b280c416af377ee113e637b54836e76263b781a258e206b93da29c",
+      "output": "demo-lantern.txt",
+      "output_sha256": "7548a9038496bdd78ce5505eb1d2df25b6c0d2f349e81c91323aa340c7db5e0f"
+    }
+  ]
+}

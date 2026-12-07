@@ -1,3 +1,4 @@
+import hashlib
 import json
 import sys
 import tempfile
@@ -55,8 +56,8 @@ class OpenLeaderboardTests(unittest.TestCase):
     def test_bilingual_preview_and_closed_publication(self):
         data = example()
         data.update(updated='2026-12-01', links={'sets': 'https://example.com/set',
-                    'format': 'https://example.com/format', 'score': 'https://example.com/score'},
-                    format_example='example.txt', score_command='score --check example.zip')
+                    'zenodo': 'https://example.com/archive', 'score': 'https://example.com/score'},
+                    score_command='score --check submission.zip')
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / 'example.json'
             source.write_text(json.dumps(data), encoding='utf-8')
@@ -69,6 +70,18 @@ class OpenLeaderboardTests(unittest.TestCase):
             preview = Path(tmp) / 'preview'
             args = ['builder', '--data', str(source), '--preview', str(preview)]
             with patch.object(sys, 'argv', args):
+                with self.assertRaisesRegex(SystemExit, '--sha256 is required'):
+                    board.main()
+            with patch.object(sys, 'argv', args + ['--sha256', '0' * 64]):
+                with self.assertRaisesRegex(SystemExit, 'SHA-256 does not match'):
+                    board.main()
+            args += ['--sha256', hashlib.sha256(source.read_bytes()).hexdigest()]
+            with patch.object(sys, 'argv', args):
                 board.main()
-            with patch.object(sys, 'argv', args + ['--check']):
+            with patch.object(sys, 'argv', args + ['--check']), patch.object(board.shell, 'OPEN_LB_LIVE', True):
                 board.main()
+            for lang in ('he', 'en'):
+                with self.subTest(lang=lang):
+                    guide = (preview / board.OUTPUT_SUBMIT[lang]).read_text(encoding='utf-8')
+                    self.assertIn(f'{board.shell.prefix(lang)}{board.EXAMPLE}heocr-0.4.6-example.zip', guide)
+                    self.assertIn(f'{board.shell.prefix(lang)}{board.EXAMPLE}manifest.json', guide)
