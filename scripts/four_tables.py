@@ -40,9 +40,10 @@ SYSTEMS = {
     "claude-haiku-5-5": ("claude_haiku", "claude-haiku-5-5"), "gemini-3-8-flash": ("gemini_flash", "gemini-3-8-flash"),
     "google-vision": ("google_vision", "google-vision"), "google-docai": ("google_docai", "google-docai"),
     "gpt-6.1-terra": ("openai_terra", "gpt-6.1-terra"),
+    "mistral-ocr-4": ("mistral_ocr", "mistral-ocr-4"),
 }
 # measured on some choices only so far: a row only where the choice has a figure for it, never a row of empty cells
-WHERE_MEASURED = ("gpt-6.1-terra",)
+WHERE_MEASURED = ("gpt-6.1-terra", "mistral-ocr-4")
 PMOD_CAPTURE = {"photo": ("phone-a", "phone-b"), "digital": ("issuer-render",)}
 
 TEXT = {
@@ -125,7 +126,7 @@ NAMES = {
     "tessdata-best": "Tesseract (Best)", "best": "Tesseract (Best)", "tessdata-fast": "Tesseract (Fast)", "fast": "Tesseract (Fast)",
     "google-vision": "Google Vision", "google-docai": "Google Document AI", "google-docai-ocr": "Google Document AI",
     "google-drive-ocr": "Google Drive", "google-drive": "Google Drive", "claude-haiku-5-5": "Claude Haiku 5.5",
-    "gemini-3-8-flash": "Gemini 3.8 Flash", "gpt-6.1-terra": "OpenAI gpt-6.1-terra", "kraken-7-2": "Kraken", "qwen3-vl-2b": "Qwen3-VL-2B",
+    "gemini-3-8-flash": "Gemini 3.8 Flash", "gpt-6.1-terra": "OpenAI gpt-6.1-terra", "mistral-ocr-4": "Mistral OCR 4.1", "dictarashi": "DictaRashi", "kraken-7-2": "Kraken", "qwen3-vl-2b": "Qwen3-VL-2B",
 }
 # where an old link to one set should land: its section, and for section 1 the choice that shows the set
 LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open": ("modern", "official"), "ucw": ("reports", None),
@@ -461,7 +462,7 @@ def wide_rows(lang, data, config, wide, measure):
 
 
 def wide_families(config):
-    return [*config["families"], "mistral"]
+    return list(dict.fromkeys([*config["families"], "mistral"]))
 
 
 def wide_section(lang, data, config, wide=None):
@@ -543,11 +544,13 @@ def reader_row(lang, row):
 
 
 SERVICE_FULL = {"claude-haiku-5-5": "Claude Haiku 5.5 (claude-haiku-5-5)", "gemini-3-8-flash": "Gemini 3.8 Flash (Vertex)",
-                "gpt-6.1-terra": "OpenAI gpt-6.1-terra; reasoning effort: low"}
+                "gpt-6.1-terra": "OpenAI gpt-6.1-terra; reasoning effort: low",
+                "mistral-ocr-4": "Mistral OCR 4.1 (mistral-ocr-4)", "dictarashi": "DictaRashi, a Tesseract 5.5.3 model; --oem 1 --psm 3"}
 
 
 def service_row(lang, config, set_id, lane, columns):
-    """A service measured later on a model set: figures from its cells (filled from scorer's file), notes with filled counts."""
+    """A reader measured later on a model set (a service, or a free model its lane marks so): figures from its cells (filled from
+    scorer's file), notes with filled counts, and a label always in view where its lane has one."""
     set_config = config["sets"][set_id]
     cells = {c: config["cells"].get(f"{set_id}|{lane}|{c}") for c in columns}
     if any(not cell or cell.get("value") is None for cell in cells.values()):
@@ -561,10 +564,10 @@ def service_row(lang, config, set_id, lane, columns):
                 raise main_sets.SetError(f"{set_id}: {lane}'s note count {name} is not filled")
             numbers[name] = int(found["value"])
         notes.append(f'<span class="row-note">{e(note[lang].format(**numbers))}</span>')
-    full = SERVICE_FULL[lane]
-    return {"id": lane, "name": short(NAMES[lane]), "plain": full, "family": main_sets.family_of(config, lane), "paid": True, "ours": False,
+    full, spec = SERVICE_FULL[lane], set_config["lanes"][lane]
+    return {"id": lane, "name": short(NAMES[lane]), "plain": full, "family": main_sets.family_of(config, lane), "paid": spec.get("paid", True), "ours": False,
             "heocr": False, "partial": False, "about": behind_icon(short(full)), "about_label": main_sets.TEXT[lang]["about"],
-            "notes": notes, "visible": [],
+            "notes": notes, "visible": [f'<span class="row-note">{e(label[lang])}</span>' for label in spec.get("visible", [])],
             "figures": {c: {"value": Fraction(str(cells[c]["value"])) / 100, "extra": tables.detail(tables.STR[lang], cells[c])} for c in columns}}
 
 
@@ -664,6 +667,13 @@ def literature_rows(lang, config, scores, version):
             entry = merged.setdefault(key, {**service, "id": key, "figures": {}, "about_parts": [service["about"]], "notes": []})
             entry["figures"][column] = figure
             entry["notes"] = entry["notes"] + [note.replace('<span class="row-note">', f'<span class="row-note">{e(t[column])}: ') for note in service["notes"]]
+    for entry in merged.values():
+        both = [f'<span class="row-note">{e(t[c])}: ' for c in columns]
+        for note in [n for n in entry.get("notes", []) if n.startswith(both[0])]:
+            twin = both[1] + note[len(both[0]):]
+            if twin in entry["notes"]:
+                entry["notes"][entry["notes"].index(note)] = '<span class="row-note">' + note[len(both[0]):]
+                entry["notes"].remove(twin)
     ours = pending_row(lang, "ours_lit", columns, version)
     for column, set_id, primary in (("unpointed", "pby-h-open", "consonantal"),
                                     ("pointed", "pby-h-pointed", "niqqud_kept")):
