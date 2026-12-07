@@ -1,73 +1,292 @@
 {
-  "source": "scorer's result file results-047-wide/result.json sha256 1329badecf0afb039bcbca2119f95b0c8033f6c135829f890e3a257d6c77da9f (heocr 0.4.6 as read from wheel sha256 4726ed8add921429ee735a83375154e4bf0f3f2f04333c3401e50ca9bed840e7; the release wheel was not yet published when this was built; eval reproduced every cell, restricted-eval#3056); the two Rivok rows are as eval wrote them for 0.4.4 (wide-scan-row-044.md sha256 d4836516d806bdad4e6196df61f90995a72f0dc71ce74549602822ef4e9f27b3). Tags: tuned_on_calibration; shaped after DEV pages; heldout_informed_order; shaped after the document gate's failure on hidden pages.",
-  "version": "0.4.6",
-  "evaluations": 6,
-  "rows": {
-    "heocr": {
-      "P": {
-        "value": 8.4,
-        "interval": [
-          7.1,
-          9.8
-        ],
-        "adjusted": [
-          6.7,
-          10.3
-        ]
-      },
-      "O": {
-        "value": 6.7,
-        "interval": [
-          5.7,
-          7.8
-        ],
-        "adjusted": [
-          5.4,
-          8.3
-        ]
-      }
-    },
-    "rivok-full": {
-      "P": {
-        "value": 14.0,
-        "interval": [
-          11.9,
-          16.4
-        ]
-      },
-      "O": {
-        "value": 7.2,
-        "interval": [
-          6.2,
-          8.3
-        ]
-      }
-    },
-    "rivok-lite": {
-      "P": {
-        "value": 15.4,
-        "interval": [
-          13.1,
-          17.7
-        ]
-      },
-      "O": {
-        "value": 8.8,
-        "interval": [
-          7.7,
-          10.1
-        ]
-      }
-    }
+ "source": "scorer's result file results-047-wide/result.json sha256 1329badecf0afb039bcbca2119f95b0c8033f6c135829f890e3a257d6c77da9f (heocr 0.4.6 as read from wheel sha256 4726ed8add921429ee735a83375154e4bf0f3f2f04333c3401e50ca9bed840e7; the release wheel was not yet published when this was built; eval reproduced every cell, restricted-eval#3056); the two Rivok rows are as eval wrote them for 0.4.4 (wide-scan-row-044.md sha256 d4836516d806bdad4e6196df61f90995a72f0dc71ce74549602822ef4e9f27b3). Tags: tuned_on_calibration; shaped after DEV pages; heldout_informed_order; shaped after the document gate's failure on hidden pages. The rows of OpenAI, Claude, Gemini, Google, Rivok Paddle and Tesseract: results-wide-others/result.json sha256 2a4c60478efd82153846cf14d3179bf631f0b992f0d1c622d7557e216ad0a4d0 (eval reproduced, restricted-eval#3044). Mistral: results-mistral-wide/result.json sha256 02b22846dfab0d0870382ae4b87fc41051b82fe27e1169c5ef9f910ac62c8e4e (eval reproduced).",
+ "version": "0.4.6",
+ "evaluations": 6,
+ "rows": {
+  "heocr": {
+   "P": {
+    "value": 8.4,
+    "interval": [
+     7.1,
+     9.8
+    ],
+    "adjusted": [
+     6.7,
+     10.3
+    ]
+   },
+   "O": {
+    "value": 6.7,
+    "interval": [
+     5.7,
+     7.8
+    ],
+    "adjusted": [
+     5.4,
+     8.3
+    ]
+   }
   },
-  "view_notes": [
+  "rivok-full": {
+   "P": {
+    "value": 14.0,
+    "interval": [
+     11.9,
+     16.4
+    ]
+   },
+   "O": {
+    "value": 7.2,
+    "interval": [
+     6.2,
+     8.3
+    ]
+   }
+  },
+  "rivok-lite": {
+   "P": {
+    "value": 15.4,
+    "interval": [
+     13.1,
+     17.7
+    ]
+   },
+   "O": {
+    "value": 8.8,
+    "interval": [
+     7.7,
+     10.1
+    ]
+   }
+  },
+  "gpt-6.1-terra": {
+   "P": {
+    "value": 8.0,
+    "interval": [
+     6.9,
+     9.4
+    ]
+   },
+   "O": {
+    "value": 6.0,
+    "interval": [
+     5.2,
+     6.8
+    ]
+   },
+   "notes": [
     {
-      "en": "The reading order of scanned pages was chosen after a result on this set was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-      "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה על הקבוצה הזאת הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
+     "en": "These page images were sent to the service, so it can no longer be assumed not to have seen them.",
+     "he": "תמונות העמודים נשלחו לשירות, ולכן אי אפשר עוד להניח שלא ראה אותן."
+    }
+   ]
+  },
+  "claude-haiku-5-5": {
+   "P": {
+    "value": 9.2,
+    "interval": [
+     7.8,
+     10.9
+    ]
+   },
+   "O": {
+    "value": 6.6,
+    "interval": [
+     5.7,
+     7.8
+    ]
+   },
+   "notes": [
+    {
+     "en": "These page images were sent to the service, so it can no longer be assumed not to have seen them.",
+     "he": "תמונות העמודים נשלחו לשירות, ולכן אי אפשר עוד להניח שלא ראה אותן."
+    }
+   ]
+  },
+  "gemini-3-8-flash": {
+   "P": {
+    "value": 11.7,
+    "interval": [
+     9.8,
+     13.7
+    ]
+   },
+   "O": {
+    "value": 8.2,
+    "interval": [
+     7.0,
+     9.4
+    ]
+   },
+   "notes": [
+    {
+     "en": "These page images were sent to the service, so it can no longer be assumed not to have seen them.",
+     "he": "תמונות העמודים נשלחו לשירות, ולכן אי אפשר עוד להניח שלא ראה אותן."
+    }
+   ]
+  },
+  "google-docai": {
+   "P": {
+    "value": 14.7,
+    "interval": [
+     12.6,
+     17.2
+    ]
+   },
+   "O": {
+    "value": 7.2,
+    "interval": [
+     6.2,
+     8.3
+    ]
+   },
+   "notes": [
+    {
+     "en": "These page images were sent to the service, so it can no longer be assumed not to have seen them.",
+     "he": "תמונות העמודים נשלחו לשירות, ולכן אי אפשר עוד להניח שלא ראה אותן."
+    }
+   ]
+  },
+  "google-vision": {
+   "P": {
+    "value": 14.9,
+    "interval": [
+     12.7,
+     17.4
+    ]
+   },
+   "O": {
+    "value": 7.1,
+    "interval": [
+     6.1,
+     8.3
+    ]
+   },
+   "notes": [
+    {
+     "en": "These page images were sent to the service, so it can no longer be assumed not to have seen them.",
+     "he": "תמונות העמודים נשלחו לשירות, ולכן אי אפשר עוד להניח שלא ראה אותן."
+    }
+   ]
+  },
+  "rivok-paddle": {
+   "P": {
+    "value": 14.6,
+    "interval": [
+     13.0,
+     16.6
+    ]
+   },
+   "O": {
+    "value": 11.0,
+    "interval": [
+     10.0,
+     12.2
+    ]
+   }
+  },
+  "tessdata-best": {
+   "P": {
+    "value": 15.8,
+    "interval": [
+     13.7,
+     18.2
+    ]
+   },
+   "O": {
+    "value": 10.4,
+    "interval": [
+     9.2,
+     11.7
+    ]
+   }
+  },
+  "tessdata-fast": {
+   "P": {
+    "value": 16.2,
+    "interval": [
+     14.0,
+     18.4
+    ]
+   },
+   "O": {
+    "value": 10.8,
+    "interval": [
+     9.6,
+     12.2
+    ]
+   }
+  },
+  "mistral-ocr-4": {
+   "P": {
+    "value": 13.9,
+    "interval": [
+     11.8,
+     16.2
+    ]
+   },
+   "O": {
+    "value": 9.1,
+    "interval": [
+     8.0,
+     10.4
+    ]
+   },
+   "notes": [
+    {
+     "en": "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us.",
+     "he": "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו."
     },
     {
-      "en": "Some of this version's changes were tuned on calibration pages and shaped after development pages.",
-      "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
+     "en": "These page images were sent to the service, so it can no longer be assumed not to have seen them.",
+     "he": "תמונות העמודים נשלחו לשירות, ולכן אי אפשר עוד להניח שלא ראה אותן."
     }
+   ],
+   "label": {
+    "name": "Mistral OCR 4.1",
+    "family": "mistral",
+    "paid": true,
+    "full": {
+     "en": "Mistral OCR 4.1 (mistral-ocr-4)",
+     "he": "Mistral OCR 4.1 (mistral-ocr-4)"
+    },
+    "about": {
+     "en": "Model mistral-ocr-4, OCR endpoint; one PNG image per request; no other setting.",
+     "he": "מודל mistral-ocr-4, בממשק ה־OCR; תמונת PNG אחת בכל בקשה; בלי הגדרה נוספת."
+    }
+   }
+  }
+ },
+ "view_notes": [
+  {
+   "en": "The reading order of scanned pages was chosen after a result on this set was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
+   "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה על הקבוצה הזאת הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
+  },
+  {
+   "en": "Some of this version's changes were tuned on calibration pages and shaped after development pages.",
+   "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
+  }
+ ],
+ "under_notes": {
+  "P": [
+   {
+    "en": "heocr 0.4.6 was not compared in pairs with the paid services, Tesseract or Rivok Paddle.",
+    "he": "heocr 0.4.6 לא הושוותה בזוגות לשירותים בתשלום, ל־Tesseract או ל־Rivok Paddle."
+   },
+   {
+    "en": "With heocr 0.4.5, the paired differences from Claude Haiku 5.5 and from OpenAI gpt-6.1-terra were not resolved.",
+    "he": "מול heocr 0.4.5, ההפרשים בזוגות מ־Claude Haiku 5.5 ומ־OpenAI gpt-6.1-terra לא הוכרעו."
+   }
+  ],
+  "O": [
+   {
+    "en": "heocr 0.4.6 was not compared in pairs with the paid services, Tesseract or Rivok Paddle.",
+    "he": "heocr 0.4.6 לא הושוותה בזוגות לשירותים בתשלום, ל־Tesseract או ל־Rivok Paddle."
+   },
+   {
+    "en": "With heocr 0.4.5, the paired differences from Claude Haiku 5.5 and from Google Vision were not resolved, and OpenAI gpt-6.1-terra had lower error than heocr 0.4.5.",
+    "he": "מול heocr 0.4.5, ההפרשים בזוגות מ־Claude Haiku 5.5 ומ־Google Vision לא הוכרעו, ול־OpenAI gpt-6.1-terra היו פחות שגיאות מאשר ל־heocr 0.4.5."
+   }
   ]
+ }
 }

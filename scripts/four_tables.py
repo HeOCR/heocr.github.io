@@ -418,7 +418,6 @@ WIDE = {
                      "143 pages come from documents of public bodies and 331 from public websites, used for private testing only. The pages themselves are not published.",
                      "The reference text is taken from the file's text layer. Text inside pictures and logos is not part of it, for every system alike.",
                      "This set is shown on its own and does not enter the combined modern-documents figure.",
-                     "So far only heocr and Rivok have been tested on this set.",
                      "Intervals are 95%, from resampling documents.")},
     "he": {"reader": "{{Modern MEASURED v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr_lines_modern}} קורא שוב את השורות שהוא יכול לקרוא",
            "title": "מסמכים אמיתיים, סריקה מדומה", "lower": "שגיאות תווים, נמוך עדיף.",
@@ -427,34 +426,41 @@ WIDE = {
                      "143 מהעמודים הם ממסמכים של גופים ציבוריים, ו־331 מאתרים ציבוריים, ששימשו לבדיקה פרטית בלבד. העמודים עצמם אינם מתפרסמים.",
                      "טקסט הייחוס נלקח משכבת הטקסט של הקובץ. טקסט שבתוך תמונות וסמלילים אינו נכלל בו, לכל המערכות באותה מידה.",
                      "הקבוצה מוצגת לבדה ואינה נכנסת לציון המשולב של המסמכים המודרניים.",
-                     "בקבוצה הזו נבדקו עד כה רק heocr ו־Rivok.",
                      "המרווחים הם ברמת ביטחון של 95%, מדגימה חוזרת לפי מסמכים.")},
 }
 
 
-WIDE_ROWS = ("heocr", "rivok-full", "rivok-lite")
-
-
 def wide_rows(lang, data, config, wide, measure):
-    """One heocr row (the newest release) and the two Rivok models, with the names and icon text of the other tables."""
+    """One heocr row (the newest release) and every other reader in the file, with the names and icon text of the other tables."""
     rows = []
-    for system, key in zip(WIDE_ROWS, (HEOCR, "rivok-full", "rivok-lite")):
-        entry, row = system_label(lang, data, config, key)
+    for system, given in wide["rows"].items():
+        if "label" in given:                                  # a reader that is in no other table yet: its label comes with its figures
+            label = given["label"]
+            row = {"id": system, "name": short(label["name"]), "ours": False, "family": label["family"], "paid": label["paid"], "partial": False,
+                   "about": behind_icon(e(label["full"][lang]), f'<small class="benchmark-fraction">{e(label["about"][lang])}</small>'),
+                   "about_label": main_sets.TEXT[lang]["about"]}
+        else:
+            entry, row = system_label(lang, data, config, HEOCR if system == "heocr" else system)
         if system == "heocr":
             version, old = wide["version"], data["heocr_version"]
             full = tables.rich(entry["name"][lang].replace(old, version))
             row["name"] = short(f"heocr {version}")
             row["about"] = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, {**{k: v for k, v in entry["parts"].items() if k != "flatten"}, "recognizer": WIDE[lang]["reader"]}))
-        cell = wide["rows"][system][measure]
+        cell = given[measure]
         detail = {"evaluations": wide["evaluations"], "interval": cell["interval"], "adjusted_interval": cell.get("adjusted"),
                   "adjusted_of": wide["evaluations"]}
         row["figures"] = {measure: {"value": cell["value"], "detail": detail}}
-        row["rank"], row["notes"], row["visible"] = cell["value"], [], []
+        row["rank"], row["choice_rank"] = cell["value"], given["P"]["value"]      # a family's row is chosen once, on the main measure
+        row["notes"] = [f'<span class="row-note">{e(note[lang])}</span>' for note in given.get("notes", [])]
+        row["visible"] = []
         if system == "heocr":
-            row["visible"] = [f'<span class="row-note">{e(note[lang])}</span>' for note in wide.get("view_notes", [])]      # always in view: no button here
-        row["family"] = system                      # three rows: all of them stand in the closed table
+            row["visible"] = [f'<span class="row-note">{e(note[lang])}</span>' for note in wide.get("view_notes", [])]      # always in view
         rows.append(row)
-    return mark_best(rows, [measure], WIDE_ROWS)
+    return mark_best(rows, [measure], wide_families(config))
+
+
+def wide_families(config):
+    return [*config["families"], "mistral"]
 
 
 def wide_section(lang, data, config, wide=None):
@@ -468,8 +474,8 @@ def wide_section(lang, data, config, wide=None):
             return (f'<td class="num"><strong class="benchmark-score">{score(lang, f"{figure["value"]:.1f}%", row.get("best", {}).get(c))}</strong>'
                     f'{tables.more(title, tables.detail(tables.STR[lang], figure["detail"], row["ours"]))}</td>')
         table = render(lang, f"wide-{measure}", f'{w["title"]} · {t["measure_" + measure]}', [measure], [t["measure_" + measure]],
-                       wide_rows(lang, data, config, wide, measure), cell, list(WIDE_ROWS))
-        under = ""
+                       wide_rows(lang, data, config, wide, measure), cell, wide_families(config))
+        under = "".join(f'<p class="note">{e(note[lang])}</p>' for note in wide.get("under_notes", {}).get(measure, []))
         views.append(f'<div class="view" data-measure="{measure}"><p class="view-title">{e(t["measure_" + measure])}</p>{table}{under}</div>')
     controls = ('<div class="controls">'
                 + choice_inputs("wide-measure", t["measure"], [(m, t["measure_" + m]) for m in MEASURES], "P") + "</div>")
