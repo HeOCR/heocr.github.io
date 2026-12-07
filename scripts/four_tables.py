@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COMBINED = ROOT / "benchmarks" / "modern-documents.json"
 REGISTERED_V01 = ROOT / "benchmarks" / "pmod-registered-v01.json"   # the set's pooled figure per capture type, P-mod-open v0.1
 WIDE_SCAN = ROOT / "benchmarks" / "wide-scan.json"        # the wide set's scan row, as eval wrote it (file named inside)
+EXTERNAL = ROOT / "benchmarks" / "external-benchmarks.json"
 e = tables.e
 
 DOCS = ("all", "office", "official", "hard")
@@ -722,11 +723,110 @@ def literature_section(lang, config, scores, version):
             f'<p class="note">{e(t["literature_line"].format(pages=pbyh["pages"] + pointed["pages"]))}</p>{controls}{table}{notes}</section>\n')
 
 
+EXTERNAL_TEXT = {
+    "he": {
+        "title": "בנצ'מרקים חיצוניים",
+        "intro": "אחרים יצרו את הבנצ'מרקים האלה. הם אינם חלק מקבוצות הבחינה השמורות של HeOCR. את ההרצות המוצגות כאן ערכנו רק על החלק בעברית מודפסת.",
+        "soon": "בקרוב",
+        "no_printed": "אין בסט הזה עברית מודפסת",
+        "checked": "נבדק ב־",
+    },
+    "en": {
+        "title": "External benchmarks",
+        "intro": "Other teams created these benchmarks. They are separate from HeOCR’s held-out sets. HeOCR ran the systems shown here on printed Hebrew only.",
+        "soon": "TBA",
+        "no_printed": "No printed Hebrew in this set",
+        "checked": "Checked on ",
+    },
+}
+
+
+def external_table(lang, card):
+    """Read percentages and overlap wording from scorer's site data. Eval signs the generated pages."""
+    results = card["results"]
+    name = card["name"]
+    if not re.fullmatch(r"[0-9a-f]{64}", results.get("source_sha256", "")):
+        raise tables.DataError(f"{name}: external results need a scorer file SHA-256")
+    specs = results["columns"]
+    columns = list(range(1, len(specs) + 1))
+    if not columns or not results["rows"]:
+        raise tables.DataError(f"{name}: external results need columns and rows")
+    labels = [spec["label"][lang] for spec in specs]
+    rows = []
+    for i, entry in enumerate(results["rows"]):
+        cells = entry["cells"]
+        if len(cells) != len(columns) or all(cell is None for cell in cells):
+            raise tables.DataError(f'{name}: invalid cells for {entry["name"]}')
+        figures = {}
+        for column, cell in zip(columns, cells):
+            if cell is None:
+                figures[column] = {"status": "not_measured"}
+                continue
+            figure = {"value": Fraction(str(cell["value"])) / 100}
+            if "interval" in cell:
+                figure["extra"] = tables.detail(tables.STR[lang], cell)
+            figures[column] = figure
+        overlap = entry.get("overlap")
+        disclosure = [f'<span class="row-note">* {e(overlap[lang])}</span>'] if overlap else []
+        rows.append({"id": i, "family": str(i), "name": short(entry["name"][lang]) if isinstance(entry["name"], dict) else short(entry["name"]), "ours": entry.get("ours", False),
+                     "paid": entry.get("paid", False), "about": "", "star": bool(disclosure), "visible": disclosure,
+                     "rank": figures[1].get("value"), "figures": figures,
+                     "choice_rank": next(figure["value"] for figure in figures.values() if "value" in figure)})
+    families = [row["family"] for row in rows]
+    higher = specs[0].get("higher", False)
+    table = render(lang, f'external-{card["id"]}-table', name, columns, [e(label) for label in labels], rows,
+                   lambda row, c: reader_cell(lang, row, c, tables.STR[lang]["cell_more_other"]), families, higher=higher)
+    if len(columns) == 1:
+        return table
+
+    # Use each row's unrounded values for the Show buttons, and retain the initial order for ties.
+    head, _, body = table.partition("<tbody>")
+    ordered = iter(main_sets.ordered(rows, higher=higher))
+
+    def sort_values(match):
+        figures = next(ordered)["figures"]
+        attrs = "".join(f' data-sort-{col}="{float(figures[col]["value"])}"' for col in columns if "value" in figures[col])
+        return match.group(0)[:-1] + attrs + ">"
+
+    table = head + "<tbody>" + re.sub(r'<tr(?: class="[^"]*")?>', sort_values, body)
+    t = TEXT[lang]
+    all_label = t["lit_both"] if len(columns) == 2 else t["choice_all"]
+    controls = choice_inputs(f'external-{card["id"]}-metric', t["lit_show"],
+                             [("all", all_label), *zip(map(str, columns), labels)], "all")
+    directions = " ".join(str(column) for column, spec in zip(columns, specs) if spec.get("higher", False))
+    return (f'<div class="controls external-controls" hidden data-higher="{directions}">{controls}</div>{table}')
+
+
+def external_section(lang, cards):
+    t = EXTERNAL_TEXT[lang]
+    rendered = []
+    for card in cards:
+        name, card_id = card["name"], card["id"]
+        description = f'<p class="note">{e(card["description"][lang])}</p>' if card.get("description") else ""
+        links = ' · '.join(f'<a href="{e(url)}">{short(label)}</a>' for label, url in card["sources"].items())
+        checked = card.get("no_printed_hebrew_checked")
+        if checked:
+            if card.get("results"):
+                raise tables.DataError(f"{name}: a set without printed Hebrew cannot have results")
+            content = (f'<p>{e(t["no_printed"])}.</p><p class="note">{e(t["checked"])}'
+                       f'<time datetime="{e(checked)}" dir="ltr">{e(checked)}</time>.</p>')
+        elif card.get("results"):
+            content = external_table(lang, card) + "".join(f'<p class="note">{e(note[lang])}</p>' for note in card["results"].get("notes", []))
+        else:
+            content = f'<p>{e(t["soon"])}</p>'
+        rendered.append(f'<article class="external-card" id="external-{e(card_id)}"><h3>{short(name)}</h3>'
+                        f'{description}{content}<p class="note external-sources">{links}</p></article>\n')
+    return ('<section id="external-benchmarks" class="wrap domain"><details class="external-benchmarks">'
+            f'<summary><h2>{e(t["title"])}</h2></summary><p class="note">{e(t["intro"])}</p>'
+            f'<div class="external-cards">{"".join(rendered)}</div></details></section>\n')
+
+
 def script():
     """Links to a choice (#docs=hard&measure=O) and old links to a set. Without it the controls still switch the views."""
     return ("<script>(function(){var L=" + json.dumps({k: list(v) for k, v in LEGACY.items()}) + ";"
             "function pick(n,v){var i=document.getElementById(n+'-'+v);if(i)i.checked=true;}"
             "function read(){var h=location.hash.slice(1);if(!h)return;"
+            "if(h==='external-benchmarks'){document.querySelector('.external-benchmarks').open=true;return;}"
             "if(L[h]){if(L[h][1])pick('docs',L[h][1]);return;}"
             "if(h.indexOf('=')<0)return;h.split('&').forEach(function(p){var kv=p.split('=');if(kv[0]==='docs'||kv[0]==='measure')pick(kv[0],kv[1]);});"
             "var s=document.getElementById('modern');if(s)s.scrollIntoView();}"
@@ -734,11 +834,47 @@ def script():
             "if(d&&m)history.replaceState(null,'','#docs='+d.value+'&measure='+m.value);}"
             "document.querySelectorAll('#modern .controls input').forEach(function(i){i.addEventListener('change',write);});"
             "window.addEventListener('hashchange',read);read();})();"
-            "(function(){var b=document.querySelector('#literature-table tbody');if(!b)return;var rows=[].slice.call(b.rows);rows.forEach(function(r,i){r._i=i;});"
-            "function apply(){var c=document.querySelector('input[name=lit]:checked');var k=c&&c.value==='unpointed'?'u':c&&c.value==='pointed'?'p':null;var a=rows.slice();"
-            "if(k)a.sort(function(x,y){var u=parseFloat(x.getAttribute('data-'+k)),v=parseFloat(y.getAttribute('data-'+k)),nu=isNaN(u),nv=isNaN(v);"
-            "if(nu||nv)return nu===nv?x._i-y._i:(nu?1:-1);return u===v?x._i-y._i:u-v;});a.forEach(function(r){b.appendChild(r);});}"
-            "document.querySelectorAll('input[name=lit]').forEach(function(i){i.addEventListener('change',apply);});apply();})();</script>\n")
+            """(function(){
+function rearrange(body, rows, attribute, higher) {
+  var ordered = rows.slice();
+  if (attribute) ordered.sort(function (first, second) {
+    var a = parseFloat(first.getAttribute(attribute)), b = parseFloat(second.getAttribute(attribute));
+    if (isNaN(a)) return isNaN(b) ? 0 : 1;
+    if (isNaN(b)) return -1;
+    return higher ? b - a : a - b;
+  });
+  ordered.forEach(function (row) { body.appendChild(row); });
+}
+var literature = document.querySelector('#literature-table tbody');
+if (literature) {
+  var literatureRows = Array.from(literature.rows);
+  function showLiterature() {
+    var selected = document.querySelector('input[name=lit]:checked');
+    var attributes = {unpointed: 'data-u', pointed: 'data-p'};
+    rearrange(literature, literatureRows, selected && attributes[selected.value], false);
+  }
+  document.querySelectorAll('input[name=lit]').forEach(function (input) { input.addEventListener('change', showLiterature); });
+  showLiterature();
+}
+document.querySelectorAll('.external-controls').forEach(function (controls) {
+  var table = controls.nextElementSibling.querySelector('table');
+  var body = table.tBodies[0], rows = Array.from(body.rows);
+  var higher = controls.dataset.higher.split(' ');
+  function showMetric() {
+    var selected = controls.querySelector('input:checked').value;
+    var all = selected === 'all';
+    Array.from(table.rows).forEach(function (row) {
+      Array.from(row.cells).forEach(function (cell, column) {
+        cell.hidden = !all && column > 0 && String(column) !== selected;
+      });
+    });
+    rearrange(body, rows, all ? null : 'data-sort-' + selected, higher.includes(selected));
+  }
+  controls.addEventListener('change', showMetric);
+  showMetric();
+  controls.hidden = false;
+});
+})();</script>\n""")
 
 
 def page(lang, data, config, scores, combined):
@@ -748,12 +884,14 @@ def page(lang, data, config, scores, combined):
         ("modern", "modern", "PH1 · PS-v1 · P-mod-open v0.1"), ("reports", "reports", "UC-W"), ("old-books", "old", "P-hist-open v0.1"),
         ("literature", "literature", "PBY-H v1 · PBY-H v0.1"))]
     toc.insert(1, ("wide", e(WIDE[lang]["title"]), "wide-modern v1"))
+    toc.append(("external-benchmarks", e(EXTERNAL_TEXT[lang]["title"]), None))
+    external = json.loads(EXTERNAL.read_text(encoding="utf-8"))
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>' + cta.bench_lead(lang)),
         shell.toc(lang, toc),
         modern_section(lang, data, config, scores, combined), wide_section(lang, data, config), reports_section(lang, data, config),
-        old_books_section(lang, data, config, scores, version), literature_section(lang, config, scores, version),
+        old_books_section(lang, data, config, scores, version), literature_section(lang, config, scores, version), external_section(lang, external),
         f'<div class="wrap">{openlb.xlink(lang, "x_bench_lead", "x_bench", "open-leaderboard.html") if shell.OPEN_LB_LIVE else ""}{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])

@@ -1,0 +1,414 @@
+[
+  {
+    "id": "dictarashi",
+    "name": "DictaRashi",
+    "description": {
+      "en": "Rashi script lines (DictaRashi's public test set, 1,120 lines).",
+      "he": "שורות בכתב רש״י (סט הבדיקה הפומבי של DictaRashi, ‏1,120 שורות)."
+    },
+    "sources": {
+      "DictaRashi": "https://github.com/Dicta-Israel-Center-for-Text-Analysis/dicta_ocr",
+      "arXiv 2611.29760": "https://arxiv.org/abs/2611.29760",
+      "CC BY-NC 4.0": "https://creativecommons.org/licenses/by-nc/4.0/"
+    },
+    "results": {
+      "source_sha256": "944164fe9cbc9513bc78e3376d0fee7093175df2f510556321a6b16cad35271a",
+      "columns": [
+        {
+          "label": {
+            "en": "Character errors, authors' scorer",
+            "he": "שגיאות תווים, המדד של המחברים"
+          }
+        },
+        {
+          "label": {
+            "en": "Word errors, authors' scorer",
+            "he": "שגיאות מילים, המדד של המחברים"
+          }
+        },
+        {
+          "label": {
+            "en": "Character errors, our measure",
+            "he": "שגיאות תווים, המדד שלנו"
+          }
+        },
+        {
+          "label": {
+            "en": "Word errors, our measure",
+            "he": "שגיאות מילים, המדד שלנו"
+          }
+        },
+        {
+          "label": {
+            "en": "Exact lines, our measure",
+            "he": "שורות מדויקות, המדד שלנו"
+          },
+          "higher": true
+        }
+      ],
+      "rows": [
+        {
+          "name": "DictaRashi",
+          "ours": false,
+          "cells": [
+            {
+              "value": 0.63,
+              "interval": [
+                0.43,
+                0.94
+              ]
+            },
+            {
+              "value": 2.61,
+              "interval": [
+                1.75,
+                3.95
+              ]
+            },
+            {
+              "value": 1.44,
+              "interval": [
+                1.11,
+                1.81
+              ]
+            },
+            {
+              "value": 5.31,
+              "interval": [
+                4.1,
+                6.99
+              ]
+            },
+            {
+              "value": 65.98,
+              "interval": [
+                59.59,
+                71.73
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Made for Rashi script by the set's authors, who state that the test pages are not in its training set.",
+            "he": "נבנה לכתב רש״י בידי מחברי הסט, שמציינים שעמודי הבדיקה אינם בנתוני האימון שלו."
+          }
+        },
+        {
+          "name": "heb_rashi7",
+          "ours": false,
+          "cells": [
+            {
+              "value": 2.99,
+              "interval": [
+                2.49,
+                3.71
+              ]
+            },
+            {
+              "value": 11.92,
+              "interval": [
+                9.87,
+                14.48
+              ]
+            },
+            {
+              "value": 3.91,
+              "interval": [
+                3.3,
+                4.74
+              ]
+            },
+            {
+              "value": 16.06,
+              "interval": [
+                13.66,
+                19.02
+              ]
+            },
+            {
+              "value": 26.61,
+              "interval": [
+                21.79,
+                31.34
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Made for Rashi script (a community model). Its training data was not checked.",
+            "he": "נבנה לכתב רש״י (מודל קהילתי). נתוני האימון שלו לא נבדקו."
+          }
+        },
+        {
+          "name": {
+            "en": "heocr 0.4.4, old print chosen",
+            "he": "heocr 0.4.4, נבחר דפוס ישן"
+          },
+          "ours": true,
+          "cells": [
+            {
+              "value": 3.83,
+              "interval": [
+                2.74,
+                5.31
+              ]
+            },
+            {
+              "value": 7.39,
+              "interval": [
+                5.95,
+                9.64
+              ]
+            },
+            {
+              "value": 4.44,
+              "interval": [
+                3.18,
+                6.25
+              ]
+            },
+            {
+              "value": 9.36,
+              "interval": [
+                7.25,
+                12.89
+              ]
+            },
+            {
+              "value": 66.96,
+              "interval": [
+                59.4,
+                72.03
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Version 0.4.4. Not the current release (0.4.6). It returned no text for 19 of the 1,120 lines; they count as errors. 3 (0.3%) of the set's 1,115 distinct lines (1 of them with four or more words) are in the training text of heocr's line readers; the training text of its Tesseract models was not checked.",
+            "he": "גרסה 0.4.4. זו אינה הגרסה הנוכחית (0.4.6). ל־19 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. 3 (0.3%) מתוך 1,115 השורות השונות בסט (אחת מהן בת ארבע מילים או יותר) נמצאות בטקסט האימון של קוראי השורות של heocr; טקסט האימון של מודלי ה־Tesseract שלה לא נבדק."
+          }
+        },
+        {
+          "name": {
+            "en": "heocr 0.4.4, defaults",
+            "he": "heocr 0.4.4, ברירות מחדל"
+          },
+          "ours": true,
+          "cells": [
+            {
+              "value": 5.0,
+              "interval": [
+                3.96,
+                6.31
+              ]
+            },
+            {
+              "value": 11.28,
+              "interval": [
+                9.33,
+                13.83
+              ]
+            },
+            {
+              "value": 5.65,
+              "interval": [
+                4.41,
+                7.28
+              ]
+            },
+            {
+              "value": 13.5,
+              "interval": [
+                10.89,
+                16.95
+              ]
+            },
+            {
+              "value": 53.21,
+              "interval": [
+                45.64,
+                58.6
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Version 0.4.4. Not the current release (0.4.6). It returned no text for 17 of the 1,120 lines; they count as errors. 3 (0.3%) of the set's 1,115 distinct lines (1 of them with four or more words) are in the training text of heocr's line readers; the training text of its Tesseract models was not checked.",
+            "he": "גרסה 0.4.4. זו אינה הגרסה הנוכחית (0.4.6). ל־17 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. 3 (0.3%) מתוך 1,115 השורות השונות בסט (אחת מהן בת ארבע מילים או יותר) נמצאות בטקסט האימון של קוראי השורות של heocr; טקסט האימון של מודלי ה־Tesseract שלה לא נבדק."
+          }
+        },
+        {
+          "name": "Rivok heb_rivok 2.0",
+          "ours": false,
+          "cells": [
+            {
+              "value": 5.88,
+              "interval": [
+                5.11,
+                6.93
+              ]
+            },
+            {
+              "value": 21.21,
+              "interval": [
+                18.6,
+                24.59
+              ]
+            },
+            {
+              "value": 6.25,
+              "interval": [
+                5.33,
+                7.64
+              ]
+            },
+            {
+              "value": 23.92,
+              "interval": [
+                20.69,
+                28.5
+              ]
+            },
+            {
+              "value": 9.82,
+              "interval": [
+                6.31,
+                13.06
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "2 (0.2%) of the set's 1,115 distinct lines (1 of them with four or more words) are in the line data Rivok published for its version 2 models. Part of that data (its synthetic text files) was not checked.",
+            "he": "2 (0.2%) מתוך 1,115 השורות השונות בסט (אחת מהן בת ארבע מילים או יותר) נמצאות בנתוני השורות ש־Rivok פרסמה למודלי גרסה 2 שלה. חלק מהנתונים האלה (קובצי הטקסט הסינתטי) לא נבדק."
+          }
+        },
+        {
+          "name": "Tesseract heb (Best)",
+          "ours": false,
+          "cells": [
+            {
+              "value": 33.7,
+              "interval": [
+                31.99,
+                35.83
+              ]
+            },
+            {
+              "value": 82.94,
+              "interval": [
+                80.73,
+                85.07
+              ]
+            },
+            {
+              "value": 34.7,
+              "interval": [
+                33.15,
+                36.6
+              ]
+            },
+            {
+              "value": 90.74,
+              "interval": [
+                89.0,
+                92.6
+              ]
+            },
+            {
+              "value": 0.71,
+              "interval": [
+                0.24,
+                1.22
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Its training data was not checked.",
+            "he": "נתוני האימון שלו לא נבדקו."
+          }
+        }
+      ],
+      "notes": [
+        {
+          "en": "A public set made by others (DictaRashi, Dicta and Bar-Ilan University, CC BY-NC 4.0). Not a held-out set of ours: we did not choose its pages or write its references, and we cannot show that no reader was trained on it.",
+          "he": "סט פומבי שיצרו אחרים (DictaRashi, דיקטה ואוניברסיטת בר־אילן, CC BY-NC 4.0). זה אינו סט בחינה שמור שלנו: לא בחרנו את העמודים ולא כתבנו את טקסטי הייחוס, ואיננו יכולים להראות שאף מנוע לא אומן עליו."
+        },
+        {
+          "en": "Test set and DictaRashi model: Dicta and Bar-Ilan University, licence CC BY-NC 4.0. We publish scores only; the lines and images are not shown or redistributed.",
+          "he": "סט הבדיקה ומודל DictaRashi: דיקטה ואוניברסיטת בר־אילן, ברישיון CC BY-NC 4.0. אנחנו מפרסמים ציונים בלבד; השורות והתמונות אינן מוצגות ואינן מופצות."
+        },
+        {
+          "en": "Each line was read on its own, from the set's fixed line boxes. The authors' scorer is the program published with the set: it ignores punctuation and vowel marks. Our measure keeps them. Intervals are 95%, from resampling the 14 pages. Paid services are not in this table yet.",
+          "he": "כל שורה נקראה לבדה, לפי תיבות השורה הקבועות של הסט. המדד של המחברים הוא התוכנית שפורסמה עם הסט: הוא מתעלם מפיסוק ומניקוד. המדד שלנו שומר אותם. המרווחים הם ברמת ביטחון של 95%, מדגימה חוזרת של 14 העמודים. שירותים בתשלום עדיין אינם בטבלה."
+        },
+        {
+          "en": "Published by the authors, not our measurement. The repository's README, after the authors re-checked the test set's transcriptions (change of 26 November 2026): DictaRashi 0.62% character and 2.57% word errors; heb_rashi7 2.99% and 12.00%; Claude Fable 5.2, the best of the eight large language models they ran, 2.70% and 7.79%. Their paper (arXiv 2611.29760, version 2) still gives the figures from before that change: 0.86% and 3.38%; 2.98% and 11.86%; 2.90% and 8.46%. We scored against the transcriptions as they stand after the change; our run of their scorer gives 0.63% and 2.61% for DictaRashi.",
+          "he": "פורסם בידי המחברים, לא מדידה שלנו. ב־README של המאגר, אחרי שהמחברים בדקו מחדש את תמלולי סט הבדיקה (שינוי מ־26 בנובמבר 2026): DictaRashi: ‏0.62% שגיאות תווים ו־2.57% שגיאות מילים; heb_rashi7: ‏2.99% ו־12.00%; Claude Fable 5.2, הטוב מבין שמונת מודלי השפה הגדולים שהם הריצו: 2.70% ו־7.79%. המאמר שלהם (arXiv 2611.29760, גרסה 2) עדיין נותן את הנתונים שלפני השינוי: 0.86% ו־3.38%; ‏2.98% ו־11.86%; ‏2.90% ו־8.46%. מדדנו מול התמלולים שאחרי השינוי; בהרצה שלנו של המדד שלהם התקבלו ל־DictaRashi ‏0.63% ו־2.61%."
+        },
+        {
+          "en": "Overlap with our training text (exact line text only, no comparison of images): of the set's 1,115 distinct lines, 3 (0.3%; 1 with four or more words) are in the training text of each of heocr's two line readers; our public line-pair labels hold 9 (0.8%; 1 with four or more words), and the htext collection they draw on holds 22 (2.0%; 3 with four or more words). Not checked: the training text of heocr's modern, old-print, literature and pointed Tesseract models, the training data of heb_rashi7 and stock Tesseract, and Rivok's synthetic text files.",
+          "he": "חפיפה עם טקסט האימון שלנו (השוואה של טקסט שורה זהה בלבד, בלי השוואת תמונות): מתוך 1,115 השורות השונות בסט, 3 (0.3%; אחת בת ארבע מילים או יותר) נמצאות בטקסט האימון של כל אחד משני קוראי השורות של heocr; בתיוגי זוגות השורות הפומביים שלנו יש 9 (0.8%; אחת בת ארבע מילים או יותר), ובאוסף htext שהם נשענים עליו 22 (2.0%; 3 בנות ארבע מילים או יותר). לא נבדקו: טקסט האימון של מודלי ה־Tesseract של heocr לדפוס מודרני, לדפוס ישן, לספרות ולטקסט מנוקד, נתוני האימון של heb_rashi7 ושל Tesseract הרגיל, וקובצי הטקסט הסינתטי של Rivok."
+        }
+      ]
+    }
+  },
+  {
+    "id": "rivok",
+    "name": "Rivok Labs benchmark",
+    "description": {
+      "he": "המדד המקורי נערך בידי החברה שפיתחה אותו.",
+      "en": "The vendor ran the original benchmark."
+    },
+    "sources": {
+      "Rivok Labs": "https://rivoklabs.com/research/hebrew-ocr-benchmark"
+    }
+  },
+  {
+    "id": "hebocrbench",
+    "name": "HebOCRBench v1",
+    "sources": {
+      "HebOCRBench v1": "https://huggingface.co/datasets/ssdataanalysis/hebocrbench-v1"
+    }
+  },
+  {
+    "id": "glotocr",
+    "name": "GlotOCR Bench",
+    "description": {
+      "he": "החלק העברי בסט סינתטי שיצרו אחרים (טקסט שהומר לתמונות).",
+      "en": "Hebrew subset of a synthetic set made by others (rendered text)."
+    },
+    "sources": {
+      "GlotOCR Bench": "https://github.com/cisnlp/glotocr-bench"
+    }
+  },
+  {
+    "id": "omniparsebench",
+    "name": "OmniParseBench",
+    "description": {
+      "he": "החלק העברי, שיעור מעבר של הבדיקות.",
+      "en": "Hebrew subset, pass rate."
+    },
+    "sources": {
+      "OmniParseBench": "https://github.com/datalab-to/omni_parse_bench"
+    }
+  },
+  {
+    "id": "metatr",
+    "name": "METATR",
+    "sources": {
+      "METATR": "https://huggingface.co/datasets/Teklia/ATR-benchmark"
+    }
+  },
+  {
+    "id": "churro-ds",
+    "name": "CHURRO-DS",
+    "sources": {
+      "CHURRO-DS": "https://github.com/stanford-oval/Churro"
+    }
+  },
+  {
+    "id": "cc-ocr-mtvqa-rrc-mlt",
+    "name": "CC-OCR / MTVQA / RRC-MLT",
+    "sources": {
+      "CC-OCR": "https://github.com/AlibabaResearch/AdvancedLiterateMachinery/tree/main/Benchmarks/CC-OCR",
+      "MTVQA": "https://github.com/bytedance/MTVQA",
+      "RRC-MLT": "https://arxiv.org/abs/1907.00945"
+    }
+  }
+]
