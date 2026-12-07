@@ -198,6 +198,32 @@
     "chars": 11455,
     "cer": 0.28886948930597994
    }
+  },
+  "mistral-ocr-4": {
+   "scan": {
+    "edits": 4010,
+    "chars": 22828,
+    "cer": 0.17566146837217453
+   },
+   "photo": {
+    "edits": 4300,
+    "chars": 36262,
+    "cer": 0.11858143511113563
+   },
+   "digital": {
+    "edits": 2728,
+    "chars": 11455,
+    "cer": 0.2381492797904845
+   }
   }
- }
+ },
+ "added": [
+  {
+   "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+   "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+   "lanes": [
+    "mistral-ocr-4"
+   ]
+  }
+ ]
 }

@@ -342,7 +342,11 @@
           "he": "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו.",
           "values": []
         }
-      ]
+      ],
+      "every_view_note": {
+        "en": "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us.",
+        "he": "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו."
+      }
     }
   ],
   "recognizers": [
@@ -6418,6 +6422,310 @@
           "interval": [
             "/figures/ci95/0",
             "/figures/ci95/1"
+          ]
+        }
+      }
+    },
+    "ph1|mistral_ocr|all": {
+      "value": 24.51529093369418,
+      "interval": [
+        11.079545454545455,
+        37.79485848954617
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ph1/figures/all_captures/P/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ph1/figures/all_captures/P/ci95/0",
+            "/captures/ph1/figures/all_captures/P/ci95/1"
+          ]
+        }
+      }
+    },
+    "ph1|mistral_ocr|all_o": {
+      "value": 2.12674459517573,
+      "interval": [
+        0.928812346688471,
+        3.482072363943263
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ph1/figures/all_captures/O/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ph1/figures/all_captures/O/ci95/0",
+            "/captures/ph1/figures/all_captures/O/ci95/1"
+          ]
+        }
+      }
+    },
+    "ph1|mistral_ocr|phone": {
+      "value": 17.66055524268402,
+      "interval": [
+        5.094010467144796,
+        31.865706578683373
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ph1/figures/phone_primary/P/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ph1/figures/phone_primary/P/ci95/0",
+            "/captures/ph1/figures/phone_primary/P/ci95/1"
+          ]
+        }
+      }
+    },
+    "ph1|mistral_ocr|phone_o": {
+      "value": 2.0991839296924044,
+      "interval": [
+        0.7503227194492255,
+        4.229730418386588
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ph1/figures/phone_primary/O/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ph1/figures/phone_primary/O/ci95/0",
+            "/captures/ph1/figures/phone_primary/O/ci95/1"
+          ]
+        }
+      }
+    },
+    "ph1|mistral_ocr|scanner": {
+      "value": 31.911685271876127,
+      "interval": [
+        15.109402000632805,
+        46.898206565583436
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ph1/figures/scanner_apart/P/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ph1/figures/scanner_apart/P/ci95/0",
+            "/captures/ph1/figures/scanner_apart/P/ci95/1"
+          ]
+        }
+      }
+    },
+    "ph1|mistral_ocr|scanner_o": {
+      "value": 2.1564802774165583,
+      "interval": [
+        0.5372953610977979,
+        4.516470185697844
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ph1/figures/scanner_apart/O/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ph1/figures/scanner_apart/O/ci95/0",
+            "/captures/ph1/figures/scanner_apart/O/ci95/1"
+          ]
+        }
+      }
+    },
+    "psv1|mistral_ocr|all": {
+      "value": 16.433033546031588,
+      "interval": [
+        6.954191279177395,
+        29.844683735227296
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ps_v1/figures/all_headline_frames/P/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ps_v1/figures/all_headline_frames/P/ci95/0",
+            "/captures/ps_v1/figures/all_headline_frames/P/ci95/1"
+          ]
+        }
+      }
+    },
+    "psv1|mistral_ocr|all_o": {
+      "value": 9.280968536693727,
+      "interval": [
+        4.939601582367901,
+        15.006571119043812
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ps_v1/figures/all_headline_frames/O/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ps_v1/figures/all_headline_frames/O/ci95/0",
+            "/captures/ps_v1/figures/all_headline_frames/O/ci95/1"
+          ]
+        }
+      }
+    },
+    "psv1|mistral_ocr|angle": {
+      "value": 16.560317540069335,
+      "interval": [
+        4.775110771094323,
+        32.5619448340346
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ps_v1/figures/condition_angle/P/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ps_v1/figures/condition_angle/P/ci95/0",
+            "/captures/ps_v1/figures/condition_angle/P/ci95/1"
+          ]
+        }
+      }
+    },
+    "psv1|mistral_ocr|angle_o": {
+      "value": 8.501958883638274,
+      "interval": [
+        2.970205358961539,
+        16.351408154686844
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ps_v1/figures/condition_angle/O/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ps_v1/figures/condition_angle/O/ci95/0",
+            "/captures/ps_v1/figures/condition_angle/O/ci95/1"
+          ]
+        }
+      }
+    },
+    "psv1|mistral_ocr|crumpled": {
+      "value": 15.580565743857711,
+      "interval": [
+        5.356223175965665,
+        26.327902767002843
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ps_v1/figures/condition_crumpled/P/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ps_v1/figures/condition_crumpled/P/ci95/0",
+            "/captures/ps_v1/figures/condition_crumpled/P/ci95/1"
+          ]
+        }
+      }
+    },
+    "psv1|mistral_ocr|crumpled_o": {
+      "value": 13.330506078597681,
+      "interval": [
+        3.8184663536776213,
+        24.90942028985507
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ps_v1/figures/condition_crumpled/O/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ps_v1/figures/condition_crumpled/O/ci95/0",
+            "/captures/ps_v1/figures/condition_crumpled/O/ci95/1"
+          ]
+        }
+      }
+    },
+    "psv1|mistral_ocr|flat": {
+      "value": 14.568992949136646,
+      "interval": [
+        3.0545786114367592,
+        31.071208520376725
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ps_v1/figures/condition_flat/P/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ps_v1/figures/condition_flat/P/ci95/0",
+            "/captures/ps_v1/figures/condition_flat/P/ci95/1"
+          ]
+        }
+      }
+    },
+    "psv1|mistral_ocr|flat_o": {
+      "value": 6.629912355103194,
+      "interval": [
+        1.7252249670430448,
+        13.956821642927528
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ps_v1/figures/condition_flat/O/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ps_v1/figures/condition_flat/O/ci95/0",
+            "/captures/ps_v1/figures/condition_flat/O/ci95/1"
+          ]
+        }
+      }
+    },
+    "psv1|mistral_ocr|lowlight": {
+      "value": 19.022257951062656,
+      "interval": [
+        4.929374021195396,
+        38.10104221868928
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ps_v1/figures/condition_lowlight/P/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ps_v1/figures/condition_lowlight/P/ci95/0",
+            "/captures/ps_v1/figures/condition_lowlight/P/ci95/1"
+          ]
+        }
+      }
+    },
+    "psv1|mistral_ocr|lowlight_o": {
+      "value": 8.66149682943576,
+      "interval": [
+        2.895126121453134,
+        15.790630701927938
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/captures/ps_v1/figures/condition_lowlight/O/ratio",
+          "scale": 100,
+          "interval": [
+            "/captures/ps_v1/figures/condition_lowlight/O/ci95/0",
+            "/captures/ps_v1/figures/condition_lowlight/O/ci95/1"
           ]
         }
       }
