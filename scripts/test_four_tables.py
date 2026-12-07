@@ -64,21 +64,21 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual((wide.count(wide_order), wide.count(calibration)), (2, 2))       # one table per measure
             self.assertEqual((ucw.count(order), ucw.count(reports), ucw.count(calibration)), (1, 1, 0))
 
-    def test_the_wide_scan_section_shows_three_rows_and_the_unresolved_sentence_with_the_no_order_view_only(self):
-        for lang in ("he", "en"):
+    def test_the_wide_scan_section_shows_every_reader_and_names_the_version_of_each_pair_sentence(self):
+        for lang, unpaired, versioned, sent in (("he", "לא הושוותה בזוגות", "מול heocr 0.4.5", "תמונות העמודים נשלחו לשירות"),
+                                                ("en", "was not compared in pairs", "With heocr 0.4.5", "page images were sent to the service")):
             section = self.section("wide", lang)
             order, letters = section.split('<div class="view" data-measure="O">')
-            for part, values in ((order, ["8.4%", "14.0%", "15.4%"]), (letters, ["6.7%", "7.2%", "8.8%"])):
+            for part, best, ours in ((order, "8.0%", "8.4%"), (letters, "6.0%", "6.7%")):
                 found = self.rows(part)
-                self.assertEqual([r[1].strip().split(" ")[0] for r in found], ["heocr", "Rivok", "Rivok"])
-                self.assertEqual([re.search(r"[\d.]+%", re.sub(r"<[^>]+>", " ", r[3])).group(0) for r in found], values)
-                self.assertEqual(["mk-c" in r[3] for r in found], [True, False, False])
-            self.assertNotIn("unresolved", section)
-            self.assertNotIn("חד־משמעי", section)
-            self.assertIn("Rivok Full", letters)
+                values = {r[1].strip().split(" ")[0] + str(i): re.search(r"[\d.]+%", re.sub(r"<[^>]+>", " ", r[3])).group(0) for i, r in enumerate(found)}
+                self.assertEqual(len(found), 12)
+                self.assertEqual((found[0][1].strip().split(" ")[0], values["OpenAI0"], "mk-c" in found[0][3]), ("OpenAI", best, True))      # a paid service that leads is shown leading
+                self.assertIn(ours, [v for k, v in values.items() if k.startswith("heocr")])
+                self.assertEqual((part.count(unpaired), part.count(versioned)), (1, 1))
+            self.assertEqual(section.count(sent), 12)                       # six paid readers, in each of the two views
+            self.assertNotIn("So far only heocr and Rivok", section)
             self.assertNotIn("0.4.2", section)
-            self.assertNotIn('class="extra"', section)               # all three rows stand, nothing behind a button
-            self.assertNotIn("show-all", section)
         self.assertNotIn("wide", self.section("modern").split("<h2>")[0].replace('id="modern" class="wrap domain"', ""))
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
@@ -88,7 +88,7 @@ class FourTablesTest(unittest.TestCase):
         for table in re.findall(r"<table>.*?</table>", self.pages["en"], re.S):
             for _, _, label, _ in self.rows(table):
                 name = re.sub(r"<[^>]+>", "", re.split(r"<span class=\"star\"|<details|<span class=\"reader-access", label)[0]).strip()
-                self.assertIn(name, allowed | ({"heocr 0.4.6"} if table in self.section("wide") else set()))
+                self.assertIn(name, allowed | ({"Mistral OCR 4.1"} if table in self.section("wide") else set()))
         self.assertIn("claude-haiku-5-5", self.section("modern"))
         self.assertIn('Rivok Tesseract</bdi>, defaults', self.section("modern"))
 
