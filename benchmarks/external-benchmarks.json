@@ -41,7 +41,6 @@
   {
     "id": "cc-ocr-mtvqa-rrc-mlt",
     "name": "CC-OCR / MTVQA / RRC-MLT",
-    "no_printed_hebrew_checked": "2026-12-07",
     "sources": {
       "CC-OCR": "https://github.com/AlibabaResearch/AdvancedLiterateMachinery/tree/main/Benchmarks/CC-OCR",
       "MTVQA": "https://github.com/bytedance/MTVQA",

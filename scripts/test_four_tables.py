@@ -43,6 +43,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_external_benchmarks_are_below_ours_and_in_the_requested_order(self):
         expected = ["dictarashi", "rivok", "hebocrbench", "glotocr", "omniparsebench", "metatr", "churro-ds", "cc-ocr-mtvqa-rrc-mlt"]
+        cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
         for lang, html in self.pages.items():
             self.assertIn('href="#external-benchmarks"', html)
             self.assertLess(html.index('id="literature"'), html.index('id="external-benchmarks"'))
@@ -50,7 +51,11 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn('<details class="external-benchmarks"><summary>', section)
             self.assertEqual(re.findall(r'<article class="external-card" id="external-([^"]+)">', section), expected)
             self.assertEqual(section.count('class="note external-sources"'), len(expected))
-            self.assertIn(f.EXTERNAL_TEXT[lang]["no_printed"], section)
+            placeholder = "בקרוב" if lang == "he" else "TBA"
+            for card in cards:
+                if not card.get("results") and not card.get("no_printed_hebrew_checked"):
+                    article = section.split(f'id="external-{card["id"]}">', 1)[1].split("</article>", 1)[0]
+                    self.assertIn(f"<p>{placeholder}</p>", article)
 
     def test_external_results_keep_partial_rows_visible_and_escape_the_overlap_note(self):
         card = {"id": "fixture", "name": "Fixture", "results": {

@@ -734,7 +734,7 @@ EXTERNAL_TEXT = {
     "en": {
         "title": "External benchmarks",
         "intro": "Other teams created these benchmarks. They are separate from HeOCR’s held-out sets. HeOCR ran the systems shown here on printed Hebrew only.",
-        "soon": "Coming soon",
+        "soon": "TBA",
         "no_printed": "No printed Hebrew in this set",
         "checked": "Checked on ",
     },
