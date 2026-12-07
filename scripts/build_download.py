@@ -57,13 +57,14 @@ PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.5"
+DESKTOP_VERSION = "0.4.6"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
+DESKTOP_ASSETS = f"{DESKTOP_REPO}/releases/download/v{DESKTOP_VERSION}"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "6a21db7a203b706dac07e10dae5b14ace89e83322274a702d84e595c187d8b32"),
+     "6c3e185c06b88a11a99481023c9a94f6d3ea27a35a85ef789516aec405a1f17c"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "278a6f68e63a502c20801b751b08a6d5b7b5d143cf75b2d7c856a4bd2b49db05"),
+     "f34a9cb94760c0e0d8ed0a2760fcd38c5213fe63a64284cb3b30bd78856096fe"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
@@ -109,8 +110,8 @@ T = {
         "apps": "Apps",
         "full_v11": "Also trained on our public test-set pages, so it has no independent score.",
         "coming": "In development.",
-        "desktop_mac": "For macOS 13 or later, on Apple silicon and Intel. Signed and notarized by Apple.",
-        "desktop_win": "For 64-bit Windows. This installer is not yet code-signed: when SmartScreen warns you, check the file against the SHA-256 below, then click More info and Run anyway.",
+        "desktop_mac": "For macOS 13 or later, on Apple silicon and Intel. Signed with Apple Developer ID and notarized by Apple.",
+        "desktop_win": "For Windows x64. The installer is unsigned.",
         "desktop_get": "Download {file}",
         "desktop_title": "HeOCR desktop app",
         "desktop_what": "Drop in a PDF, a Word file or a picture of a page and get its text. For any document.",
@@ -118,7 +119,7 @@ T = {
         "proof_what": "For proofreading a scanned Hebrew book: a draft of each page, the places worth checking marked, and a Word file at the end. For Windows and Mac.",
         "proof_go": "Download, instructions and files to try",
         "desktop_about": "Version 0.4.5 puts the lines of scanned pages in order with a small network, and reads forms with fields side by side one field per line. In a ruled table, only cells whose reading is unsure are shaded. A misread figure is shaded, not corrected, so check signed figures against the original. The app includes line readers for old, literary and pointed print and reads offline.",
-        "desktop_staging": "Desktop 0.4.5 installers are being prepared. Previous installers are on GitHub.",
+        "desktop_staging": f"Desktop {DESKTOP_VERSION} installers are being prepared. Previous installers are on GitHub.",
         "package_notes": f"What’s new in {PACKAGE_VERSION}",
         "notes": "Release notes",
         "releases": "Releases on GitHub",
@@ -163,8 +164,8 @@ T = {
         "apps": "יישומים",
         "full_v11": "אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.",
         "coming": "בפיתוח.",
-        "desktop_mac": "ל־macOS 13 ומעלה, במחשבי Apple silicon ו־Intel. חתומה ומאושרת (notarized) על ידי Apple.",
-        "desktop_win": "ל־Windows ‏64 ביט. המתקין עוד לא חתום בחתימת קוד: כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמטה, ואז לחצו על More info ועל Run anyway.",
+        "desktop_mac": "ל־macOS 13 ומעלה, במחשבי Apple silicon ו־Intel. המתקין חתום ב־Apple Developer ID ומאושר (notarized) על ידי Apple.",
+        "desktop_win": "ל־Windows ‏x64. המתקין אינו חתום.",
         "desktop_get": "הורדת {file}",
         "desktop_title": "HeOCR לשולחן העבודה",
         "desktop_what": "גוררים לתוכה קובץ PDF, קובץ Word או תמונה של עמוד, ומקבלים את הטקסט. לכל מסמך.",
@@ -172,7 +173,7 @@ T = {
         "proof_what": "להגהת ספר עברי סרוק: טיוטה של כל עמוד, סימון המקומות שכדאי לבדוק, ובסוף קובץ Word. ל־Windows ול־Mac.",
         "proof_go": "הורדה, הוראות וקבצים לניסיון",
         "desktop_about": "גרסה 0.4.5 קובעת את סדר השורות בעמודים סרוקים בעזרת רשת קטנה, ובטפסים עם שדות זה לצד זה קוראת כל שדה בשורה משלו. בטבלה עם קווים מוצללים רק תאים שהקריאה שלהם לא בטוחה. מספר שנקרא לא נכון מוצלל אבל לא מתוקן, ולכן בדקו מספרים עם סימן מול המקור. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
-        "desktop_staging": "המתקינים של גרסת 0.4.5 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
+        "desktop_staging": f"המתקינים של גרסת {DESKTOP_VERSION} בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
         "package_notes": f"מה חדש בגרסה {PACKAGE_VERSION}",
         "notes": "הערות הגרסה",
         "releases": "גרסאות ב־GitHub",
@@ -187,10 +188,9 @@ T["en"].update({
                 ("Old print", "Old books, newspapers and laws, Rashi script included."),
                 ("Literature", "Prose and poetry in print, without niqqud."),
                 ("Pointed", "Text with niqqud.")),
-    "desktop_win": "For 64-bit Windows.",
     "win_warn_title": "Windows will show a warning: how to continue?",
     "win_warn": "This installer is not yet code-signed. When SmartScreen warns you, check the file against the SHA-256 above, then click More info and Run anyway.",
-    "desktop_new": "What’s new in 0.4.5",
+    "desktop_new": f"What’s new in {DESKTOP_VERSION}",
     "android": "Android: in development.",
     "proof_dl": "Download for {os}",
     "older": "Previous versions",
@@ -203,10 +203,9 @@ T["he"].update({
                 ("דפוס ישן", "ספרים, עיתונים וחוקים ישנים, כולל דפוס רש״י."),
                 ("ספרות", "פרוזה ושירה בדפוס, בלי ניקוד."),
                 ("מנוקד", "טקסט עם ניקוד.")),
-    "desktop_win": "ל־Windows ‏64 ביט.",
     "win_warn_title": "Windows יציג אזהרה — איך ממשיכים?",
     "win_warn": "המתקין עוד לא חתום בחתימת קוד. כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמעלה, ואז לחצו על More info ועל Run anyway.",
-    "desktop_new": "מה חדש ב־0.4.5",
+    "desktop_new": f"מה חדש ב־{DESKTOP_VERSION}",
     "android": "Android: בפיתוח.",
     "proof_dl": "הורדה ל־{os}",
     "older": "גרסאות קודמות",
@@ -241,7 +240,7 @@ def page(lang: str) -> str:
     for platform, note, name, digest in DESKTOP_DOWNLOADS if DESKTOP_READY else ():
         warn = notes(raw["win_warn_title"], f'<p>{escape(raw["win_warn"])}</p>') if platform == "Windows" else ""
         cards += (f'<div class="card" id="{platform.lower()}"><h3><bdi dir="ltr">{platform} {DESKTOP_VERSION}</bdi></h3><p>{text[note]}</p>'
-                  f'<div class="row"><a href="{DESKTOP_REPO}/releases/download/v{DESKTOP_VERSION}/{name}">'
+                  f'<div class="row"><a href="{DESKTOP_ASSETS}/{name}">'
                   f'{text["desktop_get"].replace("{file}", f"<bdi dir=\"ltr\">{name}</bdi>")}</a></div>'
                   f'<p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">{digest}</code></p>{warn}</div>\n')
     proof = PROOFREADER["tag"].removeprefix("v")
@@ -255,7 +254,8 @@ def page(lang: str) -> str:
         f'<div class="card"><h3><bdi dir="ltr">HeOCR Proofreader {proof}</bdi></h3><p>{text["proof_what"]}</p>'
         f'<div class="row">{proof_links}</div></div>\n'
     )
-    desktop_status = (f'<p><a href="{DESKTOP_REPO}/releases/tag/v{DESKTOP_VERSION}">{text["desktop_new"]}</a></p>\n'
+    desktop_status = (f'<p><a href="{DESKTOP_REPO}/releases/tag/v{DESKTOP_VERSION}">{text["desktop_new"]}</a>'
+                      f' · <a href="{DESKTOP_ASSETS}/SHA256SUMS">SHA256SUMS</a></p>\n'
                       if DESKTOP_READY else f'<p>{text["desktop_staging"]} <a href="{DESKTOP_REPO}/releases">{text["releases"]}</a></p>\n')
     steps = "".join(f"<li>{s}</li>\n" for s in raw["package_steps"])
     tess = text["instructions"].replace("Tesseract 5", '<a href="' + TESSERACT + '">Tesseract 5</a>', 1)
