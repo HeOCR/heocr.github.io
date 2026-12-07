@@ -432,6 +432,11 @@ WIDE = {
 }
 
 
+# Eval's set-specific wording for the published 0.4.5 figures.
+WIDE_ORDER_NOTE_045 = {
+    "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה על הקבוצה הזאת הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
+    "en": "The reading order of scanned pages was chosen after a result on this set was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
+}
 WIDE_ROWS = ("heocr", "rivok-full", "rivok-lite")
 
 
@@ -471,9 +476,12 @@ def wide_section(lang, data, config, wide=None):
         views.append(f'<div class="view" data-measure="{measure}"><p class="view-title">{e(t["measure_" + measure])}</p>{table}{under}</div>')
     controls = ('<div class="controls">'
                 + choice_inputs("wide-measure", t["measure"], [(m, t["measure_" + m]) for m in MEASURES], "P") + "</div>")
+    notes = [e(n) for n in w["notes"]]
+    if wide["version"] == "0.4.5":
+        notes.append(e(WIDE_ORDER_NOTE_045[lang]))
     return (f'<section id="wide" class="wrap domain"><h2>{e(w["title"])} <small class="set-code"><bdi dir="ltr">wide-modern v1</bdi></small></h2>'
             f'<p class="note">{e(w["lower"])}</p><p class="note">{e(w["set"])}</p>{controls}{"".join(views)}'
-            f'{notes_box(lang, [e(n) for n in w["notes"]])}</section>\n')
+            f'{notes_box(lang, notes)}</section>\n')
 
 
 def reports_section(lang, data, config):
@@ -493,8 +501,12 @@ def reports_section(lang, data, config):
     mark_best(rows, columns, config["families"], higher=True)
     table = render(lang, "ucw-systems", bench["title"][lang], columns, [e(c["label"][lang]) for c in bench["columns"]], rows,
                    lambda row, c: cell_html(lang, row, c), config["families"], higher=True)
+    notes = [e(main_sets.TEXT[lang]["choice_note"])]
+    if data["heocr_version"] == "0.4.5":
+        heocr = next(system for system in data["systems"] if system["id"] == "heocr")
+        notes.extend(tables.view_notes(lang, data, "ucw", heocr))
     return (f'<section id="reports" class="wrap domain">{anchors("reports")}{heading(lang, "reports", "UC-W")}'
-            f'<p class="note">{e(TEXT[lang]["reports_line"])}</p>{table}{notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"])])}</section>\n')
+            f'<p class="note">{e(TEXT[lang]["reports_line"])}</p>{table}{notes_box(lang, notes)}</section>\n')
 
 
 def pending_row(lang, name_key, columns, version):
