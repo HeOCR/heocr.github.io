@@ -41,9 +41,35 @@ class FourTablesTest(unittest.TestCase):
             for old in f.LEGACY:
                 self.assertEqual(html.count(f'id="{old}"'), 1, (lang, old))
 
+    def test_external_benchmarks_are_below_ours_and_in_the_requested_order(self):
+        expected = ["dictarashi", "rivok", "hebocrbench", "glotocr", "omniparsebench", "metatr", "churro-ds", "cc-ocr-mtvqa-rrc-mlt"]
+        for lang, html in self.pages.items():
+            self.assertIn('href="#external-benchmarks"', html)
+            self.assertLess(html.index('id="literature"'), html.index('id="external-benchmarks"'))
+            section = self.section("external-benchmarks", lang)
+            self.assertIn('<details class="external-benchmarks"><summary>', section)
+            self.assertEqual(re.findall(r'<article class="external-card" id="external-([^"]+)">', section), expected)
+            self.assertEqual(section.count('class="note external-sources"'), len(expected))
+            self.assertIn(f.EXTERNAL_TEXT[lang]["no_printed"], section)
+
+    def test_external_results_keep_partial_rows_visible_and_escape_the_overlap_note(self):
+        card = {"id": "fixture", "name": "Fixture", "results": {
+            "source_sha256": "a" * 64,
+            "columns": [{"label": {"en": "First"}}, {"label": {"en": "Second"}, "higher": True}],
+            "rows": [{"name": "Reader A", "cells": [{"value": 0}, {"value": 0}]},
+                     {"name": "Reader B", "cells": [None, {"value": 0}], "overlap": {"en": "<checked wording>"}}],
+        }}
+        table = f.external_table("en", card)
+        self.assertIn('data-higher="2"', table)
+        self.assertIn('data-sort-2="0.0"', table)
+        self.assertNotIn('class="extra"', table)
+        self.assertIn('<span class="star" aria-hidden="true">*</span>', table)
+        self.assertIn('* &lt;checked wording&gt;', table)
+
     def test_exactly_one_heocr_row_in_every_table_and_no_older_or_model_rows(self):
         for lang, html in self.pages.items():
-            for table in re.findall(r"<table>.*?</table>", html, re.S):
+            our_tables = html.split('<section id="external-benchmarks"', 1)[0]
+            for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
                 rows = self.rows(table)
                 ours = [r for r in rows if "ours" in r[0]]
                 self.assertEqual(len(ours), 1, (lang, [r[1] for r in rows]))
@@ -85,7 +111,8 @@ class FourTablesTest(unittest.TestCase):
         allowed = {"heocr 0.4.6", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "heocr 0.4.6"}
-        for table in re.findall(r"<table>.*?</table>", self.pages["en"], re.S):
+        our_tables = self.pages["en"].split('<section id="external-benchmarks"', 1)[0]
+        for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
             for _, _, label, _ in self.rows(table):
                 name = re.sub(r"<[^>]+>", "", re.split(r"<span class=\"star\"|<details|<span class=\"reader-access", label)[0]).strip()
                 self.assertIn(name, allowed | ({"Mistral OCR 4.1"} if table in self.section("wide") else set()))

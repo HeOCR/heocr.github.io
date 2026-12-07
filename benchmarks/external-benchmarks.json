@@ -1,0 +1,51 @@
+[
+  {
+    "id": "dictarashi",
+    "name": "DictaRashi",
+    "description": {"he": "כתב רש״י, 1,120 שורות.", "en": "Rashi script, 1,120 lines."},
+    "sources": {"DictaRashi": "https://github.com/Dicta-Israel-Center-for-Text-Analysis/dicta_ocr"}
+  },
+  {
+    "id": "rivok",
+    "name": "Rivok Labs benchmark",
+    "description": {"he": "המדד המקורי נערך בידי החברה שפיתחה אותו.", "en": "The vendor ran the original benchmark."},
+    "sources": {"Rivok Labs": "https://rivoklabs.com/research/hebrew-ocr-benchmark"}
+  },
+  {
+    "id": "hebocrbench",
+    "name": "HebOCRBench v1",
+    "sources": {"HebOCRBench v1": "https://huggingface.co/datasets/ssdataanalysis/hebocrbench-v1"}
+  },
+  {
+    "id": "glotocr",
+    "name": "GlotOCR Bench",
+    "description": {"he": "החלק העברי בסט סינתטי שיצרו אחרים (טקסט שהומר לתמונות).", "en": "Hebrew subset of a synthetic set made by others (rendered text)."},
+    "sources": {"GlotOCR Bench": "https://github.com/cisnlp/glotocr-bench"}
+  },
+  {
+    "id": "omniparsebench",
+    "name": "OmniParseBench",
+    "description": {"he": "החלק העברי, שיעור מעבר של הבדיקות.", "en": "Hebrew subset, pass rate."},
+    "sources": {"OmniParseBench": "https://github.com/datalab-to/omni_parse_bench"}
+  },
+  {
+    "id": "metatr",
+    "name": "METATR",
+    "sources": {"METATR": "https://huggingface.co/datasets/Teklia/ATR-benchmark"}
+  },
+  {
+    "id": "churro-ds",
+    "name": "CHURRO-DS",
+    "sources": {"CHURRO-DS": "https://github.com/stanford-oval/Churro"}
+  },
+  {
+    "id": "cc-ocr-mtvqa-rrc-mlt",
+    "name": "CC-OCR / MTVQA / RRC-MLT",
+    "no_printed_hebrew_checked": "2026-12-07",
+    "sources": {
+      "CC-OCR": "https://github.com/AlibabaResearch/AdvancedLiterateMachinery/tree/main/Benchmarks/CC-OCR",
+      "MTVQA": "https://github.com/bytedance/MTVQA",
+      "RRC-MLT": "https://arxiv.org/abs/1907.00945"
+    }
+  }
+]
