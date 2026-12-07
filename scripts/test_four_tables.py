@@ -266,13 +266,13 @@ class FourTablesTest(unittest.TestCase):
                 self.assertNotIn(gone, self.pages[lang])
         shown = [r[1].split("Paid")[0].strip() for r in self.rows(self.view("all", "P")) if "extra" not in r[0]]
         self.assertEqual(sorted(s.replace("*", "") for s in shown),
-                         sorted(["heocr 0.4.6", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "OpenAI gpt-6.1-terra", "Rivok Full",
+                         sorted(["heocr 0.4.6", "Claude Haiku 5.5", "Gemini 3.8 Flash", "Google Vision", "OpenAI gpt-6.1-terra", "Mistral OCR 4.1", "Rivok Full",
                                  "Tesseract (Best)"]))
 
     def test_closed_a_table_is_our_row_and_the_best_of_each_family(self):
         shown = [r[1].split("Shown")[0] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]]
         self.assertEqual(sorted(re.split(r"Paid", s)[0].strip() for s in shown),            # the combined figure's family rows
-                         sorted(["heocr 0.4.6", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5",
+                         sorted(["heocr 0.4.6", "Mistral OCR 4.1", "Rivok Full", "Tesseract (Best)", "Gemini 3.8 Flash", "Google Vision", "Claude Haiku 5.5",
                                  "OpenAI gpt-6.1-terra"]))
         letters = [r[1] for r in self.rows(self.view("office", "O")) if "extra" not in r[0]]
         self.assertEqual(sorted(r[1] for r in self.rows(self.view("office", "P")) if "extra" not in r[0]), sorted(letters))
@@ -361,7 +361,15 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(mistral.count(note), 1, name)                    # once, though it holds for both columns
             self.assertIn("Mistral OCR 4.1", self.section("reports", lang))
             self.assertNotIn("DictaRashi", self.section("reports", lang))
-            self.assertNotIn("Mistral", self.section("modern", lang))             # not reproduced there yet: no row
+
+    def test_mistral_on_the_modern_documents_views(self):
+        for lang, note in (("en", "paid service; run by HeOCR"), ("he", "שירות בתשלום; הורץ על ידי HeOCR")):
+            section = self.section("modern", lang)
+            rows = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "Mistral OCR 4.1" in tr]
+            self.assertEqual(len(rows), 8)                                       # four choices of documents, two measures
+            for tr in rows:
+                self.assertEqual(tr.count(note), 1)                              # the fixed note, once on every view
+                self.assertNotIn('class="pending"', tr)
 
     def page_script(self, lang):
         return f.script()

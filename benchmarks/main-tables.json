@@ -85,7 +85,8 @@
         "gpt-6.1-terra": {},
         "heocr-0.4.6": {
           "system": "heocr"
-        }
+        },
+        "mistral-ocr-4": {}
       },
       "earlier": {
         "paddle": {
@@ -1558,6 +1559,44 @@
           "interval": [
             "/figures/niqqud_kept/ci95/0",
             "/figures/niqqud_kept/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-mod-open|mistral-ocr-4|O": {
+      "value": 9.200548979241722,
+      "interval": [
+        5.27717831130294,
+        16.54031912942471
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/pmod/figures/O/filtered/pooled/cer",
+          "scale": 100,
+          "interval": [
+            "/pmod/figures/O/filtered/pooled/ci95/0",
+            "/pmod/figures/O/filtered/pooled/ci95/1"
+          ]
+        }
+      }
+    },
+    "p-mod-open|mistral-ocr-4|P": {
+      "value": 15.646750301226167,
+      "interval": [
+        8.912244320859648,
+        25.811004426576567
+      ],
+      "source": {
+        "path": "mistral-20261206/modern-ph1-ps_v1-pmod.json",
+        "sha256": "7cab0cd38f4dfc5b31d4f6fb2c55ed94ffffd67cabf774812629889269223326",
+        "pointers": {
+          "value": "/pmod/figures/P/filtered/pooled/cer",
+          "scale": 100,
+          "interval": [
+            "/pmod/figures/P/filtered/pooled/ci95/0",
+            "/pmod/figures/P/filtered/pooled/ci95/1"
           ]
         }
       }

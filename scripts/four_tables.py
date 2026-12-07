@@ -254,6 +254,8 @@ def star_notes(lang, docs, data, system, entry):
         prefix = {"ph1": t["office_prefix"], "psv1": t["choice_hard"] + ": "}[bench] if docs == "all" else ""
         for note in tables.view_notes(lang, data, bench, entry):
             out.append(note.replace('<span class="row-note">', f'<span class="row-note">{e(prefix)}'))
+    if entry.get("every_view_note"):          # one sentence that holds for the reader on every set of this section: written once
+        out.append(f'<span class="row-note">{e(entry["every_view_note"][lang])}</span>')
     refs = {"gemini-3-8-flash": "gemini_refs", "gpt-6.1-terra": "openai_refs"}.get(system)      # a part in the reference texts
     if docs in ("official", "all") and refs:
         out.append(f'<span class="row-note">{e(t[refs])}</span>')
