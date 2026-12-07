@@ -57,7 +57,7 @@ class FourTablesTest(unittest.TestCase):
                     article = section.split(f'id="external-{card["id"]}">', 1)[1].split("</article>", 1)[0]
                     self.assertIn(f"<p>{placeholder}</p>", article)
 
-    def test_external_results_keep_partial_rows_visible_and_escape_the_overlap_note(self):
+    def test_external_results_keep_partial_rows_visible_and_put_overlap_behind_an_icon(self):
         card = {"id": "fixture", "name": "Fixture", "results": {
             "source_sha256": "a" * 64,
             "columns": [{"label": {"en": "First"}}, {"label": {"en": "Second"}, "higher": True}],
@@ -69,7 +69,13 @@ class FourTablesTest(unittest.TestCase):
         self.assertIn('data-sort-2="0.0"', table)
         self.assertNotIn('class="extra"', table)
         self.assertIn('<span class="star" aria-hidden="true">*</span>', table)
-        self.assertIn('* &lt;checked wording&gt;', table)
+        self.assertIn('<details class="cell-more"><summary title="About this row" aria-label="About this row"></summary>'
+                      '<small class="benchmark-fraction">* &lt;checked wording&gt;</small></details></th>', table)
+
+    def test_dictarashi_notes_below_the_table_are_collapsed(self):
+        for lang in self.pages:
+            card = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
+            self.assertIn('<details class="benchmark-notes benchmark-notes-table"><summary>', card.split("</table>", 1)[1])
 
     def test_exactly_one_heocr_row_in_every_table_and_no_older_or_model_rows(self):
         for lang, html in self.pages.items():
