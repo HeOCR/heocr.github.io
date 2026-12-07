@@ -55,20 +55,22 @@ class FourTablesTest(unittest.TestCase):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
 
-    def test_the_wide_scan_section_shows_three_rows_and_the_unresolved_sentence_with_the_no_order_view_only(self):
+    def test_the_wide_scan_section_shows_heocr_and_rivok_in_both_views(self):
         for lang in ("he", "en"):
             section = self.section("wide", lang)
             order, letters = section.split('<div class="view" data-measure="O">')
             for part, values in ((order, ["8.5%", "14.0%", "15.4%"]), (letters, ["6.8%", "7.2%", "8.8%"])):
-                found = self.rows(part)
+                rows = self.rows(part)
+                found = [r for r in rows if not r[1].startswith("Mistral OCR 4.1")]
                 self.assertEqual([r[1].strip().split(" ")[0] for r in found], ["heocr", "Rivok", "Rivok"])
                 self.assertEqual([re.search(r"[\d.]+%", re.sub(r"<[^>]+>", " ", r[3])).group(0) for r in found], values)
-                self.assertEqual(["mk-c" in r[3] for r in found], [True, False, False])
+                if found == rows:
+                    self.assertEqual(["mk-c" in r[3] for r in found], [True, False, False])
             self.assertNotIn("unresolved", section)
             self.assertNotIn("חד־משמעי", section)
             self.assertIn("Rivok Full", letters)
             self.assertNotIn("0.4.2", section)
-            self.assertNotIn('class="extra"', section)               # all three rows stand, nothing behind a button
+            self.assertNotIn('class="extra"', section)
             self.assertNotIn("show-all", section)
         self.assertNotIn("wide", self.section("modern").split("<h2>")[0].replace('id="modern" class="wrap domain"', ""))
 
@@ -79,9 +81,20 @@ class FourTablesTest(unittest.TestCase):
         for table in re.findall(r"<table>.*?</table>", self.pages["en"], re.S):
             for _, _, label, _ in self.rows(table):
                 name = re.sub(r"<[^>]+>", "", re.split(r"<span class=\"star\"|<details|<span class=\"reader-access", label)[0]).strip()
-                self.assertIn(name, allowed | ({"heocr 0.4.5"} if table in self.section("wide") else set()))
+                self.assertIn(name, allowed | ({"Mistral OCR 4.1"} if table in self.section("wide") else set()))
         self.assertIn("claude-haiku-5-5", self.section("modern"))
         self.assertIn('Rivok Tesseract</bdi>, defaults', self.section("modern"))
+
+    def test_wide_mistral_only_appears_in_a_view_with_a_result(self):
+        wide = json.loads(f.WIDE_SCAN.read_text(encoding="utf-8"))
+        wide["rows"][f.WIDE_MISTRAL] = {"P": wide["rows"]["rivok-full"]["P"]}
+        for lang in ("he", "en"):
+            section = f.wide_section(lang, self.data, self.config, wide)
+            order, letters = section.split('<div class="view" data-measure="O">')
+            self.assertIn("Mistral OCR 4.1", order)
+            self.assertNotIn("Mistral OCR 4.1", letters)
+            self.assertNotIn(f.WIDE[lang]["tested"], section)
+            self.assertNotIn('class="extra"', section)
 
     def test_a_system_not_measured_on_all_three_sets_is_not_a_row_of_all(self):
         for name in ("Kraken", "Qwen"):
