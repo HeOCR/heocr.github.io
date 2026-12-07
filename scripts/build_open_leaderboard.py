@@ -37,8 +37,8 @@ def prepare(data: dict) -> None:
     SYS = data["systems"]
     for x in SYS:
         for s in RANKED:
-            if x["scores"].get(s["k"]) is not None and (x.get("trained") or {}).get(s["k"]) != "no":
-                raise ValueError("Each scored row must attest no training on that set")
+            if x["scores"].get(s["k"]) is not None and (x.get("trained") or {}).get(s["k"]) not in ("yes", "no", "unknown"):
+                raise ValueError(f"Missing or invalid training declaration for {s['k']}")
         x["ranks"] = {}
     for s in RANKED:
         vals = sorted((x["scores"].get(s["k"]), x["id"]) for x in SYS if x["scores"].get(s["k"]) is not None and not trained_on(x, s["k"]))
@@ -54,7 +54,7 @@ def prepare(data: dict) -> None:
         x["avg"] = round(sum(r) / len(r), 2) if len(r) >= 2 else None
     if len(RANKED) == 1:
         key = RANKED[0]["k"]
-        SYS.sort(key=lambda x: (x["scores"].get(key) is None, x["scores"].get(key) or 0))
+        SYS.sort(key=lambda x: (x["scores"].get(key) is None, trained_on(x, key), x["scores"].get(key) or 0))
     else:
         SYS.sort(key=lambda x: (x["avg"] is None, x["avg"] if x["avg"] is not None else 0))
     BEST = {s["k"]: min((x["scores"][s["k"]] for x in SYS if x["scores"].get(s["k"]) is not None and not trained_on(x, s["k"]) and not x.get("ours")), default=None) for s in RANKED}
@@ -85,7 +85,8 @@ def table(l):
         if s.get("soon"):
             head.append(f'<th scope="col" role="columnheader" class="lb-soon">{s[l]}<small>{sub}</small></th>')
         else:
-            head.append(f'<th scope="col" role="columnheader" data-k="{s["k"]}" data-set><button class="lb-sort" type="button"><span>{s[l]}<small>{sub}</small></span>{SORT_AR}</button></th>')
+            sorted_column = ' aria-sort="ascending"' if len(RANKED) == 1 else ""
+            head.append(f'<th scope="col" role="columnheader" data-k="{s["k"]}" data-set{sorted_column}><button class="lb-sort" type="button"><span>{s[l]}<small>{sub}</small></span>{SORT_AR}</button></th>')
     head += [f'<th scope="col" role="columnheader" data-k="size" data-first="desc"><button class="lb-sort" type="button">{t["size"]}{SORT_AR}</button></th>',
              f'<th scope="col" role="columnheader" data-k="date" data-first="desc"><button class="lb-sort" type="button">{t["date"]}{SORT_AR}</button></th>']
     rows = []
@@ -102,7 +103,7 @@ def table(l):
         name = f'{esc(x["name"])} {esc(x["version"])}'
         single_rank = x.get("ranks", {}).get(RANKED[0]["k"]) if len(RANKED) == 1 else None
         shown_rank = pos if multi and x["avg"] is not None else single_rank
-        cells = [f'<td class="lb-pos{" top" if shown_rank is not None and shown_rank <= 3 else ""}" role="cell"><span>{shown_rank if shown_rank is not None else "–"}</span></td>',
+        cells = [f'<td class="lb-pos{" top" if shown_rank is not None and shown_rank <= 3 else ""}" role="cell"><span>{f"{shown_rank:g}" if shown_rank is not None else "–"}</span></td>',
                  f'<th class="lb-sys" scope="row" role="rowheader"><div class="lb-sysrow"><div><span class="lb-name" dir="ltr">{esc(x["name"])} <span class="lb-ver">{esc(x["version"])}</span></span>'
                  f'<div class="lb-tags">{tags}</div></div><button class="lb-notes-btn" type="button" hidden aria-expanded="true" aria-controls="{nid}" aria-label="{t["notes_for"].format(name=name)}" title="{t["notes_for"].format(name=name)}">{NOTE_ICO}</button></div></th>',
                  ]
@@ -116,11 +117,13 @@ def table(l):
             if v is None:
                 cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="" data-label="{esc(lab)}"><span class="lb-none" title="{t["legend_none"]}">—</span><span class="benchmark-sr-only">{t["legend_none"]}</span></td>')
             else:
-                flagged = trained_on(x, s["k"])
+                declaration = x["trained"][s["k"]]
+                flagged = declaration == "yes"
                 best = v == BEST[s["k"]] and not flagged and not x.get("ours")
-                cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="{v}" data-eligible="{str(not flagged and not x.get("ours")).lower()}" data-label="{esc(lab)}"><span class="lb-v{" benchmark-best" if best else ""}"><bdi dir="ltr">{pct(v)}</bdi>'
+                cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="{v}" data-trained="{declaration}" data-eligible="{str(not flagged and not x.get("ours")).lower()}" data-label="{esc(lab)}"><span class="lb-v{" benchmark-best" if best else ""}"><bdi dir="ltr">{pct(v)}</bdi>'
                              + (f'<span class="benchmark-sr-only"> ({t["best"]})</span>' if best else "")
-                             + (f'<span class="lb-flag" title="{t["trained_flag_title"]}">{t["trained_flag"]}</span>' if flagged else "") + '</span></td>')
+                             + (f'<span class="lb-flag" title="{t["trained_flag_title"]}">{t["trained_flag"]}</span>' if flagged else "")
+                             + (f'<span class="lb-flag">{t["training_unknown"]}</span>' if declaration == "unknown" else "") + '</span></td>')
         sz = fsize(x["params"])
         cells.append(f'<td class="num lb-meta" role="cell" data-k="size" data-v="{x["params"] or ""}" data-label="{t["size"]}">' + (f'<bdi dir="ltr">{sz}</bdi>' if sz else f'<span title="{t["nosize"]}">—</span>') + '</td>')
         cells.append(f'<td class="num lb-meta" role="cell" data-k="date" data-v="{x["date"].replace("-", "")}" data-label="{t["date"]}"><bdi dir="ltr">{fdate(x["date"])}</bdi></td>')
@@ -248,8 +251,13 @@ def main():
     if not a.data.is_file():
         sys.exit(f"build_open_leaderboard: {a.data} does not exist: the board is built only from real, signed results")
     data = json.loads(a.data.read_text(encoding="utf-8"))
+    out = (a.preview or ROOT).resolve()
+    if a.preview and out.is_relative_to(ROOT):
+        sys.exit("build_open_leaderboard: write previews outside the site checkout")
     if data.get("example") and not a.preview:
         sys.exit("build_open_leaderboard: example data is never written into the site (use --preview DIR)")
+    if not a.preview and not shell.OPEN_LB_LIVE:
+        sys.exit("build_open_leaderboard: publication is closed (use --preview DIR)")
     if not data.get("systems"):
         sys.exit("build_open_leaderboard: no systems in the data file")
     if not a.preview:
@@ -260,7 +268,6 @@ def main():
         if missing:
             sys.exit("build_open_leaderboard: the data file lacks: " + ", ".join(missing))
     prepare(data)
-    out = (a.preview or ROOT).resolve()
     stale = []
     for lang in shell.LANGS:
         t = T[lang]

@@ -9,7 +9,8 @@
   var table = root.querySelector(".lb-table"); if (!table) return;
   var entries = Array.prototype.slice.call(table.querySelectorAll("tbody.lb-entry"));
   var L = root.dataset; // data-best-label, data-count ("{n}" of "{t}"), data-notes-open / data-notes-closed are not needed
-  var state = { k: root.dataset.defaultSort || "avg", dir: 1, filters: {} };
+  var defaultSort = root.dataset.defaultSort || "avg";
+  var state = { k: defaultSort, dir: 1, filters: {} };
   var bestLabel = L.bestLabel || "";
 
   // notes: collapsed behind the small icon; open by default without the script
@@ -23,7 +24,9 @@
     });
   });
 
-  function val(tb, k) { var c = tb.querySelector('[data-k="' + k + '"]'); if (!c || c.dataset.v === "" || c.dataset.v == null) return null; var n = Number(c.dataset.v); return isNaN(n) ? c.dataset.v : n; }
+  function cell(tb, k) { return tb.querySelector('[data-k="' + k + '"]'); }
+  function val(tb, k) { var c = cell(tb, k); if (!c || c.dataset.v === "" || c.dataset.v == null) return null; var n = Number(c.dataset.v); return isNaN(n) ? c.dataset.v : n; }
+  function trained(tb, k) { var c = cell(tb, k); return c && c.dataset.trained === "yes"; }
   function visible() { return entries.filter(function (tb) { return !tb.hidden; }); }
 
   function apply() {
@@ -37,15 +40,25 @@
     entries = entries.slice().sort(function (a, b) {
       var x = val(a, k), y = val(b, k);
       if (x === null && y === null) return 0; if (x === null) return 1; if (y === null) return -1;
+      if (Boolean(trained(a, k)) !== Boolean(trained(b, k))) return trained(a, k) ? 1 : -1;
       return (x < y ? -1 : x > y ? 1 : 0) * dir;
     });
     entries.forEach(function (tb) { table.appendChild(tb); });
-    // positions among what is shown; a tie shares its number
-    var shown = visible(), last = null, pos = 0;
-    shown.forEach(function (tb, i) {
-      var v = val(tb, k); if (v === null || v !== last) pos = i + 1; last = v;
-      var p = tb.querySelector(".lb-pos span"); if (p) p.textContent = v === null ? "–" : String(pos);
-      tb.querySelector(".lb-pos").classList.toggle("top", v !== null && pos <= 3);
+    // The rank uses scores, even when the table is sorted by date or size.
+    var shown = visible();
+    var setSort = table.querySelector('thead th[data-set][data-k="' + k + '"]');
+    var rankKey = setSort ? k : defaultSort;
+    var scores = shown.filter(function (tb) { return !trained(tb, rankKey); })
+      .map(function (tb) { return val(tb, rankKey); }).filter(function (v) { return v !== null; });
+    shown.forEach(function (tb) {
+      var v = val(tb, rankKey), rank = null;
+      if (v !== null && !trained(tb, rankKey)) {
+        var lower = scores.filter(function (score) { return score < v; }).length;
+        var tied = scores.filter(function (score) { return score === v; }).length;
+        rank = lower + (rankKey === "avg" ? 1 : (tied + 1) / 2);
+      }
+      var p = tb.querySelector(".lb-pos span"); if (p) p.textContent = rank === null ? "–" : String(rank);
+      tb.querySelector(".lb-pos").classList.toggle("top", rank !== null && rank <= 3);
     });
     // the best in each column, among the systems shown
     table.querySelectorAll("thead th[data-set]").forEach(function (th) {
