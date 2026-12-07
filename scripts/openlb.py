@@ -137,14 +137,14 @@ T["en"].update({
 })
 
 T["he"].update({
-  "s2p": "מריצים את המערכת על כל תמונה ושומרים את הקריאה המלאה בסדר הקריאה שלה. מארזים קובץ ZIP אחד לכל מערך, ובו קובץ טקסט אחד בקידוד UTF-8 לכל מזהה תמונה, בשם <מזהה התמונה>.txt: כל מזהה פעם אחת, בלי קבצים נוספים, עד 20 MB.",
+  "s2p": "מריצים את המערכת על כל תמונה ושומרים את הקריאה המלאה בסדר הקריאה שלה. מארזים קובץ ZIP אחד לכל מערך, ובו קובץ טקסט אחד בקידוד UTF-8 לכל מזהה תמונה, בשם &lt;מזהה התמונה&gt;.txt: כל מזהה לכל היותר פעם אחת, בלי קבצים נוספים, עד 20 MB.",
   "s3p": "ב־Space מעלים את ה־ZIP וממלאים טופס. ה־Space בונה ממנו את הפרטים שיופיעו בטבלה (קובץ metadata בתוך ה־ZIP מתעלמים ממנו). עד שלוש העלאות ביום לכל מגיש.",
   "s3fields": ["שם וגרסה", "פתוחה, חינמית־סגורה או בתשלום", "מקומית או בענן", "הגדרות", "פקודה או קונטיינר", "הצהרה על כל מערך: אומנה, לא אומנה או לא ידוע", "שם ציבורי של המגיש או הארגון", "הסכמה לפרסום הפלט ב־CC0"],
   "s3soon": "ה־Space יפתח בקרוב",
   "after_list": ["ה־Space בודק את הקובץ ומנקד בסקריפט הציבורי. קובץ נדחה עם הסיבה: מזהה חסר, מזהה לא מוכר או חוזר, קובץ נוסף, גדול מ־20 MB או פורמט שגוי.", "אחרי בדיקה קצרה השורה נכנסת לטבלה כ״דיווח עצמי״, עם התאריך ושם המגיש.", "אנחנו מנסים לשחזר אותה תוך 14 ימים. אם שחזרנו, היא מקבלת ✓ אומת; אם סירבנו או נכשלנו, היא מסומנת ״לא אומת״."],
 })
 T["en"].update({
-  "s2p": "Run your system on every image and save its whole reading, in its own reading order. Pack one ZIP per set with one UTF-8 text file per image id, named <image id>.txt: every id once, no extra files, up to 20 MB.",
+  "s2p": "Run your system on every image and save its whole reading, in its own reading order. Pack one ZIP per set with one UTF-8 text file per image id, named &lt;image id&gt;.txt: each id at most once, no extra files, up to 20 MB.",
   "s3p": "In the Space, upload the ZIP and fill in a form. The Space builds the details that appear in the table from it (a metadata file inside the ZIP is ignored). At most three uploads a day per submitter.",
   "s3fields": ["Name and version", "Open, free-closed or paid", "Local or cloud", "Settings", "Command or container", "A declaration per set: trained, not trained or not known", "Public name of the submitter or organisation", "Consent to publish the output under CC0"],
   "s3soon": "The Space opens soon",
@@ -152,6 +152,9 @@ T["en"].update({
 })
 
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+
+T["en"].update({"metric_single": "<b>The measure:</b> character errors including reading order (lower is better). Sorted by character error rate.", "caption_single": "Open leaderboard results: character error rate", "s1p": "Download the open set. Submissions require an attestation that the system was not trained on its pages or references.", "after_list": ["The upload is checked and scored with the public script. Missing images score as empty; unknown or repeated ids and malformed files are refused.", "After review the row enters the table as self-reported.", "We try to reproduce it within 14 days. If reproduced, it is marked verified."], "rules_list": ["One row per system version per set.", "A submission must attest that the system was not trained on the set's pages or references.", "Rows may be removed for failed reproduction, false declarations, rights complaints or rule violations; the history records the reason.", "Output files are published under CC0."]})
+T["he"].update({"metric_single": "<b>המדד:</b> שגיאות תווים כולל סדר הקריאה (נמוך עדיף). הטבלה ממוינת לפי שיעור השגיאות.", "caption_single": "תוצאות טבלת הדירוג הפתוחה: שיעור שגיאות התווים", "s1p": "מורידים את המערך הפתוח. בהגשה נדרשת הצהרה שהמערכת לא אומנה על עמודי המערך או תמליליו.", "after_list": ["הקובץ נבדק ומנוקד בסקריפט הציבורי. תמונות חסרות מנוקדות כפלט ריק; מזהה לא מוכר או חוזר וקובץ פגום נדחים.", "לאחר בדיקה השורה נכנסת לטבלה כדיווח עצמי.", "אנחנו מנסים לשחזר תוך 14 ימים; תוצאה ששוחזרה מסומנת כאומתת."], "rules_list": ["שורה אחת לכל גרסת מערכת בכל מערך.", "בהגשה מצהירים שהמערכת לא אומנה על עמודי המערך או תמליליו.", "שורה עשויה לרדת בעקבות כישלון בשחזור, הצהרה כוזבת, תלונת זכויות או הפרת הכללים; הסיבה נרשמת בהיסטוריה.", "קובצי הפלט מתפרסמים ב־CC0."]})
 
 
 def xlink(l, lead, label, href):

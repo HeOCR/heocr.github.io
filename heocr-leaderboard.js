@@ -9,7 +9,7 @@
   var table = root.querySelector(".lb-table"); if (!table) return;
   var entries = Array.prototype.slice.call(table.querySelectorAll("tbody.lb-entry"));
   var L = root.dataset; // data-best-label, data-count ("{n}" of "{t}"), data-notes-open / data-notes-closed are not needed
-  var state = { k: "avg", dir: 1, filters: {} };
+  var state = { k: root.dataset.defaultSort || "avg", dir: 1, filters: {} };
   var bestLabel = L.bestLabel || "";
 
   // notes: collapsed behind the small icon; open by default without the script
@@ -50,10 +50,10 @@
     // the best in each column, among the systems shown
     table.querySelectorAll("thead th[data-set]").forEach(function (th) {
       var key = th.dataset.k, min = null;
-      shown.forEach(function (tb) { var v = val(tb, key); if (typeof v === "number" && (min === null || v < min)) min = v; });
+      shown.forEach(function (tb) { var c = tb.querySelector('[data-k="' + key + '"]'), v = val(tb, key); if (c && c.dataset.eligible !== "false" && typeof v === "number" && (min === null || v < min)) min = v; });
       entries.forEach(function (tb) {
         var c = tb.querySelector('[data-k="' + key + '"]'); if (!c) return; var s = c.querySelector(".lb-v"); if (!s) return;
-        var best = !tb.hidden && min !== null && val(tb, key) === min;
+        var best = !tb.hidden && c.dataset.eligible !== "false" && min !== null && val(tb, key) === min;
         s.classList.toggle("benchmark-best", best);
         var sr = s.querySelector(".benchmark-sr-only"); if (best && !sr && bestLabel) { sr = document.createElement("span"); sr.className = "benchmark-sr-only"; sr.textContent = " (" + bestLabel + ")"; s.appendChild(sr); }
         if (!best && sr) sr.remove();
