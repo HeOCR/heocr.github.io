@@ -70,7 +70,9 @@ def figure_text(cell):
 
 
 def place_text(metric, t):
-    return t["rank"].format(n=metric["ours"]["rank"], m=len(metric["systems"])) if metric["ours"] else DASH
+    if not metric["ours"] or not metric["other"]:
+        return DASH
+    return t["rank"].format(n=metric["ours"]["rank"], m=len(metric["systems"]))
 
 
 def strip(row, t, other_label):
