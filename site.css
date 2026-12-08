@@ -792,8 +792,11 @@ details.show-all[open] .when-open { display: inline; }
 #literature:has(#lit-pointed:checked) #literature-table :is(th, td):nth-child(2) { display: none; }
 @supports not selector(:has(*)) { #literature .controls { display: none; } }
 @supports not selector(:has(*)) { #wide .controls { display: none; } #wide .view, #wide .view-title { display: block; } }
-.external-benchmarks > summary { cursor: pointer; width: fit-content; margin-block-end: 10px; }
-.external-benchmarks > summary h2 { display: inline; }
+.external-benchmarks > summary { display: flex; align-items: center; gap: 6px; width: fit-content; min-height: 36px; margin-block-end: 10px;
+  cursor: pointer; list-style: none; color: var(--accent); font-size: var(--fs-small); font-weight: 600; }
+.external-benchmarks > summary::-webkit-details-marker { display: none; }
+.external-benchmarks > summary svg { width: 16px; height: 16px; color: var(--muted); }
+.external-benchmarks[open] > summary svg { transform: rotate(180deg); }
 .external-benchmarks > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .external-cards { display: grid; gap: 12px; }
 .external-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); }
