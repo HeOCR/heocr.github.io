@@ -105,6 +105,26 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(row.count(f.e(note[lang])), 2)
                 self.assertIn(f'<small class="xs-overlap-note">* {f.e(note["summary"][lang])}</small>', expanded)
 
+    def test_glotocr_defaults_to_both_sentence_views_with_neutral_comparison(self):
+        card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "glotocr")
+        summary, = f.external_summaries([card], "0.4.6")
+        self.assertEqual(summary["status"], "close")
+        self.assertTrue(summary["flags"]["overlap"])
+        self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.6", "en": "heocr 0.4.6"})
+        for lang, label in (("he", "מערכת להשוואה"), ("en", "Comparison system")):
+            section = self.section("external-benchmarks", lang)
+            row = section.split('id="xs-glotocr">', 1)[1].split("</li>", 1)[0]
+            article = section.split('id="external-glotocr">', 1)[1].split("</article>", 1)[0]
+            self.assertIn('data-paired-columns="1 2"', article)
+            self.assertIn('id="external-glotocr-metric-paired" value="paired" checked', article)
+            self.assertIn(label, row)
+            self.assertIn("xs-star", row)
+            self.assertNotRegex(row, r'\b(?:Best other|We lead|better than|Runner-up)\b|מובילים|הטובה מלבדנו')
+            for block in (row, article):
+                self.assertIn(f.e(card["results"]["notes"][0][lang]), block)
+                self.assertIn(f.e(card["results"]["rows"][0]["overlap"][lang]), block)
+                self.assertIn('<details class="benchmark-notes benchmark-notes-table"><summary>', block)
+
     def test_external_summary_keeps_card_order_and_uses_signed_primary_figures(self):
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
         summaries = f.external_summaries(cards, f.HEOCR.removeprefix("heocr-"))

@@ -18,6 +18,7 @@ TEXT = {
         "none": "לא נמדד עדיין", "measured": "אין השוואה", "soon": "בקרוב",
         "rank": "{n} מתוך {m}", "systems": "מערכות",
         "best_other": "הטובה מלבדנו", "runner_up": "השנייה",
+        "comparison_system": "מערכת להשוואה", "measured_result": "נמדד",
         "better": "טוב יותר", "side": "הימני", "lower": "נמוך = טוב", "higher": "גבוה = טוב",
         "older": "{v} · לא הנוכחית", "version": "גרסה {v}", "parts": "{n} חלקים", "metrics": "{n} מדדים",
         "primary_part": "המדד הראשי: {label}", "details": "פרטים",
@@ -37,6 +38,7 @@ TEXT = {
         "none": "Not measured", "measured": "No comparison", "soon": "Soon",
         "rank": "{n} of {m}", "systems": "systems",
         "best_other": "Best other", "runner_up": "Runner-up",
+        "comparison_system": "Comparison system", "measured_result": "Measured",
         "better": "better", "side": "left", "lower": "lower = better", "higher": "higher = better",
         "older": "{v} · older version", "version": "version {v}", "parts": "{n} parts", "metrics": "{n} metrics",
         "primary_part": "Primary metric: {label}", "details": "Details",
@@ -130,6 +132,7 @@ def detail_table(headers, body, label):
 
 def detail(row, t, lang):
     metric = row["metric"]
+    comparison = t["comparison_system"] if row["neutral_comparison"] else t["best_other"]
     out = []
     if len(row["metrics"]) > 1:
         parts = []
@@ -142,7 +145,7 @@ def detail(row, t, lang):
             parts.append(f'<tr><th scope="row">{label}</th><td class="num">{figure_with_details(part["ours"], lang)}</td>'
                          f'<td>{place_text(part, t)}{overlap_text(part["ours"], lang)}</td><td>{best}</td></tr>')
         out.append(f'<h4>{t["all_metrics"]}</h4>' + detail_table(
-            (t["metric"], "HeOCR", t["place"], t["best_other"]), "".join(parts), t["all_metrics"]))
+            (t["metric"], "HeOCR", t["place"], comparison), "".join(parts), t["all_metrics"]))
     if metric and metric["systems"]:
         systems = []
         for system in metric["systems"]:
@@ -174,7 +177,9 @@ def detail(row, t, lang):
 def row_html(row, t, lang):
     status, metric = row["status"], row["metric"]
     state_label = t[status]
-    other_label = t["best_other"]
+    other_label = t["comparison_system"] if row["neutral_comparison"] else t["best_other"]
+    if status == "measured" and row["neutral_comparison"] and metric["other"]:
+        state_label = t["measured_result"]
     if status == "lead":
         if metric["other"]["rank"] == 1:
             state_label = t["tie"]
