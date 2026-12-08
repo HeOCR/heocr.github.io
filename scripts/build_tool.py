@@ -40,6 +40,8 @@ STR = {
         "low": "נמוך עדיף", "high": "גבוה עדיף", "main": "המדד הראשי",
         "all": "לכל מדדי הביצועים", "footer": "HeOCR: קוד, מודלים ונתונים פתוחים לקריאת עברית.",
         "noscript": "העמוד מציג את הטבלה המתאימה בעזרת JavaScript. כל המדידות נמצאות גם בעמוד מדדי הביצועים.",
+        "digital": "קובץ דיגיטלי", "pending_read": "ממתין לקריאה",
+        "formats": {"DOCX": "מסמך Word", "PPTX": "מצגת PowerPoint", "XLSX": "גיליון Excel", "PDF": "עם שכבת טקסט"},
     },
     "en": {
         "title": "Which text extraction tool should I use?",
@@ -54,6 +56,8 @@ STR = {
         "low": "lower is better", "high": "higher is better", "main": "main measure",
         "all": "All benchmarks", "footer": "HeOCR: open code, models and data for reading Hebrew.",
         "noscript": "This page shows the matching table with JavaScript. Every measurement is also on the benchmarks page.",
+        "digital": "Digital file", "pending_read": "pending read",
+        "formats": {"DOCX": "Word document", "PPTX": "PowerPoint presentation", "XLSX": "Excel workbook", "PDF": "with a text layer"},
     },
 }
 # Which words can stand together. The kind of writing decides the others: the only handwriting set is single lines of recent
@@ -162,6 +166,19 @@ def render_table(lang: str, ident: str, table: dict) -> str:
             f'<p class="note">* {e(t["main"])}</p>\n{notes}</section>\n')
 
 
+def render_digital_files(lang: str) -> str:
+    # This section uses only eval-signed, published Office v1 open or PDF-D open results when available.
+    # Pending cases are separate from the signed chooser data and its nearest-table behavior.
+    t = STR[lang]
+    choices = "".join(
+        f'<details class="method" name="digital-format"><summary><bdi>{e(fmt)}</bdi> · {e(label)}</summary>'
+        f'<div class="benchmark-details-body"><p>{e(t["pending_read"])}</p></div></details>\n'
+        for fmt, label in t["formats"].items()
+    )
+    return (f'<section class="tool-result" aria-labelledby="digital-file">\n'
+            f'<h2 id="digital-file">{e(t["digital"])}</h2>\n{choices}</section>\n')
+
+
 def build(lang: str, data: dict) -> str:
     t = STR[lang]
     picks = [sentence.pick(name, t["labels"][name], [(v, t[name][v]) for v in (*values, *(("hand",) if name == "doc" else ()))], DEFAULT[name])
@@ -174,11 +191,13 @@ def build(lang: str, data: dict) -> str:
                  "preset": c.get("preset_" + lang)} for k, c in data["cases"].items()}
     cases["hand|handwriting|new|phone"] = cases[HAND_CASE]
     main = (
-        f'<div class="stage">\n<h1 class="sentence">{words}</h1>\n</div>\n<div class="tool-result">\n'
+        f'<div class="stage">\n<h1 class="sentence">{words}</h1>\n'
+        f'<p><a href="#digital-file">{e(t["digital"])}</a></p>\n</div>\n<div class="tool-result">\n'
         f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<p class="note" id="why" hidden></p>\n<p id="preset" hidden><strong>{e(t["preset"])}</strong> <span></span></p>\n'
         f'<p class="note" id="near" hidden><strong>{e(t["near"])}</strong></p>\n<div id="tables">\n'
         + "".join(render_table(lang, i, table) for i, table in data["tables"].items())
         + f'</div>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n<p><a href="benchmarks.html">{e(t["all"])}</a></p>\n</div>\n'
+        + render_digital_files(lang)
         + cta.next_help(lang, "tool_next")
         + sentence.data_block("tool-data", cases)
         + sentence.data_block("sentence-rules", rules(lang))
