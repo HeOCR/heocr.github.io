@@ -48,20 +48,22 @@
 <div class="lb-band"><div class="wrap page-head">
 
 <h1><span class="bb" data-tag="h1 · submit">הגשת תוצאה</span></h1>
-<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>ההגשה עדיין לא פתוחה: עדיין לא אושר אף מערך.</span></p>
+<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>המערך היחיד שאושר להגשה הוא <bdi dir="ltr">P-mod-open v0</bdi>.</span></p>
 <p class="lede">הריצו את מערכת זיהוי הטקסט שלכם על מערך פתוח שאושר, חשבו את הציון אצלכם והגישו את קובץ התוצאות לבדיקה.</p>
 <div class="lb-actions"><a class="btn primary" href="https://github.com/HeOCR/open-leaderboard/blob/main/SUBMITTING.md">מדריך ההגשה ב־GitHub</a></div>
-<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>מאגר ההגשות ב־GitHub פרטי. צוות ההערכה מאשר את גרסאות המערכים ואת גרסאות סקריפט הניקוד להגשה.</span></p>
+<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>מאגר ההגשות ב־GitHub עדיין פרטי. כדי להגיש תוצאה דרושה גישה למאגר.</span></p>
 </div></div>
 <div class="wrap">
 <ol class="lb-steps">
-<li id="step-1"><h2>בחירת מערך והתקנת סקריפט הניקוד</h2><p>בחרו מערך מתוך <code dir="ltr">PUBLIC_PR_SETS</code> והורידו את הגרסה הרשומה תחת <code dir="ltr">dataset_revision</code>. החליפו את <code dir="ltr">BENCH_COMMIT</code> במזהה הגרסה המלא של סקריפט הניקוד המופיע לצד המערך.</p>
-<pre class="lb-code" dir="ltr"><code>python -m pip install &#x27;heocr-bench @ git+https://github.com/HeOCR/heocr-bench.git@BENCH_COMMIT&#x27;</code></pre>
-<div class="go"><a href="https://github.com/HeOCR/open-leaderboard/blob/main/openlb/config.py">גרסאות מאושרות להגשה</a></div></li>
+<li id="step-1"><h2>הורדת המערך והתקנת סקריפט הניקוד</h2><p>הורידו את הגרסה המקושרת של המערך והתקינו את גרסת סקריפט הניקוד שמופיעה בפקודה למטה.</p>
+<p>ההגשה היא ל־<bdi dir="ltr">P-mod-open v0</bdi>. אי אפשר להשוות את התוצאות שלו לתוצאות של <bdi dir="ltr">v0.1</bdi> ב<a href="benchmarks.html">עמוד מדדי הביצועים</a>.</p>
+<p>סמל המדינה מוסתר בתמונות הזמינות לציבור. התוצאות שפורסמו עבור <bdi dir="ltr">v0</bdi> נמדדו על תמונות המקור, שבהן הסמל גלוי.</p>
+<pre class="lb-code" dir="ltr"><code>python -m pip install &#x27;heocr-bench @ git+https://github.com/HeOCR/heocr-bench.git@830bd1e314f165cf034db15871a39c61db5e52f5&#x27;</code></pre>
+<div class="go"><a href="https://huggingface.co/datasets/HeOCR/p-mod-open-v0/tree/8a333595aa86eada04af089845347b28134fd31b"><bdi dir="ltr">P-mod-open v0</bdi> ב־Hugging Face</a></div></li>
 <li id="step-2"><h2>יצירת קובץ התוצאות</h2><p>הריצו את המערכת על תמונות המערך. שמרו לכל מזהה תמונה קובץ טקסט בקידוד <bdi dir="ltr">UTF-8</bdi> ובסדר הקריאה של המערכת. אם המערכת לא החזירה טקסט, שמרו קובץ ריק. הוסיפו <code dir="ltr">metadata.json</code> לפי הוראות סקריפט הניקוד ושמרו את הקבצים מחוץ למאגר הקוד.</p>
-<p><a href="https://github.com/HeOCR/heocr-bench#install-and-score">הוראות סקריפט הניקוד הציבורי</a></p><p>מתיקיית מאגר ההגשות הריצו את הפקודה עם מפתח המערך, תיקיית הפלט והגדרות המערכת שלכם. בשדה <code dir="ltr">--trained</code> ציינו <code dir="ltr">yes</code>, <code dir="ltr">no</code> או <code dir="ltr">unknown</code> בהתאם לאימון על המערך. הדגל <code dir="ltr">--cc0</code> מציין הסכמה לפרסום התוצאה המסוכמת והייחוס הציבורי ב־<bdi dir="ltr">CC0</bdi>.</p>
+<p><a href="https://github.com/HeOCR/heocr-bench#install-and-score">הוראות סקריפט הניקוד הציבורי</a></p><p>מתיקיית מאגר ההגשות הריצו את הפקודה עם תיקיית הפלט והגדרות המערכת שלכם. בשדה <code dir="ltr">--trained</code> ציינו <code dir="ltr">yes</code>, <code dir="ltr">no</code> או <code dir="ltr">unknown</code> בהתאם לאימון על המערך. הדגל <code dir="ltr">--cc0</code> מציין הסכמה לפרסום התוצאה המסוכמת והייחוס הציבורי ב־<bdi dir="ltr">CC0</bdi>.</p>
 <pre class="lb-code" dir="ltr"><code>python -m openlb.public_results score \
-  --set APPROVED_SET_KEY --preds ../reader-output \
+  --set p-mod-open-v0 --preds ../reader-output \
   --type open --run local --trained unknown \
   --settings &#x27;REPRODUCTION_COMMAND_AND_SETTINGS&#x27; \
   --by &#x27;PUBLIC_NAME&#x27; --cc0</code></pre><p>הפקודה מדפיסה את נתיב קובץ ה־<bdi dir="ltr">JSON</bdi> שנוצר. הקובץ כולל את פרטי המערכת, הצהרת האימון, גרסאות המערך וסקריפט הניקוד, ספירות מסכמות וגיבוב <bdi dir="ltr">SHA-256</bdi> של התוצאה.</p></li>

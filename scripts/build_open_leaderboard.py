@@ -26,9 +26,11 @@ OUTPUT = {"he": "open-leaderboard.html", "en": "en/open-leaderboard.html"}
 OUTPUT_SUBMIT = {"he": "open-leaderboard-submit.html", "en": "en/open-leaderboard-submit.html"}
 SUBMISSIONS = "https://github.com/HeOCR/open-leaderboard/blob/main/"
 SCORER = "https://github.com/HeOCR/heocr-bench"
-INSTALL_COMMAND = f"python -m pip install 'heocr-bench @ git+{SCORER}.git@BENCH_COMMIT'"
+SCORER_COMMIT = "830bd1e314f165cf034db15871a39c61db5e52f5"
+DATASET = "https://huggingface.co/datasets/HeOCR/p-mod-open-v0/tree/8a333595aa86eada04af089845347b28134fd31b"
+INSTALL_COMMAND = f"python -m pip install 'heocr-bench @ git+{SCORER}.git@{SCORER_COMMIT}'"
 SCORE_COMMAND = r"""python -m openlb.public_results score \
-  --set APPROVED_SET_KEY --preds ../reader-output \
+  --set p-mod-open-v0 --preds ../reader-output \
   --type open --run local --trained unknown \
   --settings 'REPRODUCTION_COMMAND_AND_SETTINGS' \
   --by 'PUBLIC_NAME' --cc0"""
@@ -232,8 +234,10 @@ def main_submit(lang):
 <div class="wrap">
 <ol class="lb-steps">
 <li id="step-1"><h2>{install}</h2><p>{t["install"]}</p>
+<p>{t["version_note"]}</p>
+<p>{t["mask_note"]}</p>
 {command(INSTALL_COMMAND)}
-<div class="go"><a href="{SUBMISSIONS}openlb/config.py">{t["sets"]}</a></div></li>
+<div class="go"><a href="{DATASET}">{t["dataset_link"]}</a></div></li>
 <li id="step-2"><h2>{result}</h2><p>{t["prepare"]}</p>
 <p><a href="{SCORER}#install-and-score">{t["scorer"]}</a></p><p>{t["score"]}</p>
 {command(SCORE_COMMAND)}<p>{t["result"]}</p></li>

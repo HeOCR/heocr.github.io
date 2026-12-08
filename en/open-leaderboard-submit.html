@@ -48,20 +48,22 @@
 <div class="lb-band"><div class="wrap page-head">
 
 <h1><span class="bb" data-tag="h1 · submit">Submit a result</span></h1>
-<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>Submissions are not open yet: no set has been approved.</span></p>
+<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>P-mod-open v0 is the only set approved for submissions.</span></p>
 <p class="lede">Run your OCR system on an approved open set, score it locally, and submit the results file for review.</p>
 <div class="lb-actions"><a class="btn primary" href="https://github.com/HeOCR/open-leaderboard/blob/main/SUBMITTING.md">Submission guide on GitHub</a></div>
-<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>The GitHub submission repository is private. We approve the dataset and scorer releases for submissions.</span></p>
+<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>The GitHub submission repository is still private. Submitting requires repository access.</span></p>
 </div></div>
 <div class="wrap">
 <ol class="lb-steps">
-<li id="step-1"><h2>Choose a set and install the scorer</h2><p>Choose a set from <code dir="ltr">PUBLIC_PR_SETS</code> and download the release listed under <code dir="ltr">dataset_revision</code>. Replace <code dir="ltr">BENCH_COMMIT</code> with the full scorer commit listed for that set.</p>
-<pre class="lb-code" dir="ltr"><code>python -m pip install &#x27;heocr-bench @ git+https://github.com/HeOCR/heocr-bench.git@BENCH_COMMIT&#x27;</code></pre>
-<div class="go"><a href="https://github.com/HeOCR/open-leaderboard/blob/main/openlb/config.py">Approved releases for submission</a></div></li>
+<li id="step-1"><h2>Download the set and install the scorer</h2><p>Download the linked release and use the command below to install the pinned scorer.</p>
+<p>Submissions use P-mod-open v0. Its figures are not comparable to the v0.1 figures on the <a href="benchmarks.html">benchmarks page</a>.</p>
+<p>The public images have the State emblem masked. The released v0 scores were run on unmasked originals.</p>
+<pre class="lb-code" dir="ltr"><code>python -m pip install &#x27;heocr-bench @ git+https://github.com/HeOCR/heocr-bench.git@830bd1e314f165cf034db15871a39c61db5e52f5&#x27;</code></pre>
+<div class="go"><a href="https://huggingface.co/datasets/HeOCR/p-mod-open-v0/tree/8a333595aa86eada04af089845347b28134fd31b">P-mod-open v0 on Hugging Face</a></div></li>
 <li id="step-2"><h2>Generate the results JSON</h2><p>Run your system on the release images. Save a UTF-8 text file for each image ID in the system’s reading order. Use an empty file when the system returns no text. Add <code dir="ltr">metadata.json</code> as described in the scorer instructions. Keep these files outside the repository.</p>
-<p><a href="https://github.com/HeOCR/heocr-bench#install-and-score">Public scorer instructions</a></p><p>Run this command from the leaderboard checkout using your set key, prediction directory and settings. For <code dir="ltr">--trained</code>, choose <code dir="ltr">yes</code>, <code dir="ltr">no</code> or <code dir="ltr">unknown</code> to declare training exposure to the set. <code dir="ltr">--cc0</code> consents to CC0 publication of the aggregate result and public attribution.</p>
+<p><a href="https://github.com/HeOCR/heocr-bench#install-and-score">Public scorer instructions</a></p><p>Run this command from the leaderboard checkout using your prediction directory and settings. For <code dir="ltr">--trained</code>, choose <code dir="ltr">yes</code>, <code dir="ltr">no</code> or <code dir="ltr">unknown</code> to declare training exposure to the set. <code dir="ltr">--cc0</code> consents to CC0 publication of the aggregate result and public attribution.</p>
 <pre class="lb-code" dir="ltr"><code>python -m openlb.public_results score \
-  --set APPROVED_SET_KEY --preds ../reader-output \
+  --set p-mod-open-v0 --preds ../reader-output \
   --type open --run local --trained unknown \
   --settings &#x27;REPRODUCTION_COMMAND_AND_SETTINGS&#x27; \
   --by &#x27;PUBLIC_NAME&#x27; --cc0</code></pre><p>The command prints the path of the generated JSON. The file contains the system details, training declaration, dataset and scorer versions, aggregate counts, and the result’s SHA-256 digest.</p></li>
