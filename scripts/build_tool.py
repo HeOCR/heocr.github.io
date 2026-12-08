@@ -40,7 +40,7 @@ STR = {
         "low": "נמוך עדיף", "high": "גבוה עדיף", "main": "המדד הראשי",
         "all": "לכל מדדי הביצועים", "footer": "HeOCR: קוד, מודלים ונתונים פתוחים לקריאת עברית.",
         "noscript": "העמוד מציג את הטבלה המתאימה בעזרת JavaScript. כל המדידות נמצאות גם בעמוד מדדי הביצועים.",
-        "digital": "קובץ דיגיטלי", "pending_read": "ממתין לקריאה",
+        "digital": "קובץ דיגיטלי", "pending_read": "עוד לא נמדד",
         "formats": {"DOCX": "מסמך Word", "PPTX": "מצגת PowerPoint", "XLSX": "גיליון Excel", "PDF": "עם שכבת טקסט"},
     },
     "en": {
@@ -56,7 +56,7 @@ STR = {
         "low": "lower is better", "high": "higher is better", "main": "main measure",
         "all": "All benchmarks", "footer": "HeOCR: open code, models and data for reading Hebrew.",
         "noscript": "This page shows the matching table with JavaScript. Every measurement is also on the benchmarks page.",
-        "digital": "Digital file", "pending_read": "pending read",
+        "digital": "Digital file", "pending_read": "not measured yet",
         "formats": {"DOCX": "Word document", "PPTX": "PowerPoint presentation", "XLSX": "Excel workbook", "PDF": "with a text layer"},
     },
 }
