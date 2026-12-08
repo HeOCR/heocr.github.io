@@ -1,0 +1,29 @@
+name: Benchmark pages
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/benchmark-pages.yml"
+      - "benchmarks.html"
+      - "en/benchmarks.html"
+      - "benchmarks/external-benchmarks.json"
+      - "ext-summary.css"
+      - "scripts/build_system_tables.py"
+      - "scripts/four_tables.py"
+      - "scripts/ext_summary.py"
+      - "scripts/test_four_tables.py"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0  # The archive test reads a pinned historical commit.
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -B scripts/build_system_tables.py --check
+      - run: python -B -m unittest
+        working-directory: scripts
