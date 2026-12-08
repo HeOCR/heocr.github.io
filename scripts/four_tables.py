@@ -754,6 +754,75 @@ EXTERNAL_TEXT = {
     },
 }
 
+EXTERNAL_SHORT_DESCRIPTIONS = {
+    "dictarashi": {"he": "שורות בכתב רש״י", "en": "Rashi script lines"},
+    "rivok": {"he": "ספרים ישנים וטקסט סינתטי", "en": "Old books and synthetic text"},
+    "hebocrbench": {"he": "מסמכים מודפסים בעברית מודרנית", "en": "Modern Hebrew printed documents"},
+    "glotocr": {"he": "טקסט עברי סינתטי", "en": "Synthetic Hebrew text"},
+    "omniparsebench": {"he": "תמונות וקובצי PDF", "en": "Page images and PDFs"},
+    "metatr": {"he": "מסמכים במגוון שפות", "en": "Multilingual documents"},
+    "churro-ds": {"he": "עמודים מאוספים היסטוריים", "en": "Pages from historical collections"},
+    "cc-ocr-mtvqa-rrc-mlt": {"he": "טקסט בתמונות ובמסמכים", "en": "Text in images and documents"},
+}
+# Alternative metrics on the same material do not make a benchmark multipart.
+EXTERNAL_MULTIPART = {"rivok", "omniparsebench", "cc-ocr-mtvqa-rrc-mlt"}
+
+
+def external_summaries(cards, current_release):
+    """Summarize the signed card data using the same primary column as the table.
+
+    The rank and denominator cover rows shown with a figure in that column.
+    Count HeOCR once, preferring defaults at the newest released version.
+    Equal figures share a rank. Cell values and displayed counts are copied as-is.
+    """
+    current = tuple(map(int, current_release.split(".")))
+    summaries = []
+    for card in cards:
+        results = card.get("results")
+        primary = results["columns"][0] if results else None
+        higher = bool(primary and primary.get("higher", False))
+        order = -1 if higher else 1
+        released, others = [], []
+        for row in results["rows"] if results else ():
+            figure = row["cells"][0] or {}
+            if figure.get("not_shown") or figure.get("value") is None:
+                figure = None
+            if row.get("ours"):
+                name = row["name"]["en"] if isinstance(row["name"], dict) else row["name"]
+                match = re.fullmatch(r"heocr (\d+\.\d+\.\d+)(?:, (.+))?", name)
+                if match:
+                    version = tuple(map(int, match[1].split(".")))
+                    if version <= current:
+                        candidate = {"name": row["name"], "version": match[1], "figure": figure}
+                        released.append((version, match[2] in (None, "defaults"), bool(row.get("overlap")), candidate))
+            elif figure:
+                others.append((order * Fraction(str(figure["value"])), {"name": row["name"], "figure": figure}))
+        chosen = max(released, key=lambda row: row[:2], default=None)
+        ours, rank, older, overlap = None, None, False, False
+        if chosen:
+            version, _, overlap, ours = chosen
+            older = version < current
+            figure = ours["figure"]
+            if figure:
+                score = order * Fraction(str(figure["value"]))
+                rank = 1 + sum(other < score for other, _ in others)
+        best_other = min(others, key=lambda row: row[0], default=None)
+        card_id = card["id"]
+        summaries.append({
+            "id": card_id,
+            "name": card["name"],
+            "description": EXTERNAL_SHORT_DESCRIPTIONS.get(card_id, card.get("description")),
+            "detail_id": f"external-{card_id}",
+            "ours": ours,
+            "rank": rank,
+            "systems_measured": len(others) + (rank is not None),
+            "best_other": best_other[1] if best_other else None,
+            "metric": {"label": primary["label"], "direction": "higher" if higher else "lower"} if primary else None,
+            "flags": {"overlap": overlap, "older_version": older, "not_measured": rank is None,
+                      "several_parts": card_id in EXTERNAL_MULTIPART},
+        })
+    return summaries
+
 
 def external_cell(lang, row, column):
     figure = row["figures"][column]
