@@ -145,6 +145,9 @@
 .lb-fields { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
 .lb-fields li { padding: 1px 7px; border: 1px solid var(--lb-line-strong); border-radius: 999px; font-size: 0.76rem; color: var(--lb-muted); }
 .lb-after { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; margin: 40px 0 0; }
+.lb-guide-example { margin: 36px 0 0; padding: 18px 22px; border: 1px solid var(--lb-line); border-radius: var(--lb-radius); }
+.lb-guide-example h2 { margin: 0 0 10px; font-size: 1.1rem; }
+.lb-guide-example p:last-child { margin-bottom: 0; }
 .lb-after h2 { font-size: 1.1rem; margin: 0 0 10px; }
 .lb-after ol, .lb-after ul { margin: 0; padding-inline-start: 1.3em; display: flex; flex-direction: column; gap: 6px; font-size: 0.93rem; }
 .lb-after .lb-ok { font-size: inherit; }
@@ -207,7 +210,7 @@
 /* eval's rules (2026-12-06): self-reported rows, a trained-on-the-set flag, provenance and history */
 .lb-self { display: inline-block; padding: 0 5px; border: 1px dashed var(--lb-line-strong); border-radius: 4px; color: var(--lb-muted); font: 600 0.68rem/1.5 var(--lb-mono, monospace); white-space: nowrap; }
 .lb-flag { display: inline-block; margin-inline-start: 6px; padding: 0 5px; border: 1px solid var(--lb-line-strong); border-radius: 4px; color: var(--lb-muted); font: 600 0.66rem/1.5 var(--lb-mono, monospace); vertical-align: middle; }
-.lb-prov { margin: 8px 0 0; font-size: var(--fs-micro, 0.76rem); color: var(--lb-muted); max-width: 70em; }
+.lb-prov { margin: 8px 0 0; font-size: var(--fs-micro, 0.76rem); color: var(--lb-muted); max-width: 70em; overflow-wrap: anywhere; }
 .lb-history { margin-top: 28px; }
 .lb-history h2 { font-size: 1.05rem; margin: 0 0 6px; }
 .lb-history ul { margin: 0; padding-inline-start: 1.2em; font-size: var(--fs-small, 0.85rem); }
