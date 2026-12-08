@@ -121,6 +121,7 @@ def head_assets(lang: str, title: str, desc: str | None, page: str) -> str:
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
         f'<link href="{FONTS}" rel="stylesheet">',
         f'<link rel="stylesheet" href="{p}site.css">',
+        *([f'<link rel="stylesheet" href="{p}{_versioned("ext-summary.css")}">'] if page == "bench" else []),
         f'<link rel="stylesheet" href="{p}{_versioned("heocr-cta.css")}">',
         *([f'<link rel="stylesheet" href="{p}{_versioned("heocr-leaderboard.css")}">'] if OPEN_LB_LIVE or page in ("open_lb", "open_lb_submit") else []),
         f'<script>(function(){{try{{if(localStorage.getItem("{STORAGE_KEY}")==="dark")document.documentElement.dataset.theme="dark"}}catch(e){{}}}})()</script>',

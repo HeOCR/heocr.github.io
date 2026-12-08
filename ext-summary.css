@@ -1,0 +1,188 @@
+/* HeOCR · external benchmarks at a glance (".xs").
+   One summary card at the top of #external-benchmarks on benchmarks.html. Load after site.css.
+   Uses the site's tokens; its own are declared on .xs so the card can be lifted into any page.
+   Logical properties throughout: the Hebrew page mirrors with no overrides.
+   Expansion is native <details name="xs"> (one row open at a time, no script). */
+
+.xs {
+  /* status marks: same size and weight for every state; shape + word carry the meaning, colour only helps */
+  --xs-lead-bg: var(--accent);       --xs-lead-ink: var(--on-accent);  --xs-lead-line: var(--accent);
+  --xs-close-bg: var(--accent-soft); --xs-close-ink: var(--accent);    --xs-close-line: var(--accent);
+  --xs-behind-bg: var(--tag);        --xs-behind-ink: var(--text);     --xs-behind-line: var(--line-strong);
+  --xs-none-bg: transparent;         --xs-none-ink: var(--muted);      --xs-none-line: var(--line-strong);
+  /* the gap strip */
+  --xs-track: var(--line-strong);
+  --xs-gap: var(--text);
+  --xs-ours: var(--accent);
+  --xs-other: var(--text);
+  --xs-rest: var(--muted);
+  --xs-strip-w: 150px;
+  --xs-mark: 11px;
+  --xs-dot: 5px;
+  /* rhythm */
+  --xs-row-y: 12px;
+  --xs-col-gap: 16px;
+  --xs-pad: 18px;
+  --xs-chip-w: 8.2em;
+  position: relative;
+  container: xs / inline-size;
+  margin-block: 28px 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+/* The site's sticky header grows at large text sizes. */
+:is(#external-benchmarks, .external-card, .xs-head, .xs-item, .xs-item > details > summary) {
+  scroll-margin-block-start: max(0px, calc(4rem - 64px));
+}
+@media (min-width: 1101px) {
+  :is(#external-benchmarks, .external-card, .xs-head, .xs-item, .xs-item > details > summary) {
+    scroll-margin-block-start: max(0px, calc(9rem - 144px));
+  }
+}
+
+/* ---------- head ---------- */
+.xs-head { padding: 34px var(--xs-pad) 14px; border-bottom: 1px solid var(--line); }
+.site .xs-head h3 { font: 700 var(--fs-h3)/1.3 var(--font-display); margin: 0 0 12px; }
+.xs-head h3 .bb { padding: 2px 6px; }
+.xs-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-micro); color: var(--muted); }
+.xs-key li { display: inline-flex; align-items: baseline; gap: 6px; }
+.xs-key .xs-primary, .xs-key .xs-star { color: var(--text); }
+
+/* ---------- the column labels (wide only) ---------- */
+.xs-cols, .xs-row { display: grid; grid-template-columns: var(--xs-chip-w) minmax(0, 1.1fr) minmax(10em, 1fr) 6.4em 22px;
+  grid-template-areas: "status bench ours place open" ". gap gap gap ."; column-gap: var(--xs-col-gap); row-gap: 6px; align-items: center; }
+.xs-cols { grid-template-areas: none; }
+.xs-status { grid-area: status; } .xs-bench { grid-area: bench; } .xs-ours { grid-area: ours; } .xs-place { grid-area: place; } .xs-open { grid-area: open; }
+.xs-gapcol { grid-area: gap; }
+.xs-cols { padding: 10px var(--xs-pad) 8px; font: 600 var(--fs-micro)/1.3 var(--font-body); color: var(--muted); border-bottom: 1px solid var(--line); }
+.xs-cols span { white-space: nowrap; }
+
+/* ---------- a row ---------- */
+.xs-list { margin: 0; padding: 0; list-style: none; }
+.xs-item { border-bottom: 1px solid var(--line); }
+.xs-item:last-child { border-bottom: 0; }
+.xs-item > details > summary { list-style: none; cursor: pointer; }
+.xs-item > details > summary::-webkit-details-marker { display: none; }
+.xs-row { padding: var(--xs-row-y) var(--xs-pad); }
+.xs-item > details > summary:hover .xs-row, .xs-item > details[open] > summary .xs-row { background: var(--surface); }
+.xs-item > details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.xs-item > details[open] > summary .xs-row { box-shadow: inset 3px 0 0 var(--accent); }
+[dir="rtl"] .xs-item > details[open] > summary .xs-row { box-shadow: inset -3px 0 0 var(--accent); }
+.xs-row > * { min-width: 0; white-space: nowrap; }
+
+/* status mark */
+.xs-status { display: inline-flex; align-items: center; gap: 7px; justify-self: start; padding: 3px 8px 3px 7px; border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius); font: 600 var(--fs-micro)/1.3 var(--font-body); }
+.xs-status i { flex: none; width: 10px; height: 10px; border: 1.5px solid currentColor; }
+.xs-status.lead   { background: var(--xs-lead-bg);   color: var(--xs-lead-ink);   border-color: var(--xs-lead-line); }
+.xs-status.lead i { background: currentColor; }                                  /* ■ full box */
+.xs-status.close  { background: var(--xs-close-bg);  color: var(--xs-close-ink);  border-color: var(--xs-close-line); }
+.xs-status.close i { background: linear-gradient(to right, currentColor 50%, transparent 50%); } /* ◧ half box */
+[dir="rtl"] .xs-status.close i { background: linear-gradient(to left, currentColor 50%, transparent 50%); }
+.xs-status.behind { background: var(--xs-behind-bg); color: var(--xs-behind-ink); border-color: var(--xs-behind-line); }
+.xs-status.behind i { background: transparent; }                                 /* □ empty box */
+.xs-status:is(.none, .measured) { background: var(--xs-none-bg); color: var(--xs-none-ink); border-style: dashed; border-color: var(--xs-none-line); }
+.xs-status.none i { border-style: dashed; }
+
+/* benchmark name and what is in it */
+.xs-bench { display: flex; flex-direction: column; gap: 1px; }
+.xs-name { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
+.xs-desc { font-size: var(--fs-small); color: var(--muted); line-height: 1.35; }
+.xs-desc .xs-tag { margin-inline-start: 8px; }
+.xs-tag { display: inline-block; padding: 0 5px; border: 1px solid var(--line-strong); border-radius: var(--radius); font: 600 0.66rem/1.45 var(--font-body); color: var(--muted); }
+.xs-tag.parts::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-inline-end: 4px; vertical-align: 0.02em;
+  border: 1px solid currentColor; box-shadow: 2px -2px 0 -1px var(--bg), 2px -2px 0 0 currentColor; }
+.xs-tag.older { border-style: dashed; }
+.xs-star { font-weight: 700; color: var(--text); }
+
+/* HeOCR's figure: ✦ marks the primary figure, as everywhere on the site */
+.xs-ours { display: flex; flex-direction: column; gap: 1px; }
+.xs-figure { display: inline-flex; align-items: baseline; gap: 5px; font: 700 1.08rem/1.3 var(--font-body); }
+.xs-primary { color: var(--accent); font-weight: 700; font-size: 0.86em; }
+.xs-metric { font-size: var(--fs-micro); color: var(--muted); line-height: 1.35; }
+.xs-name, .xs-desc, .xs-metric { white-space: normal; overflow-wrap: anywhere; }
+.xs-metric b { font-weight: 600; color: var(--text); }
+.xs-ver { font: 500 var(--fs-micro)/1.35 var(--font-mono); color: var(--muted); }
+
+/* place */
+.xs-place { font: 600 0.98rem/1.3 var(--font-body); }
+.xs-place small { display: block; font-size: var(--fs-micro); font-weight: 400; color: var(--muted); }
+
+/* the best other system (or the runner-up when HeOCR leads) */
+.xs-gapcol { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.xs-gapcol .xs-strip { flex: 1 1 var(--xs-strip-w); min-width: var(--xs-strip-w); max-width: 460px; display: block; }
+.xs-other { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; min-width: 0; white-space: normal; }
+.xs-other .xs-label { font-size: var(--fs-micro); color: var(--muted); }
+.xs-other .xs-sys { font-size: var(--fs-micro); overflow-wrap: anywhere; }
+.xs-other .xs-sys b { font-weight: 700; margin-inline-start: 5px; color: var(--text); }
+.xs-other .xs-label::after { content: ":"; }
+
+/* ---------- the gap strip: better is always the start end, and says so ---------- */
+.xs-strip { --xs-ty: calc(0.62rem + 10px); position: relative; height: calc(var(--xs-ty) + 10px); width: 100%; }  /* the track sits under the 'better' label whatever the text size */
+.xs-strip .track { position: absolute; inset-inline: 0; top: calc(var(--xs-ty) - 1px); height: 2px; background: var(--xs-track); }
+.xs-strip .better { position: absolute; inset-inline-start: 0; top: 0; display: inline-flex; align-items: center; gap: 3px;
+  font: 600 0.62rem/1 var(--font-body); color: var(--muted); }
+.xs-strip .better svg { width: 9px; height: 9px; }
+.xs-strip .worse-end { position: absolute; inset-inline-end: 0; top: calc(var(--xs-ty) - 5px); width: 2px; height: 10px; background: var(--xs-track); }
+.xs-strip .gap { position: absolute; top: calc(var(--xs-ty) - 2px); height: 4px; background: var(--xs-gap); opacity: .32; }
+.xs-strip .m { position: absolute; top: var(--xs-ty); transform: translate(-50%, -50%); }
+[dir="rtl"] .xs-strip .m { transform: translate(50%, -50%); }
+.xs-strip .m.rest { width: var(--xs-dot); height: var(--xs-dot); background: var(--xs-rest); }
+.xs-strip .m.other { width: var(--xs-mark); height: var(--xs-mark); background: var(--bg); border: 2px solid var(--xs-other); }
+.xs-strip .m.ours { width: var(--xs-mark); height: var(--xs-mark); background: var(--xs-ours); outline: 1.5px solid var(--xs-ours); outline-offset: 2px; z-index: 1; }
+.xs-strip.none .track { background: repeating-linear-gradient(to right, var(--xs-track) 0 4px, transparent 4px 8px); }
+.xs-strip.none .soon { position: absolute; inset-inline-start: 0; top: 0; font: 600 0.62rem/1 var(--font-body); color: var(--muted); }
+
+/* the small grey inline icon that opens the row */
+.xs-open { justify-self: end; display: inline-grid; place-items: center; width: 22px; height: 22px; color: var(--muted); }
+.xs-open svg { width: 16px; height: 16px; transition: transform .15s; }
+.xs-item > details[open] .xs-open svg { transform: rotate(180deg); }
+.xs-item > details[open] .xs-open { color: var(--text); }
+
+/* ---------- the expanded detail ---------- */
+.xs-detail { padding: 6px var(--xs-pad) 18px; background: var(--surface); border-top: 1px dashed var(--line); }
+.xs-detail h4 { font: 600 var(--fs-small)/1.3 var(--font-body); margin: 12px 0 6px; }
+.xs-detail .tablewrap { margin: 0; }
+.xs-detail table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); }
+.xs .xs-detail .tablewrap :is(th, td) { padding: 7px 10px; text-align: start; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.xs-detail :is(th, td):first-child { position: static; }
+.xs-detail thead th { font: 600 var(--fs-micro)/1.3 var(--font-body); color: var(--muted); background: var(--bg); min-width: 0; }
+.xs-detail details.cell-more[open] { white-space: normal; }
+.xs-detail details.cell-more[open] > .benchmark-fraction { max-inline-size: 28rem; }
+.xs-detail td.num { text-align: end; font-weight: 600; }
+.xs-detail tr.ours > * { background: var(--accent-soft); box-shadow: inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent); font-weight: 700; }
+.xs-detail tr.ours > :first-child { border-inline-start: 3px solid var(--accent); }
+.xs-detail tbody tr:last-child > * { border-bottom: 0; }
+.xs-detail .benchmark-notes { margin-block: 12px 4px; }
+.xs-detail .xs-tofull { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-size: var(--fs-small); font-weight: 600; color: var(--accent); }
+.xs-detail .xs-tofull svg { width: 14px; height: 14px; }
+
+/* ---------- narrower cards (container queries on the card itself, so it works in any column) ---------- */
+@container xs (max-width: 45em) {  /* em: follows the reader's text size, so large text gets the stacked rows */
+  .xs-cols { display: none; }
+  .xs-row { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "status bench open" "ours ours place" "gap gap gap";
+    row-gap: 8px; column-gap: 12px; align-items: center; min-height: 0; padding-block: 14px; }
+  .xs-ours { grid-area: ours; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .xs-place { grid-area: place; text-align: end; align-self: start; } .xs-place small { display: inline; margin-inline-start: 4px; }
+  .xs-gapcol { flex-direction: column; align-items: stretch; gap: 2px; }
+  .xs-gapcol .xs-strip { flex: none; max-width: none; min-width: 0; }
+  .xs-row > * { white-space: normal; }
+  .xs-ver, .xs-figure, .xs-place, .xs-status { white-space: nowrap; }
+}
+@container xs (max-width: 25em) {
+  .xs-head, .xs-row, .xs-detail { --xs-pad: 12px; }
+  .xs-row { grid-template-areas: "status place open" "bench bench bench" "ours ours ours" "gap gap gap"; }
+  .xs-name { font-size: 0.95rem; }
+  .xs-detail :is(th, td) { padding: 6px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .xs-open svg { transition: none; } }
+
+/* very large text in a narrow card: lines may wrap rather than cut words off (the detail tables still keep one line per cell and scroll) */
+@container xs (max-width: 16em) {
+  .xs-ver, .xs-figure, .xs-place, .xs-status { white-space: normal; }
+  .xs-row { grid-template-areas: "status open" "place place" "bench bench" "ours ours" "gap gap"; grid-template-columns: minmax(0, 1fr) auto; }
+  .xs-place { text-align: start; }
+}
+[dir="rtl"] .xs-strip .better svg { transform: scaleX(-1); }  /* the arrow points out of the better end */

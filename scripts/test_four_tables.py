@@ -125,6 +125,36 @@ class FourTablesTest(unittest.TestCase):
             self.assertTrue(later["flags"]["not_measured"])
             self.assertIsNone(later["rank"])
 
+    def test_external_summary_close_requires_intersecting_published_intervals(self):
+        for higher, ours, other in ((False, 4, 2), (True, 2, 4)):
+            card = {"id": "rivok", "name": "Fixture", "results": {
+                "columns": [{"label": {"en": "Metric"}, "higher": higher}],
+                "rows": [
+                    {"name": "heocr 0.4.6, defaults", "ours": True, "cells": [{"value": ours, "interval": [2, 4]}]},
+                    {"name": "Leader", "cells": [{"value": other, "interval": [1, 2] if other == 2 else [4, 5]}]},
+                ],
+            }}
+            summary, = f.external_summaries([card], "0.4.6")
+            self.assertEqual(summary["status"], "close")  # touching endpoints
+            card["results"]["rows"][1]["cells"][0]["interval"] = [0, 1] if other == 2 else [5, 6]
+            summary, = f.external_summaries([card], "0.4.6")
+            self.assertEqual(summary["status"], "behind")
+            card["results"]["rows"][1]["cells"][0].pop("interval")
+            summary, = f.external_summaries([card], "0.4.6")
+            self.assertEqual(summary["status"], "behind")
+
+    def test_external_summary_only_renders_signed_results_and_closed_details(self):
+        for lang, unmeasured in (("he", "לא נמדד עדיין"), ("en", "Not measured")):
+            section = self.section("external-benchmarks", lang)
+            summary, details = section.split('<div class="external-cards">', 1)
+            self.assertEqual(re.findall(r'<li class="xs-item" id="xs-([^"]+)">', summary),
+                             re.findall(r'<article class="external-card" id="external-([^"]+)">', details))
+            self.assertEqual(summary.count('<details name="xs">'), 8)
+            self.assertNotIn('<details name="xs" open', summary)
+            self.assertIn(f'{unmeasured}</span>', summary)
+            self.assertIn('aria-label="primary figure">✦' if lang == "en" else 'aria-label="המדד הראשי">✦', summary)
+            self.assertNotIn("xs-example", summary)
+
     def test_exactly_one_heocr_row_in_every_table_and_no_older_or_model_rows(self):
         for lang, html in self.pages.items():
             our_tables = html.split('<section id="external-benchmarks"', 1)[0]
