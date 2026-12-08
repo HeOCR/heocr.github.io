@@ -1,5 +1,6 @@
 """Build the open leaderboard: open-leaderboard.html and open-leaderboard-submit.html (Hebrew at the root, English under en/).
 
+    python3 scripts/build_open_leaderboard.py --submit-only   # writes the bilingual submission guide without results data
     python3 scripts/build_open_leaderboard.py --sha256 HEX    # writes the pages from open-leaderboard/results.json (real, signed data)
     python3 scripts/build_open_leaderboard.py --preview DIR --data FILE   # writes into DIR, for example data, never into the site
 
@@ -17,13 +18,21 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shell  # noqa: E402
-from openlb import T, ARROW, esc  # noqa: E402
+from openlb import SUBMIT, T, esc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "open-leaderboard" / "results.json"
 OUTPUT = {"he": "open-leaderboard.html", "en": "en/open-leaderboard.html"}
 OUTPUT_SUBMIT = {"he": "open-leaderboard-submit.html", "en": "en/open-leaderboard-submit.html"}
-EXAMPLE = "assets/open-leaderboard/example/"
+SUBMISSIONS = "https://github.com/HeOCR/open-leaderboard/blob/main/"
+SCORER = "https://github.com/HeOCR/heocr-bench"
+INSTALL_COMMAND = f"python -m pip install 'heocr-bench @ git+{SCORER}.git@BENCH_COMMIT'"
+SCORE_COMMAND = r"""python -m openlb.public_results score \
+  --set APPROVED_SET_KEY --preds ../reader-output \
+  --type open --run local --trained unknown \
+  --settings 'REPRODUCTION_COMMAND_AND_SETTINGS' \
+  --by 'PUBLIC_NAME' --cc0"""
+CHECK_COMMAND = "python -m openlb.public_results check submissions/SET/SYSTEM-VERSION.json"
 D = SETS = RANKED = SYS = BEST = None
 
 
@@ -201,72 +210,55 @@ def main_board(l, root):
 </main>'''
 
 
-def main_submit(l, root):
-    t = T[l]
-    sets = "".join(f'<li><span>{s[l]}{(" · " + s.get(l + "_sub")) if s.get(l + "_sub") and not s.get("soon") else ""}</span>' + (f'<span class="soon">{s.get(l + "_sub")}</span>' if s.get("soon") else f'<code dir="ltr">{s["id"]}</code>') + '</li>' for s in SETS)
-    links = D.get("links", {})
-    score = links.get("score")
-    score_help = (f'<p>{t["s2check"]}</p><pre class="lb-code">{esc(D["score_command"])}</pre>'
-                  f'<div class="go"><a href="{esc(score)}">{t["s2score"]}</a></div>' if score else "")
-    release_links = "".join(f'<a class="btn" href="{esc(links[key])}">{t[label]}</a>'
-                            for key, label in (("sets", "s1go"), ("zenodo", "s1zenodo")) if links.get(key))
-    fields = "".join(f"<li>{f}</li>" for f in t["s3fields"])
-    space = links.get("submit") or links.get("space")
-    space_button = (f'<a class="btn primary" href="{esc(space)}">{t["s3go"]}</a>' if space
-                    else f'<span class="btn" aria-disabled="true">{t["s3soon"]}</span>')      # unlinked until ops and lead say the Space is open
-    return f'''<main id="main" class="lb lb-submit">
+def main_submit(lang):
+    t = SUBMIT[lang]
+    title = T[lang]
+    install, result, open_pr = t["steps"]
+
+    def command(text):
+        return f'<pre class="lb-code" dir="ltr"><code>{esc(text)}</code></pre>'
+
+    backlink = (f'<p class="lb-kicker"><a href="open-leaderboard.html">{t["back"]}</a></p>'
+                if shell.OPEN_LB_LIVE else "")
+    return f"""<main id="main" class="lb lb-submit">
 <div class="lb-band"><div class="wrap page-head">
-<p class="lb-kicker"><a href="open-leaderboard.html">{t["s_back"]}</a></p>
-<h1><span class="bb" data-tag="{t["s_tag"]}">{t["s_title"]}</span></h1>
-<p class="lede">{t["s_lede"]}</p>
+{backlink}
+<h1><span class="bb" data-tag="{title["s_tag"]}">{title["s_title"]}</span></h1>
+<p class="lede">{t["intro"]}</p>
+<div class="lb-actions"><a class="btn primary" href="{SUBMISSIONS}SUBMITTING.md">{t["guide"]}</a></div>
+<p class="lb-caveat">{INFO}<span>{t["availability"]}</span></p>
 </div></div>
 <div class="wrap">
 <ol class="lb-steps">
-<li id="step-1"><span class="n"><b>1</b>{t["step"]} 1</span><h2>{t["s1"]}</h2><p>{t["s1p"]}</p><ul class="lb-sets">{sets}</ul>
-<div class="go">{release_links or t["s1pending"]}</div></li>
-<li id="step-2"><span class="n"><b>2</b>{t["step"]} 2</span><h2>{t["s2"]}</h2><p>{t["s2p"]}</p><pre class="lb-code">{esc(t["zip_example"])}</pre>
-<p>{t["zip_rules"]}</p>{score_help}</li>
-<li id="step-3"><span class="n"><b>3</b>{t["step"]} 3</span><h2>{t["s3"]}</h2><p>{t["s3p"]}</p><ul class="lb-fields">{fields}</ul>
-<div class="go">{space_button}</div></li>
+<li id="step-1"><h2>{install}</h2><p>{t["install"]}</p>
+{command(INSTALL_COMMAND)}
+<div class="go"><a href="{SUBMISSIONS}openlb/config.py">{t["sets"]}</a></div></li>
+<li id="step-2"><h2>{result}</h2><p>{t["prepare"]}</p>
+<p><a href="{SCORER}#install-and-score">{t["scorer"]}</a></p><p>{t["score"]}</p>
+{command(SCORE_COMMAND)}<p>{t["result"]}</p></li>
+<li id="step-3"><h2>{open_pr}</h2><p>{t["check"]}</p>
+{command(CHECK_COMMAND)}<p>{t["pr"]}</p><p>{t["review"]}</p></li>
 </ol>
-<section class="lb-guide-example">
-<h2>{t["demo_heading"]}</h2>
-<p>{t["demo_intro"]}</p>
-<p><a class="btn" href="{root}{EXAMPLE}heocr-0.4.6-example.zip" download>{t["demo_zip"]}</a></p>
-<p>{t["demo_sources"]} <a href="{root}{EXAMPLE}demo-garden.png"><bdi dir="ltr">demo-garden.png</bdi></a> ·
-<a href="{root}{EXAMPLE}demo-lantern.png"><bdi dir="ltr">demo-lantern.png</bdi></a> ·
-<a href="{root}{EXAMPLE}manifest.json">{t["demo_manifest"]}</a></p>
-</section>
-<div class="lb-after"><section><h2>{t["after"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["after_list"])}</ol></section>
-<section><h2>{t["rules"]}</h2><ul>{"".join(f"<li>{x}</li>" for x in t["rules_list"])}</ul></section></div>
-<p class="lb-caveat" style="margin-top:36px">{INFO}<span>{t["held"]}</span></p>
+<p class="lb-caveat">{INFO}<span>{t["held"]}</span></p>
 </div>
-</main>'''
-
-
+</main>"""
 
 
 def page(lang: str, key: str, title: str, desc: str, main: str) -> str:
     p = shell.prefix(lang)
     head = shell.head(lang, esc(title), esc(desc), key)
-    return (head + shell.header(lang, key) + main + "\n" + shell.footer(['<p><a href="./">HeOCR</a></p>'], lang, leaderboard=True)
-            + f'<script src="{p}{shell._versioned("heocr-leaderboard.js")}"></script>\n' + shell.tail(lang))
+    board = key == "open_lb"
+    script = f'<script src="{p}{shell._versioned("heocr-leaderboard.js")}"></script>\n' if board else ""
+    return (head + shell.header(lang, key) + main + "\n"
+            + shell.footer(['<p><a href="./">HeOCR</a></p>'], lang, leaderboard=board)
+            + script + shell.tail(lang))
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", type=Path, default=DATA)
-    ap.add_argument("--preview", type=Path, help="write here instead of the site (needed for example data)")
-    ap.add_argument("--sha256", help="expected SHA-256 of the results JSON (required for release data)")
-    ap.add_argument("--check", action="store_true")
-    a = ap.parse_args()
+def load_board(a):
     if not a.data.is_file():
         sys.exit(f"build_open_leaderboard: {a.data} does not exist: the board is built only from real, signed results")
     raw = a.data.read_bytes()
     data = json.loads(raw)
-    out = (a.preview or ROOT).resolve()
-    if a.preview and out.is_relative_to(ROOT):
-        sys.exit("build_open_leaderboard: write previews outside the site checkout")
     if data.get("example") and not a.preview:
         sys.exit("build_open_leaderboard: example data is never written into the site (use --preview DIR)")
     if not a.preview and not shell.OPEN_LB_LIVE:
@@ -288,12 +280,30 @@ def main():
         if missing:
             sys.exit("build_open_leaderboard: the data file lacks: " + ", ".join(missing))
     prepare(data)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--submit-only", action="store_true", help="build only the guide, with no leaderboard results")
+    ap.add_argument("--data", type=Path, default=DATA)
+    ap.add_argument("--preview", type=Path, help="write here instead of the site (needed for example data)")
+    ap.add_argument("--sha256", help="expected SHA-256 of the results JSON (required for release data)")
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    out = (a.preview or ROOT).resolve()
+    if a.preview and out.is_relative_to(ROOT):
+        sys.exit("build_open_leaderboard: write previews outside the site checkout")
+    if not a.submit_only:
+        load_board(a)
+
     stale = []
     for lang in shell.LANGS:
         t = T[lang]
-        for key, name, title, body in (("open_lb", OUTPUT[lang], t["page_title"], main_board(lang, shell.prefix(lang))),
-                                       ("open_lb_submit", OUTPUT_SUBMIT[lang], t["s_page_title"], main_submit(lang, shell.prefix(lang)))):
-            text = page(lang, key, title, t["desc"], body)
+        pages = [("open_lb_submit", OUTPUT_SUBMIT[lang], t["s_page_title"], SUBMIT[lang]["intro"], main_submit(lang))]
+        if not a.submit_only:
+            pages.insert(0, ("open_lb", OUTPUT[lang], t["page_title"], t["desc"], main_board(lang, shell.prefix(lang))))
+        for key, name, title, desc, body in pages:
+            text = page(lang, key, title, desc, body)
             path = out / name
             if a.check:
                 if not path.is_file() or path.read_text(encoding="utf-8") != text:
