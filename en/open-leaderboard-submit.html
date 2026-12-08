@@ -48,9 +48,10 @@
 <div class="lb-band"><div class="wrap page-head">
 
 <h1><span class="bb" data-tag="h1 · submit">Submit a result</span></h1>
+<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>Submissions are not open yet: no set has been approved.</span></p>
 <p class="lede">Run your OCR system on an approved open set, score it locally, and submit the results file for review.</p>
 <div class="lb-actions"><a class="btn primary" href="https://github.com/HeOCR/open-leaderboard/blob/main/SUBMITTING.md">Submission guide on GitHub</a></div>
-<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>Submitting requires access to the GitHub repository. Eval approves the dataset and scorer releases for submissions.</span></p>
+<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>The GitHub submission repository is private. We approve the dataset and scorer releases for submissions.</span></p>
 </div></div>
 <div class="wrap">
 <ol class="lb-steps">
@@ -65,9 +66,9 @@
   --settings &#x27;REPRODUCTION_COMMAND_AND_SETTINGS&#x27; \
   --by &#x27;PUBLIC_NAME&#x27; --cc0</code></pre><p>The command prints the path of the generated JSON. The file contains the system details, training declaration, dataset and scorer versions, aggregate counts, and the result’s SHA-256 digest.</p></li>
 <li id="step-3"><h2>Open a pull request</h2><p>Check the results file with the command below, using the path printed by the scoring command.</p>
-<pre class="lb-code" dir="ltr"><code>python -m openlb.public_results check submissions/SET/SYSTEM-VERSION.json</code></pre><p>Open a GitHub pull request against <code dir="ltr">main</code>, one per set. Include only the generated results JSON. Keep images, predictions and reference text outside the PR.</p><p>CI checks the schema, release pins and digest. Eval reviews results before they appear on the leaderboard.</p></li>
+<pre class="lb-code" dir="ltr"><code>python -m openlb.public_results check submissions/SET/SYSTEM-VERSION.json</code></pre><p>Open a GitHub pull request against <code dir="ltr">main</code>, one per set. Include only the generated results JSON. Keep images, predictions and reference text outside the PR.</p><p>CI checks the schema, release pins and digest. We review results before they appear on the leaderboard. A submitted figure is the submitter's own; we check the file and may not re-run the system.</p></li>
 </ol>
-<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>Eval scores the held-out sets.</span></p>
+<p class="lb-caveat"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.3"/></svg><span>We score the held-out sets.</span></p>
 </div>
 </main>
 <footer class="site-footer">

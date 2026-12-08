@@ -106,7 +106,8 @@ T["en"].update({
 SUBMIT = {
     "he": {
         "intro": "הריצו את מערכת זיהוי הטקסט שלכם על מערך פתוח שאושר, חשבו את הציון אצלכם והגישו את קובץ התוצאות לבדיקה.",
-        "availability": "להגשה דרושה גישה למאגר ב־GitHub. צוות ההערכה מאשר את גרסאות המערכים ואת גרסאות סקריפט הניקוד להגשה.",
+        "opening": "ההגשה עדיין לא פתוחה: עדיין לא אושר אף מערך.",
+        "availability": "מאגר ההגשות ב־GitHub פרטי. צוות ההערכה מאשר את גרסאות המערכים ואת גרסאות סקריפט הניקוד להגשה.",
         "guide": "מדריך ההגשה ב־GitHub",
         "scorer": "הוראות סקריפט הניקוד הציבורי",
         "sets": "גרסאות מאושרות להגשה",
@@ -123,11 +124,13 @@ SUBMIT = {
         "check": "בדקו את קובץ התוצאות באמצעות הפקודה הבאה. החליפו את הנתיב בנתיב שהודפס בעת יצירת הקובץ.",
         "pr": 'פתחו בקשת משיכה לענף <code dir="ltr">main</code> ב־GitHub, בקשה נפרדת לכל מערך. צרפו רק את קובץ התוצאות שנוצר. השאירו את התמונות, קובצי הפלט וטקסט הייחוס אצלכם.',
         "review": "הבדיקה האוטומטית מאמתת את מבנה הקובץ, מזהי הגרסאות וסכום הביקורת. צוות ההערכה בודק את התוצאה לפני פרסומה בטבלה.",
+        "self_reported": "תוצאה שהוגשה היא של המגיש; אנחנו בודקים את הקובץ, ולא בהכרח מריצים את המערכת מחדש.",
         "held": "צוות ההערכה מנקד את המערכים השמורים.",
     },
     "en": {
         "intro": "Run your OCR system on an approved open set, score it locally, and submit the results file for review.",
-        "availability": "Submitting requires access to the GitHub repository. Eval approves the dataset and scorer releases for submissions.",
+        "opening": "Submissions are not open yet: no set has been approved.",
+        "availability": "The GitHub submission repository is private. We approve the dataset and scorer releases for submissions.",
         "guide": "Submission guide on GitHub",
         "scorer": "Public scorer instructions",
         "sets": "Approved releases for submission",
@@ -143,8 +146,9 @@ SUBMIT = {
         "result": "The command prints the path of the generated JSON. The file contains the system details, training declaration, dataset and scorer versions, aggregate counts, and the result’s SHA-256 digest.",
         "check": "Check the results file with the command below, using the path printed by the scoring command.",
         "pr": 'Open a GitHub pull request against <code dir="ltr">main</code>, one per set. Include only the generated results JSON. Keep images, predictions and reference text outside the PR.',
-        "review": "CI checks the schema, release pins and digest. Eval reviews results before they appear on the leaderboard.",
-        "held": "Eval scores the held-out sets.",
+        "review": "CI checks the schema, release pins and digest. We review results before they appear on the leaderboard.",
+        "self_reported": "A submitted figure is the submitter's own; we check the file and may not re-run the system.",
+        "held": "We score the held-out sets.",
     },
 }
 

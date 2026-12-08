@@ -224,6 +224,7 @@ def main_submit(lang):
 <div class="lb-band"><div class="wrap page-head">
 {backlink}
 <h1><span class="bb" data-tag="{title["s_tag"]}">{title["s_title"]}</span></h1>
+<p class="lb-caveat">{INFO}<span>{t["opening"]}</span></p>
 <p class="lede">{t["intro"]}</p>
 <div class="lb-actions"><a class="btn primary" href="{SUBMISSIONS}SUBMITTING.md">{t["guide"]}</a></div>
 <p class="lb-caveat">{INFO}<span>{t["availability"]}</span></p>
@@ -237,7 +238,7 @@ def main_submit(lang):
 <p><a href="{SCORER}#install-and-score">{t["scorer"]}</a></p><p>{t["score"]}</p>
 {command(SCORE_COMMAND)}<p>{t["result"]}</p></li>
 <li id="step-3"><h2>{open_pr}</h2><p>{t["check"]}</p>
-{command(CHECK_COMMAND)}<p>{t["pr"]}</p><p>{t["review"]}</p></li>
+{command(CHECK_COMMAND)}<p>{t["pr"]}</p><p>{t["review"]} {t["self_reported"]}</p></li>
 </ol>
 <p class="lb-caveat">{INFO}<span>{t["held"]}</span></p>
 </div>
