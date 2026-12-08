@@ -915,6 +915,7 @@ def external_summaries(cards, current_release):
         other = primary["other"] if primary else None
         card_id = card["id"]
         neutral = results.get("neutral_comparison", False)
+        no_row = card.get("no_row")
         summaries.append({
             "id": card_id,
             "name": card["name"],
@@ -927,7 +928,8 @@ def external_summaries(cards, current_release):
             "metric": primary,
             "metrics": metrics,
             "metric_name": EXTERNAL_METRIC_NAMES.get(card_id),
-            "status": external_standing(primary, neutral=neutral),
+            "status": "excluded" if no_row else external_standing(primary, neutral=neutral),
+            "status_label": no_row["summary"] if no_row else None,
             "neutral_comparison": neutral,
             "notes": results.get("notes", ()),
             "part_count": EXTERNAL_PART_COUNTS.get(card_id, 0),
@@ -1034,10 +1036,12 @@ def external_section(lang, cards, current_release):
         description = f'<p class="note">{e(card["description"][lang])}</p>' if card.get("description") else ""
         links = ' · '.join(f'<a href="{e(url)}">{short(label)}</a>' for label, url in card["sources"].items())
         checked = card.get("no_printed_hebrew_checked")
-        if checked:
+        no_row = card.get("no_row")
+        if checked or no_row:
             if card.get("results"):
-                raise tables.DataError(f"{name}: a set without printed Hebrew cannot have results")
-            content = (f'<p>{e(t["no_printed"])}.</p><p class="note">{e(t["checked"])}'
+                raise tables.DataError(f"{name}: an excluded set cannot have results")
+            content = (f'<p>{e(no_row["text"][lang])}</p>' if no_row else
+                       f'<p>{e(t["no_printed"])}.</p><p class="note">{e(t["checked"])}'
                        f'<time datetime="{e(checked)}" dir="ltr">{e(checked)}</time>.</p>')
         elif card.get("results"):
             content = external_table(lang, card)

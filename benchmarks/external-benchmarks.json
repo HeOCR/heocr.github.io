@@ -3117,6 +3117,16 @@
     "name": "METATR",
     "sources": {
       "METATR": "https://huggingface.co/datasets/Teklia/ATR-benchmark"
+    },
+    "no_row": {
+      "summary": {
+        "he": "אין עברית מודפסת",
+        "en": "No printed Hebrew"
+      },
+      "text": {
+        "he": "אין בסט הזה עברית מודפסת: כל עשרת העמודים בעברית כתובים בכתב יד. (נבדק ב־8 בדצמבר 2026.)",
+        "en": "No printed Hebrew in this set: its 10 Hebrew pages are all handwritten. (Checked 8 December 2026.)"
+      }
     }
   },
   {
@@ -3124,6 +3134,16 @@
     "name": "CHURRO-DS",
     "sources": {
       "CHURRO-DS": "https://github.com/stanford-oval/Churro"
+    },
+    "no_row": {
+      "summary": {
+        "he": "אין עברית מודפסת",
+        "en": "No printed Hebrew"
+      },
+      "text": {
+        "he": "אין בסט הזה עברית מודפסת: כל עמודי הבדיקה בעברית כתובים בכתב יד. (נבדק ב־8 בדצמבר 2026.)",
+        "en": "No printed Hebrew in this set: its Hebrew test pages are all handwritten. (Checked 8 December 2026.)"
+      }
     }
   },
   {
@@ -3133,6 +3153,16 @@
       "CC-OCR": "https://github.com/AlibabaResearch/AdvancedLiterateMachinery/tree/main/Benchmarks/CC-OCR",
       "MTVQA": "https://github.com/bytedance/MTVQA",
       "RRC-MLT": "https://arxiv.org/abs/1907.00945"
+    },
+    "no_row": {
+      "summary": {
+        "he": "אין חלק בעברית",
+        "en": "No Hebrew part"
+      },
+      "text": {
+        "he": "אין חלק בעברית: CC-OCR, \u200fMTVQA ו־RRC-MLT 2019 אינם מפרסמים תת־סט בעברית. (נבדק ב־8 בדצמבר 2026.)",
+        "en": "No Hebrew part: CC-OCR, MTVQA and RRC-MLT 2019 publish no Hebrew subset. (Checked 8 December 2026.)"
+      }
     }
   }
 ]

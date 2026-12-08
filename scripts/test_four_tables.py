@@ -64,9 +64,23 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual(section.count('class="note external-sources"'), len(expected))
             placeholder = "בקרוב" if lang == "he" else "TBA"
             for card in cards:
-                if not card.get("results") and not card.get("no_printed_hebrew_checked"):
+                if not (card.get("results") or card.get("no_printed_hebrew_checked") or card.get("no_row")):
                     article = section.split(f'id="external-{card["id"]}">', 1)[1].split("</article>", 1)[0]
                     self.assertIn(f"<p>{placeholder}</p>", article)
+
+    def test_external_no_row_cards_and_summary_use_their_dispositions(self):
+        cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
+        excluded = {"metatr", "churro-ds", "cc-ocr-mtvqa-rrc-mlt"}
+        self.assertTrue(excluded.issubset(card["id"] for card in cards if card.get("no_row")))
+        for card in (card for card in cards if card["id"] in excluded):
+            for lang in self.pages:
+                section = self.section("external-benchmarks", lang)
+                row = section.split(f'id="xs-{card["id"]}">', 1)[1].split("</li>", 1)[0]
+                article = section.split(f'id="external-{card["id"]}">', 1)[1].split("</article>", 1)[0]
+                self.assertIn(f'<p>{card["no_row"]["text"][lang]}</p>', article)
+                self.assertIn(f'{card["no_row"]["summary"][lang]}</span>', row)
+                self.assertNotIn('class="xs-strip none"', row)
+                self.assertNotIn("<table>", row + article)
 
     def test_external_results_keep_partial_rows_visible_and_put_overlap_behind_an_icon(self):
         card = {"id": "fixture", "name": "Fixture", "results": {
