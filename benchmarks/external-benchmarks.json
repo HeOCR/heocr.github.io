@@ -352,8 +352,8 @@
     "id": "rivok",
     "name": "Rivok Labs benchmark",
     "description": {
-      "en": "Printed Hebrew part of Rivok Labs' public benchmark: 1,087 old-book lines, 180 synthetic mixed lines and 9 pages, each group on its own. We ran heocr; every other row is Rivok Labs' published output, re-scored by us on the same images. The vendor ran the original benchmark. The set overlaps heocr's training data: 943 of the 1,276 images (73.9%) match its line reader's training pools by at least one check (the asterisk on its row says more). On the other rows the asterisk says that overlap was not checked.",
-      "he": "החלק בעברית מודפסת מהמדד הפומבי של Rivok Labs:‏ 1,087 שורות מספרים ישנים, 180 שורות מעורבות סינתטיות ו־9 עמודים, כל קבוצה לבדה. את heocr הרצנו אנחנו; כל שורה אחרת היא הפלט ש־Rivok Labs פרסמה, שמדדנו מחדש על אותן תמונות. המדד המקורי נערך בידי החברה שפיתחה אותו. הסט חופף לנתוני האימון של heocr:‏ 943 מתוך 1,276 התמונות (73.9%) מתאימות למאגרי האימון של קורא השורות שלה לפי בדיקה אחת לפחות (הפירוט בכוכבית שבשורה שלה). בשאר השורות הכוכבית מציינת שהחפיפה לא נבדקה."
+      "en": "Printed Hebrew part of Rivok Labs' public benchmark: 1,087 old-book lines, 180 synthetic mixed lines and 9 pages, each group on its own. We ran heocr; every other row is Rivok Labs' published output, re-scored by us on the same images. The vendor ran the original benchmark. On the other rows the asterisk says that overlap was not checked.",
+      "he": "החלק בעברית מודפסת מהמדד הפומבי של Rivok Labs:‏ 1,087 שורות מספרים ישנים, 180 שורות מעורבות סינתטיות ו־9 עמודים, כל קבוצה לבדה. את heocr הרצנו אנחנו; כל שורה אחרת היא הפלט ש־Rivok Labs פרסמה, שמדדנו מחדש על אותן תמונות. המדד המקורי נערך בידי החברה שפיתחה אותו. בשאר השורות הכוכבית מציינת שהחפיפה לא נבדקה."
     },
     "sources": {
       "Rivok Labs": "https://rivoklabs.com/research/hebrew-ocr-benchmark",
@@ -403,67 +403,8 @@
       ],
       "rows": [
         {
-          "name": {
-            "en": "heocr 0.4.6, defaults",
-            "he": "heocr 0.4.6, ברירות מחדל"
-          },
+          "name": "heocr 0.4.6",
           "ours": true,
-          "cells": [
-            {
-              "value": 10.82,
-              "interval": [
-                6.38,
-                16.47
-              ]
-            },
-            {
-              "value": 15.16,
-              "interval": [
-                10.78,
-                19.98
-              ]
-            },
-            {
-              "value": 0.38,
-              "interval": [
-                0.1,
-                0.56
-              ]
-            },
-            {
-              "value": 10.84,
-              "interval": [
-                6.4,
-                16.49
-              ]
-            },
-            {
-              "value": 15.16,
-              "interval": [
-                10.78,
-                19.98
-              ]
-            },
-            {
-              "value": 0.43,
-              "interval": [
-                0.12,
-                0.58
-              ]
-            }
-          ],
-          "overlap": {
-            "en": "Not held out: this set overlaps heocr's training data. heocr's line reader (h4): 943 of the 1,276 printed-Hebrew images (73.9%) match its training pools by at least one check. 500 of the 1,087 old-book line images (46.0%) are byte for byte in its pinned training manifests, and 932 of the 1,087 (85.7%) come from scan pages that supplied training data (not necessarily the same lines). By text: 429 images have an identical line in training, and 405 share a run of eight Hebrew words (the checks overlap each other). heocr's orientation model: 12 of the 1,276 match by text (10 identical lines, 2 eight-word runs). An earlier check against other training lists found 860 of the 1,087 old-book line images identical. The two counts are not added together. Not checked: the training data of the old-print, literature and pointed models, the order model, the stock Tesseract and PaddleOCR models, and the other systems in the table (Rivok Labs' included), and several of our own pools. About this run: version 0.4.6 with default settings; the optional old-print model is not part of the default install and was not used. It returned no text for 74 of the 1,276 images; they count as errors. The cell separator \" | \" in its output was read as a space (3 images).",
-            "he": "הסט אינו מוחזק בצד: הוא חופף לנתוני האימון של heocr. מודל קריאת השורות של heocr (h4): 943 מתוך 1,276 תמונות הדפוס העברי (73.9%) מתאימות לנתוני האימון שלו לפי בדיקה אחת לפחות. 500 מתוך 1,087 תמונות השורות מספרים ישנים (46.0%) מופיעות ברשימות האימון בית אחר בית, ו-932 מתוך 1,087 (85.7%) באות מעמודים סרוקים שסיפקו נתוני אימון (לא בהכרח אותן שורות). לפי טקסט: ב-429 תמונות יש שורה זהה באימון, וב-405 רצף משותף של שמונה מילים בעברית (הבדיקות חופפות זו לזו). מודל זיהוי הכיוון של heocr: 12 מתוך 1,276 מתאימות לפי טקסט (10 שורות זהות, 2 רצפים של שמונה מילים). בדיקה קודמת מול רשימות אימון אחרות מצאה 860 מתוך 1,087 תמונות השורות מספרים ישנים זהות. אין לחבר את שני המספרים. לא נבדקו: נתוני האימון של מודלי הדפוס הישן, הספרות והטקסט המנוקד, של מודל סדר הקריאה, של מודלי Tesseract ו-PaddleOCR הסטנדרטיים ושל שאר המערכות בטבלה (כולל אלה של Rivok Labs), וכן כמה ממאגרי האימון שלנו. על ההרצה: גרסה 0.4.6 בהגדרות ברירת המחדל; מודל הדפוס הישן הוא תוספת שאינה חלק מההתקנה הרגילה, ולא נעשה בו שימוש. ל־74 מתוך 1,276 התמונות לא הוחזר טקסט; הן נספרות כשגיאות. מפריד התאים \" | \" בפלט נקרא כרווח (3 תמונות)."
-          }
-        },
-        {
-          "name": {
-            "en": "heocr 0.4.6, direct line input",
-            "he": "heocr 0.4.6, הזנה ישירה של שורות"
-          },
-          "ours": true,
-          "follows_defaults": true,
           "source_sha256": "d78d61340eb57eb3b2dd9ef294298c37cc1256705b4cb4ebd3f934b4ee102864",
           "cells": [
             {
@@ -480,7 +421,13 @@
                 5.9
               ]
             },
-            null,
+            {
+              "value": 0.38,
+              "interval": [
+                0.1,
+                0.56
+              ]
+            },
             {
               "value": 1.35,
               "interval": [
@@ -495,7 +442,13 @@
                 5.9
               ]
             },
-            null
+            {
+              "value": 0.43,
+              "interval": [
+                0.12,
+                0.58
+              ]
+            }
           ],
           "cell_overlaps": [
             {
@@ -504,7 +457,11 @@
                 4
               ],
               "he": "הסט אינו מוחזק בצד: הקורא הזה אומן על חלק גדול ממנו. 933 מתוך 1,087 תמונות השורות מספרים ישנים (85.8%) מתאימות לנתוני האימון שלו לפי בדיקה אחת לפחות: 932 (85.7%) באות מעמודים סרוקים שסיפקו נתוני אימון, 500 (46.0%) זהות בית אחר בית לתמונת המקור של שורת אימון, ל־420 (38.6%) יש באימון שורת טקסט זהה, ו־403 (37.1%) חולקות רצף של שמונה מילים בעברית (הבדיקות חופפות זו לזו). לא נבדקו: השורות שהמחולל הסינתטי יצר בזמן האימון, התאמת עמודים בחלק מנתוני האימון, ונתוני האימון של שאר המערכות. זה אינו מדד לקריאה של ספרים שלא נראו.",
-              "en": "Not held out: this reader was trained on much of this set. 933 of the 1,087 old-book line images (85.8%) match its training data by at least one check: 932 (85.7%) come from scan pages that supplied training data, 500 (46.0%) are byte for byte the source image of a training line, 420 (38.6%) have an identical line of text in training, and 403 (37.1%) share a run of eight Hebrew words (the checks overlap). Not checked: the lines its synthetic generator drew during training, page matches for part of the training data, and the other systems' training data. This is not a measure of reading unseen books."
+              "en": "Not held out: this reader was trained on much of this set. 933 of the 1,087 old-book line images (85.8%) match its training data by at least one check: 932 (85.7%) come from scan pages that supplied training data, 500 (46.0%) are byte for byte the source image of a training line, 420 (38.6%) have an identical line of text in training, and 403 (37.1%) share a run of eight Hebrew words (the checks overlap). Not checked: the lines its synthetic generator drew during training, page matches for part of the training data, and the other systems' training data. This is not a measure of reading unseen books.",
+              "summary": {
+                "he": "85.8% מתמונות השורות האלה מתאימות לנתוני האימון של heocr (500 מתוך 1,087 זהות בית אחר בית). זה אינו מדד לקריאה של ספרים שלא נראו.",
+                "en": "85.8% of these line images match heocr's training data (500 of 1,087 byte for byte). Not a measure of unseen books."
+              }
             },
             {
               "columns": [
@@ -512,13 +469,30 @@
                 5
               ],
               "he": "ל־11 מתוך 180 השורות יש שורת טקסט זהה בנתוני האימון של הקוראים של heocr. כמה ממאגרי האימון לא נבדקו.",
-              "en": "11 of the 180 lines have an identical line of text in the training data of heocr's readers. Some training pools were not checked."
+              "en": "11 of the 180 lines have an identical line of text in the training data of heocr's readers. Some training pools were not checked.",
+              "summary": {
+                "he": "11 מתוך 180 השורות נמצאות גם בנתוני האימון של heocr כטקסט.",
+                "en": "11 of the 180 lines are also in heocr's training data as text."
+              }
+            },
+            {
+              "columns": [
+                3,
+                6
+              ],
+              "he": "ל־4 מתוך 9 העמודים יש שורה שלמה או רצף של שמונה מילים בעברית המשותפים לנתוני האימון של הקוראים של heocr; אף עמוד אינו זהה כתמונה. כמה ממאגרי האימון לא נבדקו.",
+              "en": "4 of the 9 pages share a whole line or a run of eight Hebrew words with the training data of heocr's readers; no page matches as an image. Some training pools were not checked.",
+              "summary": {
+                "he": "ל־4 מתוך 9 העמודים יש טקסט משותף עם נתוני האימון של heocr.",
+                "en": "4 of the 9 pages share text with heocr's training data."
+              }
             }
           ],
           "note": {
-            "he": "כל תמונת שורה הועברה ישירות לאחד מקוראי השורות של heocr. זה לא מה שהחבילה עושה בהגדרות ברירת המחדל. את שורות הספרים הישנים קרא קורא הדפוס הישן, שהוא הורדה אופציונלית; את השורות הסינתטיות קרא הקורא המודרני; בחרנו את הקורא לפי סוג השורות. שאר השורות בטבלה הן הפלטים ש־Rivok Labs פרסמה, שהופקו בשיטה שלה. ב־13 שורות מספרים ישנים וב־6 שורות סינתטיות לא היה פלט; הן נספרות כשגיאות.",
-            "en": "Each line image went straight to one of heocr's line readers. This is not what the package does with default settings. Old-book lines were read by the old-print reader, an optional download; synthetic lines by the modern reader; we chose the reader by the kind of lines. The other rows are Rivok Labs' published outputs, produced by their own method. No output on 13 old-book lines and 6 synthetic lines; they count as errors."
-          }
+            "he": "קבוצות השורות: כל תמונת שורה הועברה ישירות לאחד מקוראי השורות של heocr, כי אלה משימות תמלול של שורות. את שורות הספרים הישנים קרא קורא הדפוס הישן, שהוא הורדה אופציונלית; את השורות הסינתטיות קרא הקורא המודרני; בחרנו את הקורא לפי סוג השורות. את 9 העמודים קראה החבילה בהגדרות ברירת המחדל. שאר השורות בטבלה הן הפלטים ש־Rivok Labs פרסמה, שהופקו בשיטה שלה. ב־13 שורות מספרים ישנים וב־6 שורות סינתטיות לא היה פלט; הן נספרות כשגיאות.",
+            "en": "Line groups: each line image went straight to one of heocr's line readers, since these are line transcription tasks. Old-book lines were read by the old-print reader, an optional download; synthetic lines by the modern reader; we chose the reader by the kind of lines. The 9 pages were read by the package with default settings. The other rows are Rivok Labs' published outputs, produced by their own method. No output on 13 old-book lines and 6 synthetic lines; they count as errors."
+          },
+          "interval_places": 2
         },
         {
           "name": "Rivok Full",

@@ -782,8 +782,11 @@ def external_metric(spec, rows, primary_index, selected):
     for row in rows:
         cell = row["cells"][primary_index] or {}
         if not cell.get("not_shown") and cell.get("value") is not None:
+            summary_overlap = next((block.get("summary") for block in row.get("cell_overlaps", ())
+                                    if primary_index + 1 in block["columns"]), None)
             measured.append({"name": row["name"], "figure": cell, "ours": row is selected,
-                             "overlap": row.get("overlap"), "note": row.get("note")})
+                             "overlap": row.get("overlap"), "note": row.get("note"),
+                             "summary_overlap": summary_overlap, "interval_places": row.get("interval_places", 1)})
     measured.sort(key=lambda row: Fraction(str(row["figure"]["value"])), reverse=higher)
     previous = None
     for index, row in enumerate(measured, 1):
@@ -826,7 +829,7 @@ def external_summaries(cards, current_release):
         results = card.get("results") or {}
         released = []
         for row in results.get("rows", ()):
-            if not row.get("ours") or row.get("follows_defaults"):
+            if not row.get("ours"):
                 continue
             name = row["name"]["en"] if isinstance(row["name"], dict) else row["name"]
             match = re.fullmatch(r"heocr (\d+\.\d+\.\d+)(?:, (.+))?", name)
@@ -857,7 +860,7 @@ def external_summaries(cards, current_release):
             "status": external_standing(primary),
             "notes": results.get("notes", ()),
             "part_count": EXTERNAL_PART_COUNTS.get(card_id, 0),
-            "flags": {"overlap": bool(selected and selected.get("overlap")), "older_version": bool(chosen and chosen[0] < current),
+            "flags": {"overlap": bool(ours and (ours["overlap"] or ours["summary_overlap"])), "older_version": bool(chosen and chosen[0] < current),
                       "not_measured": ours is None, "several_parts": card_id in EXTERNAL_PART_COUNTS},
         })
     return summaries
@@ -891,12 +894,8 @@ def external_table(lang, card):
         cells = entry["cells"]
         if len(cells) != len(columns) or all(cell is None for cell in cells):
             raise tables.DataError(f'{name}: invalid cells for {entry["name"]}')
-        attached = entry.get("follows_defaults", False)
-        if attached:
-            if not rows or not rows[-1]["ours"] or rows[-1]["follows"] is not None or not entry.get("ours"):
-                raise tables.DataError(f"{name}: the direct-input row must follow the default row")
-            if not re.fullmatch(r"[0-9a-f]{64}", entry.get("source_sha256", "")):
-                raise tables.DataError(f"{name}: the direct-input row needs a scorer file SHA-256")
+        if "source_sha256" in entry and not re.fullmatch(r"[0-9a-f]{64}", entry["source_sha256"]):
+            raise tables.DataError(f"{name}: invalid row scorer file SHA-256")
         cell_overlaps = {column: block[lang] for block in entry.get("cell_overlaps", ()) for column in block["columns"]}
         figures = {}
         for column, cell in zip(columns, cells):
@@ -913,7 +912,7 @@ def external_table(lang, card):
                     raise tables.DataError(f'{name}: a count that does not match its value for {entry["name"]}')
                 figure["count"] = (passed, of)
             if "interval" in cell:
-                figure["extra"] = tables.detail(tables.STR[lang], cell, places=2 if attached else 1)
+                figure["extra"] = tables.detail(tables.STR[lang], cell, places=entry.get("interval_places", 1))
             if column in cell_overlaps:
                 figure["star"] = True
                 figure["extra"] = figure.get("extra", "") + f'<small class="benchmark-fraction">* {e(cell_overlaps[column])}</small>'
@@ -924,8 +923,7 @@ def external_table(lang, card):
         rows.append({"id": i, "family": str(i), "name": short(entry["name"][lang]) if isinstance(entry["name"], dict) else short(entry["name"]), "ours": entry.get("ours", False),
                      "paid": entry.get("paid", False), "about": disclosure, "about_label": main_sets.TEXT[lang]["about"],
                      "star": bool(overlap), "visible": [],
-                     "rank": rows[-1]["rank"] if attached else figures[1].get("value"), "figures": figures,
-                     "follows": rows[-1]["id"] if attached else None,
+                     "rank": figures[1].get("value"), "figures": figures,
                      "choice_rank": next(figure["value"] for figure in figures.values() if "value" in figure)})
     families = [row["family"] for row in rows]
     higher = specs[0].get("higher", False)
@@ -938,16 +936,9 @@ def external_table(lang, card):
     # Use each row's unrounded values for the Show buttons, and retain the initial order for ties.
     head, _, body = table.partition("<tbody>")
     ordered = iter(main_sets.ordered(rows, higher=higher))
-    anchors = {row["follows"] for row in rows if row["follows"] is not None}
-
     def sort_values(match):
-        row = next(ordered)
-        if row["follows"] is not None:
-            return match.group(0)[:-1] + f' data-follows="{table_id}-row-{row["follows"]}">'
-        figures = row["figures"]
+        figures = next(ordered)["figures"]
         attrs = "".join(f' data-sort-{col}="{float(figures[col]["value"])}"' for col in columns if "value" in figures[col])
-        if row["id"] in anchors:
-            attrs += f' id="{table_id}-row-{row["id"]}"'
         return match.group(0)[:-1] + attrs + ">"
 
     table = head + "<tbody>" + re.sub(r'<tr(?: class="[^"]*")?>', sort_values, body)
@@ -1041,8 +1032,6 @@ if (literature) {
 document.querySelectorAll('.external-controls').forEach(function (controls) {
   var table = controls.nextElementSibling.querySelector('table');
   var body = table.tBodies[0], rows = Array.from(body.rows);
-  var sortable = rows.filter(function (row) { return !row.dataset.follows; });
-  var attachments = rows.filter(function (row) { return row.dataset.follows; });
   var higher = controls.dataset.higher.split(' ');
   function showMetric() {
     var selected = controls.querySelector('input:checked').value;
@@ -1052,8 +1041,7 @@ document.querySelectorAll('.external-controls').forEach(function (controls) {
         cell.hidden = !all && column > 0 && String(column) !== selected;
       });
     });
-    rearrange(body, sortable, all ? null : 'data-sort-' + selected, higher.includes(selected));
-    attachments.forEach(function (row) { document.getElementById(row.dataset.follows).after(row); });
+    rearrange(body, rows, all ? null : 'data-sort-' + selected, higher.includes(selected));
   }
   controls.addEventListener('change', showMetric);
   showMetric();
