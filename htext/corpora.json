@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-08",
   "repository": "https://github.com/HeOCR/htext",
   "corpora": [
     {
       "id": "pby",
-      "version": "v3.2",
+      "version": "v3.3",
       "name": {
         "en": "Project Ben-Yehuda public-domain lines",
         "he": "שורות בנחלת הכלל מפרויקט בן־יהודה"
@@ -35,30 +35,50 @@
         },
         "url": "https://benyehuda.org"
       },
-      "card_url": "https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.2/card/CORPUS_CARD.md",
-      "sha256sums_url": "https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.2/HF_SHA256SUMS",
+      "card_url": "https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.3/releases/pby-v3.3/CORPUS_CARD.md",
+      "sha256sums_url": "https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.3/releases/pby-v3.3/SHA256SUMS",
       "release": {
-        "tag": "pby-v3.2",
-        "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.2",
-        "date": "2026-12-03"
+        "tag": "pby-v3.3",
+        "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.3",
+        "date": "2026-12-08"
       },
       "catalogue_works": 26455,
       "files": [
         {
-          "name": "pby_lines_il_plain_v3.txt",
+          "name": "pby_lines_il_plain_v3.3.txt",
+          "lines": 12358292,
+          "bytes": 562834819,
+          "sha256": "db9ead6d46341c68b0c5307def3c06daef45c67444fa7576a7074656ce6cc3ae",
           "variant": "il",
           "subset": "plain",
-          "lines": 11921307,
-          "bytes": 542611049,
-          "sha256": "e2e84c9fc826acfaaa367aa704dedd6d30a0270dabd1077a6cfd7182139d2caf"
+          "works": 16430
         },
         {
-          "name": "pby_lines_il_niqqud_v3.txt",
+          "name": "pby_lines_il_niqqud_v3.3.txt",
+          "lines": 1684351,
+          "bytes": 120216373,
+          "sha256": "f85d6d7436f7f2076ba2fadc9c875b4a553b9140d351d85d9c075c939f9dac08",
           "variant": "il",
           "subset": "niqqud",
-          "lines": 1651833,
-          "bytes": 117638407,
-          "sha256": "69eb1a76e006b861102b2004407ea9df12563548bca8e197679b041825eb752d"
+          "works": 15746
+        },
+        {
+          "name": "pby_lines_il_us_plain_v3.3.txt",
+          "lines": 425430,
+          "bytes": 19804632,
+          "sha256": "5d17d2bc038359780f115355000335fcb905c22c8f4cdeb40e1df1a1b0b2f8f0",
+          "variant": "il_us",
+          "subset": "plain",
+          "works": 577
+        },
+        {
+          "name": "pby_lines_il_us_niqqud_v3.3.txt",
+          "lines": 19253,
+          "bytes": 1371730,
+          "sha256": "089606049d5f5da07b441e274d7d460c7512634fa87eba7d85d49945eb69e567",
+          "variant": "il_us",
+          "subset": "niqqud",
+          "works": 333
         }
       ],
       "htext_release": "cc0",
@@ -102,12 +122,14 @@
       "text_quality": "transcription",
       "hf": {
         "repo": "HeOCR/htext-pby",
-        "revision": "pby-v3.2",
+        "revision": "pby-v3.3",
         "filtered": true
       },
       "zenodo": {
-        "doi": "10.5281/zenodo.24770770"
-      }
+        "doi": "10.5281/zenodo.24981932"
+      },
+      "works_in_corpus": 25284,
+      "works_in_il_us": 714
     },
     {
       "id": "knesset-laws",
