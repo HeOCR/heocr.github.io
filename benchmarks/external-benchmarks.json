@@ -352,11 +352,706 @@
     "id": "rivok",
     "name": "Rivok Labs benchmark",
     "description": {
-      "he": "המדד המקורי נערך בידי החברה שפיתחה אותו.",
-      "en": "The vendor ran the original benchmark."
+      "en": "Printed Hebrew part of Rivok Labs' public benchmark: 1,087 old-book lines, 180 synthetic mixed lines and 9 pages, each group on its own. We ran heocr; every other row is Rivok Labs' published output, re-scored by us on the same images. The vendor ran the original benchmark. The set overlaps heocr's training data: 943 of the 1,276 images (73.9%) match its line reader's training pools by at least one check (the asterisk on its row says more). On the other rows the asterisk says that overlap was not checked.",
+      "he": "החלק בעברית מודפסת מהמדד הפומבי של Rivok Labs:‏ 1,087 שורות מספרים ישנים, 180 שורות מעורבות סינתטיות ו־9 עמודים, כל קבוצה לבדה. את heocr הרצנו אנחנו; כל שורה אחרת היא הפלט ש־Rivok Labs פרסמה, שמדדנו מחדש על אותן תמונות. המדד המקורי נערך בידי החברה שפיתחה אותו. הסט חופף לנתוני האימון של heocr:‏ 943 מתוך 1,276 התמונות (73.9%) מתאימות למאגרי האימון של קורא השורות שלה לפי בדיקה אחת לפחות (הפירוט בכוכבית שבשורה שלה). בשאר השורות הכוכבית מציינת שהחפיפה לא נבדקה."
     },
     "sources": {
-      "Rivok Labs": "https://rivoklabs.com/research/hebrew-ocr-benchmark"
+      "Rivok Labs": "https://rivoklabs.com/research/hebrew-ocr-benchmark",
+      "Hebrew Wikisource": "https://he.wikisource.org/",
+      "GitHub": "https://github.com/RivoksLab/hebrew-ocr-benchmark",
+      "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "results": {
+      "source_sha256": "e3e260d108727b86be2696fe6671fae1f7816fafb45cf399e6efa36d9f5c590e",
+      "columns": [
+        {
+          "label": {
+            "en": "Old books, theirs",
+            "he": "ספרים ישנים, שלהם"
+          }
+        },
+        {
+          "label": {
+            "en": "Synthetic, theirs",
+            "he": "סינתטי, שלהם"
+          }
+        },
+        {
+          "label": {
+            "en": "9 pages, theirs",
+            "he": "9 עמודים, שלהם"
+          }
+        },
+        {
+          "label": {
+            "en": "Old books, ours",
+            "he": "ספרים ישנים, שלנו"
+          }
+        },
+        {
+          "label": {
+            "en": "Synthetic, ours",
+            "he": "סינתטי, שלנו"
+          }
+        },
+        {
+          "label": {
+            "en": "9 pages, ours",
+            "he": "9 עמודים, שלנו"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "name": {
+            "en": "heocr 0.4.6, defaults",
+            "he": "heocr 0.4.6, ברירות מחדל"
+          },
+          "ours": true,
+          "cells": [
+            {
+              "value": 10.82,
+              "interval": [
+                6.38,
+                16.47
+              ]
+            },
+            {
+              "value": 15.16,
+              "interval": [
+                10.78,
+                19.98
+              ]
+            },
+            {
+              "value": 0.38,
+              "interval": [
+                0.1,
+                0.56
+              ]
+            },
+            {
+              "value": 10.84,
+              "interval": [
+                6.4,
+                16.49
+              ]
+            },
+            {
+              "value": 15.16,
+              "interval": [
+                10.78,
+                19.98
+              ]
+            },
+            {
+              "value": 0.43,
+              "interval": [
+                0.12,
+                0.58
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Not held out: this set overlaps heocr's training data. heocr's line reader (h4): 943 of the 1,276 printed-Hebrew images (73.9%) match its training pools by at least one check. 500 of the 1,087 old-book line images (46.0%) are byte for byte in its pinned training manifests, and 932 of the 1,087 (85.7%) come from scan pages that supplied training data (not necessarily the same lines). By text: 429 images have an identical line in training, and 405 share a run of eight Hebrew words (the checks overlap each other). heocr's orientation model: 12 of the 1,276 match by text (10 identical lines, 2 eight-word runs). An earlier check against other training lists found 860 of the 1,087 old-book line images identical. The two counts are not added together. Not checked: the training data of the old-print, literature and pointed models, the order model, the stock Tesseract and PaddleOCR models, and the other systems in the table (Rivok Labs' included), and several of our own pools. About this run: version 0.4.6 with default settings; the optional old-print model is not part of the default install and was not used. It returned no text for 74 of the 1,276 images; they count as errors. The cell separator \" | \" in its output was read as a space (3 images).",
+            "he": "הסט אינו מוחזק בצד: הוא חופף לנתוני האימון של heocr. מודל קריאת השורות של heocr (h4): 943 מתוך 1,276 תמונות הדפוס העברי (73.9%) מתאימות לנתוני האימון שלו לפי בדיקה אחת לפחות. 500 מתוך 1,087 תמונות השורות מספרים ישנים (46.0%) מופיעות ברשימות האימון בית אחר בית, ו-932 מתוך 1,087 (85.7%) באות מעמודים סרוקים שסיפקו נתוני אימון (לא בהכרח אותן שורות). לפי טקסט: ב-429 תמונות יש שורה זהה באימון, וב-405 רצף משותף של שמונה מילים בעברית (הבדיקות חופפות זו לזו). מודל זיהוי הכיוון של heocr: 12 מתוך 1,276 מתאימות לפי טקסט (10 שורות זהות, 2 רצפים של שמונה מילים). בדיקה קודמת מול רשימות אימון אחרות מצאה 860 מתוך 1,087 תמונות השורות מספרים ישנים זהות. אין לחבר את שני המספרים. לא נבדקו: נתוני האימון של מודלי הדפוס הישן, הספרות והטקסט המנוקד, של מודל סדר הקריאה, של מודלי Tesseract ו-PaddleOCR הסטנדרטיים ושל שאר המערכות בטבלה (כולל אלה של Rivok Labs), וכן כמה ממאגרי האימון שלנו. על ההרצה: גרסה 0.4.6 בהגדרות ברירת המחדל; מודל הדפוס הישן הוא תוספת שאינה חלק מההתקנה הרגילה, ולא נעשה בו שימוש. ל־74 מתוך 1,276 התמונות לא הוחזר טקסט; הן נספרות כשגיאות. מפריד התאים \" | \" בפלט נקרא כרווח (3 תמונות)."
+          }
+        },
+        {
+          "name": "Rivok Full",
+          "ours": false,
+          "cells": [
+            {
+              "value": 2.64,
+              "interval": [
+                1.93,
+                3.47
+              ]
+            },
+            {
+              "value": 17.62,
+              "interval": [
+                12.91,
+                22.48
+              ]
+            },
+            {
+              "value": 1.04,
+              "interval": [
+                0.38,
+                1.81
+              ]
+            },
+            {
+              "value": 2.65,
+              "interval": [
+                1.95,
+                3.49
+              ]
+            },
+            {
+              "value": 17.62,
+              "interval": [
+                12.91,
+                22.48
+              ]
+            },
+            {
+              "value": 1.09,
+              "interval": [
+                0.42,
+                1.84
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Overlap with its training data was not checked on this set. Rivok Labs made this model and the benchmark, and states that the old-book lines were never used to train any of its models. This row is Rivok Labs' published output of heb_rivok 2.0, re-scored by us on the same images.",
+            "he": "החפיפה עם נתוני האימון שלו לא נבדקה בסט הזה. Rivok Labs יצרה גם את המודל וגם את המדד, ולדבריה שורות הספרים הישנים לא שימשו לאימון אף אחד מהמודלים שלה. השורה היא הפלט של heb_rivok 2.0 כפי ש־Rivok Labs פרסמה אותו, שמדדנו מחדש על אותן תמונות."
+          }
+        },
+        {
+          "name": "Rivok Lite",
+          "ours": false,
+          "cells": [
+            {
+              "value": 4.67,
+              "interval": [
+                3.01,
+                6.7
+              ]
+            },
+            {
+              "value": 16.42,
+              "interval": [
+                12.0,
+                20.97
+              ]
+            },
+            {
+              "value": 1.47,
+              "interval": [
+                0.84,
+                2.29
+              ]
+            },
+            {
+              "value": 4.68,
+              "interval": [
+                3.02,
+                6.71
+              ]
+            },
+            {
+              "value": 16.42,
+              "interval": [
+                12.0,
+                20.97
+              ]
+            },
+            {
+              "value": 1.5,
+              "interval": [
+                0.85,
+                2.33
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Overlap with its training data was not checked on this set. Rivok Labs made this model and the benchmark, and states that the old-book lines were never used to train any of its models. This row is Rivok Labs' published output of heb_rivok_lite 2.0, re-scored by us on the same images.",
+            "he": "החפיפה עם נתוני האימון שלו לא נבדקה בסט הזה. Rivok Labs יצרה גם את המודל וגם את המדד, ולדבריה שורות הספרים הישנים לא שימשו לאימון אף אחד מהמודלים שלה. השורה היא הפלט של heb_rivok_lite 2.0 כפי ש־Rivok Labs פרסמה אותו, שמדדנו מחדש על אותן תמונות."
+          }
+        },
+        {
+          "name": "Rivok Paddle",
+          "ours": false,
+          "cells": [
+            {
+              "value": 9.6,
+              "interval": [
+                6.0,
+                14.0
+              ]
+            },
+            {
+              "value": 3.87,
+              "interval": [
+                2.37,
+                5.7
+              ]
+            },
+            {
+              "value": 7.29,
+              "interval": [
+                5.16,
+                10.38
+              ]
+            },
+            {
+              "value": 9.65,
+              "interval": [
+                6.05,
+                14.04
+              ]
+            },
+            {
+              "value": 3.87,
+              "interval": [
+                2.37,
+                5.7
+              ]
+            },
+            {
+              "value": 7.5,
+              "interval": [
+                5.41,
+                10.54
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Overlap with its training data was not checked on this set. Rivok Labs made this model and the benchmark, and states that the old-book lines were never used to train any of its models. This row is Rivok Labs' published output of paddleocr-hebrew 0.1.2, re-scored by us on the same images.",
+            "he": "החפיפה עם נתוני האימון שלו לא נבדקה בסט הזה. Rivok Labs יצרה גם את המודל וגם את המדד, ולדבריה שורות הספרים הישנים לא שימשו לאימון אף אחד מהמודלים שלה. השורה היא הפלט של paddleocr-hebrew 0.1.2 כפי ש־Rivok Labs פרסמה אותו, שמדדנו מחדש על אותן תמונות."
+          }
+        },
+        {
+          "name": "Tesseract heb (Best)",
+          "ours": false,
+          "cells": [
+            {
+              "value": 11.24,
+              "interval": [
+                8.01,
+                15.12
+              ]
+            },
+            {
+              "value": 18.82,
+              "interval": [
+                14.42,
+                23.1
+              ]
+            },
+            {
+              "value": 6.78,
+              "interval": [
+                3.4,
+                8.2
+              ]
+            },
+            {
+              "value": 11.35,
+              "interval": [
+                8.1,
+                15.22
+              ]
+            },
+            {
+              "value": 18.82,
+              "interval": [
+                14.42,
+                23.1
+              ]
+            },
+            {
+              "value": 7.16,
+              "interval": [
+                3.4,
+                8.75
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Overlap was not checked: we do not know its training data. This row is Rivok Labs' published output of tessdata_best heb, re-scored by us on the same images.",
+            "he": "החפיפה לא נבדקה: נתוני האימון שלו אינם ידועים לנו. השורה היא הפלט של tessdata_best heb כפי ש־Rivok Labs פרסמה אותו, שמדדנו מחדש על אותן תמונות."
+          }
+        },
+        {
+          "name": "Tesseract script/Hebrew (Best)",
+          "ours": false,
+          "cells": [
+            {
+              "value": 7.83,
+              "interval": [
+                6.03,
+                9.9
+              ]
+            },
+            {
+              "value": 20.42,
+              "interval": [
+                15.73,
+                25.25
+              ]
+            },
+            {
+              "value": 2.99,
+              "interval": [
+                1.57,
+                4.06
+              ]
+            },
+            {
+              "value": 7.94,
+              "interval": [
+                6.16,
+                10.02
+              ]
+            },
+            {
+              "value": 20.42,
+              "interval": [
+                15.73,
+                25.25
+              ]
+            },
+            {
+              "value": 3.29,
+              "interval": [
+                1.69,
+                4.48
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Overlap was not checked: we do not know its training data. This row is Rivok Labs' published output of tessdata_best script/Hebrew, re-scored by us on the same images.",
+            "he": "החפיפה לא נבדקה: נתוני האימון שלו אינם ידועים לנו. השורה היא הפלט של tessdata_best script/Hebrew כפי ש־Rivok Labs פרסמה אותו, שמדדנו מחדש על אותן תמונות."
+          }
+        },
+        {
+          "name": "Tesseract heb (Fast)",
+          "ours": false,
+          "cells": [
+            {
+              "value": 11.27,
+              "interval": [
+                8.17,
+                14.99
+              ]
+            },
+            {
+              "value": 20.6,
+              "interval": [
+                16.04,
+                25.14
+              ]
+            },
+            {
+              "value": 6.83,
+              "interval": [
+                3.53,
+                8.94
+              ]
+            },
+            {
+              "value": 11.38,
+              "interval": [
+                8.32,
+                15.1
+              ]
+            },
+            {
+              "value": 20.6,
+              "interval": [
+                16.04,
+                25.14
+              ]
+            },
+            {
+              "value": 7.47,
+              "interval": [
+                3.58,
+                10.15
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Overlap was not checked: we do not know its training data. This row is Rivok Labs' published output of Ubuntu tesseract-ocr-heb (tessdata_fast), re-scored by us on the same images.",
+            "he": "החפיפה לא נבדקה: נתוני האימון שלו אינם ידועים לנו. השורה היא הפלט של Ubuntu tesseract-ocr-heb (tessdata_fast) כפי ש־Rivok Labs פרסמה אותו, שמדדנו מחדש על אותן תמונות."
+          }
+        },
+        {
+          "name": "heb4 (boro11204)",
+          "ours": false,
+          "cells": [
+            {
+              "value": 10.84,
+              "interval": [
+                6.92,
+                15.5
+              ]
+            },
+            {
+              "value": 22.51,
+              "interval": [
+                18.03,
+                26.83
+              ]
+            },
+            {
+              "value": 6.58,
+              "interval": [
+                5.1,
+                7.67
+              ]
+            },
+            {
+              "value": 10.95,
+              "interval": [
+                7.04,
+                15.61
+              ]
+            },
+            {
+              "value": 22.51,
+              "interval": [
+                18.03,
+                26.83
+              ]
+            },
+            {
+              "value": 6.69,
+              "interval": [
+                5.15,
+                7.67
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Overlap was not checked: we do not know its training data. This row is Rivok Labs' published output of boro11204 heb4, re-scored by us on the same images.",
+            "he": "החפיפה לא נבדקה: נתוני האימון שלו אינם ידועים לנו. השורה היא הפלט של boro11204 heb4 כפי ש־Rivok Labs פרסמה אותו, שמדדנו מחדש על אותן תמונות."
+          }
+        },
+        {
+          "name": "Surya 2.5",
+          "ours": false,
+          "cells": [
+            {
+              "value": 12.62,
+              "interval": [
+                8.72,
+                17.25
+              ]
+            },
+            {
+              "value": 28.53,
+              "interval": [
+                21.01,
+                38.3
+              ]
+            },
+            {
+              "value": 1.49,
+              "interval": [
+                0.66,
+                2.46
+              ]
+            },
+            {
+              "value": 12.64,
+              "interval": [
+                8.75,
+                17.25
+              ]
+            },
+            {
+              "value": 28.6,
+              "interval": [
+                21.1,
+                38.43
+              ]
+            },
+            {
+              "value": 1.57,
+              "interval": [
+                0.82,
+                2.48
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Overlap was not checked: we do not know its training data. This row is Rivok Labs' published output of Surya 2.5, re-scored by us on the same images.",
+            "he": "החפיפה לא נבדקה: נתוני האימון שלו אינם ידועים לנו. השורה היא הפלט של Surya 2.5 כפי ש־Rivok Labs פרסמה אותו, שמדדנו מחדש על אותן תמונות."
+          }
+        },
+        {
+          "name": "dots.ocr",
+          "ours": false,
+          "cells": [
+            {
+              "value": 84.07,
+              "interval": [
+                68.84,
+                98.82
+              ]
+            },
+            {
+              "value": 146.6,
+              "interval": [
+                76.04,
+                236.85
+              ]
+            },
+            {
+              "value": 4.28,
+              "interval": [
+                2.3,
+                5.48
+              ]
+            },
+            {
+              "value": 84.08,
+              "interval": [
+                68.87,
+                98.84
+              ]
+            },
+            {
+              "value": 151.59,
+              "interval": [
+                80.2,
+                243.03
+              ]
+            },
+            {
+              "value": 4.43,
+              "interval": [
+                2.34,
+                5.64
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Overlap was not checked: we do not know its training data. This row is Rivok Labs' published output of dots.ocr, re-scored by us on the same images.",
+            "he": "החפיפה לא נבדקה: נתוני האימון שלו אינם ידועים לנו. השורה היא הפלט של dots.ocr כפי ש־Rivok Labs פרסמה אותו, שמדדנו מחדש על אותן תמונות."
+          }
+        },
+        {
+          "name": "Qwen3-VL 4B",
+          "ours": false,
+          "cells": [
+            {
+              "value": 214.42,
+              "interval": [
+                165.14,
+                277.16
+              ]
+            },
+            {
+              "value": 52.34,
+              "interval": [
+                47.69,
+                56.95
+              ]
+            },
+            {
+              "value": 128.66,
+              "interval": [
+                67.25,
+                229.72
+              ]
+            },
+            {
+              "value": 214.43,
+              "interval": [
+                165.14,
+                277.17
+              ]
+            },
+            {
+              "value": 56.41,
+              "interval": [
+                51.74,
+                61.26
+              ]
+            },
+            {
+              "value": 128.99,
+              "interval": [
+                67.98,
+                230.33
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Overlap was not checked: we do not know its training data. This row is Rivok Labs' published output of Qwen3-VL 4B Instruct, re-scored by us on the same images.",
+            "he": "החפיפה לא נבדקה: נתוני האימון שלו אינם ידועים לנו. השורה היא הפלט של Qwen3-VL 4B Instruct כפי ש־Rivok Labs פרסמה אותו, שמדדנו מחדש על אותן תמונות."
+          }
+        },
+        {
+          "name": "Gemma 3 4B",
+          "ours": false,
+          "cells": [
+            {
+              "value": 74.34,
+              "interval": [
+                61.98,
+                87.7
+              ]
+            },
+            {
+              "value": 44.85,
+              "interval": [
+                39.32,
+                50.42
+              ]
+            },
+            {
+              "value": 76.43,
+              "interval": [
+                12.96,
+                108.61
+              ]
+            },
+            {
+              "value": 74.36,
+              "interval": [
+                61.99,
+                87.72
+              ]
+            },
+            {
+              "value": 47.59,
+              "interval": [
+                41.86,
+                53.25
+              ]
+            },
+            {
+              "value": 76.45,
+              "interval": [
+                12.96,
+                108.65
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "Overlap was not checked: we do not know its training data. This row is Rivok Labs' published output of Gemma 3 4B, re-scored by us on the same images.",
+            "he": "החפיפה לא נבדקה: נתוני האימון שלו אינם ידועים לנו. השורה היא הפלט של Gemma 3 4B כפי ש־Rivok Labs פרסמה אותו, שמדדנו מחדש על אותן תמונות."
+          }
+        }
+      ],
+      "notes": [
+        {
+          "en": "External set, made by others. Not our held-out set: we did not choose its pages or write its references, and heocr's own training data overlaps it.",
+          "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו: לא בחרנו את העמודים ולא כתבנו את טקסטי הייחוס, ונתוני האימון של heocr עצמה חופפים לו."
+        },
+        {
+          "en": "Hebrew OCR benchmark set-v1, Rivok Labs, with text from Hebrew Wikisource contributors (CC BY-SA 4.0). We publish scores only.",
+          "he": "Hebrew OCR benchmark set-v1 של Rivok Labs, עם טקסט מתורמי ויקיטקסט העברי (CC BY-SA 4.0). אנחנו מפרסמים ציונים בלבד."
+        },
+        {
+          "en": "Old-book lines are 1,087 line images from four public-domain books. The synthetic lines are synthetic receipt and invoice lines made by Rivok Labs: the 180 of its 300 that have a Hebrew letter, so its published figures for all 300 are not comparable with these. There are only nine pages: Rivok Labs wrote 7 of them and rendered them to look scanned or photographed; 2 are real book pages. No figure pools the groups.",
+          "he": "שורות הספרים הישנים הן 1,087 תמונות שורה מארבעה ספרים בנחלת הכלל. השורות הסינתטיות הן שורות סינתטיות של קבלות וחשבוניות ש־Rivok Labs יצרה: 180 מתוך 300 שלה שיש בהן אות עברית, ולכן הנתונים שהיא פרסמה על כל ה־300 אינם בני השוואה לאלה. יש רק תשעה עמודים: 7 מהם כתבה Rivok Labs ועיבדה כך שייראו סרוקים או מצולמים; 2 הם עמודים אמיתיים מספרים. אין נתון שמאחד את הקבוצות."
+        },
+        {
+          "en": "Character errors, lower is better. In the column names, theirs is their scorer and ours is our measure. Their scorer is the program published with the set, with its own rules for each group. Our measure applies one rule to all three: compatibility forms unified, direction marks removed, a few look-alike punctuation marks treated as the same, spaces collapsed. Before scoring heocr we checked that their program reproduces all 33 of their published results.",
+          "he": "שגיאות תווים, נמוך עדיף. בשמות העמודות, שלהם הוא המדד של Rivok Labs ושלנו הוא המדד שלנו. המדד של Rivok Labs הוא התוכנית שפורסמה עם הסט, עם כללים משלה לכל קבוצה. המדד שלנו מחיל כלל אחד על שלושתן: איחוד צורות תאימות, הסרת סימני כיווניות, התייחסות לכמה סימני פיסוק דומים כאל אותו סימן ואיחוד רווחים. לפני מדידת heocr בדקנו שהתוכנית שלהם משחזרת את כל 33 התוצאות שפרסמו."
+        },
+        {
+          "en": "Intervals are 95%: for old-book lines from resampling the 44 source scan pages, for synthetic lines and pages from resampling images. Paid services are not in this table.",
+          "he": "המרווחים הם ברמת ביטחון של 95%: בשורות הספרים הישנים מדגימה חוזרת של 44 עמודי הסריקה, ובשורות הסינתטיות ובעמודים מדגימה חוזרת של התמונות. שירותים בתשלום אינם בטבלה."
+        }
+      ]
     }
   },
   {
@@ -381,11 +1076,380 @@
     "id": "omniparsebench",
     "name": "OmniParseBench",
     "description": {
-      "he": "החלק העברי, שיעור מעבר של הבדיקות.",
-      "en": "Hebrew subset, pass rate."
+      "en": "The 30 Hebrew-script tests of Datalab's OmniParseBench, from 5 documents: 18 on page images and 12 on PDF files. On the PDF files heocr read the file's own text layer, not OCR, so the two parts are shown apart and are not added. We ran heocr; every other row is the owner's published result, on the image tests only. Of the 51 systems in the owner's results, 7 passed more image tests than heocr and 4 passed as many. All 11 are shown, with 4 others. Datalab, which made the benchmark, also makes six of the systems shown (Datalab accurate and balanced, Surya OCR 2 and 2.5, chandra-ocr-2, Indra OCR); they are six of the 7 that passed more image tests than heocr.",
+      "he": "30 הבדיקות בכתב עברי של OmniParseBench מבית Datalab, מתוך 5 מסמכים: 18 על תמונות עמוד ו־12 על קובצי PDF. בקובצי ה־PDF קרא heocr את שכבת הטקסט שבקובץ עצמו, ולא בזיהוי תווים, ולכן שני החלקים מוצגים בנפרד ואינם מחוברים. את heocr הרצנו אנחנו; כל שורה אחרת היא התוצאה שפרסם בעל המדד, בבדיקות התמונה בלבד. מתוך 51 המערכות בתוצאות של בעל המדד, 7 עברו יותר בדיקות תמונה מ־heocr ו־4 עברו אותו מספר. כל ה־11 מוצגות, ועוד 4. Datalab, שיצרה את המדד, מפתחת גם שש מהמערכות המוצגות (Datalab accurate ו־balanced,‏ Surya OCR 2 ו־2.5,‏ chandra-ocr-2,‏ Indra OCR); הן שש מתוך 7 שעברו יותר בדיקות תמונה מ־heocr."
     },
     "sources": {
-      "OmniParseBench": "https://github.com/datalab-to/omni_parse_bench"
+      "OmniParseBench": "https://github.com/datalab-to/omni_parse_bench",
+      "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+      "ODC-BY": "https://opendatacommons.org/licenses/by/1-0/"
+    },
+    "results": {
+      "source_sha256": "3ce9750970cd3f70f6d169b49b41f8e338dfc78f0439b801ce2ffdd5a0212a5a",
+      "together": true,
+      "columns": [
+        {
+          "label": {
+            "en": "Image tests passed (OCR)",
+            "he": "בדיקות תמונה שעברו (זיהוי תווים)"
+          },
+          "higher": true
+        },
+        {
+          "label": {
+            "en": "PDF tests passed (text layer, not OCR)",
+            "he": "בדיקות PDF שעברו (שכבת טקסט, לא זיהוי תווים)"
+          },
+          "higher": true
+        }
+      ],
+      "rows": [
+        {
+          "name": {
+            "en": "heocr 0.4.6, defaults",
+            "he": "heocr 0.4.6, ברירות מחדל"
+          },
+          "ours": true,
+          "note": {
+            "en": "Version 0.4.6 with default settings, run on our machine without a network. 10 of 18 image tests, by OCR; 12 of 12 PDF tests, read from the file's text layer, not OCR. No overlap with our training data was found in the files checked. Not checked: the original source addresses, text outside the test excerpts, and several of our training pools.",
+            "he": "גרסה 0.4.6 בהגדרות ברירת המחדל, בהרצה במחשב שלנו בלי רשת. 10 מתוך 18 בדיקות התמונה, בזיהוי תווים; 12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים. בקבצים שנבדקו לא נמצאה חפיפה עם נתוני האימון שלנו. לא נבדקו: כתובות המקור המקוריות, טקסט שמחוץ לקטעי הבדיקה וכמה ממאגרי האימון שלנו."
+          },
+          "cells": [
+            {
+              "value": 55.56,
+              "count": [
+                10,
+                18
+              ]
+            },
+            {
+              "value": 100.0,
+              "count": [
+                12,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Indra OCR",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 94.44,
+              "count": [
+                17,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "Surya OCR 2",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 77.78,
+              "count": [
+                14,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "Surya OCR 2.5",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 77.78,
+              "count": [
+                14,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "Datalab accurate",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 66.67,
+              "count": [
+                12,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "Datalab balanced",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 66.67,
+              "count": [
+                12,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "chandra-ocr-2",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 61.11,
+              "count": [
+                11,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "LlamaParse",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 61.11,
+              "count": [
+                11,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "dots.mocr",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 55.56,
+              "count": [
+                10,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "Extend",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 55.56,
+              "count": [
+                10,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "Gemini 4 Argon",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 55.56,
+              "count": [
+                10,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "Reducto",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 55.56,
+              "count": [
+                10,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "Azure",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 44.44,
+              "count": [
+                8,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "Gemini 3.8 Flash",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here. The owner states this model was used in creating and verifying at least some of the benchmark's tests.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד. לפי בעל המדד, המודל הזה שימש ביצירה ובאימות של חלק מהבדיקות במדד לפחות."
+          },
+          "cells": [
+            {
+              "value": 44.44,
+              "count": [
+                8,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "Mistral OCR",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 38.89,
+              "count": [
+                7,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        },
+        {
+          "name": "Tesseract",
+          "ours": false,
+          "note": {
+            "en": "The owner's published result; we did not run this system. Its PDF results are in the owner's data and are not compared here: whether each system read the PDF's text layer or an image of the page is not established here.",
+            "he": "התוצאה שפרסם בעל המדד; את המערכת הזו לא הרצנו. תוצאות ה־PDF שלה נמצאות בנתונים של בעל המדד ואינן מושוות כאן: לא ביררנו אם כל מערכת קראה את שכבת הטקסט שבקובץ או את תמונת העמוד."
+          },
+          "cells": [
+            {
+              "value": 38.89,
+              "count": [
+                7,
+                18
+              ]
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "en": "External set, made by others. Not our held-out set. There are only 30 tests from 5 documents, so a difference of a few tests says little.",
+          "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. יש רק 30 בדיקות מ־5 מסמכים, ולכן הפרש של בדיקות ספורות אומר מעט."
+        },
+        {
+          "en": "10 of the 30 tests are in Yiddish and 8 are on synthetic copies. Without the Yiddish tests heocr passed 6 of 13 image tests and 7 of 7 PDF tests (text layer).",
+          "he": "10 מתוך 30 הבדיקות ביידיש ו־8 על עותקים סינתטיים. בלי בדיקות היידיש עבר heocr‏ 6 מתוך 13 בדיקות תמונה ו־7 מתוך 7 בדיקות PDF (משכבת הטקסט)."
+        },
+        {
+          "en": "A test passes or fails, for example on whether a given excerpt appears or whether two excerpts come in the right order. There is no character error rate. We graded heocr with the owner's own program (omni-parse-bench 1.7.0). The owner does not release the systems' outputs, so we could not grade the published results again.",
+          "he": "כל בדיקה מסתיימת בהצלחה או בכישלון, למשל לפי השאלה אם קטע מסוים מופיע או אם שני קטעים מופיעים בסדר הנכון. אין כאן שיעור שגיאות תווים. את heocr מדדנו בתוכנית של בעל המדד עצמו (omni-parse-bench 1.7.0). בעל המדד אינו מפרסם את הפלטים של המערכות, ולכן לא יכולנו למדוד מחדש את התוצאות שפורסמו."
+        },
+        {
+          "en": "Tests: Datalab, OmniParseBench (CC BY 4.0), with pages from FinePDFs (ODC-BY); the original documents keep their owners' rights. We publish scores and counts only.",
+          "he": "הבדיקות: Datalab,‏ OmniParseBench (CC BY 4.0), עם עמודים מ־FinePDFs (ODC-BY); הזכויות במסמכים המקוריים נשארות של בעליהן. אנחנו מפרסמים ציונים ומספרים בלבד."
+        }
+      ]
     }
   },
   {

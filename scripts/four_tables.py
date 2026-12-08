@@ -740,19 +740,29 @@ def literature_section(lang, config, scores, version):
 EXTERNAL_TEXT = {
     "he": {
         "title": "בנצ'מרקים חיצוניים",
-        "intro": "אחרים יצרו את הבנצ'מרקים האלה. הם אינם חלק מקבוצות הבחינה השמורות של HeOCR. את ההרצות המוצגות כאן ערכנו רק על החלק בעברית מודפסת.",
+        "intro": "אחרים יצרו את הבנצ'מרקים האלה. הם אינם חלק מקבוצות הבחינה השמורות של HeOCR. מוצג כאן רק חומר מודפס בכתב עברי. אלא אם נאמר אחרת בכרטיס, את המערכות המוצגות הרצנו אנחנו.",
         "soon": "בקרוב",
         "no_printed": "אין בסט הזה עברית מודפסת",
         "checked": "נבדק ב־",
     },
     "en": {
         "title": "External benchmarks",
-        "intro": "Other teams created these benchmarks. They are separate from HeOCR’s held-out sets. HeOCR ran the systems shown here on printed Hebrew only.",
+        "intro": "Other teams created these benchmarks. They are separate from HeOCR’s held-out sets. Only printed Hebrew-script material is shown. Unless a card says otherwise, HeOCR ran the systems shown.",
         "soon": "TBA",
         "no_printed": "No printed Hebrew in this set",
         "checked": "Checked on ",
     },
 }
+
+
+def external_cell(lang, row, column):
+    figure = row["figures"][column]
+    if figure.get("not_shown"):
+        return '<td class="num"><span class="not-shown">—</span></td>'
+    if "count" in figure:
+        passed, of = figure["count"]
+        return f'<td class="num"><strong class="benchmark-score"><bdi dir="ltr">{passed} / {of}</bdi></strong></td>'
+    return reader_cell(lang, row, column, tables.STR[lang]["cell_more_other"])
 
 
 def external_table(lang, card):
@@ -776,22 +786,32 @@ def external_table(lang, card):
             if cell is None:
                 figures[column] = {"status": "not_measured"}
                 continue
+            if cell.get("not_shown"):
+                figures[column] = {"status": "not_measured", "not_shown": True}
+                continue
             figure = {"value": Fraction(str(cell["value"])) / 100}
+            if "count" in cell:
+                passed, of = cell["count"]
+                if not 0 <= passed <= of or abs(100 * passed / of - cell["value"]) > 0.01:
+                    raise tables.DataError(f'{name}: a count that does not match its value for {entry["name"]}')
+                figure["count"] = (passed, of)
             if "interval" in cell:
                 figure["extra"] = tables.detail(tables.STR[lang], cell)
             figures[column] = figure
-        overlap = entry.get("overlap")
+        overlap, note = entry.get("overlap"), entry.get("note")        # a note carries no asterisk
         disclosure = f'<small class="benchmark-fraction">* {e(overlap[lang])}</small>' if overlap else ""
+        disclosure += f'<small class="benchmark-fraction">{e(note[lang])}</small>' if note else ""
         rows.append({"id": i, "family": str(i), "name": short(entry["name"][lang]) if isinstance(entry["name"], dict) else short(entry["name"]), "ours": entry.get("ours", False),
                      "paid": entry.get("paid", False), "about": disclosure, "about_label": main_sets.TEXT[lang]["about"],
-                     "star": bool(disclosure), "visible": [],
+                     "star": bool(overlap), "visible": [],
                      "rank": figures[1].get("value"), "figures": figures,
                      "choice_rank": next(figure["value"] for figure in figures.values() if "value" in figure)})
     families = [row["family"] for row in rows]
     higher = specs[0].get("higher", False)
     table = render(lang, f'external-{card["id"]}-table', name, columns, [e(label) for label in labels], rows,
-                   lambda row, c: reader_cell(lang, row, c, tables.STR[lang]["cell_more_other"]), families, higher=higher)
-    if len(columns) == 1:
+                   lambda row, c: external_cell(lang, row, c), families, higher=higher)
+    # "together": the columns are halves that are only ever read side by side, so there is nothing to choose or hide
+    if len(columns) == 1 or results.get("together"):
         return table
 
     # Use each row's unrounded values for the Show buttons, and retain the initial order for ties.
