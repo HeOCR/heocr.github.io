@@ -48,7 +48,12 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn('href="#external-benchmarks"', html)
             self.assertLess(html.index('id="literature"'), html.index('id="external-benchmarks"'))
             section = self.section("external-benchmarks", lang)
-            self.assertIn('<details class="external-benchmarks"><summary>', section)
+            self.assertRegex(section, r'^<section id="external-benchmarks" class="wrap domain"><h2>.+?</h2><p class="note">')
+            disclosure = '<details class="external-benchmarks"><summary>'
+            self.assertLess(section.index('aria-labelledby="xs-title"'), section.index(disclosure))
+            full_cards = section.split(disclosure, 1)[1]
+            self.assertIn(('כל הפירוט' if lang == 'he' else 'Full details') + '</summary>', full_cards)
+            self.assertEqual(full_cards.count('<article class="external-card"'), len(expected))
             self.assertEqual(re.findall(r'<article class="external-card" id="external-([^"]+)">', section), expected)
             self.assertEqual(section.count('class="note external-sources"'), len(expected))
             placeholder = "בקרוב" if lang == "he" else "TBA"

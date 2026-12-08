@@ -741,6 +741,7 @@ def literature_section(lang, config, scores, version):
 EXTERNAL_TEXT = {
     "he": {
         "title": "בנצ'מרקים חיצוניים",
+        "full_details": "כל הפירוט",
         "intro": "אחרים יצרו את הבנצ'מרקים האלה. הם אינם חלק מקבוצות הבחינה השמורות של HeOCR. מוצג כאן רק חומר מודפס בכתב עברי. אלא אם נאמר אחרת בכרטיס, את המערכות המוצגות הרצנו אנחנו.",
         "soon": "בקרוב",
         "no_printed": "אין בסט הזה עברית מודפסת",
@@ -748,6 +749,7 @@ EXTERNAL_TEXT = {
     },
     "en": {
         "title": "External benchmarks",
+        "full_details": "Full details",
         "intro": "Other teams created these benchmarks. They are separate from HeOCR’s held-out sets. Only printed Hebrew-script material is shown. Unless a card says otherwise, HeOCR ran the systems shown.",
         "soon": "TBA",
         "no_printed": "No printed Hebrew in this set",
@@ -958,9 +960,10 @@ def external_section(lang, cards, current_release):
             content = f'<p>{e(t["soon"])}</p>'
         rendered.append(f'<article class="external-card" id="external-{e(card_id)}"><h3>{short(name)}</h3>'
                         f'{description}{content}<p class="note external-sources">{links}</p></article>\n')
-    return ('<section id="external-benchmarks" class="wrap domain"><details class="external-benchmarks">'
-            f'<summary><h2>{e(t["title"])}</h2></summary><p class="note">{e(t["intro"])}</p>'
+    return ('<section id="external-benchmarks" class="wrap domain">'
+            f'<h2>{e(t["title"])}</h2><p class="note">{e(t["intro"])}</p>'
             f'{ext_summary.card(external_summaries(cards, current_release), lang)}'
+            f'<details class="external-benchmarks"><summary>{ext_summary.CHEV}{e(t["full_details"])}</summary>'
             f'<div class="external-cards">{"".join(rendered)}</div></details></section>\n')
 
 
@@ -968,14 +971,29 @@ def script():
     """Links to a choice (#docs=hard&measure=O) and old links to a set. Without it the controls still switch the views."""
     return ("<script>(function(){var L=" + json.dumps({k: list(v) for k, v in LEGACY.items()}) + ";"
             "function pick(n,v){var i=document.getElementById(n+'-'+v);if(i)i.checked=true;}"
+            "\nvar external = document.querySelector('details.external-benchmarks');\n"
+            "function revealExternal(id) {\n"
+            "  var target = document.getElementById(id);\n"
+            "  if (!target || !external.contains(target) || !target.closest('.external-card')) return false;\n"
+            "  external.open = true;\n"
+            "  target.scrollIntoView();\n"
+            "  return true;\n"
+            "}\n"
             "function read(){var h=location.hash.slice(1);if(!h)return;"
-            "if(h==='external-benchmarks'){document.querySelector('.external-benchmarks').open=true;return;}"
+            "if(revealExternal(h))return;"
             "if(L[h]){if(L[h][1])pick('docs',L[h][1]);return;}"
             "if(h.indexOf('=')<0)return;h.split('&').forEach(function(p){var kv=p.split('=');if(kv[0]==='docs'||kv[0]==='measure')pick(kv[0],kv[1]);});"
             "var s=document.getElementById('modern');if(s)s.scrollIntoView();}"
             "function write(){var d=document.querySelector('input[name=docs]:checked'),m=document.querySelector('input[name=measure]:checked');"
             "if(d&&m)history.replaceState(null,'','#docs='+d.value+'&measure='+m.value);}"
             "document.querySelectorAll('#modern .controls input').forEach(function(i){i.addEventListener('change',write);});"
+            "\ndocument.querySelectorAll('.xs-tofull').forEach(function (link) {\n"
+            "  link.addEventListener('click', function (event) {\n"
+            "    if (location.hash === link.hash && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {\n"
+            "      revealExternal(link.hash.slice(1));\n"
+            "    }\n"
+            "  });\n"
+            "});\n"
             "window.addEventListener('hashchange',read);read();})();"
             """(function(){
 function rearrange(body, rows, attribute, higher) {
