@@ -458,6 +458,69 @@
           }
         },
         {
+          "name": {
+            "en": "heocr 0.4.6, direct line input",
+            "he": "heocr 0.4.6, הזנה ישירה של שורות"
+          },
+          "ours": true,
+          "follows_defaults": true,
+          "source_sha256": "d78d61340eb57eb3b2dd9ef294298c37cc1256705b4cb4ebd3f934b4ee102864",
+          "cells": [
+            {
+              "value": 1.34,
+              "interval": [
+                0.92,
+                1.87
+              ]
+            },
+            {
+              "value": 3.25,
+              "interval": [
+                1.21,
+                5.9
+              ]
+            },
+            null,
+            {
+              "value": 1.35,
+              "interval": [
+                0.93,
+                1.88
+              ]
+            },
+            {
+              "value": 3.25,
+              "interval": [
+                1.21,
+                5.9
+              ]
+            },
+            null
+          ],
+          "cell_overlaps": [
+            {
+              "columns": [
+                1,
+                4
+              ],
+              "he": "הסט אינו מוחזק בצד: הקורא הזה אומן על חלק גדול ממנו. 933 מתוך 1,087 תמונות השורות מספרים ישנים (85.8%) מתאימות לנתוני האימון שלו לפי בדיקה אחת לפחות: 932 (85.7%) באות מעמודים סרוקים שסיפקו נתוני אימון, 500 (46.0%) זהות בית אחר בית לתמונת המקור של שורת אימון, ל־420 (38.6%) יש באימון שורת טקסט זהה, ו־403 (37.1%) חולקות רצף של שמונה מילים בעברית (הבדיקות חופפות זו לזו). לא נבדקו: השורות שהמחולל הסינתטי יצר בזמן האימון, התאמת עמודים בחלק מנתוני האימון, ונתוני האימון של שאר המערכות. זה אינו מדד לקריאה של ספרים שלא נראו.",
+              "en": "Not held out: this reader was trained on much of this set. 933 of the 1,087 old-book line images (85.8%) match its training data by at least one check: 932 (85.7%) come from scan pages that supplied training data, 500 (46.0%) are byte for byte the source image of a training line, 420 (38.6%) have an identical line of text in training, and 403 (37.1%) share a run of eight Hebrew words (the checks overlap). Not checked: the lines its synthetic generator drew during training, page matches for part of the training data, and the other systems' training data. This is not a measure of reading unseen books."
+            },
+            {
+              "columns": [
+                2,
+                5
+              ],
+              "he": "ל־11 מתוך 180 השורות יש שורת טקסט זהה בנתוני האימון של הקוראים של heocr. כמה ממאגרי האימון לא נבדקו.",
+              "en": "11 of the 180 lines have an identical line of text in the training data of heocr's readers. Some training pools were not checked."
+            }
+          ],
+          "note": {
+            "he": "כל תמונת שורה הועברה ישירות לאחד מקוראי השורות של heocr. זה לא מה שהחבילה עושה בהגדרות ברירת המחדל. את שורות הספרים הישנים קרא קורא הדפוס הישן, שהוא הורדה אופציונלית; את השורות הסינתטיות קרא הקורא המודרני; בחרנו את הקורא לפי סוג השורות. שאר השורות בטבלה הן הפלטים ש־Rivok Labs פרסמה, שהופקו בשיטה שלה. ב־13 שורות מספרים ישנים וב־6 שורות סינתטיות לא היה פלט; הן נספרות כשגיאות.",
+            "en": "Each line image went straight to one of heocr's line readers. This is not what the package does with default settings. Old-book lines were read by the old-print reader, an optional download; synthetic lines by the modern reader; we chose the reader by the kind of lines. The other rows are Rivok Labs' published outputs, produced by their own method. No output on 13 old-book lines and 6 synthetic lines; they count as errors."
+          }
+        },
+        {
           "name": "Rivok Full",
           "ours": false,
           "cells": [

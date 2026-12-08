@@ -82,6 +82,26 @@ class FourTablesTest(unittest.TestCase):
             card = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
             self.assertIn('<details class="benchmark-notes benchmark-notes-table"><summary>', card.split("</table>", 1)[1])
 
+    def test_rivok_direct_input_follows_defaults_without_entering_the_summary(self):
+        card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "rivok")
+        baseline = copy.deepcopy(card)
+        baseline["results"]["rows"] = [row for row in baseline["results"]["rows"] if not row.get("follows_defaults")]
+        self.assertEqual(f.external_summaries([card], "0.4.6"), f.external_summaries([baseline], "0.4.6"))
+        direct = next(row for row in card["results"]["rows"] if row.get("follows_defaults"))
+        for lang in self.pages:
+            table = f.external_table(lang, card)
+            paired = re.search(
+                r'id="(external-rivok-table-row-\d+)"><th scope="row">.*?</tr>'
+                r'<tr class="ours" data-follows="\1"><th scope="row">(.*?)</tr>', table)
+            self.assertIsNotNone(paired)
+            row = paired[2]
+            self.assertIn(direct["name"][lang], row)
+            self.assertIn(m.icon(m.TEXT[lang]["about"], f'<small class="benchmark-fraction">{f.e(direct["note"][lang])}</small>'), row)
+            self.assertEqual(row.count('<span class="star"'), 4)
+            self.assertNotIn("best-mark", row)
+            for note in direct["cell_overlaps"]:
+                self.assertEqual(row.count(f.e(note[lang])), 2)
+
     def test_external_summary_keeps_card_order_and_uses_signed_primary_figures(self):
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
         summaries = f.external_summaries(cards, f.HEOCR.removeprefix("heocr-"))

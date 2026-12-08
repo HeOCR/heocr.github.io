@@ -113,17 +113,17 @@ def figure(cell: dict | None) -> str:
     return PLACEHOLDER if value is None else f"{value:.1f}%"
 
 
-def detail(t: dict, cell: dict | None, ours: bool = False) -> str:
+def detail(t: dict, cell: dict | None, ours: bool = False, *, places: int = 1) -> str:
     """Behind a figure's icon. How many times a set has been evaluated is a fact about our own development: it is written on our
     rows only, and beside another system's figure only its intervals stand."""
     cell = cell or {}
     n, interval = cell.get("evaluations"), cell.get("interval")
-    interval_text = PLACEHOLDER if not interval else f"{interval[0]:.1f}–{interval[1]:.1f}%"
+    interval_text = PLACEHOLDER if not interval else f"{interval[0]:.{places}f}–{interval[1]:.{places}f}%"
     adjusted = cell.get("adjusted_interval")
     extra = ""
     if adjusted:                                  # shown only where the scorer's file has one; the plain one is then named as plain
         label = t["interval_adjusted"].format(of=cell.get("adjusted_of", "–")) if ours else t["interval_adjusted_other"]
-        extra = f'<br>{e(label)}: {adjusted[0]:.1f}–{adjusted[1]:.1f}%'
+        extra = f'<br>{e(label)}: {adjusted[0]:.{places}f}–{adjusted[1]:.{places}f}%'
     count = f'{e(t["evaluations"])}: {PLACEHOLDER if n is None else n}<br>' if ours else ""
     return (f'<small class="benchmark-fraction">{count}'
             f'{e(t["interval_plain"] if adjusted else t["interval"])}: {interval_text}{extra}</small>')
