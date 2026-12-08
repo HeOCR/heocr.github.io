@@ -116,7 +116,7 @@ snapshot. Future snapshots are proposed through the submission repository.
 ### OLB-PR · Open leaderboard and submission guide
 
 Build the Hebrew and English submission guides from the instructions in
-[SUBMITTING.md](https://github.com/HeOCR/open-leaderboard/blob/main/SUBMITTING.md).
+[SUBMITTING.md](https://github.com/HeOCR/open-leaderboard-public/blob/main/SUBMITTING.md).
 The guides describe local scoring and the results-only PR. Send the two HTML
 hashes and any stylesheet changes to eval for wording review before merging.
 
