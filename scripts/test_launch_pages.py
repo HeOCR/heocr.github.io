@@ -46,6 +46,16 @@ class LaunchPages(unittest.TestCase):
         self.assertIn("CC BY 4.0", line)
         self.assertTrue(line.endswith("· 3 lines"))
 
+    def test_ivrit_licence_credit_discloses_additional_conditions(self):
+        table = build_tool.load()["tables"]["handwriting_lines"]
+        for lang, label in (("he", "מבוסס על CC BY 4.0, עם תנאים נוספים"),
+                            ("en", "CC BY 4.0-based, with additional conditions")):
+            with self.subTest(lang=lang):
+                line = build_tool.set_line(table, lang)
+                self.assertIn(label, line)
+                self.assertIn(f'href="{table["source_url"]}"', line)
+                self.assertIn("https://www.ivrit.ai/en/the-license/", line)
+
     def test_the_chooser_data_is_the_signed_file(self):
         import hashlib
         digest = hashlib.sha256((ROOT / "benchmarks" / "chooser.json").read_bytes()).hexdigest()
