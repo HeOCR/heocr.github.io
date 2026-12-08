@@ -13,6 +13,7 @@ from fractions import Fraction
 from pathlib import Path
 
 import build_system_tables as tables
+import ext_summary
 import main_sets
 import reader_access
 import cta
@@ -754,6 +755,109 @@ EXTERNAL_TEXT = {
     },
 }
 
+EXTERNAL_SHORT_DESCRIPTIONS = {
+    "dictarashi": {"he": "שורות בכתב רש״י", "en": "Rashi script lines"},
+    "rivok": {"he": "ספרים ישנים וטקסט סינתטי", "en": "Old books and synthetic text"},
+    "hebocrbench": {"he": "מסמכים מודפסים בעברית מודרנית", "en": "Modern Hebrew printed documents"},
+    "glotocr": {"he": "טקסט עברי סינתטי", "en": "Synthetic Hebrew text"},
+    "omniparsebench": {"he": "תמונות וקובצי PDF", "en": "Page images and PDFs"},
+    "metatr": {"he": "מסמכים במגוון שפות", "en": "Multilingual documents"},
+    "churro-ds": {"he": "עמודים מאוספים היסטוריים", "en": "Pages from historical collections"},
+    "cc-ocr-mtvqa-rrc-mlt": {"he": "טקסט בתמונות ובמסמכים", "en": "Text in images and documents"},
+}
+# Different scoring rules for a part still count as one part.
+EXTERNAL_PART_COUNTS = {"rivok": 3, "omniparsebench": 2, "cc-ocr-mtvqa-rrc-mlt": 3}
+# Rivok's signed notes give the metric name shared by all of its part labels.
+EXTERNAL_METRIC_NAMES = {"rivok": {"he": "שגיאות תווים", "en": "Character errors"}}
+
+
+def external_metric(spec, rows, primary_index, selected):
+    """Rank the visible figures for one metric, with at most one HeOCR row."""
+    higher = spec.get("higher", False)
+    measured = []
+    for row in rows:
+        cell = row["cells"][primary_index] or {}
+        if not cell.get("not_shown") and cell.get("value") is not None:
+            measured.append({"name": row["name"], "figure": cell, "ours": row is selected,
+                             "overlap": row.get("overlap"), "note": row.get("note")})
+    measured.sort(key=lambda row: Fraction(str(row["figure"]["value"])), reverse=higher)
+    previous = None
+    for index, row in enumerate(measured, 1):
+        value = row["figure"]["value"]
+        if value != previous:
+            rank = index
+            previous = value
+        row["rank"] = rank
+    ours = next((row for row in measured if row["ours"]), None)
+    other = next((row for row in measured if not row["ours"]), None)
+    return {"label": spec["label"], "direction": "higher" if higher else "lower",
+            "systems": measured, "ours": ours, "other": other}
+
+
+def external_standing(metric):
+    """A non-leading result is close only when both published intervals intersect."""
+    if not metric or not metric["ours"]:
+        return "none"
+    ours, other = metric["ours"], metric["other"]
+    if not other:
+        return "measured"
+    if ours["rank"] == 1:
+        return "lead"
+    intervals = [row["figure"].get("interval") for row in (ours, other)]
+    if all(intervals) and max(bounds[0] for bounds in intervals) <= min(bounds[1] for bounds in intervals):
+        return "close"
+    return "behind"
+
+
+def external_summaries(cards, current_release):
+    """Summarize the signed card data using the same primary column as the table.
+
+    The rank and denominator cover rows shown with a figure in that column.
+    Count HeOCR once, preferring defaults at the newest released version.
+    Equal figures share a rank. Cell values and displayed counts are copied as-is.
+    """
+    current = tuple(map(int, current_release.split(".")))
+    summaries = []
+    for card in cards:
+        results = card.get("results") or {}
+        released = []
+        for row in results.get("rows", ()):
+            if not row.get("ours"):
+                continue
+            name = row["name"]["en"] if isinstance(row["name"], dict) else row["name"]
+            match = re.fullmatch(r"heocr (\d+\.\d+\.\d+)(?:, (.+))?", name)
+            if match:
+                version = tuple(map(int, match[1].split(".")))
+                if version <= current:
+                    released.append((version, match[2] in (None, "defaults"), match[1], row))
+        chosen = max(released, key=lambda row: row[:2], default=None)
+        selected = chosen[3] if chosen else None
+        rows = [row for row in results.get("rows", ()) if row is selected or not row.get("ours")]
+        metrics = [external_metric(spec, rows, index, selected) for index, spec in enumerate(results.get("columns", ()))]
+        primary = metrics[0] if metrics else None
+        ours = primary["ours"] if primary else None
+        other = primary["other"] if primary else None
+        card_id = card["id"]
+        summaries.append({
+            "id": card_id,
+            "name": card["name"],
+            "description": EXTERNAL_SHORT_DESCRIPTIONS.get(card_id, card.get("description")),
+            "detail_id": f"external-{card_id}",
+            "ours": {"name": selected["name"], "version": chosen[2], "figure": ours["figure"] if ours else None} if chosen else None,
+            "rank": ours["rank"] if ours else None,
+            "systems_measured": len(primary["systems"]) if primary else 0,
+            "best_other": {"name": other["name"], "figure": other["figure"]} if other else None,
+            "metric": primary,
+            "metrics": metrics,
+            "metric_name": EXTERNAL_METRIC_NAMES.get(card_id),
+            "status": external_standing(primary),
+            "notes": results.get("notes", ()),
+            "part_count": EXTERNAL_PART_COUNTS.get(card_id, 0),
+            "flags": {"overlap": bool(selected and selected.get("overlap")), "older_version": bool(chosen and chosen[0] < current),
+                      "not_measured": ours is None, "several_parts": card_id in EXTERNAL_PART_COUNTS},
+        })
+    return summaries
+
 
 def external_cell(lang, row, column):
     figure = row["figures"][column]
@@ -832,7 +936,7 @@ def external_table(lang, card):
     return (f'<div class="controls external-controls" hidden data-higher="{directions}">{controls}</div>{table}')
 
 
-def external_section(lang, cards):
+def external_section(lang, cards, current_release):
     t = EXTERNAL_TEXT[lang]
     rendered = []
     for card in cards:
@@ -856,6 +960,7 @@ def external_section(lang, cards):
                         f'{description}{content}<p class="note external-sources">{links}</p></article>\n')
     return ('<section id="external-benchmarks" class="wrap domain"><details class="external-benchmarks">'
             f'<summary><h2>{e(t["title"])}</h2></summary><p class="note">{e(t["intro"])}</p>'
+            f'{ext_summary.card(external_summaries(cards, current_release), lang)}'
             f'<div class="external-cards">{"".join(rendered)}</div></details></section>\n')
 
 
@@ -930,6 +1035,7 @@ def page(lang, data, config, scores, combined):
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>' + cta.bench_lead(lang)),
         shell.toc(lang, toc),
         modern_section(lang, data, config, scores, combined), wide_section(lang, data, config), reports_section(lang, data, config),
-        old_books_section(lang, data, config, scores, version), literature_section(lang, config, scores, version), external_section(lang, external),
+        old_books_section(lang, data, config, scores, version), literature_section(lang, config, scores, version),
+        external_section(lang, external, HEOCR.removeprefix("heocr-")),
         f'<div class="wrap">{openlb.xlink(lang, "x_bench_lead", "x_bench", "open-leaderboard.html") if shell.OPEN_LB_LIVE else ""}{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])

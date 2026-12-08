@@ -77,6 +77,84 @@ class FourTablesTest(unittest.TestCase):
             card = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
             self.assertIn('<details class="benchmark-notes benchmark-notes-table"><summary>', card.split("</table>", 1)[1])
 
+    def test_external_summary_keeps_card_order_and_uses_signed_primary_figures(self):
+        cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
+        summaries = f.external_summaries(cards, f.HEOCR.removeprefix("heocr-"))
+        self.assertEqual([row["id"] for row in summaries], [card["id"] for card in cards])
+        for card, summary in zip(cards, summaries):
+            self.assertTrue(all(summary["description"][lang] for lang in self.pages))
+            self.assertEqual(summary["detail_id"], f'external-{summary["id"]}')
+            results = card.get("results")
+            if results:
+                primary = results["columns"][0]
+                self.assertEqual(summary["metric"]["label"], primary["label"])
+                for key, our_row in (("ours", True), ("best_other", False)):
+                    if summary[key] and summary[key]["figure"] is not None:
+                        self.assertTrue(any(summary[key]["name"] == row["name"] and summary[key]["figure"] == row["cells"][0]
+                                            for row in results["rows"] if row.get("ours", False) == our_row))
+            else:
+                self.assertTrue(summary["flags"]["not_measured"])
+                self.assertIsNone(summary["rank"])
+                self.assertIsNone(summary["best_other"])
+                self.assertEqual(summary["systems_measured"], 0)
+
+    def test_external_summary_ranks_defaults_with_ties_and_missing_scores(self):
+        for higher, best in ((False, 0), (True, 100)):
+            card = {"id": "rivok", "name": "Fixture", "results": {
+                "columns": [{"label": {"he": "מדד", "en": "Metric"}, "higher": higher}, {"label": {"en": "Other"}}],
+                "rows": [
+                    {"name": "heocr 0.4.10, direct line input", "ours": True, "cells": [{"value": best}, None]},
+                    {"name": "heocr 0.4.10, defaults", "ours": True, "overlap": {"en": "Checked"}, "cells": [{"value": 50}, None]},
+                    {"name": "heocr 0.4.9, defaults", "ours": True, "cells": [{"value": best}, None]},
+                    {"name": "heocr 0.4.11, defaults", "ours": True, "cells": [None, {"value": best}]},
+                    {"name": "Tied", "cells": [{"value": 50}, None]},
+                    {"name": "Best", "cells": [{"value": best}, None]},
+                    {"name": "No primary", "cells": [None, {"value": best}]},
+                    {"name": "Not shown", "cells": [{"not_shown": True}, {"value": best}]},
+                ],
+            }}
+            summary, = f.external_summaries([card], "0.4.10")
+            self.assertEqual(summary["ours"]["name"], "heocr 0.4.10, defaults")
+            self.assertEqual((summary["rank"], summary["systems_measured"]), (2, 3))
+            self.assertEqual(summary["best_other"], {"name": "Best", "figure": {"value": best}})
+            self.assertEqual(summary["metric"]["direction"], "higher" if higher else "lower")
+            self.assertEqual(summary["flags"], {"overlap": True, "older_version": False, "not_measured": False, "several_parts": True})
+            later, = f.external_summaries([card], "0.4.12")
+            self.assertEqual(later["ours"]["version"], "0.4.11")
+            self.assertTrue(later["flags"]["older_version"])
+            self.assertTrue(later["flags"]["not_measured"])
+            self.assertIsNone(later["rank"])
+
+    def test_external_summary_close_requires_intersecting_published_intervals(self):
+        for higher, ours, other in ((False, 4, 2), (True, 2, 4)):
+            card = {"id": "rivok", "name": "Fixture", "results": {
+                "columns": [{"label": {"en": "Metric"}, "higher": higher}],
+                "rows": [
+                    {"name": "heocr 0.4.6, defaults", "ours": True, "cells": [{"value": ours, "interval": [2, 4]}]},
+                    {"name": "Leader", "cells": [{"value": other, "interval": [1, 2] if other == 2 else [4, 5]}]},
+                ],
+            }}
+            summary, = f.external_summaries([card], "0.4.6")
+            self.assertEqual(summary["status"], "close")  # touching endpoints
+            card["results"]["rows"][1]["cells"][0]["interval"] = [0, 1] if other == 2 else [5, 6]
+            summary, = f.external_summaries([card], "0.4.6")
+            self.assertEqual(summary["status"], "behind")
+            card["results"]["rows"][1]["cells"][0].pop("interval")
+            summary, = f.external_summaries([card], "0.4.6")
+            self.assertEqual(summary["status"], "behind")
+
+    def test_external_summary_only_renders_signed_results_and_closed_details(self):
+        for lang, unmeasured in (("he", "לא נמדד עדיין"), ("en", "Not measured")):
+            section = self.section("external-benchmarks", lang)
+            summary, details = section.split('<div class="external-cards">', 1)
+            self.assertEqual(re.findall(r'<li class="xs-item" id="xs-([^"]+)">', summary),
+                             re.findall(r'<article class="external-card" id="external-([^"]+)">', details))
+            self.assertEqual(summary.count('<details name="xs">'), 8)
+            self.assertNotIn('<details name="xs" open', summary)
+            self.assertIn(f'{unmeasured}</span>', summary)
+            self.assertIn('aria-label="primary figure">✦' if lang == "en" else 'aria-label="המדד הראשי">✦', summary)
+            self.assertNotIn("xs-example", summary)
+
     def test_exactly_one_heocr_row_in_every_table_and_no_older_or_model_rows(self):
         for lang, html in self.pages.items():
             our_tables = html.split('<section id="external-benchmarks"', 1)[0]
