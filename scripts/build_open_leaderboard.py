@@ -145,7 +145,7 @@ def table(l):
                 f'<button type="button" class="lb-chipbtn" data-filter="nopaid" aria-pressed="false">{t["f_nopaid"]}</button></fieldset>'
                 f'<label class="lb-sortsel">{t["sortby"]} <select id="lb-sortsel">' + "".join(f'<option value="{k}">{v}</option>' for k, v in opts) + '</select></label>'
                 f'<span class="lb-count" data-tpl="{t["count"]}">{t["count"].format(n=len(SYS), t=len(SYS))}</span><span class="lb-live benchmark-sr-only" aria-live="polite"></span></div>')
-    legend = (f'<p class="lb-legend"><span><span class="benchmark-best">2.9%</span>{t["legend_best"]}</span><span class="lb-ok">{CHECK}{t["verified_word"]}</span><span>{t["legend_ok"]}</span>'
+    legend = (f'<p class="lb-legend"><span><span class="benchmark-best" aria-hidden="true">X.X%</span>{t["legend_best"]}</span><span class="lb-ok">{CHECK}{t["verified_word"]}</span><span>{t["legend_ok"]}</span>'
               f'<span><span class="lb-none">—</span>{t["legend_none"]}</span>' + (f'<span>{t["legend_avg"]}</span>' if multi else '') + '</p>')
     line_sets = [s for s in RANKED if s.get("measure") == "line"]
     metric = (t["metric"] if multi else t["metric_single"]) + "".join(" " + t["metric_line"].format(s=esc(s[l])) for s in line_sets)
