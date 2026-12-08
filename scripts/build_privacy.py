@@ -19,26 +19,26 @@ import shell  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/HeOCR/heocr-desktop"
 ISSUES = f"{REPO}/issues"
-EFFECTIVE = "2026-12-03"
+EFFECTIVE = "2026-12-08"
 e = html.escape
 
 T = {
     "en": {
         "title": "Privacy policy",
         "desc": "The HeOCR apps collect no data: documents are read on your device and never sent anywhere.",
-        "lede": "For the HeOCR apps: HeOCR for macOS and Windows, and HeOCR for Android (in development).",
-        "short": "<strong>The HeOCR apps collect no personal data, and send nothing anywhere.</strong> There is no account, no analytics, no telemetry, no advertising, no crash reporting and no update check. HeOCR Proofreader is a separate app: <a href=\"#proofreader\">what it sends</a>.",
+        "lede": "For HeOCR on macOS, Windows, Android, iPhone and iPad.",
+        "short": "<strong>HeOCR collects no data. Reading happens on your device.</strong> There is no account, no analytics, no telemetry, no advertising, no crash reporting and no update check. HeOCR Proofreader is a separate app: <a href=\"#proofreader\">what it sends</a>.",
         "sections": [
             ("Your documents", [
                 "Documents, photos and images you open in HeOCR are read on your own device, and never leave it.",
-                "The desktop app refuses every network connection itself. The Android app, which is in development, is planned without an internet permission, so that Android would block every connection it might try.",
-                "On Android (in development), a file you open or share to HeOCR is copied into the app's private storage to be read, and replaced by the next one. Removing the app removes it.",
+                "HeOCR performs reading offline on all platforms. Android also enforces this by withholding internet permission.",
+                "On Android, iPhone and iPad, files are read inside the app's private storage. Recent results and photos stay on the device and can be deleted separately or together in Settings. HeOCR excludes its saved readings from cloud backup. Removing the app removes the data in its private storage.",
             ]),
-            ("The camera (Android)", [
-                "HeOCR asks for the camera only when you tap “Take a photo”. The photo is read on your phone, kept only in the app's private storage, and replaced by the next one.",
+            ("The camera", [
+                "HeOCR asks for camera access when you choose to photograph a page. Camera images are read on the device. You can delete saved photos in Settings.",
             ]),
-            ("Copying and saving", [
-                "“Copy” puts the text on your device's clipboard, where other apps can read it, as with any copy. Files you save go where you choose.",
+            ("Copying, sharing and saving", [
+                "“Copy” puts the text on your device's clipboard, where other apps can read it, as with any copy. When you share or export a result, it goes to the destination you choose. The destination's privacy policy applies to its handling of the result.",
             ]),
             ("HeOCR Proofreader: what it sends", [
                 "HeOCR Proofreader sends a page only if you agreed to donate and marked the book as public domain. It sends the page's picture; the text as you corrected it, with line types, paragraph numbers and footnote marks; the kind of print; the book's title as you typed it (empty if you typed none); the versions of the app and of the consent text; and a random page ID. No name and no email address are sent. The picture and the text still hold whatever is printed on the page or typed by you. Separately from donating: if you add your own key for Google (Gemini) or Anthropic (Claude) and turn that reader on, the Proofreader sends it pages of the book you have open (the page you are on and a few pages ahead, or the whole book if you ask): each page's picture, a request to transcribe it and any instructions you wrote for that book. They go under your own agreement with that service, and its terms and retention rules apply. Without a key, nothing leaves your computer except the pages you agreed to donate.",
@@ -46,7 +46,7 @@ T = {
                 "Choosing “No” in the app clears the pages waiting to be sent and stops further sending. To ask for a donated page to be removed, email <a href=\"mailto:heocrproject@gmail.com\">heocrproject@gmail.com</a> with the book's title and roughly when you sent it. We will delete it from our storage and leave it out of later releases; copies others have already taken from a CC0 release cannot be recalled.",
             ]),
             ("App stores and downloads", [
-                "Google Play, F-Droid and GitHub, where you download HeOCR, may collect their own data when you do. Their privacy policies apply to that, not this one.",
+                "Apple's App Store and TestFlight, Google Play, F-Droid and GitHub may collect their own data when you download an app. Their privacy policies apply to those services.",
             ]),
             ("This website", [
                 "heocr.github.io is hosted on GitHub Pages, which may log visits under GitHub's privacy statement, and loads its fonts from Google Fonts. The site sets no cookies; your night-mode choice is kept in your browser's local storage only.",
@@ -59,19 +59,19 @@ T = {
     "he": {
         "title": "מדיניות פרטיות",
         "desc": "אפליקציות HeOCR אינן אוספות מידע: המסמכים נקראים במכשיר שלכם ולא נשלחים לשום מקום.",
-        "lede": "לאפליקציות HeOCR: ‏HeOCR ל־macOS ול־Windows, ו־HeOCR ל־Android (בפיתוח).",
-        "short": "<strong>אפליקציות HeOCR אינן אוספות מידע אישי, ואינן שולחות דבר לשום מקום.</strong> אין חשבון, אין אנליטיקה, אין טלמטריה, אין פרסומות, אין דיווח קריסות ואין בדיקת עדכונים. ‏HeOCR Proofreader היא אפליקציה נפרדת: <a href=\"#proofreader\">מה היא שולחת</a>.",
+        "lede": "לאפליקציות HeOCR ל־macOS, ל־Windows, לאנדרואיד, לאייפון ולאייפד.",
+        "short": "<strong>HeOCR לא אוספת מידע. הקריאה נעשית במכשיר שלכם.</strong> אין חשבון, אין אנליטיקה, אין טלמטריה, אין פרסומות, אין דיווח קריסות ואין בדיקת עדכונים. ‏HeOCR Proofreader היא אפליקציה נפרדת: <a href=\"#proofreader\">מה היא שולחת</a>.",
         "sections": [
             ("המסמכים שלכם", [
                 "מסמכים, צילומים ותמונות שאתם פותחים ב־HeOCR נקראים במכשיר שלכם, ולא יוצאים ממנו.",
-                "אפליקציית המחשב חוסמת בעצמה כל חיבור לרשת. לאפליקציית Android, שנמצאת בפיתוח, מתוכננת בלי הרשאת אינטרנט, כך ש־Android תחסום כל חיבור שהיא עלולה לנסות.",
-                "ב־Android (בפיתוח), קובץ שאתם פותחים או משתפים ל־HeOCR מועתק לאחסון הפרטי של האפליקציה כדי להיקרא, ומוחלף בקובץ הבא. הסרת האפליקציה מוחקת אותו.",
+                "HeOCR קוראת בלי חיבור לאינטרנט בכל הפלטפורמות. באנדרואיד, מערכת ההפעלה גם אוכפת זאת באמצעות חסימת הגישה לאינטרנט לאפליקציה.",
+                "באנדרואיד, באייפון ובאייפד הקבצים נקראים באחסון הפרטי של האפליקציה. תוצאות אחרונות ותמונות נשמרות במכשיר, ואפשר למחוק אותן בהגדרות, בנפרד או ביחד. HeOCR מונעת גיבוי בענן של התוצאות ששמרתם. הסרת האפליקציה מוחקת את הנתונים מהאחסון הפרטי שלה.",
             ]),
-            ("המצלמה (Android)", [
-                "HeOCR מבקשת גישה למצלמה רק כשאתם לוחצים על „צילום”. הצילום נקרא בטלפון, נשמר רק באחסון הפרטי של האפליקציה, ומוחלף בצילום הבא.",
+            ("המצלמה", [
+                "HeOCR מבקשת גישה למצלמה כשאתם בוחרים לצלם דף. התמונות נקראות במכשיר. אפשר למחוק תמונות ששמרתם בהגדרות.",
             ]),
-            ("העתקה ושמירה", [
-                "„העתקה” שמה את הטקסט בלוח ההעתקה של המכשיר, שם אפליקציות אחרות יכולות לקרוא אותו, כמו בכל העתקה. קבצים שאתם שומרים נשמרים היכן שבחרתם.",
+            ("העתקה, שיתוף ושמירה", [
+                "„העתקה” שמה את הטקסט בלוח ההעתקה של המכשיר, שם אפליקציות אחרות יכולות לקרוא אותו, כמו בכל העתקה. כשאתם משתפים או מייצאים תוצאה, היא מועברת ליעד שבחרתם. על השימוש בתוצאה חלה מדיניות הפרטיות של היעד.",
             ]),
             ("HeOCR Proofreader: מה היא שולחת", [
                 "‏HeOCR Proofreader שולחת עמוד רק אם הסכמתם לתרום וסימנתם שהספר בנחלת הכלל. נשלחים תמונת העמוד; הטקסט כפי שתיקנתם אותו, עם סוגי השורות, מספרי הפסקאות וסימני ההערות; סוג הדפוס; שם הספר כפי שהקלדתם אותו (ריק אם לא הקלדתם); גרסאות האפליקציה ונוסח ההסכמה; ומזהה עמוד אקראי. לא נשלחים שם ולא כתובת דואר אלקטרוני. בתמונה ובטקסט עדיין נמצא כל מה שמודפס בעמוד או שהקלדתם. בנפרד מהתרומה: אם הוספתם מפתח משלכם ל־Google (‏Gemini) או ל־Anthropic (‏Claude) והפעלתם את הקורא הזה, ‏Proofreader שולחת אליו עמודים מהספר הפתוח (העמוד שאתם בו ועוד כמה עמודים קדימה, או את כל הספר אם ביקשתם): את תמונת העמוד, בקשה לתעתק אותו והנחיות שכתבתם לספר הזה, אם כתבתם. הם נשלחים לפי ההסכם שלכם עם אותו שירות, ותנאיו וכללי שמירת המידע שלו חלים עליהם. בלי מפתח, שום דבר לא יוצא מהמחשב שלכם מלבד העמודים שהסכמתם לתרום.",
@@ -79,7 +79,7 @@ T = {
                 "בחירה ב„לא” באפליקציה מוחקת את העמודים שממתינים לשליחה ומפסיקה את השליחה. כדי לבקש הסרה של עמוד שתרמתם, כתבו אל <a href=\"mailto:heocrproject@gmail.com\">heocrproject@gmail.com</a> וציינו את שם הספר ובערך מתי שלחתם. נמחק אותו מהאחסון שלנו ולא נכלול אותו בפרסומים הבאים; אי אפשר להשיב עותקים שאחרים כבר לקחו מפרסום ברישיון CC0.",
             ]),
             ("חנויות אפליקציות והורדות", [
-                "‏Google Play, ‏F-Droid ו־GitHub, שמהם מורידים את HeOCR, עשויים לאסוף מידע משלהם בזמן ההורדה. על כך חלה מדיניות הפרטיות שלהם, לא זו.",
+                "‏App Store ו־TestFlight של Apple, ‏Google Play, ‏F-Droid ו־GitHub עשויים לאסוף מידע משלהם בזמן הורדת אפליקציה. על השירותים האלה חלה מדיניות הפרטיות שלהם.",
             ]),
             ("האתר הזה", [
                 "האתר heocr.github.io מתארח ב־GitHub Pages, שעשוי לרשום ביקורים לפי הצהרת הפרטיות של GitHub, וטוען את הגופנים שלו מ־Google Fonts. האתר אינו שומר עוגיות; הבחירה במצב לילה נשמרת רק באחסון המקומי של הדפדפן.",
