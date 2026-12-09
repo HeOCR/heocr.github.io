@@ -127,8 +127,13 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(row.count('<span class="star"'), stars)
             summary = html.split('id="xs-rivok">', 1)[1].split("</li>", 1)[0]
             collapsed, expanded = summary.split("</summary>", 1)
-            self.assertIn('class="xs-place with-overlap"', collapsed)
-            self.assertIn(f.e(ours["cell_overlaps"][0]["summary"][lang]), collapsed)
+            # Shay 12-10: in the summary row a note is only a marker; its words, unchanged, are in the marker's body
+            note = collapsed.split('<span class="xs-note star"', 1)[1]
+            self.assertIn('<span class="xs-note-body" role="note">', note)
+            self.assertIn(f.e(ours["cell_overlaps"][0]["summary"][lang]), note)
+            self.assertNotIn("with-overlap", collapsed)
+            outside = re.sub(r'<span class="xs-note-body" role="note">.*?</span></span></span>', "", collapsed)
+            self.assertNotIn(f.e(ours["cell_overlaps"][0]["summary"][lang]), outside)
             for note in ours["cell_overlaps"]:
                 self.assertIn(f'<small class="xs-overlap-note">* {f.e(note["summary"][lang])}</small>', expanded)
 

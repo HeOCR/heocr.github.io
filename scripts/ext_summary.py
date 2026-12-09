@@ -25,7 +25,7 @@ TEXT = {
         "all_metrics": "כל המדדים", "primary_systems": "המערכות במדד הראשי",
         "metric": "מדד", "system": "מערכת", "result": "תוצאה", "notes": "הערות",
         "no_interval": "לפחות לאחת משתי התוצאות במדד הראשי אין מרווח סמך פומבי.",
-        "to_full": "לכרטיס המלא של {name}",
+        "to_full": "לכרטיס המלא של {name}", "note": "הערה",
         "strip": "בפס: HeOCR {ours}, {label} {other}. הקצה {side} הוא הטוב יותר.",
     },
     "en": {
@@ -45,7 +45,7 @@ TEXT = {
         "all_metrics": "All metrics", "primary_systems": "Systems on the primary metric",
         "metric": "Metric", "system": "System", "result": "Result", "notes": "Notes",
         "no_interval": "Published confidence intervals are unavailable for one or both primary results.",
-        "to_full": "The full {name} card",
+        "to_full": "The full {name} card", "note": "Note",
         "strip": "On the strip: HeOCR {ours}, {label} {other}. The {side} end is better.",
     },
 }
@@ -84,6 +84,16 @@ def overlap_text(system, lang):
 
 def overlap_star(t):
     return f'<span class="xs-star" title="{t["overlap"]}" aria-label="{t["overlap"]}">*</span>'
+
+
+def note_marker(label, body, star=False):
+    """Shay 12-10: a note in the summary row is only a small marker (the site's grey ⓘ, or * for training-data overlap);
+    its words, unchanged, open on click, tap or keyboard focus without opening the row."""
+    if not body:
+        return ""
+    mark = "*" if star else ""
+    return (f'<span class="xs-note{" star" if star else ""}" tabindex="0" role="button" aria-expanded="false" aria-label="{escape(label)}">'
+            f'{mark}<span class="xs-note-body" role="note">{body}</span></span>')
 
 
 def strip(row, t, other_label):
@@ -193,8 +203,9 @@ def row_html(row, t, lang):
         label = t["parts"].format(n=row["part_count"]) if row["part_count"] else t["metrics"].format(n=len(row["metrics"]))
         tip = f' title="{escape(t["primary_part"].format(label=primary_label))}"' if primary_label else ""
         tag = f'<span class="xs-tag parts"{tip}>{label}</span>'
-    bench = (f'<span class="xs-bench"><span class="xs-name">{ltr(row["name"])}</span>'
-             f'<span class="xs-desc">{description}{tag}</span></span>')
+    bench_note = "".join(f'<span class="xs-note-line">{part}</span>' for part in (description, tag) if part)
+    bench = (f'<span class="xs-bench"><span class="xs-name">{ltr(row["name"])}'
+             f'{note_marker(t["note"], bench_note)}</span></span>')
     ours = f'<span class="xs-ours"><span class="xs-figure">{DASH}</span></span>'
     place = f'<span class="xs-place">{DASH}</span>'
     other = ""
@@ -205,19 +216,23 @@ def row_html(row, t, lang):
                         if row["flags"]["older_version"] else t["version"].format(v=version))
         if disclosure and not row["flags"]["older_version"]:
             version_html = ltr(localized(row["ours"]["name"], lang))
-        star = overlap_star(t) if row["flags"]["overlap"] else ""
+        lines = [f'<b>{escape(figure_label)}</b> · {t[metric["direction"]]}', version_html]
+        if disclosure:
+            lines.append(disclosure)
+        elif row["flags"]["overlap"]:
+            lines.append(f'* {t["overlap"]}')
+        figure_note = "".join(f'<span class="xs-note-line">{line}</span>' for line in lines)
         ours = (f'<span class="xs-ours"><span class="xs-figure"><span class="xs-primary" aria-label="{t["primary"]}">✦</span>'
-                f'{ltr(figure_text(row["ours"]["figure"]))}{star}</span>'
-                f'<span class="xs-metric"><b>{escape(figure_label)}</b> · {t[metric["direction"]]}</span>'
-                f'<span class="xs-ver">{version_html}</span></span>')
+                f'{ltr(figure_text(row["ours"]["figure"]))}'
+                f'{note_marker(t["overlap"] if row["flags"]["overlap"] else t["note"], figure_note, star=row["flags"]["overlap"])}'
+                f'</span></span>')
         if metric["other"]:
-            place = f'<span class="xs-place">{place_text(metric, t)} <small>{t["systems"]}</small></span>'
+            place = f'<span class="xs-place">{place_text(metric, t)}</span>'
             best = row["best_other"]
             other = (f'<span class="xs-other"><span class="xs-label">{other_label}</span>'
                      f'<span class="xs-sys">{ltr(localized(best["name"], lang))} <b>{ltr(figure_text(best["figure"]))}</b></span></span>')
-        if disclosure:
-            rank = place_text(metric, t)
-            place = f'<span class="xs-place with-overlap"><span>{rank}</span>{disclosure}</span>'
+        elif disclosure:
+            place = f'<span class="xs-place">{place_text(metric, t)}</span>'
     mark = f'<span class="xs-status {status}"><i aria-hidden="true"></i>{state_label}</span>'
     summary = (f'<summary><span class="xs-row">{mark}{bench}{ours}{place}'
                f'<span class="xs-gapcol">{strip(row, t, other_label)}{other}</span>'

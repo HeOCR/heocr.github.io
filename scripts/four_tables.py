@@ -1171,6 +1171,24 @@ def script():
             "  });\n"
             "});\n"
             "window.addEventListener('hashchange',read);read();})();"
+            # Shay 12-10: a note marker in the at-a-glance rows opens on click, tap or keyboard focus, never the row.
+            # The press decides (a tap can end beside the small marker), and the note is kept inside the window.
+            "(function(){var notes=document.querySelectorAll('.xs-note');if(!notes.length)return;var pressed=null,was=false;"
+            "function place(n){var b=n.querySelector('.xs-note-body'),row=n.closest('.xs-row');if(!row)return;"
+            "var R=row.getBoundingClientRect(),M=n.getBoundingClientRect(),W=b.offsetWidth,rtl=getComputedStyle(row).direction==='rtl';"
+            "var want=rtl?R.right-M.right:M.left-R.left;want=Math.max(8,Math.min(want,R.width-W-8));"
+            "b.style.insetInlineStart=want+'px';b.style.top=(M.bottom-R.top+2)+'px';}"
+            "function set(n,v){n.classList.toggle('open',v);n.setAttribute('aria-expanded',v?'true':'false');if(v)place(n);}"
+            "document.addEventListener('pointerdown',function(){pressed=null;},true);"
+            "notes.forEach(function(n){"
+            "n.addEventListener('pointerdown',function(){pressed=n;was=n.classList.contains('open');});"
+            "n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();set(n,!n.classList.contains('open'));}"
+            "else if(e.key==='Escape'){set(n,false);}});"
+            "n.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')e.preventDefault();});"
+            "n.addEventListener('focus',function(){set(n,true);});n.addEventListener('blur',function(){set(n,false);});});"
+            "document.addEventListener('click',function(e){var n=pressed||(e.target.closest&&e.target.closest('.xs-note'));"
+            "if(!n)return;var inBody=e.target.closest&&e.target.closest('.xs-note-body');var before=pressed?was:n.classList.contains('open');"
+            "pressed=null;e.preventDefault();e.stopPropagation();if(!inBody)set(n,!before);},true);})();"
             """(function(){
 function rearrange(body, rows, attribute, higher) {
   var ordered = rows.slice();
