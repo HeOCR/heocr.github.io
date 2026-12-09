@@ -57,13 +57,13 @@ PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.6"
+DESKTOP_VERSION = "0.4.8.3"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "6c3e185c06b88a11a99481023c9a94f6d3ea27a35a85ef789516aec405a1f17c"),
+     "b160305b2773ebd507e55131fe6bff6d3e13f1ecc52d0f84c4c6c76598cd98f5"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "f34a9cb94760c0e0d8ed0a2760fcd38c5213fe63a64284cb3b30bd78856096fe"),
+     "9cd82b45fde885964af6776e202ed92b330fee003c2b1d5d4038df2542dd281f"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
 ANDROID_VERSION = "0.4.8.3"
