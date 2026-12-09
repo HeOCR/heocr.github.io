@@ -1,4 +1,4 @@
-"""The main benchmarks page as four sections (approved by Shay, 2026-12-03): modern documents, real reports, old books, literature.
+"""The main benchmarks page (approved by Shay, 2026-12-03; UC-W real reports taken off 2026-12-09): modern documents, old books, literature.
 
 Section 1 puts PH1, PS-v1 and P-mod-open in one table under two controls: which documents, and what is measured. Its combined
 figure (every printed page counted once) comes from scorer's file in benchmarks/modern-documents.json and is never computed here;
@@ -53,7 +53,7 @@ TEXT = {
     "en": {
         "title": "Benchmarks",
         "lede": "Four kinds of documents, and separately a wide set of real documents as simulated scans. For the four kinds, each family shows its best system, and a button opens everything tested.",
-        "modern": "Modern documents", "reports": "Real reports", "old": "Old books", "literature": "Literature",
+        "modern": "Modern documents", "old": "Old books", "literature": "Literature",
         "docs": "Documents", "measure": "What is measured",
         "choice_all": "All", "choice_office": "Office documents (PH1)", "choice_official": "Official publications (P-mod-open)", "choice_hard": "Photos in hard conditions (PS-v1)",
         "measure_P": "Full reading, order included", "measure_O": "Letters only, no order",
@@ -67,13 +67,11 @@ TEXT = {
         "release_check": "Release check",
         "earlier_set": "Earlier comparison",
         "earlier_count": "Earlier releases were compared on {pages} pages; those figures are not comparable with these.",
-        "ucw_kept": "{pages} retained pages from {reports} reports. Recall counts the {values:,} values found in the retained pages’ PDF text layer. Earlier releases were compared on {earlier} pages with a different denominator; those figures are not comparable with these.",
         "lit_kept": "{pages} retained unpointed pages from {books} printed books, and {pointed} pointed pages.",
         "lit_earlier": "Earlier releases were compared on {pages} unpointed pages; those figures are not comparable with these.",
         "same_readings": "heocr 0.4.8 and 0.4.7 produced identical text on the release-check inputs.",
         "resized_readings": "Figures for the smaller set use only the retained pages. Earlier releases were re-scored from stored readings on those pages.",
         "release_wide": "{pages} retained scan pages from {documents} documents.",
-        "release_ucw": "{pages} retained pages from {reports} reports. Recall counts the {values:,} values found in the retained pages’ PDF text layer. The denominator changed, so this figure cannot be compared with earlier UC-W figures.",
         "release_literature": "{pages} retained unpointed pages and {pointed_pages} pointed pages. The unpointed score uses the smaller set.",
         "literature_uncertainty": "Pointed figures are point estimates without a paired interval.",
         "official_source": "The official publications include public Knesset text. It may have been used in training external readers.",
@@ -81,7 +79,6 @@ TEXT = {
         "show": "Show everything tested", "hide": "Show the best of each family",
         "o_note": "In \u201cLetters only, no order\u201d the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
         "office_prefix": "Office documents: ", "lower": "Character errors, lower is better.",
-        "reports_line": "10 real reports; share of fields read correctly, higher is better. These documents were published by the government. Paid services read them for this measurement; we don't redistribute the documents.",
         "old_line": "{pages} pages of old print; character errors, lower is better. Unpointed text only: the set's pages and regions are unpointed body text.",
         "literature_line": "{pages} pages, unpointed and pointed; character errors, lower is better.",
         "chars": "Character errors", "col_filtered": "Character errors", "col_all_lines": "All lines",
@@ -101,7 +98,7 @@ TEXT = {
     "he": {
         "title": "מדדי ביצועים",
         "lede": "ארבעה סוגי מסמכים, ובנפרד קבוצה רחבה של מסמכים אמיתיים בסריקה מדומה. בארבעת הסוגים מוצגת מכל משפחה המערכת הטובה ביותר, וכפתור פותח את כל מה שנבדק.",
-        "modern": "מסמכים מודרניים", "reports": "דוחות אמיתיים", "old": "ספרים ישנים", "literature": "ספרות",
+        "modern": "מסמכים מודרניים", "old": "ספרים ישנים", "literature": "ספרות",
         "docs": "מסמכים", "measure": "מה נמדד",
         "choice_all": "הכול", "choice_office": "מסמכי משרד (PH1)", "choice_official": "פרסומים רשמיים (P-mod-open)", "choice_hard": "צילום בתנאים קשים (PS-v1)",
         "measure_P": "קריאה מלאה, כולל סדר", "measure_O": "אותיות בלבד, בלי סדר",
@@ -115,13 +112,11 @@ TEXT = {
         "release_check": "בדיקת השחרור",
         "earlier_set": "ההשוואה הקודמת",
         "earlier_count": "גרסאות קודמות הושוו על {pages} עמודים; אי אפשר להשוות את הנתונים האלה לנתונים שכאן.",
-        "ucw_kept": "{pages} עמודים שנשארו בסט, מתוך {reports} דוחות. המדד סופר רק את {values:,} הערכים שנמצאו בשכבת הטקסט של קובצי ה־PDF בעמודים האלה. גרסאות קודמות הושוו על {earlier} עמודים במכנה אחר; אי אפשר להשוות את הנתונים האלה לנתונים שכאן.",
         "lit_kept": "{pages} עמודים ללא ניקוד שנשארו בסט מתוך {books} ספרים מודפסים, ו־{pointed} עמודים מנוקדים.",
         "lit_earlier": "גרסאות קודמות הושוו על {pages} עמודים ללא ניקוד; אי אפשר להשוות את הנתונים האלה לנתונים שכאן.",
         "same_readings": "גרסאות 0.4.8 ו־0.4.7 של heocr הפיקו טקסט זהה על הקלטים של בדיקת השחרור.",
         "resized_readings": "המדדים בסט המוקטן חושבו רק על העמודים שנשארו בו. הגרסאות הקודמות נמדדו מחדש מקריאות שמורות של העמודים האלה.",
         "release_wide": "{pages} עמודים שנשארו בסט הסריקה מתוך {documents} מסמכים.",
-        "release_ucw": "{pages} עמודים שנשארו בסט, מתוך {reports} דוחות. המדד סופר רק את {values:,} הערכים שנמצאו בשכבת הטקסט של קובצי ה־PDF בעמודים האלה. המכנה השתנה, ולכן אי אפשר להשוות את הנתון לנתוני UC-W הקודמים.",
         "release_literature": "{pages} עמודים ללא ניקוד שנשארו בסט ו־{pointed_pages} עמודים מנוקדים. הציון ללא ניקוד חושב על הסט המוקטן.",
         "literature_uncertainty": "הנתונים בעמודים המנוקדים הם אומדנים ללא רווח סמך להפרש בין הקוראים.",
         "official_source": "הפרסומים הרשמיים כוללים טקסט פומבי של הכנסת, שעשוי היה לשמש לאימון מנועים חיצוניים.",
@@ -129,7 +124,6 @@ TEXT = {
         "show": "הצגת כל מה שנבדק", "hide": "הצגת הטוב ביותר מכל משפחה",
         "o_note": "ב\u201eאותיות בלבד, בלי סדר\u201d שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
         "office_prefix": "מסמכי משרד: ", "lower": "שגיאות תווים, נמוך עדיף.",
-        "reports_line": "10 דוחות אמיתיים; שיעור השדות שנקראו נכון, גבוה עדיף. המסמכים פורסמו על ידי הממשלה. שירותים בתשלום קראו אותם לצורך המדידה; אנחנו לא מפיצים את המסמכים.",
         "old_line": "{pages} עמודים בדפוס ישן; שגיאות תווים, נמוך עדיף. טקסט ללא ניקוד בלבד: העמודים והאזורים שנבדקו הם גוף טקסט ללא ניקוד.",
         "literature_line": "{pages} עמודים, ללא ניקוד ומנוקד; שגיאות תווים, נמוך עדיף.",
         "chars": "שגיאות תווים", "col_filtered": "שגיאות תווים", "col_all_lines": "כל השורות",
@@ -156,7 +150,7 @@ NAMES = {
     "gemini-3-8-flash": "Gemini 3.8 Flash", "gpt-6.1-terra": "OpenAI gpt-6.1-terra", "mistral-ocr-4": "Mistral OCR 4.1", "dictarashi": "DictaRashi", "gemma-4-31b-it": "Gemma 4 31B", "kraken-7-2": "Kraken", "qwen3-vl-2b": "Qwen3-VL-2B",
 }
 # where an old link to one set should land: its section, and for section 1 the choice that shows the set
-LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open": ("modern", "official"), "ucw": ("reports", None),
+LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open": ("modern", "official"),
           "p-hist-open": ("old-books", None), "pby-h-open": ("literature", None), "pby-h-pointed": ("literature", None),
           # the table containers of the page before the four sections
           "ph1-systems": ("modern", "office"), "psv1-systems": ("modern", "hard"), "p-mod-open-table": ("modern", "official"),
@@ -563,75 +557,6 @@ def wide_section(lang, data, config, wide=None, release=None):
                                   caveats=[wide["view_notes"][0][lang]])
     return (f'<section id="wide" class="wrap domain"><h2>{e(w["title"])} <small class="set-code"><bdi dir="ltr">wide-modern v1</bdi></small></h2>'
             f'<p class="note">{e(w["lower"])}</p>{historical}</section>\n')
-
-
-def kept_reports_section(lang, data, config, release, bench, columns):
-    """UC-W on the retained pages (one table, lead 12-09): every reader with a lane, and heocr 0.4.8, 0.4.7 and 0.4.6."""
-    t, s = TEXT[lang], tables.STR[lang]
-    kept, column = release["kept"]["reports"], columns[0]
-    rows = []
-    for lane, (sys_id, _) in SYSTEMS.items():
-        cell = kept["rows"].get(lane)
-        if sys_id == "heocr" or cell is None:
-            continue
-        system = next(k for k, v in SYSTEMS.items() if v[0] == sys_id)
-        entry, row = system_label(lang, data, config, system)
-        row["figures"] = {column: {**_from_cell(cell), "detail": cell, "places": 2}}
-        row["rank"] = row["figures"][column]["value"]
-        row["notes"], row["visible"] = tables.view_notes(lang, data, "ucw", entry), []
-        rows.append(row)
-    for version, cell in kept["ours"].items():
-        if version != release["version"]:          # one heocr row per table: this release (Shay 12-09)
-            continue
-        entry, row = system_label(lang, data, config, HEOCR)
-        row["id"], row["name"] = f"heocr-{version}", short(f"heocr {version}")
-        row["about"] = row["about"].replace(f'heocr {release["version"]}', f"heocr {version}")
-        row["figures"] = {column: {**_from_cell(cell), "detail": cell, "places": 2}}
-        row["rank"] = row["figures"][column]["value"]
-        row["notes"] = [f'<span class="row-note">{e(note[lang])}</span>' for note in cell.get("notes", [])]
-        if version == release["version"]:          # the caveats, on this release's row only
-            row["notes"] = tables.view_notes(lang, data, "ucw", entry) + row["notes"]
-        row["visible"] = []
-        rows.append(row)
-    mark_best(rows, columns, config["families"], higher=True)
-    table = render(lang, "ucw-systems", bench["title"][lang], columns, [e(c["label"][lang]) for c in bench["columns"]], rows,
-                   lambda row, c: cell_html(lang, row, c), config["families"], higher=True)
-    scope = t["ucw_kept"].format(pages=kept["pages"], reports=kept["reports"], values=kept["values"], earlier=kept["earlier_pages"])
-    return (f'<section id="reports" class="wrap domain">{anchors("reports")}{heading(lang, "reports", "UC-W")}'
-            f'<p class="note">{e(scope)}</p><p class="note">{e(t["reports_line"])}</p>{table}'
-            f'{notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"])])}</section>\n')
-
-
-def reports_section(lang, data, config, release=None):
-    bench = {b["id"]: b for b in data["benchmarks"]}["ucw"]
-    columns = [c["id"] for c in bench["columns"]]
-    if (release or {}).get("kept", {}).get("reports"):
-        return kept_reports_section(lang, data, config, release, bench, columns)
-    keys = {SYSTEMS[k][0]: k for k in SYSTEMS}
-    rows = []
-    for sys_id, system in keys.items():
-        found = {c: data["cells"].get(tables.cell_key("ucw", sys_id, c)) for c in columns}
-        if sys_id != "heocr" and not any(f and f.get("value") is not None for f in found.values()):
-            continue                                                       # not run on this set: no row
-        entry, row = system_label(lang, data, config, system)
-        if row["ours"] and release:
-            previous, current = release["previous_version"], release["version"]
-            row["name"] = short(f"heocr {previous}")
-            row["about"] = row["about"].replace(f"heocr {current}", f"heocr {previous}")
-        row["figures"] = {c: _from_cell(found[c]) or {"status": "pending"} for c in columns}
-        row["rank"] = row["figures"][columns[0]].get("value")
-        row["notes"], row["visible"] = tables.view_notes(lang, data, "ucw", entry), []
-        rows.append(row)
-    mark_best(rows, columns, config["families"], higher=True)
-    table = render(lang, "ucw-systems", bench["title"][lang], columns, [e(c["label"][lang]) for c in bench["columns"]], rows,
-                   lambda row, c: cell_html(lang, row, c), config["families"], higher=True)
-    historical = f'<p class="note">{e(TEXT[lang]["reports_line"])}</p>{table}{notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"])])}'
-    if release:
-        ours = next(s for s in data["systems"] if s["id"] == "heocr")
-        order = next((note[lang] for note in ours.get("view_notes", []) if note["set"] == "ucw"), "")
-        historical = release_rows(lang, "reports", release, {"recall": bench["columns"][0]["label"][lang]},
-                                  "release_ucw", historical, caveats=[order])
-    return f'<section id="reports" class="wrap domain">{anchors("reports")}{heading(lang, "reports", "UC-W")}{historical}</section>\n'
 
 
 def pending_row(lang, name_key, columns, version):
@@ -1266,7 +1191,7 @@ def page(lang, data, config, scores, combined):
     t, s = TEXT[lang], tables.STR[lang]
     version = combined["next_version"]
     toc = [(key, e(t[label]), e(code)) for key, label, code in (
-        ("modern", "modern", "PH1 · PS-v1 · P-mod-open v0.1"), ("reports", "reports", "UC-W"), ("old-books", "old", "P-hist-open v0.1"),
+        ("modern", "modern", "PH1 · PS-v1 · P-mod-open v0.1"), ("old-books", "old", "P-hist-open v0.1"),
         ("literature", "literature", "PBY-H v1 · PBY-H v0.1"))]
     toc.insert(1, ("wide", e(WIDE[lang]["title"]), "wide-modern v1"))
     toc.append(("external-benchmarks", e(EXTERNAL_TEXT[lang]["title"]), None))
@@ -1279,7 +1204,9 @@ def page(lang, data, config, scores, combined):
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>' + cta.bench_lead(lang)),
         shell.toc(lang, toc),
         modern_section(lang, data, config, scores, combined), wide_section(lang, data, config, release=release),
-        reports_section(lang, data, config, release), old_books_section(lang, data, config, scores, version),
+        # UC-W (real reports) is off the site (Shay 12-09): its retained-page denominator kept only values the PDFs'
+        # own text layer confirmed, so it measured nothing relevant; it returns with a relevant set and metric
+        old_books_section(lang, data, config, scores, version),
         literature_section(lang, config, scores, literature_version, release),
         external_section(lang, external, HEOCR.removeprefix("heocr-")),
         f'<div class="wrap">{openlb.xlink(lang, "x_bench_lead", "x_bench", "open-leaderboard.html") if shell.OPEN_LB_LIVE else ""}{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),

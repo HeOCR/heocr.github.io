@@ -16,7 +16,7 @@ T = {
                 "Weighted rows combine the categories above them using the weights in the registered evaluation protocol.",
             ]),
             ("Sets in use today", [
-                "The benchmarks page reports PH1 (office documents, photographed and scanned), PS-v1 (photographs in hard conditions), P-mod-open v0.1 (official publications), UC-W (real reports), P-hist-open v0.1 (old books), PBY-H v1 and PBY-H pointed v0.1 (literature), and wide-modern v1 (real documents as simulated scans).",
+                "The benchmarks page reports PH1 (office documents, photographed and scanned), PS-v1 (photographs in hard conditions), P-mod-open v0.1 (official publications), P-hist-open v0.1 (old books), PBY-H v1 and PBY-H pointed v0.1 (literature), and wide-modern v1 (real documents as simulated scans).",
                 "Each is a registered held-out set. The number of evaluations on the set is shown beside heocr’s figure for each set.",
             ]),
             ("Source separation", ["A source is assigned to training or test, never both. Evaluation material is held out from training, tuning and model selection."]),
@@ -32,7 +32,7 @@ T = {
                 "השורות המשוקללות משלבות את הקטגוריות שמעליהן לפי המשקלים שנקבעו בפרוטוקול ההערכה הרשום.",
             ]),
             ("הקבוצות שבשימוש היום", [
-                "עמוד מדדי הביצועים מדווח על PH1 (מסמכי משרד, בצילום ובסריקה), PS-v1 (צילום בתנאים קשים), P-mod-open v0.1 (פרסומים רשמיים), UC-W (דוחות אמיתיים), P-hist-open v0.1 (ספרים ישנים), PBY-H v1 ו־PBY-H מנוקד v0.1 (ספרות), ו־wide-modern v1 (מסמכים אמיתיים בסריקה מדומה).",
+                "עמוד מדדי הביצועים מדווח על PH1 (מסמכי משרד, בצילום ובסריקה), PS-v1 (צילום בתנאים קשים), P-mod-open v0.1 (פרסומים רשמיים), P-hist-open v0.1 (ספרים ישנים), PBY-H v1 ו־PBY-H מנוקד v0.1 (ספרות), ו־wide-modern v1 (מסמכים אמיתיים בסריקה מדומה).",
                 "כל אחת מהן קבוצה רשומה שהוחזקה בצד. מספר ההערכות על הקבוצה מוצג ליד הנתון של heocr בכל קבוצה.",
             ]),
             ("הפרדה בין מקורות", ["כל מקור משויך לאימון או למבחן, לעולם לא לשניהם. חומר ההערכה מוחזק בצד ואינו משמש לאימון, לכוונון או לבחירת מודל."]),
