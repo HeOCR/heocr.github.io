@@ -12,7 +12,7 @@ import fill_modern_documents as copier  # noqa: E402
 import four_tables as f  # noqa: E402
 import main_sets as m  # noqa: E402
 
-SECTIONS = ["modern", "wide", "reports", "old-books", "literature"]
+SECTIONS = ["modern", "wide", "old-books", "literature"]         # UC-W off the site (Shay 12-09)
 
 
 class FourTablesTest(unittest.TestCase):
@@ -43,7 +43,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_four_sections_and_old_links_still_land(self):
         for lang, html in self.pages.items():
-            self.assertEqual(re.findall(r'<section id="([^"]+)" class="wrap domain">', html)[:5], SECTIONS, lang)
+            self.assertEqual(re.findall(r'<section id="([^"]+)" class="wrap domain">', html)[:4], SECTIONS, lang)
             for old in f.LEGACY:
                 self.assertEqual(html.count(f'id="{old}"'), 1, (lang, old))
 
@@ -234,10 +234,9 @@ class FourTablesTest(unittest.TestCase):
             our_tables = html.split('<section id="external-benchmarks"', 1)[0]
             wide = re.search(r'<section id="wide" .*?</section>', our_tables, re.S).group(0)
             literature = re.search(r'<section id="literature" .*?</section>', our_tables, re.S).group(0)
-            reports = re.search(r'<section id="reports" .*?</section>', our_tables, re.S).group(0)
-            for table in re.findall(r"<table>.*?</table>", wide + literature + reports, re.S):   # one heocr row: this release (Shay 12-09)
+            for table in re.findall(r"<table>.*?</table>", wide + literature, re.S):   # one heocr row: this release (Shay 12-09)
                 self.assertEqual([r[1].split(" ")[1] for r in self.rows(table) if r[1].startswith("heocr")], [self.release["version"]])
-            our_tables = our_tables.replace(wide, "").replace(literature, "").replace(reports, "")
+            our_tables = our_tables.replace(wide, "").replace(literature, "")
             external = html.split('<section id="external-benchmarks"', 1)[1]
             for table in re.findall(r"<table>.*?</table>", external, re.S):
                 self.assertLessEqual(len([r for r in self.rows(table) if "ours" in r[0]]), 1, lang)
@@ -253,14 +252,18 @@ class FourTablesTest(unittest.TestCase):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
 
-    def test_the_wide_and_reports_sections_carry_heocr_row_notes_in_both_languages(self):
-        for lang, order, wide_order, calibration, reports in (
-                ("en", "chosen after a held-out result was known", "chosen after a result on this set was known", "tuned on calibration pages",
-                 "tuned on other reports from the same collection"),
-                ("he", "שתוצאה מסט מבחן סגור הייתה ידועה", "שתוצאה על הקבוצה הזאת הייתה ידועה", "כוונו על עמודי כיול", "כוונו על דוחות אחרים מאותו אוסף")):
-            wide, ucw = self.section("wide", lang), self.section("reports", lang)                     # one table each, on the kept pages
+    def test_the_wide_section_carries_heocr_row_notes_in_both_languages(self):
+        for lang, wide_order, calibration in (
+                ("en", "chosen after a result on this set was known", "tuned on calibration pages"),
+                ("he", "שתוצאה על הקבוצה הזאת הייתה ידועה", "כוונו על עמודי כיול")):
+            wide = self.section("wide", lang)
             self.assertEqual((wide.count(wide_order), wide.count(calibration)), (2, 2))       # one table per measure
-            self.assertEqual((ucw.count(order), ucw.count(reports), ucw.count(calibration)), (1, 1, 0))
+
+    def test_uc_w_is_off_the_site(self):
+        for lang, html in self.pages.items():
+            self.assertNotIn('id="reports"', html)
+            for word in ("UC-W", "ucw", "Real reports", "דוחות אמיתיים", 'href="#reports"'):
+                self.assertNotIn(word, html, (lang, word))
 
     def test_the_wide_scan_section_shows_every_reader_once_on_the_kept_pages(self):
         kept = self.release["kept"]["wide"]
@@ -373,7 +376,7 @@ class FourTablesTest(unittest.TestCase):
     def test_one_notes_box_per_section_and_the_page_opens_with_one_sentence(self):
         for key in SECTIONS:
             self.assertEqual(self.section(key).count('<details class="benchmark-notes benchmark-notes-table">'), 1, key)
-        self.assertEqual(self.pages["he"].count(m.TEXT["he"]["choice_note"]), 3)
+        self.assertEqual(self.pages["he"].count(m.TEXT["he"]["choice_note"]), 2)       # UC-W, the third, is off
         self.assertEqual(self.section("literature", "he").count(f.TEXT["he"]["lit_favours"]), 1)
         self.assertNotIn("leads", self.section("literature").split("<details class=\"benchmark-notes")[0])
         head = self.pages["he"].split('<main id="main"')[1].split("<section")[0]
@@ -467,8 +470,6 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn("OpenAI models had a part in completing", official_row[2])
             self.assertIn('class="star"', official_row[2])
         self.assertNotIn("OpenAI models had a part in completing", self.view("office", "P"))
-        reports = [n.removesuffix(" Paid") for n in marked(self.section("reports"), 0, "c")]
-        self.assertEqual(reports, ["Mistral OCR 4.1"])                                       # higher is better there (retained pages)
         lowest = {0: "OpenAI gpt-6.1-terra", 1: "Gemini 3.8 Flash"}                        # literature, retained pages
         for column, winner in lowest.items():
             for kind in ("c", "o"):
@@ -523,8 +524,6 @@ class FourTablesTest(unittest.TestCase):
                 self.assertNotIn('class="reader-access', dicta)                  # a free model, not a paid service
                 mistral = next(tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "Mistral OCR 4.1" in tr)
                 self.assertEqual(mistral.count(note), 1, name)                    # once, though it holds for both columns
-            self.assertIn("Mistral OCR 4.1", self.section("reports", lang))
-            self.assertNotIn("DictaRashi", self.section("reports", lang))
 
     def test_gemma_is_a_row_of_the_official_publications_only(self):
         for lang, label, cap in (("en", "not trained for Hebrew OCR by us", "Errors are capped at 100% per image"),
@@ -538,7 +537,6 @@ class FourTablesTest(unittest.TestCase):
                 self.assertNotIn('class="pending"', tr)
             for docs in ("all", "office", "hard"):
                 self.assertNotIn("Gemma 4 31B", self.view(docs, "P"))
-            self.assertNotIn("Gemma 4 31B", self.section("reports", lang))
 
     def test_mistral_on_the_modern_documents_views(self):
         for lang, note in (("en", "paid service; run by HeOCR"), ("he", "שירות בתשלום; הורץ על ידי HeOCR")):
@@ -573,33 +571,11 @@ class FourTablesTest(unittest.TestCase):
         office = next(r for r in self.rows(self.view("office", "P")) if "ours" in r[0])
         value = self.data["cells"]["ph1|heocr|all"]["value"]
         self.assertIn(f"registered figure, pooled: {value:.1f}%", office[3].replace("&#x27;", "'"))
-        ucw = next(r for r in self.rows(self.section("reports")) if "ours" in r[0])
-        value = self.release["sets"]["reports"]["recall"]["value"]
-        self.assertEqual(self.values(ucw[3]), [f"{value:.2f}%"])
         for html in self.pages.values():
             self.assertNotIn('class="pending"', re.sub(r'<td class="num"><span class="pending">(?:not tested|לא נמדד)</span></td>', "",
                                                        html.split('<main id="main"')[1].split("</main>")[0]))
         self.assertNotIn("ahead of", self.pages["en"])
         self.assertNotIn("beats", self.pages["en"])
-
-    def test_kept_reports_is_one_table_with_this_release_two_places_and_its_caveats(self):
-        kept = self.release["kept"]["reports"]
-        for lang in self.pages:
-            with self.subTest(lang=lang):
-                html = self.section("reports", lang)
-                self.assertNotIn("historical-benchmark", html)
-                self.assertEqual(html.count("<table"), 1)
-                self.assertIn(str(kept["earlier_pages"]), html)
-                self.assertNotIn({"en": "give identical text on these pages", "he": "מפיקות טקסט זהה"}[lang], html)
-                ours = {r[1].split(" ")[1]: r for r in self.rows(html) if "ours" in r[0]}
-                self.assertEqual(sorted(ours), ["0.4.8"])
-                for version, row in ours.items():
-                    self.assertEqual(self.values(row[3])[:1], [f'{kept["ours"][version]["value"]:.2f}%'])
-                order = "chosen after a held-out result was known" if lang == "en" else "שתוצאה מסט מבחן סגור הייתה ידועה"
-                self.assertIn(order, ours["0.4.8"][2])
-                others = [r for r in self.rows(html) if "ours" not in r[0]]
-                self.assertEqual(len(others), len(kept["rows"]))
-                self.assertFalse(any("djusted" in r[3] or "מותאם" in r[3] for r in others))       # baselines: plain interval only
 
     def test_kept_pages_give_one_wide_table_with_every_reader_and_this_release(self):
         wide = json.loads(f.WIDE_SCAN.read_text(encoding="utf-8"))

@@ -109,10 +109,10 @@
    "preset_en": "No setting to recommend: in our only measurement (heocr 0.2.0) most characters were wrong."
   },
   "forms|print|new|pdf": {
-   "table": "reports_fields",
+   "table": "official_digital",
    "exact": false,
-   "why_he": "עוד לא מדדנו טפסים בקובץ PDF דיגיטלי. המדידה הקרובה: דוחות אמיתיים סרוקים בקובצי PDF, שנקראו כתמונה. שכבת טקסט תקינה נקראת ישירות, ולא נמדדה.",
-   "why_en": "We have not measured forms in digital PDF files. Nearest: real scanned reports in PDF files, read as images. A good text layer is read directly and was not measured.",
+   "why_he": "עוד לא מדדנו טפסים בקובץ PDF דיגיטלי. המדידה הקרובה: עמודי פרסומים רשמיים מתוך PDF, שנקראו כתמונה. שכבת טקסט תקינה נקראת ישירות, ולא נמדדה.",
+   "why_en": "We have not measured forms in digital PDF files. Nearest: official publications' pages from PDF read as images. A good text layer is read directly and was not measured.",
    "preset": "default",
    "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
    "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt"
@@ -124,16 +124,13 @@
    "why_en": "We have not measured phone photos of forms. Nearest: phone photos of printed office documents.",
    "preset": "default",
    "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
-   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
-   "also": [
-    "reports_fields"
-   ]
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt"
   },
   "forms|print|new|scanner": {
-   "table": "reports_fields",
+   "table": "office_scan",
    "exact": false,
-   "why_he": "עוד לא מדדנו טפסים סרוקים. המדידה הקרובה לטבלאות: דוחות אמיתיים סרוקים.",
-   "why_en": "We have not measured scanned forms. Nearest for tables: real scanned reports.",
+   "why_he": "עוד לא מדדנו טפסים סרוקים. המדידה הקרובה: מסמכי משרד מודפסים בסריקה.",
+   "why_en": "We have not measured scanned forms. Nearest: scanned printed office documents.",
    "preset": "default",
    "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
    "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
@@ -2802,246 +2799,6 @@
     "P": [],
     "O": [
      "heocr"
-    ]
-   }
-  },
-  "reports_fields": {
-   "title_he": "דוחות אמיתיים סרוקים: כמה שדות נקראו נכון",
-   "title_en": "Real scanned reports: fields read correctly",
-   "set_he": "UC-W · 10 דוחות אמיתיים סרוקים, 335 עמודים (תמונות עמודים ב-300 DPI) · heocr 0.4.6, נמדד ב-7.12.2026",
-   "set_en": "UC-W · 10 real scanned reports, 335 pages (page images at 300 DPI) · heocr 0.4.6, measured 7 December 2026",
-   "metrics": [
-    {
-     "key": "fields",
-     "label_he": "שדות שנקראו נכון",
-     "label_en": "Fields read correctly",
-     "better": "high"
-    }
-   ],
-   "main": "fields",
-   "rows": [
-    {
-     "id": "gemini-3-8-flash",
-     "system_he": "Gemini 3.8 Flash",
-     "system_en": "Gemini 3.8 Flash",
-     "heocr": false,
-     "paid": true,
-     "values": {
-      "fields": 77.8353
-     },
-     "intervals": {
-      "fields": [
-       74.3671,
-       81.4073
-      ]
-     },
-     "detail_he": "שדות שנקראו נכון: מרווח 74.37–81.41% · מרווח מותאם 73.27–82.48%",
-     "notes_he": [],
-     "detail_en": "Fields read correctly: interval 74.37–81.41% · adjusted interval 73.27–82.48%",
-     "notes_en": []
-    },
-    {
-     "id": "gpt-6.1-terra",
-     "system_he": "OpenAI gpt-6.1-terra",
-     "system_en": "OpenAI gpt-6.1-terra",
-     "heocr": false,
-     "paid": true,
-     "values": {
-      "fields": 77.7225
-     },
-     "intervals": {
-      "fields": [
-       74.3059,
-       81.2442
-      ]
-     },
-     "detail_he": "שדות שנקראו נכון: מרווח 74.31–81.24% · מרווח מותאם 73.17–82.43%",
-     "notes_he": [],
-     "detail_en": "Fields read correctly: interval 74.31–81.24% · adjusted interval 73.17–82.43%",
-     "notes_en": []
-    },
-    {
-     "id": "claude-haiku-5-5",
-     "system_he": "Claude Haiku 5.5",
-     "system_en": "Claude Haiku 5.5",
-     "heocr": false,
-     "paid": true,
-     "values": {
-      "fields": 77.5633
-     },
-     "intervals": {
-      "fields": [
-       74.2252,
-       80.933
-      ]
-     },
-     "detail_he": "שדות שנקראו נכון: מרווח 74.23–80.93% · מרווח מותאם 73.25–82.22%",
-     "notes_he": [],
-     "detail_en": "Fields read correctly: interval 74.23–80.93% · adjusted interval 73.25–82.22%",
-     "notes_en": []
-    },
-    {
-     "id": "heocr",
-     "system_he": "heocr 0.4.6",
-     "system_en": "heocr 0.4.6",
-     "heocr": true,
-     "paid": false,
-     "values": {
-      "fields": 76.6149
-     },
-     "intervals": {
-      "fields": [
-       73.0446,
-       80.3084
-      ]
-     },
-     "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שדות שנקראו נכון: הערכות על הקבוצה: 10 · מרווח 73.04–80.31% · מרווח מותאם 71.68–81.79%",
-     "notes_he": [
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-      "חלק מהשינויים בגרסה הזאת כוונו על דוחות אחרים מאותו אוסף ועוצבו לפי עמודי פיתוח; הדוחות שנמדדים כאן לא שימשו לכוונון."
-     ],
-     "detail_en": "heocr 0.4.6, measured 7 December 2026 | Fields read correctly: evaluations on this set: 10 · interval 73.04–80.31% · adjusted interval 71.68–81.79%",
-     "notes_en": [
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-      "Some of this version's changes were tuned on other reports from the same collection and shaped after development pages; the reports scored here were not used for tuning."
-     ]
-    },
-    {
-     "id": "google-vision",
-     "system_he": "Google Vision",
-     "system_en": "Google Vision",
-     "heocr": false,
-     "paid": true,
-     "values": {
-      "fields": 72.9739
-     },
-     "intervals": {
-      "fields": [
-       69.7393,
-       76.3641
-      ]
-     },
-     "detail_he": "שדות שנקראו נכון: מרווח 69.74–76.36% · מרווח מותאם 68.84–77.66%",
-     "notes_he": [],
-     "detail_en": "Fields read correctly: interval 69.74–76.36% · adjusted interval 68.84–77.66%",
-     "notes_en": []
-    },
-    {
-     "id": "rivok-full",
-     "system_he": "Rivok Full",
-     "system_en": "Rivok Full",
-     "heocr": false,
-     "paid": false,
-     "values": {
-      "fields": 71.7867
-     },
-     "intervals": {
-      "fields": [
-       68.163,
-       75.3876
-      ]
-     },
-     "detail_he": "שדות שנקראו נכון: מרווח 68.16–75.39% · מרווח מותאם 67.45–76.65%",
-     "notes_he": [],
-     "detail_en": "Fields read correctly: interval 68.16–75.39% · adjusted interval 67.45–76.65%",
-     "notes_en": []
-    },
-    {
-     "id": "rivok-lite",
-     "system_he": "Rivok Lite",
-     "system_en": "Rivok Lite",
-     "heocr": false,
-     "paid": false,
-     "values": {
-      "fields": 71.6806
-     },
-     "intervals": {
-      "fields": [
-       68.0797,
-       75.1681
-      ]
-     },
-     "detail_he": "שדות שנקראו נכון: מרווח 68.08–75.17% · מרווח מותאם 67.34–76.15%",
-     "notes_he": [],
-     "detail_en": "Fields read correctly: interval 68.08–75.17% · adjusted interval 67.34–76.15%",
-     "notes_en": []
-    },
-    {
-     "id": "tessdata-best",
-     "system_he": "Tesseract (Best)",
-     "system_en": "Tesseract (Best)",
-     "heocr": false,
-     "paid": false,
-     "values": {
-      "fields": 69.0211
-     },
-     "intervals": {
-      "fields": [
-       65.5488,
-       72.3551
-      ]
-     },
-     "detail_he": "שדות שנקראו נכון: מרווח 65.55–72.36% · מרווח מותאם 64.82–73.41%",
-     "notes_he": [],
-     "detail_en": "Fields read correctly: interval 65.55–72.36% · adjusted interval 64.82–73.41%",
-     "notes_en": []
-    },
-    {
-     "id": "tessdata-fast",
-     "system_he": "Tesseract (Fast)",
-     "system_en": "Tesseract (Fast)",
-     "heocr": false,
-     "paid": false,
-     "values": {
-      "fields": 68.338
-     },
-     "intervals": {
-      "fields": [
-       64.8848,
-       71.4324
-      ]
-     },
-     "detail_he": "שדות שנקראו נכון: מרווח 64.88–71.43% · מרווח מותאם 64.12–72.13%",
-     "notes_he": [],
-     "detail_en": "Fields read correctly: interval 64.88–71.43% · adjusted interval 64.12–72.13%",
-     "notes_en": []
-    },
-    {
-     "id": "rivok-paddle",
-     "system_he": "Rivok Paddle",
-     "system_en": "Rivok Paddle",
-     "heocr": false,
-     "paid": false,
-     "values": {
-      "fields": 63.1516
-     },
-     "intervals": {
-      "fields": [
-       59.4602,
-       66.1741
-      ]
-     },
-     "detail_he": "שדות שנקראו נכון: מרווח 59.46–66.17% · מרווח מותאם 58.65–66.76%",
-     "notes_he": [],
-     "detail_en": "Fields read correctly: interval 59.46–66.17% · adjusted interval 58.65–66.76%",
-     "notes_en": []
-    }
-   ],
-   "notes_he": [
-    "10 דוחות אמיתיים; שיעור השדות שנקראו נכון, גבוה עדיף. המסמכים פורסמו על ידי הממשלה. שירותים בתשלום קראו אותם לצורך המדידה; אנחנו לא מפיצים את המסמכים.",
-    "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
-   ],
-   "notes_en": [
-    "10 real reports; share of fields read correctly, higher is better. These documents were published by the government. Paid services read them for this measurement; we don't redistribute the documents.",
-    "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
-   ],
-   "preset": "default",
-   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
-   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
-   "on_site": "benchmarks.html#reports",
-   "best": {
-    "fields": [
-     "gemini-3-8-flash"
     ]
    }
   },

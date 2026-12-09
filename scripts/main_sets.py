@@ -4,7 +4,7 @@ Every set has one table. By default it shows heocr's row and the better row of e
 Gemini, OpenAI); a button under the table opens it to everything measured on the set. "Better" is computed here from the figures,
 never typed. Rows come from two places, and no figure from anywhere else:
 
-* system sets (PH1, PS-v1, UC-W): benchmarks/system-tables.json, whose cells fill_system_tables.py reads from scorer's files;
+* system sets (PH1, PS-v1): benchmarks/system-tables.json, whose cells fill_system_tables.py reads from scorer's files;
 * model sets (P-mod-open, P-hist-open, PBY-H): the signed score files the per-model page already pins by SHA-256.
 
 benchmarks/main-tables.json holds the order, the families and which of our models is the set's; it holds no figure except a later
