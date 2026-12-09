@@ -184,7 +184,7 @@ def detail(row, t, lang):
     return f'<div class="xs-detail">{"".join(out)}</div>'
 
 
-def row_html(row, t, lang):
+def row_html(row, t, lang, prefix="xs"):
     status, metric = row["status"], row["metric"]
     state_label = escape(localized(row["status_label"], lang)) if row["status_label"] else t[status]
     other_label = t["comparison_system"] if row["neutral_comparison"] else t["best_other"]
@@ -237,17 +237,18 @@ def row_html(row, t, lang):
     summary = (f'<summary><span class="xs-row">{mark}{bench}{ours}{place}'
                f'<span class="xs-gapcol">{strip(row, t, other_label)}{other}</span>'
                f'<span class="xs-open" title="{t["details"]}">{CHEV}</span></span></summary>')
-    return f'<li class="xs-item" id="xs-{escape(row["id"])}"><details name="xs">{summary}{detail(row, t, lang)}</details></li>\n'
+    return f'<li class="xs-item" id="{prefix}-{escape(row["id"])}"><details name="{prefix}">{summary}{detail(row, t, lang)}</details></li>\n'
 
 
-def card(rows, lang):
-    t = TEXT[lang]
+def card(rows, lang, *, prefix="xs", text=None):
+    """``prefix`` keeps a second card's ids and open-one-at-a-time group apart; ``text`` overrides labels (our sets' card)."""
+    t = {**TEXT[lang], **(text or {})}
     key = (f'<ul class="xs-key"><li><span class="xs-primary">✦</span>{t["primary"]}</li>'
-           f'<li><span class="xs-star">*</span>{t["overlap"]}</li><li>{t["key_close"]}</li>'
-           f'<li>{t["key_rank"]}</li><li>{t["key_scale"]}</li></ul>')
+           + (f'<li><span class="xs-star">*</span>{t["overlap"]}</li>' if any(row["flags"]["overlap"] for row in rows) or prefix == "xs" else "")
+           + f'<li>{t["key_close"]}</li><li>{t["key_rank"]}</li><li>{t["key_scale"]}</li></ul>')
     cols = (f'<div class="xs-cols" aria-hidden="true"><span>{t["standing"]}</span><span>{t["benchmark"]}</span>'
             f'<span>HeOCR <span class="xs-primary">✦</span></span><span>{t["place"]}</span><span></span></div>')
-    items = "".join(row_html(row, t, lang) for row in rows)
-    return ('<div class="xs" role="region" aria-labelledby="xs-title"><div class="xs-head">'
-            f'<h3 id="xs-title"><span class="bb" data-tag="h3 · summary">{t["title"]}</span></h3>{key}</div>'
+    items = "".join(row_html(row, t, lang, prefix) for row in rows)
+    return (f'<div class="xs" role="region" aria-labelledby="{prefix}-title"><div class="xs-head">'
+            f'<h3 id="{prefix}-title"><span class="bb" data-tag="h3 · summary">{t["title"]}</span></h3>{key}</div>'
             f'{cols}<ul class="xs-list">\n{items}</ul></div>\n')
