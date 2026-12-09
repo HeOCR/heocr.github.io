@@ -741,17 +741,23 @@ def literature_section(lang, config, scores, version):
 EXTERNAL_TEXT = {
     "he": {
         "title": "בנצ'מרקים חיצוניים",
+        "full_details": "כל הפירוט",
+        "paired": "שתי תצוגות המשפטים",
         "intro": "אחרים יצרו את הבנצ'מרקים האלה. הם אינם חלק מקבוצות הבחינה השמורות של HeOCR. מוצג כאן רק חומר מודפס בכתב עברי. אלא אם נאמר אחרת בכרטיס, את המערכות המוצגות הרצנו אנחנו.",
         "soon": "בקרוב",
         "no_printed": "אין בסט הזה עברית מודפסת",
         "checked": "נבדק ב־",
+        "cell_overlap": "מרווח וחפיפה עם נתוני האימון",
     },
     "en": {
         "title": "External benchmarks",
+        "full_details": "Full details",
+        "paired": "Both sentence views",
         "intro": "Other teams created these benchmarks. They are separate from HeOCR’s held-out sets. Only printed Hebrew-script material is shown. Unless a card says otherwise, HeOCR ran the systems shown.",
         "soon": "TBA",
         "no_printed": "No printed Hebrew in this set",
         "checked": "Checked on ",
+        "cell_overlap": "Interval and training overlap",
     },
 }
 
@@ -759,7 +765,7 @@ EXTERNAL_SHORT_DESCRIPTIONS = {
     "dictarashi": {"he": "שורות בכתב רש״י", "en": "Rashi script lines"},
     "rivok": {"he": "ספרים ישנים וטקסט סינתטי", "en": "Old books and synthetic text"},
     "hebocrbench": {"he": "מסמכים מודפסים בעברית מודרנית", "en": "Modern Hebrew printed documents"},
-    "glotocr": {"he": "טקסט עברי סינתטי", "en": "Synthetic Hebrew text"},
+    "glotocr": {"he": "סט סינתטי שבנו אחרים", "en": "Synthetic set made by others"},
     "omniparsebench": {"he": "תמונות וקובצי PDF", "en": "Page images and PDFs"},
     "metatr": {"he": "מסמכים במגוון שפות", "en": "Multilingual documents"},
     "churro-ds": {"he": "עמודים מאוספים היסטוריים", "en": "Pages from historical collections"},
@@ -771,15 +777,18 @@ EXTERNAL_PART_COUNTS = {"rivok": 3, "omniparsebench": 2, "cc-ocr-mtvqa-rrc-mlt":
 EXTERNAL_METRIC_NAMES = {"rivok": {"he": "שגיאות תווים", "en": "Character errors"}}
 
 
-def external_metric(spec, rows, primary_index, selected):
+def external_metric(spec, rows, primary_index, selected, *, interval_places=1):
     """Rank the visible figures for one metric, with at most one HeOCR row."""
     higher = spec.get("higher", False)
     measured = []
     for row in rows:
         cell = row["cells"][primary_index] or {}
         if not cell.get("not_shown") and cell.get("value") is not None:
+            summary_overlap = next((block.get("summary") for block in row.get("cell_overlaps", ())
+                                    if primary_index + 1 in block["columns"]), None)
             measured.append({"name": row["name"], "figure": cell, "ours": row is selected,
-                             "overlap": row.get("overlap"), "note": row.get("note")})
+                             "overlap": row.get("overlap"), "note": row.get("note"),
+                             "summary_overlap": summary_overlap, "interval_places": row.get("interval_places", interval_places)})
     measured.sort(key=lambda row: Fraction(str(row["figure"]["value"])), reverse=higher)
     previous = None
     for index, row in enumerate(measured, 1):
@@ -794,19 +803,20 @@ def external_metric(spec, rows, primary_index, selected):
             "systems": measured, "ours": ours, "other": other}
 
 
-def external_standing(metric):
-    """A non-leading result is close only when both published intervals intersect."""
+def external_standing(metric, *, neutral=False):
+    """Use intersecting published intervals for Close where no lead is stated."""
     if not metric or not metric["ours"]:
         return "none"
     ours, other = metric["ours"], metric["other"]
     if not other:
         return "measured"
-    if ours["rank"] == 1:
+    first = ours["rank"] == 1
+    if first and not neutral:
         return "lead"
     intervals = [row["figure"].get("interval") for row in (ours, other)]
     if all(intervals) and max(bounds[0] for bounds in intervals) <= min(bounds[1] for bounds in intervals):
         return "close"
-    return "behind"
+    return "measured" if first else "behind"
 
 
 def external_summaries(cards, current_release):
@@ -833,11 +843,14 @@ def external_summaries(cards, current_release):
         chosen = max(released, key=lambda row: row[:2], default=None)
         selected = chosen[3] if chosen else None
         rows = [row for row in results.get("rows", ()) if row is selected or not row.get("ours")]
-        metrics = [external_metric(spec, rows, index, selected) for index, spec in enumerate(results.get("columns", ()))]
+        interval_places = results.get("interval_places", 1)
+        metrics = [external_metric(spec, rows, index, selected, interval_places=interval_places)
+                   for index, spec in enumerate(results.get("columns", ()))]
         primary = metrics[0] if metrics else None
         ours = primary["ours"] if primary else None
         other = primary["other"] if primary else None
         card_id = card["id"]
+        neutral = results.get("neutral_comparison", False)
         summaries.append({
             "id": card_id,
             "name": card["name"],
@@ -850,10 +863,11 @@ def external_summaries(cards, current_release):
             "metric": primary,
             "metrics": metrics,
             "metric_name": EXTERNAL_METRIC_NAMES.get(card_id),
-            "status": external_standing(primary),
+            "status": external_standing(primary, neutral=neutral),
+            "neutral_comparison": neutral,
             "notes": results.get("notes", ()),
             "part_count": EXTERNAL_PART_COUNTS.get(card_id, 0),
-            "flags": {"overlap": bool(selected and selected.get("overlap")), "older_version": bool(chosen and chosen[0] < current),
+            "flags": {"overlap": bool(ours and (ours["overlap"] or ours["summary_overlap"])), "older_version": bool(chosen and chosen[0] < current),
                       "not_measured": ours is None, "several_parts": card_id in EXTERNAL_PART_COUNTS},
         })
     return summaries
@@ -866,7 +880,8 @@ def external_cell(lang, row, column):
     if "count" in figure:
         passed, of = figure["count"]
         return f'<td class="num"><strong class="benchmark-score"><bdi dir="ltr">{passed} / {of}</bdi></strong></td>'
-    return reader_cell(lang, row, column, tables.STR[lang]["cell_more_other"])
+    label = EXTERNAL_TEXT[lang]["cell_overlap"] if figure.get("star") else tables.STR[lang]["cell_more_other"]
+    return reader_cell(lang, row, column, label)
 
 
 def external_table(lang, card):
@@ -880,11 +895,15 @@ def external_table(lang, card):
     if not columns or not results["rows"]:
         raise tables.DataError(f"{name}: external results need columns and rows")
     labels = [spec["label"][lang] for spec in specs]
+    table_id = f'external-{card["id"]}-table'
     rows = []
     for i, entry in enumerate(results["rows"]):
         cells = entry["cells"]
         if len(cells) != len(columns) or all(cell is None for cell in cells):
             raise tables.DataError(f'{name}: invalid cells for {entry["name"]}')
+        if "source_sha256" in entry and not re.fullmatch(r"[0-9a-f]{64}", entry["source_sha256"]):
+            raise tables.DataError(f"{name}: invalid row scorer file SHA-256")
+        cell_overlaps = {column: block[lang] for block in entry.get("cell_overlaps", ()) for column in block["columns"]}
         figures = {}
         for column, cell in zip(columns, cells):
             if cell is None:
@@ -900,7 +919,10 @@ def external_table(lang, card):
                     raise tables.DataError(f'{name}: a count that does not match its value for {entry["name"]}')
                 figure["count"] = (passed, of)
             if "interval" in cell:
-                figure["extra"] = tables.detail(tables.STR[lang], cell)
+                figure["extra"] = tables.detail(tables.STR[lang], cell, places=entry.get("interval_places", results.get("interval_places", 1)))
+            if column in cell_overlaps:
+                figure["star"] = True
+                figure["extra"] = figure.get("extra", "") + f'<small class="benchmark-fraction">* {e(cell_overlaps[column])}</small>'
             figures[column] = figure
         overlap, note = entry.get("overlap"), entry.get("note")        # a note carries no asterisk
         disclosure = f'<small class="benchmark-fraction">* {e(overlap[lang])}</small>' if overlap else ""
@@ -912,7 +934,7 @@ def external_table(lang, card):
                      "choice_rank": next(figure["value"] for figure in figures.values() if "value" in figure)})
     families = [row["family"] for row in rows]
     higher = specs[0].get("higher", False)
-    table = render(lang, f'external-{card["id"]}-table', name, columns, [e(label) for label in labels], rows,
+    table = render(lang, table_id, name, columns, [e(label) for label in labels], rows,
                    lambda row, c: external_cell(lang, row, c), families, higher=higher)
     # "together": the columns are halves that are only ever read side by side, so there is nothing to choose or hide
     if len(columns) == 1 or results.get("together"):
@@ -921,7 +943,6 @@ def external_table(lang, card):
     # Use each row's unrounded values for the Show buttons, and retain the initial order for ties.
     head, _, body = table.partition("<tbody>")
     ordered = iter(main_sets.ordered(rows, higher=higher))
-
     def sort_values(match):
         figures = next(ordered)["figures"]
         attrs = "".join(f' data-sort-{col}="{float(figures[col]["value"])}"' for col in columns if "value" in figures[col])
@@ -930,10 +951,15 @@ def external_table(lang, card):
     table = head + "<tbody>" + re.sub(r'<tr(?: class="[^"]*")?>', sort_values, body)
     t = TEXT[lang]
     all_label = t["lit_both"] if len(columns) == 2 else t["choice_all"]
+    paired = results.get("paired_columns")
+    options = [("all", all_label), *zip(map(str, columns), labels)]
+    if paired:
+        options.insert(0, ("paired", EXTERNAL_TEXT[lang]["paired"]))
     controls = choice_inputs(f'external-{card["id"]}-metric', t["lit_show"],
-                             [("all", all_label), *zip(map(str, columns), labels)], "all")
+                             options, "paired" if paired else "all")
     directions = " ".join(str(column) for column, spec in zip(columns, specs) if spec.get("higher", False))
-    return (f'<div class="controls external-controls" hidden data-higher="{directions}">{controls}</div>{table}')
+    pair_attr = f' data-paired-columns="{e(" ".join(map(str, paired)))}"' if paired else ""
+    return (f'<div class="controls external-controls" hidden data-higher="{directions}"{pair_attr}>{controls}</div>{table}')
 
 
 def external_section(lang, cards, current_release):
@@ -958,9 +984,10 @@ def external_section(lang, cards, current_release):
             content = f'<p>{e(t["soon"])}</p>'
         rendered.append(f'<article class="external-card" id="external-{e(card_id)}"><h3>{short(name)}</h3>'
                         f'{description}{content}<p class="note external-sources">{links}</p></article>\n')
-    return ('<section id="external-benchmarks" class="wrap domain"><details class="external-benchmarks">'
-            f'<summary><h2>{e(t["title"])}</h2></summary><p class="note">{e(t["intro"])}</p>'
+    return ('<section id="external-benchmarks" class="wrap domain">'
+            f'<h2>{e(t["title"])}</h2><p class="note">{e(t["intro"])}</p>'
             f'{ext_summary.card(external_summaries(cards, current_release), lang)}'
+            f'<details class="external-benchmarks"><summary>{ext_summary.CHEV}{e(t["full_details"])}</summary>'
             f'<div class="external-cards">{"".join(rendered)}</div></details></section>\n')
 
 
@@ -968,14 +995,29 @@ def script():
     """Links to a choice (#docs=hard&measure=O) and old links to a set. Without it the controls still switch the views."""
     return ("<script>(function(){var L=" + json.dumps({k: list(v) for k, v in LEGACY.items()}) + ";"
             "function pick(n,v){var i=document.getElementById(n+'-'+v);if(i)i.checked=true;}"
+            "\nvar external = document.querySelector('details.external-benchmarks');\n"
+            "function revealExternal(id) {\n"
+            "  var target = document.getElementById(id);\n"
+            "  if (!target || !external.contains(target) || !target.closest('.external-card')) return false;\n"
+            "  external.open = true;\n"
+            "  target.scrollIntoView();\n"
+            "  return true;\n"
+            "}\n"
             "function read(){var h=location.hash.slice(1);if(!h)return;"
-            "if(h==='external-benchmarks'){document.querySelector('.external-benchmarks').open=true;return;}"
+            "if(revealExternal(h))return;"
             "if(L[h]){if(L[h][1])pick('docs',L[h][1]);return;}"
             "if(h.indexOf('=')<0)return;h.split('&').forEach(function(p){var kv=p.split('=');if(kv[0]==='docs'||kv[0]==='measure')pick(kv[0],kv[1]);});"
             "var s=document.getElementById('modern');if(s)s.scrollIntoView();}"
             "function write(){var d=document.querySelector('input[name=docs]:checked'),m=document.querySelector('input[name=measure]:checked');"
             "if(d&&m)history.replaceState(null,'','#docs='+d.value+'&measure='+m.value);}"
             "document.querySelectorAll('#modern .controls input').forEach(function(i){i.addEventListener('change',write);});"
+            "\ndocument.querySelectorAll('.xs-tofull').forEach(function (link) {\n"
+            "  link.addEventListener('click', function (event) {\n"
+            "    if (location.hash === link.hash && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {\n"
+            "      revealExternal(link.hash.slice(1));\n"
+            "    }\n"
+            "  });\n"
+            "});\n"
             "window.addEventListener('hashchange',read);read();})();"
             """(function(){
 function rearrange(body, rows, attribute, higher) {
@@ -1006,12 +1048,14 @@ document.querySelectorAll('.external-controls').forEach(function (controls) {
   function showMetric() {
     var selected = controls.querySelector('input:checked').value;
     var all = selected === 'all';
+    var paired = selected === 'paired';
+    var visible = paired ? controls.dataset.pairedColumns.split(' ') : [selected];
     Array.from(table.rows).forEach(function (row) {
       Array.from(row.cells).forEach(function (cell, column) {
-        cell.hidden = !all && column > 0 && String(column) !== selected;
+        cell.hidden = !all && column > 0 && !visible.includes(String(column));
       });
     });
-    rearrange(body, rows, all ? null : 'data-sort-' + selected, higher.includes(selected));
+    rearrange(body, rows, all || paired ? null : 'data-sort-' + selected, higher.includes(selected));
   }
   controls.addEventListener('change', showMetric);
   showMetric();

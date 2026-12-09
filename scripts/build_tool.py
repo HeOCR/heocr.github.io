@@ -1,4 +1,4 @@
-"""Build the tool chooser page: which-tool.html and en/which-tool.html, from benchmarks/chooser.json.
+"""Build the tool chooser pages from the signed chooser and external benchmark data.
 
 Every table is written into the page; the script shows the one for the chosen case. Rows run from best to worst by the table's
 main measure, the best figure of each column is marked, and the heocr row is emphasised.
@@ -23,6 +23,8 @@ import shell  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "benchmarks" / "chooser.json"
+EXTERNAL_DATA = ROOT / "benchmarks" / "external-benchmarks.json"
+IVRIT_HANDWRITING_URL = "https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark"
 AXES = (("doc", ("forms", "office", "literature", "pointed")), ("script", ("print", "handwriting")),
         ("age", ("new", "old")), ("capture", ("scanner", "phone", "pdf")))
 
@@ -40,8 +42,10 @@ STR = {
         "low": "נמוך עדיף", "high": "גבוה עדיף", "main": "המדד הראשי",
         "all": "לכל מדדי הביצועים", "footer": "HeOCR: קוד, מודלים ונתונים פתוחים לקריאת עברית.",
         "noscript": "העמוד מציג את הטבלה המתאימה בעזרת JavaScript. כל המדידות נמצאות גם בעמוד מדדי הביצועים.",
+        "ivrit_licence": "מבוסס על CC BY 4.0, עם תנאים נוספים",
         "digital": "קובץ דיגיטלי", "pending_read": "עוד לא נמדד",
         "formats": {"DOCX": "מסמך Word", "PPTX": "מצגת PowerPoint", "XLSX": "גיליון Excel", "PDF": "עם שכבת טקסט"},
+        "pdf_scope": "החלק בכתב עברי, כולל יידיש. ההשוואה למערכות אחרות היא בבדיקות התמונה בלבד.",
     },
     "en": {
         "title": "Which text extraction tool should I use?",
@@ -56,8 +60,10 @@ STR = {
         "low": "lower is better", "high": "higher is better", "main": "main measure",
         "all": "All benchmarks", "footer": "HeOCR: open code, models and data for reading Hebrew.",
         "noscript": "This page shows the matching table with JavaScript. Every measurement is also on the benchmarks page.",
+        "ivrit_licence": "CC BY 4.0-based, with additional conditions",
         "digital": "Digital file", "pending_read": "not measured yet",
         "formats": {"DOCX": "Word document", "PPTX": "PowerPoint presentation", "XLSX": "Excel workbook", "PDF": "with a text layer"},
+        "pdf_scope": "Hebrew-script subset, including Yiddish. The benchmark card compares systems on image tests only.",
     },
 }
 # Which words can stand together. The kind of writing decides the others: the only handwriting set is single lines of recent
@@ -120,6 +126,8 @@ def figure(value: float | None) -> str:
 def set_line(table: dict, lang: str) -> str:
     """The line under the title. A table with a source address (a licence credit) shows it as a link."""
     text, url = table["set_" + lang], table.get("source_url")
+    if url == IVRIT_HANDWRITING_URL:
+        text = text.replace("(CC BY 4.0,", f'({STR[lang]["ivrit_licence"]},', 1)
     if not url:
         return e(text)
     if not url.startswith("https://"):
@@ -166,13 +174,32 @@ def render_table(lang: str, ident: str, table: dict) -> str:
             f'<p class="note">* {e(t["main"])}</p>\n{notes}</section>\n')
 
 
+def render_pdf_result(lang: str) -> str:
+    cards = json.loads(EXTERNAL_DATA.read_text(encoding="utf-8"))
+    card = next(card for card in cards if card["id"] == "omniparsebench")
+    results = card["results"]
+    column, metric = next(
+        (index, metric) for index, metric in enumerate(results["columns"])
+        if metric["label"]["en"] == "PDF tests passed (text layer, not OCR)"
+    )
+    row = next(row for row in results["rows"]
+               if row.get("ours") and row["name"]["en"] == "heocr 0.4.6, defaults")
+    passed, total = row["cells"][column]["count"]
+    return (
+        f'<p><bdi dir="ltr">{e(row["name"][lang])}</bdi> · '
+        f'<strong><bdi dir="ltr">{passed} / {total}</bdi></strong> · {e(metric["label"][lang])}</p>'
+        f'<p class="note">{e(STR[lang]["pdf_scope"])} '
+        f'<a href="benchmarks.html#external-{e(card["id"])}"><bdi dir="ltr">{e(card["name"])}</bdi></a></p>'
+    )
+
+
 def render_digital_files(lang: str) -> str:
-    # This section uses only eval-signed, published Office v1 open or PDF-D open results when available.
-    # Pending cases are separate from the signed chooser data and its nearest-table behavior.
     t = STR[lang]
+    measured = {"PDF": render_pdf_result(lang)}
+    unmeasured = f'<p>{e(t["pending_read"])}</p>'
     choices = "".join(
         f'<details class="method" name="digital-format"><summary><bdi>{e(fmt)}</bdi> · {e(label)}</summary>'
-        f'<div class="benchmark-details-body"><p>{e(t["pending_read"])}</p></div></details>\n'
+        f'<div class="benchmark-details-body">{measured.get(fmt, unmeasured)}</div></details>\n'
         for fmt, label in t["formats"].items()
     )
     return (f'<section class="tool-result" aria-labelledby="digital-file">\n'

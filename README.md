@@ -113,30 +113,37 @@ python3 scripts/build_leaderboard.py --check
 The site, Hugging Face Space, and results dataset share the same results
 snapshot. Future snapshots are proposed through the submission repository.
 
-### Open leaderboard and submission guide
+### OLB-PR · Open leaderboard and submission guide
 
-The new open leaderboard and the Hebrew and English submission guides are
-built by `scripts/build_open_leaderboard.py`. Only the exact approved release
-data belongs at `open-leaderboard/results.json`. The JSON specifies the set
-release identity, download links under `links.sets` and `links.zenodo`, the
-public scorer link and its SHA-256, a scoring command and the reviewed rows.
-Add `links.submit` once the upload form is ready to open. Keep the preview
-directory outside the site checkout.
+Build the Hebrew and English submission guides from the instructions in
+[SUBMITTING.md](https://github.com/HeOCR/open-leaderboard-public/blob/main/SUBMITTING.md).
+The guides describe local scoring and the results-only PR. Send the two HTML
+hashes and any stylesheet changes to eval for wording review before merging.
+
+```sh
+python3 scripts/build_open_leaderboard.py --submit-only
+python3 scripts/build_open_leaderboard.py --submit-only --check
+```
+
+Only the exact approved release data belongs at `open-leaderboard/results.json`.
+The board build checks the release identity, download links under `links.sets`
+and `links.zenodo`, the public scorer link and its SHA-256, the scoring command
+and the reviewed rows. Keep the preview directory outside the site checkout.
 
 ```sh
 python3 scripts/build_open_leaderboard.py --data /path/to/results.json --sha256 <digest> --preview ../open-leaderboard-preview
 python3 scripts/build_open_leaderboard.py --data /path/to/results.json --sha256 <digest> --preview ../open-leaderboard-preview --check
 ```
 
-Review the two board pages, the two guides, the exact JSON, and the guide's
-example assets together. Record their SHA-256 values for eval. Keep
+Review the two board pages, the two guides and the exact JSON together.
+Record their SHA-256 values for eval. Keep
 `OPEN_LB_LIVE` off until eval signs the final files. Once signed, copy the
 approved results JSON into place, enable the switch, rebuild the four pages
 with `--sha256 <digest>` and verify that they match the signed preview. Run
 `apply_shell.py`, `build_system_tables.py`, `build_help.py` and
 `build_datasets.py` to update the links, then run their `--check` commands.
 
-The practice ZIP contains only untouched output from heocr 0.4.6. Its
+The legacy practice ZIP contains only untouched output from heocr 0.4.6. Its
 [example manifest](assets/open-leaderboard/example/manifest.json) records the
 two invented PNGs, the OCR command and the checksums for the wheel, the inputs,
 the two UTF-8 text files and the ZIP. Run the command once per image ID with

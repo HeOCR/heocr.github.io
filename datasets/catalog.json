@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-08",
   "datasets": [
     {
       "id": "HeOCR/htext-knesset-laws",
@@ -59,7 +59,7 @@
     },
     {
       "id": "HeOCR/htext-pby",
-      "revision": "aa1039d3b6d7f791c153c743458f02624bf2369a",
+      "revision": "dd2b84061c50dba037ac33739385487b52e31e2e",
       "group": "text",
       "title": "htext · Project Ben-Yehuda",
       "description": {
@@ -70,18 +70,18 @@
       "access": "public",
       "dois": [
         {
-          "id": "10.5281/zenodo.24770770",
-          "label": "pby-v3.2"
+          "id": "10.5281/zenodo.24981932",
+          "label": "pby-v3.3"
         }
       ],
       "counts": {
         "documents": null,
         "pages": null,
         "images": null,
-        "lines": 13573140,
+        "lines": 14042643,
         "words": null,
         "characters": null,
-        "bytes": 1207084753
+        "bytes": 1271733626
       },
       "partial_pages": null
     },
@@ -585,7 +585,7 @@
     },
     {
       "id": "HeOCR/hebrew-print-line-pairs",
-      "revision": "4dd8843d59b3faa8c2629190c148dd3fe612d88a",
+      "revision": "ecf72c55ccfb71ce755c1aa4f7eca526abba5782",
       "group": "real",
       "title": "Hebrew print line pairs",
       "description": {
@@ -604,18 +604,18 @@
           "label": "v1.1"
         },
         {
-          "id": "10.5281/zenodo.24770834",
-          "label": "v2-p7.1"
+          "id": "10.5281/zenodo.24981992",
+          "label": "v2-p7.2"
         }
       ],
       "counts": {
         "documents": null,
         "pages": null,
-        "images": 579533,
-        "lines": 579533,
+        "images": 578674,
+        "lines": 578674,
         "words": null,
         "characters": null,
-        "bytes": 14064539347
+        "bytes": 14062967431
       },
       "partial_pages": {
         "count": 326,
