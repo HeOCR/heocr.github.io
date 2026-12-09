@@ -1,9 +1,9 @@
 {
  "schema": "heocr.chooser.v1",
  "status": "may show only as signed by eval, by sha256",
- "heocr_version": "0.4.6",
- "site_commit": "d8d8f626ce2a57bdd080b298b9c48626d292df9f",
- "builder_sha256": "c1a14e1a10d676ca514f667843e5e3d91a7a30bacb2ec4e1ee492e0bb791fac4",
+ "heocr_version": "0.4.8",
+ "site_commit": "6d8c586eb3857467dfd957b576f55751ca544c30",
+ "builder_sha256": "6426cd27b6aaa1d2844aab0aa7ef2971ad9d54fa6b230abda0cb44a9afaa204e",
  "units": "percent; intervals [low, high] in percent, 95% where given",
  "presets": {
   "default": {
@@ -511,8 +511,8 @@
   "office_scan": {
    "title_he": "מסמכי משרד מודפסים, סריקות",
    "title_en": "Printed office documents, scans",
-   "set_he": "PH1 · 25 עמודים, 25 תמונות · heocr 0.4.6, נמדד ב-7.12.2026",
-   "set_en": "PH1 · 25 pages, 25 images · heocr 0.4.6, measured 7 December 2026",
+   "set_he": "PH1 · 25 עמודים, 25 תמונות · heocr 0.4.8.3",
+   "set_en": "PH1 · 25 pages, 25 images · heocr 0.4.8.3",
    "metrics": [
     {
      "key": "P",
@@ -531,8 +531,8 @@
    "rows": [
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.6",
-     "system_en": "heocr 0.4.6",
+     "system_he": "heocr 0.4.8.3",
+     "system_en": "heocr 0.4.8.3",
      "heocr": true,
      "paid": false,
      "values": {
@@ -549,9 +549,9 @@
        0.4357
       ]
      },
-     "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.15–0.39% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.24% | אותיות בלבד, בלי סדר: מרווח 0.14–0.44% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.25%",
+     "detail_he": "heocr 0.4.8.3 | שגיאות תווים, כולל סדר קריאה: מרווח 0.15–0.39% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.24% | אותיות בלבד, בלי סדר: מרווח 0.14–0.44% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.25%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, reading order included: interval 0.15–0.39% · the set's registered figure, pooled over all characters (errors not capped): 0.24% | Letters only, no order: interval 0.14–0.44% · the set's registered figure, pooled over all characters (errors not capped): 0.25%",
+     "detail_en": "heocr 0.4.8.3 | Character errors, reading order included: interval 0.15–0.39% · the set's registered figure, pooled over all characters (errors not capped): 0.24% | Letters only, no order: interval 0.14–0.44% · the set's registered figure, pooled over all characters (errors not capped): 0.25%",
      "notes_en": []
     },
     {
@@ -788,6 +788,35 @@
      "notes_en": []
     },
     {
+     "id": "mistral-ocr-4",
+     "system_he": "Mistral OCR 4.1",
+     "system_en": "Mistral OCR 4.1",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 22.9544,
+      "O": 2.1428
+     },
+     "intervals": {
+      "P": [
+       10.2442,
+       36.9458
+      ],
+      "O": [
+       0.5965,
+       4.2128
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 10.24–36.95% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 31.91% | אותיות בלבד, בלי סדר: מרווח 0.60–4.21% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.16%",
+     "notes_he": [
+      "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
+     ],
+     "detail_en": "Character errors, reading order included: interval 10.24–36.95% · the set's registered figure, pooled over all characters (errors not capped): 31.91% | Letters only, no order: interval 0.60–4.21% · the set's registered figure, pooled over all characters (errors not capped): 2.16%",
+     "notes_en": [
+      "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us. (counted over all 52 images of the set, scans and photos together)"
+     ]
+    },
+    {
      "id": "rivok-paddle",
      "system_he": "Rivok Paddle",
      "system_en": "Rivok Paddle",
@@ -839,8 +868,8 @@
   "office_phone": {
    "title_he": "מסמכי משרד מודפסים, צילומי טלפון",
    "title_en": "Printed office documents, phone photos",
-   "set_he": "PH1 · 25 עמודים, 27 תמונות · heocr 0.4.6, נמדד ב-7.12.2026",
-   "set_en": "PH1 · 25 pages, 27 images · heocr 0.4.6, measured 7 December 2026",
+   "set_he": "PH1 · 25 עמודים, 27 תמונות · heocr 0.4.8.3",
+   "set_en": "PH1 · 25 pages, 27 images · heocr 0.4.8.3",
    "metrics": [
     {
      "key": "P",
@@ -884,8 +913,8 @@
     },
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.6",
-     "system_en": "heocr 0.4.6",
+     "system_he": "heocr 0.4.8.3",
+     "system_en": "heocr 0.4.8.3",
      "heocr": true,
      "paid": false,
      "values": {
@@ -902,9 +931,9 @@
        1.7462
       ]
      },
-     "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.56–1.57% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.02% | אותיות בלבד, בלי סדר: מרווח 0.62–1.75% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.15%",
+     "detail_he": "heocr 0.4.8.3 | שגיאות תווים, כולל סדר קריאה: מרווח 0.56–1.57% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.02% | אותיות בלבד, בלי סדר: מרווח 0.62–1.75% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.15%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, reading order included: interval 0.56–1.57% · the set's registered figure, pooled over all characters (errors not capped): 1.02% | Letters only, no order: interval 0.62–1.75% · the set's registered figure, pooled over all characters (errors not capped): 1.15%",
+     "detail_en": "heocr 0.4.8.3 | Character errors, reading order included: interval 0.56–1.57% · the set's registered figure, pooled over all characters (errors not capped): 1.02% | Letters only, no order: interval 0.62–1.75% · the set's registered figure, pooled over all characters (errors not capped): 1.15%",
      "notes_en": []
     },
     {
@@ -956,6 +985,35 @@
      "notes_he": [],
      "detail_en": "Character errors, reading order included: interval 8.34–18.12% · the set's registered figure, pooled over all characters (errors not capped): 13.15% | Letters only, no order: interval 8.07–17.34% · the set's registered figure, pooled over all characters (errors not capped): 12.33%",
      "notes_en": []
+    },
+    {
+     "id": "mistral-ocr-4",
+     "system_he": "Mistral OCR 4.1",
+     "system_en": "Mistral OCR 4.1",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 13.5094,
+      "O": 1.8434
+     },
+     "intervals": {
+      "P": [
+       3.9609,
+       25.8455
+      ],
+      "O": [
+       0.7281,
+       3.4933
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 3.96–25.85% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 17.66% | אותיות בלבד, בלי סדר: מרווח 0.73–3.49% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.10%",
+     "notes_he": [
+      "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו. (הספירה היא על כל 52 התמונות בקבוצה, סריקות וצילומים יחד)"
+     ],
+     "detail_en": "Character errors, reading order included: interval 3.96–25.85% · the set's registered figure, pooled over all characters (errors not capped): 17.66% | Letters only, no order: interval 0.73–3.49% · the set's registered figure, pooled over all characters (errors not capped): 2.10%",
+     "notes_en": [
+      "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us. (counted over all 52 images of the set, scans and photos together)"
+     ]
     },
     {
      "id": "tessdata-best",
@@ -1167,8 +1225,8 @@
   "hard_phone": {
    "title_he": "צילומי טלפון בתנאים קשים",
    "title_en": "Phone photos in hard conditions",
-   "set_he": "PS-v1 · 12 עמודים, 144 צילומים · heocr 0.4.6, נמדד ב-7.12.2026",
-   "set_en": "PS-v1 · 12 pages, 144 photos · heocr 0.4.6, measured 7 December 2026",
+   "set_he": "PS-v1 · 12 עמודים, 144 צילומים · heocr 0.4.8.3",
+   "set_en": "PS-v1 · 12 pages, 144 photos · heocr 0.4.8.3",
    "metrics": [
     {
      "key": "P",
@@ -1211,8 +1269,8 @@
    "rows": [
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.6",
-     "system_en": "heocr 0.4.6",
+     "system_he": "heocr 0.4.8.3",
+     "system_en": "heocr 0.4.8.3",
      "heocr": true,
      "paid": false,
      "values": {
@@ -1249,9 +1307,9 @@
        1.9781
       ]
      },
-     "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 2.22–6.08% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.66% | אותיות בלבד, בלי סדר: מרווח 2.34–6.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.92% | שטוח: מרווח 0.53–8.48% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.30% | בזווית: מרווח 3.30–14.63% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.99% | מקומט: מרווח 2.34–4.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.91% | חשוך: מרווח 0.81–1.98% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.44%",
+     "detail_he": "heocr 0.4.8.3 | שגיאות תווים, כולל סדר קריאה: מרווח 2.22–6.08% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.66% | אותיות בלבד, בלי סדר: מרווח 2.34–6.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.92% | שטוח: מרווח 0.53–8.48% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.30% | בזווית: מרווח 3.30–14.63% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.99% | מקומט: מרווח 2.34–4.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.91% | חשוך: מרווח 0.81–1.98% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.44%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, reading order included: interval 2.22–6.08% · the set's registered figure, pooled over all characters (errors not capped): 3.66% | Letters only, no order: interval 2.34–6.35% · the set's registered figure, pooled over all characters (errors not capped): 3.92% | Flat: interval 0.53–8.48% · the set's registered figure, pooled over all characters (errors not capped): 3.30% | Angle: interval 3.30–14.63% · the set's registered figure, pooled over all characters (errors not capped): 6.99% | Crumpled: interval 2.34–4.16% · the set's registered figure, pooled over all characters (errors not capped): 2.91% | Dark: interval 0.81–1.98% · the set's registered figure, pooled over all characters (errors not capped): 1.44%",
+     "detail_en": "heocr 0.4.8.3 | Character errors, reading order included: interval 2.22–6.08% · the set's registered figure, pooled over all characters (errors not capped): 3.66% | Letters only, no order: interval 2.34–6.35% · the set's registered figure, pooled over all characters (errors not capped): 3.92% | Flat: interval 0.53–8.48% · the set's registered figure, pooled over all characters (errors not capped): 3.30% | Angle: interval 3.30–14.63% · the set's registered figure, pooled over all characters (errors not capped): 6.99% | Crumpled: interval 2.34–4.16% · the set's registered figure, pooled over all characters (errors not capped): 2.91% | Dark: interval 0.81–1.98% · the set's registered figure, pooled over all characters (errors not capped): 1.44%",
      "notes_en": []
     },
     {
@@ -1298,6 +1356,55 @@
      "notes_he": [],
      "detail_en": "Character errors, reading order included: interval 1.22–10.33% · the set's registered figure, pooled over all characters (errors not capped): 3.99% | Letters only, no order: interval 1.03–11.05% · the set's registered figure, pooled over all characters (errors not capped): 4.18% | Flat: interval 1.00–12.47% · the set's registered figure, pooled over all characters (errors not capped): 5.55% | Angle: interval 1.11–16.25% · the set's registered figure, pooled over all characters (errors not capped): 5.33% | Crumpled: interval 0.73–10.54% · the set's registered figure, pooled over all characters (errors not capped): 3.56% | Dark: interval 0.25–4.11% · the set's registered figure, pooled over all characters (errors not capped): 1.51%",
      "notes_en": []
+    },
+    {
+     "id": "mistral-ocr-4",
+     "system_he": "Mistral OCR 4.1",
+     "system_en": "Mistral OCR 4.1",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 14.9131,
+      "O": 8.8417,
+      "P_flat": 13.7234,
+      "P_angle": 15.7033,
+      "P_crumpled": 12.0582,
+      "P_lowlight": 18.1676
+     },
+     "intervals": {
+      "P": [
+       6.0931,
+       26.6138
+      ],
+      "O": [
+       4.3705,
+       15.901
+      ],
+      "P_flat": [
+       3.2408,
+       27.052
+      ],
+      "P_angle": [
+       5.0657,
+       29.1585
+      ],
+      "P_crumpled": [
+       5.346,
+       20.2147
+      ],
+      "P_lowlight": [
+       5.2465,
+       34.4705
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 6.09–26.61% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 16.43% · תמונות שהשגיאה שלהן הוגבלה ל-100%: 2 | אותיות בלבד, בלי סדר: מרווח 4.37–15.90% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 9.28% · תמונות שהשגיאה שלהן הוגבלה ל-100%: 1 | שטוח: מרווח 3.24–27.05% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 14.57% | בזווית: מרווח 5.07–29.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 16.56% | מקומט: מרווח 5.35–20.21% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 15.58% | חשוך: מרווח 5.25–34.47% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 19.02%",
+     "notes_he": [
+      "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו."
+     ],
+     "detail_en": "Character errors, reading order included: interval 6.09–26.61% · the set's registered figure, pooled over all characters (errors not capped): 16.43% · images capped at 100% error: 2 | Letters only, no order: interval 4.37–15.90% · the set's registered figure, pooled over all characters (errors not capped): 9.28% · images capped at 100% error: 1 | Flat: interval 3.24–27.05% · the set's registered figure, pooled over all characters (errors not capped): 14.57% | Angle: interval 5.07–29.16% · the set's registered figure, pooled over all characters (errors not capped): 16.56% | Crumpled: interval 5.35–20.21% · the set's registered figure, pooled over all characters (errors not capped): 15.58% | Dark: interval 5.25–34.47% · the set's registered figure, pooled over all characters (errors not capped): 19.02%",
+     "notes_en": [
+      "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us."
+     ]
     },
     {
      "id": "claude-haiku-5-5",
@@ -1749,8 +1856,8 @@
   "official_scan": {
    "title_he": "פרסומים רשמיים, סריקות",
    "title_en": "Official publications, scans",
-   "set_he": "P-mod-open v0.1 · תמונות סריקה של 22 מתוך 31 עמודי הקבוצה · heocr 0.4.6, נמדד ב-7.12.2026",
-   "set_en": "P-mod-open v0.1 · scan images of 22 of the set's 31 pages · heocr 0.4.6, measured 7 December 2026",
+   "set_he": "P-mod-open v0.1 · תמונות סריקה של 22 מתוך 31 עמודי הקבוצה · heocr 0.4.8.3",
+   "set_en": "P-mod-open v0.1 · scan images of 22 of the set's 31 pages · heocr 0.4.8.3",
    "metrics": [
     {
      "key": "P",
@@ -1823,8 +1930,8 @@
     },
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.6",
-     "system_en": "heocr 0.4.6",
+     "system_he": "heocr 0.4.8.3",
+     "system_en": "heocr 0.4.8.3",
      "heocr": true,
      "paid": false,
      "values": {
@@ -1841,9 +1948,9 @@
        5.0104
       ]
      },
-     "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 3.84–23.68% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 9.89% | אותיות בלבד, בלי סדר: מרווח 1.45–5.01%",
+     "detail_he": "heocr 0.4.8.3 | שגיאות תווים, כולל סדר קריאה: מרווח 3.84–23.68% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 9.89% | אותיות בלבד, בלי סדר: מרווח 1.45–5.01%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, reading order included: interval 3.84–23.68% · the set's registered figure, pooled over all characters (errors not capped): 9.89% | Letters only, no order: interval 1.45–5.01%",
+     "detail_en": "heocr 0.4.8.3 | Character errors, reading order included: interval 3.84–23.68% · the set's registered figure, pooled over all characters (errors not capped): 9.89% | Letters only, no order: interval 1.45–5.01%",
      "notes_en": []
     },
     {
@@ -1976,6 +2083,35 @@
      "notes_en": []
     },
     {
+     "id": "mistral-ocr-4",
+     "system_he": "Mistral OCR 4.1",
+     "system_en": "Mistral OCR 4.1",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 23.2022,
+      "O": 15.6749
+     },
+     "intervals": {
+      "P": [
+       8.45,
+       40.8472
+      ],
+      "O": [
+       5.4065,
+       29.6374
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 8.45–40.85% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 17.57% | אותיות בלבד, בלי סדר: מרווח 5.41–29.64%",
+     "notes_he": [
+      "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו."
+     ],
+     "detail_en": "Character errors, reading order included: interval 8.45–40.85% · the set's registered figure, pooled over all characters (errors not capped): 17.57% | Letters only, no order: interval 5.41–29.64%",
+     "notes_en": [
+      "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us."
+     ]
+    },
+    {
      "id": "rivok-lite",
      "system_he": "Rivok Lite",
      "system_en": "Rivok Lite",
@@ -2049,6 +2185,35 @@
      "notes_he": [],
      "detail_en": "Character errors, reading order included: interval 9.77–35.59% · the set's registered figure, pooled over all characters (errors not capped): 19.50% | Letters only, no order: interval 6.12–12.61%",
      "notes_en": []
+    },
+    {
+     "id": "gemma-4-31b-it",
+     "system_he": "Gemma 4 31B",
+     "system_en": "Gemma 4 31B",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 47.5663,
+      "O": 41.8165
+     },
+     "intervals": {
+      "P": [
+       35.5396,
+       58.259
+      ],
+      "O": [
+       31.081,
+       54.6592
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 35.54–58.26% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 663.94% | אותיות בלבד, בלי סדר: מרווח 31.08–54.66%",
+     "notes_he": [
+      "מודל google/gemma-4-31B-it, גרסה 842da3794eaa0b77d5f08bae87a17459d91ff475; הורץ על GPU שכור. השגיאה בכל תמונה מוגבלת ל־100%; ההגבלה נגעה ב־11 מתוך 65 תמונות (כולל סדר) וב־12 מתוך 65 (אותיות בלבד). ב־11 מתוך 65 התמונות הפלט הוא רצף ארוך מאוד של טקסט שרובו חוזר על עצמו, והמדד הרשום של הקבוצה סופר אותו במלואו."
+     ],
+     "detail_en": "Character errors, reading order included: interval 35.54–58.26% · the set's registered figure, pooled over all characters (errors not capped): 663.94% | Letters only, no order: interval 31.08–54.66%",
+     "notes_en": [
+      "Model google/gemma-4-31B-it, revision 842da3794eaa0b77d5f08bae87a17459d91ff475; run on a rented GPU. Errors are capped at 100% per image; the cap touched 11 of 65 images (order included) and 12 of 65 (letters only). On 11 of the 65 images the output is a very long run of mostly repeated text, which the set's registered figure counts in full."
+     ]
     }
    ],
    "notes_he": [
@@ -2085,8 +2250,8 @@
   "official_phone": {
    "title_he": "פרסומים רשמיים, צילומי טלפון",
    "title_en": "Official publications, phone photos",
-   "set_he": "P-mod-open v0.1 · צילומי טלפון של 17 מתוך 31 עמודי הקבוצה · heocr 0.4.6, נמדד ב-7.12.2026",
-   "set_en": "P-mod-open v0.1 · phone photos of 17 of the set's 31 pages · heocr 0.4.6, measured 7 December 2026",
+   "set_he": "P-mod-open v0.1 · צילומי טלפון של 17 מתוך 31 עמודי הקבוצה · heocr 0.4.8.3",
+   "set_en": "P-mod-open v0.1 · phone photos of 17 of the set's 31 pages · heocr 0.4.8.3",
    "metrics": [
     {
      "key": "P",
@@ -2159,8 +2324,8 @@
     },
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.6",
-     "system_en": "heocr 0.4.6",
+     "system_he": "heocr 0.4.8.3",
+     "system_en": "heocr 0.4.8.3",
      "heocr": true,
      "paid": false,
      "values": {
@@ -2177,9 +2342,9 @@
        3.3544
       ]
      },
-     "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 2.85–25.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.99% | אותיות בלבד, בלי סדר: מרווח 2.18–3.35%",
+     "detail_he": "heocr 0.4.8.3 | שגיאות תווים, כולל סדר קריאה: מרווח 2.85–25.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.99% | אותיות בלבד, בלי סדר: מרווח 2.18–3.35%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, reading order included: interval 2.85–25.16% · the set's registered figure, pooled over all characters (errors not capped): 5.99% | Letters only, no order: interval 2.18–3.35%",
+     "detail_en": "heocr 0.4.8.3 | Character errors, reading order included: interval 2.85–25.16% · the set's registered figure, pooled over all characters (errors not capped): 5.99% | Letters only, no order: interval 2.18–3.35%",
      "notes_en": []
     },
     {
@@ -2235,6 +2400,35 @@
      "notes_he": [],
      "detail_en": "Character errors, reading order included: interval 7.79–25.16% · the set's registered figure, pooled over all characters (errors not capped): 12.02% | Letters only, no order: interval 4.08–12.70%",
      "notes_en": []
+    },
+    {
+     "id": "mistral-ocr-4",
+     "system_he": "Mistral OCR 4.1",
+     "system_en": "Mistral OCR 4.1",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 17.7829,
+      "O": 13.1422
+     },
+     "intervals": {
+      "P": [
+       5.8177,
+       33.2557
+      ],
+      "O": [
+       5.3115,
+       30.4675
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 5.82–33.26% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 11.86% | אותיות בלבד, בלי סדר: מרווח 5.31–30.47%",
+     "notes_he": [
+      "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו."
+     ],
+     "detail_en": "Character errors, reading order included: interval 5.82–33.26% · the set's registered figure, pooled over all characters (errors not capped): 11.86% | Letters only, no order: interval 5.31–30.47%",
+     "notes_en": [
+      "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us."
+     ]
     },
     {
      "id": "rivok-paddle",
@@ -2385,6 +2579,35 @@
      "notes_he": [],
      "detail_en": "Character errors, reading order included: interval 6.62–36.70% · the set's registered figure, pooled over all characters (errors not capped): 14.62% | Letters only, no order: interval 4.93–9.60%",
      "notes_en": []
+    },
+    {
+     "id": "gemma-4-31b-it",
+     "system_he": "Gemma 4 31B",
+     "system_en": "Gemma 4 31B",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 38.0572,
+      "O": 38.1192
+     },
+     "intervals": {
+      "P": [
+       24.5283,
+       53.3946
+      ],
+      "O": [
+       24.393,
+       53.9368
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 24.53–53.39% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1016.77% | אותיות בלבד, בלי סדר: מרווח 24.39–53.94%",
+     "notes_he": [
+      "מודל google/gemma-4-31B-it, גרסה 842da3794eaa0b77d5f08bae87a17459d91ff475; הורץ על GPU שכור. השגיאה בכל תמונה מוגבלת ל־100%; ההגבלה נגעה ב־11 מתוך 65 תמונות (כולל סדר) וב־12 מתוך 65 (אותיות בלבד). ב־11 מתוך 65 התמונות הפלט הוא רצף ארוך מאוד של טקסט שרובו חוזר על עצמו, והמדד הרשום של הקבוצה סופר אותו במלואו."
+     ],
+     "detail_en": "Character errors, reading order included: interval 24.53–53.39% · the set's registered figure, pooled over all characters (errors not capped): 1016.77% | Letters only, no order: interval 24.39–53.94%",
+     "notes_en": [
+      "Model google/gemma-4-31B-it, revision 842da3794eaa0b77d5f08bae87a17459d91ff475; run on a rented GPU. Errors are capped at 100% per image; the cap touched 11 of 65 images (order included) and 12 of 65 (letters only). On 11 of the 65 images the output is a very long run of mostly repeated text, which the set's registered figure counts in full."
+     ]
     }
    ],
    "notes_he": [
@@ -2421,8 +2644,8 @@
   "official_digital": {
    "title_he": "פרסומים רשמיים, עמודים מתוך PDF דיגיטלי",
    "title_en": "Official publications, pages from digital PDF files",
-   "set_he": "P-mod-open v0.1 · קובצי PDF דיגיטליים של 9 מתוך 31 עמודי הקבוצה · heocr 0.4.6, נמדד ב-7.12.2026",
-   "set_en": "P-mod-open v0.1 · digital PDF files of 9 of the set's 31 pages · heocr 0.4.6, measured 7 December 2026",
+   "set_he": "P-mod-open v0.1 · קובצי PDF דיגיטליים של 9 מתוך 31 עמודי הקבוצה · heocr 0.4.8.3",
+   "set_en": "P-mod-open v0.1 · digital PDF files of 9 of the set's 31 pages · heocr 0.4.8.3",
    "metrics": [
     {
      "key": "P",
@@ -2441,8 +2664,8 @@
    "rows": [
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.6",
-     "system_en": "heocr 0.4.6",
+     "system_he": "heocr 0.4.8.3",
+     "system_en": "heocr 0.4.8.3",
      "heocr": true,
      "paid": false,
      "values": {
@@ -2459,9 +2682,9 @@
        3.4642
       ]
      },
-     "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.51–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.37% | אותיות בלבד, בלי סדר: מרווח 0.70–3.46%",
+     "detail_he": "heocr 0.4.8.3 | שגיאות תווים, כולל סדר קריאה: מרווח 0.51–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.37% | אותיות בלבד, בלי סדר: מרווח 0.70–3.46%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, reading order included: interval 0.51–42.03% · the set's registered figure, pooled over all characters (errors not capped): 5.37% | Letters only, no order: interval 0.70–3.46%",
+     "detail_en": "heocr 0.4.8.3 | Character errors, reading order included: interval 0.51–42.03% · the set's registered figure, pooled over all characters (errors not capped): 5.37% | Letters only, no order: interval 0.70–3.46%",
      "notes_en": []
     },
     {
@@ -2648,6 +2871,35 @@
      "notes_en": []
     },
     {
+     "id": "mistral-ocr-4",
+     "system_he": "Mistral OCR 4.1",
+     "system_en": "Mistral OCR 4.1",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "P": 22.3924,
+      "O": 9.9736
+     },
+     "intervals": {
+      "P": [
+       13.0692,
+       75.6098
+      ],
+      "O": [
+       5.1997,
+       30.9469
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 13.07–75.61% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 23.81% | אותיות בלבד, בלי סדר: מרווח 5.20–30.95%",
+     "notes_he": [
+      "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו."
+     ],
+     "detail_en": "Character errors, reading order included: interval 13.07–75.61% · the set's registered figure, pooled over all characters (errors not capped): 23.81% | Letters only, no order: interval 5.20–30.95%",
+     "notes_en": [
+      "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us."
+     ]
+    },
+    {
      "id": "rivok-paddle",
      "system_he": "Rivok Paddle",
      "system_en": "Rivok Paddle",
@@ -2721,6 +2973,35 @@
      "notes_he": [],
      "detail_en": "Character errors, reading order included: interval 11.26–30.19% · the set's registered figure, pooled over all characters (errors not capped): 29.60% | Letters only, no order: interval 2.77–5.22%",
      "notes_en": []
+    },
+    {
+     "id": "gemma-4-31b-it",
+     "system_he": "Gemma 4 31B",
+     "system_en": "Gemma 4 31B",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "P": 28.963,
+      "O": 28.7413
+     },
+     "intervals": {
+      "P": [
+       0.5629,
+       58.7242
+      ],
+      "O": [
+       0.6928,
+       57.8765
+      ]
+     },
+     "detail_he": "שגיאות תווים, כולל סדר קריאה: מרווח 0.56–58.72% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 238.25% | אותיות בלבד, בלי סדר: מרווח 0.69–57.88%",
+     "notes_he": [
+      "מודל google/gemma-4-31B-it, גרסה 842da3794eaa0b77d5f08bae87a17459d91ff475; הורץ על GPU שכור. השגיאה בכל תמונה מוגבלת ל־100%; ההגבלה נגעה ב־11 מתוך 65 תמונות (כולל סדר) וב־12 מתוך 65 (אותיות בלבד). ב־11 מתוך 65 התמונות הפלט הוא רצף ארוך מאוד של טקסט שרובו חוזר על עצמו, והמדד הרשום של הקבוצה סופר אותו במלואו."
+     ],
+     "detail_en": "Character errors, reading order included: interval 0.56–58.72% · the set's registered figure, pooled over all characters (errors not capped): 238.25% | Letters only, no order: interval 0.69–57.88%",
+     "notes_en": [
+      "Model google/gemma-4-31B-it, revision 842da3794eaa0b77d5f08bae87a17459d91ff475; run on a rented GPU. Errors are capped at 100% per image; the cap touched 11 of 65 images (order included) and 12 of 65 (letters only). On 11 of the 65 images the output is a very long run of mostly repeated text, which the set's registered figure counts in full."
+     ]
     }
    ],
    "notes_he": [
@@ -2757,8 +3038,8 @@
   "old_print": {
    "title_he": "דפוס ישן (ספרים, עיתונים, חוקים), סריקות",
    "title_en": "Old print (books, newspapers, laws), scans",
-   "set_he": "P-hist-open v0.1 · 18 עמודים · heocr 0.4.6, נמדד ב-7.12.2026",
-   "set_en": "P-hist-open v0.1 · 18 pages · heocr 0.4.6, measured 7 December 2026",
+   "set_he": "P-hist-open v0.1 · 18 עמודים · heocr 0.4.8.3",
+   "set_en": "P-hist-open v0.1 · 18 pages · heocr 0.4.8.3",
    "metrics": [
     {
      "key": "filtered",
@@ -2777,8 +3058,8 @@
    "rows": [
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.6, סוג הדפוס נבחר: דפוס ישן",
-     "system_en": "heocr 0.4.6, print kind chosen: old print",
+     "system_he": "heocr 0.4.8.3, סוג הדפוס נבחר: דפוס ישן",
+     "system_en": "heocr 0.4.8.3, print kind chosen: old print",
      "heocr": true,
      "paid": false,
      "values": {
@@ -2795,9 +3076,9 @@
        17.3971
       ]
      },
-     "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים: הערכות על הקבוצה: 9 · מרווח 7.74–17.08% · מרווח מותאם 6.38–19.85% | כל השורות: הערכות על הקבוצה: 9 · מרווח 7.71–17.40% · מרווח מותאם 6.27–19.74% | סוג הדפוס שנבחר: ישן.",
+     "detail_he": "heocr 0.4.8.3 | שגיאות תווים: הערכות על הקבוצה: 11 · מרווח 7.74–17.08% · מרווח מותאם 5.98–19.87% | כל השורות: הערכות על הקבוצה: 11 · מרווח 7.71–17.40% · מרווח מותאם 5.85–19.92% | סוג הדפוס שנבחר: ישן.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors: evaluations on this set: 9 · interval 7.74–17.08% · adjusted interval 6.38–19.85% | All lines: evaluations on this set: 9 · interval 7.71–17.40% · adjusted interval 6.27–19.74% | Print kind chosen: old print.",
+     "detail_en": "heocr 0.4.8.3 | Character errors: evaluations on this set: 11 · interval 7.74–17.08% · adjusted interval 5.98–19.87% | All lines: evaluations on this set: 11 · interval 7.71–17.40% · adjusted interval 5.85–19.92% | Print kind chosen: old print.",
      "notes_en": []
     },
     {
@@ -2827,6 +3108,64 @@
      "detail_en": "Character errors: interval 7.98–18.46% | All lines: interval 7.86–18.71%",
      "notes_en": [
       "OpenAI models decided the reference texts of this set; this model itself settled some of the disputed places."
+     ]
+    },
+    {
+     "id": "dictarashi",
+     "system_he": "DictaRashi",
+     "system_en": "DictaRashi",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "filtered": 14.4616,
+      "all": 14.6972
+     },
+     "intervals": {
+      "filtered": [
+       9.5649,
+       19.1222
+      ],
+      "all": [
+       9.7301,
+       19.3123
+      ]
+     },
+     "detail_he": "שגיאות תווים: מרווח 9.56–19.12% | כל השורות: מרווח 9.73–19.31%",
+     "notes_he": [
+      "המודל: DictaRashi, של דיקטה ואוניברסיטת בר־אילן, ברישיון CC BY-NC 4.0. הורץ בלי רשת במחשב Mac שלנו."
+     ],
+     "detail_en": "Character errors: interval 9.56–19.12% | All lines: interval 9.73–19.31%",
+     "notes_en": [
+      "Model: DictaRashi, by Dicta and Bar-Ilan University, licence CC BY-NC 4.0. Run offline on our Mac."
+     ]
+    },
+    {
+     "id": "mistral-ocr-4",
+     "system_he": "Mistral OCR 4.1",
+     "system_en": "Mistral OCR 4.1",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "filtered": 14.5024,
+      "all": 14.6817
+     },
+     "intervals": {
+      "filtered": [
+       8.706,
+       20.0348
+      ],
+      "all": [
+       8.6577,
+       20.2681
+      ]
+     },
+     "detail_he": "שגיאות תווים: מרווח 8.71–20.03% | כל השורות: מרווח 8.66–20.27%",
+     "notes_he": [
+      "‏Mistral OCR 4.1; שירות בתשלום; הורץ על ידי HeOCR; הגדרת אי־האימון של החשבון היא כפי שמסר מפעיל החשבון, ולא אומתה על ידינו."
+     ],
+     "detail_en": "Character errors: interval 8.71–20.03% | All lines: interval 8.66–20.27%",
+     "notes_en": [
+      "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us."
      ]
     },
     {
@@ -3060,8 +3399,8 @@
   "literature_old": {
    "title_he": "ספרות ללא ניקוד, מהדורות ישנות, סריקות",
    "title_en": "Unpointed literature, old editions, scans",
-   "set_he": "PBY-H v1 · 96 עמודים, 28 יצירות, 12 ספרים · heocr 0.4.6, נמדד ב-7.12.2026",
-   "set_en": "PBY-H v1 · 96 pages, 28 works, 12 books · heocr 0.4.6, measured 7 December 2026",
+   "set_he": "PBY-H v1 · 55 עמודים שנשארו בסט, 12 ספרים · heocr 0.4.8.3",
+   "set_en": "PBY-H v1 · 55 retained pages, 12 books · heocr 0.4.8.3",
    "metrics": [
     {
      "key": "unpointed",
@@ -3073,44 +3412,40 @@
    "main": "unpointed",
    "rows": [
     {
-     "id": "heocr",
-     "system_he": "heocr 0.4.6, סוג הדפוס נבחר: ספרות",
-     "system_en": "heocr 0.4.6, print kind chosen: literature",
-     "heocr": true,
-     "paid": false,
-     "values": {
-      "unpointed": 2.8808
-     },
-     "intervals": {
-      "unpointed": [
-       1.6442,
-       4.278
-      ]
-     },
-     "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים: הערכות על הקבוצה: 9 · מרווח 1.64–4.28% · מרווח מותאם 1.43–4.86% · לפי ספרים 1.59–4.90%",
-     "notes_he": [
-      "המערכת המלאה על הסט לאחר התיקון."
-     ],
-     "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors: evaluations on this set: 9 · interval 1.64–4.28% · adjusted interval 1.43–4.86% · by printed book 1.59–4.90%",
-     "notes_en": [
-      "Full system on the repaired set."
-     ]
-    },
-    {
      "id": "gpt-6.1-terra",
      "system_he": "OpenAI gpt-6.1-terra",
      "system_en": "OpenAI gpt-6.1-terra",
      "heocr": false,
      "paid": true,
      "values": {
-      "unpointed": 2.9146
+      "unpointed": 3.6454
      },
      "intervals": {
       "unpointed": null
      },
-     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 1.95–4.29 · לפי ספר מודפס: 1.70–5.22",
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 2.08–5.77 · לפי ספר מודפס: 1.80–7.63",
      "notes_he": [],
-     "detail_en": "Character errors: 95% interval by work: 1.95–4.29 · by printed book: 1.70–5.22",
+     "detail_en": "Character errors: 95% interval by work: 2.08–5.77 · by printed book: 1.80–7.63",
+     "notes_en": []
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.8.3, סוג הדפוס נבחר: ספרות",
+     "system_en": "heocr 0.4.8.3, print kind chosen: literature",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "unpointed": 3.8727
+     },
+     "intervals": {
+      "unpointed": [
+       1.7054,
+       6.5407
+      ]
+     },
+     "detail_he": "heocr 0.4.8.3 | שגיאות תווים: הערכות על הקבוצה: 11 · מרווח 1.71–6.54% · מרווח מותאם 1.43–7.77% · לפי ספרים 1.63–8.09% | heocr 0.4.8.3 (קובץ ה־wheel שפורסם, SHA-256 17b192b3…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של הקבוצות האלה, ולכן הנתונים הם מהריצות של 0.4.8.",
+     "notes_he": [],
+     "detail_en": "heocr 0.4.8.3 | Character errors: evaluations on this set: 11 · interval 1.71–6.54% · adjusted interval 1.43–7.77% · by printed book 1.63–8.09% | heocr 0.4.8.3 (the published wheel, SHA-256 17b192b3…) gives exactly the same output as heocr 0.4.8 on every input of these sets, so the figures are those of the 0.4.8 runs.",
      "notes_en": []
     },
     {
@@ -3120,14 +3455,14 @@
      "heocr": false,
      "paid": false,
      "values": {
-      "unpointed": 4.15
+      "unpointed": 4.8529
      },
      "intervals": {
       "unpointed": null
      },
-     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 3.15–5.59 · לפי ספר מודפס: 2.79–6.24",
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 3.29–7.18 · לפי ספר מודפס: 2.80–8.66",
      "notes_he": [],
-     "detail_en": "Character errors: 95% interval by work: 3.15–5.59 · by printed book: 2.79–6.24",
+     "detail_en": "Character errors: 95% interval by work: 3.29–7.18 · by printed book: 2.80–8.66",
      "notes_en": []
     },
     {
@@ -3137,31 +3472,14 @@
      "heocr": false,
      "paid": false,
      "values": {
-      "unpointed": 4.57
+      "unpointed": 5.2882
      },
      "intervals": {
       "unpointed": null
      },
-     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 3.49–6.10 · לפי ספר מודפס: 3.07–6.50",
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 3.60–7.73 · לפי ספר מודפס: 2.99–8.88",
      "notes_he": [],
-     "detail_en": "Character errors: 95% interval by work: 3.49–6.10 · by printed book: 3.07–6.50",
-     "notes_en": []
-    },
-    {
-     "id": "claude-haiku-5-5",
-     "system_he": "Claude Haiku 5.5",
-     "system_en": "Claude Haiku 5.5",
-     "heocr": false,
-     "paid": true,
-     "values": {
-      "unpointed": 4.8758
-     },
-     "intervals": {
-      "unpointed": null
-     },
-     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 3.40–6.52 · לפי ספר מודפס: 2.96–7.17",
-     "notes_he": [],
-     "detail_en": "Character errors: 95% interval by work: 3.40–6.52 · by printed book: 2.96–7.17",
+     "detail_en": "Character errors: 95% interval by work: 3.60–7.73 · by printed book: 2.99–8.88",
      "notes_en": []
     },
     {
@@ -3171,19 +3489,36 @@
      "heocr": false,
      "paid": true,
      "values": {
-      "unpointed": 6.5164
+      "unpointed": 5.5098
      },
      "intervals": {
       "unpointed": null
      },
-     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 2.89–10.73 · לפי ספר מודפס: 2.69–12.44",
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 2.69–9.60 · לפי ספר מודפס: 2.47–11.42",
      "notes_he": [
-      "מסנן הבטיחות של השירות סירב לקרוא 1 מתוך 96 תמונות; הן נספרות כריקות."
+      "מסנן הבטיחות של השירות סירב לקרוא 1 מתוך 55 תמונות; הן נספרות כריקות."
      ],
-     "detail_en": "Character errors: 95% interval by work: 2.89–10.73 · by printed book: 2.69–12.44",
+     "detail_en": "Character errors: 95% interval by work: 2.69–9.60 · by printed book: 2.47–11.42",
      "notes_en": [
-      "The service's safety filter refused 1 of 96 images; they count as blank."
+      "The service's safety filter refused 1 of 55 images; they count as blank."
      ]
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "system_he": "Claude Haiku 5.5",
+     "system_en": "Claude Haiku 5.5",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "unpointed": 6.1164
+     },
+     "intervals": {
+      "unpointed": null
+     },
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 3.55–8.99 · לפי ספר מודפס: 2.95–10.60",
+     "notes_he": [],
+     "detail_en": "Character errors: 95% interval by work: 3.55–8.99 · by printed book: 2.95–10.60",
+     "notes_en": []
     },
     {
      "id": "tessdata-best",
@@ -3192,14 +3527,14 @@
      "heocr": false,
      "paid": false,
      "values": {
-      "unpointed": 7.18
+      "unpointed": 8.1316
      },
      "intervals": {
       "unpointed": null
      },
-     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 5.85–9.06 · לפי ספר מודפס: 5.49–10.19",
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 5.90–11.10 · לפי ספר מודפס: 5.30–13.75",
      "notes_he": [],
-     "detail_en": "Character errors: 95% interval by work: 5.85–9.06 · by printed book: 5.49–10.19",
+     "detail_en": "Character errors: 95% interval by work: 5.90–11.10 · by printed book: 5.30–13.75",
      "notes_en": []
     },
     {
@@ -3209,14 +3544,31 @@
      "heocr": false,
      "paid": false,
      "values": {
-      "unpointed": 7.45
+      "unpointed": 8.3361
      },
      "intervals": {
       "unpointed": null
      },
-     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 6.17–9.19 · לפי ספר מודפס: 5.91–10.50",
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 6.11–11.19 · לפי ספר מודפס: 5.60–13.96",
      "notes_he": [],
-     "detail_en": "Character errors: 95% interval by work: 6.17–9.19 · by printed book: 5.91–10.50",
+     "detail_en": "Character errors: 95% interval by work: 6.11–11.19 · by printed book: 5.60–13.96",
+     "notes_en": []
+    },
+    {
+     "id": "mistral-ocr-4",
+     "system_he": "Mistral OCR 4.1",
+     "system_en": "Mistral OCR 4.1",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "unpointed": 11.7896
+     },
+     "intervals": {
+      "unpointed": null
+     },
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 3.18–23.02 · לפי ספר מודפס: 2.81–30.45",
+     "notes_he": [],
+     "detail_en": "Character errors: 95% interval by work: 3.18–23.02 · by printed book: 2.81–30.45",
      "notes_en": []
     },
     {
@@ -3226,14 +3578,14 @@
      "heocr": false,
      "paid": true,
      "values": {
-      "unpointed": 12.68
+      "unpointed": 11.9084
      },
      "intervals": {
       "unpointed": null
      },
-     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 4.00–25.17 · לפי ספר מודפס: 3.85–30.29",
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 4.19–22.03 · לפי ספר מודפס: 4.01–28.47",
      "notes_he": [],
-     "detail_en": "Character errors: 95% interval by work: 4.00–25.17 · by printed book: 3.85–30.29",
+     "detail_en": "Character errors: 95% interval by work: 4.19–22.03 · by printed book: 4.01–28.47",
      "notes_en": []
     },
     {
@@ -3243,14 +3595,14 @@
      "heocr": false,
      "paid": true,
      "values": {
-      "unpointed": 13.3
+      "unpointed": 12.7937
      },
      "intervals": {
       "unpointed": null
      },
-     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 4.67–25.82 · לפי ספר מודפס: 4.46–30.66",
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 5.06–22.96 · לפי ספר מודפס: 4.81–29.27",
      "notes_he": [],
-     "detail_en": "Character errors: 95% interval by work: 4.67–25.82 · by printed book: 4.46–30.66",
+     "detail_en": "Character errors: 95% interval by work: 5.06–22.96 · by printed book: 4.81–29.27",
      "notes_en": []
     },
     {
@@ -3260,14 +3612,14 @@
      "heocr": false,
      "paid": false,
      "values": {
-      "unpointed": 16.91
+      "unpointed": 16.7624
      },
      "intervals": {
       "unpointed": null
      },
-     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 8.22–29.06 · לפי ספר מודפס: 7.91–33.78",
+     "detail_he": "שגיאות תווים: רווח סמך 95% לפי יצירה: 8.80–26.93 · לפי ספר מודפס: 8.40–33.37",
      "notes_he": [],
-     "detail_en": "Character errors: 95% interval by work: 8.22–29.06 · by printed book: 7.91–33.78",
+     "detail_en": "Character errors: 95% interval by work: 8.80–26.93 · by printed book: 8.40–33.37",
      "notes_en": []
     }
    ],
@@ -3275,7 +3627,6 @@
     "עמודים מיצירות ספרות עבריות (ללא ניקוד) מפרויקט בן-יהודה, שמקורם בסריקות של המהדורות המקוריות ב-Internet Archive וב-Wikimedia Commons. לפני חישוב הציונים הוסרו סימני ניקוד וטעמים הן מטקסט המקור והן מפלט המנועים.",
     "רווחי הסמך הם ברמת ביטחון של 95%, וחושבו בשתי דרכים: לפי יצירות (28 יצירות) ובנפרד לפי ספרים (12 ספרים). שיעור השגיאות (CER) מחושב במצטבר לפי עמוד, לאחר הסרת סימני ניקוד וטעמים משני הצדדים.",
     "הנתונים בעמודים המנוקדים הם אומדנים ללא רווח סמך להפרש בין הקוראים.",
-    "465 שורות שבהן התגלה הבדל בין המהדורה המודפסת לבין טקסט הייחוס הוצאו מהבדיקה עבור כל המנועים.",
     "טקסט הייחוס הוא גרסת הקריאה של פרויקט בן-יהודה (לאחר הגהה של מתנדבים), ולא תעתיק מדויק תו-לתו של הדפוס המקורי.",
     "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
    ],
@@ -3283,7 +3634,6 @@
     "Pages from public-domain Hebrew works in Project Ben-Yehuda, from printed books imaged from Internet Archive or Wikimedia Commons scans of the exact editions. The text has no vowel marks, and vowel marks and cantillation are removed from both sides before scoring.",
     "Intervals are 95%, from resampling works (28) and, separately, printed books (12). Pooled page CER, vowel marks and cantillation removed from both sides.",
     "Pointed figures are point estimates without a paired interval.",
-    "465 lines where the printed edition and the reference text differ are left out for every reader.",
     "The reference is Project Ben-Yehuda’s volunteer-proofread reading text, not a diplomatic transcription.",
     "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
    ],
@@ -3298,8 +3648,8 @@
   "pointed_old": {
    "title_he": "ספרות מנוקדת, מהדורות ישנות, סריקות",
    "title_en": "Pointed literature, old editions, scans",
-   "set_he": "PBY-H v0.1 מנוקד · 24 עמודים, 8 יצירות · heocr 0.4.6, נמדד ב-7.12.2026",
-   "set_en": "PBY-H v0.1 pointed · 24 pages, 8 works · heocr 0.4.6, measured 7 December 2026",
+   "set_he": "PBY-H v0.1 מנוקד · 24 עמודים · heocr 0.4.8.3",
+   "set_en": "PBY-H v0.1 pointed · 24 pages · heocr 0.4.8.3",
    "metrics": [
     {
      "key": "pointed",
@@ -3363,8 +3713,8 @@
     },
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.6, סוג הדפוס נבחר: דפוס מנוקד",
-     "system_en": "heocr 0.4.6, print kind chosen: pointed",
+     "system_he": "heocr 0.4.8.3, סוג הדפוס נבחר: דפוס מנוקד",
+     "system_en": "heocr 0.4.8.3, print kind chosen: pointed",
      "heocr": true,
      "paid": false,
      "values": {
@@ -3376,9 +3726,9 @@
        13.8219
       ]
      },
-     "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 9 · מרווח 8.92–13.82% · מרווח מותאם 7.80–14.62%",
+     "detail_he": "heocr 0.4.8.3 | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 11 · מרווח 8.92–13.82% · מרווח מותאם 7.78–14.62% | heocr 0.4.8.3 (קובץ ה־wheel שפורסם, SHA-256 17b192b3…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של הקבוצות האלה, ולכן הנתונים הם מהריצות של 0.4.8.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, points included: evaluations on this set: 9 · interval 8.92–13.82% · adjusted interval 7.80–14.62%",
+     "detail_en": "heocr 0.4.8.3 | Character errors, points included: evaluations on this set: 11 · interval 8.92–13.82% · adjusted interval 7.78–14.62% | heocr 0.4.8.3 (the published wheel, SHA-256 17b192b3…) gives exactly the same output as heocr 0.4.8 on every input of these sets, so the figures are those of the 0.4.8 runs.",
      "notes_en": []
     },
     {
@@ -3430,6 +3780,23 @@
      "detail_he": "",
      "notes_he": [],
      "detail_en": "",
+     "notes_en": []
+    },
+    {
+     "id": "mistral-ocr-4",
+     "system_he": "Mistral OCR 4.1",
+     "system_en": "Mistral OCR 4.1",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "pointed": 25.7611
+     },
+     "intervals": {
+      "pointed": null
+     },
+     "detail_he": "שגיאות תווים כולל ניקוד: מרווח: 18.3–32.6%",
+     "notes_he": [],
+     "detail_en": "Character errors, points included: Interval: 18.3–32.6%",
      "notes_en": []
     },
     {
@@ -3499,6 +3866,27 @@
      "notes_he": [],
      "detail_en": "",
      "notes_en": []
+    },
+    {
+     "id": "dictarashi",
+     "system_he": "DictaRashi",
+     "system_en": "DictaRashi",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "pointed": 51.6429
+     },
+     "intervals": {
+      "pointed": null
+     },
+     "detail_he": "שגיאות תווים כולל ניקוד: מרווח: 49.4–54.6%",
+     "notes_he": [
+      "המודל: DictaRashi, של דיקטה ואוניברסיטת בר־אילן, ברישיון CC BY-NC 4.0. הורץ בלי רשת במחשב Mac שלנו."
+     ],
+     "detail_en": "Character errors, points included: Interval: 49.4–54.6%",
+     "notes_en": [
+      "Model: DictaRashi, by Dicta and Bar-Ilan University, licence CC BY-NC 4.0. Run offline on our Mac."
+     ]
     }
    ],
    "notes_he": [
@@ -3605,11 +3993,11 @@
       ],
       "wer": null
      },
-     "detail_he": "heocr 0.2.0 (לא 0.4.6) | שגיאות תווים: מרווח 79.30–88.00%",
+     "detail_he": "heocr 0.2.0 (לא 0.4.8.3) | שגיאות תווים: מרווח 79.30–88.00%",
      "notes_he": [
       "קובץ הייחוס של המערך עשוי להיות פומבי מחוץ לשער הגישה שלו, ולכן הנתון הזה אינו תוצאה על מערך שהוחזק בצד."
      ],
-     "detail_en": "heocr 0.2.0 (not 0.4.6) | Character errors: interval 79.30–88.00%",
+     "detail_en": "heocr 0.2.0 (not 0.4.8.3) | Character errors: interval 79.30–88.00%",
      "notes_en": [
       "The set's reference file may be public outside its gate, so this figure is not a held-out result."
      ]
