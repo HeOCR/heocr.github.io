@@ -1102,11 +1102,1281 @@
     "id": "glotocr",
     "name": "GlotOCR Bench",
     "description": {
-      "he": "החלק העברי בסט סינתטי שיצרו אחרים (טקסט שהומר לתמונות).",
-      "en": "Hebrew subset of a synthetic set made by others (rendered text)."
+      "he": "החלק בכתב עברי בסט סינתטי שבנו אחרים (טקסט מרונדר).",
+      "en": "Hebrew-script part of a synthetic set made by others (rendered text)."
     },
     "sources": {
-      "GlotOCR Bench": "https://github.com/cisnlp/glotocr-bench"
+      "GlotOCR Bench": "https://github.com/cisnlp/glotocr-bench",
+      "Kargaran et al.": "https://arxiv.org/abs/2604.12978",
+      "GlotLID corpus": "https://huggingface.co/datasets/cis-lmu/glotlid-corpus"
+    },
+    "results": {
+      "source_sha256": "4b83a0984d40f28b0fb622643c1740c0168c73be2eb6200c1a2224c9e41eec86",
+      "neutral_comparison": true,
+      "paired_columns": [
+        1,
+        2
+      ],
+      "interval_places": 2,
+      "columns": [
+        {
+          "label": {
+            "he": "כל 100 המשפטים · שני הרינדורים · שגיאות תווים לפי המחברים",
+            "en": "All 100 sentences · Both renders · Authors’ character error"
+          }
+        },
+        {
+          "label": {
+            "he": "78 משפטים · שני הרינדורים · שגיאות תווים לפי המחברים",
+            "en": "78 sentences · Both renders · Authors’ character error"
+          }
+        },
+        {
+          "label": {
+            "he": "כל 100 המשפטים · רינדור רגיל · שגיאות תווים לפי המחברים",
+            "en": "All 100 sentences · Plain renders · Authors’ character error"
+          }
+        },
+        {
+          "label": {
+            "he": "78 משפטים · רינדור רגיל · שגיאות תווים לפי המחברים",
+            "en": "78 sentences · Plain renders · Authors’ character error"
+          }
+        },
+        {
+          "label": {
+            "he": "כל 100 המשפטים · רינדור מסמכים ישנים · שגיאות תווים לפי המחברים",
+            "en": "All 100 sentences · Old-document renders · Authors’ character error"
+          }
+        },
+        {
+          "label": {
+            "he": "78 משפטים · רינדור מסמכים ישנים · שגיאות תווים לפי המחברים",
+            "en": "78 sentences · Old-document renders · Authors’ character error"
+          }
+        },
+        {
+          "label": {
+            "he": "כל 100 המשפטים · שני הרינדורים · שגיאות תווים לפי המדד שלנו",
+            "en": "All 100 sentences · Both renders · Our character error"
+          }
+        },
+        {
+          "label": {
+            "he": "78 משפטים · שני הרינדורים · שגיאות תווים לפי המדד שלנו",
+            "en": "78 sentences · Both renders · Our character error"
+          }
+        },
+        {
+          "label": {
+            "he": "כל 100 המשפטים · רינדור רגיל · שגיאות תווים לפי המדד שלנו",
+            "en": "All 100 sentences · Plain renders · Our character error"
+          }
+        },
+        {
+          "label": {
+            "he": "78 משפטים · רינדור רגיל · שגיאות תווים לפי המדד שלנו",
+            "en": "78 sentences · Plain renders · Our character error"
+          }
+        },
+        {
+          "label": {
+            "he": "כל 100 המשפטים · רינדור מסמכים ישנים · שגיאות תווים לפי המדד שלנו",
+            "en": "All 100 sentences · Old-document renders · Our character error"
+          }
+        },
+        {
+          "label": {
+            "he": "78 משפטים · רינדור מסמכים ישנים · שגיאות תווים לפי המדד שלנו",
+            "en": "78 sentences · Old-document renders · Our character error"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "name": {
+            "en": "heocr 0.4.6",
+            "he": "heocr 0.4.6"
+          },
+          "ours": true,
+          "cells": [
+            {
+              "value": 17.28,
+              "interval": [
+                13.32,
+                21.36
+              ]
+            },
+            {
+              "value": 14.29,
+              "interval": [
+                10.49,
+                18.61
+              ]
+            },
+            {
+              "value": 10.51,
+              "interval": [
+                7.15,
+                14.18
+              ]
+            },
+            {
+              "value": 8.39,
+              "interval": [
+                5.16,
+                12.07
+              ]
+            },
+            {
+              "value": 24.06,
+              "interval": [
+                18.95,
+                29.27
+              ]
+            },
+            {
+              "value": 20.18,
+              "interval": [
+                15.43,
+                25.6
+              ]
+            },
+            {
+              "value": 19.67,
+              "interval": [
+                14.92,
+                24.53
+              ]
+            },
+            {
+              "value": 16.06,
+              "interval": [
+                11.69,
+                20.98
+              ]
+            },
+            {
+              "value": 10.89,
+              "interval": [
+                7.08,
+                15.01
+              ]
+            },
+            {
+              "value": 8.69,
+              "interval": [
+                5.22,
+                12.99
+              ]
+            },
+            {
+              "value": 28.46,
+              "interval": [
+                22.0,
+                35.12
+              ]
+            },
+            {
+              "value": 23.43,
+              "interval": [
+                17.54,
+                29.62
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "4 of the 100 sentences share a run of six Hebrew words with the training data of heocr's line reader; none matches as a whole line and no image is byte-identical. All four are outside the 78-sentence view. Several training pools and the stock Tesseract's training data were not checked.",
+            "he": "‏4 מתוך 100 המשפטים חולקים רצף של שש מילים בעברית עם נתוני האימון של קורא השורות של heocr; אף משפט אינו מופיע כשורה שלמה ואין תמונה זהה בית אחר בית. ארבעתם מחוץ לתצוגת 78 המשפטים. כמה ממאגרי האימון ונתוני האימון של Tesseract הסטנדרטי לא נבדקו."
+          }
+        },
+        {
+          "name": "Rivok Full",
+          "ours": false,
+          "cells": [
+            {
+              "value": 17.8,
+              "interval": [
+                14.09,
+                21.89
+              ]
+            },
+            {
+              "value": 15.2,
+              "interval": [
+                11.21,
+                19.5
+              ]
+            },
+            {
+              "value": 11.05,
+              "interval": [
+                7.3,
+                15.33
+              ]
+            },
+            {
+              "value": 9.03,
+              "interval": [
+                5.27,
+                13.36
+              ]
+            },
+            {
+              "value": 24.55,
+              "interval": [
+                20.04,
+                29.58
+              ]
+            },
+            {
+              "value": 21.38,
+              "interval": [
+                16.87,
+                26.29
+              ]
+            },
+            {
+              "value": 21.53,
+              "interval": [
+                16.52,
+                27.07
+              ]
+            },
+            {
+              "value": 18.6,
+              "interval": [
+                12.96,
+                24.87
+              ]
+            },
+            {
+              "value": 12.11,
+              "interval": [
+                7.45,
+                17.61
+              ]
+            },
+            {
+              "value": 10.16,
+              "interval": [
+                5.38,
+                16.22
+              ]
+            },
+            {
+              "value": 30.95,
+              "interval": [
+                24.28,
+                38.39
+              ]
+            },
+            {
+              "value": 27.04,
+              "interval": [
+                19.8,
+                35.59
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rivok Lite",
+          "ours": false,
+          "cells": [
+            {
+              "value": 20.54,
+              "interval": [
+                16.52,
+                24.75
+              ]
+            },
+            {
+              "value": 17.88,
+              "interval": [
+                13.65,
+                22.39
+              ]
+            },
+            {
+              "value": 13.72,
+              "interval": [
+                9.54,
+                18.13
+              ]
+            },
+            {
+              "value": 11.73,
+              "interval": [
+                7.45,
+                16.57
+              ]
+            },
+            {
+              "value": 27.37,
+              "interval": [
+                22.66,
+                32.35
+              ]
+            },
+            {
+              "value": 24.04,
+              "interval": [
+                19.3,
+                29.16
+              ]
+            },
+            {
+              "value": 24.37,
+              "interval": [
+                19.14,
+                29.86
+              ]
+            },
+            {
+              "value": 21.26,
+              "interval": [
+                15.44,
+                27.68
+              ]
+            },
+            {
+              "value": 14.93,
+              "interval": [
+                9.94,
+                20.23
+              ]
+            },
+            {
+              "value": 12.87,
+              "interval": [
+                7.58,
+                19.23
+              ]
+            },
+            {
+              "value": 33.8,
+              "interval": [
+                27.12,
+                41.02
+              ]
+            },
+            {
+              "value": 29.64,
+              "interval": [
+                22.39,
+                37.96
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rivok Paddle (line)",
+          "ours": false,
+          "cells": [
+            {
+              "value": 34.74,
+              "interval": [
+                29.27,
+                40.94
+              ]
+            },
+            {
+              "value": 32.47,
+              "interval": [
+                25.56,
+                39.28
+              ]
+            },
+            {
+              "value": 32.6,
+              "interval": [
+                26.48,
+                39.51
+              ]
+            },
+            {
+              "value": 30.72,
+              "interval": [
+                23.15,
+                38.39
+              ]
+            },
+            {
+              "value": 36.87,
+              "interval": [
+                31.25,
+                42.92
+              ]
+            },
+            {
+              "value": 34.22,
+              "interval": [
+                27.68,
+                41.03
+              ]
+            },
+            {
+              "value": 38.6,
+              "interval": [
+                32.16,
+                45.66
+              ]
+            },
+            {
+              "value": 35.51,
+              "interval": [
+                27.53,
+                43.48
+              ]
+            },
+            {
+              "value": 36.34,
+              "interval": [
+                29.02,
+                44.45
+              ]
+            },
+            {
+              "value": 33.88,
+              "interval": [
+                24.56,
+                43.34
+              ]
+            },
+            {
+              "value": 40.85,
+              "interval": [
+                34.04,
+                48.3
+              ]
+            },
+            {
+              "value": 37.15,
+              "interval": [
+                29.5,
+                45.06
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rivok Paddle (word)",
+          "ours": false,
+          "cells": [
+            {
+              "value": 40.52,
+              "interval": [
+                34.83,
+                46.47
+              ]
+            },
+            {
+              "value": 39.05,
+              "interval": [
+                32.26,
+                46.09
+              ]
+            },
+            {
+              "value": 40.85,
+              "interval": [
+                34.31,
+                47.57
+              ]
+            },
+            {
+              "value": 39.77,
+              "interval": [
+                31.93,
+                47.91
+              ]
+            },
+            {
+              "value": 40.19,
+              "interval": [
+                34.94,
+                46.07
+              ]
+            },
+            {
+              "value": 38.34,
+              "interval": [
+                32.34,
+                44.72
+              ]
+            },
+            {
+              "value": 50.81,
+              "interval": [
+                41.59,
+                61.43
+              ]
+            },
+            {
+              "value": 51.49,
+              "interval": [
+                39.42,
+                65.46
+              ]
+            },
+            {
+              "value": 55.62,
+              "interval": [
+                42.16,
+                72.01
+              ]
+            },
+            {
+              "value": 58.69,
+              "interval": [
+                41.71,
+                79.52
+              ]
+            },
+            {
+              "value": 46.0,
+              "interval": [
+                39.4,
+                53.07
+              ]
+            },
+            {
+              "value": 44.3,
+              "interval": [
+                36.57,
+                52.63
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Tesseract heb (tessdata_best)",
+          "ours": false,
+          "cells": [
+            {
+              "value": 29.02,
+              "interval": [
+                23.88,
+                34.62
+              ]
+            },
+            {
+              "value": 26.15,
+              "interval": [
+                20.24,
+                32.36
+              ]
+            },
+            {
+              "value": 24.57,
+              "interval": [
+                19.0,
+                30.88
+              ]
+            },
+            {
+              "value": 22.4,
+              "interval": [
+                15.86,
+                29.52
+              ]
+            },
+            {
+              "value": 33.47,
+              "interval": [
+                28.17,
+                39.1
+              ]
+            },
+            {
+              "value": 29.9,
+              "interval": [
+                24.13,
+                36.03
+              ]
+            },
+            {
+              "value": 38.23,
+              "interval": [
+                28.73,
+                50.34
+              ]
+            },
+            {
+              "value": 36.67,
+              "interval": [
+                24.03,
+                52.92
+              ]
+            },
+            {
+              "value": 26.93,
+              "interval": [
+                20.31,
+                34.03
+              ]
+            },
+            {
+              "value": 24.88,
+              "interval": [
+                17.15,
+                33.62
+              ]
+            },
+            {
+              "value": 49.52,
+              "interval": [
+                35.08,
+                69.82
+              ]
+            },
+            {
+              "value": 48.46,
+              "interval": [
+                29.04,
+                75.17
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Tesseract script/Hebrew (tessdata_best)",
+          "ours": false,
+          "cells": [
+            {
+              "value": 26.21,
+              "interval": [
+                21.17,
+                31.84
+              ]
+            },
+            {
+              "value": 24.07,
+              "interval": [
+                18.17,
+                30.56
+              ]
+            },
+            {
+              "value": 20.65,
+              "interval": [
+                15.35,
+                26.88
+              ]
+            },
+            {
+              "value": 19.43,
+              "interval": [
+                13.01,
+                26.3
+              ]
+            },
+            {
+              "value": 31.77,
+              "interval": [
+                26.48,
+                37.54
+              ]
+            },
+            {
+              "value": 28.71,
+              "interval": [
+                22.66,
+                35.0
+              ]
+            },
+            {
+              "value": 33.12,
+              "interval": [
+                24.86,
+                43.71
+              ]
+            },
+            {
+              "value": 31.83,
+              "interval": [
+                21.21,
+                45.48
+              ]
+            },
+            {
+              "value": 22.08,
+              "interval": [
+                15.53,
+                29.29
+              ]
+            },
+            {
+              "value": 21.05,
+              "interval": [
+                13.49,
+                29.79
+              ]
+            },
+            {
+              "value": 44.16,
+              "interval": [
+                32.06,
+                61.43
+              ]
+            },
+            {
+              "value": 42.61,
+              "interval": [
+                26.58,
+                65.31
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Tesseract heb (tessdata_fast)",
+          "ours": false,
+          "cells": [
+            {
+              "value": 27.61,
+              "interval": [
+                22.81,
+                32.74
+              ]
+            },
+            {
+              "value": 24.45,
+              "interval": [
+                19.01,
+                29.98
+              ]
+            },
+            {
+              "value": 21.23,
+              "interval": [
+                16.31,
+                26.51
+              ]
+            },
+            {
+              "value": 18.62,
+              "interval": [
+                13.2,
+                24.3
+              ]
+            },
+            {
+              "value": 34.0,
+              "interval": [
+                28.66,
+                39.46
+              ]
+            },
+            {
+              "value": 30.28,
+              "interval": [
+                24.41,
+                36.13
+              ]
+            },
+            {
+              "value": 31.04,
+              "interval": [
+                25.07,
+                36.95
+              ]
+            },
+            {
+              "value": 26.83,
+              "interval": [
+                20.57,
+                33.54
+              ]
+            },
+            {
+              "value": 22.33,
+              "interval": [
+                16.96,
+                27.97
+              ]
+            },
+            {
+              "value": 18.95,
+              "interval": [
+                13.29,
+                25.29
+              ]
+            },
+            {
+              "value": 39.75,
+              "interval": [
+                32.84,
+                46.51
+              ]
+            },
+            {
+              "value": 34.7,
+              "interval": [
+                27.5,
+                42.45
+              ]
+            }
+          ]
+        },
+        {
+          "name": "heb4 (boro11204)",
+          "ours": false,
+          "cells": [
+            {
+              "value": 31.67,
+              "interval": [
+                26.73,
+                36.89
+              ]
+            },
+            {
+              "value": 28.1,
+              "interval": [
+                22.74,
+                33.5
+              ]
+            },
+            {
+              "value": 26.61,
+              "interval": [
+                21.54,
+                32.17
+              ]
+            },
+            {
+              "value": 23.31,
+              "interval": [
+                17.68,
+                29.02
+              ]
+            },
+            {
+              "value": 36.74,
+              "interval": [
+                31.59,
+                42.23
+              ]
+            },
+            {
+              "value": 32.89,
+              "interval": [
+                27.39,
+                38.48
+              ]
+            },
+            {
+              "value": 37.11,
+              "interval": [
+                30.44,
+                43.77
+              ]
+            },
+            {
+              "value": 33.07,
+              "interval": [
+                25.94,
+                41.05
+              ]
+            },
+            {
+              "value": 28.9,
+              "interval": [
+                23.05,
+                34.84
+              ]
+            },
+            {
+              "value": 24.94,
+              "interval": [
+                18.62,
+                31.45
+              ]
+            },
+            {
+              "value": 45.33,
+              "interval": [
+                37.5,
+                53.83
+              ]
+            },
+            {
+              "value": 41.2,
+              "interval": [
+                32.16,
+                51.42
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Surya 2.5",
+          "ours": false,
+          "cells": [
+            {
+              "value": 20.84,
+              "interval": [
+                15.82,
+                25.9
+              ]
+            },
+            {
+              "value": 17.3,
+              "interval": [
+                12.13,
+                22.98
+              ]
+            },
+            {
+              "value": 18.68,
+              "interval": [
+                13.62,
+                24.37
+              ]
+            },
+            {
+              "value": 15.01,
+              "interval": [
+                9.36,
+                21.5
+              ]
+            },
+            {
+              "value": 23.01,
+              "interval": [
+                17.82,
+                28.12
+              ]
+            },
+            {
+              "value": 19.59,
+              "interval": [
+                14.32,
+                25.54
+              ]
+            },
+            {
+              "value": 105.33,
+              "interval": [
+                20.74,
+                211.84
+              ]
+            },
+            {
+              "value": 85.09,
+              "interval": [
+                13.52,
+                194.45
+              ]
+            },
+            {
+              "value": 103.28,
+              "interval": [
+                17.8,
+                238.0
+              ]
+            },
+            {
+              "value": 82.78,
+              "interval": [
+                10.69,
+                230.93
+              ]
+            },
+            {
+              "value": 107.38,
+              "interval": [
+                20.97,
+                246.18
+              ]
+            },
+            {
+              "value": 87.39,
+              "interval": [
+                15.19,
+                234.52
+              ]
+            }
+          ]
+        },
+        {
+          "name": "dots.ocr",
+          "ours": false,
+          "cells": [
+            {
+              "value": 17.52,
+              "interval": [
+                13.34,
+                22.08
+              ]
+            },
+            {
+              "value": 16.28,
+              "interval": [
+                11.64,
+                21.4
+              ]
+            },
+            {
+              "value": 11.64,
+              "interval": [
+                7.63,
+                16.2
+              ]
+            },
+            {
+              "value": 11.1,
+              "interval": [
+                6.45,
+                16.61
+              ]
+            },
+            {
+              "value": 23.39,
+              "interval": [
+                18.04,
+                29.13
+              ]
+            },
+            {
+              "value": 21.46,
+              "interval": [
+                15.78,
+                27.99
+              ]
+            },
+            {
+              "value": 29.37,
+              "interval": [
+                17.91,
+                44.48
+              ]
+            },
+            {
+              "value": 29.64,
+              "interval": [
+                15.23,
+                49.68
+              ]
+            },
+            {
+              "value": 21.36,
+              "interval": [
+                7.59,
+                42.49
+              ]
+            },
+            {
+              "value": 24.3,
+              "interval": [
+                6.02,
+                53.15
+              ]
+            },
+            {
+              "value": 37.38,
+              "interval": [
+                22.54,
+                57.96
+              ]
+            },
+            {
+              "value": 34.99,
+              "interval": [
+                18.56,
+                60.34
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Qwen3-VL 4B",
+          "ours": false,
+          "cells": [
+            {
+              "value": 41.29,
+              "interval": [
+                36.24,
+                46.71
+              ]
+            },
+            {
+              "value": 38.54,
+              "interval": [
+                33.09,
+                44.51
+              ]
+            },
+            {
+              "value": 38.72,
+              "interval": [
+                33.12,
+                44.78
+              ]
+            },
+            {
+              "value": 34.51,
+              "interval": [
+                28.53,
+                41.0
+              ]
+            },
+            {
+              "value": 43.86,
+              "interval": [
+                38.23,
+                49.73
+              ]
+            },
+            {
+              "value": 42.56,
+              "interval": [
+                36.44,
+                49.23
+              ]
+            },
+            {
+              "value": 130.87,
+              "interval": [
+                96.31,
+                178.44
+              ]
+            },
+            {
+              "value": 130.55,
+              "interval": [
+                85.8,
+                190.44
+              ]
+            },
+            {
+              "value": 146.31,
+              "interval": [
+                87.24,
+                228.89
+              ]
+            },
+            {
+              "value": 138.11,
+              "interval": [
+                66.14,
+                246.86
+              ]
+            },
+            {
+              "value": 115.43,
+              "interval": [
+                85.57,
+                151.47
+              ]
+            },
+            {
+              "value": 122.98,
+              "interval": [
+                84.64,
+                170.21
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Gemma 3 4B",
+          "ours": false,
+          "cells": [
+            {
+              "value": 35.73,
+              "interval": [
+                31.44,
+                40.52
+              ]
+            },
+            {
+              "value": 33.09,
+              "interval": [
+                28.18,
+                38.33
+              ]
+            },
+            {
+              "value": 31.61,
+              "interval": [
+                27.24,
+                36.58
+              ]
+            },
+            {
+              "value": 28.64,
+              "interval": [
+                23.65,
+                34.19
+              ]
+            },
+            {
+              "value": 39.85,
+              "interval": [
+                35.13,
+                44.8
+              ]
+            },
+            {
+              "value": 37.54,
+              "interval": [
+                32.28,
+                43.16
+              ]
+            },
+            {
+              "value": 58.89,
+              "interval": [
+                42.33,
+                79.74
+              ]
+            },
+            {
+              "value": 61.79,
+              "interval": [
+                40.32,
+                91.56
+              ]
+            },
+            {
+              "value": 40.8,
+              "interval": [
+                30.87,
+                56.18
+              ]
+            },
+            {
+              "value": 38.33,
+              "interval": [
+                25.75,
+                57.49
+              ]
+            },
+            {
+              "value": 76.97,
+              "interval": [
+                46.88,
+                114.83
+              ]
+            },
+            {
+              "value": 85.26,
+              "interval": [
+                47.9,
+                138.56
+              ]
+            }
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.6 with default settings. No text on 10 of the 200 images; they count as errors. The other rows are Rivok Labs' published outputs, re-scored by us; the set's owner's own results could not be reproduced.",
+          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.6 בהגדרות ברירת המחדל. ל־10 מתוך 200 התמונות לא הוחזר טקסט; הן נספרות כשגיאות. שאר השורות הן הפלטים ש־Rivok Labs פרסמה, שחושבו מחדש על ידינו; את התוצאות של בעלי הסט עצמם לא ניתן היה לשחזר."
+        }
+      ]
     }
   },
   {
