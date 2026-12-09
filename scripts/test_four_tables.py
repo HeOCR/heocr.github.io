@@ -315,6 +315,25 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual(len(self.rows(section)), 10)
             self.assertIn('href="#pdf-files"', html)
 
+    def test_the_office_and_pdf_files_tables_mark_every_columns_best(self):
+        # Shay 12-10: the best cell of every column, as on the other tables; error lowest, found/related highest; ties all
+        import re
+        expected = {"office-files": {1: "heocr 0.4.8.4", 2: "Docling", 3: "heocr 0.4.8.4"},
+                    "pdf-files": {1: "Gemini 3.8 Flash", 2: "Gemini 3.8 Flash", 3: "Azure Read", 4: "Azure Layout"}}
+        for lang, html in self.pages.items():
+            for section_id, best in expected.items():
+                section = html.split(f'<section id="{section_id}"', 1)[1].split("</section>", 1)[0]
+                marked = {}
+                for row in re.findall(r"<tr[^>]*>(.*?)</tr>", section, re.S)[1:]:
+                    cells = re.findall(r'<td class="num">(.*?)</td>', row, re.S)
+                    for column, cell in enumerate(cells, 1):
+                        if "best-mark" in cell:
+                            marked.setdefault(column, []).append(row)
+                self.assertEqual(sorted(marked), sorted(best), (lang, section_id))
+                for column, name in best.items():
+                    self.assertEqual(len(marked[column]), 1, (lang, section_id, column))
+                    self.assertIn(name, marked[column][0], (lang, section_id, column))
+
     def test_no_note_says_a_choice_was_made_after_results_were_known(self):
         # Shay 12-09: every ML system iterates after seeing benchmark results; such disclaimers are off the site.
         root = Path(__file__).resolve().parents[1]
