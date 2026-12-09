@@ -2738,13 +2738,13 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.8, defaults",
-            "he": "heocr 0.4.8, ברירות מחדל"
+            "en": "heocr 0.4.8.3, defaults",
+            "he": "heocr 0.4.8.3, ברירות מחדל"
           },
           "ours": true,
           "note": {
-            "en": "External set, made by others. Not our held-out set. Version 0.4.8, the published wheel (SHA-256 5c198d71…), default settings, run on our machine without a network. 10 of 18 image tests, by OCR; 12 of 12 PDF tests, read from the file's text layer, not OCR; the same counts as 0.4.6. No overlap with our training data was found in the files checked. Not checked: the original source addresses, text outside the test excerpts, and several of our training pools.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.8, קובץ ה־wheel שפורסם (SHA-256 5c198d71…), בהגדרות ברירת המחדל, בהרצה במחשב שלנו בלי רשת. 10 מתוך 18 בדיקות התמונה, בזיהוי תווים; 12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים; אותן ספירות כמו ב־0.4.6. בקבצים שנבדקו לא נמצאה חפיפה עם נתוני האימון שלנו. לא נבדקו: כתובות המקור המקוריות, טקסט שמחוץ לקטעי הבדיקה וכמה ממאגרי האימון שלנו."
+            "en": "External set, made by others. Not our held-out set. Version 0.4.8.3, the published wheel (SHA-256 17b192b3…), default settings, run on our machine without a network. 10 of 18 image tests, by OCR; 12 of 12 PDF tests, read from the file's text layer, not OCR; the same counts as 0.4.6. No overlap with our training data was found in the files checked. Not checked: the original source addresses, text outside the test excerpts, and several of our training pools.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.8.3, קובץ ה־wheel שפורסם (SHA-256 17b192b3…), בהגדרות ברירת המחדל, בהרצה במחשב שלנו בלי רשת. 10 מתוך 18 בדיקות התמונה, בזיהוי תווים; 12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים; אותן ספירות כמו ב־0.4.6. בקבצים שנבדקו לא נמצאה חפיפה עם נתוני האימון שלנו. לא נבדקו: כתובות המקור המקוריות, טקסט שמחוץ לקטעי הבדיקה וכמה ממאגרי האימון שלנו."
           },
           "cells": [
             {
@@ -2762,7 +2762,7 @@
               ]
             }
           ],
-          "source_sha256": "01a8523c455983afa2696ac0c8ef4bf1bff148048bb22e773c7c94164282b617"
+          "source_sha256": "511cf91110a0b78ad83de07d9c9d77239c7a0a85c08ae51652fc6b7305209a25"
         },
         {
           "name": {

@@ -267,16 +267,15 @@ class FourTablesTest(unittest.TestCase):
                 self.assertTrue(ours and all(r[1].startswith("heocr 0.4.8.3") for r in ours), (lang, key))
                 self.assertIn(note, section, (lang, key))
             external = self.section("external-benchmarks", lang)
-            for card in ("dictarashi", "rivok", "glotocr"):
+            for card in ("dictarashi", "rivok", "glotocr", "omniparsebench"):
                 article = external.split(f'id="external-{card}">', 1)[1].split("</article>", 1)[0]
                 names = [re.sub(r"<[^>]+>", "", row.split("<details")[0]) for row in re.findall(r'<tr class="ours"[^>]*><th scope="row">(.*?)</th>', article, re.S)]
                 self.assertEqual(len(names), 1, card)
                 self.assertTrue(names[0].startswith("heocr 0.4.8.3"), (card, names))
-        cards = {card["id"]: card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8"))}
-        chosen = f.chosen_ours(cards["omniparsebench"]["results"], self.current)
-        self.assertEqual(chosen[2], "0.4.8")                     # not read again with 0.4.8.3: shown as the older version it is
-        summary, = f.external_summaries([cards["omniparsebench"]], self.current)
-        self.assertTrue(summary["flags"]["older_version"])
+        # Lead 12-09: every table shows the latest version; no external summary carries the "older version" flag
+        cards = [card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card.get("results")]
+        for summary in f.external_summaries(cards, self.current):
+            self.assertFalse(summary["flags"]["older_version"], summary)
 
     def test_no_note_says_a_choice_was_made_after_results_were_known(self):
         # Shay 12-09: every ML system iterates after seeing benchmark results; such disclaimers are off the site.
