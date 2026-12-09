@@ -1024,8 +1024,10 @@ def external_cell(lang, row, column):
     return reader_cell(lang, row, column, label)
 
 
-def external_table(lang, card, current_release):
-    """Read percentages and overlap wording from scorer's site data; one heocr row, as the summary chooses it."""
+def external_table(lang, card, current_release, *, mark=False):
+    """Read percentages and overlap wording from scorer's site data; one heocr row, as the summary chooses it. With
+    ``mark``, the best figure of every column is marked as on the page's other tables (each column's own direction;
+    ties all)."""
     chosen = chosen_ours(card["results"], current_release)
     results = {**card["results"], "rows": [row for row in card["results"]["rows"] if not row.get("ours") or (chosen and row is chosen[3])]}
     name = card["name"]
@@ -1075,6 +1077,13 @@ def external_table(lang, card, current_release):
                      "choice_rank": next(figure["value"] for figure in figures.values() if "value" in figure)})
     families = [row["family"] for row in rows]
     higher = specs[0].get("higher", False)
+    if mark:   # Shay 12-10: every column's best, like the other tables (all rows are shown, so closed and open alike)
+        for column, spec in zip(columns, specs):
+            values = [row["figures"][column]["value"] for row in rows if "value" in row["figures"][column]]
+            best = (max if spec.get("higher", False) else min)(values) if values else None
+            for row in rows:
+                if row["figures"][column].get("value") == best and best is not None:
+                    row.setdefault("best", {})[column] = {"closed", "open"}
     table = render(lang, table_id, name, columns, [e(label) for label in labels], rows,
                    lambda row, c: external_cell(lang, row, c), families, higher=higher)
     # "together": the columns are halves that are only ever read side by side, so there is nothing to choose or hide
@@ -1207,9 +1216,9 @@ document.querySelectorAll('.external-controls').forEach(function (controls) {
 })();</script>\n""")
 
 
-def card_section(lang, card, current_release, section_id):
-    """One set drawn like an external card but as its own section (handwriting; Office files)."""
-    content = external_table(lang, card, current_release)
+def card_section(lang, card, current_release, section_id, *, mark=False):
+    """One set drawn like an external card but as its own section (handwriting; Office files; PDF files)."""
+    content = external_table(lang, card, current_release, mark=mark)
     notes = card["results"].get("notes", [])
     if notes:
         content += notes_box(lang, [e(note[lang]) for note in notes])
@@ -1255,8 +1264,8 @@ def page(lang, data, config, scores, combined):
         old_books_section(lang, data, config, scores, version),
         literature_section(lang, config, scores, literature_version, release, data),
         handwriting_section(lang, handwriting, data["heocr_version"]),
-        card_section(lang, born_digital, data["heocr_version"], "office-files"),
-        card_section(lang, born_digital_pdf, data["heocr_version"], "pdf-files"),
+        card_section(lang, born_digital, data["heocr_version"], "office-files", mark=True),
+        card_section(lang, born_digital_pdf, data["heocr_version"], "pdf-files", mark=True),
         external_section(lang, external, data["heocr_version"]),
         f'<div class="wrap">{openlb.xlink(lang, "x_bench_lead", "x_bench", "open-leaderboard.html") if shell.OPEN_LB_LIVE else ""}{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])
