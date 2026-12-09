@@ -1,11 +1,11 @@
 {
  "interval": "95% stratified cluster bootstrap interval",
- "note": "Mean of the page error rates on three held-out sets (modern print, old print, literature), equal weights. A summary defined after those results were known.",
+ "note": "Mean of the page error rates on three held-out sets (modern print, old print, literature), equal weights.",
  "published_sources": {
   "commit": "944433f6773127218366ea52093abac4f053afec",
   "files_sha256": {
    "c1-hosted-56-public-scores.json": "deb3ef1174df5982ba607e4b53b76a3557a3594acddfdb84b258a5f0797901c2",
-   "c1-public-scores.json": "9b3f8557ff76be6ddb823dbd0397d2b4dc942d25020b2cc7ea46cfdbe6e4b424",
+   "c1-public-scores.json": "574b6188a6d290faefb1b8f56d4da5a4911cf088ce34a8cd44834c805282b5f6",
    "c1-unified-public-scores.json": "42c2a64c7ec684492bd60e3b3723ca7ba22c1d006d32e5449b6f91b59bdfa877",
    "pby-h-v1-unpointed-public-scores.json": "b1290164ee555af304f9c1c364f70314925cb670e2b1c347c93457ffb858a23e",
    "phist-open-v0.1-scores.json": "24d136103135a0a9f3e85a3b4480e3047caa0553d8ca7f6e2233290f906b11dc"

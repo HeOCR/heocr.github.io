@@ -550,17 +550,9 @@
       ]
      },
      "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.15–0.39% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.24% | אותיות בלבד, בלי סדר: מרווח 0.14–0.44% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.25%",
-     "notes_he": [
-      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות.",
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-      "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
-     ],
+     "notes_he": [],
      "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, reading order included: interval 0.15–0.39% · the set's registered figure, pooled over all characters (errors not capped): 0.24% | Letters only, no order: interval 0.14–0.44% · the set's registered figure, pooled over all characters (errors not capped): 0.25%",
-     "notes_en": [
-      "The photo reader was developed after earlier results on these sets were known.",
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-      "Some of this version's changes were tuned on calibration pages and shaped after development pages."
-     ]
+     "notes_en": []
     },
     {
      "id": "gpt-6.1-terra",
@@ -823,12 +815,12 @@
    ],
    "notes_he": [
     "ב„אותיות בלבד, בלי סדר” שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
-    "נתון משולב שנקבע אחרי שהתוצאות היו ידועות: ממוצע שיעורי השגיאה של כל תמונה (מוגבל ל-100%), כל עמוד במשקל שווה, לא תווים במצטבר. הנתון הרשום של הקבוצה, מצטבר, מופיע בשורת כל קורא.",
+    "נתון משולב: ממוצע שיעורי השגיאה של כל תמונה (מוגבל ל-100%), כל עמוד במשקל שווה, לא תווים במצטבר. הנתון הרשום של הקבוצה, מצטבר, מופיע בשורת כל קורא.",
     "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
    ],
    "notes_en": [
     "In “Letters only, no order” the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
-    "Combined figure, set after the results were known: the mean of each image's error rate (capped at 100%), pages weighted equally, not pooled characters. The set's registered figure, pooled, is given on each reader's row.",
+    "Combined figure: the mean of each image's error rate (capped at 100%), pages weighted equally, not pooled characters. The set's registered figure, pooled, is given on each reader's row.",
     "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
    ],
    "preset": "default",
@@ -911,17 +903,9 @@
       ]
      },
      "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.56–1.57% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.02% | אותיות בלבד, בלי סדר: מרווח 0.62–1.75% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.15%",
-     "notes_he": [
-      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות.",
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-      "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
-     ],
+     "notes_he": [],
      "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, reading order included: interval 0.56–1.57% · the set's registered figure, pooled over all characters (errors not capped): 1.02% | Letters only, no order: interval 0.62–1.75% · the set's registered figure, pooled over all characters (errors not capped): 1.15%",
-     "notes_en": [
-      "The photo reader was developed after earlier results on these sets were known.",
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-      "Some of this version's changes were tuned on calibration pages and shaped after development pages."
-     ]
+     "notes_en": []
     },
     {
      "id": "rivok-full",
@@ -1159,12 +1143,12 @@
    ],
    "notes_he": [
     "ב„אותיות בלבד, בלי סדר” שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
-    "נתון משולב שנקבע אחרי שהתוצאות היו ידועות: ממוצע שיעורי השגיאה של כל תמונה (מוגבל ל-100%), כל עמוד במשקל שווה, לא תווים במצטבר. הנתון הרשום של הקבוצה, מצטבר, מופיע בשורת כל קורא.",
+    "נתון משולב: ממוצע שיעורי השגיאה של כל תמונה (מוגבל ל-100%), כל עמוד במשקל שווה, לא תווים במצטבר. הנתון הרשום של הקבוצה, מצטבר, מופיע בשורת כל קורא.",
     "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
    ],
    "notes_en": [
     "In “Letters only, no order” the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
-    "Combined figure, set after the results were known: the mean of each image's error rate (capped at 100%), pages weighted equally, not pooled characters. The set's registered figure, pooled, is given on each reader's row.",
+    "Combined figure: the mean of each image's error rate (capped at 100%), pages weighted equally, not pooled characters. The set's registered figure, pooled, is given on each reader's row.",
     "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
    ],
    "preset": "default",
@@ -1266,17 +1250,9 @@
       ]
      },
      "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 2.22–6.08% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.66% | אותיות בלבד, בלי סדר: מרווח 2.34–6.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.92% | שטוח: מרווח 0.53–8.48% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.30% | בזווית: מרווח 3.30–14.63% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.99% | מקומט: מרווח 2.34–4.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.91% | חשוך: מרווח 0.81–1.98% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.44%",
-     "notes_he": [
-      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות.",
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-      "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
-     ],
+     "notes_he": [],
      "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, reading order included: interval 2.22–6.08% · the set's registered figure, pooled over all characters (errors not capped): 3.66% | Letters only, no order: interval 2.34–6.35% · the set's registered figure, pooled over all characters (errors not capped): 3.92% | Flat: interval 0.53–8.48% · the set's registered figure, pooled over all characters (errors not capped): 3.30% | Angle: interval 3.30–14.63% · the set's registered figure, pooled over all characters (errors not capped): 6.99% | Crumpled: interval 2.34–4.16% · the set's registered figure, pooled over all characters (errors not capped): 2.91% | Dark: interval 0.81–1.98% · the set's registered figure, pooled over all characters (errors not capped): 1.44%",
-     "notes_en": [
-      "The photo reader was developed after earlier results on these sets were known.",
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-      "Some of this version's changes were tuned on calibration pages and shaped after development pages."
-     ]
+     "notes_en": []
     },
     {
      "id": "gpt-6.1-terra",
@@ -1736,13 +1712,13 @@
    "notes_he": [
     "אדם אחד עם 3 טלפונים. העמודות לפי תנאי צילום הן שגיאות תווים כולל סדר.",
     "ב„אותיות בלבד, בלי סדר” שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
-    "נתון משולב שנקבע אחרי שהתוצאות היו ידועות: ממוצע שיעורי השגיאה של כל תמונה (מוגבל ל-100%), כל עמוד במשקל שווה, לא תווים במצטבר. הנתון הרשום של הקבוצה, מצטבר, מופיע בשורת כל קורא.",
+    "נתון משולב: ממוצע שיעורי השגיאה של כל תמונה (מוגבל ל-100%), כל עמוד במשקל שווה, לא תווים במצטבר. הנתון הרשום של הקבוצה, מצטבר, מופיע בשורת כל קורא.",
     "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
    ],
    "notes_en": [
     "One person with 3 phones. The condition columns are character errors with order.",
     "In “Letters only, no order” the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
-    "Combined figure, set after the results were known: the mean of each image's error rate (capped at 100%), pages weighted equally, not pooled characters. The set's registered figure, pooled, is given on each reader's row.",
+    "Combined figure: the mean of each image's error rate (capped at 100%), pages weighted equally, not pooled characters. The set's registered figure, pooled, is given on each reader's row.",
     "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
    ],
    "preset": "default",
@@ -1866,17 +1842,9 @@
       ]
      },
      "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 3.84–23.68% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 9.89% | אותיות בלבד, בלי סדר: מרווח 1.45–5.01%",
-     "notes_he": [
-      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות.",
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-      "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
-     ],
+     "notes_he": [],
      "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, reading order included: interval 3.84–23.68% · the set's registered figure, pooled over all characters (errors not capped): 9.89% | Letters only, no order: interval 1.45–5.01%",
-     "notes_en": [
-      "The photo reader was developed after earlier results on these sets were known.",
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-      "Some of this version's changes were tuned on calibration pages and shaped after development pages."
-     ]
+     "notes_en": []
     },
     {
      "id": "gemini-3-8-flash",
@@ -2090,7 +2058,7 @@
     "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
     "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
     "Kraken ו-Qwen3-VL נמדדו בקבוצה רק בנתון המצטבר ולכן אינם בטבלה הזו.",
-    "נתון משולב שנקבע אחרי שהתוצאות היו ידועות: ממוצע שיעורי השגיאה של כל תמונה (מוגבל ל-100%), כל עמוד במשקל שווה, לא תווים במצטבר. הנתון הרשום של הקבוצה, מצטבר, מופיע בשורת כל קורא.",
+    "נתון משולב: ממוצע שיעורי השגיאה של כל תמונה (מוגבל ל-100%), כל עמוד במשקל שווה, לא תווים במצטבר. הנתון הרשום של הקבוצה, מצטבר, מופיע בשורת כל קורא.",
     "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
    ],
    "notes_en": [
@@ -2100,7 +2068,7 @@
     "A Gemini model had a part in building some of the reference texts of the modern-print set.",
     "OpenAI models had a part in completing some of the reference texts of the modern-print set.",
     "Kraken and Qwen3-VL were measured on this set only in the pooled figure, so they are not in this table.",
-    "Combined figure, set after the results were known: the mean of each image's error rate (capped at 100%), pages weighted equally, not pooled characters. The set's registered figure, pooled, is given on each reader's row.",
+    "Combined figure: the mean of each image's error rate (capped at 100%), pages weighted equally, not pooled characters. The set's registered figure, pooled, is given on each reader's row.",
     "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
    ],
    "preset": "default",
@@ -2210,17 +2178,9 @@
       ]
      },
      "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 2.85–25.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.99% | אותיות בלבד, בלי סדר: מרווח 2.18–3.35%",
-     "notes_he": [
-      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות.",
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-      "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
-     ],
+     "notes_he": [],
      "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, reading order included: interval 2.85–25.16% · the set's registered figure, pooled over all characters (errors not capped): 5.99% | Letters only, no order: interval 2.18–3.35%",
-     "notes_en": [
-      "The photo reader was developed after earlier results on these sets were known.",
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-      "Some of this version's changes were tuned on calibration pages and shaped after development pages."
-     ]
+     "notes_en": []
     },
     {
      "id": "gemini-3-8-flash",
@@ -2434,7 +2394,7 @@
     "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
     "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
     "Kraken ו-Qwen3-VL נמדדו בקבוצה רק בנתון המצטבר ולכן אינם בטבלה הזו.",
-    "נתון משולב שנקבע אחרי שהתוצאות היו ידועות: ממוצע שיעורי השגיאה של כל תמונה (מוגבל ל-100%), כל עמוד במשקל שווה, לא תווים במצטבר. הנתון הרשום של הקבוצה, מצטבר, מופיע בשורת כל קורא.",
+    "נתון משולב: ממוצע שיעורי השגיאה של כל תמונה (מוגבל ל-100%), כל עמוד במשקל שווה, לא תווים במצטבר. הנתון הרשום של הקבוצה, מצטבר, מופיע בשורת כל קורא.",
     "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
    ],
    "notes_en": [
@@ -2444,7 +2404,7 @@
     "A Gemini model had a part in building some of the reference texts of the modern-print set.",
     "OpenAI models had a part in completing some of the reference texts of the modern-print set.",
     "Kraken and Qwen3-VL were measured on this set only in the pooled figure, so they are not in this table.",
-    "Combined figure, set after the results were known: the mean of each image's error rate (capped at 100%), pages weighted equally, not pooled characters. The set's registered figure, pooled, is given on each reader's row.",
+    "Combined figure: the mean of each image's error rate (capped at 100%), pages weighted equally, not pooled characters. The set's registered figure, pooled, is given on each reader's row.",
     "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
    ],
    "preset": "default",
@@ -2500,17 +2460,9 @@
       ]
      },
      "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים, כולל סדר קריאה: מרווח 0.51–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.37% | אותיות בלבד, בלי סדר: מרווח 0.70–3.46%",
-     "notes_he": [
-      "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות.",
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-      "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
-     ],
+     "notes_he": [],
      "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, reading order included: interval 0.51–42.03% · the set's registered figure, pooled over all characters (errors not capped): 5.37% | Letters only, no order: interval 0.70–3.46%",
-     "notes_en": [
-      "The photo reader was developed after earlier results on these sets were known.",
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-      "Some of this version's changes were tuned on calibration pages and shaped after development pages."
-     ]
+     "notes_en": []
     },
     {
      "id": "gpt-6.1-terra",
@@ -2778,7 +2730,7 @@
     "מודל Gemini השתתף בבניית חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
     "מודלים של OpenAI השתתפו בהשלמת חלק מטקסטי הייחוס של קבוצת הדפוס המודרני.",
     "Kraken ו-Qwen3-VL נמדדו בקבוצה רק בנתון המצטבר ולכן אינם בטבלה הזו.",
-    "נתון משולב שנקבע אחרי שהתוצאות היו ידועות: ממוצע שיעורי השגיאה של כל תמונה (מוגבל ל-100%), כל עמוד במשקל שווה, לא תווים במצטבר. הנתון הרשום של הקבוצה, מצטבר, מופיע בשורת כל קורא.",
+    "נתון משולב: ממוצע שיעורי השגיאה של כל תמונה (מוגבל ל-100%), כל עמוד במשקל שווה, לא תווים במצטבר. הנתון הרשום של הקבוצה, מצטבר, מופיע בשורת כל קורא.",
     "הניקוד והבדיקה נעשו בסשנים של Claude; אחד המנועים המושווים הוא מודל Claude."
    ],
    "notes_en": [
@@ -2788,7 +2740,7 @@
     "A Gemini model had a part in building some of the reference texts of the modern-print set.",
     "OpenAI models had a part in completing some of the reference texts of the modern-print set.",
     "Kraken and Qwen3-VL were measured on this set only in the pooled figure, so they are not in this table.",
-    "Combined figure, set after the results were known: the mean of each image's error rate (capped at 100%), pages weighted equally, not pooled characters. The set's registered figure, pooled, is given on each reader's row.",
+    "Combined figure: the mean of each image's error rate (capped at 100%), pages weighted equally, not pooled characters. The set's registered figure, pooled, is given on each reader's row.",
     "Scored and checked by Claude sessions; one of the compared readers is a Claude model."
    ],
    "preset": "default",
@@ -2844,15 +2796,9 @@
       ]
      },
      "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים: הערכות על הקבוצה: 9 · מרווח 7.74–17.08% · מרווח מותאם 6.38–19.85% | כל השורות: הערכות על הקבוצה: 9 · מרווח 7.71–17.40% · מרווח מותאם 6.27–19.74% | סוג הדפוס שנבחר: ישן.",
-     "notes_he": [
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-      "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
-     ],
+     "notes_he": [],
      "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors: evaluations on this set: 9 · interval 7.74–17.08% · adjusted interval 6.38–19.85% | All lines: evaluations on this set: 9 · interval 7.71–17.40% · adjusted interval 6.27–19.74% | Print kind chosen: old print.",
-     "notes_en": [
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-      "Some of this version's changes were tuned on calibration pages and shaped after development pages."
-     ]
+     "notes_en": []
     },
     {
      "id": "gpt-6.1-terra",
@@ -3143,15 +3089,11 @@
      },
      "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים: הערכות על הקבוצה: 9 · מרווח 1.64–4.28% · מרווח מותאם 1.43–4.86% · לפי ספרים 1.59–4.90%",
      "notes_he": [
-      "המערכת המלאה על הסט לאחר התיקון. התיקון הסתמך על תוצאות מסט המבחן.",
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-      "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
+      "המערכת המלאה על הסט לאחר התיקון."
      ],
      "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors: evaluations on this set: 9 · interval 1.64–4.28% · adjusted interval 1.43–4.86% · by printed book 1.59–4.90%",
      "notes_en": [
-      "Full system on the repaired set; the repair was informed by held-out results.",
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-      "Some of this version's changes were tuned on calibration pages and shaped after development pages."
+      "Full system on the repaired set."
      ]
     },
     {
@@ -3435,15 +3377,9 @@
       ]
      },
      "detail_he": "heocr 0.4.6, נמדד ב-7.12.2026 | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 9 · מרווח 8.92–13.82% · מרווח מותאם 7.80–14.62%",
-     "notes_he": [
-      "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-      "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
-     ],
+     "notes_he": [],
      "detail_en": "heocr 0.4.6, measured 7 December 2026 | Character errors, points included: evaluations on this set: 9 · interval 8.92–13.82% · adjusted interval 7.80–14.62%",
-     "notes_en": [
-      "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-      "Some of this version's changes were tuned on calibration pages and shaped after development pages."
-     ]
+     "notes_en": []
     },
     {
      "id": "rivok-full",

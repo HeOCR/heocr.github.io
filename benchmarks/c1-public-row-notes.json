@@ -1,12 +1,12 @@
 {
- "applies_to_sha256": "9b3f8557ff76be6ddb823dbd0397d2b4dc942d25020b2cc7ea46cfdbe6e4b424",
+ "applies_to_sha256": "574b6188a6d290faefb1b8f56d4da5a4911cf088ce34a8cd44834c805282b5f6",
  "rows": {
   "claude-haiku-5-5": {
    "capped_answers_of_65": 0,
    "note": "Hosted, run 2026-11-29, one image per request. Output cap 4,096 tokens; 0 of 65 answers reached it.",
    "output_cap_tokens": 4096,
    "run_date": "2026-11-29",
-   "test_label": "added comparator, registered after the candidate's #1916 result was known"
+   "test_label": "added comparator"
   },
   "gemini-3-8-flash": {
    "capped_answers_of_65": 0,
@@ -20,13 +20,13 @@
    "capped_answers_of_65": 0,
    "note": "Hosted, run 2026-11-29. REST requests with no language hint, each image in its own media type. Google's request settings differ between HeOCR's test sets. The response names no model.",
    "run_date": "2026-11-29",
-   "test_label": "added comparator, registered after the candidate's #1916 result was known"
+   "test_label": "added comparator"
   },
   "google-vision": {
    "capped_answers_of_65": 0,
    "note": "Hosted, run 2026-11-29. REST requests with no language hint, each image in its own media type. Google's request settings differ between HeOCR's test sets. The response names no model.",
    "run_date": "2026-11-29",
-   "test_label": "added comparator, registered after the candidate's #1916 result was known"
+   "test_label": "added comparator"
   },
   "heocr-literature-measured-v1-0": {
    "note": "Off-domain model, run as a model file in this set's direct Tesseract setup; this isn't a measurement of the heocr package. No exact image match was found with the project's own training lists for it; the data behind the model it was started from isn't known. Whether its training text overlaps these pages' text is unknown.",

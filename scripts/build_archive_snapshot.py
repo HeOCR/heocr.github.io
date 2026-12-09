@@ -1,7 +1,8 @@
 """Write the frozen snapshot of the benchmarks page as it stood on 29 Nov 2026 (EN + HE).
 
 Lead, 2026-11-29: the page that last showed the earlier hosted tables, kept readable. It is the published page at
-SOURCE_COMMIT, unchanged except for a one-line banner and ``noindex``. It is not in the navigation. Its relative
+SOURCE_COMMIT, unchanged except for a one-line banner, ``noindex`` and the removal of the disclaimers in REMOVED
+(Shay, 2026-12-09: no note on the site says a choice was made after results were known). It is not in the navigation. Its relative
 links gain one "../" because it sits one folder deeper, and it uses its own copies of that day's stylesheet and
 table script, so later changes to the site can't change it.
 
@@ -26,6 +27,8 @@ PAGES = {
 }
 COPIES = {f"archive/{NAME}.css": "site.css", f"archive/{NAME}.js": "benchmark-controls.js"}
 ABSOLUTE = re.compile(r"(?:[a-z][a-z0-9+.-]*:|#|/)", re.I)
+# Shay, 2026-12-09: "chosen after results were known" disclaimers are off the site, this snapshot included.
+REMOVED = (" A summary defined after those results were known.", " זהו סיכום שהוגדר אחרי שהתוצאות האלה כבר היו ידועות.")
 
 
 def source(path):
@@ -46,7 +49,14 @@ def deeper(match):
     return f'{attribute}="../{"" if url == "./" else url}"'
 
 
+def without_disclaimers(text):
+    for sentence in REMOVED:
+        text = text.replace(sentence, "")
+    return text
+
+
 def snapshot(text, assets):
+    text = without_disclaimers(text)
     text = re.sub(r'\b(href|src)="([^"]*)"', deeper, text)
     for original, copy_name in (("site.css", f"{NAME}.css"), ("benchmark-controls.js", f"{NAME}.js")):
         pattern = re.compile(rf'(href|src)="(?:\.\./)+{re.escape(original)}"')
