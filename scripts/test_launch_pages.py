@@ -59,7 +59,7 @@ class LaunchPages(unittest.TestCase):
     def test_the_chooser_data_is_the_signed_file(self):
         import hashlib
         digest = hashlib.sha256((ROOT / "benchmarks" / "chooser.json").read_bytes()).hexdigest()
-        self.assertEqual(digest, "288ede43e33e0ab8d66b22557fbc46bda3e4e8b61cdf02bd5cb90372afd3b3c3",     # 12-09: heocr 0.4.8.4 rows, handwriting with Mishkefet v1 (scorer builder 2040f50b); own checks
+        self.assertEqual(digest, "b646c6baaba8176443800fc4729f906a8e89a4d96d85994a193c994d5b3d0513",     # 12-09: + Office files (Office v1 small set, scorer builder 7a50fe19); own checks
                          "benchmarks/chooser.json changed: check the new data, then update this digest")
 
     def test_every_possible_sentence_has_a_case(self):
@@ -70,6 +70,14 @@ class LaunchPages(unittest.TestCase):
                 self.assertIn(f"{doc}|{script}|{age}|{capture}", cases)
         self.assertNotIn("pointed", build_tool.RULES["allowed"]["handwriting"]["doc"])
         self.assertNotIn("pdf", build_tool.RULES["allowed"]["handwriting"]["capture"])
+
+    def test_office_files_are_exact_only_where_measured(self):
+        cases = build_tool.load()["cases"]
+        for kind in build_tool.OFFICE_FILES:
+            self.assertTrue(cases[f"office|print|new|{kind}"]["exact"])
+            self.assertEqual(cases[f"office|print|new|{kind}"]["table"], f"office_{kind}")
+            self.assertFalse(cases[f"forms|print|old|{kind}"]["exact"])
+            self.assertEqual(cases[f"forms|print|old|{kind}"]["table"], f"office_{kind}")
 
 
 if __name__ == "__main__":

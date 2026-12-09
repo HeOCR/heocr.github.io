@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "benchmarks" / "chooser.json"
 IVRIT_HANDWRITING_URL = "https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark"
 AXES = (("doc", ("forms", "office", "literature", "pointed")), ("script", ("print", "handwriting")),
-        ("age", ("new", "old")), ("capture", ("scanner", "phone", "pdf")))
+        ("age", ("new", "old")), ("capture", ("scanner", "phone", "pdf", "docx", "pptx", "xlsx")))
+OFFICE_FILES = ("docx", "pptx", "xlsx")   # Office files read as files: measured on recent office documents only (Office v1)
 
 STR = {
     "he": {
@@ -35,7 +36,8 @@ STR = {
         "doc": {"forms": "טפסים וטבלאות", "office": "מסמכים משרדיים ומכתבים", "literature": "ספרי פרוזה ושירה", "pointed": "ספרים מנוקדים", "hand": "שורות בודדות"},
         "script": {"print": "בדפוס", "handwriting": "בכתב יד"},
         "age": {"new": "חדשים", "old": "ישנים"},
-        "capture": {"scanner": "שנסרקו בסורק", "phone": "שצולמו בטלפון", "pdf": "מקובץ PDF דיגיטלי"},
+        "capture": {"scanner": "שנסרקו בסורק", "phone": "שצולמו בטלפון", "pdf": "מקובץ PDF דיגיטלי",
+                    "docx": "מקובץ Word", "pptx": "מקובץ PowerPoint", "xlsx": "מקובץ Excel"},
         "none": "את הצירוף הזה עוד לא מדדנו.", "near": "הטבלה הקרובה ביותר שיש לנו:",
         "system": "מערכת", "paid": "בתשלום", "best": "הטוב בעמודה", "more": "פרטים", "preset": "ההגדרה של heocr למקרה הזה:",
         "low": "נמוך עדיף", "high": "גבוה עדיף", "main": "המדד הראשי",
@@ -50,7 +52,8 @@ STR = {
         "doc": {"forms": "forms and tables", "office": "office documents and letters", "literature": "literature: prose and poetry", "pointed": "pointed (niqqud) literature", "hand": "single lines"},
         "script": {"print": "print", "handwriting": "handwriting"},
         "age": {"new": "recent", "old": "old"},
-        "capture": {"scanner": "and were scanned", "phone": "and were photographed by phone", "pdf": "and come as a digital PDF"},
+        "capture": {"scanner": "and were scanned", "phone": "and were photographed by phone", "pdf": "and come as a digital PDF",
+                    "docx": "and come as a Word file", "pptx": "and come as a PowerPoint file", "xlsx": "and come as an Excel file"},
         "none": "We have not measured this combination yet.", "near": "The nearest table we have:",
         "system": "System", "paid": "paid", "best": "best in the column", "more": "Details", "preset": "The heocr setting for this case:",
         "low": "lower is better", "high": "higher is better", "main": "main measure",
@@ -62,7 +65,8 @@ STR = {
 # Which words can stand together. The kind of writing decides the others: the only handwriting set is single lines of recent
 # writing photographed by phone, so with handwriting there is one document word ("hand") and one age and capture.
 RULES = {"driver": "script",
-         "allowed": {"print": {"doc": ["forms", "office", "literature", "pointed"], "age": ["new", "old"], "capture": ["scanner", "phone", "pdf"]},
+         "allowed": {"print": {"doc": ["forms", "office", "literature", "pointed"], "age": ["new", "old"],
+                               "capture": ["scanner", "phone", "pdf", *OFFICE_FILES]},
                      "handwriting": {"doc": ["hand"], "age": ["new"], "capture": ["phone"]}},
          "fallback": {"doc": "office"}}
 HAND_CASE = "office|handwriting|new|phone"            # the signed file's case that the one handwriting choice shows
@@ -80,13 +84,16 @@ def rules(lang: str) -> dict:
 
 
 def keys() -> list[str]:
-    return ["|".join(k) for k in itertools.product(*(values for _, values in AXES))]
+    """The signed file's cases: every scanned, photographed or PDF combination, and the Office files measured (recent
+    office documents in print). Other Office-file combinations show the nearest of those (``load``)."""
+    axes = [values if name != "capture" else tuple(v for v in values if v not in OFFICE_FILES) for name, values in AXES]
+    return ["|".join(k) for k in itertools.product(*axes)] + [f"office|print|new|{kind}" for kind in OFFICE_FILES]
 
 
 def load(path: Path = DATA) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     if set(data["cases"]) != set(keys()):
-        raise DataError("the cases are not the 48 combinations")
+        raise DataError("the cases are not the 48 combinations and the 3 Office files")
     for key, case in data["cases"].items():
         for ident in [case["table"], *case.get("also", [])]:
             if ident is not None and ident not in data["tables"]:
@@ -107,6 +114,12 @@ def load(path: Path = DATA) -> dict:
         for row in table["rows"]:
             if set(row["values"]) - set(columns):
                 raise DataError(f"{ident}: a row has a column the table does not")
+    # An Office file of another kind or age than those measured: the measured table for that file kind, as the nearest
+    for doc, script, age in itertools.product(*(values for name, values in AXES if name != "capture")):
+        for kind in OFFICE_FILES:
+            key = f"{doc}|{script}|{age}|{kind}"
+            if key not in data["cases"]:
+                data["cases"][key] = {"table": data["cases"][f"office|print|new|{kind}"]["table"], "exact": False}
     return data
 
 
