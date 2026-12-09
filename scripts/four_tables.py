@@ -28,6 +28,7 @@ RELEASE_CHECK = ROOT / "benchmarks" / "release-0.4.8.json"
 EXTERNAL = ROOT / "benchmarks" / "external-benchmarks.json"
 HANDWRITING = ROOT / "benchmarks" / "handwriting.json"     # one set made by others: modern handwritten lines
 BORN_DIGITAL = ROOT / "benchmarks" / "born-digital.json"   # Office files read as files (Office v1 small set)
+BORN_DIGITAL_PDF = ROOT / "benchmarks" / "born-digital-pdf.json"  # PDF files with their text inside (PDF-D T small set)
 e = tables.e
 
 DOCS = ("all", "office", "official", "hard")
@@ -1235,6 +1236,8 @@ def page(lang, data, config, scores, combined):
     toc.append(("handwriting", e(handwriting["title"][lang]), "ivrit.ai"))
     born_digital = json.loads(BORN_DIGITAL.read_text(encoding="utf-8"))
     toc.append(("office-files", e(born_digital["title"][lang]), "Office v1"))
+    born_digital_pdf = json.loads(BORN_DIGITAL_PDF.read_text(encoding="utf-8"))
+    toc.append(("pdf-files", e(born_digital_pdf["title"][lang]), "PDF-D T"))
     toc.append(("external-benchmarks", e(EXTERNAL_TEXT[lang]["title"]), None))
     external = json.loads(EXTERNAL.read_text(encoding="utf-8"))
     # the release check of 0.4.8 holds for a later version only when that version's runs are 0.4.8's (identical output)
@@ -1253,6 +1256,7 @@ def page(lang, data, config, scores, combined):
         literature_section(lang, config, scores, literature_version, release, data),
         handwriting_section(lang, handwriting, data["heocr_version"]),
         card_section(lang, born_digital, data["heocr_version"], "office-files"),
+        card_section(lang, born_digital_pdf, data["heocr_version"], "pdf-files"),
         external_section(lang, external, data["heocr_version"]),
         f'<div class="wrap">{openlb.xlink(lang, "x_bench_lead", "x_bench", "open-leaderboard.html") if shell.OPEN_LB_LIVE else ""}{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])

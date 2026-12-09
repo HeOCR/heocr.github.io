@@ -1,0 +1,442 @@
+{
+ "id": "pdf-d-t",
+ "name": "PDF-D T (small set)",
+ "title": {
+  "en": "PDF files",
+  "he": "קובצי PDF"
+ },
+ "description": {
+  "en": "Hebrew PDF files with their text inside (not scans), each published together with its Word source: a small set of 40 documents (208 pages) from 34 publishers, drawn at random from our held-out PDF-D T set. The reference text is taken automatically from each publisher's Word file and was not checked by a person. Character errors are the mean over documents; words, numbers and table-cell relations are the share of the reference found. 95% intervals over documents.",
+  "he": "קובצי PDF בעברית שהטקסט נמצא בתוכם (לא סריקות), שכל אחד מהם פורסם יחד עם קובץ ה־Word שממנו נוצר: סט קטן של 40 מסמכים (208 עמודים) מ־34 מפרסמים, שנבחרו באקראי מתוך סט הבחינה השמור שלנו PDF-D T. הטקסט הנכון נלקח אוטומטית מקובץ ה־Word של כל מפרסם ולא נבדק בידי אדם. שגיאות התווים הן ממוצע על פני המסמכים; מילים, מספרים וקשרים בין תאי טבלה הם השיעור שנמצא מתוך הטקסט הנכון. רווחי 95% על פני המסמכים."
+ },
+ "sources": {},
+ "results": {
+  "source_sha256": "c91359c5b757b9619a9a96926934ff6f6a70cc22938897730de3c71c38b545cc",
+  "columns": [
+   {
+    "label": {
+     "en": "Character errors",
+     "he": "שגיאות תווים"
+    }
+   },
+   {
+    "label": {
+     "en": "Words found",
+     "he": "מילים שנמצאו"
+    },
+    "higher": true
+   },
+   {
+    "label": {
+     "en": "Numbers found",
+     "he": "מספרים שנמצאו"
+    },
+    "higher": true
+   },
+   {
+    "label": {
+     "en": "Table cells related",
+     "he": "קשרים בין תאי טבלה"
+    },
+    "higher": true
+   }
+  ],
+  "rows": [
+   {
+    "name": {
+     "en": "heocr 0.4.8.4",
+     "he": "heocr 0.4.8.4"
+    },
+    "cells": [
+     {
+      "value": 3.36,
+      "interval": [
+       1.59,
+       5.69
+      ]
+     },
+     {
+      "value": 92.26,
+      "interval": [
+       82.5,
+       98.66
+      ]
+     },
+     {
+      "value": 77.02,
+      "interval": [
+       54.5,
+       98.14
+      ]
+     },
+     {
+      "value": 60.6,
+      "interval": [
+       41.42,
+       79.66
+      ]
+     }
+    ],
+    "note": {
+     "en": "Version 0.4.8.4, the published wheel, default settings, output as Markdown (--format markdown); read as Markdown, so page routes are not scored. Read on 9 December 2026.",
+     "he": "גרסה 0.4.8.4, קובץ ה־wheel שפורסם, בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown); נקרא כ־Markdown, ולכן מסלולי העמודים אינם נמדדים. נקראה ב־9.12.2026."
+    },
+    "ours": true
+   },
+   {
+    "name": {
+     "en": "Gemini 3.8 Flash",
+     "he": "Gemini 3.8 Flash"
+    },
+    "cells": [
+     {
+      "value": 2.78,
+      "interval": [
+       1.37,
+       4.69
+      ]
+     },
+     {
+      "value": 98.31,
+      "interval": [
+       97.37,
+       98.92
+      ]
+     },
+     {
+      "value": 95.69,
+      "interval": [
+       92.45,
+       98.28
+      ]
+     },
+     {
+      "value": 71.29,
+      "interval": [
+       53.38,
+       82.44
+      ]
+     }
+    ],
+    "note": {
+     "en": "Gemini 3.8 Flash on Vertex: the PDF and a fixed prompt asking for Markdown, temperature 0. Read as Markdown.",
+     "he": "Gemini 3.8 Flash ב־Vertex: קובץ ה־PDF והנחיה קבועה לפלט Markdown, טמפרטורה 0. נקרא כ־Markdown."
+    },
+    "paid": true
+   },
+   {
+    "name": {
+     "en": "Azure Read",
+     "he": "Azure Read"
+    },
+    "cells": [
+     {
+      "value": 5.35,
+      "interval": [
+       2.84,
+       8.8
+      ]
+     },
+     {
+      "value": 97.92,
+      "interval": [
+       96.81,
+       98.48
+      ]
+     },
+     {
+      "value": 96.85,
+      "interval": [
+       94.15,
+       98.31
+      ]
+     },
+     null
+    ],
+    "note": {
+     "en": "Azure Document Intelligence 2024-11-30, prebuilt-read; its plain text.",
+     "he": "Azure Document Intelligence 2024-11-30, ‏prebuilt-read; הטקסט הפשוט שלו."
+    },
+    "paid": true
+   },
+   {
+    "name": {
+     "en": "Azure Layout",
+     "he": "Azure Layout"
+    },
+    "cells": [
+     {
+      "value": 6.51,
+      "interval": [
+       3.52,
+       10.52
+      ]
+     },
+     {
+      "value": 97.11,
+      "interval": [
+       95.55,
+       97.9
+      ]
+     },
+     {
+      "value": 95.17,
+      "interval": [
+       90.99,
+       96.97
+      ]
+     },
+     {
+      "value": 73.85,
+      "interval": [
+       62.38,
+       81.06
+      ]
+     }
+    ],
+    "note": {
+     "en": "Azure Document Intelligence 2024-11-30, prebuilt-layout, Markdown answer. Read as Markdown.",
+     "he": "Azure Document Intelligence 2024-11-30, ‏prebuilt-layout, תשובה ב־Markdown. נקרא כ־Markdown."
+    },
+    "paid": true
+   },
+   {
+    "name": {
+     "en": "Google Document AI",
+     "he": "Google Document AI"
+    },
+    "cells": [
+     {
+      "value": 6.39,
+      "interval": [
+       3.78,
+       9.9
+      ]
+     },
+     {
+      "value": 97.35,
+      "interval": [
+       95.61,
+       98.21
+      ]
+     },
+     {
+      "value": 95.48,
+      "interval": [
+       92.42,
+       97.29
+      ]
+     },
+     null
+    ],
+    "note": {
+     "en": "Google Document AI pretrained-ocr-v2.1-2024-08-07; its plain text, in 30-page parts for longer files.",
+     "he": "Google Document AI ‏pretrained-ocr-v2.1-2024-08-07; הטקסט הפשוט שלו, בחלקים של 30 עמודים בקבצים ארוכים."
+    },
+    "paid": true
+   },
+   {
+    "name": {
+     "en": "Tesseract (Best)",
+     "he": "Tesseract (Best)"
+    },
+    "cells": [
+     {
+      "value": 8.01,
+      "interval": [
+       5.24,
+       11.78
+      ]
+     },
+     {
+      "value": 94.05,
+      "interval": [
+       90.82,
+       96.08
+      ]
+     },
+     {
+      "value": 69.93,
+      "interval": [
+       55.89,
+       81.51
+      ]
+     },
+     null
+    ],
+    "note": {
+     "en": "Tesseract 5.5.3, tessdata_best Hebrew, on pages rendered at 300 dpi.",
+     "he": "Tesseract 5.5.3, ‏tessdata_best עברית, על עמודים שהומרו לתמונה ב־300 dpi."
+    }
+   },
+   {
+    "name": {
+     "en": "pdftotext",
+     "he": "pdftotext"
+    },
+    "cells": [
+     {
+      "value": 6.52,
+      "interval": [
+       5.25,
+       8.13
+      ]
+     },
+     {
+      "value": 70.62,
+      "interval": [
+       64.08,
+       76.76
+      ]
+     },
+     {
+      "value": 53.76,
+      "interval": [
+       39.41,
+       68.71
+      ]
+     },
+     null
+    ],
+    "note": {
+     "en": "pdftotext 26.07.0, no options; the PDF's own text layer.",
+     "he": "pdftotext 26.07.0, בלי אפשרויות; שכבת הטקסט של ה־PDF עצמו."
+    }
+   },
+   {
+    "name": {
+     "en": "Docling",
+     "he": "Docling"
+    },
+    "cells": [
+     {
+      "value": 7.49,
+      "interval": [
+       5.03,
+       10.29
+      ]
+     },
+     {
+      "value": 83.54,
+      "interval": [
+       75.09,
+       92.45
+      ]
+     },
+     {
+      "value": 75.83,
+      "interval": [
+       54.69,
+       95.3
+      ]
+     },
+     {
+      "value": 21.99,
+      "interval": [
+       12.35,
+       32.42
+      ]
+     }
+    ],
+    "note": {
+     "en": "Docling 2.150.1 at its default settings, read from its own document record.",
+     "he": "Docling 2.150.1 בהגדרות ברירת המחדל, נקרא מרשומת המסמך שלו."
+    }
+   },
+   {
+    "name": {
+     "en": "pymupdf4llm",
+     "he": "pymupdf4llm"
+    },
+    "cells": [
+     {
+      "value": 23.89,
+      "interval": [
+       20.29,
+       27.67
+      ]
+     },
+     {
+      "value": 72.16,
+      "interval": [
+       64.43,
+       80.4
+      ]
+     },
+     {
+      "value": 53.85,
+      "interval": [
+       40.65,
+       67.4
+      ]
+     },
+     {
+      "value": 27.96,
+      "interval": [
+       17.46,
+       37.75
+      ]
+     }
+    ],
+    "note": {
+     "en": "pymupdf4llm 2.1 at its default settings.",
+     "he": "pymupdf4llm 2.1 בהגדרות ברירת המחדל."
+    }
+   },
+   {
+    "name": {
+     "en": "MarkItDown",
+     "he": "MarkItDown"
+    },
+    "cells": [
+     {
+      "value": 66.2,
+      "interval": [
+       64.56,
+       67.55
+      ]
+     },
+     {
+      "value": 6.21,
+      "interval": [
+       4.43,
+       9.37
+      ]
+     },
+     {
+      "value": 74.79,
+      "interval": [
+       52.33,
+       95.31
+      ]
+     },
+     {
+      "value": 3.11,
+      "interval": [
+       0.46,
+       6.21
+      ]
+     }
+    ],
+    "note": {
+     "en": "MarkItDown 0.1.9 at its default settings.",
+     "he": "MarkItDown 0.1.9 בהגדרות ברירת המחדל."
+    }
+   }
+  ],
+  "notes": [
+   {
+    "en": "This is a small set, below the size its registration sets for the full set, so the intervals are wide.",
+    "he": "זה סט קטן, מתחת לגודל שנקבע בהרשמה לסט המלא, ולכן הרווחים רחבים."
+   },
+   {
+    "en": "A table-cell relation is a cell and the cell next to it in reading order (right to left in Hebrew); a reader that gives a Hebrew table in left-to-right order loses its relations. Readers that give plain text have no tables, so they have no figure there.",
+    "he": "קשר בין תאי טבלה הוא תא והתא שאחריו בסדר הקריאה (מימין לשמאל בעברית); מנוע שמחזיר טבלה עברית בסדר משמאל לימין מאבד את הקשרים שלה. מנועים שמחזירים טקסט פשוט אין בהם טבלאות, ולכן אין להם שם תוצאה."
+   },
+   {
+    "en": "Numbers found counts every number in the reference, pooled over documents.",
+    "he": "מספרים שנמצאו סופר כל מספר בטקסט הנכון, יחד על פני כל המסמכים."
+   }
+  ]
+ }
+}
