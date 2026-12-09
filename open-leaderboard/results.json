@@ -1,8 +1,14 @@
 {
  "example": false,
- "history": [],
+ "history": [
+  {
+   "name": "heocr 0.4.8",
+   "date": "2026-12-09",
+   "reason": "הוחלפה בשורה של heocr 0.4.8.3, שנקראה מאותן תמונות ציבוריות כמו כל שאר השורות; על התמונות האלה 0.4.8 ו־0.4.8.3 מפיקות פלט זהה בבייטים. שורת 0.4.8 חושבה על המקורות ללא ההסתרה. / Replaced by heocr 0.4.8.3, read from the same public images as every other row; on them 0.4.8 and 0.4.8.3 give byte-identical outputs. The 0.4.8 row was scored on the unmasked originals."
+  }
+ ],
  "links": {
-  "results": "https://huggingface.co/datasets/HeOCR/open-leaderboard-results/tree/cd60eccc07cdf48dd38fb56de8db23d2f05ecc3f",
+  "results": "https://huggingface.co/datasets/HeOCR/open-leaderboard-results/tree/8ef503f4584dd6677e2d4df0dcd7c85065422f0d",
   "score": "https://github.com/HeOCR/heocr-bench/tree/830bd1e314f165cf034db15871a39c61db5e52f5#install-and-score",
   "sets": "https://huggingface.co/datasets/HeOCR/p-mod-open-v0/tree/8a333595aa86eada04af089845347b28134fd31b",
   "zenodo": "https://doi.org/10.5281/zenodo.24505278"
@@ -23,8 +29,8 @@
  ],
  "source": {
   "dataset": "HeOCR/open-leaderboard-results",
-  "results_sha256": "757d105b1f15629c99dfd02d948a9f1d99cd3487f12dd657ae145fe4518a5d36",
-  "revision": "cd60eccc07cdf48dd38fb56de8db23d2f05ecc3f"
+  "results_sha256": "8b6f62c63b36aef0ca66b6b18a8e6e96f4629e87170ded0716ca4a9c9a8b0868",
+  "revision": "8ef503f4584dd6677e2d4df0dcd7c85065422f0d"
  },
  "systems": [
   {
@@ -468,6 +474,74 @@
    "type": "paid",
    "verified": "2026-12-09",
    "version": "mistral-ocr-4-2026-12-09"
+  },
+  {
+   "by": "HeOCR (example of the public flow)",
+   "date": "2026-12-09",
+   "id": "surya-2-5",
+   "name": "surya",
+   "params": 689000000,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 5175,
+     "file_sha256": "1e65d3a2d30300f2076e927bfc4e1d1564e5533220de9628d8a30e127a7df742",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "971c7e1ca9b7ec61ac48bedb7d56637b635c3acf851bca202c204a77639d4389",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/surya-2-5.json"
+    }
+   },
+   "run": "local",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 7.34
+   },
+   "settings": "surya-ocr 0.24.1 (pip install surya-ocr==0.24.1), model datalab-to/surya-ocr-2.5-gguf at bb8e8dc4ee1dd3609bf31b3f738d70589ffb7ec2 via llama.cpp llama-server on Apple Metal; surya_ocr IMAGES_DIR --output_dir OUT (full-page mode, defaults); blocks in Surya's reading order, HTML to text with one line per paragraph, heading, list item, line break or table row (cells joined by spaces), via the script in the submission PR",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "2.5"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "heocr-0-4-8-3",
+   "name": "heocr",
+   "ours": true,
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 5949,
+     "file_sha256": "b0d3b7be4ce07134361fb0e02f6708cfb178ae4568a1846ba63b6c0bf32ebef7",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "c2742f072b40a5896d658fa9e4e239a7deca2bcd00287ea40c7131e68b0dc2bd",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/heocr-0-4-8-3.json"
+    }
+   },
+   "run": "local",
+   "scores": {
+    "p-mod-open-v0": 8.43
+   },
+   "settings": "heocr 0.4.8.3, default auto mode, wheel 17b192b38a2c0415c3f7d8ad4ad80636661af134a9370b31b380b6ef51f50d6b; pip install heocr==0.4.8.3; heocr IMAGE -f text -o ID.txt per public image. Read from the same public images as every other row (State emblem masked); heocr 0.4.8 gives byte-identical outputs on all 65. Replaces the 0.4.8 row, which was scored on the unmasked originals. No knowledge of whether third-party base weights inside the models saw this set",
+   "trained": {
+    "p-mod-open-v0": "no"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "0.4.8.3"
   }
  ],
  "updated": "2026-12-09"
