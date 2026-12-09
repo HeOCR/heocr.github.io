@@ -1,0 +1,387 @@
+{
+ "id": "office-v1",
+ "name": "Office v1 (small set)",
+ "title": {
+  "en": "Office files",
+  "he": "קובצי Office"
+ },
+ "description": {
+  "en": "Hebrew Word, PowerPoint and Excel files read as files, with no scanning: 17 files (7 Word, 6 PowerPoint, 4 Excel) from three publishers, drawn at random from our held-out Office v1 set of 113. Character errors in the main text, each format on its own; 95% intervals over files. The references were built by our project from the files themselves.",
+  "he": "קובצי Word‏, PowerPoint ו־Excel בעברית, נקראים כקבצים, בלי סריקה: 17 קבצים (7 Word‏, 6 PowerPoint‏, 4 Excel) משלושה מפרסמים, שנבחרו באקראי מתוך סט הבחינה השמור שלנו Office v1 בן 113 הקבצים. שגיאות תווים בטקסט הראשי, כל פורמט בנפרד; רווחי 95% על פני הקבצים. את הטקסט הנכון בנה הפרויקט שלנו מהקבצים עצמם."
+ },
+ "sources": {},
+ "results": {
+  "source_sha256": "b4e3a1f67142131c236ffcf724cd874682b554c3a78d5ad17df8c25f3299306f",
+  "columns": [
+   {
+    "label": {
+     "en": "Word (docx)",
+     "he": "Word (docx)"
+    }
+   },
+   {
+    "label": {
+     "en": "PowerPoint (pptx)",
+     "he": "PowerPoint (pptx)"
+    }
+   },
+   {
+    "label": {
+     "en": "Excel (xlsx)",
+     "he": "Excel (xlsx)"
+    }
+   }
+  ],
+  "rows": [
+   {
+    "name": {
+     "en": "heocr 0.4.8.4",
+     "he": "heocr 0.4.8.4"
+    },
+    "cells": [
+     {
+      "value": 0.48,
+      "interval": [
+       0.0,
+       2.4
+      ]
+     },
+     {
+      "value": 1.71,
+      "interval": [
+       0.2,
+       3.2
+      ]
+     },
+     {
+      "value": 2.72,
+      "interval": [
+       0.71,
+       9.48
+      ]
+     }
+    ],
+    "ours": true,
+    "note": {
+     "en": "Version 0.4.8.4, the published wheel (SHA-256 02444887…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs), read on 9 December 2026.",
+     "he": "גרסה 0.4.8.4, קובץ ה־wheel שפורסם (SHA-256 02444887…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs), נקראה ב־9.12.2026."
+    }
+   },
+   {
+    "name": {
+     "en": "unstructured",
+     "he": "unstructured"
+    },
+    "cells": [
+     {
+      "value": 2.45,
+      "interval": [
+       0.55,
+       3.49
+      ]
+     },
+     {
+      "value": 1.67,
+      "interval": [
+       0.15,
+       3.2
+      ]
+     },
+     {
+      "value": 4.55,
+      "interval": [
+       0.3,
+       7.45
+      ]
+     }
+    ],
+    "note": {
+     "en": "unstructured 0.27.39.",
+     "he": "unstructured 0.27.39."
+    }
+   },
+   {
+    "name": {
+     "en": "LibreOffice",
+     "he": "LibreOffice"
+    },
+    "cells": [
+     {
+      "value": 5.54,
+      "interval": [
+       0.51,
+       17.9
+      ]
+     },
+     {
+      "value": 2.21,
+      "interval": [
+       0.36,
+       3.39
+      ]
+     },
+     {
+      "value": 3.28,
+      "interval": [
+       2.11,
+       9.48
+      ]
+     }
+    ],
+    "note": {
+     "en": "LibreOffice 26.8.3.1.",
+     "he": "LibreOffice 26.8.3.1."
+    }
+   },
+   {
+    "name": {
+     "en": "Docling",
+     "he": "Docling"
+    },
+    "cells": [
+     {
+      "value": 9.82,
+      "interval": [
+       2.44,
+       37.46
+      ]
+     },
+     {
+      "value": 0.17,
+      "interval": [
+       0.0,
+       0.48
+      ]
+     },
+     {
+      "value": 9.15,
+      "interval": [
+       0.37,
+       16.41
+      ]
+     }
+    ],
+    "note": {
+     "en": "Docling 2.156.0.",
+     "he": "Docling 2.156.0."
+    }
+   },
+   {
+    "name": {
+     "en": "MarkItDown",
+     "he": "MarkItDown"
+    },
+    "cells": [
+     {
+      "value": 3.38,
+      "interval": [
+       1.7,
+       6.43
+      ]
+     },
+     {
+      "value": 32.85,
+      "interval": [
+       12.42,
+       51.61
+      ]
+     },
+     {
+      "value": 116.26,
+      "interval": [
+       18.83,
+       189.34
+      ]
+     }
+    ],
+    "note": {
+     "en": "MarkItDown 0.1.10.",
+     "he": "MarkItDown 0.1.10."
+    }
+   },
+   {
+    "name": {
+     "en": "pandoc",
+     "he": "pandoc"
+    },
+    "cells": [
+     {
+      "value": 5.86,
+      "interval": [
+       1.75,
+       17.22
+      ]
+     },
+     {
+      "value": 24.98,
+      "interval": [
+       4.98,
+       42.41
+      ]
+     },
+     {
+      "value": 29.35,
+      "interval": [
+       1.19,
+       49.92
+      ]
+     }
+    ],
+    "note": {
+     "en": "pandoc 3.12.1.",
+     "he": "pandoc 3.12.1."
+    }
+   },
+   {
+    "name": {
+     "en": "Azure Read",
+     "he": "Azure Read"
+    },
+    "cells": [
+     {
+      "value": 7.3,
+      "interval": [
+       1.17,
+       11.25
+      ]
+     },
+     {
+      "value": 1.71,
+      "interval": [
+       0.2,
+       3.2
+      ]
+     },
+     {
+      "value": 38.15,
+      "interval": [
+       4.27,
+       62.27
+      ]
+     }
+    ],
+    "paid": true,
+    "note": {
+     "en": "Azure Document Intelligence, prebuilt-read model. Read the Office files themselves (the service takes docx, pptx and xlsx). Text in page headers and footers is not part of its answer.",
+     "he": "Azure Document Intelligence, מודל prebuilt-read. קרא את קובצי ה־Office עצמם (השירות מקבל docx, pptx ו־xlsx). טקסט בכותרות עליונות ותחתונות אינו חלק מהתשובה שלו."
+    }
+   },
+   {
+    "name": {
+     "en": "Azure Layout",
+     "he": "Azure Layout"
+    },
+    "cells": [
+     {
+      "value": 16.88,
+      "interval": [
+       1.17,
+       28.06
+      ]
+     },
+     {
+      "value": 2.64,
+      "interval": [
+       0.2,
+       5.31
+      ]
+     },
+     {
+      "value": 38.15,
+      "interval": [
+       4.27,
+       62.27
+      ]
+     }
+    ],
+    "paid": true,
+    "note": {
+     "en": "Azure Document Intelligence, prebuilt-layout model (Markdown answer). Read the Office files themselves (the service takes docx, pptx and xlsx). Text in page headers and footers is not part of its answer.",
+     "he": "Azure Document Intelligence, מודל prebuilt-layout (תשובה ב־Markdown). קרא את קובצי ה־Office עצמם (השירות מקבל docx, pptx ו־xlsx). טקסט בכותרות עליונות ותחתונות אינו חלק מהתשובה שלו."
+    }
+   },
+   {
+    "name": {
+     "en": "Gemini 3.8 Flash",
+     "he": "Gemini 3.8 Flash"
+    },
+    "cells": [
+     {
+      "value": 22.89,
+      "interval": [
+       6.04,
+       33.42
+      ]
+     },
+     {
+      "value": 67.77,
+      "interval": [
+       28.99,
+       119.09
+      ]
+     },
+     {
+      "value": 40.62,
+      "interval": [
+       3.9,
+       65.94
+      ]
+     }
+    ],
+    "paid": true,
+    "note": {
+     "en": "Gemini 3.8 Flash, Markdown answer. This service does not take Office files, so it read each file converted to PDF by LibreOffice 26.2.5.2.",
+     "he": "Gemini 3.8 Flash, תשובה ב־Markdown. השירות הזה אינו מקבל קובצי Office, ולכן קרא כל קובץ אחרי המרה ל־PDF ב־LibreOffice 26.2.5.2."
+    }
+   },
+   {
+    "name": {
+     "en": "Google Document AI",
+     "he": "Google Document AI"
+    },
+    "cells": [
+     {
+      "value": 45.88,
+      "interval": [
+       21.29,
+       72.79
+      ]
+     },
+     {
+      "value": 75.66,
+      "interval": [
+       33.13,
+       140.46
+      ]
+     },
+     {
+      "value": 49.66,
+      "interval": [
+       35.19,
+       61.3
+      ]
+     }
+    ],
+    "paid": true,
+    "note": {
+     "en": "Google Document AI, pretrained-ocr-v2.1-2024-08-07. This service does not take Office files, so it read each file converted to PDF by LibreOffice 26.2.5.2.",
+     "he": "Google Document AI, pretrained-ocr-v2.1-2024-08-07. השירות הזה אינו מקבל קובצי Office, ולכן קרא כל קובץ אחרי המרה ל־PDF ב־LibreOffice 26.2.5.2."
+    }
+   }
+  ],
+  "notes": [
+   {
+    "en": "Tables: heocr 0.4.8.4 placed 100% / 100% / 83.4% of table cells correctly (F1, Word / PowerPoint / Excel).",
+    "he": "טבלאות: heocr 0.4.8.4 מיקם נכון 100% / 100% / 83.4% מתאי הטבלאות (F1‏, Word / PowerPoint / Excel)."
+   },
+   {
+    "en": "With only 17 files from three publishers the intervals are wide; formats and the two routes (file and converted PDF) are never pooled.",
+    "he": "עם 17 קבצים בלבד משלושה מפרסמים הרווחים רחבים; הפורמטים ושתי הדרכים (הקובץ עצמו ו־PDF מומר) אינם מאוחדים לעולם."
+   },
+   {
+    "en": "Character error can pass 100% when a reader adds text that is not in the file.",
+    "he": "שגיאת תווים יכולה לעבור 100% כשהמנוע מוסיף טקסט שאינו בקובץ."
+   }
+  ]
+ }
+}
