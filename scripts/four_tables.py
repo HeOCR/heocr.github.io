@@ -67,6 +67,8 @@ TEXT = {
         "release_check": "Release check",
         "earlier_set": "Earlier comparison",
         "earlier_count": "Earlier releases were compared on {pages} pages; those figures are not comparable with these.",
+        "lit_kept": "{pages} retained unpointed pages from {books} printed books, and {pointed} pointed pages.",
+        "lit_earlier": "Earlier releases were compared on {pages} unpointed pages; those figures are not comparable with these.",
         "same_readings": "heocr 0.4.8 and 0.4.7 produced identical text on the release-check inputs.",
         "resized_readings": "Figures for the smaller set use only the retained pages. Earlier releases were re-scored from stored readings on those pages.",
         "release_wide": "{pages} retained scan pages from {documents} documents.",
@@ -112,6 +114,8 @@ TEXT = {
         "release_check": "בדיקת השחרור",
         "earlier_set": "ההשוואה הקודמת",
         "earlier_count": "גרסאות קודמות הושוו על {pages} עמודים; אי אפשר להשוות את הנתונים האלה לנתונים שכאן.",
+        "lit_kept": "{pages} עמודים ללא ניקוד שנשארו בסט מתוך {books} ספרים מודפסים, ו־{pointed} עמודים מנוקדים.",
+        "lit_earlier": "גרסאות קודמות הושוו על {pages} עמודים ללא ניקוד; אי אפשר להשוות את הנתונים האלה לנתונים שכאן.",
         "same_readings": "גרסאות 0.4.8 ו־0.4.7 של heocr הפיקו טקסט זהה על הקלטים של בדיקת השחרור.",
         "resized_readings": "המדדים בסט המוקטן חושבו רק על העמודים שנשארו בו. הגרסאות הקודמות נמדדו מחדש מקריאות שמורות של העמודים האלה.",
         "release_wide": "{pages} עמודים שנשארו בסט הסריקה מתוך {documents} מסמכים.",
@@ -785,10 +789,58 @@ def literature_rows(lang, config, scores, version):
     return out
 
 
+def kept_literature_rows(lang, config, scores, release):
+    """PBY-H on the retained pages (one table, lead 12-09): every reader and heocr 0.4.8, 0.4.7 and 0.4.6.
+    Unpointed figures come from eval's signed kept result; the pointed set was not resized and keeps its figures."""
+    t, s, rt = TEXT[lang], tables.STR[lang], main_sets.rel.T[lang]
+    kept = release["kept"]["literature"]
+    out = []
+    for entry in literature_rows(lang, config, scores, release["version"]):
+        if entry["id"] == "heocr":
+            continue
+        cell = kept["rows"].get(entry["id"])
+        if cell is None:
+            entry["figures"]["unpointed"] = {"status": "not_measured"}
+        else:
+            c = cell["unpointed"]
+            parts = [f'{e(label)}{main_sets.rel.numbers(f"{low:.2f}–{high:.2f}")}'
+                     for label, (low, high) in ((rt["interval_work"], c["work"]), (rt["interval_book"], c["book"]))]
+            entry["figures"]["unpointed"] = {"value": Fraction(str(c["value"])) / 100,
+                                             "extra": f'<small class="benchmark-fraction">{"<br>".join(parts)}</small>'}
+            if cell.get("blocked"):   # the refusal note counted the earlier set's images; count the retained ones
+                earlier = (f' of {kept["earlier_pages"]} images', f' מתוך {kept["earlier_pages"]} תמונות')
+                notes = [n for n in entry["notes"] if any(x in n for x in earlier)]
+                assert len(notes) == 1, entry["id"]
+                fixed = re.sub(r"\d+( of | מתוך )" + str(kept["earlier_pages"]), lambda m: f'{cell["blocked"]}{m.group(1)}{kept["pages"]}', notes[0])
+                entry["notes"][entry["notes"].index(notes[0])] = fixed
+        entry["rank"] = entry["figures"]["unpointed"].get("value")
+        out.append(entry)
+    previous_lane = f'heocr-{release["previous_version"]}'
+    for version, figures in kept["ours"].items():
+        row = {"id": f"heocr-{version}", "name": short(f"heocr {version}"), "tag": t["ours_tag"], "plain": "heocr", "family": None,
+               "paid": False, "ours": True, "heocr": True, "partial": False, "visible": [],
+               "about_label": main_sets.TEXT[lang]["about"],
+               "notes": [f'<span class="row-note">{e(note[lang])}</span>' for note in figures.get("notes", [])]}
+        if version == release["version"]:          # the caveats, as on the release row before
+            caveats = [t["ours_lit_kind"], *[note[lang] for note in config["sets"]["pby-h-open"]["view_notes"][previous_lane][:2]]]
+            row["about"] = "".join(f'<small class="benchmark-fraction">{e(note)}</small>' for note in caveats if note)
+        else:
+            row["about"] = f'<small class="benchmark-fraction">{e(t["ours_lit_kind"])}</small>'
+        row["figures"] = {column: {**_from_cell(figures[column]), "extra": tables.detail(s, figures[column], ours=True, places=2)}
+                          for column in ("unpointed", "pointed")}
+        row["figures"]["unpointed"]["extra"] += (f'<small class="benchmark-fraction">{e(rt["interval_book"])}</small>'
+                                                 f'{tables.detail(s, figures["by_book"], places=2)}')
+        row["rank"] = row["figures"]["unpointed"]["value"]
+        out.append(row)
+    return out
+
+
 def literature_section(lang, config, scores, version, release=None):
     t, rt = TEXT[lang], main_sets.rel.T[lang]
     columns = ("unpointed", "pointed")
-    rows = mark_best(literature_rows(lang, config, scores, version), columns, config["families"])
+    kept = (release or {}).get("kept", {}).get("literature")
+    rows = mark_best(kept_literature_rows(lang, config, scores, release) if kept else literature_rows(lang, config, scores, version),
+                     columns, config["families"])
     table = render(lang, "literature-table", t["literature"], columns, [e(t["unpointed"]), e(t["pointed"])],
                    rows, lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
     # each row carries its two figures, so the Show buttons can re-sort the rows on the visible column (script below)
@@ -809,6 +861,16 @@ def literature_section(lang, config, scores, version, release=None):
                              e(rt["pointed_intro"]), e(rt["pointed_primary"]),
                              e(rt["pbyh_masked"].format(masked=pointed["masked_lines"]))])
     controls = ('<div class="controls">' + choice_inputs("lit", t["lit_show"], [("both", t["lit_both"]), ("unpointed", t["unpointed"]), ("pointed", t["pointed"])], "both") + "</div>")
+    if kept:
+        # the notes of the earlier 96-page set (its page and masked-line counts) are left out
+        notes = notes_box(lang, [e(t["lit_favours"]), e(t["literature_uncertainty"]), e(t["pbyh_intro"]), e(t["pbyh_intervals"]), e(rt["pbyh_refs"]),
+                                 f'{e(t["pointed"])}: {main_sets.set_line(lang, "pointed", scores)}',
+                                 e(rt["pointed_intro"]), e(rt["pointed_primary"]), e(rt["pbyh_masked"].format(masked=pointed["masked_lines"]))])
+        scope = (f'{t["lit_kept"].format(pages=kept["pages"], books=kept["books"], pointed=kept["pointed_pages"])} '
+                 f'{t["lit_earlier"].format(pages=kept["earlier_pages"])}')
+        lines = "".join(f'<p class="note">{e(line[lang])}</p>' for line in kept.get("lines", []))
+        return (f'<section id="literature" class="wrap domain">{anchors("literature")}'
+                f'{heading(lang, "literature", "PBY-H v1 · PBY-H v0.1")}<p class="note">{e(scope)}</p>{lines}{controls}{table}{notes}</section>\n')
     historical = f'<p class="note">{e(t["literature_line"].format(pages=pbyh["pages"] + pointed["pages"]))}</p>{controls}{table}{notes}'
     if release:
         previous_lane = f'heocr-{release["previous_version"]}'
