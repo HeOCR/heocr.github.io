@@ -232,6 +232,23 @@
     "chars": 11455,
     "cer": 2.382540375381929
    }
+  },
+  "heocr-0.4.8": {
+   "scan": {
+    "edits": 2258,
+    "chars": 22828,
+    "cer": 0.09891361485894516
+   },
+   "photo": {
+    "edits": 2173,
+    "chars": 36262,
+    "cer": 0.059924990348022726
+   },
+   "digital": {
+    "edits": 615,
+    "chars": 11455,
+    "cer": 0.053688345700567436
+   }
   }
  },
  "added": [
@@ -248,6 +265,14 @@
    "lanes": [
     "gemma-4-31b-it"
    ]
+  },
+  {
+   "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+   "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
+   "lanes": [
+    "heocr-0.4.8"
+   ],
+   "pointer": "/pmod/lanes/heocr-0.4.8-candidate/P/filtered/<column>"
   }
  ]
 }

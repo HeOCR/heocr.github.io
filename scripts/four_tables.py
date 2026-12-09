@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COMBINED = ROOT / "benchmarks" / "modern-documents.json"
 REGISTERED_V01 = ROOT / "benchmarks" / "pmod-registered-v01.json"   # the set's pooled figure per capture type, P-mod-open v0.1
 WIDE_SCAN = ROOT / "benchmarks" / "wide-scan.json"        # the wide set's scan row, as eval wrote it (file named inside)
+RELEASE_CHECK = ROOT / "benchmarks" / "release-0.4.8.json"
 EXTERNAL = ROOT / "benchmarks" / "external-benchmarks.json"
 e = tables.e
 
@@ -33,7 +34,7 @@ COLUMNS = {"all": ("all", "photo", "scan"), "office": ("all", "photo", "scan"),
            "official": ("all", "photo", "scan", "digital"), "hard": ("all", "flat", "angle", "crumpled", "lowlight")}
 SET_OF = {"office": "ph1", "official": "p-mod-open", "hard": "psv1"}
 # one system's key (also the key in scorer's combined file) -> its id on PH1 / PS-v1 and its lane on P-mod-open
-HEOCR = "heocr-0.4.6"
+HEOCR = "heocr-0.4.8"
 SYSTEMS = {
     HEOCR: ("heocr", HEOCR), "rivok-full": ("rivok_tesseract", "rivok-full"),
     "rivok-lite": ("rivok_tesseract_lite", "rivok-lite"), "rivok-paddle": ("rivok_paddle", "rivok-paddle-native"),
@@ -62,6 +63,14 @@ TEXT = {
         "once": "Each printed page counts once.",
         "combined": "Combined figure, set after the results were known; an image's error is capped at 100%.",
         "capped": "images whose error was capped at 100%: {n}", "registered": "The set's registered figure, pooled",
+        "release_registered": "heocr {version} · registered character error: {figure}",
+        "release_check": "Release check",
+        "earlier_set": "Earlier comparison",
+        "same_readings": "heocr 0.4.8 and 0.4.7 produced identical text on the release-check inputs.",
+        "resized_readings": "Figures for the smaller set use only the retained pages. Earlier releases were re-scored from stored readings on those pages.",
+        "release_wide": "{pages} retained scan pages from {documents} documents.",
+        "release_ucw": "{pages} retained pages from {reports} reports. Recall counts the {values:,} values found in the retained pages’ PDF text layer. The denominator changed, so this figure cannot be compared with earlier UC-W figures.",
+        "release_literature": "{pages} retained unpointed pages and {pointed_pages} pointed pages. The unpointed score uses the smaller set.",
         "literature_uncertainty": "Pointed figures are point estimates without a paired interval.",
         "official_source": "The official publications include public Knesset text. It may have been used in training external readers.",
         "pending": "in preparation", "not_measured": "not tested",
@@ -98,6 +107,14 @@ TEXT = {
         "once": "כל עמוד מודפס נספר פעם אחת.",
         "combined": "נתון משולב שנקבע אחרי שהתוצאות היו ידועות; שגיאה של תמונה מוגבלת ל-100%.",
         "capped": "תמונות שהשגיאה שלהן הוגבלה ל-100%: {n}", "registered": "הנתון הרשום של הקבוצה, מצטבר",
+        "release_registered": "heocr {version} · שגיאת תווים לפי המדד הרשום: {figure}",
+        "release_check": "בדיקת השחרור",
+        "earlier_set": "ההשוואה הקודמת",
+        "same_readings": "גרסאות 0.4.8 ו־0.4.7 של heocr הפיקו טקסט זהה על הקלטים של בדיקת השחרור.",
+        "resized_readings": "המדדים בסט המוקטן חושבו רק על העמודים שנשארו בו. הגרסאות הקודמות נמדדו מחדש מקריאות שמורות של העמודים האלה.",
+        "release_wide": "{pages} עמודים שנשארו בסט הסריקה מתוך {documents} מסמכים.",
+        "release_ucw": "{pages} עמודים שנשארו בסט, מתוך {reports} דוחות. המדד סופר רק את {values:,} הערכים שנמצאו בשכבת הטקסט של קובצי ה־PDF בעמודים האלה. המכנה השתנה, ולכן אי אפשר להשוות את הנתון לנתוני UC-W הקודמים.",
+        "release_literature": "{pages} עמודים ללא ניקוד שנשארו בסט ו־{pointed_pages} עמודים מנוקדים. הציון ללא ניקוד חושב על הסט המוקטן.",
         "literature_uncertainty": "הנתונים בעמודים המנוקדים הם אומדנים ללא רווח סמך להפרש בין הקוראים.",
         "official_source": "הפרסומים הרשמיים כוללים טקסט פומבי של הכנסת, שעשוי היה לשמש לאימון מנועים חיצוניים.",
         "pending": "בהכנה", "not_measured": "לא נמדד",
@@ -381,6 +398,30 @@ def notes_box(lang, paragraphs):
     return main_sets.rel.notes_details(TEXT[lang]["notes"].format(n=len(items)), "".join(items), "table")
 
 
+def release_rows(lang, section, release, columns, scope, historical, *, caveats=()):
+    """Keep the release checks out of the earlier cohorts' comparisons."""
+    t, s = TEXT[lang], tables.STR[lang]
+    figures = release["sets"][section]
+    scope = t[scope].format(**{name: cell["value"] for name, cell in figures.items()})
+    row = {"id": "heocr", "name": short(f'heocr {release["version"]}'), "ours": True,
+           "paid": False, "visible": [], "about": "".join(f'<small class="benchmark-fraction">{e(note)}</small>' for note in caveats if note),
+           "about_label": main_sets.TEXT[lang]["about"]}
+    row["figures"] = {
+        column: {**_from_cell(figures[column]), "extra": tables.detail(s, figures[column], ours=True, places=2)}
+        for column in columns
+    }
+    if section == "literature":
+        row["tag"] = t["ours_tag"]
+        book = tables.detail(s, figures["by_book"], places=2)
+        row["figures"]["unpointed"]["extra"] += f'<small class="benchmark-fraction">{e(main_sets.rel.T[lang]["interval_book"])}</small>{book}'
+    table = render(lang, f"{section}-release", t["release_check"], columns, [e(label) for label in columns.values()],
+                   [row], lambda row, col: reader_cell(lang, row, col, s["cell_more"]), ())
+    return (f'<h3>{e(t["release_check"])}</h3><p class="note">{e(scope)}</p>{table}'
+            f'<p class="note">{e(t["same_readings"])} {e(t["resized_readings"])}</p>'
+            f'<details class="method historical-benchmark"><summary>{e(t["earlier_set"])}</summary>'
+            f'<div class="benchmark-details-body">{historical}</div></details>\n')
+
+
 def heading(lang, key, codes):
     return f'<h2>{e(TEXT[lang][key])} <small class="set-code"><bdi dir="ltr">{e(codes)}</bdi></small></h2>'
 
@@ -404,6 +445,11 @@ def modern_section(lang, data, config, scores, combined):
                 above += f' {e(t["as_published"])}'
             above += "</p>"
             above += f'<p class="view-title">{e(t["choice_" + docs])} · {e(t["measure_" + measure])}</p>'
+            if docs != "all" and measure == "P":
+                registered = published(docs, "all", HEOCR, measure, data, config, scores)
+                if registered:
+                    figure = f'{float(100 * registered["value"]):.2f}%'
+                    above += f'<p class="note">{e(t["release_registered"].format(version=data["heocr_version"], figure=figure))}</p>'
             table = render(lang, f"modern-{docs}-{measure}", f'{t["choice_" + docs]} · {t["measure_" + measure]}', columns,
                            [e(t["col_" + c]) for c in columns], rows, lambda row, c: cell_html(lang, row, c), config["families"])
             views.append(f'<div class="view" data-docs="{docs}" data-measure="{measure}">{above}{table}</div>')
@@ -470,7 +516,7 @@ def wide_families(config):
     return list(dict.fromkeys([*config["families"], "mistral"]))
 
 
-def wide_section(lang, data, config, wide=None):
+def wide_section(lang, data, config, wide=None, release=None):
     """Real documents with a simulated scan: its own section, never inside the modern tables or their combined figure."""
     wide = json.loads(WIDE_SCAN.read_text(encoding="utf-8")) if wide is None else wide
     t, w, views = TEXT[lang], WIDE[lang], []
@@ -486,12 +532,15 @@ def wide_section(lang, data, config, wide=None):
         views.append(f'<div class="view" data-measure="{measure}"><p class="view-title">{e(t["measure_" + measure])}</p>{table}{under}</div>')
     controls = ('<div class="controls">'
                 + choice_inputs("wide-measure", t["measure"], [(m, t["measure_" + m]) for m in MEASURES], "P") + "</div>")
+    historical = f'<p class="note">{e(w["set"])}</p>{controls}{"".join(views)}{notes_box(lang, [e(n) for n in w["notes"]])}'
+    if release:
+        historical = release_rows(lang, "wide", release, {m: t[f"measure_{m}"] for m in MEASURES}, "release_wide", historical,
+                                  caveats=[wide["view_notes"][0][lang]])
     return (f'<section id="wide" class="wrap domain"><h2>{e(w["title"])} <small class="set-code"><bdi dir="ltr">wide-modern v1</bdi></small></h2>'
-            f'<p class="note">{e(w["lower"])}</p><p class="note">{e(w["set"])}</p>{controls}{"".join(views)}'
-            f'{notes_box(lang, [e(n) for n in w["notes"]])}</section>\n')
+            f'<p class="note">{e(w["lower"])}</p>{historical}</section>\n')
 
 
-def reports_section(lang, data, config):
+def reports_section(lang, data, config, release=None):
     bench = {b["id"]: b for b in data["benchmarks"]}["ucw"]
     columns = [c["id"] for c in bench["columns"]]
     keys = {SYSTEMS[k][0]: k for k in SYSTEMS}
@@ -501,6 +550,10 @@ def reports_section(lang, data, config):
         if sys_id != "heocr" and not any(f and f.get("value") is not None for f in found.values()):
             continue                                                       # not run on this set: no row
         entry, row = system_label(lang, data, config, system)
+        if row["ours"] and release:
+            previous, current = release["previous_version"], release["version"]
+            row["name"] = short(f"heocr {previous}")
+            row["about"] = row["about"].replace(f"heocr {current}", f"heocr {previous}")
         row["figures"] = {c: _from_cell(found[c]) or {"status": "pending"} for c in columns}
         row["rank"] = row["figures"][columns[0]].get("value")
         row["notes"], row["visible"] = tables.view_notes(lang, data, "ucw", entry), []
@@ -508,8 +561,13 @@ def reports_section(lang, data, config):
     mark_best(rows, columns, config["families"], higher=True)
     table = render(lang, "ucw-systems", bench["title"][lang], columns, [e(c["label"][lang]) for c in bench["columns"]], rows,
                    lambda row, c: cell_html(lang, row, c), config["families"], higher=True)
-    return (f'<section id="reports" class="wrap domain">{anchors("reports")}{heading(lang, "reports", "UC-W")}'
-            f'<p class="note">{e(TEXT[lang]["reports_line"])}</p>{table}{notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"])])}</section>\n')
+    historical = f'<p class="note">{e(TEXT[lang]["reports_line"])}</p>{table}{notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"])])}'
+    if release:
+        ours = next(s for s in data["systems"] if s["id"] == "heocr")
+        order = next((note[lang] for note in ours.get("view_notes", []) if note["set"] == "ucw"), "")
+        historical = release_rows(lang, "reports", release, {"recall": bench["columns"][0]["label"][lang]},
+                                  "release_ucw", historical, caveats=[order])
+    return f'<section id="reports" class="wrap domain">{anchors("reports")}{heading(lang, "reports", "UC-W")}{historical}</section>\n'
 
 
 def pending_row(lang, name_key, columns, version):
@@ -710,7 +768,7 @@ def literature_rows(lang, config, scores, version):
     return out
 
 
-def literature_section(lang, config, scores, version):
+def literature_section(lang, config, scores, version, release=None):
     t, rt = TEXT[lang], main_sets.rel.T[lang]
     columns = ("unpointed", "pointed")
     rows = mark_best(literature_rows(lang, config, scores, version), columns, config["families"])
@@ -734,8 +792,14 @@ def literature_section(lang, config, scores, version):
                              e(rt["pointed_intro"]), e(rt["pointed_primary"]),
                              e(rt["pbyh_masked"].format(masked=pointed["masked_lines"]))])
     controls = ('<div class="controls">' + choice_inputs("lit", t["lit_show"], [("both", t["lit_both"]), ("unpointed", t["unpointed"]), ("pointed", t["pointed"])], "both") + "</div>")
-    return (f'<section id="literature" class="wrap domain">{anchors("literature")}{heading(lang, "literature", "PBY-H v1 · PBY-H v0.1")}'
-            f'<p class="note">{e(t["literature_line"].format(pages=pbyh["pages"] + pointed["pages"]))}</p>{controls}{table}{notes}</section>\n')
+    historical = f'<p class="note">{e(t["literature_line"].format(pages=pbyh["pages"] + pointed["pages"]))}</p>{controls}{table}{notes}'
+    if release:
+        previous_lane = f'heocr-{release["previous_version"]}'
+        caveats = [t["ours_lit_kind"], *[note[lang] for note in config["sets"]["pby-h-open"]["view_notes"][previous_lane][:2]]]
+        historical = release_rows(lang, "literature", release, {col: t[col] for col in columns}, "release_literature", historical,
+                                  caveats=caveats)
+    return (f'<section id="literature" class="wrap domain">{anchors("literature")}'
+            f'{heading(lang, "literature", "PBY-H v1 · PBY-H v0.1")}{historical}</section>\n')
 
 
 EXTERNAL_TEXT = {
@@ -1073,13 +1137,16 @@ def page(lang, data, config, scores, combined):
     toc.insert(1, ("wide", e(WIDE[lang]["title"]), "wide-modern v1"))
     toc.append(("external-benchmarks", e(EXTERNAL_TEXT[lang]["title"]), None))
     external = json.loads(EXTERNAL.read_text(encoding="utf-8"))
+    release = json.loads(RELEASE_CHECK.read_text(encoding="utf-8")) if data["heocr_version"] == "0.4.8" else None
+    literature_version = release["previous_version"] if release else version
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>' + cta.bench_lead(lang)),
         shell.toc(lang, toc),
-        modern_section(lang, data, config, scores, combined), wide_section(lang, data, config), reports_section(lang, data, config),
-        old_books_section(lang, data, config, scores, version), literature_section(lang, config, scores, version),
+        modern_section(lang, data, config, scores, combined), wide_section(lang, data, config, release=release),
+        reports_section(lang, data, config, release), old_books_section(lang, data, config, scores, version),
+        literature_section(lang, config, scores, literature_version, release),
         external_section(lang, external, HEOCR.removeprefix("heocr-")),
         f'<div class="wrap">{openlb.xlink(lang, "x_bench_lead", "x_bench", "open-leaderboard.html") if shell.OPEN_LB_LIVE else ""}{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])

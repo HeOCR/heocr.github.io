@@ -85,7 +85,7 @@
           "old": "tessdata-fast"
         },
         "gpt-6.1-terra": {},
-        "heocr-0.4.6": {
+        "heocr-0.4.8": {
           "system": "heocr"
         },
         "mistral-ocr-4": {},
@@ -100,15 +100,15 @@
         }
       },
       "view_notes": {
-        "heocr-0.4.6": [
+        "heocr-0.4.8": [
           {
             "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
             "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
             "values": []
           },
           {
-            "en": "Some of this version's changes were tuned on calibration pages and shaped after development pages.",
-            "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
+            "en": "Some changes inherited from heocr 0.4.6 were tuned on calibration pages and shaped after development pages.",
+            "he": "חלק מהשינויים שהועברו מגרסה 0.4.6 כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
             "values": []
           }
         ]
@@ -124,7 +124,7 @@
         "claude-haiku-5-5": {},
         "gemini-3-8-flash": {},
         "gpt-6.1-terra": {},
-        "heocr-0.4.6": {
+        "heocr-0.4.8": {
           "system": true
         },
         "mistral-ocr-4": {},
@@ -160,15 +160,15 @@
             "values": []
           }
         ],
-        "heocr-0.4.6": [
+        "heocr-0.4.8": [
           {
             "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
             "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
             "values": []
           },
           {
-            "en": "Some of this version's changes were tuned on calibration pages and shaped after development pages.",
-            "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
+            "en": "Some changes inherited from heocr 0.4.6 were tuned on calibration pages and shaped after development pages.",
+            "he": "חלק מהשינויים שהועברו מגרסה 0.4.6 כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
             "values": []
           }
         ],
@@ -1199,125 +1199,125 @@
         }
       }
     },
-    "p-hist-open|heocr-0.4.6|all": {
+    "p-hist-open|heocr-0.4.8|all": {
       "value": 12.81824023398551,
-      "evaluations": 9,
+      "evaluations": 11,
       "interval": [
         7.712734216493615,
         17.397074603264244
       ],
       "adjusted_interval": [
-        6.267679023373531,
-        19.743328689315188
+        5.84852563318243,
+        19.92342626723418
       ],
-      "adjusted_of": 9,
+      "adjusted_of": 11,
       "source": {
-        "path": "heldout-046/phist.json",
-        "sha256": "0d0a3cb697eafb78a1dcef00fd3dae3a1fb6c0d05fbdc33fc7045de40ab4ad4b",
+        "path": "rc048-20261208/new-phist.json",
+        "sha256": "949580e346fe44d7d27b8a90ae2af6226fd510cf350bd35c73ff897da200a3c3",
         "pointers": {
-          "value": "/lanes/heocr-0.4.6-candidate/all_eligible/cer",
+          "value": "/lanes/heocr-0.4.8-candidate/all_eligible/cer",
           "scale": 100,
           "evaluations": "/n_evaluations",
           "interval": [
-            "/lanes/heocr-0.4.6-candidate/all_eligible/ci95/0",
-            "/lanes/heocr-0.4.6-candidate/all_eligible/ci95/1"
+            "/lanes/heocr-0.4.8-candidate/all_eligible/ci95/0",
+            "/lanes/heocr-0.4.8-candidate/all_eligible/ci95/1"
           ],
           "adjusted_interval": [
-            "/lanes/heocr-0.4.6-candidate/all_eligible/adjusted_ci95/0",
-            "/lanes/heocr-0.4.6-candidate/all_eligible/adjusted_ci95/1"
+            "/lanes/heocr-0.4.8-candidate/all_eligible/adjusted_ci95/0",
+            "/lanes/heocr-0.4.8-candidate/all_eligible/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
       }
     },
-    "p-hist-open|heocr-0.4.6|filtered": {
+    "p-hist-open|heocr-0.4.8|filtered": {
       "value": 12.629263425253992,
-      "evaluations": 9,
+      "evaluations": 11,
       "interval": [
         7.7362380209494095,
         17.079638544041888
       ],
       "adjusted_interval": [
-        6.379985162825203,
-        19.851223245696485
+        5.976541189307147,
+        19.870046025366015
       ],
-      "adjusted_of": 9,
+      "adjusted_of": 11,
       "source": {
-        "path": "heldout-046/phist.json",
-        "sha256": "0d0a3cb697eafb78a1dcef00fd3dae3a1fb6c0d05fbdc33fc7045de40ab4ad4b",
+        "path": "rc048-20261208/new-phist.json",
+        "sha256": "949580e346fe44d7d27b8a90ae2af6226fd510cf350bd35c73ff897da200a3c3",
         "pointers": {
-          "value": "/lanes/heocr-0.4.6-candidate/common_filtered/cer",
+          "value": "/lanes/heocr-0.4.8-candidate/common_filtered/cer",
           "scale": 100,
           "evaluations": "/n_evaluations",
           "interval": [
-            "/lanes/heocr-0.4.6-candidate/common_filtered/ci95/0",
-            "/lanes/heocr-0.4.6-candidate/common_filtered/ci95/1"
+            "/lanes/heocr-0.4.8-candidate/common_filtered/ci95/0",
+            "/lanes/heocr-0.4.8-candidate/common_filtered/ci95/1"
           ],
           "adjusted_interval": [
-            "/lanes/heocr-0.4.6-candidate/common_filtered/adjusted_ci95/0",
-            "/lanes/heocr-0.4.6-candidate/common_filtered/adjusted_ci95/1"
+            "/lanes/heocr-0.4.8-candidate/common_filtered/adjusted_ci95/0",
+            "/lanes/heocr-0.4.8-candidate/common_filtered/adjusted_ci95/1"
           ],
           "adjusted_of": "/n_evaluations"
         }
       }
     },
-    "p-mod-open|heocr-0.4.6|O": {
+    "p-mod-open|heocr-0.4.8|O": {
       "value": 2.477268828272431,
-      "evaluations": 7,
+      "evaluations": 9,
       "interval": [
         1.8921758076439235,
         3.4773617762298645
       ],
       "adjusted_interval": [
-        1.7530964594019767,
-        3.964230210695269
+        1.733536531754638,
+        4.010550187339775
       ],
-      "adjusted_of": 7,
+      "adjusted_of": 9,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/pmod/lanes/heocr-0.4.6-candidate/O/filtered/pooled/cer",
+          "value": "/pmod/lanes/heocr-0.4.8-candidate/O/filtered/pooled/cer",
           "scale": 100,
           "evaluations": "/pmod/n_evaluations",
           "interval": [
-            "/pmod/lanes/heocr-0.4.6-candidate/O/filtered/pooled/ci95/0",
-            "/pmod/lanes/heocr-0.4.6-candidate/O/filtered/pooled/ci95/1"
+            "/pmod/lanes/heocr-0.4.8-candidate/O/filtered/pooled/ci95/0",
+            "/pmod/lanes/heocr-0.4.8-candidate/O/filtered/pooled/ci95/1"
           ],
           "adjusted_interval": [
-            "/pmod/lanes/heocr-0.4.6-candidate/O/filtered/pooled/adjusted_ci95/0",
-            "/pmod/lanes/heocr-0.4.6-candidate/O/filtered/pooled/adjusted_ci95/1"
+            "/pmod/lanes/heocr-0.4.8-candidate/O/filtered/pooled/adjusted_ci95/0",
+            "/pmod/lanes/heocr-0.4.8-candidate/O/filtered/pooled/adjusted_ci95/1"
           ],
           "adjusted_of": "/pmod/n_evaluations"
         }
       }
     },
-    "p-mod-open|heocr-0.4.6|P": {
+    "p-mod-open|heocr-0.4.8|P": {
       "value": 7.152881139698065,
-      "evaluations": 7,
+      "evaluations": 9,
       "interval": [
         3.608026755852843,
         13.684951392249154
       ],
       "adjusted_interval": [
-        2.8357940223262514,
-        16.47055945595538
+        2.812989009157492,
+        16.904636736410474
       ],
-      "adjusted_of": 7,
+      "adjusted_of": 9,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/pmod/lanes/heocr-0.4.6-candidate/P/filtered/pooled/cer",
+          "value": "/pmod/lanes/heocr-0.4.8-candidate/P/filtered/pooled/cer",
           "scale": 100,
           "evaluations": "/pmod/n_evaluations",
           "interval": [
-            "/pmod/lanes/heocr-0.4.6-candidate/P/filtered/pooled/ci95/0",
-            "/pmod/lanes/heocr-0.4.6-candidate/P/filtered/pooled/ci95/1"
+            "/pmod/lanes/heocr-0.4.8-candidate/P/filtered/pooled/ci95/0",
+            "/pmod/lanes/heocr-0.4.8-candidate/P/filtered/pooled/ci95/1"
           ],
           "adjusted_interval": [
-            "/pmod/lanes/heocr-0.4.6-candidate/P/filtered/pooled/adjusted_ci95/0",
-            "/pmod/lanes/heocr-0.4.6-candidate/P/filtered/pooled/adjusted_ci95/1"
+            "/pmod/lanes/heocr-0.4.8-candidate/P/filtered/pooled/adjusted_ci95/0",
+            "/pmod/lanes/heocr-0.4.8-candidate/P/filtered/pooled/adjusted_ci95/1"
           ],
           "adjusted_of": "/pmod/n_evaluations"
         }
