@@ -531,7 +531,9 @@ def wide_section(lang, data, config, wide=None, release=None):
     wide = json.loads(WIDE_SCAN.read_text(encoding="utf-8")) if wide is None else wide
     kept = (release or {}).get("kept", {}).get("wide")
     if kept:
-        rows = {system: {"notes": wide["rows"].get(system, {}).get("notes", []), **row} for system, row in kept["rows"].items()}  # a reader's own notes stay true on any pages
+        # a reader's own notes stay true on any pages; one heocr row, this release (Shay 12-09: older versions off every table)
+        rows = {system: {"notes": wide["rows"].get(system, {}).get("notes", []), **row} for system, row in kept["rows"].items()
+                if not system.startswith("heocr-")}
         wide = {**wide, "version": release["version"], "evaluations": kept["evaluations"], "rows": rows,
                 "under_notes": kept.get("under_notes", {}), "view_notes": kept.get("view_notes", wide.get("view_notes", []))}
     t, w, views = TEXT[lang], WIDE[lang], []
@@ -553,7 +555,7 @@ def wide_section(lang, data, config, wide=None, release=None):
         scope = f'{t["release_wide"].format(pages=kept["pages"], documents=kept["documents"])} {t["earlier_count"].format(pages=kept["earlier_pages"])}'
         return (f'<section id="wide" class="wrap domain"><h2>{e(w["title"])} <small class="set-code"><bdi dir="ltr">wide-modern v1</bdi></small></h2>'
                 f'<p class="note">{e(w["lower"])}</p><p class="note">{e(scope)}</p>'
-                f'{"".join(f"<p class=\"note\">{e(line[lang])}</p>" for line in kept.get("lines", []))}{controls}{"".join(views)}'
+                f'{controls}{"".join(views)}'
                 f'{notes_box(lang, [e(n) for n in w["notes"][:1]] + [e(n) for n in w["notes"][2:]])}</section>\n')
     historical = f'<p class="note">{e(w["set"])}</p>{controls}{"".join(views)}{notes_box(lang, [e(n) for n in w["notes"]])}'
     if release:
@@ -579,6 +581,8 @@ def kept_reports_section(lang, data, config, release, bench, columns):
         row["notes"], row["visible"] = tables.view_notes(lang, data, "ucw", entry), []
         rows.append(row)
     for version, cell in kept["ours"].items():
+        if version != release["version"]:          # one heocr row per table: this release (Shay 12-09)
+            continue
         entry, row = system_label(lang, data, config, HEOCR)
         row["id"], row["name"] = f"heocr-{version}", short(f"heocr {version}")
         row["about"] = row["about"].replace(f'heocr {release["version"]}', f"heocr {version}")
@@ -593,9 +597,8 @@ def kept_reports_section(lang, data, config, release, bench, columns):
     table = render(lang, "ucw-systems", bench["title"][lang], columns, [e(c["label"][lang]) for c in bench["columns"]], rows,
                    lambda row, c: cell_html(lang, row, c), config["families"], higher=True)
     scope = t["ucw_kept"].format(pages=kept["pages"], reports=kept["reports"], values=kept["values"], earlier=kept["earlier_pages"])
-    lines = "".join(f'<p class="note">{e(line[lang])}</p>' for line in kept.get("lines", []))
     return (f'<section id="reports" class="wrap domain">{anchors("reports")}{heading(lang, "reports", "UC-W")}'
-            f'<p class="note">{e(scope)}</p>{lines}<p class="note">{e(t["reports_line"])}</p>{table}'
+            f'<p class="note">{e(scope)}</p><p class="note">{e(t["reports_line"])}</p>{table}'
             f'{notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"])])}</section>\n')
 
 
@@ -857,6 +860,8 @@ def kept_literature_rows(lang, config, scores, release):
         out.append(entry)
     previous_lane = f'heocr-{release["previous_version"]}'
     for version, figures in kept["ours"].items():
+        if version != release["version"]:          # one heocr row per table: this release (Shay 12-09)
+            continue
         row = {"id": f"heocr-{version}", "name": short(f"heocr {version}"), "tag": t["ours_tag"], "plain": "heocr", "family": None,
                "paid": False, "ours": True, "heocr": True, "partial": False, "visible": [],
                "about_label": main_sets.TEXT[lang]["about"],
@@ -908,9 +913,8 @@ def literature_section(lang, config, scores, version, release=None):
                                  e(rt["pointed_intro"]), e(rt["pointed_primary"]), e(rt["pbyh_masked"].format(masked=pointed["masked_lines"]))])
         scope = (f'{t["lit_kept"].format(pages=kept["pages"], books=kept["books"], pointed=kept["pointed_pages"])} '
                  f'{t["lit_earlier"].format(pages=kept["earlier_pages"])}')
-        lines = "".join(f'<p class="note">{e(line[lang])}</p>' for line in kept.get("lines", []))
         return (f'<section id="literature" class="wrap domain">{anchors("literature")}'
-                f'{heading(lang, "literature", "PBY-H v1 · PBY-H v0.1")}<p class="note">{e(scope)}</p>{lines}{controls}{table}{notes}</section>\n')
+                f'{heading(lang, "literature", "PBY-H v1 · PBY-H v0.1")}<p class="note">{e(scope)}</p>{controls}{table}{notes}</section>\n')
     historical = f'<p class="note">{e(t["literature_line"].format(pages=pbyh["pages"] + pointed["pages"]))}</p>{controls}{table}{notes}'
     if release:
         previous_lane = f'heocr-{release["previous_version"]}'
@@ -1002,6 +1006,22 @@ def external_standing(metric, *, neutral=False):
     return "measured" if first else "behind"
 
 
+def chosen_ours(results, current_release):
+    """The one heocr row a card shows: the newest released version, its defaults first (what a user gets)."""
+    current = tuple(map(int, current_release.split(".")))
+    released = []
+    for row in results.get("rows", ()):
+        if not row.get("ours"):
+            continue
+        name = row["name"]["en"] if isinstance(row["name"], dict) else row["name"]
+        match = re.fullmatch(r"heocr (\d+\.\d+\.\d+)(?:, (.+))?", name)
+        if match:
+            version = tuple(map(int, match[1].split(".")))
+            if version <= current:
+                released.append((version, match[2] in (None, "defaults"), match[1], row))
+    return max(released, key=lambda row: row[:2], default=None)
+
+
 def external_summaries(cards, current_release):
     """Summarize the signed card data using the same primary column as the table.
 
@@ -1013,17 +1033,7 @@ def external_summaries(cards, current_release):
     summaries = []
     for card in cards:
         results = card.get("results") or {}
-        released = []
-        for row in results.get("rows", ()):
-            if not row.get("ours"):
-                continue
-            name = row["name"]["en"] if isinstance(row["name"], dict) else row["name"]
-            match = re.fullmatch(r"heocr (\d+\.\d+\.\d+)(?:, (.+))?", name)
-            if match:
-                version = tuple(map(int, match[1].split(".")))
-                if version <= current:
-                    released.append((version, match[2] in (None, "defaults"), match[1], row))
-        chosen = max(released, key=lambda row: row[:2], default=None)
+        chosen = chosen_ours(results, current_release)
         selected = chosen[3] if chosen else None
         rows = [row for row in results.get("rows", ()) if row is selected or not row.get("ours")]
         interval_places = results.get("interval_places", 1)
@@ -1069,9 +1079,10 @@ def external_cell(lang, row, column):
     return reader_cell(lang, row, column, label)
 
 
-def external_table(lang, card):
-    """Read percentages and overlap wording from scorer's site data. Eval signs the generated pages."""
-    results = card["results"]
+def external_table(lang, card, current_release):
+    """Read percentages and overlap wording from scorer's site data; one heocr row, as the summary chooses it."""
+    chosen = chosen_ours(card["results"], current_release)
+    results = {**card["results"], "rows": [row for row in card["results"]["rows"] if not row.get("ours") or (chosen and row is chosen[3])]}
     name = card["name"]
     if not re.fullmatch(r"[0-9a-f]{64}", results.get("source_sha256", "")):
         raise tables.DataError(f"{name}: external results need a scorer file SHA-256")
@@ -1163,7 +1174,7 @@ def external_section(lang, cards, current_release):
                        f'<p>{e(t["no_printed"])}.</p><p class="note">{e(t["checked"])}'
                        f'<time datetime="{e(checked)}" dir="ltr">{e(checked)}</time>.</p>')
         elif card.get("results"):
-            content = external_table(lang, card)
+            content = external_table(lang, card, current_release)
             notes = card["results"].get("notes", [])
             if notes:
                 content += notes_box(lang, [e(note[lang]) for note in notes])

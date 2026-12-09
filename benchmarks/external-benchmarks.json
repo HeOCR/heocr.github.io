@@ -2698,8 +2698,8 @@
       ],
       "notes": [
         {
-          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.8 and 0.4.6 with default settings. No text on 35 of the 200 images for 0.4.8 and on 10 for 0.4.6; they count as errors. The other rows are Rivok Labs' published outputs, re-scored by us; the set's owner's own results could not be reproduced.",
-          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.8 ו־0.4.6 בהגדרות ברירת המחדל. ב־0.4.8 לא הוחזר טקסט ל־35 מתוך 200 התמונות, וב־0.4.6 ל־10; הן נספרות כשגיאות. שאר השורות הן הפלטים ש־Rivok Labs פרסמה, שחושבו מחדש על ידינו; את התוצאות של בעלי הסט עצמם לא ניתן היה לשחזר."
+          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.8 with default settings. It returned no text for 35 of the 200 images; they count as errors. The other rows are Rivok Labs' published outputs, re-scored by us; the set's owner's own results could not be reproduced.",
+          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.8 בהגדרות ברירת המחדל. לא הוחזר טקסט ל־35 מתוך 200 התמונות; הן נספרות כשגיאות. שאר השורות הן הפלטים ש־Rivok Labs פרסמה, שחושבו מחדש על ידינו; את התוצאות של בעלי הסט עצמם לא ניתן היה לשחזר."
         }
       ]
     }
