@@ -2,8 +2,8 @@
  "schema": "heocr.chooser.v1",
  "status": "may show only as signed by eval, by sha256",
  "heocr_version": "0.4.8",
- "site_commit": "83c25b60a0d4a14b79548f86acdc3b0498167a77",
- "builder_sha256": "2040f50b51cbee603abeb9c6f4cd467cefc4bc12281a159cd7fa712d8659f8c5",
+ "site_commit": "4516054de1af4b0a8b48cdfee328565367f78e01",
+ "builder_sha256": "7a50fe19f316ee4bb53becb19a4011dfa346d67e0a201b1d3837a17c7f1ebe66",
  "units": "percent; intervals [low, high] in percent, 95% where given",
  "presets": {
   "default": {
@@ -343,6 +343,13 @@
    "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
    "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
+  "office|print|new|docx": {
+   "table": "office_docx",
+   "exact": true,
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt"
+  },
   "office|print|new|pdf": {
    "table": "official_digital",
    "exact": false,
@@ -363,6 +370,13 @@
     "official_phone"
    ]
   },
+  "office|print|new|pptx": {
+   "table": "office_pptx",
+   "exact": true,
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt"
+  },
   "office|print|new|scanner": {
    "table": "office_scan",
    "exact": true,
@@ -372,6 +386,13 @@
    "also": [
     "official_scan"
    ]
+  },
+  "office|print|new|xlsx": {
+   "table": "office_xlsx",
+   "exact": true,
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt"
   },
   "office|print|old|pdf": {
    "table": "old_print",
@@ -4054,6 +4075,885 @@
     ]
    },
    "source_url": "https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark"
+  },
+  "office_docx": {
+   "title_he": "קובצי Word",
+   "title_en": "Word files",
+   "set_he": "Office v1 · קבוצה קטנה: 7 קובצי Word שנבחרו מתוך 113 הקבצים של הקבוצה · heocr 0.4.8.4",
+   "set_en": "Office v1 · small set: 7 Word files drawn from the set's 113 files · heocr 0.4.8.4",
+   "metrics": [
+    {
+     "key": "cer",
+     "label_he": "שגיאות תווים בטקסט הראשי",
+     "label_en": "Character errors in the main text",
+     "better": "low"
+    },
+    {
+     "key": "free",
+     "label_he": "אותיות בלבד, בלי סדר",
+     "label_en": "Letters only, no order",
+     "better": "low"
+    }
+   ],
+   "main": "cer",
+   "rows": [
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.8.4",
+     "system_en": "heocr 0.4.8.4",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "cer": 0.4823,
+      "free": 0.4823
+     },
+     "intervals": {
+      "cer": [
+       0.0,
+       2.4003
+      ],
+      "free": [
+       0.0,
+       2.4003
+      ]
+     },
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים בטקסט הראשי: מרווח 0.00–2.40% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 0.00–2.40% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "heocr 0.4.8.4 | Character errors in the main text: interval 0.00–2.40% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 0.00–2.40% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "unstructured",
+     "system_he": "Unstructured 0.27.39",
+     "system_en": "Unstructured 0.27.39",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 2.4512,
+      "free": 1.6794
+     },
+     "intervals": {
+      "cer": [
+       0.546,
+       3.4859
+      ],
+      "free": [
+       0.2764,
+       2.4753
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 0.55–3.49% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 0.28–2.48% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 0.55–3.49% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 0.28–2.48% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "markitdown",
+     "system_he": "MarkItDown 0.1.10",
+     "system_en": "MarkItDown 0.1.10",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 3.3812,
+      "free": 3.3713
+     },
+     "intervals": {
+      "cer": [
+       1.7006,
+       6.4252
+      ],
+      "free": [
+       1.6801,
+       6.4252
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 1.70–6.43% · F1 של התאים בטבלאות: 86.8% (מרווח 76.8–95.9%) | אותיות בלבד, בלי סדר: מרווח 1.68–6.43% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 1.70–6.43% · table-cell F1: 86.8% (interval 76.8–95.9%) | Letters only, no order: interval 1.68–6.43% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "libreoffice",
+     "system_he": "LibreOffice 26.8.3.1",
+     "system_en": "LibreOffice 26.8.3.1",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 5.5429,
+      "free": 5.2535
+     },
+     "intervals": {
+      "cer": [
+       0.5136,
+       17.9039
+      ],
+      "free": [
+       0.3254,
+       17.6232
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 0.51–17.90% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 0.33–17.62% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 0.51–17.90% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 0.33–17.62% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "pandoc",
+     "system_he": "Pandoc 3.12.1",
+     "system_en": "Pandoc 3.12.1",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 5.857,
+      "free": 5.2436
+     },
+     "intervals": {
+      "cer": [
+       1.7527,
+       17.2228
+      ],
+      "free": [
+       1.3759,
+       17.022
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 1.75–17.22% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 1.38–17.02% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 1.75–17.22% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 1.38–17.02% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "azure-read",
+     "system_he": "Azure Document Intelligence (Read)",
+     "system_en": "Azure Document Intelligence (Read)",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "cer": 7.304,
+      "free": 6.9824
+     },
+     "intervals": {
+      "cer": [
+       1.1703,
+       11.2529
+      ],
+      "free": [
+       0.8984,
+       10.9673
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 1.17–11.25% · F1 של התאים בטבלאות: 0.0% (מרווח 0.0–0.0%) | אותיות בלבד, בלי סדר: מרווח 0.90–10.97% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 1.17–11.25% · table-cell F1: 0.0% (interval 0.0–0.0%) | Letters only, no order: interval 0.90–10.97% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "docling",
+     "system_he": "Docling 2.156.0",
+     "system_en": "Docling 2.156.0",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 9.8219,
+      "free": 9.5226
+     },
+     "intervals": {
+      "cer": [
+       2.4363,
+       37.4631
+      ],
+      "free": [
+       1.9748,
+       37.4631
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 2.44–37.46% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 1.97–37.46% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 2.44–37.46% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 1.97–37.46% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "azure-layout",
+     "system_he": "Azure Document Intelligence (Layout)",
+     "system_en": "Azure Document Intelligence (Layout)",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "cer": 16.8835,
+      "free": 12.0999
+     },
+     "intervals": {
+      "cer": [
+       1.1671,
+       28.0552
+      ],
+      "free": [
+       0.7717,
+       19.9709
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 1.17–28.06% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 0.77–19.97% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 1.17–28.06% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 0.77–19.97% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash (הקובץ הומר ל־PDF)",
+     "system_en": "Gemini 3.8 Flash (file converted to PDF)",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "cer": 22.8939,
+      "free": 19.9035
+     },
+     "intervals": {
+      "cer": [
+       6.0351,
+       33.4221
+      ],
+      "free": [
+       4.5265,
+       30.8086
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 6.04–33.42% · F1 של התאים בטבלאות: 83.6% (מרווח 61.3–98.3%) | אותיות בלבד, בלי סדר: מרווח 4.53–30.81% | מסלול PDF מומר: LibreOffice 26.2.5.2 ייצא את הקובץ ל־PDF והקריאה נעשתה על ה־PDF.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 6.04–33.42% · table-cell F1: 83.6% (interval 61.3–98.3%) | Letters only, no order: interval 4.53–30.81% | Converted-PDF route: LibreOffice 26.2.5.2 exported the file to PDF and the PDF was read.",
+     "notes_en": []
+    },
+    {
+     "id": "google-docai",
+     "system_he": "Google Document AI (הקובץ הומר ל־PDF)",
+     "system_en": "Google Document AI (file converted to PDF)",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "cer": 45.8768,
+      "free": 30.0791
+     },
+     "intervals": {
+      "cer": [
+       21.2908,
+       72.7941
+      ],
+      "free": [
+       13.9428,
+       56.445
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 21.29–72.79% · F1 של התאים בטבלאות: 0.0% (מרווח 0.0–0.0%) | אותיות בלבד, בלי סדר: מרווח 13.94–56.45% | מסלול PDF מומר: LibreOffice 26.2.5.2 ייצא את הקובץ ל־PDF והקריאה נעשתה על ה־PDF.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 21.29–72.79% · table-cell F1: 0.0% (interval 0.0–0.0%) | Letters only, no order: interval 13.94–56.45% | Converted-PDF route: LibreOffice 26.2.5.2 exported the file to PDF and the PDF was read.",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "מסלול ישיר ומסלול PDF מומר מסומנים בכל שורה ואינם מעורבבים. סוגי הקבצים אינם מעורבבים.",
+    "מרווח 95% בדגימה חוזרת על הקבצים. 7 קבצים משלושה מו״לים, ולכן המרווח אינו אומר דבר על מו״לים אחרים."
+   ],
+   "notes_en": [
+    "Native and converted-PDF routes are marked on each row and not pooled. Formats are never pooled.",
+    "95% bootstrap over files. 7 files from three publishers, so the interval says nothing about other publishers."
+   ],
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "on_site": "scorer/office-small-20261209/result-office-small-0484.json (b4e3a1f6); not on the benchmark page",
+   "best": {
+    "cer": [
+     "heocr"
+    ],
+    "free": [
+     "heocr"
+    ]
+   }
+  },
+  "office_pptx": {
+   "title_he": "קובצי PowerPoint",
+   "title_en": "PowerPoint files",
+   "set_he": "Office v1 · קבוצה קטנה: 6 קובצי PowerPoint שנבחרו מתוך 113 הקבצים של הקבוצה · heocr 0.4.8.4",
+   "set_en": "Office v1 · small set: 6 PowerPoint files drawn from the set's 113 files · heocr 0.4.8.4",
+   "metrics": [
+    {
+     "key": "cer",
+     "label_he": "שגיאות תווים בטקסט הראשי",
+     "label_en": "Character errors in the main text",
+     "better": "low"
+    },
+    {
+     "key": "free",
+     "label_he": "אותיות בלבד, בלי סדר",
+     "label_en": "Letters only, no order",
+     "better": "low"
+    }
+   ],
+   "main": "cer",
+   "rows": [
+    {
+     "id": "docling",
+     "system_he": "Docling 2.156.0",
+     "system_en": "Docling 2.156.0",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 0.1666,
+      "free": 0.1666
+     },
+     "intervals": {
+      "cer": [
+       0.0,
+       0.477
+      ],
+      "free": [
+       0.0,
+       0.477
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 0.00–0.48% · F1 של התאים בטבלאות: 66.7% (מרווח 66.7–66.7%) | אותיות בלבד, בלי סדר: מרווח 0.00–0.48% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 0.00–0.48% · table-cell F1: 66.7% (interval 66.7–66.7%) | Letters only, no order: interval 0.00–0.48% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "unstructured",
+     "system_he": "Unstructured 0.27.39",
+     "system_en": "Unstructured 0.27.39",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 1.6661,
+      "free": 1.6661
+     },
+     "intervals": {
+      "cer": [
+       0.1455,
+       3.2003
+      ],
+      "free": [
+       0.1455,
+       3.2003
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 0.15–3.20% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 0.15–3.20% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 0.15–3.20% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 0.15–3.20% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "azure-read",
+     "system_he": "Azure Document Intelligence (Read)",
+     "system_en": "Azure Document Intelligence (Read)",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "cer": 1.7137,
+      "free": 1.7137
+     },
+     "intervals": {
+      "cer": [
+       0.2038,
+       3.2003
+      ],
+      "free": [
+       0.2038,
+       3.2003
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 0.20–3.20% · F1 של התאים בטבלאות: 0.0% (מרווח 0.0–0.0%) | אותיות בלבד, בלי סדר: מרווח 0.20–3.20% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 0.20–3.20% · table-cell F1: 0.0% (interval 0.0–0.0%) | Letters only, no order: interval 0.20–3.20% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.8.4",
+     "system_en": "heocr 0.4.8.4",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "cer": 1.7137,
+      "free": 1.7137
+     },
+     "intervals": {
+      "cer": [
+       0.2038,
+       3.2003
+      ],
+      "free": [
+       0.2038,
+       3.2003
+      ]
+     },
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים בטקסט הראשי: מרווח 0.20–3.20% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 0.20–3.20% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "heocr 0.4.8.4 | Character errors in the main text: interval 0.20–3.20% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 0.20–3.20% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "libreoffice",
+     "system_he": "LibreOffice 26.8.3.1",
+     "system_en": "LibreOffice 26.8.3.1",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 2.2135,
+      "free": 2.2135
+     },
+     "intervals": {
+      "cer": [
+       0.3571,
+       3.3864
+      ],
+      "free": [
+       0.3571,
+       3.3864
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 0.36–3.39% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 0.36–3.39% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 0.36–3.39% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 0.36–3.39% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "azure-layout",
+     "system_he": "Azure Document Intelligence (Layout)",
+     "system_en": "Azure Document Intelligence (Layout)",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "cer": 2.6419,
+      "free": 1.6899
+     },
+     "intervals": {
+      "cer": [
+       0.2038,
+       5.3149
+      ],
+      "free": [
+       0.2038,
+       3.1451
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 0.20–5.31% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 0.20–3.15% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 0.20–5.31% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 0.20–3.15% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "pandoc",
+     "system_he": "Pandoc 3.12.1",
+     "system_en": "Pandoc 3.12.1",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 24.9792,
+      "free": 24.396
+     },
+     "intervals": {
+      "cer": [
+       4.9792,
+       42.4053
+      ],
+      "free": [
+       4.9792,
+       41.0537
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 4.98–42.41% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 4.98–41.05% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 4.98–42.41% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 4.98–41.05% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "markitdown",
+     "system_he": "MarkItDown 0.1.10",
+     "system_en": "MarkItDown 0.1.10",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 32.8454,
+      "free": 31.4888
+     },
+     "intervals": {
+      "cer": [
+       12.421,
+       51.6076
+      ],
+      "free": [
+       12.344,
+       48.7742
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 12.42–51.61% · F1 של התאים בטבלאות: 84.2% (מרווח 84.2–84.2%) | אותיות בלבד, בלי סדר: מרווח 12.34–48.77% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 12.42–51.61% · table-cell F1: 84.2% (interval 84.2–84.2%) | Letters only, no order: interval 12.34–48.77% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash (הקובץ הומר ל־PDF)",
+     "system_en": "Gemini 3.8 Flash (file converted to PDF)",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "cer": 67.7734,
+      "free": 64.834
+     },
+     "intervals": {
+      "cer": [
+       28.9949,
+       119.0945
+      ],
+      "free": [
+       27.249,
+       118.93
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 28.99–119.09% · F1 של התאים בטבלאות: 68.1% (מרווח 62.7–71.1%) | אותיות בלבד, בלי סדר: מרווח 27.25–118.93% | מסלול PDF מומר: LibreOffice 26.2.5.2 ייצא את הקובץ ל־PDF והקריאה נעשתה על ה־PDF.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 28.99–119.09% · table-cell F1: 68.1% (interval 62.7–71.1%) | Letters only, no order: interval 27.25–118.93% | Converted-PDF route: LibreOffice 26.2.5.2 exported the file to PDF and the PDF was read.",
+     "notes_en": []
+    },
+    {
+     "id": "google-docai",
+     "system_he": "Google Document AI (הקובץ הומר ל־PDF)",
+     "system_en": "Google Document AI (file converted to PDF)",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "cer": 75.6635,
+      "free": 70.7604
+     },
+     "intervals": {
+      "cer": [
+       33.1288,
+       140.4579
+      ],
+      "free": [
+       29.9461,
+       137.4071
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 33.13–140.46% · F1 של התאים בטבלאות: 0.0% (מרווח 0.0–0.0%) | אותיות בלבד, בלי סדר: מרווח 29.95–137.41% | מסלול PDF מומר: LibreOffice 26.2.5.2 ייצא את הקובץ ל־PDF והקריאה נעשתה על ה־PDF.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 33.13–140.46% · table-cell F1: 0.0% (interval 0.0–0.0%) | Letters only, no order: interval 29.95–137.41% | Converted-PDF route: LibreOffice 26.2.5.2 exported the file to PDF and the PDF was read.",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "מסלול ישיר ומסלול PDF מומר מסומנים בכל שורה ואינם מעורבבים. סוגי הקבצים אינם מעורבבים.",
+    "מרווח 95% בדגימה חוזרת על הקבצים. 6 קבצים משלושה מו״לים, ולכן המרווח אינו אומר דבר על מו״לים אחרים."
+   ],
+   "notes_en": [
+    "Native and converted-PDF routes are marked on each row and not pooled. Formats are never pooled.",
+    "95% bootstrap over files. 6 files from three publishers, so the interval says nothing about other publishers."
+   ],
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "on_site": "scorer/office-small-20261209/result-office-small-0484.json (b4e3a1f6); not on the benchmark page",
+   "best": {
+    "cer": [
+     "docling"
+    ],
+    "free": [
+     "docling"
+    ]
+   }
+  },
+  "office_xlsx": {
+   "title_he": "קובצי Excel",
+   "title_en": "Excel files",
+   "set_he": "Office v1 · קבוצה קטנה: 4 קובצי Excel שנבחרו מתוך 113 הקבצים של הקבוצה · heocr 0.4.8.4",
+   "set_en": "Office v1 · small set: 4 Excel files drawn from the set's 113 files · heocr 0.4.8.4",
+   "metrics": [
+    {
+     "key": "cer",
+     "label_he": "שגיאות תווים בטקסט הראשי",
+     "label_en": "Character errors in the main text",
+     "better": "low"
+    },
+    {
+     "key": "free",
+     "label_he": "אותיות בלבד, בלי סדר",
+     "label_en": "Letters only, no order",
+     "better": "low"
+    }
+   ],
+   "main": "cer",
+   "rows": [
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.8.4",
+     "system_en": "heocr 0.4.8.4",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "cer": 2.718,
+      "free": 2.718
+     },
+     "intervals": {
+      "cer": [
+       0.7094,
+       9.4792
+      ],
+      "free": [
+       0.7094,
+       9.4792
+      ]
+     },
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים בטקסט הראשי: מרווח 0.71–9.48% · F1 של התאים בטבלאות: 83.4% (מרווח 74.3–84.1%) | אותיות בלבד, בלי סדר: מרווח 0.71–9.48% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "heocr 0.4.8.4 | Character errors in the main text: interval 0.71–9.48% · table-cell F1: 83.4% (interval 74.3–84.1%) | Letters only, no order: interval 0.71–9.48% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "libreoffice",
+     "system_he": "LibreOffice 26.8.3.1",
+     "system_en": "LibreOffice 26.8.3.1",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 3.276,
+      "free": 3.276
+     },
+     "intervals": {
+      "cer": [
+       2.1069,
+       9.4792
+      ],
+      "free": [
+       2.1069,
+       9.4792
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 2.11–9.48% · F1 של התאים בטבלאות: 99.9% (מרווח 98.7–100.0%) | אותיות בלבד, בלי סדר: מרווח 2.11–9.48% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 2.11–9.48% · table-cell F1: 99.9% (interval 98.7–100.0%) | Letters only, no order: interval 2.11–9.48% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "unstructured",
+     "system_he": "Unstructured 0.27.39",
+     "system_en": "Unstructured 0.27.39",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 4.5541,
+      "free": 4.3645
+     },
+     "intervals": {
+      "cer": [
+       0.3045,
+       7.4499
+      ],
+      "free": [
+       0.3005,
+       7.1202
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 0.30–7.45% · F1 של התאים בטבלאות: 96.5% (מרווח 95.0–96.6%) | אותיות בלבד, בלי סדר: מרווח 0.30–7.12% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 0.30–7.45% · table-cell F1: 96.5% (interval 95.0–96.6%) | Letters only, no order: interval 0.30–7.12% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "docling",
+     "system_he": "Docling 2.156.0",
+     "system_en": "Docling 2.156.0",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 9.1465,
+      "free": 2.0257
+     },
+     "intervals": {
+      "cer": [
+       0.3734,
+       16.4131
+      ],
+      "free": [
+       0.2967,
+       12.5255
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 0.37–16.41% · F1 של התאים בטבלאות: 71.6% (מרווח 45.1–83.4%) | אותיות בלבד, בלי סדר: מרווח 0.30–12.53% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 0.37–16.41% · table-cell F1: 71.6% (interval 45.1–83.4%) | Letters only, no order: interval 0.30–12.53% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "pandoc",
+     "system_he": "Pandoc 3.12.1",
+     "system_en": "Pandoc 3.12.1",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 29.348,
+      "free": 29.348
+     },
+     "intervals": {
+      "cer": [
+       1.1948,
+       49.9211
+      ],
+      "free": [
+       1.1948,
+       49.9211
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 1.19–49.92% · F1 של התאים בטבלאות: 97.5% (מרווח 82.6–98.0%) | אותיות בלבד, בלי סדר: מרווח 1.19–49.92% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 1.19–49.92% · table-cell F1: 97.5% (interval 82.6–98.0%) | Letters only, no order: interval 1.19–49.92% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "azure-layout",
+     "system_he": "Azure Document Intelligence (Layout)",
+     "system_en": "Azure Document Intelligence (Layout)",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "cer": 38.1451,
+      "free": 34.0469
+     },
+     "intervals": {
+      "cer": [
+       4.27,
+       62.2744
+      ],
+      "free": [
+       4.27,
+       55.4156
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 4.27–62.27% · F1 של התאים בטבלאות: 0.0% (מרווח 0.0–0.0%) | אותיות בלבד, בלי סדר: מרווח 4.27–55.42% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 4.27–62.27% · table-cell F1: 0.0% (interval 0.0–0.0%) | Letters only, no order: interval 4.27–55.42% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "azure-read",
+     "system_he": "Azure Document Intelligence (Read)",
+     "system_en": "Azure Document Intelligence (Read)",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "cer": 38.1451,
+      "free": 34.0469
+     },
+     "intervals": {
+      "cer": [
+       4.27,
+       62.2744
+      ],
+      "free": [
+       4.27,
+       55.4156
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 4.27–62.27% · F1 של התאים בטבלאות: 0.0% (מרווח 0.0–0.0%) | אותיות בלבד, בלי סדר: מרווח 4.27–55.42% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 4.27–62.27% · table-cell F1: 0.0% (interval 0.0–0.0%) | Letters only, no order: interval 4.27–55.42% | Native route: the file itself was read.",
+     "notes_en": []
+    },
+    {
+     "id": "gemini-3-8-flash",
+     "system_he": "Gemini 3.8 Flash (הקובץ הומר ל־PDF)",
+     "system_en": "Gemini 3.8 Flash (file converted to PDF)",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "cer": 40.6245,
+      "free": 16.1714
+     },
+     "intervals": {
+      "cer": [
+       3.9044,
+       65.9351
+      ],
+      "free": [
+       0.8481,
+       26.3591
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 3.90–65.94% · F1 של התאים בטבלאות: 28.0% (מרווח 22.0–44.7%) | אותיות בלבד, בלי סדר: מרווח 0.85–26.36% | מסלול PDF מומר: LibreOffice 26.2.5.2 ייצא את הקובץ ל־PDF והקריאה נעשתה על ה־PDF.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 3.90–65.94% · table-cell F1: 28.0% (interval 22.0–44.7%) | Letters only, no order: interval 0.85–26.36% | Converted-PDF route: LibreOffice 26.2.5.2 exported the file to PDF and the PDF was read.",
+     "notes_en": []
+    },
+    {
+     "id": "google-docai",
+     "system_he": "Google Document AI (הקובץ הומר ל־PDF)",
+     "system_en": "Google Document AI (file converted to PDF)",
+     "heocr": false,
+     "paid": true,
+     "values": {
+      "cer": 49.656,
+      "free": 8.2966
+     },
+     "intervals": {
+      "cer": [
+       35.187,
+       61.298
+      ],
+      "free": [
+       1.7922,
+       12.621
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 35.19–61.30% · F1 של התאים בטבלאות: 0.0% (מרווח 0.0–0.0%) | אותיות בלבד, בלי סדר: מרווח 1.79–12.62% | מסלול PDF מומר: LibreOffice 26.2.5.2 ייצא את הקובץ ל־PDF והקריאה נעשתה על ה־PDF.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 35.19–61.30% · table-cell F1: 0.0% (interval 0.0–0.0%) | Letters only, no order: interval 1.79–12.62% | Converted-PDF route: LibreOffice 26.2.5.2 exported the file to PDF and the PDF was read.",
+     "notes_en": []
+    },
+    {
+     "id": "markitdown",
+     "system_he": "MarkItDown 0.1.10",
+     "system_en": "MarkItDown 0.1.10",
+     "heocr": false,
+     "paid": false,
+     "values": {
+      "cer": 116.2609,
+      "free": 115.2086
+     },
+     "intervals": {
+      "cer": [
+       18.8287,
+       189.3355
+      ],
+      "free": [
+       18.8073,
+       187.4863
+      ]
+     },
+     "detail_he": "שגיאות תווים בטקסט הראשי: מרווח 18.83–189.34% · F1 של התאים בטבלאות: 56.2% (מרווח 38.9–60.8%) | אותיות בלבד, בלי סדר: מרווח 18.81–187.49% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "notes_he": [],
+     "detail_en": "Character errors in the main text: interval 18.83–189.34% · table-cell F1: 56.2% (interval 38.9–60.8%) | Letters only, no order: interval 18.81–187.49% | Native route: the file itself was read.",
+     "notes_en": []
+    }
+   ],
+   "notes_he": [
+    "מסלול ישיר ומסלול PDF מומר מסומנים בכל שורה ואינם מעורבבים. סוגי הקבצים אינם מעורבבים.",
+    "מרווח 95% בדגימה חוזרת על הקבצים. 4 קבצים משלושה מו״לים, ולכן המרווח אינו אומר דבר על מו״לים אחרים."
+   ],
+   "notes_en": [
+    "Native and converted-PDF routes are marked on each row and not pooled. Formats are never pooled.",
+    "95% bootstrap over files. 4 files from three publishers, so the interval says nothing about other publishers."
+   ],
+   "preset": "default",
+   "preset_he": "באפליקציה: ברירת המחדל („מסמכים מודרניים”). בשורת הפקודה: heocr FILE -o out.txt",
+   "preset_en": "In the app: the default (\"Modern documents\"). Command line: heocr FILE -o out.txt",
+   "on_site": "scorer/office-small-20261209/result-office-small-0484.json (b4e3a1f6); not on the benchmark page",
+   "best": {
+    "cer": [
+     "heocr"
+    ],
+    "free": [
+     "docling"
+    ]
+   }
   }
  }
 }
