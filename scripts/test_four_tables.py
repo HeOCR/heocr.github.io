@@ -463,9 +463,34 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual([x in re.sub(r"<[^>]+>", "", td) for x, td in zip(figures, tds)], [True] * len(figures), section)
                 self.assertEqual(["mk-c mk-o" in td for td in tds], list(best), section)
             flag = {"en": "this model itself settled some of the disputed places", "he": "המודל הזה עצמו הכריע בחלק מהמקומות"}[lang]
-            self.assertEqual(self.pages[lang].count(flag), 1)                     # flagged on old books only, behind its asterisk
+            glance_part = re.search(r'<section id="at-a-glance".*?</section>', self.pages[lang], re.S).group(0)
+            self.assertEqual(self.pages[lang].replace(glance_part, "").count(flag), 1)   # flagged on old books only, behind its asterisk
+            self.assertEqual(glance_part.count(flag), 1)                         # and, word for word, behind the summary's marker
             self.assertIn('class="star"', row("old-books")[2])
             self.assertNotIn('class="star"', row("literature")[2])
+
+    def test_the_page_opens_with_our_sets_at_a_glance_one_lean_row_each(self):
+        """Shay 12-10: set · heocr's main figure · place · best other · link; every note behind a marker, the full table's words."""
+        for lang, html in self.pages.items():
+            glance_part = re.search(r'<section id="at-a-glance".*?</section>', html, re.S).group(0)
+            self.assertLess(html.index('id="at-a-glance"'), html.index('id="modern"'))
+            rows = re.findall(r"<tr><th scope=\"row\">(.*?)</th>(.*?)</tr>", glance_part, re.S)
+            anchors = [re.search(r'href="#([^"]+)"', th).group(1) for th, _ in rows]
+            self.assertEqual(anchors, ["modern", "wide", "old-books", "literature", "literature", "handwriting", "office-files", "pdf-files"])
+            for (th, cells), anchor in zip(rows, anchors):
+                self.assertIn(f'id="{anchor}"', html)
+                bare = re.sub(r'<span class="xs-note-body" role="note">.*?</span></span>', "", th + cells, flags=re.S)
+                self.assertNotRegex(bare, r"interval|מרווח|±")                   # no intervals or explanations in the cells
+                tds = re.findall(r"<td[^>]*>(.*?)</td>", bare, re.S)
+                self.assertEqual(len(tds), 4)
+                figure = re.sub(r"<[^>]+>", "", tds[0])
+                self.assertRegex(figure, r"^\d+\.\d+%$")
+                self.assertRegex(re.sub(r"<[^>]+>", "", tds[1]), r"^\d+ (of|מתוך) \d+$")
+                section = re.search(rf'<section id="{anchor}" .*?</section>', html, re.S).group(0)
+                ours = next(r for r in self.rows(section) if "ours" in r[0])
+                self.assertIn(figure, re.sub(r"<[^>]+>", "", ours[3]))             # the full table's own figure
+            for body in re.findall(r'<span class="xs-note-body" role="note">(.*?)</span></span>', glance_part, re.S):
+                self.assertTrue(re.sub(r"<[^>]+>", "", body).strip())
 
     def test_one_notes_box_per_section_and_the_page_opens_with_one_sentence(self):
         for key in SECTIONS:
