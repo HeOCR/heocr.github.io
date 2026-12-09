@@ -40,7 +40,7 @@ LINKED_PAGES = PAGES | {"methodology": "methodology.html", "leaderboard": "leade
 # Launch switch: True puts the help button in every header and on the home page, and lets search engines list the help page.
 HELP_LIVE = True
 # The open leaderboard: True writes its four small links (footer, benchmarks, help, datasets). Only with real, signed data (eval).
-OPEN_LB_LIVE = False
+OPEN_LB_LIVE = True
 CODE_SIGNING = {"he": "מדיניות חתימת קוד", "en": "Code signing policy"}
 HELP_CTA = {"he": "אני רוצה לעזור!", "en": "I want to help!"}
 # The tool chooser (which-tool.html) is reached from the home hero, the benchmarks page and the download page's model choice.
