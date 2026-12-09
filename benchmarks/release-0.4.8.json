@@ -559,7 +559,13 @@
       "source": {
         "path": "result.json",
         "sha256": "201403d1e29d7082b2eaadaa36a65e4d4fb4fef7510ec0a5cf6c4d860f177f46"
-      }
+      },
+      "lines": [
+        {
+          "en": "heocr 0.4.6, 0.4.7 and 0.4.8 give identical text on these pages.",
+          "he": "heocr 0.4.6, 0.4.7 ו-0.4.8 מפיקות טקסט זהה בעמודים האלה."
+        }
+      ]
     }
   }
 }

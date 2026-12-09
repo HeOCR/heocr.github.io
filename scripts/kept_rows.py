@@ -39,6 +39,11 @@ def percent(pair):
     return [round(100 * value, 4) for value in pair] if pair else None
 
 
+# eval, restricted-eval#3191: the three runs emit the same text on the kept scan pages, so their rows are equal
+SAME_TEXT = {"en": "heocr 0.4.6, 0.4.7 and 0.4.8 give identical text on these pages.",
+             "he": "heocr 0.4.6, 0.4.7 ו-0.4.8 מפיקות טקסט זהה בעמודים האלה."}
+
+
 def wide_block(result, source):
     view = result["renderings"]["scan"]["by_document"]
     rows = {}
@@ -54,8 +59,12 @@ def wide_block(result, source):
                 rows[site_id][measure]["adjusted"] = percent(cell["adjusted_ci95"])
     missing = set(view["lanes"]) - set(WIDE_LANES)
     assert all(lane.startswith("heocr-") for lane in missing), f"unmapped lanes: {sorted(missing)}"
-    return {"pages": result["kept_pages"], "documents": view["units"], "earlier_pages": EARLIER_WIDE_PAGES,
-            "evaluations": result["n_evaluations"], "rows": rows, "source": source}
+    block = {"pages": result["kept_pages"], "documents": view["units"], "earlier_pages": EARLIER_WIDE_PAGES,
+             "evaluations": result["n_evaluations"], "rows": rows, "source": source}
+    ours = [rows.get(r) for r in ("heocr", "heocr-0.4.7", "heocr-0.4.6")]
+    if all(ours) and all({m: r[m] for m in ("P", "O")} == {m: ours[0][m] for m in ("P", "O")} for r in ours):
+        block["lines"] = [SAME_TEXT]                     # equal figures alone would not say it: eval's record does
+    return block
 
 
 def main(argv):
