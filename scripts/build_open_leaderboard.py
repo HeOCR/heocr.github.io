@@ -42,6 +42,11 @@ def trained_on(x: dict, k: str) -> bool:
     return (x.get("trained") or {}).get(k) == "yes"
 
 
+def unranked(x: dict, k: str) -> bool:
+    """Shown but not ranked: a row declared trained on the set, or HeOCR's own system (never ranked, never the best mark)."""
+    return trained_on(x, k) or bool(x.get("ours"))
+
+
 def prepare(data: dict) -> None:
     """Average rank: rank within each set (ties share the mean place), then the mean over the sets a system has; needs two sets."""
     global D, SETS, RANKED, SYS, BEST
@@ -54,11 +59,11 @@ def prepare(data: dict) -> None:
                 raise ValueError(f"Missing or invalid training declaration for {s['k']}")
         x["ranks"] = {}
     for s in RANKED:
-        vals = sorted((x["scores"].get(s["k"]), x["id"]) for x in SYS if x["scores"].get(s["k"]) is not None and not trained_on(x, s["k"]))
+        vals = sorted((x["scores"].get(s["k"]), x["id"]) for x in SYS if x["scores"].get(s["k"]) is not None and not unranked(x, s["k"]))
         for x in SYS:
             v = x["scores"].get(s["k"])
-            if v is None or trained_on(x, s["k"]):
-                continue                      # a row declared trained on the set is shown, marked, not ranked
+            if v is None or unranked(x, s["k"]):
+                continue                      # a row declared trained on the set, or our own, is shown, marked, not ranked
             less = sum(1 for w, _ in vals if w < v)
             same = sum(1 for w, _ in vals if w == v)
             x.setdefault("ranks", {})[s["k"]] = less + (same + 1) / 2
@@ -67,7 +72,7 @@ def prepare(data: dict) -> None:
         x["avg"] = round(sum(r) / len(r), 2) if len(r) >= 2 else None
     if len(RANKED) == 1:
         key = RANKED[0]["k"]
-        SYS.sort(key=lambda x: (x["scores"].get(key) is None, trained_on(x, key), x["scores"].get(key) or 0))
+        SYS.sort(key=lambda x: (x["scores"].get(key) is None, unranked(x, key), x["scores"].get(key) or 0))
     else:
         SYS.sort(key=lambda x: (x["avg"] is None, x["avg"] if x["avg"] is not None else 0))
     BEST = {s["k"]: min((x["scores"][s["k"]] for x in SYS if x["scores"].get(s["k"]) is not None and not trained_on(x, s["k"]) and not x.get("ours")), default=None) for s in RANKED}

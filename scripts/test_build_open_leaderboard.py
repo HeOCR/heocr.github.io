@@ -24,7 +24,9 @@ class OpenLeaderboardTests(unittest.TestCase):
     def test_single_set_sorts_and_hides_average(self):
         data = example()
         board.prepare(data)
-        self.assertEqual([x['id'] for x in board.SYS], ['ours', 'external', 'slower'])
+        self.assertEqual([x['id'] for x in board.SYS], ['external', 'slower', 'ours'])
+        self.assertEqual({x['id']: x['ranks'].get('modern') for x in board.SYS},
+                         {'external': 1, 'slower': 2, 'ours': None})          # our own row is shown, never ranked
         html = board.table('en')
         self.assertNotIn('data-k="avg"', html)
         self.assertNotIn('Average rank', html)
@@ -37,9 +39,8 @@ class OpenLeaderboardTests(unittest.TestCase):
         data['systems'][0]['scores']['modern'] = 0
         data['systems'][2]['trained']['modern'] = 'unknown'
         board.prepare(data)
-        self.assertEqual([x['id'] for x in board.SYS], ['ours', 'external', 'slower'])
-        self.assertEqual(board.SYS[1]['ranks'], {'modern': 2})
-        self.assertEqual(board.SYS[2]['ranks'], {})
+        self.assertEqual([x['id'] for x in board.SYS], ['external', 'slower', 'ours'])
+        self.assertEqual([x['ranks'] for x in board.SYS], [{'modern': 1}, {}, {}])
         self.assertEqual(board.BEST['modern'], 3)
         html = board.table('en')
         self.assertIn('data-v="0" data-trained="yes" data-eligible="false"', html)
