@@ -88,35 +88,41 @@ class FourTablesTest(unittest.TestCase):
             card = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
             self.assertIn('<details class="benchmark-notes benchmark-notes-table"><summary>', card.split("</table>", 1)[1])
 
-    def test_rivok_one_row_uses_direct_lines_and_default_pages_with_visible_summary_disclosures(self):
+    def test_rivok_keeps_default_and_direct_line_rows_apart_with_visible_summary_disclosures(self):
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "rivok")
-        ours, = (row for row in card["results"]["rows"] if row.get("ours"))
-        self.assertEqual(ours["name"], "heocr 0.4.6")
-        self.assertEqual([cell["value"] for cell in ours["cells"]], [1.34, 3.25, 0.38, 1.35, 3.25, 0.43])
-        overview, = f.external_summaries([card], "0.4.6")
-        self.assertEqual(overview["ours"]["figure"], ours["cells"][0])
+        rows = [row for row in card["results"]["rows"] if row.get("ours")]
+        names = [row["name"]["en"] if isinstance(row["name"], dict) else row["name"] for row in rows]
+        self.assertEqual(names, ["heocr 0.4.8, defaults", "heocr 0.4.8, direct line input", "heocr 0.4.6"])
+        ours, direct, earlier = rows
+        self.assertEqual([cell["value"] for cell in ours["cells"]], [9.6, 4.93, 0.38, 9.62, 4.93, 0.43])
+        self.assertEqual([cell.get("value") for cell in direct["cells"]], [1.34, 3.25, None, 1.35, 3.25, None])
+        self.assertEqual([cell["value"] for cell in earlier["cells"]], [1.34, 3.25, 0.38, 1.35, 3.25, 0.43])
+        overview, = f.external_summaries([card], "0.4.8")
+        self.assertEqual(overview["ours"]["name"], ours["name"])
         for index, part in enumerate(overview["metrics"]):
             self.assertEqual(part["ours"]["figure"], ours["cells"][index])
         for lang, html in self.pages.items():
             table = f.external_table(lang, card)
-            row, = re.findall(r'<tr class="ours"[^>]*>(.*?)</tr>', table)
-            self.assertIn(ours["name"], row)
-            self.assertIn(m.icon(m.TEXT[lang]["about"], f'<small class="benchmark-fraction">{f.e(ours["note"][lang])}</small>'), row)
-            self.assertEqual(row.count('<span class="star"'), 6)
+            found = re.findall(r'<tr class="ours"[^>]*>(.*?)</tr>', table)
+            self.assertEqual(len(found), 3)
+            for item, stars in ((ours, 6), (direct, 4)):
+                row, = (row for row in found if f.e(item["name"][lang]) in row)
+                self.assertIn(m.icon(m.TEXT[lang]["about"], f'<small class="benchmark-fraction">{f.e(item["note"][lang])}</small>'), row)
+                self.assertIn("5c198d71", row)
+                self.assertEqual(row.count('<span class="star"'), stars)
             summary = html.split('id="xs-rivok">', 1)[1].split("</li>", 1)[0]
             collapsed, expanded = summary.split("</summary>", 1)
             self.assertIn('class="xs-place with-overlap"', collapsed)
             self.assertIn(f.e(ours["cell_overlaps"][0]["summary"][lang]), collapsed)
             for note in ours["cell_overlaps"]:
-                self.assertEqual(row.count(f.e(note[lang])), 2)
                 self.assertIn(f'<small class="xs-overlap-note">* {f.e(note["summary"][lang])}</small>', expanded)
 
     def test_glotocr_defaults_to_both_sentence_views_with_neutral_comparison(self):
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "glotocr")
-        summary, = f.external_summaries([card], "0.4.6")
-        self.assertEqual(summary["status"], "close")
+        summary, = f.external_summaries([card], "0.4.8")
+        self.assertEqual(summary["status"], "behind")
         self.assertTrue(summary["flags"]["overlap"])
-        self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.6", "en": "heocr 0.4.6"})
+        self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.8", "en": "heocr 0.4.8"})
         for lang, label in (("he", "מערכת להשוואה"), ("en", "Comparison system")):
             section = self.section("external-benchmarks", lang)
             row = section.split('id="xs-glotocr">', 1)[1].split("</li>", 1)[0]
