@@ -232,6 +232,10 @@ class FourTablesTest(unittest.TestCase):
     def test_each_table_has_one_heocr_system_row_from_its_own_run(self):
         for lang, html in self.pages.items():
             our_tables = html.split('<section id="external-benchmarks"', 1)[0]
+            wide = re.search(r'<section id="wide" .*?</section>', our_tables, re.S).group(0)
+            for table in re.findall(r"<table>.*?</table>", wide, re.S):        # wide: this release and the two before it, same pages
+                self.assertEqual(sorted(r[1].split(" ")[1] for r in self.rows(table) if "ours" in r[0]), ["0.4.6", "0.4.7", "0.4.8"])
+            our_tables = our_tables.replace(wide, "")
             for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
                 rows = self.rows(table)
                 ours = [r for r in rows if "ours" in r[0]]
@@ -263,6 +267,8 @@ class FourTablesTest(unittest.TestCase):
             for part, measure in ((order, "P"), (letters, "O")):
                 found = self.rows(part)
                 self.assertEqual(len(found), len(kept["rows"]))
+                for version in ("0.4.7", "0.4.6"):                           # earlier releases on the same pages
+                    self.assertTrue(any(r[1].startswith(f"heocr {version}") for r in found), version)
                 ours = next(r for r in found if r[1].startswith(self.current_reader))
                 self.assertEqual(self.values(ours[3])[0].rstrip("%"), f'{kept["rows"]["heocr"][measure]["value"]:.1f}')
                 self.assertEqual(part.count(unpaired), 0)                    # pair sentences of the earlier pages are gone
@@ -271,7 +277,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertNotIn("wide", self.section("modern").split("<h2>")[0].replace('id="modern" class="wrap domain"', ""))
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
-        allowed = {self.current_reader, self.previous_reader, "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
+        allowed = {self.current_reader, self.previous_reader, "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B"}
         our_tables = self.pages["en"].split('<section id="external-benchmarks"', 1)[0]
@@ -610,7 +616,8 @@ class FourTablesTest(unittest.TestCase):
         lanes = {name: lane(i) for i, name in enumerate([*kept_rows.WIDE_LANES, "heocr-0.4.7"])}        # invented figures
         result = {"kept_pages": 150, "n_evaluations": 8, "renderings": {"scan": {"by_document": {"units": 100, "lanes": lanes}}}}
         block = kept_rows.wide_block(result, {"path": "result.json", "sha256": "0" * 64})
-        self.assertEqual(set(block["rows"]), set(wide["rows"]))
+        self.assertEqual(set(block["rows"]), set(wide["rows"]) | {"heocr-0.4.7", "heocr-0.4.6"})
+        self.assertIn("2de990ea1364", block["rows"]["heocr-0.4.7"]["notes"][0]["en"])
         self.assertEqual(block["rows"]["heocr"]["P"], {"value": 10.0, "interval": [9.0, 11.0], "adjusted": [8.0, 12.0]})
         html = f.wide_section("en", self.data, self.config, release={**self.release, "kept": {"wide": block}})
         self.assertIn("150 retained scan pages from 100 documents.", html)

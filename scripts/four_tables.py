@@ -495,12 +495,14 @@ def wide_rows(lang, data, config, wide, measure):
                    "about": behind_icon(e(label["full"][lang]), f'<small class="benchmark-fraction">{e(label["about"][lang])}</small>'),
                    "about_label": main_sets.TEXT[lang]["about"]}
         else:
-            entry, row = system_label(lang, data, config, HEOCR if system == "heocr" else system)
-        if system == "heocr":
-            version, old = wide["version"], data["heocr_version"]
+            entry, row = system_label(lang, data, config, HEOCR if system == "heocr" or system.startswith("heocr-") else system)
+        if system == "heocr" or system.startswith("heocr-"):                 # this release, or an earlier one on the same pages
+            version, old = wide["version"] if system == "heocr" else system.split("-", 1)[1], data["heocr_version"]
+            row["id"] = system
             full = tables.rich(entry["name"][lang].replace(old, version))
             row["name"] = short(f"heocr {version}")
-            row["about"] = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, {**{k: v for k, v in entry["parts"].items() if k != "flatten"}, "recognizer": WIDE[lang]["reader"]}))
+            row["about"] = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, {**{k: v for k, v in entry["parts"].items() if k != "flatten"}, "recognizer": WIDE[lang]["reader"]})
+                                       if system == "heocr" else f'<small class="benchmark-fraction">{e(f"heocr {version}")}</small>')   # this release's parts only
         cell = given[measure]
         detail = {"evaluations": wide["evaluations"], "interval": cell["interval"], "adjusted_interval": cell.get("adjusted"),
                   "adjusted_of": wide["evaluations"]}

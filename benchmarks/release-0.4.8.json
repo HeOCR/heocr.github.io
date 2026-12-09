@@ -494,6 +494,66 @@
               11.7718
             ]
           }
+        },
+        "heocr-0.4.7": {
+          "notes": [
+            {
+              "en": "The published heocr 0.4.7 wheel from PyPI (sha256 2de990ea1364…), on the same pages.",
+              "he": "קובץ ה-wheel של heocr 0.4.7 שפורסם ב-PyPI (sha256 2de990ea1364…), על אותם עמודים."
+            }
+          ],
+          "P": {
+            "value": 8.0078,
+            "interval": [
+              6.3209,
+              9.8962
+            ],
+            "adjusted": [
+              5.81,
+              10.7799
+            ]
+          },
+          "O": {
+            "value": 7.267,
+            "interval": [
+              5.5632,
+              9.2619
+            ],
+            "adjusted": [
+              5.1481,
+              10.2247
+            ]
+          }
+        },
+        "heocr-0.4.6": {
+          "notes": [
+            {
+              "en": "The published heocr 0.4.6 wheel from PyPI (sha256 f9567a423f64…), on the same pages.",
+              "he": "קובץ ה-wheel של heocr 0.4.6 שפורסם ב-PyPI (sha256 f9567a423f64…), על אותם עמודים."
+            }
+          ],
+          "P": {
+            "value": 8.0078,
+            "interval": [
+              6.3209,
+              9.8962
+            ],
+            "adjusted": [
+              5.81,
+              10.7799
+            ]
+          },
+          "O": {
+            "value": 7.267,
+            "interval": [
+              5.5632,
+              9.2619
+            ],
+            "adjusted": [
+              5.1481,
+              10.2247
+            ]
+          }
         }
       },
       "source": {

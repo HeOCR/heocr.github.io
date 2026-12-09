@@ -20,7 +20,19 @@ WIDE_LANES = {
     "tesseract-best": "tessdata-best", "tesseract-fast": "tessdata-fast", "claude-haiku-5-5": "claude-haiku-5-5",
     "gemini-3-8-flash": "gemini-3-8-flash", "google-vision": "google-vision", "google-docai": "google-docai",
     "openai-gpt-6.1-terra": "gpt-6.1-terra", "mistral-ocr-4": "mistral-ocr-4",
+    "heocr-0.4.7": "heocr-0.4.7", "heocr-0.4.6": "heocr-0.4.6",
 }
+# earlier heocr versions on the same pages: the published wheel each was read with (PyPI)
+WHEELS = {
+    "heocr-0.4.7": "2de990ea13641defcd284b9c49b1c4976c3004842f6942b3d8f9d86c22fff8b7",
+    "heocr-0.4.6": "f9567a423f649b58bf3156af55b9f253a4d11aec79d572800a3a7661b417572e",
+}
+
+
+def wheel_note(site_id):
+    version, digest = site_id.split("-", 1)[1], WHEELS[site_id]
+    return {"en": f"The published heocr {version} wheel from PyPI (sha256 {digest[:12]}…), on the same pages.",
+            "he": f"קובץ ה-wheel של heocr {version} שפורסם ב-PyPI (sha256 {digest[:12]}…), על אותם עמודים."}
 
 
 def percent(pair):
@@ -34,7 +46,7 @@ def wide_block(result, source):
         figures = view["lanes"].get(lane)
         if figures is None:
             continue                                   # not run on the kept pages: no row
-        rows[site_id] = {}
+        rows[site_id] = {"notes": [wheel_note(site_id)]} if site_id in WHEELS else {}
         for measure in ("P", "O"):
             cell = figures[measure]
             rows[site_id][measure] = {"value": round(100 * cell["value"], 4), "interval": percent(cell["ci95"])}
