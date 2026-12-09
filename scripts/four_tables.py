@@ -14,6 +14,7 @@ from pathlib import Path
 
 import build_system_tables as tables
 import ext_summary
+import glance
 import main_sets
 import reader_access
 import cta
@@ -406,8 +407,12 @@ def choice_inputs(name, legend, options, checked):
     return f'<fieldset class="choice"><legend>{e(legend)}</legend>{items}</fieldset>'
 
 
+RENDERED = {}   # (lang, table id) -> the rows each table drew, for the page's at-a-glance table (Shay 12-10)
+
+
 def render(lang, table_id, caption, columns, labels, rows, cell, families, higher=False):
     t = TEXT[lang]
+    RENDERED[(lang, table_id)] = {"id": table_id, "columns": list(columns), "rows": rows, "higher": higher}
     return main_sets.render_table(lang, table_id, caption, [e(main_sets.TEXT[lang]["system"]), *labels], rows, columns, cell,
                                   families=families, higher=higher, labels=(t["show"], t["hide"]), choice_note=False, choice_mark=False)
 
@@ -1174,7 +1179,7 @@ def script():
             # Shay 12-10: a note marker in the at-a-glance rows opens on click, tap or keyboard focus, never the row.
             # The press decides (a tap can end beside the small marker), and the note is kept inside the window.
             "(function(){var notes=document.querySelectorAll('.xs-note');if(!notes.length)return;var pressed=null,was=false;"
-            "function place(n){var b=n.querySelector('.xs-note-body'),row=n.closest('.xs-row');if(!row)return;"
+            "function place(n){var b=n.querySelector('.xs-note-body'),row=n.closest('.xs-row, .glance');if(!row)return;"
             "var R=row.getBoundingClientRect(),M=n.getBoundingClientRect(),W=b.offsetWidth,rtl=getComputedStyle(row).direction==='rtl';"
             "var want=rtl?R.right-M.right:M.left-R.left;want=Math.max(8,Math.min(want,R.width-W-8));"
             "b.style.insetInlineStart=want+'px';b.style.top=(M.bottom-R.top+2)+'px';}"
@@ -1271,11 +1276,7 @@ def page(lang, data, config, scores, combined):
     release = json.loads(RELEASE_CHECK.read_text(encoding="utf-8"))
     release = release if runs_version(data) == release["version"] else None
     literature_version = release["previous_version"] if release else version
-    return "".join([
-        shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
-        '<main id="main" class="bench benchmark-page">\n',
-        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>' + cta.bench_lead(lang)),
-        shell.toc(lang, toc),
+    sections = [
         modern_section(lang, data, config, scores, combined), wide_section(lang, data, config, release=release),
         # UC-W (real reports) is off the site (Shay 12-09): its retained-page denominator kept only values the PDFs'
         # own text layer confirmed, so it measured nothing relevant; it returns with a relevant set and metric
@@ -1285,5 +1286,35 @@ def page(lang, data, config, scores, combined):
         card_section(lang, born_digital, data["heocr_version"], "office-files", mark=True),
         card_section(lang, born_digital_pdf, data["heocr_version"], "pdf-files", mark=True),
         external_section(lang, external, data["heocr_version"]),
+    ]
+    at_a_glance = glance.section(lang, data["heocr_version"], glance_specs(lang, config, handwriting, born_digital, born_digital_pdf), RENDERED)
+    return "".join([
+        shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
+        '<main id="main" class="bench benchmark-page">\n',
+        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>' + cta.bench_lead(lang)),
+        at_a_glance, shell.toc(lang, toc), *sections,
         f'<div class="wrap">{openlb.xlink(lang, "x_bench_lead", "x_bench", "open-leaderboard.html") if shell.OPEN_LB_LIVE else ""}{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])
+
+
+def glance_specs(lang, config, *cards):
+    """Our held-out sets, one row each: the table on this page that holds the set and the column it ranks by."""
+    t, codes = TEXT[lang], config["sets"]["p-hist-open"]["code"]
+    character = t["col_filtered"]
+    main = f'{t["choice_all"]} · {t["measure_P"]}'
+    specs = [
+        {"anchor": "modern", "table": "modern-all-P", "column": "all", "title": t["modern"], "metric": character, "scope": main,
+         "codes": "PH1 · PS-v1 · P-mod-open v0.1", "places": 1, "scale": 100},
+        {"anchor": "wide", "table": "wide-P", "column": "P", "title": WIDE[lang]["title"], "metric": character, "scope": t["measure_P"],
+         "codes": "wide-modern v1", "places": 1, "scale": 1},
+        {"anchor": "old-books", "table": "p-hist-open-table", "column": "filtered", "title": t["old"], "metric": character,
+         "codes": codes, "places": 2, "scale": 100},
+    ]
+    for column in ("unpointed", "pointed"):
+        specs.append({"anchor": "literature", "table": "literature-table", "column": column, "title": f'{t["literature"]} · {t[column]}',
+                      "metric": character, "codes": "PBY-H v1 · PBY-H v0.1", "places": 2, "scale": 100})
+    for card, anchor in zip(cards, ("handwriting", "office-files", "pdf-files")):
+        specs.append({"anchor": anchor, "table": f'external-{card["id"]}-table', "column": 1, "title": card["title"][lang],
+                      "metric": card["results"]["columns"][0]["label"][lang], "codes": card["name"], "places": 2, "scale": 100,
+                      "about_is_note": True})        # a card row's "about" is its overlap and note wording, not a description
+    return specs
