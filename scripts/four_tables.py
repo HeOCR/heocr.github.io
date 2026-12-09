@@ -482,7 +482,7 @@ def modern_section(lang, data, config, scores, combined):
 
 # eval's wording, word for word; anything not written there needs eval's sign
 WIDE = {
-    "en": {"reader": "{{Modern MEASURED v1.0}}, a fine-tune of Rivok's Tesseract model; on scans, the line reader {{heocr_lines_modern}} rereads the lines it can handle",
+    "en": {"reader": "{{heocr-tess-modern v1.0}}, a fine-tune of Rivok's Tesseract model; on scans, the line reader {{heocr-reader-modern v1.0}} rereads the lines it can handle",
            "title": "Real documents, simulated scan", "lower": "Character errors, lower is better.",
            "set": "474 pages from 325 documents by 236 publishers.",
            "notes": ("These are real published documents (PDF or Word). Each page was turned into an image and processed to look like a scan; no paper was scanned.",
@@ -490,7 +490,7 @@ WIDE = {
                      "The reference text is taken from the file's text layer. Text inside pictures and logos is not part of it, for every system alike.",
                      "This set is shown on its own and does not enter the combined modern-documents figure.",
                      "Intervals are 95%, from resampling documents.")},
-    "he": {"reader": "{{Modern MEASURED v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr_lines_modern}} קורא שוב את השורות שהוא יכול לקרוא",
+    "he": {"reader": "{{heocr-tess-modern v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr-reader-modern v1.0}} קורא שוב את השורות שהוא יכול לקרוא",
            "title": "מסמכים אמיתיים, סריקה מדומה", "lower": "שגיאות תווים, נמוך עדיף.",
            "set": "474 עמודים מ־325 מסמכים של 236 מפרסמים.",
            "notes": ("אלה מסמכים אמיתיים שפורסמו (PDF או Word). כל עמוד הומר לתמונה ועובד כך שייראה כמו סריקה; לא נסרק נייר.",

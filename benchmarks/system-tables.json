@@ -23,16 +23,16 @@
           "en": "PP-OCRv5 mobile detector for photos; Tesseract's page segmentation for scans"
         },
         "flatten": {
-          "he": "{{UVDoc}} ({{uvdoc_flat_int8}}) אומד את צורת הגיליון בצילום; הוא נקרא גם ישר, והקריאה הבטוחה יותר נשארת",
-          "en": "UVDoc (uvdoc_flat_int8) estimates the shape of a photographed sheet; it is also read flattened, and the surer reading is kept"
+          "he": "{{heocr-flatten-uvdoc v1.0}} (על בסיס {{UVDoc}}) אומד את צורת הגיליון בצילום; הוא נקרא גם ישר, והקריאה הבטוחה יותר נשארת",
+          "en": "heocr-flatten-uvdoc v1.0 (based on UVDoc) estimates the shape of a photographed sheet; it is also read flattened, and the surer reading is kept"
         },
         "updown": {
-          "he": "מסווג למעלה/למטה של {{heocr}}, {{orient-v1}}",
-          "en": "heocr's own up/down classifier, orient-v1"
+          "he": "מסווג למעלה/למטה של {{heocr}}, {{heocr-orient v1.0}}",
+          "en": "heocr's own up/down classifier, heocr-orient v1.0"
         },
         "recognizer": {
-          "he": "{{Modern MEASURED v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr_lines_modern}} קורא שוב את השורות שהוא יכול לקרוא",
-          "en": "Modern MEASURED v1.0, a fine-tune of Rivok's Tesseract model; on scans, the line reader heocr_lines_modern rereads the lines it can handle"
+          "he": "{{heocr-tess-modern v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr-reader-modern v1.0}} קורא שוב את השורות שהוא יכול לקרוא",
+          "en": "heocr-tess-modern v1.0, a fine-tune of Rivok's Tesseract model; on scans, the line reader heocr-reader-modern v1.0 rereads the lines it can handle"
         },
         "tables": {
           "he": "הכללים של {{heocr}}",
@@ -335,8 +335,8 @@
     {
       "id": "heocr",
       "name": {
-        "he": "מודל הקריאה של {{heocr 0.4.0}} (Modern MEASURED v1.0)",
-        "en": "{{heocr 0.4.0}} reading model (Modern MEASURED v1.0)"
+        "he": "מודל הקריאה של {{heocr 0.4.0}} (heocr-tess-modern v1.0)",
+        "en": "{{heocr 0.4.0}} reading model (heocr-tess-modern v1.0)"
       }
     },
     {

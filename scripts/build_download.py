@@ -13,27 +13,28 @@ import models_table
 import shell
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_HUB = "https://huggingface.co/HeOCR/heocr-p-hist-measured"
-FULL_MODEL_HUB = "https://huggingface.co/HeOCR/heocr-p-hist-full"
-LITERATURE_HUB = "https://huggingface.co/HeOCR/heocr-literature-measured"
-POINTED_HUB = "https://huggingface.co/HeOCR/heocr-pointed-measured"
-MODERN_HUB = "https://huggingface.co/HeOCR/heocr-modern-measured"
+# Model names follow heocr-<role>-<domain> vX.Y. The old Hugging Face names redirect to these.
+MODEL_HUB = "https://huggingface.co/HeOCR/heocr-tess-oldprint"
+FULL_MODEL_HUB = "https://huggingface.co/HeOCR/heocr-tess-oldprint-full"
+LITERATURE_HUB = "https://huggingface.co/HeOCR/heocr-tess-literature"
+POINTED_HUB = "https://huggingface.co/HeOCR/heocr-tess-pointed"
+MODERN_HUB = "https://huggingface.co/HeOCR/heocr-tess-modern"
 QUICK_START_VERSION = "v1.1"
 # (title, version, anchor, description key, hub, Zenodo DOI, held-out result link, result label key)
 MODEL_RELEASES = (
-    ("HeOCR modern MEASURED", "v1.0", "modern-v10", "modern", MODERN_HUB, "10.5281/zenodo.24615080",
+    ("heocr-tess-modern", "v1.0", "modern-v10", "modern", MODERN_HUB, "10.5281/zenodo.24615080",
      "benchmarks.html#modern", "pmod_benchmark"),
-    ("HeOCR literature MEASURED", "v1.0", "literature-v10", "literature", LITERATURE_HUB, "10.5281/zenodo.24620176",
+    ("heocr-tess-literature", "v1.0", "literature-v10", "literature", LITERATURE_HUB, "10.5281/zenodo.24620176",
      "benchmarks.html#literature", "pbyh_benchmark"),
-    ("HeOCR pointed MEASURED", "v1.0", "pointed-v10", "pointed", POINTED_HUB, "10.5281/zenodo.24620184",
+    ("heocr-tess-pointed", "v1.0", "pointed-v10", "pointed", POINTED_HUB, "10.5281/zenodo.24620184",
      "benchmarks.html#literature", "pointed_benchmark"),
-    ("HeOCR P-hist MEASURED", QUICK_START_VERSION, "phist-v11", "measured_latest", MODEL_HUB, "10.5281/zenodo.24581274",
+    ("heocr-tess-oldprint", QUICK_START_VERSION, "phist-v11", "measured_latest", MODEL_HUB, "10.5281/zenodo.24581274",
      "benchmarks.html#old-books", "model_benchmark"),
-    ("HeOCR P-hist MEASURED", "v1.0", "phist-v10", "measured_previous", MODEL_HUB, "10.5281/zenodo.24578440",
+    ("heocr-tess-oldprint", "v1.0", "phist-v10", "measured_previous", MODEL_HUB, "10.5281/zenodo.24578440",
      f"{MODEL_HUB}/blob/v1.0/README.md#held-out-evaluation-old-printed-hebrew-unpointed", "model_benchmark"),
-    ("HeOCR P-hist FULL", "v1.1-full", "phist-full-v11", "full_v11", FULL_MODEL_HUB, "10.5281/zenodo.24586339",
+    ("heocr-tess-oldprint-full", "v1.1", "phist-full-v11", "full_v11", FULL_MODEL_HUB, "10.5281/zenodo.24586339",
      None, None),
-    ("HeOCR P-hist FULL", "v1.0-full", "phist-full-v10", "full_v10", FULL_MODEL_HUB, "10.5281/zenodo.24582845",
+    ("heocr-tess-oldprint-full", "v1.0", "phist-full-v10", "full_v10", FULL_MODEL_HUB, "10.5281/zenodo.24582845",
      None, None),
 )
 # The choice compass (site review 2, COPY-07): document type -> model card. Each line states only
@@ -89,8 +90,8 @@ T = {
         "why_literature": "The model alone, measured on the PBY-H v1 held-out set (corrected run): 3.85% character errors; not shown better than Rivok Tesseract Lite.",
         "use_pointed": "Pointed (niqqud) print",
         "why_pointed": "The model alone, measured on the PBY-H pointed held-out set: 17.38% character errors. The set is small: two book editions, 21 of its 24 pages from one (Katzenelson, 1910). Google’s readers are more accurate.",
-        "variants": "MEASURED or FULL?",
-        "variants_text": "MEASURED is the version our published held-out numbers belong to. FULL was also trained on our public test-set pages, so it has no independent score.",
+        "variants": "heocr-tess-oldprint or heocr-tess-oldprint-full?",
+        "variants_text": "heocr-tess-oldprint is the version our published held-out numbers belong to. heocr-tess-oldprint-full was also trained on our public test-set pages, so it has no independent score.",
         "package_text": "The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.",
         "package_install": f"The {PACKAGE_VERSION} wheel is about {PACKAGE_WHEEL_MB} MB. It includes the modern-print model, the photo detector, the flattener for curled photographed sheets, the line reader for ordinary scans and the reader of handwritten lines. Use --no-ocr-line-reader to turn the line reader off, and --no-handwriting-lines to keep handwritten-looking one-line images on the print readers.",
         "package_models": "For old, literary or pointed print, run heocr --download-model old-print, modern-literature or pointed. It fetches the selected model and a shared 31 MB line reader. Then use the same name with --ocr-model.",
@@ -143,8 +144,8 @@ T = {
         "why_literature": "המודל לבדו, נבדק על מערך המבחן PBY-H v1 (ההרצה המתוקנת): 3.85% שגיאות תווים; לא הוכח שהוא טוב יותר מ־Rivok Tesseract Lite.",
         "use_pointed": "דפוס מנוקד",
         "why_pointed": "המודל לבדו, נבדק על מערך המבחן PBY-H המנוקד: 17.38% שגיאות תווים. המערך קטן: שתי מהדורות של ספרים, ו־21 מתוך 24 העמודים שלו מאחת מהן (קצנלסון, 1910). המנועים של Google מדויקים יותר.",
-        "variants": "MEASURED או FULL?",
-        "variants_text": "MEASURED היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. FULL אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.",
+        "variants": "heocr-tess-oldprint או heocr-tess-oldprint-full?",
+        "variants_text": "heocr-tess-oldprint היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. heocr-tess-oldprint-full אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.",
         "package_text": "חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.",
         "package_install": f"קובץ ה־wheel של גרסה {PACKAGE_VERSION} הוא כ־{PACKAGE_WHEEL_MB} MB. הוא כולל את מודל הדפוס המודרני, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים, את קורא השורות לסריקות רגילות ואת קורא השורות בכתב יד. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader, וכדי להשאיר תמונות של שורה אחת שנראית כתובה ביד אצל קוראי הדפוס השתמשו ב־--no-handwriting-lines.",
         "package_models": "לדפוס ישן, לספרות או לדפוס מנוקד, הריצו heocr --download-model עם old-print, modern-literature או pointed. הפקודה מורידה את המודל ואת קורא השורות המשותף, כ־31 MB. לאחר מכן בחרו באותו שם עם --ocr-model.",
