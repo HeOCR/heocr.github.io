@@ -1,0 +1,32 @@
+name: Open leaderboard board
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/open-leaderboard-board.yml"
+      - "open-leaderboard/**"
+      - "open-leaderboard.html"
+      - "en/open-leaderboard.html"
+      - "scripts/build_open_leaderboard.py"
+      - "scripts/openlb.py"
+      - "scripts/check_open_leaderboard_source.py"
+      - "heocr-leaderboard.css"
+      - "heocr-leaderboard.js"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0  # The archive test reads a pinned historical commit.
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Data equals the published results
+        run: python -B scripts/check_open_leaderboard_source.py open-leaderboard/results.json
+      - name: Board pages are built from the data
+        run: python -B scripts/build_open_leaderboard.py --sha256 "$(sha256sum open-leaderboard/results.json | cut -c1-64)" --check
+      - run: python -B -m unittest
+        working-directory: scripts
