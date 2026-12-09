@@ -585,6 +585,24 @@ class FourTablesTest(unittest.TestCase):
             statement = "The denominator changed" if lang == "en" else "המכנה השתנה"
             self.assertIn(statement, self.section("reports", lang))
 
+    def test_kept_pages_give_one_wide_table_with_every_reader_and_this_release(self):
+        wide = json.loads(f.WIDE_SCAN.read_text(encoding="utf-8"))
+        # invented figures: only the layout is under test
+        rows = {system: {m: {"value": 10.0 + i, "interval": [9.0 + i, 11.0 + i]} for m in f.MEASURES}
+                for i, system in enumerate(wide["rows"])}
+        release = {**self.release, "kept": {"wide": {"pages": 150, "documents": 100, "earlier_pages": 474, "evaluations": 9, "rows": rows}}}
+        for lang in ("en", "he"):
+            with self.subTest(lang=lang):
+                html = f.wide_section(lang, self.data, self.config, release=release)
+                self.assertNotIn("historical-benchmark", html)
+                self.assertEqual(html.count("<table"), len(f.MEASURES))
+                self.assertIn("474", html)
+                self.assertIn("150", html)
+                table_rows = self.rows(html.split('data-measure="P"', 1)[1].split('<div class="view"', 1)[0])
+                self.assertEqual(len(table_rows), len(wide["rows"]))
+                self.assertTrue(any(r[1].startswith(f'heocr {self.release["version"]}') for r in table_rows))
+                self.assertIn('id="wide-measure-P" value="P" checked', html)
+
     def test_the_literature_services_have_both_columns_and_their_notes_name_the_column(self):
         section = self.section("literature").replace("&#x27;", "'")
         for start, unpointed, pointed in (("Claude Haiku", "4.88%", "20.19%"), ("Gemini", "6.52%", "7.44%")):
