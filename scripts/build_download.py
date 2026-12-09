@@ -48,10 +48,10 @@ QUICK_START = (
     f"  {models_table.OLD_PRINT_HUB}/resolve/{models_table.OLD_PRINT_REVISION}/{QUICK_START_MODEL}.traineddata\n"
     f"tesseract page.png out -l {QUICK_START_MODEL} --tessdata-dir ./tessdata --psm 3"
 )
-# The engine wheel includes the modern recognizer, photo detector and modern scan line reader.
+# The engine wheel includes the modern recognizer, photo detector, modern scan line reader and handwriting line reader.
 # Named print downloads add the shared print line reader. Automatic routing is opt-in.
-PACKAGE_VERSION = "0.4.8.3"
-PACKAGE_WHEEL_MB = 33  # The release wheel is 32,618,177 bytes.
+PACKAGE_VERSION = "0.4.8.4"
+PACKAGE_WHEEL_MB = 77  # The release wheel is 76,700,538 bytes.
 PACKAGE_REPO = "https://github.com/HeOCR/heocr"
 PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
@@ -92,7 +92,7 @@ T = {
         "variants": "MEASURED or FULL?",
         "variants_text": "MEASURED is the version our published held-out numbers belong to. FULL was also trained on our public test-set pages, so it has no independent score.",
         "package_text": "The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.",
-        "package_install": f"The {PACKAGE_VERSION} wheel is about {PACKAGE_WHEEL_MB} MB. It includes the modern-print model, the photo detector, the flattener for curled photographed sheets and the line reader for ordinary scans. Use --no-ocr-line-reader to turn the line reader off.",
+        "package_install": f"The {PACKAGE_VERSION} wheel is about {PACKAGE_WHEEL_MB} MB. It includes the modern-print model, the photo detector, the flattener for curled photographed sheets, the line reader for ordinary scans and the reader of handwritten lines. Use --no-ocr-line-reader to turn the line reader off, and --no-handwriting-lines to keep handwritten-looking one-line images on the print readers.",
         "package_models": "For old, literary or pointed print, run heocr --download-model old-print, modern-literature or pointed. It fetches the selected model and a shared 31 MB line reader. Then use the same name with --ocr-model.",
         "package_repo": "HeOCR/heocr on GitHub",
         "quick_start": "Quick start",
@@ -146,7 +146,7 @@ T = {
         "variants": "MEASURED או FULL?",
         "variants_text": "MEASURED היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. FULL אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.",
         "package_text": "חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.",
-        "package_install": f"קובץ ה־wheel של גרסה {PACKAGE_VERSION} הוא כ־{PACKAGE_WHEEL_MB} MB. הוא כולל את מודל הדפוס המודרני, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים ואת קורא השורות לסריקות רגילות. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader.",
+        "package_install": f"קובץ ה־wheel של גרסה {PACKAGE_VERSION} הוא כ־{PACKAGE_WHEEL_MB} MB. הוא כולל את מודל הדפוס המודרני, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים, את קורא השורות לסריקות רגילות ואת קורא השורות בכתב יד. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader, וכדי להשאיר תמונות של שורה אחת שנראית כתובה ביד אצל קוראי הדפוס השתמשו ב־--no-handwriting-lines.",
         "package_models": "לדפוס ישן, לספרות או לדפוס מנוקד, הריצו heocr --download-model עם old-print, modern-literature או pointed. הפקודה מורידה את המודל ואת קורא השורות המשותף, כ־31 MB. לאחר מכן בחרו באותו שם עם --ocr-model.",
         "package_repo": "HeOCR/heocr ב־GitHub",
         "quick_start": "התחלה מהירה",
