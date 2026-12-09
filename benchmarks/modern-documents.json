@@ -207,7 +207,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.06304869586884604,
               "ci95": [
@@ -449,7 +449,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.0486151553668502,
               "ci95": [
@@ -691,7 +691,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.061907629312989085,
               "ci95": [
@@ -939,7 +939,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.006272899991073369,
               "ci95": [
@@ -1181,7 +1181,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.010018349792096988,
               "ci95": [
@@ -1423,7 +1423,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.0025274501900497516,
               "ci95": [
@@ -1671,7 +1671,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.11800535860458602,
               "ci95": [
@@ -1933,7 +1933,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.06500595090723066,
               "ci95": [
@@ -2195,7 +2195,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.11190805543793857,
               "ci95": [
@@ -2457,7 +2457,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.1293851055890565,
               "ci95": [
@@ -2725,7 +2725,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.0393602252135442,
               "ci95": [
@@ -2967,7 +2967,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.07945552255649968,
               "ci95": [
@@ -3209,7 +3209,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.031826946208367464,
               "ci95": [
@@ -3451,7 +3451,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.032626043590299435,
               "ci95": [
@@ -3693,7 +3693,7 @@
               "O": 0
             }
           },
-          "heocr-0.4.6": {
+          "heocr-0.4.8": {
             "P": {
               "ratio": 0.013532388499010235,
               "ci95": [
@@ -3748,11 +3748,11 @@
     }
   },
   "sets_note": "Pages and images of PH1 and PS-v1 as their published set lines state them; P-mod-open's come from its score file.",
-  "next_version": "0.4.6",
+  "next_version": "0.4.8",
   "next_version_note": "The full-system heocr version shown on the four-table page.",
   "source": {
-    "path": "heldout-046/modern.json",
-    "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+    "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+    "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
     "definition_commit": "2af97078da986f004e8e7af633abf5529c777ed7"
   },
   "added": [
@@ -3782,8 +3782,8 @@
     }
   ],
   "previous_source": {
-    "path": "heldout-045/modern.json",
-    "sha256": "511fda5a88a40dbef5810de5c3b7ab3ce0efba456e3014d655a36a641cf09b68",
+    "path": "heldout-046/modern.json",
+    "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
     "definition_commit": "2af97078da986f004e8e7af633abf5529c777ed7"
   },
   "c1_v01_source": {

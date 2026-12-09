@@ -1,14 +1,14 @@
 {
   "schema": "heocr.system_tables.v1",
   "status": "measured",
-  "status_note": "Scores for heocr 0.4.6 and other readers. Empty cells indicate unavailable measurements.",
-  "heocr_version": "0.4.6",
+  "status_note": "Scores for heocr and other readers. Empty cells indicate unavailable measurements.",
+  "heocr_version": "0.4.8",
   "systems": [
     {
       "id": "heocr",
       "name": {
-        "he": "{{heocr 0.4.6}}, ברירות מחדל",
-        "en": "{{heocr 0.4.6}}, defaults"
+        "he": "{{heocr 0.4.8}}, ברירות מחדל",
+        "en": "{{heocr 0.4.8}}, defaults"
       },
       "parts": {
         "detector": {
@@ -57,14 +57,14 @@
         },
         {
           "set": "ph1",
-          "en": "Some of this version's changes were tuned on calibration pages and shaped after development pages.",
-          "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
+          "en": "Some changes inherited from heocr 0.4.6 were tuned on calibration pages and shaped after development pages.",
+          "he": "חלק מהשינויים שהועברו מגרסה 0.4.6 כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
           "values": []
         },
         {
           "set": "psv1",
-          "en": "Some of this version's changes were tuned on calibration pages and shaped after development pages.",
-          "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
+          "en": "Some changes inherited from heocr 0.4.6 were tuned on calibration pages and shaped after development pages.",
+          "he": "חלק מהשינויים שהועברו מגרסה 0.4.6 כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
           "values": []
         },
         {
@@ -1366,30 +1366,30 @@
     },
     "ph1|heocr|all": {
       "value": 0.6441136671177267,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         0.3752676975067293,
         0.9753894233116851
       ],
       "adjusted_interval": [
-        0.29254085262126917,
-        1.1715510091235832
+        0.29251522888562753,
+        1.1859844900266692
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ph1/lanes/heocr-0.4.6-candidate/all_captures/P/ratio",
+          "value": "/captures/ph1/lanes/heocr-0.4.8-candidate/all_captures/P/ratio",
           "scale": 100,
           "evaluations": "/captures/ph1/n_evaluations",
           "interval": [
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/all_captures/P/ci95/0",
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/all_captures/P/ci95/1"
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/all_captures/P/ci95/0",
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/all_captures/P/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/all_captures/P/adjusted_ci95/0",
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/all_captures/P/adjusted_ci95/1"
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/all_captures/P/adjusted_ci95/0",
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/all_captures/P/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ph1/n_evaluations"
         }
@@ -1397,30 +1397,30 @@
     },
     "ph1|heocr|all_o": {
       "value": 0.7193400836623792,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         0.40373389564636,
         1.106906104679925
       ],
       "adjusted_interval": [
-        0.31647374123282207,
-        1.321723599017638
+        0.3071862976293906,
+        1.3228584541454063
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ph1/lanes/heocr-0.4.6-candidate/all_captures/O/ratio",
+          "value": "/captures/ph1/lanes/heocr-0.4.8-candidate/all_captures/O/ratio",
           "scale": 100,
           "evaluations": "/captures/ph1/n_evaluations",
           "interval": [
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/all_captures/O/ci95/0",
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/all_captures/O/ci95/1"
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/all_captures/O/ci95/0",
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/all_captures/O/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/all_captures/O/adjusted_ci95/0",
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/all_captures/O/adjusted_ci95/1"
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/all_captures/O/adjusted_ci95/0",
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/all_captures/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ph1/n_evaluations"
         }
@@ -1428,30 +1428,30 @@
     },
     "ph1|heocr|phone": {
       "value": 1.0178753936966816,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         0.5701189484051822,
         1.5472363372394482
       ],
       "adjusted_interval": [
-        0.4373963929776908,
-        1.8173920994879296
+        0.4337919551310139,
+        1.855574454925004
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ph1/lanes/heocr-0.4.6-candidate/phone_primary/P/ratio",
+          "value": "/captures/ph1/lanes/heocr-0.4.8-candidate/phone_primary/P/ratio",
           "scale": 100,
           "evaluations": "/captures/ph1/n_evaluations",
           "interval": [
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/phone_primary/P/ci95/0",
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/phone_primary/P/ci95/1"
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/phone_primary/P/ci95/0",
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/phone_primary/P/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/phone_primary/P/adjusted_ci95/0",
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/phone_primary/P/adjusted_ci95/1"
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/phone_primary/P/adjusted_ci95/0",
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/phone_primary/P/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ph1/n_evaluations"
         }
@@ -1459,30 +1459,30 @@
     },
     "ph1|heocr|phone_o": {
       "value": 1.150031387319523,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         0.6262846088743804,
         1.7554729450640232
       ],
       "adjusted_interval": [
-        0.4862548745847576,
-        2.037147992810066
+        0.4780229691539895,
+        2.063075816295746
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ph1/lanes/heocr-0.4.6-candidate/phone_primary/O/ratio",
+          "value": "/captures/ph1/lanes/heocr-0.4.8-candidate/phone_primary/O/ratio",
           "scale": 100,
           "evaluations": "/captures/ph1/n_evaluations",
           "interval": [
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/phone_primary/O/ci95/0",
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/phone_primary/O/ci95/1"
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/phone_primary/O/ci95/0",
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/phone_primary/O/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/phone_primary/O/adjusted_ci95/0",
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/phone_primary/O/adjusted_ci95/1"
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/phone_primary/O/adjusted_ci95/0",
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/phone_primary/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ph1/n_evaluations"
         }
@@ -1490,30 +1490,30 @@
     },
     "ph1|heocr|scanner": {
       "value": 0.24081742888008642,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         0.13849020496550335,
         0.3837102220403152
       ],
       "adjusted_interval": [
-        0.11400688601591537,
-        0.47293632715045014
+        0.11354747546112891,
+        0.47981326186565226
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ph1/lanes/heocr-0.4.6-candidate/scanner_apart/P/ratio",
+          "value": "/captures/ph1/lanes/heocr-0.4.8-candidate/scanner_apart/P/ratio",
           "scale": 100,
           "evaluations": "/captures/ph1/n_evaluations",
           "interval": [
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/scanner_apart/P/ci95/0",
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/scanner_apart/P/ci95/1"
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/scanner_apart/P/ci95/0",
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/scanner_apart/P/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/scanner_apart/P/adjusted_ci95/0",
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/scanner_apart/P/adjusted_ci95/1"
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/scanner_apart/P/adjusted_ci95/0",
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/scanner_apart/P/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ph1/n_evaluations"
         }
@@ -1521,30 +1521,30 @@
     },
     "ph1|heocr|scanner_o": {
       "value": 0.25465973125270913,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         0.13290240734587852,
         0.43171006681881924
       ],
       "adjusted_interval": [
-        0.11037215225696902,
-        0.5414488424197162
+        0.10981893954326585,
+        0.5473503959881356
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ph1/lanes/heocr-0.4.6-candidate/scanner_apart/O/ratio",
+          "value": "/captures/ph1/lanes/heocr-0.4.8-candidate/scanner_apart/O/ratio",
           "scale": 100,
           "evaluations": "/captures/ph1/n_evaluations",
           "interval": [
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/scanner_apart/O/ci95/0",
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/scanner_apart/O/ci95/1"
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/scanner_apart/O/ci95/0",
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/scanner_apart/O/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/scanner_apart/O/adjusted_ci95/0",
-            "/captures/ph1/lanes/heocr-0.4.6-candidate/scanner_apart/O/adjusted_ci95/1"
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/scanner_apart/O/adjusted_ci95/0",
+            "/captures/ph1/lanes/heocr-0.4.8-candidate/scanner_apart/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ph1/n_evaluations"
         }
@@ -3952,30 +3952,30 @@
     },
     "psv1|heocr|all": {
       "value": 3.6615083153293475,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         2.217692720792853,
         5.620510881892315
       ],
       "adjusted_interval": [
-        1.7385574534948551,
-        6.898448241995679
+        1.7295356058279592,
+        6.901932727800589
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ps_v1/lanes/heocr-0.4.6-candidate/all_headline_frames/P/ratio",
+          "value": "/captures/ps_v1/lanes/heocr-0.4.8-candidate/all_headline_frames/P/ratio",
           "scale": 100,
           "evaluations": "/captures/ps_v1/n_evaluations",
           "interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/all_headline_frames/P/ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/all_headline_frames/P/ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/all_headline_frames/P/ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/all_headline_frames/P/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/all_headline_frames/P/adjusted_ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/all_headline_frames/P/adjusted_ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/all_headline_frames/P/adjusted_ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/all_headline_frames/P/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ps_v1/n_evaluations"
         }
@@ -3983,30 +3983,30 @@
     },
     "psv1|heocr|all_o": {
       "value": 3.9243305464679508,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         2.3702969504014737,
         5.981434198285929
       ],
       "adjusted_interval": [
-        1.8893600860813975,
-        7.184354647720545
+        1.8753752821086194,
+        7.247833467345663
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ps_v1/lanes/heocr-0.4.6-candidate/all_headline_frames/O/ratio",
+          "value": "/captures/ps_v1/lanes/heocr-0.4.8-candidate/all_headline_frames/O/ratio",
           "scale": 100,
           "evaluations": "/captures/ps_v1/n_evaluations",
           "interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/all_headline_frames/O/ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/all_headline_frames/O/ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/all_headline_frames/O/ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/all_headline_frames/O/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/all_headline_frames/O/adjusted_ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/all_headline_frames/O/adjusted_ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/all_headline_frames/O/adjusted_ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/all_headline_frames/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ps_v1/n_evaluations"
         }
@@ -4014,30 +4014,30 @@
     },
     "psv1|heocr|angle": {
       "value": 6.9905709357048345,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         3.3561389037152054,
         12.694354487434426
       ],
       "adjusted_interval": [
-        2.5099273244923954,
-        16.138100328621768
+        2.4982616469653323,
+        16.284862591367553
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_angle/P/ratio",
+          "value": "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_angle/P/ratio",
           "scale": 100,
           "evaluations": "/captures/ps_v1/n_evaluations",
           "interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_angle/P/ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_angle/P/ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_angle/P/ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_angle/P/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_angle/P/adjusted_ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_angle/P/adjusted_ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_angle/P/adjusted_ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_angle/P/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ps_v1/n_evaluations"
         }
@@ -4045,30 +4045,30 @@
     },
     "psv1|heocr|angle_o": {
       "value": 7.53261440284341,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         3.852822860313497,
         13.321952453211939
       ],
       "adjusted_interval": [
-        2.8393885789449813,
-        16.797732908253632
+        2.825073316876596,
+        17.039891425524694
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_angle/O/ratio",
+          "value": "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_angle/O/ratio",
           "scale": 100,
           "evaluations": "/captures/ps_v1/n_evaluations",
           "interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_angle/O/ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_angle/O/ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_angle/O/ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_angle/O/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_angle/O/adjusted_ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_angle/O/adjusted_ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_angle/O/adjusted_ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_angle/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ps_v1/n_evaluations"
         }
@@ -4076,30 +4076,30 @@
     },
     "psv1|heocr|crumpled": {
       "value": 2.9091091795206756,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         2.2447924484248096,
         3.8218975771364705
       ],
       "adjusted_interval": [
-        2.024041585445094,
-        4.261536126290225
+        2.020876030694438,
+        4.29147054628441
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_crumpled/P/ratio",
+          "value": "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_crumpled/P/ratio",
           "scale": 100,
           "evaluations": "/captures/ps_v1/n_evaluations",
           "interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_crumpled/P/ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_crumpled/P/ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_crumpled/P/ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_crumpled/P/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_crumpled/P/adjusted_ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_crumpled/P/adjusted_ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_crumpled/P/adjusted_ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_crumpled/P/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ps_v1/n_evaluations"
         }
@@ -4107,30 +4107,30 @@
     },
     "psv1|heocr|crumpled_o": {
       "value": 3.0090068258007188,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         2.315612201936694,
         3.985929474729164
       ],
       "adjusted_interval": [
-        2.08183908045977,
-        4.5085051934367
+        2.066551305766056,
+        4.529625646540687
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_crumpled/O/ratio",
+          "value": "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_crumpled/O/ratio",
           "scale": 100,
           "evaluations": "/captures/ps_v1/n_evaluations",
           "interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_crumpled/O/ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_crumpled/O/ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_crumpled/O/ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_crumpled/O/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_crumpled/O/adjusted_ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_crumpled/O/adjusted_ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_crumpled/O/adjusted_ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_crumpled/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ps_v1/n_evaluations"
         }
@@ -4138,30 +4138,30 @@
     },
     "psv1|heocr|flat": {
       "value": 3.3026846874005598,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         0.5540631296171927,
         8.867822318526544
       ],
       "adjusted_interval": [
-        0.40255535136081205,
-        11.72044194839041
+        0.3970080552359033,
+        11.787674313990104
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_flat/P/ratio",
+          "value": "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_flat/P/ratio",
           "scale": 100,
           "evaluations": "/captures/ps_v1/n_evaluations",
           "interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_flat/P/ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_flat/P/ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_flat/P/ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_flat/P/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_flat/P/adjusted_ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_flat/P/adjusted_ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_flat/P/adjusted_ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_flat/P/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ps_v1/n_evaluations"
         }
@@ -4169,30 +4169,30 @@
     },
     "psv1|heocr|flat_o": {
       "value": 3.4876206631931828,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         0.6365113759479957,
         9.173733420308764
       ],
       "adjusted_interval": [
-        0.46293219926019447,
-        11.949768093112803
+        0.4593541202672606,
+        12.103417865823493
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_flat/O/ratio",
+          "value": "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_flat/O/ratio",
           "scale": 100,
           "evaluations": "/captures/ps_v1/n_evaluations",
           "interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_flat/O/ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_flat/O/ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_flat/O/ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_flat/O/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_flat/O/adjusted_ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_flat/O/adjusted_ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_flat/O/adjusted_ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_flat/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ps_v1/n_evaluations"
         }
@@ -4200,30 +4200,30 @@
     },
     "psv1|heocr|lowlight": {
       "value": 1.4436684586913195,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         0.9378575581940616,
         1.9936356404136835
       ],
       "adjusted_interval": [
-        0.7224064424443392,
-        2.205848278418833
+        0.6632348121156034,
+        2.2327859406511092
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_lowlight/P/ratio",
+          "value": "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_lowlight/P/ratio",
           "scale": 100,
           "evaluations": "/captures/ps_v1/n_evaluations",
           "interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_lowlight/P/ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_lowlight/P/ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_lowlight/P/ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_lowlight/P/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_lowlight/P/adjusted_ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_lowlight/P/adjusted_ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_lowlight/P/adjusted_ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_lowlight/P/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ps_v1/n_evaluations"
         }
@@ -4231,30 +4231,30 @@
     },
     "psv1|heocr|lowlight_o": {
       "value": 1.6680802940344925,
-      "evaluations": 11,
+      "evaluations": 13,
       "interval": [
         1.0623097471578555,
         2.30799840827696
       ],
       "adjusted_interval": [
-        0.8037013188333214,
-        2.5524497291913093
+        0.732369320043053,
+        2.5793320381163847
       ],
-      "adjusted_of": 11,
+      "adjusted_of": 13,
       "source": {
-        "path": "heldout-046/modern.json",
-        "sha256": "9b74e877dccb2eef27f5a7a25d07771073f07ee0fb6478ccb7ea95a8611db962",
+        "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
+        "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
         "pointers": {
-          "value": "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_lowlight/O/ratio",
+          "value": "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_lowlight/O/ratio",
           "scale": 100,
           "evaluations": "/captures/ps_v1/n_evaluations",
           "interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_lowlight/O/ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_lowlight/O/ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_lowlight/O/ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_lowlight/O/ci95/1"
           ],
           "adjusted_interval": [
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_lowlight/O/adjusted_ci95/0",
-            "/captures/ps_v1/lanes/heocr-0.4.6-candidate/condition_lowlight/O/adjusted_ci95/1"
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_lowlight/O/adjusted_ci95/0",
+            "/captures/ps_v1/lanes/heocr-0.4.8-candidate/condition_lowlight/O/adjusted_ci95/1"
           ],
           "adjusted_of": "/captures/ps_v1/n_evaluations"
         }
