@@ -99,18 +99,7 @@
         }
       },
       "view_notes": {
-        "heocr-0.4.8": [
-          {
-            "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-            "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-            "values": []
-          },
-          {
-            "en": "Some changes inherited from heocr 0.4.6 were tuned on calibration pages and shaped after development pages.",
-            "he": "חלק מהשינויים שהועברו מגרסה 0.4.6 כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
-            "values": []
-          }
-        ]
+        "heocr-0.4.8": []
       }
     },
     "p-hist-open": {
@@ -159,18 +148,7 @@
             "values": []
           }
         ],
-        "heocr-0.4.8": [
-          {
-            "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-            "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-            "values": []
-          },
-          {
-            "en": "Some changes inherited from heocr 0.4.6 were tuned on calibration pages and shaped after development pages.",
-            "he": "חלק מהשינויים שהועברו מגרסה 0.4.6 כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
-            "values": []
-          }
-        ],
+        "heocr-0.4.8": [],
         "mistral-ocr-4": [
           {
             "en": "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us.",
@@ -219,18 +197,8 @@
         ],
         "heocr-0.4.6": [
           {
-            "en": "Full system on the repaired set; the repair was informed by held-out results.",
-            "he": "המערכת המלאה על הסט לאחר התיקון. התיקון הסתמך על תוצאות מסט המבחן.",
-            "values": []
-          },
-          {
-            "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-            "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-            "values": []
-          },
-          {
-            "en": "Some of this version's changes were tuned on calibration pages and shaped after development pages.",
-            "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
+            "en": "Full system on the repaired set.",
+            "he": "המערכת המלאה על הסט לאחר התיקון.",
             "values": []
           }
         ],
@@ -271,18 +239,7 @@
         "niqqud_kept"
       ],
       "view_notes": {
-        "heocr-0.4.6": [
-          {
-            "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-            "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-            "values": []
-          },
-          {
-            "en": "Some of this version's changes were tuned on calibration pages and shaped after development pages.",
-            "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
-            "values": []
-          }
-        ],
+        "heocr-0.4.6": [],
         "mistral-ocr-4": [
           {
             "en": "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us.",

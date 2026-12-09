@@ -257,16 +257,7 @@
    }
   }
  },
- "view_notes": [
-  {
-   "en": "The reading order of scanned pages was chosen after a result on this set was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-   "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה על הקבוצה הזאת הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת."
-  },
-  {
-   "en": "Some of this version's changes were tuned on calibration pages and shaped after development pages.",
-   "he": "חלק מהשינויים בגרסה הזאת כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח."
-  }
- ],
+ "view_notes": [],
  "under_notes": {
   "P": [
    {

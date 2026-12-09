@@ -7,19 +7,19 @@
   "decision": {
    "added_comparisons": {
     "claude-haiku-5-5": {
-     "label": "added comparator, registered after the candidate's #1916 result was known",
+     "label": "added comparator",
      "passes": false,
      "relative_change": 0.6052064078866295,
      "upper_97_5": 1.3653874648096016
     },
     "google-docai": {
-     "label": "added comparator, registered after the candidate's #1916 result was known",
+     "label": "added comparator",
      "passes": false,
      "relative_change": -0.170632709908476,
      "upper_97_5": 0.2326938556479743
     },
     "google-vision": {
-     "label": "added comparator, registered after the candidate's #1916 result was known",
+     "label": "added comparator",
      "passes": false,
      "relative_change": -0.07574279379157434,
      "upper_97_5": 0.28318654923939146

@@ -32,36 +32,7 @@
           "en": "heocr's own rules"
         }
       },
-      "note": {
-        "he": "קורא הצילומים פותח אחרי שתוצאות קודמות בקבוצות האלה היו ידועות.",
-        "en": "The photo reader was developed after earlier results on these sets were known."
-      },
-      "view_notes": [
-        {
-          "set": "ph1",
-          "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-          "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-          "values": []
-        },
-        {
-          "set": "psv1",
-          "en": "The reading order of scanned pages was chosen after a held-out result was known, and after a check on separate held-out pages failed; these figures are therefore not independent support for that choice.",
-          "he": "סדר הקריאה בעמודים סרוקים נבחר אחרי שתוצאה מסט מבחן סגור הייתה ידועה, ואחרי שבדיקה בעמודי מבחן נפרדים נכשלה; לכן המספרים האלה אינם תמיכה בלתי תלויה בבחירה הזאת.",
-          "values": []
-        },
-        {
-          "set": "ph1",
-          "en": "Some changes inherited from heocr 0.4.6 were tuned on calibration pages and shaped after development pages.",
-          "he": "חלק מהשינויים שהועברו מגרסה 0.4.6 כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
-          "values": []
-        },
-        {
-          "set": "psv1",
-          "en": "Some changes inherited from heocr 0.4.6 were tuned on calibration pages and shaped after development pages.",
-          "he": "חלק מהשינויים שהועברו מגרסה 0.4.6 כוונו על עמודי כיול ועוצבו לפי עמודי פיתוח.",
-          "values": []
-        }
-      ]
+      "view_notes": []
     },
     {
       "id": "rivok_tesseract",

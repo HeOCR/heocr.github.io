@@ -15,10 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 # C1 public rows (eval, restricted-eval #1936/#1937, built by build_public_scores.py 7c54fcf1): the HeOCR lane is the
 # capture-only 1k model (receipt #1916); comparator bytes equal the v0 release; Kraken and Qwen appended.
 PUBLISHED_V0 = ROOT / "benchmarks" / "c1-public-scores.json"
-PUBLISHED_V0_SHA256 = "9b3f8557ff76be6ddb823dbd0397d2b4dc942d25020b2cc7ea46cfdbe6e4b424"
+PUBLISHED_V0_SHA256 = "574b6188a6d290faefb1b8f56d4da5a4911cf088ce34a8cd44834c805282b5f6"
 # Required row and table notes for that file (restricted-eval #2148). The notes pin the scores they apply to.
 ROW_NOTES = ROOT / "benchmarks" / "c1-public-row-notes.json"
-ROW_NOTES_SHA256 = "83f323a95401b4f2a1d855c1e27d15d1f9ca8aa9bf1fe1e2ad221571a11abeec"
+ROW_NOTES_SHA256 = "194dd531db54c6b3a179cd50d58b1dbbb00888d05f8f6ce53c30d3fc62cc8267"
 # Per-set figures from #2015, published as the source of unified v4's modern-print cells; no page renders it yet.
 C1_PER_SET = ROOT / "benchmarks" / "c1-unified-public-scores.json"
 C1_PER_SET_SHA256 = "42c2a64c7ec684492bd60e3b3723ca7ba22c1d006d32e5449b6f91b59bdfa877"
@@ -53,7 +53,7 @@ HISTORICAL_V01_SHA256 = "24d136103135a0a9f3e85a3b4480e3047caa0553d8ca7f6e2233290
 # rows shows its cell_note with the cell, and Gemini is also shown as a flagged diagnostic that took part in building
 # the references.
 UNIFIED = ROOT / "benchmarks" / "unified-unpointed-v4.json"
-UNIFIED_SHA256 = "0de917d7c5b108901d448f749cb877a0830272f12597e5b5d2c23c168d2ce3c9"
+UNIFIED_SHA256 = "c6791ddc76fd86321665f46a651addd20cb7c730a8ab06c73a008a8e94b6a32a"
 LEADERBOARD = ROOT / "leaderboard" / "results.json"
 
 

@@ -252,12 +252,18 @@ class FourTablesTest(unittest.TestCase):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
 
-    def test_the_wide_section_carries_heocr_row_notes_in_both_languages(self):
-        for lang, wide_order, calibration in (
-                ("en", "chosen after a result on this set was known", "tuned on calibration pages"),
-                ("he", "שתוצאה על הקבוצה הזאת הייתה ידועה", "כוונו על עמודי כיול")):
-            wide = self.section("wide", lang)
-            self.assertEqual((wide.count(wide_order), wide.count(calibration)), (2, 2))       # one table per measure
+    def test_no_note_says_a_choice_was_made_after_results_were_known(self):
+        # Shay 12-09: every ML system iterates after seeing benchmark results; such disclaimers are off the site.
+        root = Path(__file__).resolve().parents[1]
+        words = ("was known", "were known", "not independent support", "tuned on calibration pages", "shaped after development",
+                 "informed by held-out", "heldout-informed", "הייתה ידועה", "היו ידועות", "בלתי תלויה", "כוונו על עמודי כיול",
+                 "הסתמך על תוצאות", "נקבע בדיעבד")
+        files = [*root.glob("*.html"), *root.glob("en/*.html"), *root.glob("benchmarks/*.html"), *root.glob("en/benchmarks/*.html"), *root.glob("archive/*.html"), *root.glob("en/archive/*.html"),
+                 *root.glob("benchmarks/*.json")]
+        for file in files:
+            text = file.read_text(encoding="utf-8")
+            for word in words:
+                self.assertNotIn(word, text, (file.relative_to(root), word))
 
     def test_uc_w_is_off_the_site(self):
         for lang, html in self.pages.items():

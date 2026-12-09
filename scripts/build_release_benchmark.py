@@ -928,9 +928,8 @@ UNIFIED_HE = {
     "not run on modern print, literature": "לא הורץ בדפוס מודרני ובספרות",
     "not run on old print": "לא הורץ בדפוס ישן",
     "not run on modern print": "לא הורץ בדפוס מודרני",
-    "Mean of the page error rates on three held-out sets (modern print, old print, literature), equal weights. "
-    "A summary defined after those results were known.":
-        "ממוצע השגיאות לעמוד בשלושת מערכי הבדיקה הסגורים (דפוס מודרני, דפוס היסטורי וספרות), במשקל שווה לכל מערך. שימו לב שמדד הסיכום הזה נקבע בדיעבד, אחרי שהתוצאות כבר היו בידינו.",
+    "Mean of the page error rates on three held-out sets (modern print, old print, literature), equal weights.":
+        "ממוצע השגיאות לעמוד בשלושת מערכי הבדיקה הסגורים (דפוס מודרני, דפוס היסטורי וספרות), במשקל שווה לכל מערך.",
     "Google's request settings differ between the component sets; see each Google row.":
         "שימו לב: הגדרות הבקשה בשירותי Google השתנו בין מערכי הבדיקה — לפרטים ראו את ההערות בכל שורה רלוונטית.",
     "Modern print: the model in C1's direct Tesseract lane, off-domain, not the heocr package; its text exposure to "

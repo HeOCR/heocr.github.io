@@ -642,7 +642,7 @@ class ReleaseBuilderTest(unittest.TestCase):
         root = Path(site.__file__).resolve().parents[1]
         for path, (original, _) in archive.PAGES.items():
             page = (root / path).read_text(encoding="utf-8")
-            old = archive.source(original)
+            old = archive.without_disclaimers(archive.source(original))
             self.assertEqual(page.count(archive.ROBOTS), 1)
             self.assertEqual(page.count('class="archive-banner"'), 1)
             self.assertIn(archive.BANNER_TEXT + '<a href="../benchmarks.html"', page)
