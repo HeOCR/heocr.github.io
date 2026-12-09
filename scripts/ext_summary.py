@@ -90,7 +90,7 @@ def strip(row, t, other_label):
     metric = row["metric"]
     if row["status"] == "none":
         return f'<span class="xs-strip none" aria-hidden="true"><span class="soon">{t["soon"]}</span><span class="track"></span></span>'
-    if not metric["other"]:
+    if not metric or not metric["other"]:
         return ""
     ours, other = metric["ours"], metric["other"]
     best, worst = (Decimal(str(metric["systems"][i]["figure"]["value"])) for i in (0, -1))
@@ -176,7 +176,7 @@ def detail(row, t, lang):
 
 def row_html(row, t, lang):
     status, metric = row["status"], row["metric"]
-    state_label = t[status]
+    state_label = escape(localized(row["status_label"], lang)) if row["status_label"] else t[status]
     other_label = t["comparison_system"] if row["neutral_comparison"] else t["best_other"]
     if status == "measured" and row["neutral_comparison"] and metric["other"]:
         state_label = t["measured_result"]
@@ -198,7 +198,7 @@ def row_html(row, t, lang):
     ours = f'<span class="xs-ours"><span class="xs-figure">{DASH}</span></span>'
     place = f'<span class="xs-place">{DASH}</span>'
     other = ""
-    if status != "none":
+    if status not in ("none", "excluded"):
         disclosure = overlap_text(metric["ours"], lang)
         version = ltr(row["ours"]["version"])
         version_html = (f'<span class="xs-tag older">{t["older"].format(v=version)}</span>'

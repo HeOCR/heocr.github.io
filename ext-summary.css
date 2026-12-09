@@ -83,7 +83,8 @@
 [dir="rtl"] .xs-status.close i { background: linear-gradient(to left, currentColor 50%, transparent 50%); }
 .xs-status.behind { background: var(--xs-behind-bg); color: var(--xs-behind-ink); border-color: var(--xs-behind-line); }
 .xs-status.behind i { background: transparent; }                                 /* □ empty box */
-.xs-status:is(.none, .measured) { background: var(--xs-none-bg); color: var(--xs-none-ink); border-style: dashed; border-color: var(--xs-none-line); }
+.xs-status:is(.none, .measured, .excluded) { background: var(--xs-none-bg); color: var(--xs-none-ink); border-style: dashed; border-color: var(--xs-none-line); }
+.xs-status.excluded { white-space: normal; }
 .xs-status.none i { border-style: dashed; }
 
 /* benchmark name and what is in it */
