@@ -53,7 +53,8 @@ class OpenLeaderboardTests(unittest.TestCase):
         html = board.table('en')
         self.assertIn('data-v="0" data-trained="yes" data-eligible="false"', html)
         self.assertIn('>trained</span>', html)
-        self.assertIn('>training unknown</span>', html)
+        self.assertNotIn('training unknown', html)                       # not shown (Shay, 2026-12-09)
+        self.assertNotIn('Not known', html)
 
     def test_requires_training_declaration(self):
         for declaration in ('maybe', None):

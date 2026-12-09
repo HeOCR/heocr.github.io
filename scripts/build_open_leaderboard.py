@@ -150,17 +150,17 @@ def table(l):
                 best = v == BEST[s["k"]] and not flagged and not x.get("ours")
                 cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="{v}" data-trained="{declaration}" data-eligible="{str(not flagged and not x.get("ours")).lower()}" data-label="{esc(lab)}"><span class="lb-v{" benchmark-best" if best else ""}"><bdi dir="ltr">{pct(v)}</bdi>'
                              + (f'<span class="benchmark-sr-only"> ({t["best"]})</span>' if best else "")
-                             + (f'<span class="lb-flag" title="{t["trained_flag_title"]}">{t["trained_flag"]}</span>' if flagged else "")
-                             + (f'<span class="lb-flag">{t["training_unknown"]}</span>' if declaration == "unknown" else "") + '</span></td>')
+                             + (f'<span class="lb-flag" title="{t["trained_flag_title"]}">{t["trained_flag"]}</span>' if flagged else "") + '</span></td>')   # "training unknown" is not shown (Shay, 2026-12-09)
         sz = fsize(x["params"])
         cells.append(f'<td class="num lb-meta" role="cell" data-k="size" data-v="{x["params"] or ""}" data-label="{t["size"]}">' + (f'<bdi dir="ltr">{sz}</bdi>' if sz else f'<span title="{t["nosize"]}">—</span>') + '</td>')
         cells.append(f'<td class="num lb-meta" role="cell" data-k="date" data-v="{x["date"].replace("-", "")}" data-label="{t["date"]}"><bdi dir="ltr">{fdate(x["date"])}</bdi></td>')
-        trained = "<br>".join(f'{esc(s[l])}: {t["trained"][(x.get("trained") or {}).get(s["k"], "unknown")]}' for s in RANKED if x["scores"].get(s["k"]) is not None)
+        trained = "<br>".join(f'{esc(s[l])}: {t["trained"][d]}' for s in RANKED if x["scores"].get(s["k"]) is not None
+                              and (d := (x.get("trained") or {}).get(s["k"], "unknown")) != "unknown")      # only a declared yes or no is shown
         files_url = x.get("files_url")
         files = f'<dt>{t["n_files"]}</dt><dd><a href="{esc(files_url)}" dir="ltr">{t["files"]}</a></dd>' if files_url else ""       # each row's outputs are linked only when the row has a URL
         note = (f'<dl class="lb-note"><dt>{t["n_settings"]}</dt><dd dir="auto">{esc(x["settings"])}</dd><dt>{t["n_by"]}</dt><dd dir="auto">{esc(x["by"])}</dd>'
                 f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{t["n_verified_yes"].format(d=fdate(x["verified"])) if x["verified"] else t["run_by_us_long"] if x.get("run_by") == "heocr" else t["self_reported_long"]}</dd>'
-                f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd>{files}</dl>')
+                + (f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd>' if trained else "") + f'{files}</dl>')
         ncols = 2 + int(multi) + len(SETS) + 2
         rows.append(f'<tbody class="lb-entry" role="rowgroup" data-type="{x["type"]}" data-run="{x["run"]}"><tr class="lb-row" role="row">{"".join(cells)}</tr>'
                     f'<tr class="lb-note-row" role="row" id="{nid}"><td colspan="{ncols}" role="cell">{note}</td></tr></tbody>')
