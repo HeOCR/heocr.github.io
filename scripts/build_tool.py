@@ -1,4 +1,4 @@
-"""Build the tool chooser page: which-tool.html and en/which-tool.html, from benchmarks/chooser.json.
+"""Build the tool chooser pages from the signed chooser and external benchmark data.
 
 Every table is written into the page; the script shows the one for the chosen case. Rows run from best to worst by the table's
 main measure, the best figure of each column is marked, and the heocr row is emphasised.
@@ -23,6 +23,7 @@ import shell  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "benchmarks" / "chooser.json"
+EXTERNAL_DATA = ROOT / "benchmarks" / "external-benchmarks.json"
 IVRIT_HANDWRITING_URL = "https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark"
 AXES = (("doc", ("forms", "office", "literature", "pointed")), ("script", ("print", "handwriting")),
         ("age", ("new", "old")), ("capture", ("scanner", "phone", "pdf")))
@@ -42,6 +43,9 @@ STR = {
         "all": "לכל מדדי הביצועים", "footer": "HeOCR: קוד, מודלים ונתונים פתוחים לקריאת עברית.",
         "noscript": "העמוד מציג את הטבלה המתאימה בעזרת JavaScript. כל המדידות נמצאות גם בעמוד מדדי הביצועים.",
         "ivrit_licence": "מבוסס על CC BY 4.0, עם תנאים נוספים",
+        "digital": "קובץ דיגיטלי", "pending_read": "עוד לא נמדד",
+        "formats": {"DOCX": "מסמך Word", "PPTX": "מצגת PowerPoint", "XLSX": "גיליון Excel", "PDF": "עם שכבת טקסט"},
+        "pdf_scope": "החלק בכתב עברי, כולל יידיש. ההשוואה למערכות אחרות היא בבדיקות התמונה בלבד.",
     },
     "en": {
         "title": "Which text extraction tool should I use?",
@@ -57,6 +61,9 @@ STR = {
         "all": "All benchmarks", "footer": "HeOCR: open code, models and data for reading Hebrew.",
         "noscript": "This page shows the matching table with JavaScript. Every measurement is also on the benchmarks page.",
         "ivrit_licence": "CC BY 4.0-based, with additional conditions",
+        "digital": "Digital file", "pending_read": "not measured yet",
+        "formats": {"DOCX": "Word document", "PPTX": "PowerPoint presentation", "XLSX": "Excel workbook", "PDF": "with a text layer"},
+        "pdf_scope": "Hebrew-script subset, including Yiddish. The benchmark card compares systems on image tests only.",
     },
 }
 # Which words can stand together. The kind of writing decides the others: the only handwriting set is single lines of recent
@@ -167,6 +174,38 @@ def render_table(lang: str, ident: str, table: dict) -> str:
             f'<p class="note">* {e(t["main"])}</p>\n{notes}</section>\n')
 
 
+def render_pdf_result(lang: str) -> str:
+    cards = json.loads(EXTERNAL_DATA.read_text(encoding="utf-8"))
+    card = next(card for card in cards if card["id"] == "omniparsebench")
+    results = card["results"]
+    column, metric = next(
+        (index, metric) for index, metric in enumerate(results["columns"])
+        if metric["label"]["en"] == "PDF tests passed (text layer, not OCR)"
+    )
+    row = next(row for row in results["rows"]
+               if row.get("ours") and row["name"]["en"] == "heocr 0.4.6, defaults")
+    passed, total = row["cells"][column]["count"]
+    return (
+        f'<p><bdi dir="ltr">{e(row["name"][lang])}</bdi> · '
+        f'<strong><bdi dir="ltr">{passed} / {total}</bdi></strong> · {e(metric["label"][lang])}</p>'
+        f'<p class="note">{e(STR[lang]["pdf_scope"])} '
+        f'<a href="benchmarks.html#external-{e(card["id"])}"><bdi dir="ltr">{e(card["name"])}</bdi></a></p>'
+    )
+
+
+def render_digital_files(lang: str) -> str:
+    t = STR[lang]
+    measured = {"PDF": render_pdf_result(lang)}
+    unmeasured = f'<p>{e(t["pending_read"])}</p>'
+    choices = "".join(
+        f'<details class="method" name="digital-format"><summary><bdi>{e(fmt)}</bdi> · {e(label)}</summary>'
+        f'<div class="benchmark-details-body">{measured.get(fmt, unmeasured)}</div></details>\n'
+        for fmt, label in t["formats"].items()
+    )
+    return (f'<section class="tool-result" aria-labelledby="digital-file">\n'
+            f'<h2 id="digital-file">{e(t["digital"])}</h2>\n{choices}</section>\n')
+
+
 def build(lang: str, data: dict) -> str:
     t = STR[lang]
     picks = [sentence.pick(name, t["labels"][name], [(v, t[name][v]) for v in (*values, *(("hand",) if name == "doc" else ()))], DEFAULT[name])
@@ -179,11 +218,13 @@ def build(lang: str, data: dict) -> str:
                  "preset": c.get("preset_" + lang)} for k, c in data["cases"].items()}
     cases["hand|handwriting|new|phone"] = cases[HAND_CASE]
     main = (
-        f'<div class="stage">\n<h1 class="sentence">{words}</h1>\n</div>\n<div class="tool-result">\n'
+        f'<div class="stage">\n<h1 class="sentence">{words}</h1>\n'
+        f'<p><a href="#digital-file">{e(t["digital"])}</a></p>\n</div>\n<div class="tool-result">\n'
         f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<p class="note" id="why" hidden></p>\n<p id="preset" hidden><strong>{e(t["preset"])}</strong> <span></span></p>\n'
         f'<p class="note" id="near" hidden><strong>{e(t["near"])}</strong></p>\n<div id="tables">\n'
         + "".join(render_table(lang, i, table) for i, table in data["tables"].items())
         + f'</div>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n<p><a href="benchmarks.html">{e(t["all"])}</a></p>\n</div>\n'
+        + render_digital_files(lang)
         + cta.next_help(lang, "tool_next")
         + sentence.data_block("tool-data", cases)
         + sentence.data_block("sentence-rules", rules(lang))
