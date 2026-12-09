@@ -57,19 +57,19 @@ PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.5"
+DESKTOP_VERSION = "0.4.6"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "6a21db7a203b706dac07e10dae5b14ace89e83322274a702d84e595c187d8b32"),
+     "6c3e185c06b88a11a99481023c9a94f6d3ea27a35a85ef789516aec405a1f17c"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "278a6f68e63a502c20801b751b08a6d5b7b5d143cf75b2d7c856a4bd2b49db05"),
+     "f34a9cb94760c0e0d8ed0a2760fcd38c5213fe63a64284cb3b30bd78856096fe"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
-ANDROID_VERSION = "0.4.6"
+ANDROID_VERSION = "0.4.7"
 ANDROID_TAG = f"android-v{ANDROID_VERSION}"
 ANDROID_APK = f"HeOCR-android-{ANDROID_VERSION}-arm64.apk"
-ANDROID_SHA256 = "58a50510c8010c10b268004cd01837ff3d06d1336b300c8c1547a44526563605"
+ANDROID_SHA256 = "4f4f84b7f44f905e2461d2e06cb7b10861862b9902f650f22692d8457e901f6f"
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
 # The Proofreader's published installers, as on its own page (scripts/build_proofreader.py --sync-release keeps this file).
 PROOFREADER = json.loads((ROOT / "assets" / "proofreader" / "releases.json").read_text(encoding="utf-8"))
@@ -121,8 +121,8 @@ T = {
         "proof_title": "HeOCR Proofreader (trial version)",
         "proof_what": "For proofreading a scanned Hebrew book: a draft of each page, the places worth checking marked, and a Word file at the end. For Windows and Mac.",
         "proof_go": "Download, instructions and files to try",
-        "desktop_about": "Version 0.4.5 puts the lines of scanned pages in order with a small network, and reads forms with fields side by side one field per line. In a ruled table, only cells whose reading is unsure are shaded. A misread figure is shaded, not corrected, so check signed figures against the original. The app includes line readers for old, literary and pointed print and reads offline.",
-        "desktop_staging": "Desktop 0.4.5 installers are being prepared. Previous installers are on GitHub.",
+        "desktop_about": "Version 0.4.6 uses the selected model’s line reader on suitable pages and records which model it used. Plus and minus signs stay before their numbers. Searchable PDFs can include text read from embedded images, and the app recovers tables with faint rulings. A shaded table cell marks an uncertain reading, so check that figure against the original. The app includes line readers for old, literary and pointed print and reads offline.",
+        "desktop_staging": "Desktop 0.4.6 installers are being prepared. Previous installers are on GitHub.",
         "package_notes": f"What’s new in {PACKAGE_VERSION}",
         "notes": "Release notes",
         "releases": "Releases on GitHub",
@@ -175,8 +175,8 @@ T = {
         "proof_title": "HeOCR Proofreader (גרסת ניסיון)",
         "proof_what": "להגהת ספר עברי סרוק: טיוטה של כל עמוד, סימון המקומות שכדאי לבדוק, ובסוף קובץ Word. ל־Windows ול־Mac.",
         "proof_go": "הורדה, הוראות וקבצים לניסיון",
-        "desktop_about": "גרסה 0.4.5 קובעת את סדר השורות בעמודים סרוקים בעזרת רשת קטנה, ובטפסים עם שדות זה לצד זה קוראת כל שדה בשורה משלו. בטבלה עם קווים מוצללים רק תאים שהקריאה שלהם לא בטוחה. מספר שנקרא לא נכון מוצלל אבל לא מתוקן, ולכן בדקו מספרים עם סימן מול המקור. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
-        "desktop_staging": "המתקינים של גרסת 0.4.5 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
+        "desktop_about": "גרסה 0.4.6 משתמשת בקורא השורות של המודל שנבחר בדפים שמתאימים לכך, ומתעדת באיזה מודל השתמשה. סימני פלוס ומינוס נשארים לפני המספר. בקובצי PDF עם טקסט שניתן לחפש בו אפשר לקרוא גם טקסט מתוך תמונות משובצות, והאפליקציה משחזרת טבלאות עם קווים חלשים. תא מוצלל בטבלה מסמן קריאה לא ודאית, ולכן בדקו את המספר מול המקור. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
+        "desktop_staging": "המתקינים של גרסת 0.4.6 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
         "package_notes": f"מה חדש בגרסה {PACKAGE_VERSION}",
         "notes": "הערות הגרסה",
         "releases": "גרסאות ב־GitHub",
@@ -194,7 +194,7 @@ T["en"].update({
     "desktop_win": "For 64-bit Windows.",
     "win_warn_title": "Windows will show a warning: how to continue?",
     "win_warn": "This installer is not yet code-signed. When SmartScreen warns you, check the file against the SHA-256 above, then click More info and Run anyway.",
-    "desktop_new": "What’s new in 0.4.5",
+    "desktop_new": "What’s new in 0.4.6",
     "android_title": "Android (beta)",
     "android_get": "Download APK",
     "android_checksum": "SHA-256 file",
@@ -219,7 +219,7 @@ T["he"].update({
     "desktop_win": "ל־Windows ‏64 ביט.",
     "win_warn_title": "Windows יציג אזהרה — איך ממשיכים?",
     "win_warn": "המתקין עוד לא חתום בחתימת קוד. כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמעלה, ואז לחצו על More info ועל Run anyway.",
-    "desktop_new": "מה חדש ב־0.4.5",
+    "desktop_new": "מה חדש ב־0.4.6",
     "android_title": "אנדרואיד (גרסת בטא)",
     "android_get": "הורדת APK",
     "android_checksum": "קובץ SHA-256",

@@ -46,5 +46,19 @@ class ReleasePinsTests(unittest.TestCase):
                 builder.release_pins(self.tag)
 
 
+class EngineTaggedReleaseTests(ReleasePinsTests):
+    tag = '0.1.0-beta.4+heocr.0.4.7'
+    windows = 'HeOCR-Proofreader-0.1.0-beta.4-windows-x64.msi'
+    macos = 'HeOCR-Proofreader-0.1.0-beta.4-macos.dmg'
+
+    def test_pin_public_installers_from_both_sources(self):
+        release, manifest = self.release()
+        with patch.object(builder, 'fetch_release_file', side_effect=[json.dumps(release).encode(), manifest]) as fetch:
+            pins = builder.release_pins(self.tag)
+        self.assertIn('/tags/0.1.0-beta.4%2Bheocr.0.4.7', fetch.call_args_list[0].args[0])
+        self.assertEqual(pins['macos'], dict(name=self.macos, size=172000456, sha256='2' * 64))
+        self.assertIn(f'/download/0.1.0-beta.4%2Bheocr.0.4.7/{self.macos}', builder.downloads('he', pins))
+
+
 if __name__ == '__main__':
     unittest.main()
