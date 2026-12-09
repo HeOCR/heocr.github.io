@@ -78,10 +78,32 @@ class OpenLeaderboardTests(unittest.TestCase):
             args += ['--sha256', hashlib.sha256(source.read_bytes()).hexdigest()]
             with patch.object(sys, 'argv', args):
                 board.main()
-            with patch.object(sys, 'argv', args + ['--check']), patch.object(board.shell, 'OPEN_LB_LIVE', True):
+            with patch.object(sys, 'argv', args + ['--check']):
                 board.main()
             for lang in ('he', 'en'):
                 with self.subTest(lang=lang):
                     guide = (preview / board.OUTPUT_SUBMIT[lang]).read_text(encoding='utf-8')
-                    self.assertIn(f'{board.shell.prefix(lang)}{board.EXAMPLE}heocr-0.4.6-example.zip', guide)
-                    self.assertIn(f'{board.shell.prefix(lang)}{board.EXAMPLE}manifest.json', guide)
+                    self.assertIn(f'{board.SUBMISSIONS}SUBMITTING.md', guide)
+                    self.assertNotIn('heocr-0.4.6-example.zip', guide)
+
+    def test_submit_only_builds_two_guides_without_results_or_a_live_board(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            args = ['builder', '--submit-only', '--data', str(root / 'absent.json')]
+            with patch.object(board, 'ROOT', root), patch.object(board.shell, 'OPEN_LB_LIVE', False):
+                with patch.object(sys, 'argv', args):
+                    board.main()
+                with patch.object(sys, 'argv', [*args, '--check']):
+                    board.main()
+            self.assertEqual({p.relative_to(root).as_posix() for p in root.rglob('*.html')},
+                             set(board.OUTPUT_SUBMIT.values()))
+            for lang, direction in (('he', 'rtl'), ('en', 'ltr')):
+                with self.subTest(lang=lang):
+                    guide = (root / board.OUTPUT_SUBMIT[lang]).read_text(encoding='utf-8')
+                    self.assertIn(f'<html lang="{lang}" dir="{direction}">', guide)
+                    self.assertIn(f'{board.SUBMISSIONS}SUBMITTING.md', guide)
+                    self.assertIn('python -m openlb.public_results score', guide)
+                    self.assertIn('python -m openlb.public_results check', guide)
+                    self.assertIn(board.SUBMIT[lang]['held'], guide)
+                    self.assertNotIn('href="open-leaderboard.html"', guide)
+                    self.assertNotIn('class="lb-table"', guide)

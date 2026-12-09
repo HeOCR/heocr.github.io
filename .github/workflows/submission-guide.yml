@@ -1,0 +1,28 @@
+name: Submission guide
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/submission-guide.yml"
+      - "scripts/build_open_leaderboard.py"
+      - "scripts/openlb.py"
+      - "scripts/shell.py"
+      - "scripts/test_build_open_leaderboard.py"
+      - "open-leaderboard-submit.html"
+      - "en/open-leaderboard-submit.html"
+      - "heocr-leaderboard.css"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0  # The archive test reads a pinned historical commit.
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -B scripts/build_open_leaderboard.py --submit-only --check
+      - run: python -B -m unittest
+        working-directory: scripts
