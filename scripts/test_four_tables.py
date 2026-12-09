@@ -40,7 +40,7 @@ class FourTablesTest(unittest.TestCase):
 
     def rows(self, html):
         return [(set(classes.split()), re.sub(r"<[^>]+>", "", label.split("<details")[0]).replace("*", ""), label, cells)
-                for classes, label, cells in re.findall(r'<tr(?: class="([^"]*)")?(?: data-[a-z]="[^"]*")*><th scope="row">(.*?)</th>(.*?)</tr>', html, re.S)]
+                for classes, label, cells in re.findall(r'<tr(?: class="([^"]*)")?(?: data-[a-z0-9-]+="[^"]*")*><th scope="row">(.*?)</th>(.*?)</tr>', html, re.S)]
 
     def test_four_sections_and_old_links_still_land(self):
         for lang, html in self.pages.items():
@@ -289,6 +289,19 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual(self.values(ours[0][3])[:2], ["61.18%", "106.06%"])
             self.assertIn('href="#handwriting"', html)
 
+    def test_the_office_files_section_shows_0_4_8_4_from_its_scorer_file(self):
+        # Lead 12-09: Office v1 (eval's drawn 17 files) on the site, one heocr row, each format its own column
+        card = json.loads(f.BORN_DIGITAL.read_text(encoding="utf-8"))
+        self.assertEqual(card["results"]["source_sha256"], "b4e3a1f67142131c236ffcf724cd874682b554c3a78d5ad17df8c25f3299306f")
+        for lang, html in self.pages.items():
+            section = html.split('<section id="office-files"', 1)[1].split("</section>", 1)[0]
+            ours = [r for r in self.rows(section) if "ours" in r[0]]
+            self.assertEqual(len(ours), 1)
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.8.4"), ours)
+            self.assertEqual(self.values(ours[0][3]), ["0.48%", "1.71%", "2.72%"])
+            self.assertEqual(len(self.rows(section)), 10)
+            self.assertIn('href="#office-files"', html)
+
     def test_no_note_says_a_choice_was_made_after_results_were_known(self):
         # Shay 12-09: every ML system iterates after seeing benchmark results; such disclaimers are off the site.
         root = Path(__file__).resolve().parents[1]
@@ -331,7 +344,8 @@ class FourTablesTest(unittest.TestCase):
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
         allowed = {self.current_reader, self.previous_reader, "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
-                   "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "Mishkefet v1 (third-party, non-commercial licence)"}
+                   "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "Mishkefet v1 (third-party, non-commercial licence)",
+                   "unstructured", "LibreOffice", "Docling", "MarkItDown", "pandoc", "Azure Read", "Azure Layout"}
         our_tables = self.pages["en"].split('<section id="external-benchmarks"', 1)[0]
         for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
             for _, _, label, _ in self.rows(table):
