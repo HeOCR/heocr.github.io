@@ -302,6 +302,19 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual(len(self.rows(section)), 10)
             self.assertIn('href="#office-files"', html)
 
+    def test_the_pdf_files_section_shows_0_4_8_4_from_its_scorer_file(self):
+        # Lead 12-09: PDF-D T small set (eval's drawn 40 documents) next to the Office files, one heocr row
+        card = json.loads(f.BORN_DIGITAL_PDF.read_text(encoding="utf-8"))
+        self.assertEqual(card["results"]["source_sha256"], "c91359c5b757b9619a9a96926934ff6f6a70cc22938897730de3c71c38b545cc")
+        for lang, html in self.pages.items():
+            section = html.split('<section id="pdf-files"', 1)[1].split("</section>", 1)[0]
+            ours = [r for r in self.rows(section) if "ours" in r[0]]
+            self.assertEqual(len(ours), 1)
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.8.4"), ours)
+            self.assertEqual(self.values(ours[0][3]), ["3.36%", "92.26%", "77.02%", "60.60%"])
+            self.assertEqual(len(self.rows(section)), 10)
+            self.assertIn('href="#pdf-files"', html)
+
     def test_no_note_says_a_choice_was_made_after_results_were_known(self):
         # Shay 12-09: every ML system iterates after seeing benchmark results; such disclaimers are off the site.
         root = Path(__file__).resolve().parents[1]
@@ -345,7 +358,7 @@ class FourTablesTest(unittest.TestCase):
         allowed = {self.current_reader, self.previous_reader, "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "Mishkefet v1 (third-party, non-commercial licence)",
-                   "unstructured", "LibreOffice", "Docling", "MarkItDown", "pandoc", "Azure Read", "Azure Layout"}
+                   "unstructured", "LibreOffice", "Docling", "MarkItDown", "pandoc", "Azure Read", "Azure Layout", "pdftotext", "pymupdf4llm"}
         our_tables = self.pages["en"].split('<section id="external-benchmarks"', 1)[0]
         for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
             for _, _, label, _ in self.rows(table):
