@@ -2,7 +2,7 @@
  "example": false,
  "history": [],
  "links": {
-  "results": "https://huggingface.co/datasets/HeOCR/open-leaderboard-results/tree/a74d7cf8dc0a8365c2b0f484bf64bb37010ae74a",
+  "results": "https://huggingface.co/datasets/HeOCR/open-leaderboard-results/tree/cd60eccc07cdf48dd38fb56de8db23d2f05ecc3f",
   "score": "https://github.com/HeOCR/heocr-bench/tree/830bd1e314f165cf034db15871a39c61db5e52f5#install-and-score",
   "sets": "https://huggingface.co/datasets/HeOCR/p-mod-open-v0/tree/8a333595aa86eada04af089845347b28134fd31b",
   "zenodo": "https://doi.org/10.5281/zenodo.24505278"
@@ -23,8 +23,8 @@
  ],
  "source": {
   "dataset": "HeOCR/open-leaderboard-results",
-  "results_sha256": "444016a12b858627f04ba958508ee331949f0b997b39caab5c5ef3fc39847e80",
-  "revision": "a74d7cf8dc0a8365c2b0f484bf64bb37010ae74a"
+  "results_sha256": "757d105b1f15629c99dfd02d948a9f1d99cd3487f12dd657ae145fe4518a5d36",
+  "revision": "cd60eccc07cdf48dd38fb56de8db23d2f05ecc3f"
  },
  "systems": [
   {
@@ -264,6 +264,210 @@
    "type": "open",
    "verified": null,
    "version": "5.5.3-Rivok_lite-59da073a"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "claude-haiku-5-5-run-2026-12-09-65-carriers-claude-haiku-5-5-2026-12-09",
+   "name": "Claude Haiku 5.5 (run 2026-12-09, 65 carriers)",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 6301,
+     "file_sha256": "1543423508bd1b7b36cc172b40074e866346c17cb4f3287d09ca6ae82c1ddfea",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "33d9097d6771921f1b031aee9b85749174c81a2f020217f2a58174cec13c4c22",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/claude-haiku-5-5-run-2026-12-09-65-carriers-claude-haiku-5-5-2026-12-09.json"
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 8.93
+   },
+   "settings": "claude-haiku-5-5, batch API, max_tokens 16000, effort low. Hosted, run 2026-12-09, one image per request on the 65 published images; not the v0 board's 56-carrier row.",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "paid",
+   "verified": "2026-12-09",
+   "version": "claude-haiku-5-5-2026-12-09"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "gemini-3-8-flash-run-2026-12-09-65-carriers-gemini-3-8-flash-2026-12-09",
+   "name": "Gemini 3.8 Flash (run 2026-12-09, 65 carriers)",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 10294,
+     "file_sha256": "b80e7f79eab1cf82d07ba18a5ad8b32a2abd16b7b2bd66b1e49bf7e948c5c44a",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "636ad6faf4c45c39bc783b47566dbc4e2cbf11f4d56f8325683042c203b2e140",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/gemini-3-8-flash-run-2026-12-09-65-carriers-gemini-3-8-flash-2026-12-09.json"
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 14.59
+   },
+   "settings": "gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW. Hosted, run 2026-12-09, one image per request. Flagged diagnostic with no launch weight: Gemini took part in building the references. Outside the test.",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "paid",
+   "verified": "2026-12-09",
+   "version": "gemini-3.8-flash-2026-12-09"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "google-cloud-vision-run-2026-12-09-65-carriers-builtin-stable-2026-12-09",
+   "name": "Google Cloud Vision (run 2026-12-09, 65 carriers)",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 11275,
+     "file_sha256": "7fec355346682ec401fa66f01a4d87962b4f55adafb31c13703df9d677982551",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "e0444708ecfaefeb1b55c01262e98151ea2c75db8224f8d8490c91f660f9591a",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/google-cloud-vision-run-2026-12-09-65-carriers-builtin-stable-2026-12-09.json"
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 15.98
+   },
+   "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION. Hosted, run 2026-12-09. REST requests with no language hint, each image in its own media type. The response names no model.",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "paid",
+   "verified": "2026-12-09",
+   "version": "builtin-stable-2026-12-09"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "google-document-ai-ocr-run-2026-12-09-65-carriers-pretrained-ocr-v2-1-2024-08-07",
+   "name": "Google Document AI OCR (run 2026-12-09, 65 carriers)",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 12659,
+     "file_sha256": "14642113cf1028497ff5770791049ef3f7fddee7e32f7ad411aa77b3ab2464b2",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "e66cf73f30bfc62a37c63f9a47de69ace10842f6fc271e56d1bc41719e4fb156",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/google-document-ai-ocr-run-2026-12-09-65-carriers-pretrained-ocr-v2-1-2024-08-07.json"
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 17.94
+   },
+   "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber. Hosted, run 2026-12-09. REST requests with no language hint, each image in its own media type.",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "paid",
+   "verified": "2026-12-09",
+   "version": "pretrained-ocr-v2.1-2024-08-07"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "gpt-6-1-terra-run-2026-12-09-65-carriers-gpt-6-1-terra-2026-12-09",
+   "name": "GPT-6.1-terra (run 2026-12-09, 65 carriers)",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 2887,
+     "file_sha256": "10e03c70f5e801f8d69c99a35692709eb5e16f7c6c4a3e9a77019ef3ef1a57c5",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "12cb1b8c6701fc61b56760af20a3b60dd8772da36ed0a3fbc3339e2bcbb990f5",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/gpt-6-1-terra-run-2026-12-09-65-carriers-gpt-6-1-terra-2026-12-09.json"
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 4.09
+   },
+   "settings": "gpt-6.1-terra, responses API, max_output_tokens 128000, reasoning low, store false, detail original. Hosted, run 2026-12-09, one image per request.",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "paid",
+   "verified": "2026-12-09",
+   "version": "gpt-6.1-terra-2026-12-09"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "mistral-ocr-4-1-run-2026-12-09-65-carriers-mistral-ocr-4-2026-12-09",
+   "name": "Mistral OCR 4.1 (run 2026-12-09, 65 carriers)",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 11376,
+     "file_sha256": "40f76595e057221fa217f97c3425a0ae149229794b112fa3d98afc5d3bdd82a2",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "1aa8d293a0df431bbd8e8788b2f3810d940de999d4ea6c5338c8c6628625cbd7",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/mistral-ocr-4-1-run-2026-12-09-65-carriers-mistral-ocr-4-2026-12-09.json"
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 16.13
+   },
+   "settings": "mistral-ocr-4 (Mistral OCR 4.1), no other setting. Hosted, run 2026-12-09, one image per request.",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "paid",
+   "verified": "2026-12-09",
+   "version": "mistral-ocr-4-2026-12-09"
   }
  ],
  "updated": "2026-12-09"
