@@ -89,7 +89,7 @@ class FourTablesTest(unittest.TestCase):
             "rows": [{"name": "Reader A", "cells": [{"value": 0}, {"value": 0}]},
                      {"name": "Reader B", "cells": [None, {"value": 0}], "overlap": {"en": "<checked wording>"}}],
         }}
-        table = f.external_table("en", card)
+        table = f.external_table("en", card, "0.4.8")
         self.assertIn('data-higher="2"', table)
         self.assertIn('data-sort-2="0.0"', table)
         self.assertNotIn('class="extra"', table)
@@ -102,7 +102,7 @@ class FourTablesTest(unittest.TestCase):
             card = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
             self.assertIn('<details class="benchmark-notes benchmark-notes-table"><summary>', card.split("</table>", 1)[1])
 
-    def test_rivok_keeps_default_and_direct_line_rows_apart_with_visible_summary_disclosures(self):
+    def test_rivok_shows_only_the_default_row_with_visible_summary_disclosures(self):
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "rivok")
         rows = [row for row in card["results"]["rows"] if row.get("ours")]
         names = [row["name"]["en"] if isinstance(row["name"], dict) else row["name"] for row in rows]
@@ -116,10 +116,10 @@ class FourTablesTest(unittest.TestCase):
         for index, part in enumerate(overview["metrics"]):
             self.assertEqual(part["ours"]["figure"], ours["cells"][index])
         for lang, html in self.pages.items():
-            table = f.external_table(lang, card)
+            table = f.external_table(lang, card, "0.4.8")
             found = re.findall(r'<tr class="ours"[^>]*>(.*?)</tr>', table)
-            self.assertEqual(len(found), 3)
-            for item, stars in ((ours, 6), (direct, 4)):
+            self.assertEqual(len(found), 1)                                   # one heocr row: 0.4.8 defaults (Shay 12-09)
+            for item, stars in ((ours, 6),):
                 row, = (row for row in found if f.e(item["name"][lang]) in row)
                 self.assertIn(m.icon(m.TEXT[lang]["about"], f'<small class="benchmark-fraction">{f.e(item["note"][lang])}</small>'), row)
                 self.assertIn("5c198d71", row)
@@ -235,9 +235,12 @@ class FourTablesTest(unittest.TestCase):
             wide = re.search(r'<section id="wide" .*?</section>', our_tables, re.S).group(0)
             literature = re.search(r'<section id="literature" .*?</section>', our_tables, re.S).group(0)
             reports = re.search(r'<section id="reports" .*?</section>', our_tables, re.S).group(0)
-            for table in re.findall(r"<table>.*?</table>", wide + literature + reports, re.S):   # this release and the two before it, same pages
-                self.assertEqual(sorted(r[1].split(" ")[1] for r in self.rows(table) if "ours" in r[0]), ["0.4.6", "0.4.7", "0.4.8"])
+            for table in re.findall(r"<table>.*?</table>", wide + literature + reports, re.S):   # one heocr row: this release (Shay 12-09)
+                self.assertEqual([r[1].split(" ")[1] for r in self.rows(table) if r[1].startswith("heocr")], [self.release["version"]])
             our_tables = our_tables.replace(wide, "").replace(literature, "").replace(reports, "")
+            external = html.split('<section id="external-benchmarks"', 1)[1]
+            for table in re.findall(r"<table>.*?</table>", external, re.S):
+                self.assertLessEqual(len([r for r in self.rows(table) if "ours" in r[0]]), 1, lang)
             for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
                 rows = self.rows(table)
                 ours = [r for r in rows if "ours" in r[0]]
@@ -265,13 +268,13 @@ class FourTablesTest(unittest.TestCase):
                                      ("en", "was not compared in pairs", "page images were sent to the service")):
             section = self.section("wide", lang)
             self.assertNotIn("historical-benchmark", section)
-            self.assertEqual(section.count({"en": "give identical text on these pages", "he": "מפיקות טקסט זהה"}[lang]), 1)
+            self.assertNotIn({"en": "give identical text on these pages", "he": "מפיקות טקסט זהה"}[lang], section)
             order, letters = section.split('<div class="view" data-measure="O">')
             for part, measure in ((order, "P"), (letters, "O")):
                 found = self.rows(part)
-                self.assertEqual(len(found), len(kept["rows"]))
-                for version in ("0.4.7", "0.4.6"):                           # earlier releases on the same pages
-                    self.assertTrue(any(r[1].startswith(f"heocr {version}") for r in found), version)
+                self.assertEqual(len(found), len([s for s in kept["rows"] if not s.startswith("heocr-")]))
+                for version in ("0.4.7", "0.4.6"):                           # older releases are off every table
+                    self.assertFalse(any(r[1].startswith(f"heocr {version}") for r in found), version)
                 ours = next(r for r in found if r[1].startswith(self.current_reader))
                 self.assertEqual(self.values(ours[3])[0].rstrip("%"), f'{kept["rows"]["heocr"][measure]["value"]:.1f}')
                 self.assertEqual(part.count(unpaired), 0)                    # pair sentences of the earlier pages are gone
@@ -579,7 +582,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertNotIn("ahead of", self.pages["en"])
         self.assertNotIn("beats", self.pages["en"])
 
-    def test_kept_reports_is_one_table_with_three_releases_two_places_and_the_caveats_on_this_one(self):
+    def test_kept_reports_is_one_table_with_this_release_two_places_and_its_caveats(self):
         kept = self.release["kept"]["reports"]
         for lang in self.pages:
             with self.subTest(lang=lang):
@@ -587,13 +590,13 @@ class FourTablesTest(unittest.TestCase):
                 self.assertNotIn("historical-benchmark", html)
                 self.assertEqual(html.count("<table"), 1)
                 self.assertIn(str(kept["earlier_pages"]), html)
-                self.assertEqual(html.count({"en": "give identical text on these pages", "he": "מפיקות טקסט זהה"}[lang]), 1)
+                self.assertNotIn({"en": "give identical text on these pages", "he": "מפיקות טקסט זהה"}[lang], html)
                 ours = {r[1].split(" ")[1]: r for r in self.rows(html) if "ours" in r[0]}
-                self.assertEqual(sorted(ours), ["0.4.6", "0.4.7", "0.4.8"])
+                self.assertEqual(sorted(ours), ["0.4.8"])
                 for version, row in ours.items():
                     self.assertEqual(self.values(row[3])[:1], [f'{kept["ours"][version]["value"]:.2f}%'])
                 order = "chosen after a held-out result was known" if lang == "en" else "שתוצאה מסט מבחן סגור הייתה ידועה"
-                self.assertEqual([order in ours[v][2] for v in ("0.4.6", "0.4.7", "0.4.8")], [False, False, True])
+                self.assertIn(order, ours["0.4.8"][2])
                 others = [r for r in self.rows(html) if "ours" not in r[0]]
                 self.assertEqual(len(others), len(kept["rows"]))
                 self.assertFalse(any("djusted" in r[3] or "מותאם" in r[3] for r in others))       # baselines: plain interval only
@@ -616,7 +619,7 @@ class FourTablesTest(unittest.TestCase):
                 self.assertTrue(any(r[1].startswith(f'heocr {self.release["version"]}') for r in table_rows))
                 self.assertIn('id="wide-measure-P" value="P" checked', html)
 
-    def test_kept_literature_is_one_table_with_three_releases_and_the_caveats_on_this_one(self):
+    def test_kept_literature_is_one_table_with_this_release_and_its_caveats(self):
         kept = self.release["kept"]["literature"]
         for lang in ("en", "he"):
             with self.subTest(lang=lang):
@@ -625,11 +628,10 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(html.count("<table"), 1)
                 self.assertIn(str(kept["earlier_pages"]), html)
                 ours = {r[1].split(" ")[1]: r for r in self.rows(html) if "ours" in r[0]}
-                self.assertEqual(sorted(ours), ["0.4.6", "0.4.7", "0.4.8"])
+                self.assertEqual(sorted(ours), ["0.4.8"])
+                self.assertNotIn("identical text" if lang == "en" else "טקסט זהה", html)
                 caveat = self.config["sets"]["pby-h-open"]["view_notes"][f'heocr-{self.release["previous_version"]}'][0][lang]
                 self.assertIn(f.e(caveat), ours["0.4.8"][2])
-                self.assertNotIn(f.e(caveat), ours["0.4.7"][2])
-                self.assertIn("2de990ea1364", ours["0.4.7"][2])
                 for version, row in ours.items():
                     self.assertEqual(self.values(row[3])[:1], [f'{kept["ours"][version]["unpointed"]["value"]:.2f}%'])
 
