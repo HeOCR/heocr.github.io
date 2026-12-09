@@ -53,7 +53,7 @@ def main(argv):
     assert section == "wide", "only wide-modern is wired so far"
     release = json.loads(RELEASE.read_text(encoding="utf-8"))
     release.setdefault("kept", {})[section] = wide_block(json.loads(body), {"path": Path(path).name, "sha256": digest})
-    RELEASE.write_text(json.dumps(release, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    RELEASE.write_text(json.dumps(release, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -271,5 +271,235 @@
         }
       }
     }
+  },
+  "kept": {
+    "wide": {
+      "pages": 150,
+      "documents": 150,
+      "earlier_pages": 474,
+      "evaluations": 8,
+      "rows": {
+        "heocr": {
+          "P": {
+            "value": 8.0078,
+            "interval": [
+              6.3209,
+              9.8962
+            ],
+            "adjusted": [
+              5.81,
+              10.7799
+            ]
+          },
+          "O": {
+            "value": 7.267,
+            "interval": [
+              5.5632,
+              9.2619
+            ],
+            "adjusted": [
+              5.1481,
+              10.2247
+            ]
+          }
+        },
+        "rivok-full": {
+          "P": {
+            "value": 13.4837,
+            "interval": [
+              10.6854,
+              16.8439
+            ],
+            "adjusted": [
+              9.7389,
+              17.8196
+            ]
+          },
+          "O": {
+            "value": 7.7473,
+            "interval": [
+              6.0553,
+              9.7387
+            ],
+            "adjusted": [
+              5.5932,
+              10.6589
+            ]
+          }
+        },
+        "rivok-lite": {
+          "P": {
+            "value": 14.3221,
+            "interval": [
+              11.5009,
+              17.6215
+            ],
+            "adjusted": [
+              10.6559,
+              18.6215
+            ]
+          },
+          "O": {
+            "value": 8.8406,
+            "interval": [
+              7.1207,
+              10.8941
+            ],
+            "adjusted": [
+              6.6523,
+              11.6462
+            ]
+          }
+        },
+        "rivok-paddle": {
+          "P": {
+            "value": 14.7358,
+            "interval": [
+              12.5104,
+              17.2062
+            ]
+          },
+          "O": {
+            "value": 11.5185,
+            "interval": [
+              9.7163,
+              13.4745
+            ]
+          }
+        },
+        "tessdata-best": {
+          "P": {
+            "value": 14.7561,
+            "interval": [
+              12.0035,
+              18.0003
+            ]
+          },
+          "O": {
+            "value": 10.2542,
+            "interval": [
+              8.4307,
+              12.3237
+            ]
+          }
+        },
+        "tessdata-fast": {
+          "P": {
+            "value": 15.1934,
+            "interval": [
+              12.4752,
+              18.3465
+            ]
+          },
+          "O": {
+            "value": 10.7964,
+            "interval": [
+              8.9806,
+              12.8693
+            ]
+          }
+        },
+        "claude-haiku-5-5": {
+          "P": {
+            "value": 8.3021,
+            "interval": [
+              6.8302,
+              9.9676
+            ]
+          },
+          "O": {
+            "value": 6.5794,
+            "interval": [
+              5.4125,
+              7.8777
+            ]
+          }
+        },
+        "gemini-3-8-flash": {
+          "P": {
+            "value": 10.0911,
+            "interval": [
+              8.0411,
+              12.323
+            ]
+          },
+          "O": {
+            "value": 8.3982,
+            "interval": [
+              6.755,
+              10.2236
+            ]
+          }
+        },
+        "google-vision": {
+          "P": {
+            "value": 13.8563,
+            "interval": [
+              11.1374,
+              17.002
+            ]
+          },
+          "O": {
+            "value": 7.5869,
+            "interval": [
+              5.8437,
+              9.5519
+            ]
+          }
+        },
+        "google-docai": {
+          "P": {
+            "value": 13.6968,
+            "interval": [
+              11.0806,
+              16.8032
+            ]
+          },
+          "O": {
+            "value": 7.6409,
+            "interval": [
+              5.8755,
+              9.6233
+            ]
+          }
+        },
+        "gpt-6.1-terra": {
+          "P": {
+            "value": 7.4004,
+            "interval": [
+              5.9242,
+              9.1382
+            ]
+          },
+          "O": {
+            "value": 6.0874,
+            "interval": [
+              4.8395,
+              7.4274
+            ]
+          }
+        },
+        "mistral-ocr-4": {
+          "P": {
+            "value": 13.1558,
+            "interval": [
+              10.6373,
+              15.7819
+            ]
+          },
+          "O": {
+            "value": 9.7884,
+            "interval": [
+              7.9155,
+              11.7718
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "result.json",
+        "sha256": "201403d1e29d7082b2eaadaa36a65e4d4fb4fef7510ec0a5cf6c4d860f177f46"
+      }
+    }
   }
 }

@@ -523,7 +523,8 @@ def wide_section(lang, data, config, wide=None, release=None):
     wide = json.loads(WIDE_SCAN.read_text(encoding="utf-8")) if wide is None else wide
     kept = (release or {}).get("kept", {}).get("wide")
     if kept:
-        wide = {**wide, "version": release["version"], "evaluations": kept["evaluations"], "rows": kept["rows"],
+        rows = {system: {"notes": wide["rows"].get(system, {}).get("notes", []), **row} for system, row in kept["rows"].items()}  # a reader's own notes stay true on any pages
+        wide = {**wide, "version": release["version"], "evaluations": kept["evaluations"], "rows": rows,
                 "under_notes": kept.get("under_notes", {}), "view_notes": kept.get("view_notes", wide.get("view_notes", []))}
     t, w, views = TEXT[lang], WIDE[lang], []
     for measure in MEASURES:

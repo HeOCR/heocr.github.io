@@ -249,24 +249,24 @@ class FourTablesTest(unittest.TestCase):
                 ("en", "chosen after a held-out result was known", "chosen after a result on this set was known", "tuned on calibration pages",
                  "tuned on other reports from the same collection"),
                 ("he", "שתוצאה מסט מבחן סגור הייתה ידועה", "שתוצאה על הקבוצה הזאת הייתה ידועה", "כוונו על עמודי כיול", "כוונו על דוחות אחרים מאותו אוסף")):
-            wide, ucw = self.earlier_comparison("wide", lang), self.earlier_comparison("reports", lang)
+            wide, ucw = self.section("wide", lang), self.earlier_comparison("reports", lang)          # wide: one table on the kept pages
             self.assertEqual((wide.count(wide_order), wide.count(calibration)), (2, 2))       # one table per measure
             self.assertEqual((ucw.count(order), ucw.count(reports), ucw.count(calibration)), (1, 1, 0))
 
-    def test_the_wide_scan_section_shows_every_reader_and_names_the_version_of_each_pair_sentence(self):
-        for lang, unpaired, versioned, sent in (("he", "לא הושוותה בזוגות", "מול heocr 0.4.5", "תמונות העמודים נשלחו לשירות"),
-                                                ("en", "was not compared in pairs", "With heocr 0.4.5", "page images were sent to the service")):
-            section = self.earlier_comparison("wide", lang)
+    def test_the_wide_scan_section_shows_every_reader_once_on_the_kept_pages(self):
+        kept = self.release["kept"]["wide"]
+        for lang, unpaired, sent in (("he", "לא הושוותה בזוגות", "תמונות העמודים נשלחו לשירות"),
+                                     ("en", "was not compared in pairs", "page images were sent to the service")):
+            section = self.section("wide", lang)
+            self.assertNotIn("historical-benchmark", section)
             order, letters = section.split('<div class="view" data-measure="O">')
-            for part, best, ours in ((order, "8.0%", "8.4%"), (letters, "6.0%", "6.7%")):
+            for part, measure in ((order, "P"), (letters, "O")):
                 found = self.rows(part)
-                values = {r[1].strip().split(" ")[0] + str(i): re.search(r"[\d.]+%", re.sub(r"<[^>]+>", " ", r[3])).group(0) for i, r in enumerate(found)}
-                self.assertEqual(len(found), 12)
-                self.assertEqual((found[0][1].strip().split(" ")[0], values["OpenAI0"], "mk-c" in found[0][3]), ("OpenAI", best, True))      # a paid service that leads is shown leading
-                self.assertIn(ours, [v for k, v in values.items() if k.startswith("heocr")])
-                self.assertEqual((part.count(unpaired), part.count(versioned)), (1, 1))
+                self.assertEqual(len(found), len(kept["rows"]))
+                ours = next(r for r in found if r[1].startswith(self.current_reader))
+                self.assertEqual(self.values(ours[3])[0].rstrip("%"), f'{kept["rows"]["heocr"][measure]["value"]:.1f}')
+                self.assertEqual(part.count(unpaired), 0)                    # pair sentences of the earlier pages are gone
             self.assertEqual(section.count(sent), 12)                       # six paid readers, in each of the two views
-            self.assertNotIn("So far only heocr and Rivok", section)
             self.assertNotIn("0.4.2", section)
         self.assertNotIn("wide", self.section("modern").split("<h2>")[0].replace('id="modern" class="wrap domain"', ""))
 
@@ -572,7 +572,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_resized_release_rows_are_separate_from_the_earlier_comparisons(self):
         for lang in self.pages:
-            for key, metrics in (("wide", ("P", "O")), ("reports", ("recall",)), ("literature", ("unpointed", "pointed"))):
+            for key, metrics in (("reports", ("recall",)), ("literature", ("unpointed", "pointed"))):     # wide: one kept-page table
                 with self.subTest(lang=lang, key=key):
                     current, earlier = self.section(key, lang).split('<details class="method historical-benchmark">', 1)
                     rows = self.rows(current)
