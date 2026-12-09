@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 from urllib.error import HTTPError, URLError
 import urllib.request
+from urllib.parse import quote
 
 import cta
 import shell
@@ -238,7 +239,7 @@ def downloads(lang: str, version: dict) -> str:
         asset = version[platform]
         blocks.append(f'<div class="installer"><h3><bdi>{title}</bdi></h3>')
         if asset:
-            download = f'{RELEASES}/download/{version["tag"]}/{asset["name"]}'
+            download = f'{RELEASES}/download/{quote(version["tag"], safe="")}/{asset["name"]}'
             size = round(asset["size"] / 1_000_000)
             blocks.append(f'<a class="btn primary" href="{e(download)}">{e(t["download_" + system])}'
                           f' <bdi>({size} MB)</bdi></a>')
@@ -254,7 +255,7 @@ def downloads(lang: str, version: dict) -> str:
             technical += (f'<p>{e(t["checksum"])} <bdi>{name}</bdi></p>'
                           f'<pre><code>{e(command)}</code></pre>'
                           f'<p class="checksum"><code dir="ltr">{e(asset["sha256"])}</code></p>'
-                          f'<p><a href="{RELEASES}/tag/{version["tag"]}">{e(t["release"])}</a></p>')
+                          f'<p><a href="{RELEASES}/tag/{quote(version["tag"], safe="")}">{e(t["release"])}</a></p>')
         if technical:
             blocks.append(disclosure(t["technical"], technical))
         blocks.append("</div>")
@@ -375,13 +376,14 @@ def fetch_release_file(url: str) -> bytes:
 
 def release_pins(tag: str) -> dict:
     """Read the two final installers from the public release and its checksum file."""
-    if not re.fullmatch(r"v\d+\.\d+\.\d+(?:-beta\.\d+)?", tag):
+    found = re.fullmatch(r"v?(\d+\.\d+\.\d+(?:-beta\.\d+)?)(?:\+heocr\.\d+\.\d+\.\d+)?", tag)
+    if not found:
         raise SystemExit(f"Expected a Proofreader release tag, got {tag!r}.")
-    release = json.loads(fetch_release_file(f"https://api.github.com/repos/{REPO}/releases/tags/{tag}"))
+    release = json.loads(fetch_release_file(f"https://api.github.com/repos/{REPO}/releases/tags/{quote(tag, safe='')}"))
     if release["tag_name"] != tag or release["draft"] or not release["published_at"]:
         raise SystemExit("Wait for the exact public Proofreader release.")
     assets = {asset["name"]: asset for asset in release["assets"] if asset["state"] == "uploaded"}
-    prefix = f"HeOCR-Proofreader-{tag[1:]}-"
+    prefix = f"HeOCR-Proofreader-{found[1]}-"
     mac_names = [prefix + suffix for suffix in ("macos.dmg", "macos-universal.dmg") if prefix + suffix in assets]
     if len(mac_names) != 1:
         raise SystemExit("Expected one final Mac installer, without the rehearsal suffix.")
@@ -389,7 +391,7 @@ def release_pins(tag: str) -> dict:
     for name in (*names.values(), "SHA256SUMS.txt"):
         if name not in assets or assets[name]["size"] <= 0:
             raise SystemExit(f"Waiting for the final release asset {name}.")
-    manifest = fetch_release_file(f"{RELEASES}/download/{tag}/SHA256SUMS.txt")
+    manifest = fetch_release_file(f"{RELEASES}/download/{quote(tag, safe='')}/SHA256SUMS.txt")
     if assets["SHA256SUMS.txt"].get("digest") != "sha256:" + hashlib.sha256(manifest).hexdigest():
         raise SystemExit("The published checksum file differs from GitHub’s asset digest.")
     pins = {"tag": tag}
