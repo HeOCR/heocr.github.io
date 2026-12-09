@@ -58,19 +58,20 @@ PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.8.3"
+DESKTOP_VERSION = "0.4.8.4"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "b160305b2773ebd507e55131fe6bff6d3e13f1ecc52d0f84c4c6c76598cd98f5"),
+     "2e5828f6c229ac388865fd23a751740d0b26f7bcc148aa029ce163e74bc8f608"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "9cd82b45fde885964af6776e202ed92b330fee003c2b1d5d4038df2542dd281f"),
+     "9391615c39c54622ec76ba6340a823d6e7e54bcbadf4acdd696708a8488a3a18"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
-ANDROID_VERSION = "0.4.8.3"
+ANDROID_VERSION = "0.4.8.4"
 ANDROID_TAG = f"android-v{ANDROID_VERSION}"
 ANDROID_APK = f"HeOCR-android-{ANDROID_VERSION}-arm64.apk"
-ANDROID_SHA256 = "d7f480e1f1c852b0b586af561ea6f81c1b547f95963dafea18c0161ffc28c4c8"
+ANDROID_SHA256 = "222cbc724099b9561bfa16a52ed0a7e9e6a1901f19ec3b7170b3ebfea172daee"
+ANDROID_MB = "65.5"  # 65,470,307 bytes
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
 # The Proofreader's published installers, as on its own page (scripts/build_proofreader.py --sync-release keeps this file).
 PROOFREADER = json.loads((ROOT / "assets" / "proofreader" / "releases.json").read_text(encoding="utf-8"))
@@ -195,7 +196,7 @@ T["en"].update({
     "desktop_win": "For 64-bit Windows.",
     "win_warn_title": "Windows will show a warning: how to continue?",
     "win_warn": "This installer is not yet code-signed. When SmartScreen warns you, check the file against the SHA-256 above, then click More info and Run anyway.",
-    "desktop_new": "What’s new in 0.4.6",
+    "desktop_new": "What’s new in {version}",
     "android_title": "Android (beta)",
     "android_get": "Download APK",
     "android_checksum": "SHA-256 file",
@@ -220,7 +221,7 @@ T["he"].update({
     "desktop_win": "ל־Windows ‏64 ביט.",
     "win_warn_title": "Windows יציג אזהרה — איך ממשיכים?",
     "win_warn": "המתקין עוד לא חתום בחתימת קוד. כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמעלה, ואז לחצו על More info ועל Run anyway.",
-    "desktop_new": "מה חדש ב־0.4.6",
+    "desktop_new": "מה חדש ב־{version}",
     "android_title": "אנדרואיד (גרסת בטא)",
     "android_get": "הורדת APK",
     "android_checksum": "קובץ SHA-256",
@@ -254,7 +255,7 @@ def android_card(lang: str) -> str:
     install = notes(text["android_install"], f"<ol>{steps}</ol>")
     return (
         f'<article class="card" id="android"><h3>{escape(text["android_title"])}</h3>\n'
-        f'<p><bdi dir="ltr">v{ANDROID_VERSION} · Android 7.0+ · ARM64 · 65.1 MB</bdi></p>\n'
+        f'<p><bdi dir="ltr">v{ANDROID_VERSION} · Android 7.0+ · ARM64 · {ANDROID_MB} MB</bdi></p>\n'
         f'<p>{escape(text["android_offline"])}</p>\n'
         f'<div class="row"><a class="btn primary" href="{apk}">{escape(text["android_get"])}</a>'
         f'<a href="{apk}.sha256">{escape(text["android_checksum"])}</a>'
@@ -296,7 +297,7 @@ def page(lang: str) -> str:
         f'<div class="card"><h3><bdi dir="ltr">HeOCR Proofreader {proof}</bdi></h3><p>{text["proof_what"]}</p>'
         f'<div class="row">{proof_links}</div></div>\n'
     )
-    desktop_status = (f'<p><a href="{DESKTOP_REPO}/releases/tag/v{DESKTOP_VERSION}">{text["desktop_new"]}</a></p>\n'
+    desktop_status = (f'<p><a href="{DESKTOP_REPO}/releases/tag/v{DESKTOP_VERSION}">{text["desktop_new"].replace("{version}", DESKTOP_VERSION)}</a></p>\n'
                       if DESKTOP_READY else f'<p>{text["desktop_staging"]} <a href="{DESKTOP_REPO}/releases">{text["releases"]}</a></p>\n')
     steps = "".join(f"<li>{s}</li>\n" for s in raw["package_steps"])
     tess = text["instructions"].replace("Tesseract 5", '<a href="' + TESSERACT + '">Tesseract 5</a>', 1)
