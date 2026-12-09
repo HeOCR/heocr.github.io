@@ -67,6 +67,7 @@ TEXT = {
         "release_check": "Release check",
         "earlier_set": "Earlier comparison",
         "earlier_count": "Earlier releases were compared on {pages} pages; those figures are not comparable with these.",
+        "ucw_kept": "{pages} retained pages from {reports} reports. Recall counts the {values:,} values found in the retained pages’ PDF text layer. Earlier releases were compared on {earlier} pages with a different denominator; those figures are not comparable with these.",
         "lit_kept": "{pages} retained unpointed pages from {books} printed books, and {pointed} pointed pages.",
         "lit_earlier": "Earlier releases were compared on {pages} unpointed pages; those figures are not comparable with these.",
         "same_readings": "heocr 0.4.8 and 0.4.7 produced identical text on the release-check inputs.",
@@ -114,6 +115,7 @@ TEXT = {
         "release_check": "בדיקת השחרור",
         "earlier_set": "ההשוואה הקודמת",
         "earlier_count": "גרסאות קודמות הושוו על {pages} עמודים; אי אפשר להשוות את הנתונים האלה לנתונים שכאן.",
+        "ucw_kept": "{pages} עמודים שנשארו בסט, מתוך {reports} דוחות. המדד סופר רק את {values:,} הערכים שנמצאו בשכבת הטקסט של קובצי ה־PDF בעמודים האלה. גרסאות קודמות הושוו על {earlier} עמודים במכנה אחר; אי אפשר להשוות את הנתונים האלה לנתונים שכאן.",
         "lit_kept": "{pages} עמודים ללא ניקוד שנשארו בסט מתוך {books} ספרים מודפסים, ו־{pointed} עמודים מנוקדים.",
         "lit_earlier": "גרסאות קודמות הושוו על {pages} עמודים ללא ניקוד; אי אפשר להשוות את הנתונים האלה לנתונים שכאן.",
         "same_readings": "גרסאות 0.4.8 ו־0.4.7 של heocr הפיקו טקסט זהה על הקלטים של בדיקת השחרור.",
@@ -330,10 +332,10 @@ def cell_html(lang, row, column):
         extra = tables.more(tables.STR[lang]["cell_more"], inner) if inner else ""
     elif figure.get("detail"):
         title = tables.STR[lang]["cell_more" if row["ours"] else "cell_more_other"]
-        extra = tables.more(title, tables.detail(tables.STR[lang], figure["detail"], row["ours"]))
+        extra = tables.more(title, tables.detail(tables.STR[lang], figure["detail"], row["ours"], places=figure.get("places", 1)))
     elif figure.get("fraction"):
         extra = tables.more(main_sets.rel.T[lang]["cell_detail"], f'<small class="benchmark-fraction">{figure["fraction"]}</small>')
-    value = f'{float(100 * figure["value"]):.1f}%'
+    value = f'{float(100 * figure["value"]):.{figure.get("places", 1)}f}%'
     return f'<td class="num"><strong class="benchmark-score">{score(lang, value, row.get("best", {}).get(column))}</strong>{extra}</td>'
 
 
@@ -561,9 +563,47 @@ def wide_section(lang, data, config, wide=None, release=None):
             f'<p class="note">{e(w["lower"])}</p>{historical}</section>\n')
 
 
+def kept_reports_section(lang, data, config, release, bench, columns):
+    """UC-W on the retained pages (one table, lead 12-09): every reader with a lane, and heocr 0.4.8, 0.4.7 and 0.4.6."""
+    t, s = TEXT[lang], tables.STR[lang]
+    kept, column = release["kept"]["reports"], columns[0]
+    rows = []
+    for lane, (sys_id, _) in SYSTEMS.items():
+        cell = kept["rows"].get(lane)
+        if sys_id == "heocr" or cell is None:
+            continue
+        system = next(k for k, v in SYSTEMS.items() if v[0] == sys_id)
+        entry, row = system_label(lang, data, config, system)
+        row["figures"] = {column: {**_from_cell(cell), "detail": cell, "places": 2}}
+        row["rank"] = row["figures"][column]["value"]
+        row["notes"], row["visible"] = tables.view_notes(lang, data, "ucw", entry), []
+        rows.append(row)
+    for version, cell in kept["ours"].items():
+        entry, row = system_label(lang, data, config, HEOCR)
+        row["id"], row["name"] = f"heocr-{version}", short(f"heocr {version}")
+        row["about"] = row["about"].replace(f'heocr {release["version"]}', f"heocr {version}")
+        row["figures"] = {column: {**_from_cell(cell), "detail": cell, "places": 2}}
+        row["rank"] = row["figures"][column]["value"]
+        row["notes"] = [f'<span class="row-note">{e(note[lang])}</span>' for note in cell.get("notes", [])]
+        if version == release["version"]:          # the caveats, on this release's row only
+            row["notes"] = tables.view_notes(lang, data, "ucw", entry) + row["notes"]
+        row["visible"] = []
+        rows.append(row)
+    mark_best(rows, columns, config["families"], higher=True)
+    table = render(lang, "ucw-systems", bench["title"][lang], columns, [e(c["label"][lang]) for c in bench["columns"]], rows,
+                   lambda row, c: cell_html(lang, row, c), config["families"], higher=True)
+    scope = t["ucw_kept"].format(pages=kept["pages"], reports=kept["reports"], values=kept["values"], earlier=kept["earlier_pages"])
+    lines = "".join(f'<p class="note">{e(line[lang])}</p>' for line in kept.get("lines", []))
+    return (f'<section id="reports" class="wrap domain">{anchors("reports")}{heading(lang, "reports", "UC-W")}'
+            f'<p class="note">{e(scope)}</p>{lines}<p class="note">{e(t["reports_line"])}</p>{table}'
+            f'{notes_box(lang, [e(main_sets.TEXT[lang]["choice_note"])])}</section>\n')
+
+
 def reports_section(lang, data, config, release=None):
     bench = {b["id"]: b for b in data["benchmarks"]}["ucw"]
     columns = [c["id"] for c in bench["columns"]]
+    if (release or {}).get("kept", {}).get("reports"):
+        return kept_reports_section(lang, data, config, release, bench, columns)
     keys = {SYSTEMS[k][0]: k for k in SYSTEMS}
     rows = []
     for sys_id, system in keys.items():
