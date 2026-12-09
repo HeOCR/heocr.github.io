@@ -1,0 +1,148 @@
+{
+  "id": "ivritai-handwriting",
+  "name": "ivrit.ai hebrew-handwriting-ocr-benchmark",
+  "title": {
+    "en": "Handwriting",
+    "he": "כתב יד"
+  },
+  "description": {
+    "en": "Single modern handwritten lines in phone photos: the test split of a set made by others, 225 lines by 10 writers. Not our held-out set. Character and word errors, 95% intervals over the 10 writers.",
+    "he": "שורות בודדות בכתב יד מודרני בצילומי טלפון: חלק המבחן של סט שיצרו אחרים, 225 שורות מ־10 כותבים. זה אינו סט בחינה שמור שלנו. שגיאות תווים ומילים, רווחי 95% על פני 10 הכותבים."
+  },
+  "sources": {
+    "ivrit.ai benchmark": "https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark",
+    "ivrit.ai licence": "https://www.ivrit.ai/en/the-license/"
+  },
+  "results": {
+    "source_sha256": "ca6eb588ace919f5a35cd3bc876988c9ca676cdf5e08354591632d5e7555fcd1",
+    "columns": [
+      {
+        "label": {
+          "en": "Character errors",
+          "he": "שגיאות תווים"
+        }
+      },
+      {
+        "label": {
+          "en": "Word errors",
+          "he": "שגיאות מילים"
+        }
+      }
+    ],
+    "together": true,
+    "rows": [
+      {
+        "name": {
+          "en": "heocr 0.4.8.4",
+          "he": "heocr 0.4.8.4"
+        },
+        "ours": true,
+        "cells": [
+          {
+            "value": 61.18,
+            "interval": [
+              55.54,
+              66.8
+            ]
+          },
+          {
+            "value": 106.06,
+            "interval": [
+              101.93,
+              114.17
+            ]
+          }
+        ],
+        "note": {
+          "en": "Version 0.4.8.4, the published wheel (SHA-256 02444887…), default settings, read on 9 December 2026. It returned no text for 5 of the 225 lines; they count as errors.",
+          "he": "גרסה 0.4.8.4, קובץ ה־wheel שפורסם (SHA-256 02444887…), בהגדרות ברירת המחדל, נקראה ב־9.12.2026. ל־5 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+        }
+      },
+      {
+        "name": {
+          "en": "Mishkefet v1 (third-party, non-commercial licence)",
+          "he": "Mishkefet v1 (צד שלישי, רישיון לא מסחרי)"
+        },
+        "source_sha256": "8b90e43556ec88935c6dc7ca70b970a5c8120c5130c708ac8a5b25d25a498f58",
+        "cells": [
+          {
+            "value": 21.7,
+            "interval": [
+              16.86,
+              25.38
+            ]
+          },
+          {
+            "value": 59.23,
+            "interval": [
+              50.55,
+              66.44
+            ]
+          }
+        ],
+        "overlap": {
+          "en": "The training data of this model is not fully known, so overlap with these writers cannot be ruled out; its card says it was fine-tuned on all 943 Pinkas lines. It returned no text for 2 of the 225 lines; they count as errors.",
+          "he": "נתוני האימון של המודל הזה אינם ידועים במלואם, ולכן אי אפשר לשלול חפיפה עם הכותבים האלה; לפי כרטיס המודל הוא כוונן על כל 943 השורות של Pinkas. ל־2 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+        }
+      },
+      {
+        "name": {
+          "en": "Tesseract (Best)",
+          "he": "Tesseract (Best)"
+        },
+        "cells": [
+          {
+            "value": 75.4,
+            "interval": [
+              71.0,
+              80.4
+            ]
+          },
+          {
+            "value": 111.8
+          }
+        ],
+        "note": {
+          "en": "Measured on 20 November 2026 on the same lines with an earlier normalisation (line_fold_v1).",
+          "he": "נמדד ב־20.11.2026 על אותן שורות בנרמול קודם (line_fold_v1)."
+        }
+      },
+      {
+        "name": {
+          "en": "Tesseract (Fast)",
+          "he": "Tesseract (Fast)"
+        },
+        "cells": [
+          {
+            "value": 79.3,
+            "interval": [
+              76.0,
+              83.3
+            ]
+          },
+          {
+            "value": 113.5
+          }
+        ],
+        "note": {
+          "en": "Measured on 20 November 2026 on the same lines with an earlier normalisation (line_fold_v1).",
+          "he": "נמדד ב־20.11.2026 על אותן שורות בנרמול קודם (line_fold_v1)."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "en": "Paid services and Rivok were not run on this set.",
+        "he": "שירותים בתשלום ומנועי Rivok לא נבדקו על הסט הזה."
+      },
+      {
+        "en": "Word error can pass 100% when a reader invents words.",
+        "he": "שגיאת מילים יכולה לעבור 100% כשהמנוע ממציא מילים."
+      },
+      {
+        "en": "The set is under the ivrit.ai licence (CC BY 4.0, use limited to AI training or academic research; its terms must be accepted to read the data).",
+        "he": "הסט ברישיון ivrit.ai (CC BY 4.0, שימוש מוגבל לאימון בינה מלאכותית או למחקר אקדמי; צריך לאשר את תנאיו כדי לקרוא את הנתונים)."
+      }
+    ]
+  }
+}

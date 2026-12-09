@@ -2,8 +2,8 @@
  "schema": "heocr.chooser.v1",
  "status": "may show only as signed by eval, by sha256",
  "heocr_version": "0.4.8",
- "site_commit": "268d4b6dcdb888273283833efdc8c46a5f4d6169",
- "builder_sha256": "aa77a3cb928c4d0c2a668b22c8b05db8551402d59589b37994119d90ef3be178",
+ "site_commit": "83c25b60a0d4a14b79548f86acdc3b0498167a77",
+ "builder_sha256": "2040f50b51cbee603abeb9c6f4cd467cefc4bc12281a159cd7fa712d8659f8c5",
  "units": "percent; intervals [low, high] in percent, 95% where given",
  "presets": {
   "default": {
@@ -46,8 +46,8 @@
    ]
   },
   "none": {
-   "he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version.",
+   "he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines.",
    "app_he": null,
    "app_en": null,
    "cli": []
@@ -57,56 +57,56 @@
   "forms|handwriting|new|pdf": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.3 (ברירות מחדל).",
-   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.3 (defaults).",
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.4 (ברירות מחדל).",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.4 (defaults).",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "forms|handwriting|new|phone": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.3 (ברירות מחדל).",
-   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.3 (defaults).",
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.4 (ברירות מחדל).",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.4 (defaults).",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "forms|handwriting|new|scanner": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.3 (ברירות מחדל).",
-   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.3 (defaults).",
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.4 (ברירות מחדל).",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.4 (defaults).",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "forms|handwriting|old|pdf": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.3), וכתב ישן שונה מאוד.",
-   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.3); old hands differ a lot.",
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.4), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.4); old hands differ a lot.",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "forms|handwriting|old|phone": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.3), וכתב ישן שונה מאוד.",
-   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.3); old hands differ a lot.",
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.4), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.4); old hands differ a lot.",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "forms|handwriting|old|scanner": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.3), וכתב ישן שונה מאוד.",
-   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.3); old hands differ a lot.",
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.4), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.4); old hands differ a lot.",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "forms|print|new|pdf": {
    "table": "official_digital",
@@ -168,56 +168,56 @@
   "literature|handwriting|new|pdf": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.3 (ברירות מחדל).",
-   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.3 (defaults).",
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.4 (ברירות מחדל).",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.4 (defaults).",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "literature|handwriting|new|phone": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.3 (ברירות מחדל).",
-   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.3 (defaults).",
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.4 (ברירות מחדל).",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.4 (defaults).",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "literature|handwriting|new|scanner": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.3 (ברירות מחדל).",
-   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.3 (defaults).",
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.4 (ברירות מחדל).",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.4 (defaults).",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "literature|handwriting|old|pdf": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.3), וכתב ישן שונה מאוד.",
-   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.3); old hands differ a lot.",
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.4), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.4); old hands differ a lot.",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "literature|handwriting|old|phone": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.3), וכתב ישן שונה מאוד.",
-   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.3); old hands differ a lot.",
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.4), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.4); old hands differ a lot.",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "literature|handwriting|old|scanner": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.3), וכתב ישן שונה מאוד.",
-   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.3); old hands differ a lot.",
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.4), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.4); old hands differ a lot.",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "literature|print|new|pdf": {
    "table": "literature_old",
@@ -292,56 +292,56 @@
   "office|handwriting|new|pdf": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.3 (ברירות מחדל).",
-   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.3 (defaults).",
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.4 (ברירות מחדל).",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.4 (defaults).",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "office|handwriting|new|phone": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.3 (ברירות מחדל).",
-   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.3 (defaults).",
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.4 (ברירות מחדל).",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.4 (defaults).",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "office|handwriting|new|scanner": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.3 (ברירות מחדל).",
-   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.3 (defaults).",
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.4 (ברירות מחדל).",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.4 (defaults).",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "office|handwriting|old|pdf": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.3), וכתב ישן שונה מאוד.",
-   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.3); old hands differ a lot.",
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.4), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.4); old hands differ a lot.",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "office|handwriting|old|phone": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.3), וכתב ישן שונה מאוד.",
-   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.3); old hands differ a lot.",
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.4), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.4); old hands differ a lot.",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "office|handwriting|old|scanner": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.3), וכתב ישן שונה מאוד.",
-   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.3); old hands differ a lot.",
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.4), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.4); old hands differ a lot.",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "office|print|new|pdf": {
    "table": "official_digital",
@@ -403,56 +403,56 @@
   "pointed|handwriting|new|pdf": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.3 (ברירות מחדל).",
-   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.3 (defaults).",
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.4 (ברירות מחדל).",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.4 (defaults).",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "pointed|handwriting|new|phone": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.3 (ברירות מחדל).",
-   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.3 (defaults).",
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.4 (ברירות מחדל).",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.4 (defaults).",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "pointed|handwriting|new|scanner": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.3 (ברירות מחדל).",
-   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.3 (defaults).",
+   "why_he": "עוד לא מדדנו מסמכים בכתב יד. המדידה הקרובה: שורות בודדות בכתב יד מודרני, בצילום טלפון, בגרסה heocr 0.4.8.4 (ברירות מחדל).",
+   "why_en": "We have not measured handwritten documents. Nearest: single modern handwritten lines, phone photos, heocr 0.4.8.4 (defaults).",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "pointed|handwriting|old|pdf": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.3), וכתב ישן שונה מאוד.",
-   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.3); old hands differ a lot.",
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.4), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.4); old hands differ a lot.",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "pointed|handwriting|old|phone": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.3), וכתב ישן שונה מאוד.",
-   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.3); old hands differ a lot.",
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.4), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.4); old hands differ a lot.",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "pointed|handwriting|old|scanner": {
    "table": "handwriting_lines",
    "exact": false,
-   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.3), וכתב ישן שונה מאוד.",
-   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.3); old hands differ a lot.",
+   "why_he": "עוד לא מדדנו כתב יד ישן. המדידה היחידה בכתב יד היא של שורות מודרניות (heocr 0.4.8.4), וכתב ישן שונה מאוד.",
+   "why_en": "We have not measured old handwriting. Our only handwriting measurement is of modern lines (heocr 0.4.8.4); old hands differ a lot.",
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version."
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines."
   },
   "pointed|print|new|pdf": {
    "table": "pointed_old",
@@ -511,8 +511,8 @@
   "office_scan": {
    "title_he": "מסמכי משרד מודפסים, סריקות",
    "title_en": "Printed office documents, scans",
-   "set_he": "PH1 · 25 עמודים, 25 תמונות · heocr 0.4.8.3",
-   "set_en": "PH1 · 25 pages, 25 images · heocr 0.4.8.3",
+   "set_he": "PH1 · 25 עמודים, 25 תמונות · heocr 0.4.8.4",
+   "set_en": "PH1 · 25 pages, 25 images · heocr 0.4.8.4",
    "metrics": [
     {
      "key": "P",
@@ -531,8 +531,8 @@
    "rows": [
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.8.3",
-     "system_en": "heocr 0.4.8.3",
+     "system_he": "heocr 0.4.8.4",
+     "system_en": "heocr 0.4.8.4",
      "heocr": true,
      "paid": false,
      "values": {
@@ -549,9 +549,9 @@
        0.4357
       ]
      },
-     "detail_he": "heocr 0.4.8.3 | שגיאות תווים, כולל סדר קריאה: מרווח 0.15–0.39% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.24% | אותיות בלבד, בלי סדר: מרווח 0.14–0.44% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.25%",
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים, כולל סדר קריאה: מרווח 0.15–0.39% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.24% | אותיות בלבד, בלי סדר: מרווח 0.14–0.44% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.25%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.8.3 | Character errors, reading order included: interval 0.15–0.39% · the set's registered figure, pooled over all characters (errors not capped): 0.24% | Letters only, no order: interval 0.14–0.44% · the set's registered figure, pooled over all characters (errors not capped): 0.25%",
+     "detail_en": "heocr 0.4.8.4 | Character errors, reading order included: interval 0.15–0.39% · the set's registered figure, pooled over all characters (errors not capped): 0.24% | Letters only, no order: interval 0.14–0.44% · the set's registered figure, pooled over all characters (errors not capped): 0.25%",
      "notes_en": []
     },
     {
@@ -868,8 +868,8 @@
   "office_phone": {
    "title_he": "מסמכי משרד מודפסים, צילומי טלפון",
    "title_en": "Printed office documents, phone photos",
-   "set_he": "PH1 · 25 עמודים, 27 תמונות · heocr 0.4.8.3",
-   "set_en": "PH1 · 25 pages, 27 images · heocr 0.4.8.3",
+   "set_he": "PH1 · 25 עמודים, 27 תמונות · heocr 0.4.8.4",
+   "set_en": "PH1 · 25 pages, 27 images · heocr 0.4.8.4",
    "metrics": [
     {
      "key": "P",
@@ -913,8 +913,8 @@
     },
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.8.3",
-     "system_en": "heocr 0.4.8.3",
+     "system_he": "heocr 0.4.8.4",
+     "system_en": "heocr 0.4.8.4",
      "heocr": true,
      "paid": false,
      "values": {
@@ -931,9 +931,9 @@
        1.7462
       ]
      },
-     "detail_he": "heocr 0.4.8.3 | שגיאות תווים, כולל סדר קריאה: מרווח 0.56–1.57% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.02% | אותיות בלבד, בלי סדר: מרווח 0.62–1.75% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.15%",
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים, כולל סדר קריאה: מרווח 0.56–1.57% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.02% | אותיות בלבד, בלי סדר: מרווח 0.62–1.75% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.15%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.8.3 | Character errors, reading order included: interval 0.56–1.57% · the set's registered figure, pooled over all characters (errors not capped): 1.02% | Letters only, no order: interval 0.62–1.75% · the set's registered figure, pooled over all characters (errors not capped): 1.15%",
+     "detail_en": "heocr 0.4.8.4 | Character errors, reading order included: interval 0.56–1.57% · the set's registered figure, pooled over all characters (errors not capped): 1.02% | Letters only, no order: interval 0.62–1.75% · the set's registered figure, pooled over all characters (errors not capped): 1.15%",
      "notes_en": []
     },
     {
@@ -1225,8 +1225,8 @@
   "hard_phone": {
    "title_he": "צילומי טלפון בתנאים קשים",
    "title_en": "Phone photos in hard conditions",
-   "set_he": "PS-v1 · 12 עמודים, 144 צילומים · heocr 0.4.8.3",
-   "set_en": "PS-v1 · 12 pages, 144 photos · heocr 0.4.8.3",
+   "set_he": "PS-v1 · 12 עמודים, 144 צילומים · heocr 0.4.8.4",
+   "set_en": "PS-v1 · 12 pages, 144 photos · heocr 0.4.8.4",
    "metrics": [
     {
      "key": "P",
@@ -1269,8 +1269,8 @@
    "rows": [
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.8.3",
-     "system_en": "heocr 0.4.8.3",
+     "system_he": "heocr 0.4.8.4",
+     "system_en": "heocr 0.4.8.4",
      "heocr": true,
      "paid": false,
      "values": {
@@ -1307,9 +1307,9 @@
        1.9781
       ]
      },
-     "detail_he": "heocr 0.4.8.3 | שגיאות תווים, כולל סדר קריאה: מרווח 2.22–6.08% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.66% | אותיות בלבד, בלי סדר: מרווח 2.34–6.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.92% | שטוח: מרווח 0.53–8.48% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.30% | בזווית: מרווח 3.30–14.63% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.99% | מקומט: מרווח 2.34–4.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.91% | חשוך: מרווח 0.81–1.98% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.44%",
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים, כולל סדר קריאה: מרווח 2.22–6.08% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.66% | אותיות בלבד, בלי סדר: מרווח 2.34–6.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.92% | שטוח: מרווח 0.53–8.48% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.30% | בזווית: מרווח 3.30–14.63% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.99% | מקומט: מרווח 2.34–4.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.91% | חשוך: מרווח 0.81–1.98% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.44%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.8.3 | Character errors, reading order included: interval 2.22–6.08% · the set's registered figure, pooled over all characters (errors not capped): 3.66% | Letters only, no order: interval 2.34–6.35% · the set's registered figure, pooled over all characters (errors not capped): 3.92% | Flat: interval 0.53–8.48% · the set's registered figure, pooled over all characters (errors not capped): 3.30% | Angle: interval 3.30–14.63% · the set's registered figure, pooled over all characters (errors not capped): 6.99% | Crumpled: interval 2.34–4.16% · the set's registered figure, pooled over all characters (errors not capped): 2.91% | Dark: interval 0.81–1.98% · the set's registered figure, pooled over all characters (errors not capped): 1.44%",
+     "detail_en": "heocr 0.4.8.4 | Character errors, reading order included: interval 2.22–6.08% · the set's registered figure, pooled over all characters (errors not capped): 3.66% | Letters only, no order: interval 2.34–6.35% · the set's registered figure, pooled over all characters (errors not capped): 3.92% | Flat: interval 0.53–8.48% · the set's registered figure, pooled over all characters (errors not capped): 3.30% | Angle: interval 3.30–14.63% · the set's registered figure, pooled over all characters (errors not capped): 6.99% | Crumpled: interval 2.34–4.16% · the set's registered figure, pooled over all characters (errors not capped): 2.91% | Dark: interval 0.81–1.98% · the set's registered figure, pooled over all characters (errors not capped): 1.44%",
      "notes_en": []
     },
     {
@@ -1856,8 +1856,8 @@
   "official_scan": {
    "title_he": "פרסומים רשמיים, סריקות",
    "title_en": "Official publications, scans",
-   "set_he": "P-mod-open v0.1 · תמונות סריקה של 22 מתוך 31 עמודי הקבוצה · heocr 0.4.8.3",
-   "set_en": "P-mod-open v0.1 · scan images of 22 of the set's 31 pages · heocr 0.4.8.3",
+   "set_he": "P-mod-open v0.1 · תמונות סריקה של 22 מתוך 31 עמודי הקבוצה · heocr 0.4.8.4",
+   "set_en": "P-mod-open v0.1 · scan images of 22 of the set's 31 pages · heocr 0.4.8.4",
    "metrics": [
     {
      "key": "P",
@@ -1930,8 +1930,8 @@
     },
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.8.3",
-     "system_en": "heocr 0.4.8.3",
+     "system_he": "heocr 0.4.8.4",
+     "system_en": "heocr 0.4.8.4",
      "heocr": true,
      "paid": false,
      "values": {
@@ -1948,9 +1948,9 @@
        5.0104
       ]
      },
-     "detail_he": "heocr 0.4.8.3 | שגיאות תווים, כולל סדר קריאה: מרווח 3.84–23.68% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 9.89% | אותיות בלבד, בלי סדר: מרווח 1.45–5.01%",
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים, כולל סדר קריאה: מרווח 3.84–23.68% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 9.89% | אותיות בלבד, בלי סדר: מרווח 1.45–5.01%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.8.3 | Character errors, reading order included: interval 3.84–23.68% · the set's registered figure, pooled over all characters (errors not capped): 9.89% | Letters only, no order: interval 1.45–5.01%",
+     "detail_en": "heocr 0.4.8.4 | Character errors, reading order included: interval 3.84–23.68% · the set's registered figure, pooled over all characters (errors not capped): 9.89% | Letters only, no order: interval 1.45–5.01%",
      "notes_en": []
     },
     {
@@ -2250,8 +2250,8 @@
   "official_phone": {
    "title_he": "פרסומים רשמיים, צילומי טלפון",
    "title_en": "Official publications, phone photos",
-   "set_he": "P-mod-open v0.1 · צילומי טלפון של 17 מתוך 31 עמודי הקבוצה · heocr 0.4.8.3",
-   "set_en": "P-mod-open v0.1 · phone photos of 17 of the set's 31 pages · heocr 0.4.8.3",
+   "set_he": "P-mod-open v0.1 · צילומי טלפון של 17 מתוך 31 עמודי הקבוצה · heocr 0.4.8.4",
+   "set_en": "P-mod-open v0.1 · phone photos of 17 of the set's 31 pages · heocr 0.4.8.4",
    "metrics": [
     {
      "key": "P",
@@ -2324,8 +2324,8 @@
     },
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.8.3",
-     "system_en": "heocr 0.4.8.3",
+     "system_he": "heocr 0.4.8.4",
+     "system_en": "heocr 0.4.8.4",
      "heocr": true,
      "paid": false,
      "values": {
@@ -2342,9 +2342,9 @@
        3.3544
       ]
      },
-     "detail_he": "heocr 0.4.8.3 | שגיאות תווים, כולל סדר קריאה: מרווח 2.85–25.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.99% | אותיות בלבד, בלי סדר: מרווח 2.18–3.35%",
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים, כולל סדר קריאה: מרווח 2.85–25.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.99% | אותיות בלבד, בלי סדר: מרווח 2.18–3.35%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.8.3 | Character errors, reading order included: interval 2.85–25.16% · the set's registered figure, pooled over all characters (errors not capped): 5.99% | Letters only, no order: interval 2.18–3.35%",
+     "detail_en": "heocr 0.4.8.4 | Character errors, reading order included: interval 2.85–25.16% · the set's registered figure, pooled over all characters (errors not capped): 5.99% | Letters only, no order: interval 2.18–3.35%",
      "notes_en": []
     },
     {
@@ -2644,8 +2644,8 @@
   "official_digital": {
    "title_he": "פרסומים רשמיים, עמודים מתוך PDF דיגיטלי",
    "title_en": "Official publications, pages from digital PDF files",
-   "set_he": "P-mod-open v0.1 · קובצי PDF דיגיטליים של 9 מתוך 31 עמודי הקבוצה · heocr 0.4.8.3",
-   "set_en": "P-mod-open v0.1 · digital PDF files of 9 of the set's 31 pages · heocr 0.4.8.3",
+   "set_he": "P-mod-open v0.1 · קובצי PDF דיגיטליים של 9 מתוך 31 עמודי הקבוצה · heocr 0.4.8.4",
+   "set_en": "P-mod-open v0.1 · digital PDF files of 9 of the set's 31 pages · heocr 0.4.8.4",
    "metrics": [
     {
      "key": "P",
@@ -2664,8 +2664,8 @@
    "rows": [
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.8.3",
-     "system_en": "heocr 0.4.8.3",
+     "system_he": "heocr 0.4.8.4",
+     "system_en": "heocr 0.4.8.4",
      "heocr": true,
      "paid": false,
      "values": {
@@ -2682,9 +2682,9 @@
        3.4642
       ]
      },
-     "detail_he": "heocr 0.4.8.3 | שגיאות תווים, כולל סדר קריאה: מרווח 0.51–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.37% | אותיות בלבד, בלי סדר: מרווח 0.70–3.46%",
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים, כולל סדר קריאה: מרווח 0.51–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.37% | אותיות בלבד, בלי סדר: מרווח 0.70–3.46%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.8.3 | Character errors, reading order included: interval 0.51–42.03% · the set's registered figure, pooled over all characters (errors not capped): 5.37% | Letters only, no order: interval 0.70–3.46%",
+     "detail_en": "heocr 0.4.8.4 | Character errors, reading order included: interval 0.51–42.03% · the set's registered figure, pooled over all characters (errors not capped): 5.37% | Letters only, no order: interval 0.70–3.46%",
      "notes_en": []
     },
     {
@@ -3038,8 +3038,8 @@
   "old_print": {
    "title_he": "דפוס ישן (ספרים, עיתונים, חוקים), סריקות",
    "title_en": "Old print (books, newspapers, laws), scans",
-   "set_he": "P-hist-open v0.1 · 18 עמודים · heocr 0.4.8.3",
-   "set_en": "P-hist-open v0.1 · 18 pages · heocr 0.4.8.3",
+   "set_he": "P-hist-open v0.1 · 18 עמודים · heocr 0.4.8.4",
+   "set_en": "P-hist-open v0.1 · 18 pages · heocr 0.4.8.4",
    "metrics": [
     {
      "key": "filtered",
@@ -3058,8 +3058,8 @@
    "rows": [
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.8.3, סוג הדפוס נבחר: דפוס ישן",
-     "system_en": "heocr 0.4.8.3, print kind chosen: old print",
+     "system_he": "heocr 0.4.8.4, סוג הדפוס נבחר: דפוס ישן",
+     "system_en": "heocr 0.4.8.4, print kind chosen: old print",
      "heocr": true,
      "paid": false,
      "values": {
@@ -3076,9 +3076,9 @@
        17.3971
       ]
      },
-     "detail_he": "heocr 0.4.8.3 | שגיאות תווים: הערכות על הקבוצה: 11 · מרווח 7.74–17.08% · מרווח מותאם 5.98–19.87% | כל השורות: הערכות על הקבוצה: 11 · מרווח 7.71–17.40% · מרווח מותאם 5.85–19.92% | סוג הדפוס שנבחר: ישן.",
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים: הערכות על הקבוצה: 11 · מרווח 7.74–17.08% · מרווח מותאם 5.98–19.87% | כל השורות: הערכות על הקבוצה: 11 · מרווח 7.71–17.40% · מרווח מותאם 5.85–19.92% | סוג הדפוס שנבחר: ישן.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.8.3 | Character errors: evaluations on this set: 11 · interval 7.74–17.08% · adjusted interval 5.98–19.87% | All lines: evaluations on this set: 11 · interval 7.71–17.40% · adjusted interval 5.85–19.92% | Print kind chosen: old print.",
+     "detail_en": "heocr 0.4.8.4 | Character errors: evaluations on this set: 11 · interval 7.74–17.08% · adjusted interval 5.98–19.87% | All lines: evaluations on this set: 11 · interval 7.71–17.40% · adjusted interval 5.85–19.92% | Print kind chosen: old print.",
      "notes_en": []
     },
     {
@@ -3399,8 +3399,8 @@
   "literature_old": {
    "title_he": "ספרות ללא ניקוד, מהדורות ישנות, סריקות",
    "title_en": "Unpointed literature, old editions, scans",
-   "set_he": "PBY-H v1 · 55 עמודים שנשארו בסט, 12 ספרים · heocr 0.4.8.3",
-   "set_en": "PBY-H v1 · 55 retained pages, 12 books · heocr 0.4.8.3",
+   "set_he": "PBY-H v1 · 55 עמודים שנשארו בסט, 12 ספרים · heocr 0.4.8.4",
+   "set_en": "PBY-H v1 · 55 retained pages, 12 books · heocr 0.4.8.4",
    "metrics": [
     {
      "key": "unpointed",
@@ -3430,8 +3430,8 @@
     },
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.8.3, סוג הדפוס נבחר: ספרות",
-     "system_en": "heocr 0.4.8.3, print kind chosen: literature",
+     "system_he": "heocr 0.4.8.4, סוג הדפוס נבחר: ספרות",
+     "system_en": "heocr 0.4.8.4, print kind chosen: literature",
      "heocr": true,
      "paid": false,
      "values": {
@@ -3443,9 +3443,9 @@
        6.5407
       ]
      },
-     "detail_he": "heocr 0.4.8.3 | שגיאות תווים: הערכות על הקבוצה: 11 · מרווח 1.71–6.54% · מרווח מותאם 1.43–7.77% · לפי ספרים 1.63–8.09% | heocr 0.4.8.3 (קובץ ה־wheel שפורסם, SHA-256 17b192b3…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של הקבוצות האלה, ולכן הנתונים הם מהריצות של 0.4.8.",
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים: הערכות על הקבוצה: 11 · מרווח 1.71–6.54% · מרווח מותאם 1.43–7.77% · לפי ספרים 1.63–8.09% | heocr 0.4.8.4 (קובץ ה־wheel שפורסם, SHA-256 02444887…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של הקבוצות האלה, ולכן הנתונים הם מהריצות של 0.4.8.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.8.3 | Character errors: evaluations on this set: 11 · interval 1.71–6.54% · adjusted interval 1.43–7.77% · by printed book 1.63–8.09% | heocr 0.4.8.3 (the published wheel, SHA-256 17b192b3…) gives exactly the same output as heocr 0.4.8 on every input of these sets, so the figures are those of the 0.4.8 runs.",
+     "detail_en": "heocr 0.4.8.4 | Character errors: evaluations on this set: 11 · interval 1.71–6.54% · adjusted interval 1.43–7.77% · by printed book 1.63–8.09% | heocr 0.4.8.4 (the published wheel, SHA-256 02444887…) gives exactly the same output as heocr 0.4.8 on every input of these sets, so the figures are those of the 0.4.8 runs.",
      "notes_en": []
     },
     {
@@ -3648,8 +3648,8 @@
   "pointed_old": {
    "title_he": "ספרות מנוקדת, מהדורות ישנות, סריקות",
    "title_en": "Pointed literature, old editions, scans",
-   "set_he": "PBY-H v0.1 מנוקד · 24 עמודים · heocr 0.4.8.3",
-   "set_en": "PBY-H v0.1 pointed · 24 pages · heocr 0.4.8.3",
+   "set_he": "PBY-H v0.1 מנוקד · 24 עמודים · heocr 0.4.8.4",
+   "set_en": "PBY-H v0.1 pointed · 24 pages · heocr 0.4.8.4",
    "metrics": [
     {
      "key": "pointed",
@@ -3713,8 +3713,8 @@
     },
     {
      "id": "heocr",
-     "system_he": "heocr 0.4.8.3, סוג הדפוס נבחר: דפוס מנוקד",
-     "system_en": "heocr 0.4.8.3, print kind chosen: pointed",
+     "system_he": "heocr 0.4.8.4, סוג הדפוס נבחר: דפוס מנוקד",
+     "system_en": "heocr 0.4.8.4, print kind chosen: pointed",
      "heocr": true,
      "paid": false,
      "values": {
@@ -3726,9 +3726,9 @@
        13.8219
       ]
      },
-     "detail_he": "heocr 0.4.8.3 | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 11 · מרווח 8.92–13.82% · מרווח מותאם 7.78–14.62% | heocr 0.4.8.3 (קובץ ה־wheel שפורסם, SHA-256 17b192b3…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של הקבוצות האלה, ולכן הנתונים הם מהריצות של 0.4.8.",
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 11 · מרווח 8.92–13.82% · מרווח מותאם 7.78–14.62% | heocr 0.4.8.4 (קובץ ה־wheel שפורסם, SHA-256 02444887…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של הקבוצות האלה, ולכן הנתונים הם מהריצות של 0.4.8.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.8.3 | Character errors, points included: evaluations on this set: 11 · interval 8.92–13.82% · adjusted interval 7.78–14.62% | heocr 0.4.8.3 (the published wheel, SHA-256 17b192b3…) gives exactly the same output as heocr 0.4.8 on every input of these sets, so the figures are those of the 0.4.8 runs.",
+     "detail_en": "heocr 0.4.8.4 | Character errors, points included: evaluations on this set: 11 · interval 8.92–13.82% · adjusted interval 7.78–14.62% | heocr 0.4.8.4 (the published wheel, SHA-256 02444887…) gives exactly the same output as heocr 0.4.8 on every input of these sets, so the figures are those of the 0.4.8 runs.",
      "notes_en": []
     },
     {
@@ -3914,8 +3914,8 @@
   "handwriting_lines": {
    "title_he": "כתב יד מודרני: שורות בודדות בצילום טלפון",
    "title_en": "Modern handwriting: single lines, phone photos",
-   "set_he": "ivrit.ai hebrew-handwriting-ocr-benchmark (חלק המבחן), ברישיון ivrit.ai (CC BY 4.0, שימוש מוגבל לאימון בינה מלאכותית או למחקר אקדמי; צריך לאשר את תנאיו כדי לקרוא את הנתונים): https://www.ivrit.ai/en/the-license/ · https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark · 225 שורות מ-10 כותבים · heocr נמדד ב-9.12.2026, Tesseract ב-20.11.2026",
-   "set_en": "ivrit.ai hebrew-handwriting-ocr-benchmark (test split), under the ivrit.ai licence (CC BY 4.0, use limited to AI training or academic research; its terms must be accepted to read the data): https://www.ivrit.ai/en/the-license/ · https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark · 225 lines by 10 writers · heocr measured 9 December 2026, Tesseract 20 November 2026",
+   "set_he": "ivrit.ai hebrew-handwriting-ocr-benchmark (חלק המבחן), ברישיון ivrit.ai (CC BY 4.0, שימוש מוגבל לאימון בינה מלאכותית או למחקר אקדמי; צריך לאשר את תנאיו כדי לקרוא את הנתונים): https://www.ivrit.ai/en/the-license/ · https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark · 225 שורות מ-10 כותבים · heocr ו-Mishkefet נמדדו ב-9.12.2026, Tesseract ב-20.11.2026",
+   "set_en": "ivrit.ai hebrew-handwriting-ocr-benchmark (test split), under the ivrit.ai licence (CC BY 4.0, use limited to AI training or academic research; its terms must be accepted to read the data): https://www.ivrit.ai/en/the-license/ · https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark · 225 lines by 10 writers · heocr and Mishkefet measured 9 December 2026, Tesseract 20 November 2026",
    "metrics": [
     {
      "key": "cer",
@@ -3933,27 +3933,55 @@
    "main": "cer",
    "rows": [
     {
-     "id": "heocr",
-     "system_he": "heocr 0.4.8.3, ברירות מחדל (מסלול הדפוס); כתב יד הוא אופציונלי",
-     "system_en": "heocr 0.4.8.3, defaults (print route); handwriting is opt-in",
-     "heocr": true,
+     "id": "mishkefet",
+     "system_he": "Mishkefet v1 (צד שלישי, רישיון לא מסחרי)",
+     "system_en": "Mishkefet v1 (third-party, non-commercial licence)",
+     "heocr": false,
      "paid": false,
      "values": {
-      "cer": 73.6393,
-      "wer": 110.5999
+      "cer": 21.7049,
+      "wer": 59.2312
      },
      "intervals": {
       "cer": [
-       70.2438,
-       77.0587
+       16.8594,
+       25.3849
       ],
       "wer": null
      },
-     "detail_he": "heocr 0.4.8.3 | שגיאות תווים: מרווח 70.24–77.06%",
+     "detail_he": "שגיאות תווים: מרווח 16.86–25.38%",
+     "notes_he": [
+      "מודל של צד שלישי ברישיון לא מסחרי. נתוני האימון שלו אינם ידועים במלואם (כוונון על כל 943 שורות פינקס; לא ניתן לשלול חפיפת כותבים עם הקבוצה).",
+      "קובץ הייחוס של המערך עשוי להיות פומבי מחוץ לשער הגישה שלו, ולכן הנתון הזה אינו תוצאה על מערך שהוחזק בצד."
+     ],
+     "detail_en": "Character errors: interval 16.86–25.38%",
+     "notes_en": [
+      "A third-party model under a non-commercial licence. Its training data is not fully known (fine-tuned on all 943 Pinkas lines; writer overlap with this set cannot be excluded).",
+      "The set's reference file may be public outside its gate, so this figure is not a held-out result."
+     ]
+    },
+    {
+     "id": "heocr",
+     "system_he": "heocr 0.4.8.4, ברירות מחדל",
+     "system_en": "heocr 0.4.8.4, defaults",
+     "heocr": true,
+     "paid": false,
+     "values": {
+      "cer": 61.1795,
+      "wer": 106.0571
+     },
+     "intervals": {
+      "cer": [
+       55.5406,
+       66.8041
+      ],
+      "wer": null
+     },
+     "detail_he": "heocr 0.4.8.4 | שגיאות תווים: מרווח 55.54–66.80%",
      "notes_he": [
       "קובץ הייחוס של המערך עשוי להיות פומבי מחוץ לשער הגישה שלו, ולכן הנתון הזה אינו תוצאה על מערך שהוחזק בצד."
      ],
-     "detail_en": "heocr 0.4.8.3 | Character errors: interval 70.24–77.06%",
+     "detail_en": "heocr 0.4.8.4 | Character errors: interval 55.54–66.80%",
      "notes_en": [
       "The set's reference file may be public outside its gate, so this figure is not a held-out result."
      ]
@@ -4004,25 +4032,25 @@
     }
    ],
    "notes_he": [
-    "שורת heocr: קריאה רשומה אחת של heocr 0.4.8.3 ב-9.12.2026, אותן 225 שורות, מדד #3138 (NFKC ונרמול העמודים המקובע). שורות Tesseract: מדידה קודמת מ-20.11.2026 על אותן שורות, בנרמול line_fold_v1.",
-    "כל המנועים שנבדקו טועים ברוב התווים. שירותים בתשלום ומנועי Rivok לא נבדקו על הקבוצה.",
+    "שורת heocr: קריאה רשומה אחת של heocr 0.4.8.4 ב-9.12.2026, אותן 225 שורות, מדד #3138 (NFKC ונרמול העמודים המקובע). שורת Mishkefet: קריאה אחת שלנו, אותן שורות ואותו מדד. שורות Tesseract: מדידה קודמת מ-20.11.2026 על אותן שורות, בנרמול line_fold_v1.",
+    "heocr ו־Tesseract טועים ברוב התווים בשורות האלה. שירותים בתשלום ומנועי Rivok לא נבדקו על הקבוצה.",
     "שגיאת מילים יכולה לעבור 100% כשהמנוע ממציא מילים."
    ],
    "notes_en": [
-    "heocr row: one registered read of heocr 0.4.8.3 on 9 December 2026, the same 225 lines, the #3138 measure (NFKC and the pinned page normalisation). Tesseract rows: an earlier measurement of 20 November 2026 on the same lines, under line_fold_v1.",
-    "Every reader tested gets most characters wrong. Paid services and Rivok were not run on this set.",
+    "heocr row: one registered read of heocr 0.4.8.4 on 9 December 2026, the same 225 lines, the #3138 measure (NFKC and the pinned page normalisation). Mishkefet row: one read by us, the same lines and measure. Tesseract rows: an earlier measurement of 20 November 2026 on the same lines, under line_fold_v1.",
+    "heocr and Tesseract get most characters wrong on these lines. Paid services and Rivok were not run on this set.",
     "Word error can pass 100% when a reader invents words."
    ],
    "preset": "none",
-   "preset_he": "אין הגדרה מומלצת: במדידה היחידה שלנו (heocr 0.4.8.3, ברירות מחדל) רוב התווים היו שגויים. קריאת כתב יד אופציונלית וניסיונית בגרסה הזאת.",
-   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.3, defaults) most characters were wrong. Handwriting reading is opt-in and experimental in this version.",
-   "on_site": "scorer/hw0483-20261209/result-hw0483.json (heocr row) and benchmarks/results.json (Tesseract rows); not on the benchmark page",
+   "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.8.4, ברירות מחדל) רוב התווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
+   "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.8.4, defaults) most characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines.",
+   "on_site": "scorer/hw0484-20261209/result-hw0484.json (heocr row) and benchmarks/results.json (Tesseract rows); not on the benchmark page",
    "best": {
     "cer": [
-     "heocr"
+     "mishkefet"
     ],
     "wer": [
-     "heocr"
+     "mishkefet"
     ]
    },
    "source_url": "https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark"

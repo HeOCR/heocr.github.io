@@ -107,9 +107,9 @@ class FourTablesTest(unittest.TestCase):
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "rivok")
         rows = [row for row in card["results"]["rows"] if row.get("ours")]
         names = [row["name"]["en"] if isinstance(row["name"], dict) else row["name"] for row in rows]
-        self.assertEqual(names, ["heocr 0.4.8.3, defaults", "heocr 0.4.8, direct line input", "heocr 0.4.6"])
+        self.assertEqual(names, ["heocr 0.4.8.4, defaults", "heocr 0.4.8, direct line input", "heocr 0.4.6"])
         ours, direct, earlier = rows
-        self.assertEqual([cell["value"] for cell in ours["cells"]], [8.61, 4.93, 0.38, 8.62, 4.93, 0.43])
+        self.assertEqual([cell["value"] for cell in ours["cells"]], [7.6, 4.72, 0.38, 7.62, 4.72, 0.43])
         self.assertEqual([cell.get("value") for cell in direct["cells"]], [1.34, 3.25, None, 1.35, 3.25, None])
         self.assertEqual([cell["value"] for cell in earlier["cells"]], [1.34, 3.25, 0.38, 1.35, 3.25, 0.43])
         overview, = f.external_summaries([card], self.current)
@@ -123,7 +123,7 @@ class FourTablesTest(unittest.TestCase):
             for item, stars in ((ours, 6),):
                 row, = (row for row in found if f.e(item["name"][lang]) in row)
                 self.assertIn(m.icon(m.TEXT[lang]["about"], f'<small class="benchmark-fraction">{f.e(item["note"][lang])}</small>'), row)
-                self.assertIn("17b192b3", row)                                # the 0.4.8.3 wheel
+                self.assertIn("02444887", row)                                # the 0.4.8.4 wheel
                 self.assertEqual(row.count('<span class="star"'), stars)
             summary = html.split('id="xs-rivok">', 1)[1].split("</li>", 1)[0]
             collapsed, expanded = summary.split("</summary>", 1)
@@ -135,9 +135,9 @@ class FourTablesTest(unittest.TestCase):
     def test_glotocr_defaults_to_both_sentence_views_with_neutral_comparison(self):
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "glotocr")
         summary, = f.external_summaries([card], self.current)
-        self.assertEqual(summary["status"], "close")                   # 0.4.8.3: its interval meets the comparison system's
+        self.assertEqual(summary["status"], "close")                   # 0.4.8.4: its interval meets the comparison system's
         self.assertTrue(summary["flags"]["overlap"])
-        self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.8.3", "en": "heocr 0.4.8.3"})
+        self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.8.4", "en": "heocr 0.4.8.4"})
         for lang, label in (("he", "מערכת להשוואה"), ("en", "Comparison system")):
             section = self.section("external-benchmarks", lang)
             row = section.split('id="xs-glotocr">', 1)[1].split("</li>", 1)[0]
@@ -253,29 +253,41 @@ class FourTablesTest(unittest.TestCase):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
 
-    def test_the_current_release_row_is_0_4_8_3_with_the_runs_of_0_4_8(self):
-        # 0.4.8.3 gives byte-identical output to 0.4.8 on every held-out job: same figures, the row named after 0.4.8.3
-        self.assertEqual(self.current, "0.4.8.3")
+    def test_the_current_release_row_is_0_4_8_4_with_the_runs_of_0_4_8(self):
+        # 0.4.8.4 gives byte-identical output to 0.4.8.3, so to 0.4.8, on every held-out job (no input can reach the
+        # handwriting route): same figures, the row named after 0.4.8.4
+        self.assertEqual(self.current, "0.4.8.4")
         self.assertEqual(f.runs_version(self.data), self.release["version"])           # the 0.4.8 release check still applies
         self.assertEqual(f.HEOCR, f'heocr-{f.runs_version(self.data)}')
         for lang, html in self.pages.items():
             note = f.runs_note(self.data)[lang].replace("{{", "").replace("}}", "")
-            self.assertIn("17b192b3", note)
+            self.assertIn("02444887", note)
             for key in SECTIONS:
                 section = re.sub(r"<[^>]+>", "", self.section(key, lang))
                 ours = [r for r in self.rows(self.section(key, lang)) if "ours" in r[0]]
-                self.assertTrue(ours and all(r[1].startswith("heocr 0.4.8.3") for r in ours), (lang, key))
+                self.assertTrue(ours and all(r[1].startswith("heocr 0.4.8.4") for r in ours), (lang, key))
                 self.assertIn(note, section, (lang, key))
             external = self.section("external-benchmarks", lang)
             for card in ("dictarashi", "rivok", "glotocr", "omniparsebench"):
                 article = external.split(f'id="external-{card}">', 1)[1].split("</article>", 1)[0]
                 names = [re.sub(r"<[^>]+>", "", row.split("<details")[0]) for row in re.findall(r'<tr class="ours"[^>]*><th scope="row">(.*?)</th>', article, re.S)]
                 self.assertEqual(len(names), 1, card)
-                self.assertTrue(names[0].startswith("heocr 0.4.8.3"), (card, names))
+                self.assertTrue(names[0].startswith("heocr 0.4.8.4"), (card, names))
         # Lead 12-09: every table shows the latest version; no external summary carries the "older version" flag
         cards = [card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card.get("results")]
         for summary in f.external_summaries(cards, self.current):
             self.assertFalse(summary["flags"]["older_version"], summary)
+
+    def test_the_handwriting_section_shows_0_4_8_4_from_its_scorer_file(self):
+        card = json.loads(f.HANDWRITING.read_text(encoding="utf-8"))
+        self.assertEqual(card["results"]["source_sha256"], "ca6eb588ace919f5a35cd3bc876988c9ca676cdf5e08354591632d5e7555fcd1")
+        for lang, html in self.pages.items():
+            section = html.split('<section id="handwriting"', 1)[1].split("</section>", 1)[0]
+            ours = [r for r in self.rows(section) if "ours" in r[0]]
+            self.assertEqual(len(ours), 1)
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.8.4"), ours)
+            self.assertEqual(self.values(ours[0][3])[:2], ["61.18%", "106.06%"])
+            self.assertIn('href="#handwriting"', html)
 
     def test_no_note_says_a_choice_was_made_after_results_were_known(self):
         # Shay 12-09: every ML system iterates after seeing benchmark results; such disclaimers are off the site.
@@ -319,7 +331,7 @@ class FourTablesTest(unittest.TestCase):
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
         allowed = {self.current_reader, self.previous_reader, "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
-                   "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B"}
+                   "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "Mishkefet v1 (third-party, non-commercial licence)"}
         our_tables = self.pages["en"].split('<section id="external-benchmarks"', 1)[0]
         for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
             for _, _, label, _ in self.rows(table):
