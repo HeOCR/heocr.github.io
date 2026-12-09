@@ -34,7 +34,7 @@ COLUMNS = {"all": ("all", "photo", "scan"), "office": ("all", "photo", "scan"),
            "official": ("all", "photo", "scan", "digital"), "hard": ("all", "flat", "angle", "crumpled", "lowlight")}
 SET_OF = {"office": "ph1", "official": "p-mod-open", "hard": "psv1"}
 # one system's key (also the key in scorer's combined file) -> its id on PH1 / PS-v1 and its lane on P-mod-open
-HEOCR = "heocr-0.4.8"
+HEOCR = "heocr-0.4.8"     # the lane of our runs (system-tables.json "heocr_runs"); rows are named after "heocr_version"
 SYSTEMS = {
     HEOCR: ("heocr", HEOCR), "rivok-full": ("rivok_tesseract", "rivok-full"),
     "rivok-lite": ("rivok_tesseract_lite", "rivok-lite"), "rivok-paddle": ("rivok_paddle", "rivok-paddle-native"),
@@ -247,6 +247,21 @@ def short(name):
     return f'<bdi dir="ltr">{e(name)}</bdi>'
 
 
+def runs_version(data):
+    """The heocr version whose runs give the held-out figures: the version shown, or an earlier one with identical output."""
+    return data.get("heocr_runs", {}).get("version", data["heocr_version"])
+
+
+def runs_note(data):
+    """The one sentence saying the shown version's output equals that of the version whose runs are shown (None if they are one)."""
+    return data.get("heocr_runs", {}).get("note")
+
+
+def runs_about(lang, data):
+    note = runs_note(data)
+    return f'<small class="benchmark-fraction">{tables.rich(note[lang])}</small>' if note else ""
+
+
 def behind_icon(full, about=""):
     """The icon's content: the exact name first, then what is in it."""
     return f'<small class="benchmark-fraction">{full}</small>{about}'
@@ -260,7 +275,7 @@ def system_label(lang, data, config, system):
     if entry.get("about"):                                                    # a service: model and request settings
         about = behind_icon(full, f'<small class="benchmark-fraction">{tables.rich(entry["about"][lang])}</small>')
     else:
-        about = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, entry["parts"], entry.get("note")))
+        about = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, entry["parts"], entry.get("note") or (runs_note(data) if ours else None)))
     name = short(f'heocr {data["heocr_version"]}' if ours else NAMES[system])
     return entry, {"id": system, "name": name, "ours": ours, "family": entry.get("family"), "paid": bool(entry.get("paid")),
                    "partial": False, "about": about, "about_label": main_sets.TEXT[lang]["about"]}
@@ -400,12 +415,12 @@ def notes_box(lang, paragraphs):
     return main_sets.rel.notes_details(TEXT[lang]["notes"].format(n=len(items)), "".join(items), "table")
 
 
-def release_rows(lang, section, release, columns, scope, historical, *, caveats=()):
-    """Keep the release checks out of the earlier cohorts' comparisons."""
+def release_rows(lang, section, release, columns, scope, historical, *, caveats=(), shown=None):
+    """Keep the release checks out of the earlier cohorts' comparisons. ``shown``: the version the row is named after."""
     t, s = TEXT[lang], tables.STR[lang]
     figures = release["sets"][section]
     scope = t[scope].format(**{name: cell["value"] for name, cell in figures.items()})
-    row = {"id": "heocr", "name": short(f'heocr {release["version"]}'), "ours": True,
+    row = {"id": "heocr", "name": short(f'heocr {shown or release["version"]}'), "ours": True,
            "paid": False, "visible": [], "about": "".join(f'<small class="benchmark-fraction">{e(note)}</small>' for note in caveats if note),
            "about_label": main_sets.TEXT[lang]["about"]}
     row["figures"] = {
@@ -501,7 +516,8 @@ def wide_rows(lang, data, config, wide, measure):
             row["id"] = system
             full = tables.rich(entry["name"][lang].replace(old, version))
             row["name"] = short(f"heocr {version}")
-            row["about"] = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, {**{k: v for k, v in entry["parts"].items() if k != "flatten"}, "recognizer": WIDE[lang]["reader"]})
+            row["about"] = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, {**{k: v for k, v in entry["parts"].items() if k != "flatten"}, "recognizer": WIDE[lang]["reader"]},
+                                                                 runs_note(data))
                                        if system == "heocr" else f'<small class="benchmark-fraction">{e(f"heocr {version}")}</small>')   # this release's parts only
         cell = given[measure]
         detail = {"evaluations": wide["evaluations"], "interval": cell["interval"], "adjusted_interval": cell.get("adjusted"),
@@ -528,7 +544,7 @@ def wide_section(lang, data, config, wide=None, release=None):
         # a reader's own notes stay true on any pages; one heocr row, this release (Shay 12-09: older versions off every table)
         rows = {system: {"notes": wide["rows"].get(system, {}).get("notes", []), **row} for system, row in kept["rows"].items()
                 if not system.startswith("heocr-")}
-        wide = {**wide, "version": release["version"], "evaluations": kept["evaluations"], "rows": rows,
+        wide = {**wide, "version": data["heocr_version"], "evaluations": kept["evaluations"], "rows": rows,
                 "under_notes": kept.get("under_notes", {}), "view_notes": kept.get("view_notes", wide.get("view_notes", []))}
     t, w, views = TEXT[lang], WIDE[lang], []
     for measure in MEASURES:
@@ -554,7 +570,7 @@ def wide_section(lang, data, config, wide=None, release=None):
     historical = f'<p class="note">{e(w["set"])}</p>{controls}{"".join(views)}{notes_box(lang, [e(n) for n in w["notes"]])}'
     if release:
         historical = release_rows(lang, "wide", release, {m: t[f"measure_{m}"] for m in MEASURES}, "release_wide", historical,
-                                  caveats=[wide["view_notes"][0][lang]])
+                                  caveats=[wide["view_notes"][0][lang]], shown=data["heocr_version"])
     return (f'<section id="wide" class="wrap domain"><h2>{e(w["title"])} <small class="set-code"><bdi dir="ltr">wide-modern v1</bdi></small></h2>'
             f'<p class="note">{e(w["lower"])}</p>{historical}</section>\n')
 
@@ -665,9 +681,10 @@ def old_books_rows(lang, config, scores):
 
 
 def old_books_section(lang, data, config, scores, version):
+    """``version``: the heocr version whose lane holds our figures; the row is named after the version shown (data)."""
     t, rt, set_config = TEXT[lang], main_sets.rel.T[lang], config["sets"]["p-hist-open"]
     columns = ("filtered",)
-    ours = pending_row(lang, "ours_old", columns, version)
+    ours = pending_row(lang, "ours_old", columns, data["heocr_version"])
     lane = system_lane(set_config, version)
     if lane:
         ours["figures"]["filtered"], ours["notes"] = system_figure(lang, config, "p-hist-open", lane, "filtered")
@@ -675,7 +692,7 @@ def old_books_section(lang, data, config, scores, version):
         ours["figures"]["filtered"]["extra"] += (f'<small class="benchmark-fraction">{e(t["col_all_lines"])}: '
                                                  f'{main_sets.rel.percentage(over_all["value"])}</small>')
         ours["rank"] = ours["figures"]["filtered"]["value"]
-        ours["about"] = f'<small class="benchmark-fraction">{e(t["ours_old_kind"])}</small>'
+        ours["about"] = f'<small class="benchmark-fraction">{e(t["ours_old_kind"])}</small>{runs_about(lang, data)}'
     rows = old_books_rows(lang, config, scores) + [ours]
     mark_best(rows, columns, config["families"])
     table = render(lang, "p-hist-open-table", t["old"], columns, [e(t["col_filtered"])], rows,
@@ -757,7 +774,7 @@ def literature_rows(lang, config, scores, version):
     return out
 
 
-def kept_literature_rows(lang, config, scores, release):
+def kept_literature_rows(lang, config, scores, release, data=None):
     """PBY-H on the retained pages (one table, lead 12-09): every reader and heocr 0.4.8, 0.4.7 and 0.4.6.
     Unpointed figures come from eval's signed kept result; the pointed set was not resized and keeps its figures."""
     t, s, rt = TEXT[lang], tables.STR[lang], main_sets.rel.T[lang]
@@ -787,13 +804,13 @@ def kept_literature_rows(lang, config, scores, release):
     for version, figures in kept["ours"].items():
         if version != release["version"]:          # one heocr row per table: this release (Shay 12-09)
             continue
-        row = {"id": f"heocr-{version}", "name": short(f"heocr {version}"), "tag": t["ours_tag"], "plain": "heocr", "family": None,
+        row = {"id": f"heocr-{version}", "name": short(f'heocr {data["heocr_version"] if data else version}'), "tag": t["ours_tag"], "plain": "heocr", "family": None,
                "paid": False, "ours": True, "heocr": True, "partial": False, "visible": [],
                "about_label": main_sets.TEXT[lang]["about"],
                "notes": [f'<span class="row-note">{e(note[lang])}</span>' for note in figures.get("notes", [])]}
         if version == release["version"]:          # the caveats, as on the release row before
             caveats = [t["ours_lit_kind"], *[note[lang] for note in config["sets"]["pby-h-open"]["view_notes"][previous_lane][:2]]]
-            row["about"] = "".join(f'<small class="benchmark-fraction">{e(note)}</small>' for note in caveats if note)
+            row["about"] = "".join(f'<small class="benchmark-fraction">{e(note)}</small>' for note in caveats if note) + (runs_about(lang, data) if data else "")
         else:
             row["about"] = f'<small class="benchmark-fraction">{e(t["ours_lit_kind"])}</small>'
         row["figures"] = {column: {**_from_cell(figures[column]), "extra": tables.detail(s, figures[column], ours=True, places=2)}
@@ -805,11 +822,11 @@ def kept_literature_rows(lang, config, scores, release):
     return out
 
 
-def literature_section(lang, config, scores, version, release=None):
+def literature_section(lang, config, scores, version, release=None, data=None):
     t, rt = TEXT[lang], main_sets.rel.T[lang]
     columns = ("unpointed", "pointed")
     kept = (release or {}).get("kept", {}).get("literature")
-    rows = mark_best(kept_literature_rows(lang, config, scores, release) if kept else literature_rows(lang, config, scores, version),
+    rows = mark_best(kept_literature_rows(lang, config, scores, release, data) if kept else literature_rows(lang, config, scores, version),
                      columns, config["families"])
     table = render(lang, "literature-table", t["literature"], columns, [e(t["unpointed"]), e(t["pointed"])],
                    rows, lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
@@ -845,7 +862,7 @@ def literature_section(lang, config, scores, version, release=None):
         previous_lane = f'heocr-{release["previous_version"]}'
         caveats = [t["ours_lit_kind"], *[note[lang] for note in config["sets"]["pby-h-open"]["view_notes"][previous_lane][:2]]]
         historical = release_rows(lang, "literature", release, {col: t[col] for col in columns}, "release_literature", historical,
-                                  caveats=caveats)
+                                  caveats=caveats, shown=data["heocr_version"] if data else None)
     return (f'<section id="literature" class="wrap domain">{anchors("literature")}'
             f'{heading(lang, "literature", "PBY-H v1 · PBY-H v0.1")}{historical}</section>\n')
 
@@ -939,7 +956,7 @@ def chosen_ours(results, current_release):
         if not row.get("ours"):
             continue
         name = row["name"]["en"] if isinstance(row["name"], dict) else row["name"]
-        match = re.fullmatch(r"heocr (\d+\.\d+\.\d+)(?:, (.+))?", name)
+        match = re.fullmatch(r"heocr (\d+(?:\.\d+){2,3})(?:, (.+))?", name)
         if match:
             version = tuple(map(int, match[1].split(".")))
             if version <= current:
@@ -1196,7 +1213,9 @@ def page(lang, data, config, scores, combined):
     toc.insert(1, ("wide", e(WIDE[lang]["title"]), "wide-modern v1"))
     toc.append(("external-benchmarks", e(EXTERNAL_TEXT[lang]["title"]), None))
     external = json.loads(EXTERNAL.read_text(encoding="utf-8"))
-    release = json.loads(RELEASE_CHECK.read_text(encoding="utf-8")) if data["heocr_version"] == "0.4.8" else None
+    # the release check of 0.4.8 holds for a later version only when that version's runs are 0.4.8's (identical output)
+    release = json.loads(RELEASE_CHECK.read_text(encoding="utf-8"))
+    release = release if runs_version(data) == release["version"] else None
     literature_version = release["previous_version"] if release else version
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
@@ -1207,7 +1226,7 @@ def page(lang, data, config, scores, combined):
         # UC-W (real reports) is off the site (Shay 12-09): its retained-page denominator kept only values the PDFs'
         # own text layer confirmed, so it measured nothing relevant; it returns with a relevant set and metric
         old_books_section(lang, data, config, scores, version),
-        literature_section(lang, config, scores, literature_version, release),
-        external_section(lang, external, HEOCR.removeprefix("heocr-")),
+        literature_section(lang, config, scores, literature_version, release, data),
+        external_section(lang, external, data["heocr_version"]),
         f'<div class="wrap">{openlb.xlink(lang, "x_bench_lead", "x_bench", "open-leaderboard.html") if shell.OPEN_LB_LIVE else ""}{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])

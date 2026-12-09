@@ -139,20 +139,20 @@
         },
         {
           "name": {
-            "en": "heocr 0.4.8, defaults",
-            "he": "heocr 0.4.8, ברירות מחדל"
+            "en": "heocr 0.4.8.3, defaults",
+            "he": "heocr 0.4.8.3, ברירות מחדל"
           },
           "ours": true,
           "cells": [
             {
-              "value": 1.72,
+              "value": 1.71,
               "interval": [
                 1.22,
-                2.3
+                2.27
               ]
             },
             {
-              "value": 5.2,
+              "value": 5.19,
               "interval": [
                 4.09,
                 6.7
@@ -166,10 +166,10 @@
               ]
             },
             {
-              "value": 6.83,
+              "value": 6.82,
               "interval": [
-                5.33,
-                9.31
+                5.32,
+                9.3
               ]
             },
             {
@@ -181,14 +181,14 @@
             }
           ],
           "overlap": {
-            "en": "It returned no text for 9 of the 1,120 lines; they count as errors. 3 (0.3%) of the set's 1,115 distinct lines (1 of them with four or more words) are in the training text of heocr's line readers; the training text of its Tesseract models was not checked.",
-            "he": "ל־9 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. 3 (0.3%) מתוך 1,115 השורות השונות בסט (אחת מהן בת ארבע מילים או יותר) נמצאות בטקסט האימון של קוראי השורות של heocr; טקסט האימון של מודלי ה־Tesseract שלה לא נבדק."
+            "en": "It returned no text for 8 of the 1,120 lines; they count as errors. 3 (0.3%) of the set's 1,115 distinct lines (1 of them with four or more words) are in the training text of heocr's line readers; the training text of its Tesseract models was not checked.",
+            "he": "ל־8 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. 3 (0.3%) מתוך 1,115 השורות השונות בסט (אחת מהן בת ארבע מילים או יותר) נמצאות בטקסט האימון של קוראי השורות של heocr; טקסט האימון של מודלי ה־Tesseract שלה לא נבדק."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. Version 0.4.8, the published wheel (SHA-256 5c198d71…), default settings. On the same lines, with the authors' scorer: DictaRashi's own model, made for this script by the set's authors, has fewer character errors than heocr 0.4.8 (difference 1.10 points, 95% interval 0.64 to 1.59); heocr 0.4.8 has fewer character errors than 0.4.4 with default settings (difference 3.28 points, 95% interval 2.30 to 4.42). In 0.4.8 a standalone line image is read in single-line mode.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.8, קובץ ה־wheel שפורסם (SHA-256 5c198d71…), בהגדרות ברירת המחדל. על אותן שורות, במדד של המחברים: במודל של DictaRashi עצמו, שנבנה לכתב הזה בידי מחברי הסט, יש פחות שגיאות תווים מאשר ב־heocr 0.4.8 (הפרש של 1.10 נקודות, רווח 95% מ־0.64 עד 1.59); ב־heocr 0.4.8 יש פחות שגיאות תווים מאשר ב־0.4.4 בברירות מחדל (הפרש של 3.28 נקודות, רווח 95% מ־2.30 עד 4.42). בגרסה 0.4.8 תמונה של שורה בודדת נקראת במצב של שורה אחת."
+            "en": "External set, made by others. Not our held-out set. Version 0.4.8.3, the published wheel (SHA-256 17b192b3…), default settings. On the same lines, with the authors' scorer: DictaRashi's own model, made for this script by the set's authors, has fewer character errors than heocr 0.4.8.3 (difference 1.08 points, 95% interval 0.64 to 1.55); heocr 0.4.8.3 has fewer character errors than 0.4.4 with default settings (difference 3.29 points, 95% interval 2.32 to 4.42). Since 0.4.8 a standalone line image is read in single-line mode.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.8.3, קובץ ה־wheel שפורסם (SHA-256 17b192b3…), בהגדרות ברירת המחדל. על אותן שורות, במדד של המחברים: במודל של DictaRashi עצמו, שנבנה לכתב הזה בידי מחברי הסט, יש פחות שגיאות תווים מאשר ב־heocr 0.4.8.3 (הפרש של 1.08 נקודות, רווח 95% מ־0.64 עד 1.55); ב־heocr 0.4.8.3 יש פחות שגיאות תווים מאשר ב־0.4.4 בברירות מחדל (הפרש של 3.29 נקודות, רווח 95% מ־2.32 עד 4.42). מגרסה 0.4.8 תמונה של שורה בודדת נקראת במצב של שורה אחת."
           },
-          "source_sha256": "aec4866b66a5c10813f2750038399cd324533ff41767cf5ec08cecd918064fbe"
+          "source_sha256": "94da6695eed5f5db5c1033710d60c7c8a14f846f793aa9e8edaf8c12c99036cd"
         },
         {
           "name": {
@@ -234,8 +234,8 @@
             }
           ],
           "overlap": {
-            "en": "Version 0.4.4. Not the current release (0.4.8). It returned no text for 19 of the 1,120 lines; they count as errors. 3 (0.3%) of the set's 1,115 distinct lines (1 of them with four or more words) are in the training text of heocr's line readers; the training text of its Tesseract models was not checked.",
-            "he": "גרסה 0.4.4. זו אינה הגרסה הנוכחית (0.4.8). ל־19 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. 3 (0.3%) מתוך 1,115 השורות השונות בסט (אחת מהן בת ארבע מילים או יותר) נמצאות בטקסט האימון של קוראי השורות של heocr; טקסט האימון של מודלי ה־Tesseract שלה לא נבדק."
+            "en": "Version 0.4.4. Not the current release (0.4.8.3). It returned no text for 19 of the 1,120 lines; they count as errors. 3 (0.3%) of the set's 1,115 distinct lines (1 of them with four or more words) are in the training text of heocr's line readers; the training text of its Tesseract models was not checked.",
+            "he": "גרסה 0.4.4. זו אינה הגרסה הנוכחית (0.4.8.3). ל־19 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. 3 (0.3%) מתוך 1,115 השורות השונות בסט (אחת מהן בת ארבע מילים או יותר) נמצאות בטקסט האימון של קוראי השורות של heocr; טקסט האימון של מודלי ה־Tesseract שלה לא נבדק."
           }
         },
         {
@@ -282,8 +282,8 @@
             }
           ],
           "overlap": {
-            "en": "Version 0.4.4. Not the current release (0.4.8). It returned no text for 17 of the 1,120 lines; they count as errors. 3 (0.3%) of the set's 1,115 distinct lines (1 of them with four or more words) are in the training text of heocr's line readers; the training text of its Tesseract models was not checked.",
-            "he": "גרסה 0.4.4. זו אינה הגרסה הנוכחית (0.4.8). ל־17 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. 3 (0.3%) מתוך 1,115 השורות השונות בסט (אחת מהן בת ארבע מילים או יותר) נמצאות בטקסט האימון של קוראי השורות של heocr; טקסט האימון של מודלי ה־Tesseract שלה לא נבדק."
+            "en": "Version 0.4.4. Not the current release (0.4.8.3). It returned no text for 17 of the 1,120 lines; they count as errors. 3 (0.3%) of the set's 1,115 distinct lines (1 of them with four or more words) are in the training text of heocr's line readers; the training text of its Tesseract models was not checked.",
+            "he": "גרסה 0.4.4. זו אינה הגרסה הנוכחית (0.4.8.3). ל־17 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. 3 (0.3%) מתוך 1,115 השורות השונות בסט (אחת מהן בת ארבע מילים או יותר) נמצאות בטקסט האימון של קוראי השורות של heocr; טקסט האימון של מודלי ה־Tesseract שלה לא נבדק."
           }
         },
         {
@@ -457,16 +457,16 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.8, defaults",
-            "he": "heocr 0.4.8, ברירות מחדל"
+            "en": "heocr 0.4.8.3, defaults",
+            "he": "heocr 0.4.8.3, ברירות מחדל"
           },
           "ours": true,
           "cells": [
             {
-              "value": 9.6,
+              "value": 8.61,
               "interval": [
-                5.23,
-                15.11
+                4.76,
+                13.56
               ]
             },
             {
@@ -484,10 +484,10 @@
               ]
             },
             {
-              "value": 9.62,
+              "value": 8.62,
               "interval": [
-                5.25,
-                15.12
+                4.78,
+                13.58
               ]
             },
             {
@@ -545,10 +545,10 @@
           ],
           "interval_places": 2,
           "note": {
-            "en": "External set, made by others. Not our held-out set. Version 0.4.8, the published wheel (SHA-256 5c198d71…), default settings: every line image and every page was given to the package as an image file. No output on 66 of the 1,276 inputs; they count as errors. A different input mode from the direct-line row below; the two are never pooled.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.8, קובץ ה־wheel שפורסם (SHA-256 5c198d71…), בהגדרות ברירת המחדל: כל תמונת שורה וכל עמוד הועברו לחבילה כקובץ תמונה. ב־66 מתוך 1,276 הקלטים לא היה פלט; הם נספרים כשגיאות. זה אופן קלט שונה משל שורת הקלט הישיר שלמטה; השניים לעולם אינם מאוחדים."
+            "en": "External set, made by others. Not our held-out set. Version 0.4.8.3, the published wheel (SHA-256 17b192b3…), default settings: every line image and every page was given to the package as an image file. No output on 50 of the 1,276 inputs; they count as errors. A different input mode from the direct-line row below; the two are never pooled.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.8.3, קובץ ה־wheel שפורסם (SHA-256 17b192b3…), בהגדרות ברירת המחדל: כל תמונת שורה וכל עמוד הועברו לחבילה כקובץ תמונה. ב־50 מתוך 1,276 הקלטים לא היה פלט; הם נספרים כשגיאות. זה אופן קלט שונה משל שורת הקלט הישיר שלמטה; השניים לעולם אינם מאוחדים."
           },
-          "source_sha256": "5ba3de0fe1faca9e0fc570acacc6fccc58769273fd4ec2e07d8a6258463c481e"
+          "source_sha256": "e8730818b0b3fc1af35e37eaaaa563386e2cee32c8ad5989de979b6e02676e8b"
         },
         {
           "name": {
@@ -1418,93 +1418,93 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.8",
-            "he": "heocr 0.4.8"
+            "en": "heocr 0.4.8.3",
+            "he": "heocr 0.4.8.3"
           },
           "ours": true,
           "cells": [
             {
-              "value": 28.0,
+              "value": 19.37,
               "interval": [
-                23.24,
-                32.73
+                15.35,
+                23.54
               ]
             },
             {
-              "value": 23.49,
+              "value": 16.33,
               "interval": [
-                18.88,
-                28.19
+                12.25,
+                20.8
               ]
             },
             {
-              "value": 14.13,
+              "value": 11.24,
               "interval": [
-                9.6,
-                19.13
+                7.82,
+                14.81
               ]
             },
             {
-              "value": 9.89,
+              "value": 9.04,
               "interval": [
-                6.09,
-                14.33
+                5.65,
+                12.96
               ]
             },
             {
-              "value": 41.87,
+              "value": 27.5,
               "interval": [
-                34.8,
-                48.71
+                21.93,
+                32.98
               ]
             },
             {
-              "value": 37.1,
+              "value": 23.63,
               "interval": [
-                29.8,
-                44.46
+                18.1,
+                29.36
               ]
             },
             {
-              "value": 35.46,
+              "value": 22.22,
               "interval": [
-                29.59,
-                41.15
+                17.3,
+                27.23
               ]
             },
             {
-              "value": 29.11,
+              "value": 18.3,
               "interval": [
-                23.26,
-                34.87
+                13.61,
+                23.26
               ]
             },
             {
-              "value": 15.95,
+              "value": 11.67,
               "interval": [
-                10.1,
-                22.21
+                7.75,
+                15.91
               ]
             },
             {
-              "value": 10.2,
+              "value": 9.24,
               "interval": [
-                5.95,
-                15.29
+                5.64,
+                13.7
               ]
             },
             {
-              "value": 54.97,
+              "value": 32.77,
               "interval": [
-                46.04,
-                63.34
+                25.84,
+                39.58
               ]
             },
             {
-              "value": 48.02,
+              "value": 27.35,
               "interval": [
-                37.97,
-                57.44
+                20.86,
+                34.15
               ]
             }
           ],
@@ -1513,10 +1513,10 @@
             "he": "‏4 מתוך 100 המשפטים חולקים רצף של שש מילים בעברית עם נתוני האימון של קורא השורות של heocr; אף משפט אינו מופיע כשורה שלמה ואין תמונה זהה בית אחר בית. ארבעתם מחוץ לתצוגת 78 המשפטים. כמה ממאגרי האימון ונתוני האימון של Tesseract הסטנדרטי לא נבדקו."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. Version 0.4.8, the published wheel (SHA-256 5c198d71…), default settings. No text on 35 of the 200 images; they count as errors.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.8, קובץ ה־wheel שפורסם (SHA-256 5c198d71…), בהגדרות ברירת המחדל. ב־35 מתוך 200 התמונות לא הוחזר טקסט; הן נספרות כשגיאות."
+            "en": "External set, made by others. Not our held-out set. Version 0.4.8.3, the published wheel (SHA-256 17b192b3…), default settings. No text on 8 of the 200 images; they count as errors.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.8.3, קובץ ה־wheel שפורסם (SHA-256 17b192b3…), בהגדרות ברירת המחדל. ב־8 מתוך 200 התמונות לא הוחזר טקסט; הן נספרות כשגיאות."
           },
-          "source_sha256": "756f4c019c6245234e6341bb31c3a62d7340e6985409f17526e2178e971dfcf4"
+          "source_sha256": "619e93fa177223fb4a873c09e0f674c6e1453f24a630d6f75d3ba6b6ca14f071"
         },
         {
           "name": {
@@ -2698,8 +2698,8 @@
       ],
       "notes": [
         {
-          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.8 with default settings. It returned no text for 35 of the 200 images; they count as errors. The other rows are Rivok Labs' published outputs, re-scored by us; the set's owner's own results could not be reproduced.",
-          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.8 בהגדרות ברירת המחדל. לא הוחזר טקסט ל־35 מתוך 200 התמונות; הן נספרות כשגיאות. שאר השורות הן הפלטים ש־Rivok Labs פרסמה, שחושבו מחדש על ידינו; את התוצאות של בעלי הסט עצמם לא ניתן היה לשחזר."
+          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.8.3 with default settings. It returned no text for 8 of the 200 images; they count as errors. The other rows are Rivok Labs' published outputs, re-scored by us; the set's owner's own results could not be reproduced.",
+          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.8.3 בהגדרות ברירת המחדל. לא הוחזר טקסט ל־8 מתוך 200 התמונות; הן נספרות כשגיאות. שאר השורות הן הפלטים ש־Rivok Labs פרסמה, שחושבו מחדש על ידינו; את התוצאות של בעלי הסט עצמם לא ניתן היה לשחזר."
         }
       ]
     }

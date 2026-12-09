@@ -86,7 +86,8 @@ def main(argv=None) -> None:
     digest = args.sha256
     result = json.loads(raw)
     data = json.loads(args.data.read_text(encoding="utf-8"))
-    version = json.loads((args.data.parent / "system-tables.json").read_text(encoding="utf-8"))["heocr_version"]
+    tables = json.loads((args.data.parent / "system-tables.json").read_text(encoding="utf-8"))
+    version = tables.get("heocr_runs", {}).get("version", tables["heocr_version"])      # the version whose runs are in scorer's file
     filled = {**{k: v for k, v in data.items() if k != "added"}, "source": {"path": args.shown_path, "sha256": digest, "definition_commit": result["definition_commit"]},
               "views": views_of(result, version)}
     for path, sha256, shown in args.add:
