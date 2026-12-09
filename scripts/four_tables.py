@@ -26,6 +26,7 @@ REGISTERED_V01 = ROOT / "benchmarks" / "pmod-registered-v01.json"   # the set's 
 WIDE_SCAN = ROOT / "benchmarks" / "wide-scan.json"        # the wide set's scan row, as eval wrote it (file named inside)
 RELEASE_CHECK = ROOT / "benchmarks" / "release-0.4.8.json"
 EXTERNAL = ROOT / "benchmarks" / "external-benchmarks.json"
+HANDWRITING = ROOT / "benchmarks" / "handwriting.json"     # one set made by others: modern handwritten lines
 e = tables.e
 
 DOCS = ("all", "office", "official", "hard")
@@ -1204,6 +1205,18 @@ document.querySelectorAll('.external-controls').forEach(function (controls) {
 })();</script>\n""")
 
 
+def handwriting_section(lang, card, current_release):
+    """Handwriting: one set made by others (ivrit.ai lines), drawn like an external card but as its own section."""
+    content = external_table(lang, card, current_release)
+    notes = card["results"].get("notes", [])
+    if notes:
+        content += notes_box(lang, [e(note[lang]) for note in notes])
+    links = ' · '.join(f'<a href="{e(url)}">{short(label)}</a>' for label, url in card["sources"].items())
+    return (f'<section id="handwriting" class="wrap domain"><h2>{e(card["title"][lang])} '
+            f'<small class="set-code">{short(card["name"])}</small></h2>'
+            f'<p class="note">{e(card["description"][lang])}</p>{content}<p class="note external-sources">{links}</p></section>\n')
+
+
 def page(lang, data, config, scores, combined):
     t, s = TEXT[lang], tables.STR[lang]
     version = combined["next_version"]
@@ -1211,6 +1224,8 @@ def page(lang, data, config, scores, combined):
         ("modern", "modern", "PH1 · PS-v1 · P-mod-open v0.1"), ("old-books", "old", "P-hist-open v0.1"),
         ("literature", "literature", "PBY-H v1 · PBY-H v0.1"))]
     toc.insert(1, ("wide", e(WIDE[lang]["title"]), "wide-modern v1"))
+    handwriting = json.loads(HANDWRITING.read_text(encoding="utf-8"))
+    toc.append(("handwriting", e(handwriting["title"][lang]), "ivrit.ai"))
     toc.append(("external-benchmarks", e(EXTERNAL_TEXT[lang]["title"]), None))
     external = json.loads(EXTERNAL.read_text(encoding="utf-8"))
     # the release check of 0.4.8 holds for a later version only when that version's runs are 0.4.8's (identical output)
@@ -1227,6 +1242,7 @@ def page(lang, data, config, scores, combined):
         # own text layer confirmed, so it measured nothing relevant; it returns with a relevant set and metric
         old_books_section(lang, data, config, scores, version),
         literature_section(lang, config, scores, literature_version, release, data),
+        handwriting_section(lang, handwriting, data["heocr_version"]),
         external_section(lang, external, data["heocr_version"]),
         f'<div class="wrap">{openlb.xlink(lang, "x_bench_lead", "x_bench", "open-leaderboard.html") if shell.OPEN_LB_LIVE else ""}{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])
