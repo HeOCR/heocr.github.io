@@ -566,6 +566,310 @@
           "he": "heocr 0.4.6, 0.4.7 ו-0.4.8 מפיקות טקסט זהה בעמודים האלה."
         }
       ]
+    },
+    "literature": {
+      "pages": 55,
+      "books": 12,
+      "evaluations": 11,
+      "earlier_pages": 96,
+      "pointed_pages": 24,
+      "rows": {
+        "Tesseract (Best)": {
+          "unpointed": {
+            "value": 8.1316,
+            "work": [
+              5.9043,
+              11.1006
+            ],
+            "book": [
+              5.3032,
+              13.746
+            ]
+          }
+        },
+        "Tesseract (Fast)": {
+          "unpointed": {
+            "value": 8.3361,
+            "work": [
+              6.1107,
+              11.1867
+            ],
+            "book": [
+              5.5976,
+              13.9589
+            ]
+          }
+        },
+        "Rivok Full": {
+          "unpointed": {
+            "value": 5.2882,
+            "work": [
+              3.6028,
+              7.73
+            ],
+            "book": [
+              2.9853,
+              8.8789
+            ]
+          }
+        },
+        "Rivok Lite": {
+          "unpointed": {
+            "value": 4.8529,
+            "work": [
+              3.2872,
+              7.1787
+            ],
+            "book": [
+              2.8033,
+              8.6559
+            ]
+          }
+        },
+        "Rivok Paddle": {
+          "unpointed": {
+            "value": 16.7624,
+            "work": [
+              8.7996,
+              26.9253
+            ],
+            "book": [
+              8.4017,
+              33.3749
+            ]
+          }
+        },
+        "Google Vision": {
+          "unpointed": {
+            "value": 11.9084,
+            "work": [
+              4.1925,
+              22.0305
+            ],
+            "book": [
+              4.0114,
+              28.4725
+            ]
+          }
+        },
+        "Google Document AI": {
+          "unpointed": {
+            "value": 12.7937,
+            "work": [
+              5.0615,
+              22.9567
+            ],
+            "book": [
+              4.8077,
+              29.2688
+            ]
+          }
+        },
+        "Claude Haiku 5.5": {
+          "unpointed": {
+            "value": 6.1164,
+            "work": [
+              3.5529,
+              8.9908
+            ],
+            "book": [
+              2.9529,
+              10.5971
+            ]
+          }
+        },
+        "Gemini 3.8 Flash": {
+          "unpointed": {
+            "value": 5.5098,
+            "work": [
+              2.689,
+              9.5958
+            ],
+            "book": [
+              2.467,
+              11.4221
+            ]
+          },
+          "blocked": 1
+        },
+        "OpenAI gpt-6.1-terra": {
+          "unpointed": {
+            "value": 3.6454,
+            "work": [
+              2.0798,
+              5.7661
+            ],
+            "book": [
+              1.798,
+              7.6334
+            ]
+          }
+        },
+        "Mistral OCR 4.1": {
+          "unpointed": {
+            "value": 11.7896,
+            "work": [
+              3.1757,
+              23.0207
+            ],
+            "book": [
+              2.8077,
+              30.4481
+            ]
+          }
+        }
+      },
+      "ours": {
+        "0.4.8": {
+          "unpointed": {
+            "value": 3.8727,
+            "evaluations": 11,
+            "interval": [
+              1.7054,
+              6.5407
+            ],
+            "adjusted_interval": [
+              1.4279,
+              7.7663
+            ],
+            "adjusted_of": 11
+          },
+          "by_book": {
+            "value": 3.8727,
+            "evaluations": 11,
+            "interval": [
+              1.6279,
+              8.0908
+            ],
+            "adjusted_interval": [
+              1.3126,
+              10.0241
+            ],
+            "adjusted_of": 11
+          },
+          "pointed": {
+            "value": 11.3951,
+            "evaluations": 11,
+            "interval": [
+              8.9158,
+              13.8219
+            ],
+            "adjusted_interval": [
+              7.7787,
+              14.6229
+            ],
+            "adjusted_of": 11
+          }
+        },
+        "0.4.7": {
+          "unpointed": {
+            "value": 3.8727,
+            "evaluations": 11,
+            "interval": [
+              1.7054,
+              6.5407
+            ],
+            "adjusted_interval": [
+              1.4279,
+              7.7663
+            ],
+            "adjusted_of": 11
+          },
+          "by_book": {
+            "value": 3.8727,
+            "evaluations": 11,
+            "interval": [
+              1.6279,
+              8.0908
+            ],
+            "adjusted_interval": [
+              1.3126,
+              10.0241
+            ],
+            "adjusted_of": 11
+          },
+          "pointed": {
+            "value": 11.3951,
+            "evaluations": 11,
+            "interval": [
+              8.9158,
+              13.8219
+            ],
+            "adjusted_interval": [
+              7.8012,
+              14.6229
+            ],
+            "adjusted_of": 11
+          },
+          "notes": [
+            {
+              "en": "The published heocr 0.4.7 wheel from PyPI (sha256 2de990ea1364…), on the same pages.",
+              "he": "קובץ ה-wheel של heocr 0.4.7 שפורסם ב-PyPI (sha256 2de990ea1364…), על אותם עמודים."
+            }
+          ]
+        },
+        "0.4.6": {
+          "unpointed": {
+            "value": 3.8727,
+            "evaluations": 11,
+            "interval": [
+              1.7054,
+              6.5407
+            ],
+            "adjusted_interval": [
+              1.4279,
+              7.7663
+            ],
+            "adjusted_of": 11
+          },
+          "by_book": {
+            "value": 3.8727,
+            "evaluations": 11,
+            "interval": [
+              1.6279,
+              8.0908
+            ],
+            "adjusted_interval": [
+              1.3126,
+              10.0241
+            ],
+            "adjusted_of": 11
+          },
+          "pointed": {
+            "value": 11.3951,
+            "evaluations": 11,
+            "interval": [
+              8.9158,
+              13.8219
+            ],
+            "adjusted_interval": [
+              7.8012,
+              14.6229
+            ],
+            "adjusted_of": 11
+          },
+          "notes": [
+            {
+              "en": "The published heocr 0.4.6 wheel from PyPI (sha256 f9567a423f64…), on the same pages.",
+              "he": "קובץ ה-wheel של heocr 0.4.6 שפורסם ב-PyPI (sha256 f9567a423f64…), על אותם עמודים."
+            }
+          ]
+        }
+      },
+      "source": {
+        "path": "result-pbyh-all.json",
+        "sha256": "f7ae47581af63a4839af15bcac80276469ec8f57b4dd591083c39feef73055b7"
+      },
+      "pointed_source": {
+        "path": "new-pointed.json",
+        "sha256": "3daa25f08e0ddc6f00e0e2499667835ae33bdd7c466c68e140d5a21de92ea52a"
+      },
+      "lines": [
+        {
+          "en": "heocr 0.4.8, 0.4.7 and 0.4.6 give identical text on these pages.",
+          "he": "heocr 0.4.8, 0.4.7 ו־0.4.6 מפיקות טקסט זהה בעמודים האלה."
+        }
+      ]
     }
   }
 }

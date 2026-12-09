@@ -233,9 +233,10 @@ class FourTablesTest(unittest.TestCase):
         for lang, html in self.pages.items():
             our_tables = html.split('<section id="external-benchmarks"', 1)[0]
             wide = re.search(r'<section id="wide" .*?</section>', our_tables, re.S).group(0)
-            for table in re.findall(r"<table>.*?</table>", wide, re.S):        # wide: this release and the two before it, same pages
+            literature = re.search(r'<section id="literature" .*?</section>', our_tables, re.S).group(0)
+            for table in re.findall(r"<table>.*?</table>", wide + literature, re.S):   # this release and the two before it, same pages
                 self.assertEqual(sorted(r[1].split(" ")[1] for r in self.rows(table) if "ours" in r[0]), ["0.4.6", "0.4.7", "0.4.8"])
-            our_tables = our_tables.replace(wide, "")
+            our_tables = our_tables.replace(wide, "").replace(literature, "")
             for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
                 rows = self.rows(table)
                 ours = [r for r in rows if "ours" in r[0]]
@@ -352,7 +353,7 @@ class FourTablesTest(unittest.TestCase):
         for lang, paid in (("en", "Paid"), ("he", "בתשלום")):
             def row(section):
                 return next(r for r in self.rows(self.section(section, lang)) if r[1].startswith("OpenAI gpt-6.1-terra"))
-            for section, figures, best in (("old-books", ("13.36%",), (False,)), ("literature", ("2.91%", "35.89%"), (False, False))):
+            for section, figures, best in (("old-books", ("13.36%",), (False,)), ("literature", ("3.65%", "35.89%"), (True, False))):
                 classes, _, label, cells = row(section)
                 self.assertNotIn("extra", classes, section)                       # alone in its family: shown closed
                 self.assertIn(paid, label)
@@ -464,7 +465,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertNotIn("OpenAI models had a part in completing", self.view("office", "P"))
         reports = [n.removesuffix(" Paid") for n in marked(self.section("reports"), 0, "c")]
         self.assertEqual(reports, ["Gemini 3.8 Flash"])                                      # higher is better there
-        lowest = {0: f"{self.previous_reader} print kind chosen", 1: "Gemini 3.8 Flash"}   # earlier literature comparison
+        lowest = {0: "OpenAI gpt-6.1-terra", 1: "Gemini 3.8 Flash"}                        # literature, retained pages
         for column, winner in lowest.items():
             for kind in ("c", "o"):
                 self.assertEqual([n.removesuffix(" Paid") for n in marked(self.section("literature"), column, kind)], [winner], (column, kind))
@@ -498,7 +499,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_literature_rows_carry_their_figures_for_the_filter_sort(self):
         for lang in ("en", "he"):
-            section = self.earlier_comparison("literature", lang)
+            section = self.section("literature", lang)
             tbody = section.split("<tbody>")[1]
             trs = re.findall(r"<tr[^>]*>", tbody)
             self.assertTrue(trs)
@@ -579,7 +580,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_resized_release_rows_are_separate_from_the_earlier_comparisons(self):
         for lang in self.pages:
-            for key, metrics in (("reports", ("recall",)), ("literature", ("unpointed", "pointed"))):     # wide: one kept-page table
+            for key, metrics in (("reports", ("recall",)),):     # wide and literature: one kept-page table each
                 with self.subTest(lang=lang, key=key):
                     current, earlier = self.section(key, lang).split('<details class="method historical-benchmark">', 1)
                     rows = self.rows(current)
@@ -610,6 +611,37 @@ class FourTablesTest(unittest.TestCase):
                 self.assertTrue(any(r[1].startswith(f'heocr {self.release["version"]}') for r in table_rows))
                 self.assertIn('id="wide-measure-P" value="P" checked', html)
 
+    def test_kept_literature_is_one_table_with_three_releases_and_the_caveats_on_this_one(self):
+        kept = self.release["kept"]["literature"]
+        for lang in ("en", "he"):
+            with self.subTest(lang=lang):
+                html = self.section("literature", lang)
+                self.assertNotIn("historical-benchmark", html)
+                self.assertEqual(html.count("<table"), 1)
+                self.assertIn(str(kept["earlier_pages"]), html)
+                ours = {r[1].split(" ")[1]: r for r in self.rows(html) if "ours" in r[0]}
+                self.assertEqual(sorted(ours), ["0.4.6", "0.4.7", "0.4.8"])
+                caveat = self.config["sets"]["pby-h-open"]["view_notes"][f'heocr-{self.release["previous_version"]}'][0][lang]
+                self.assertIn(f.e(caveat), ours["0.4.8"][2])
+                self.assertNotIn(f.e(caveat), ours["0.4.7"][2])
+                self.assertIn("2de990ea1364", ours["0.4.7"][2])
+                for version, row in ours.items():
+                    self.assertEqual(self.values(row[3])[:1], [f'{kept["ours"][version]["unpointed"]["value"]:.2f}%'])
+
+    def test_the_identical_text_line_needs_equal_counts(self):
+        import kept_rows
+        lane = lambda edits: {"consonantal": {"cer": edits / 1000, "edits": edits, "chars": 1000, "cer_ci95_by_work": [.01, .1],
+                                              "cer_ci95_by_book": [.01, .1], "adjusted_ci95_by_work": [.01, .1], "adjusted_ci95_by_book": [.01, .1]},
+                              "kept": {"edits": edits}}
+        pointed_lane = {"niqqud_kept": {"cer": .1, "edits": 10, "chars": 100, "ci95": [.05, .2], "adjusted_ci95": [.04, .3]}}
+        for edits, line in (((40, 40, 40), "0.4.8, 0.4.7 and 0.4.6"), ((40, 40, 41), "0.4.8 and 0.4.7"), ((40, 41, 42), None)):
+            versions = dict(zip(kept_rows.LIT_OURS, edits))                                 # invented counts
+            pbyh = {"pages": 55, "books": 12, "n_evaluations": 11, "lanes": {lane_id: lane(n) for lane_id, n in versions.items()}}
+            pointed = {"pages": 24, "n_evaluations": 11, "lanes": {lane_id: pointed_lane for lane_id in versions}}
+            block = kept_rows.literature_block(pbyh, pointed, {}, {})
+            self.assertEqual(block["lines"][0]["en"] if "lines" in block else None,
+                             line and f"heocr {line} give identical text on these pages.")
+
     def test_the_scorer_layout_maps_onto_every_wide_row(self):
         import kept_rows
         wide = json.loads(f.WIDE_SCAN.read_text(encoding="utf-8"))
@@ -625,12 +657,13 @@ class FourTablesTest(unittest.TestCase):
 
     def test_the_literature_services_have_both_columns_and_their_notes_name_the_column(self):
         section = self.section("literature").replace("&#x27;", "'")
-        for start, unpointed, pointed in (("Claude Haiku", "4.88%", "20.19%"), ("Gemini", "6.52%", "7.44%")):
+        for start, unpointed, pointed in (("Claude Haiku", "6.12%", "20.19%"), ("Gemini", "5.51%", "7.44%")):     # retained pages
             classes, _, label, cells = next(r for r in self.rows(section) if r[1].startswith(start))
             self.assertNotIn("extra", classes, start)                            # alone in its family: shown closed
             values = self.values(cells)
             self.assertTrue(values[0].startswith(unpointed) and values[1].startswith(pointed), (start, values))
-        self.assertIn("Unpointed: The service's safety filter refused 1 of 96 images", section)
+        self.assertIn("Unpointed: The service's safety filter refused 1 of 55 images", section)
+        self.assertNotIn("of 96 images", section)
 
     def test_no_note_is_about_how_we_worked(self):
         for lang, html in self.pages.items():
