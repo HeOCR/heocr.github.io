@@ -603,6 +603,18 @@ class FourTablesTest(unittest.TestCase):
                 self.assertTrue(any(r[1].startswith(f'heocr {self.release["version"]}') for r in table_rows))
                 self.assertIn('id="wide-measure-P" value="P" checked', html)
 
+    def test_the_scorer_layout_maps_onto_every_wide_row(self):
+        import kept_rows
+        wide = json.loads(f.WIDE_SCAN.read_text(encoding="utf-8"))
+        lane = lambda i: {m: {"value": .1 + i / 100, "ci95": [.09, .11], **({"adjusted_ci95": [.08, .12]} if i < 3 else {})} for m in ("P", "O")}
+        lanes = {name: lane(i) for i, name in enumerate([*kept_rows.WIDE_LANES, "heocr-0.4.7"])}        # invented figures
+        result = {"kept_pages": 150, "n_evaluations": 8, "renderings": {"scan": {"by_document": {"units": 100, "lanes": lanes}}}}
+        block = kept_rows.wide_block(result, {"path": "result.json", "sha256": "0" * 64})
+        self.assertEqual(set(block["rows"]), set(wide["rows"]))
+        self.assertEqual(block["rows"]["heocr"]["P"], {"value": 10.0, "interval": [9.0, 11.0], "adjusted": [8.0, 12.0]})
+        html = f.wide_section("en", self.data, self.config, release={**self.release, "kept": {"wide": block}})
+        self.assertIn("150 retained scan pages from 100 documents.", html)
+
     def test_the_literature_services_have_both_columns_and_their_notes_name_the_column(self):
         section = self.section("literature").replace("&#x27;", "'")
         for start, unpointed, pointed in (("Claude Haiku", "4.88%", "20.19%"), ("Gemini", "6.52%", "7.44%")):
