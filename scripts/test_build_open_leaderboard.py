@@ -61,7 +61,8 @@ class OpenLeaderboardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / 'example.json'
             source.write_text(json.dumps(data), encoding='utf-8')
-            with patch.object(sys, 'argv', ['builder', '--data', str(source)]):
+            with patch.object(sys, 'argv', ['builder', '--data', str(source)]), \
+                    patch.object(board.shell, 'OPEN_LB_LIVE', False):
                 with self.assertRaisesRegex(SystemExit, 'publication is closed'):
                     board.main()
             with patch.object(sys, 'argv', ['builder', '--data', str(source), '--preview', str(board.ROOT)]):

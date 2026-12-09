@@ -1,0 +1,270 @@
+{
+ "example": false,
+ "history": [],
+ "links": {
+  "results": "https://huggingface.co/datasets/HeOCR/open-leaderboard-results/tree/a74d7cf8dc0a8365c2b0f484bf64bb37010ae74a",
+  "score": "https://github.com/HeOCR/heocr-bench/tree/830bd1e314f165cf034db15871a39c61db5e52f5#install-and-score",
+  "sets": "https://huggingface.co/datasets/HeOCR/p-mod-open-v0/tree/8a333595aa86eada04af089845347b28134fd31b",
+  "zenodo": "https://doi.org/10.5281/zenodo.24505278"
+ },
+ "score_command": "python -m openlb.public_results score \\\n  --set p-mod-open-v0 --preds ../reader-output \\\n  --type open --run local --trained unknown \\\n  --settings 'REPRODUCTION_COMMAND_AND_SETTINGS' \\\n  --by 'PUBLIC_NAME' --cc0",
+ "script": {
+  "sha256": "f93f21c06752317a7fcb0ab5a0a70c90bc488cc4167f7b3089f680fd5fe54907",
+  "version": "page-cer-v1 (heocr-bench 0.1.0, commit 830bd1e)"
+ },
+ "sets": [
+  {
+   "en": "Modern documents",
+   "he": "מסמכים מודרניים",
+   "id": "P-mod-open v0",
+   "k": "p-mod-open-v0",
+   "release": "8a333595aa86eada04af089845347b28134fd31b"
+  }
+ ],
+ "source": {
+  "dataset": "HeOCR/open-leaderboard-results",
+  "results_sha256": "444016a12b858627f04ba958508ee331949f0b997b39caab5c5ef3fc39847e80",
+  "revision": "a74d7cf8dc0a8365c2b0f484bf64bb37010ae74a"
+ },
+ "systems": [
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "heocr-0-4-6",
+   "name": "heocr",
+   "ours": true,
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 5228,
+     "file_sha256": "0738f753410b17d1ec9a88497d3ea349cd57030fad0391c2bed5cf7cfb1f5fdc",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "51adbdae273d52bce36bbb71a81427f4713d7dbe30d2b1d9f2e9337b45cec897",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/heocr-0-4-6.json"
+    }
+   },
+   "run": "local",
+   "scores": {
+    "p-mod-open-v0": 7.41
+   },
+   "settings": "heocr 0.4.6, default auto mode, wheel f9567a423f649b58bf3156af55b9f253a4d11aec79d572800a3a7661b417572e; pip install heocr==0.4.6; no knowledge of whether third-party base weights inside the models saw this set",
+   "trained": {
+    "p-mod-open-v0": "no"
+   },
+   "type": "open",
+   "verified": "2026-12-09",
+   "version": "0.4.6"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "heocr-0-4-7",
+   "name": "heocr",
+   "ours": true,
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 5228,
+     "file_sha256": "9fa28c22af9877fc475da252195dfd55006bd13dfb9365618aecee10081264bb",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "68e0d6dcdd495cac71c6a406e82964d8426f6bbec1c887cba89b8102fbb6d1db",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/heocr-0-4-7.json"
+    }
+   },
+   "run": "local",
+   "scores": {
+    "p-mod-open-v0": 7.41
+   },
+   "settings": "heocr 0.4.7, default auto mode, wheel 2de990ea13641defcd284b9c49b1c4976c3004842f6942b3d8f9d86c22fff8b7; pip install heocr==0.4.7; no knowledge of whether third-party base weights inside the models saw this set",
+   "trained": {
+    "p-mod-open-v0": "no"
+   },
+   "type": "open",
+   "verified": "2026-12-09",
+   "version": "0.4.7"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "heocr-0-4-8",
+   "name": "heocr",
+   "ours": true,
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 5228,
+     "file_sha256": "6ae172e07c061856d9c8042e5cdced8450d7c5c57e94cc52cdd4c1a05c59293c",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "4174a3fa066df9a370e27f0dc5e724c683525c5e3fb1a58ac43fe74fdc908b08",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/heocr-0-4-8.json"
+    }
+   },
+   "run": "local",
+   "scores": {
+    "p-mod-open-v0": 7.41
+   },
+   "settings": "heocr 0.4.8, default auto mode, wheel 5c198d71111f07bc1a65c0c62d276642a78c2b3272af9adefff459eae44358dd; pip install heocr==0.4.8; no knowledge of whether third-party base weights inside the models saw this set",
+   "trained": {
+    "p-mod-open-v0": "no"
+   },
+   "type": "open",
+   "verified": "2026-12-09",
+   "version": "0.4.8"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "tessdata-best-hebrew-5-5-3-tessdata-best-dbaa827a",
+   "name": "Tessdata Best Hebrew",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 11252,
+     "file_sha256": "98b2fc05b46b6a4dc67d0645edd5be46b51994c1324b5d1d4135c4b6f6518818",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "e6b50ac55938c551f8b973958cd66d2bb087dd4126f090f08dde220c97ae6a38",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/tessdata-best-hebrew-5-5-3-tessdata-best-dbaa827a.json"
+    }
+   },
+   "run": "local",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 15.95
+   },
+   "settings": "Tesseract 5.5.3 · tessdata_best dbaa827a; outputs saved from the 2026-11-23 run on the v0 board; run by HeOCR",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "5.5.3-tessdata_best-dbaa827a"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "tessdata-fast-hebrew-5-5-3-tessdata-fast-11f9e43a",
+   "name": "Tessdata Fast Hebrew",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 11103,
+     "file_sha256": "29214629d47e052c8a2b8ee1b3527b48a25dcc435c29769682af30056c90957d",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "55b962d7d954d8f98880eb1598f541fe9d1a315213e0074649307cca54b171c8",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/tessdata-fast-hebrew-5-5-3-tessdata-fast-11f9e43a.json"
+    }
+   },
+   "run": "local",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 15.74
+   },
+   "settings": "Tesseract 5.5.3 · tessdata_fast 11f9e43a; outputs saved from the 2026-11-23 run on the v0 board; run by HeOCR",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "5.5.3-tessdata_fast-11f9e43a"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "rivok-full-5-5-3-rivok-full-09ef1830",
+   "name": "Rivok Full",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 10438,
+     "file_sha256": "d11fa421d6c9fb0047e8539780a0ad08cad8fbdfe51d98a5be216a419daed04c",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "a142b351ba46e7e818f5787fdb640db736e1f883077ba4e083a90bad2bdc3802",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/rivok-full-5-5-3-rivok-full-09ef1830.json"
+    }
+   },
+   "run": "local",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 14.8
+   },
+   "settings": "Tesseract 5.5.3 · Rivok full 09ef1830; outputs saved from the 2026-11-23 run on the v0 board; run by HeOCR",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "5.5.3-Rivok_full-09ef1830"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-09",
+   "id": "rivok-lite-5-5-3-rivok-lite-59da073a",
+   "name": "Rivok Lite",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 10894,
+     "file_sha256": "5af1436bda247bb428c6942c73c9b7659a835d7eaa4de8c1d86401a60ecea9eb",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "1787d6e23268707d8955d73b95bf525b0ddc05a184e27a9eb299e394d6df7623",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/rivok-lite-5-5-3-rivok-lite-59da073a.json"
+    }
+   },
+   "run": "local",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 15.44
+   },
+   "settings": "Tesseract 5.5.3 · Rivok lite 59da073a; outputs saved from the 2026-11-23 run on the v0 board; run by HeOCR",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "5.5.3-Rivok_lite-59da073a"
+  }
+ ],
+ "updated": "2026-12-09"
+}

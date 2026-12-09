@@ -111,7 +111,7 @@ def table(l):
         if x.get("ours"): tags += f'<span class="lb-ours">{t["ours"]}</span>'
         if x.get("run_by") == "heocr": tags += f'<span class="lb-run">{t["run_by_us"]}</span>'
         if x["verified"]: tags += f'<span class="lb-ok" title="{t["legend_ok"]}">{CHECK}{t["verified_word"]}</span>'
-        else: tags += f'<span class="lb-self">{t["self_reported"]}</span>'
+        elif x.get("run_by") != "heocr": tags += f'<span class="lb-self">{t["self_reported"]}</span>'   # a row HeOCR ran is not self-reported
         nid = "n-" + l + "-" + re.sub(r"[^A-Za-z0-9_-]", "-", str(x["id"]))
         name = f'{esc(x["name"])} {esc(x["version"])}'
         single_rank = x.get("ranks", {}).get(RANKED[0]["k"]) if len(RANKED) == 1 else None
@@ -144,7 +144,7 @@ def table(l):
         files_url = x.get("files_url")
         files = f'<dt>{t["n_files"]}</dt><dd><a href="{esc(files_url)}" dir="ltr">{t["files"]}</a></dd>' if files_url else ""       # each row's outputs are linked only when the row has a URL
         note = (f'<dl class="lb-note"><dt>{t["n_settings"]}</dt><dd dir="auto">{esc(x["settings"])}</dd><dt>{t["n_by"]}</dt><dd dir="auto">{esc(x["by"])}</dd>'
-                f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{t["n_verified_yes"].format(d=fdate(x["verified"])) if x["verified"] else t["self_reported_long"]}</dd>'
+                f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{t["n_verified_yes"].format(d=fdate(x["verified"])) if x["verified"] else t["run_by_us_long"] if x.get("run_by") == "heocr" else t["self_reported_long"]}</dd>'
                 f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd>{files}</dl>')
         ncols = 2 + int(multi) + len(SETS) + 2
         rows.append(f'<tbody class="lb-entry" role="rowgroup" data-type="{x["type"]}" data-run="{x["run"]}"><tr class="lb-row" role="row">{"".join(cells)}</tr>'

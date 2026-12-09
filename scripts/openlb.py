@@ -80,11 +80,12 @@ T["he"].update({
   "metric_single": "<b>המדד:</b> שיעור שגיאות התווים כולל סדר הקריאה (נמוך עדיף). הטבלה ממוינת לפי שיעור השגיאות.",
   "caption_single": "תוצאות טבלת הדירוג הפתוחה: שיעור שגיאות התווים",
   "ours": "שלנו", "run_by_us": "הורצה בידי HeOCR", "self_reported": "דיווח עצמי", "self_reported_long": "דיווח עצמי: טרם שוחזר",
+  "run_by_us_long": "HeOCR הריצה את המערכת מהפלטים השמורים שלה; לא שוחזר בנפרד",
   "trained": {"yes": "כן (לא מדורגת במערך הזה)", "no": "לא", "unknown": "לא ידוע"},
-  "verified_word": "אומת", "legend_ok": "אומת: שחזרנו את התוצאה בעצמנו",
-  "n_verified_yes": "שוחזר בידי צוות HeOCR ב־{d}",
+  "verified_word": "אומת", "legend_ok": "אומת: צוות ההערכה של HeOCR שחזר את הספירות מהפלטים החתומים",
+  "n_verified_yes": "צוות ההערכה של HeOCR שחזר את הספירות מהפלטים החתומים ב־{d}",
   "prov_script": 'סקריפט הניקוד {v} (SHA-256 <bdi dir="ltr">{sha}</bdi>)', "prov_set": "{s}: גרסת המערך {r}",
-  "outputs_cc0": "קובצי הפלט מתפרסמים ב־CC0.", "history_link": "היסטוריה: שורות שירדו",
+  "outputs_cc0": "קובצי התוצאות, וקובצי פלט כשהוגשו, מתפרסמים ב־CC0.", "history_link": "היסטוריה: שורות שירדו",
   "history_h": "היסטוריה", "history_none": "עדיין לא ירדו שורות.",
 })
 T["en"].update({
@@ -95,11 +96,12 @@ T["en"].update({
   "metric_single": "<b>The measure:</b> character error rate including reading order (lower is better). Ranked rows are sorted by character error rate.",
   "caption_single": "Open leaderboard results: character error rate",
   "ours": "ours", "run_by_us": "run by HeOCR", "self_reported": "self-reported", "self_reported_long": "Self-reported: not reproduced yet",
+  "run_by_us_long": "Run by HeOCR from its stored outputs; not reproduced separately",
   "trained": {"yes": "Yes (not ranked on this set)", "no": "No", "unknown": "Not known"},
-  "verified_word": "verified", "legend_ok": "Verified: we reproduced the result ourselves",
-  "n_verified_yes": "Reproduced by the HeOCR team on {d}",
+  "verified_word": "verified", "legend_ok": "Verified: counts reproduced by HeOCR's evaluation team from the sealed outputs",
+  "n_verified_yes": "Counts reproduced by HeOCR's evaluation team from the sealed outputs on {d}",
   "prov_script": 'Scoring script {v} (SHA-256 <bdi dir="ltr">{sha}</bdi>)', "prov_set": "{s}: set release {r}",
-  "outputs_cc0": "Output files are published under CC0.", "history_link": "History: rows that came down",
+  "outputs_cc0": "Result files, and output files where submitted, are published under CC0.", "history_link": "History: rows that came down",
   "history_h": "History", "history_none": "No row has come down yet.",
 })
 
