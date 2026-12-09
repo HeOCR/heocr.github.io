@@ -66,6 +66,7 @@ TEXT = {
         "release_registered": "heocr {version} · registered character error: {figure}",
         "release_check": "Release check",
         "earlier_set": "Earlier comparison",
+        "earlier_count": "Earlier releases were compared on {pages} pages; those figures are not comparable with these.",
         "same_readings": "heocr 0.4.8 and 0.4.7 produced identical text on the release-check inputs.",
         "resized_readings": "Figures for the smaller set use only the retained pages. Earlier releases were re-scored from stored readings on those pages.",
         "release_wide": "{pages} retained scan pages from {documents} documents.",
@@ -110,6 +111,7 @@ TEXT = {
         "release_registered": "heocr {version} · שגיאת תווים לפי המדד הרשום: {figure}",
         "release_check": "בדיקת השחרור",
         "earlier_set": "ההשוואה הקודמת",
+        "earlier_count": "גרסאות קודמות הושוו על {pages} עמודים; אי אפשר להשוות את הנתונים האלה לנתונים שכאן.",
         "same_readings": "גרסאות 0.4.8 ו־0.4.7 של heocr הפיקו טקסט זהה על הקלטים של בדיקת השחרור.",
         "resized_readings": "המדדים בסט המוקטן חושבו רק על העמודים שנשארו בו. הגרסאות הקודמות נמדדו מחדש מקריאות שמורות של העמודים האלה.",
         "release_wide": "{pages} עמודים שנשארו בסט הסריקה מתוך {documents} מסמכים.",
@@ -493,12 +495,14 @@ def wide_rows(lang, data, config, wide, measure):
                    "about": behind_icon(e(label["full"][lang]), f'<small class="benchmark-fraction">{e(label["about"][lang])}</small>'),
                    "about_label": main_sets.TEXT[lang]["about"]}
         else:
-            entry, row = system_label(lang, data, config, HEOCR if system == "heocr" else system)
-        if system == "heocr":
-            version, old = wide["version"], data["heocr_version"]
+            entry, row = system_label(lang, data, config, HEOCR if system == "heocr" or system.startswith("heocr-") else system)
+        if system == "heocr" or system.startswith("heocr-"):                 # this release, or an earlier one on the same pages
+            version, old = wide["version"] if system == "heocr" else system.split("-", 1)[1], data["heocr_version"]
+            row["id"] = system
             full = tables.rich(entry["name"][lang].replace(old, version))
             row["name"] = short(f"heocr {version}")
-            row["about"] = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, {**{k: v for k, v in entry["parts"].items() if k != "flatten"}, "recognizer": WIDE[lang]["reader"]}))
+            row["about"] = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, {**{k: v for k, v in entry["parts"].items() if k != "flatten"}, "recognizer": WIDE[lang]["reader"]})
+                                       if system == "heocr" else f'<small class="benchmark-fraction">{e(f"heocr {version}")}</small>')   # this release's parts only
         cell = given[measure]
         detail = {"evaluations": wide["evaluations"], "interval": cell["interval"], "adjusted_interval": cell.get("adjusted"),
                   "adjusted_of": wide["evaluations"]}
@@ -519,6 +523,11 @@ def wide_families(config):
 def wide_section(lang, data, config, wide=None, release=None):
     """Real documents with a simulated scan: its own section, never inside the modern tables or their combined figure."""
     wide = json.loads(WIDE_SCAN.read_text(encoding="utf-8")) if wide is None else wide
+    kept = (release or {}).get("kept", {}).get("wide")
+    if kept:
+        rows = {system: {"notes": wide["rows"].get(system, {}).get("notes", []), **row} for system, row in kept["rows"].items()}  # a reader's own notes stay true on any pages
+        wide = {**wide, "version": release["version"], "evaluations": kept["evaluations"], "rows": rows,
+                "under_notes": kept.get("under_notes", {}), "view_notes": kept.get("view_notes", wide.get("view_notes", []))}
     t, w, views = TEXT[lang], WIDE[lang], []
     for measure in MEASURES:
         def cell(row, c):
@@ -532,6 +541,13 @@ def wide_section(lang, data, config, wide=None, release=None):
         views.append(f'<div class="view" data-measure="{measure}"><p class="view-title">{e(t["measure_" + measure])}</p>{table}{under}</div>')
     controls = ('<div class="controls">'
                 + choice_inputs("wide-measure", t["measure"], [(m, t["measure_" + m]) for m in MEASURES], "P") + "</div>")
+    kept = (release or {}).get("kept", {}).get("wide")
+    if kept:
+        # one table: every reader and this release, all on the retained pages (lead 12-09, Shay's objection to the split)
+        scope = f'{t["release_wide"].format(pages=kept["pages"], documents=kept["documents"])} {t["earlier_count"].format(pages=kept["earlier_pages"])}'
+        return (f'<section id="wide" class="wrap domain"><h2>{e(w["title"])} <small class="set-code"><bdi dir="ltr">wide-modern v1</bdi></small></h2>'
+                f'<p class="note">{e(w["lower"])}</p><p class="note">{e(scope)}</p>{controls}{"".join(views)}'
+                f'{notes_box(lang, [e(n) for n in w["notes"][:1]] + [e(n) for n in w["notes"][2:]])}</section>\n')
     historical = f'<p class="note">{e(w["set"])}</p>{controls}{"".join(views)}{notes_box(lang, [e(n) for n in w["notes"]])}'
     if release:
         historical = release_rows(lang, "wide", release, {m: t[f"measure_{m}"] for m in MEASURES}, "release_wide", historical,

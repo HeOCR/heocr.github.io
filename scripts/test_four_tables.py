@@ -232,6 +232,10 @@ class FourTablesTest(unittest.TestCase):
     def test_each_table_has_one_heocr_system_row_from_its_own_run(self):
         for lang, html in self.pages.items():
             our_tables = html.split('<section id="external-benchmarks"', 1)[0]
+            wide = re.search(r'<section id="wide" .*?</section>', our_tables, re.S).group(0)
+            for table in re.findall(r"<table>.*?</table>", wide, re.S):        # wide: this release and the two before it, same pages
+                self.assertEqual(sorted(r[1].split(" ")[1] for r in self.rows(table) if "ours" in r[0]), ["0.4.6", "0.4.7", "0.4.8"])
+            our_tables = our_tables.replace(wide, "")
             for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
                 rows = self.rows(table)
                 ours = [r for r in rows if "ours" in r[0]]
@@ -249,29 +253,31 @@ class FourTablesTest(unittest.TestCase):
                 ("en", "chosen after a held-out result was known", "chosen after a result on this set was known", "tuned on calibration pages",
                  "tuned on other reports from the same collection"),
                 ("he", "שתוצאה מסט מבחן סגור הייתה ידועה", "שתוצאה על הקבוצה הזאת הייתה ידועה", "כוונו על עמודי כיול", "כוונו על דוחות אחרים מאותו אוסף")):
-            wide, ucw = self.earlier_comparison("wide", lang), self.earlier_comparison("reports", lang)
+            wide, ucw = self.section("wide", lang), self.earlier_comparison("reports", lang)          # wide: one table on the kept pages
             self.assertEqual((wide.count(wide_order), wide.count(calibration)), (2, 2))       # one table per measure
             self.assertEqual((ucw.count(order), ucw.count(reports), ucw.count(calibration)), (1, 1, 0))
 
-    def test_the_wide_scan_section_shows_every_reader_and_names_the_version_of_each_pair_sentence(self):
-        for lang, unpaired, versioned, sent in (("he", "לא הושוותה בזוגות", "מול heocr 0.4.5", "תמונות העמודים נשלחו לשירות"),
-                                                ("en", "was not compared in pairs", "With heocr 0.4.5", "page images were sent to the service")):
-            section = self.earlier_comparison("wide", lang)
+    def test_the_wide_scan_section_shows_every_reader_once_on_the_kept_pages(self):
+        kept = self.release["kept"]["wide"]
+        for lang, unpaired, sent in (("he", "לא הושוותה בזוגות", "תמונות העמודים נשלחו לשירות"),
+                                     ("en", "was not compared in pairs", "page images were sent to the service")):
+            section = self.section("wide", lang)
+            self.assertNotIn("historical-benchmark", section)
             order, letters = section.split('<div class="view" data-measure="O">')
-            for part, best, ours in ((order, "8.0%", "8.4%"), (letters, "6.0%", "6.7%")):
+            for part, measure in ((order, "P"), (letters, "O")):
                 found = self.rows(part)
-                values = {r[1].strip().split(" ")[0] + str(i): re.search(r"[\d.]+%", re.sub(r"<[^>]+>", " ", r[3])).group(0) for i, r in enumerate(found)}
-                self.assertEqual(len(found), 12)
-                self.assertEqual((found[0][1].strip().split(" ")[0], values["OpenAI0"], "mk-c" in found[0][3]), ("OpenAI", best, True))      # a paid service that leads is shown leading
-                self.assertIn(ours, [v for k, v in values.items() if k.startswith("heocr")])
-                self.assertEqual((part.count(unpaired), part.count(versioned)), (1, 1))
+                self.assertEqual(len(found), len(kept["rows"]))
+                for version in ("0.4.7", "0.4.6"):                           # earlier releases on the same pages
+                    self.assertTrue(any(r[1].startswith(f"heocr {version}") for r in found), version)
+                ours = next(r for r in found if r[1].startswith(self.current_reader))
+                self.assertEqual(self.values(ours[3])[0].rstrip("%"), f'{kept["rows"]["heocr"][measure]["value"]:.1f}')
+                self.assertEqual(part.count(unpaired), 0)                    # pair sentences of the earlier pages are gone
             self.assertEqual(section.count(sent), 12)                       # six paid readers, in each of the two views
-            self.assertNotIn("So far only heocr and Rivok", section)
             self.assertNotIn("0.4.2", section)
         self.assertNotIn("wide", self.section("modern").split("<h2>")[0].replace('id="modern" class="wrap domain"', ""))
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
-        allowed = {self.current_reader, self.previous_reader, "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
+        allowed = {self.current_reader, self.previous_reader, "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B"}
         our_tables = self.pages["en"].split('<section id="external-benchmarks"', 1)[0]
@@ -572,7 +578,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_resized_release_rows_are_separate_from_the_earlier_comparisons(self):
         for lang in self.pages:
-            for key, metrics in (("wide", ("P", "O")), ("reports", ("recall",)), ("literature", ("unpointed", "pointed"))):
+            for key, metrics in (("reports", ("recall",)), ("literature", ("unpointed", "pointed"))):     # wide: one kept-page table
                 with self.subTest(lang=lang, key=key):
                     current, earlier = self.section(key, lang).split('<details class="method historical-benchmark">', 1)
                     rows = self.rows(current)
@@ -584,6 +590,37 @@ class FourTablesTest(unittest.TestCase):
                     self.assertIn(self.previous_reader, earlier)
             statement = "The denominator changed" if lang == "en" else "המכנה השתנה"
             self.assertIn(statement, self.section("reports", lang))
+
+    def test_kept_pages_give_one_wide_table_with_every_reader_and_this_release(self):
+        wide = json.loads(f.WIDE_SCAN.read_text(encoding="utf-8"))
+        # invented figures: only the layout is under test
+        rows = {system: {m: {"value": 10.0 + i, "interval": [9.0 + i, 11.0 + i]} for m in f.MEASURES}
+                for i, system in enumerate(wide["rows"])}
+        release = {**self.release, "kept": {"wide": {"pages": 150, "documents": 100, "earlier_pages": 474, "evaluations": 9, "rows": rows}}}
+        for lang in ("en", "he"):
+            with self.subTest(lang=lang):
+                html = f.wide_section(lang, self.data, self.config, release=release)
+                self.assertNotIn("historical-benchmark", html)
+                self.assertEqual(html.count("<table"), len(f.MEASURES))
+                self.assertIn("474", html)
+                self.assertIn("150", html)
+                table_rows = self.rows(html.split('data-measure="P"', 1)[1].split('<div class="view"', 1)[0])
+                self.assertEqual(len(table_rows), len(wide["rows"]))
+                self.assertTrue(any(r[1].startswith(f'heocr {self.release["version"]}') for r in table_rows))
+                self.assertIn('id="wide-measure-P" value="P" checked', html)
+
+    def test_the_scorer_layout_maps_onto_every_wide_row(self):
+        import kept_rows
+        wide = json.loads(f.WIDE_SCAN.read_text(encoding="utf-8"))
+        lane = lambda i: {m: {"value": .1 + i / 100, "ci95": [.09, .11], **({"adjusted_ci95": [.08, .12]} if i < 3 else {})} for m in ("P", "O")}
+        lanes = {name: lane(i) for i, name in enumerate([*kept_rows.WIDE_LANES, "heocr-0.4.7"])}        # invented figures
+        result = {"kept_pages": 150, "n_evaluations": 8, "renderings": {"scan": {"by_document": {"units": 100, "lanes": lanes}}}}
+        block = kept_rows.wide_block(result, {"path": "result.json", "sha256": "0" * 64})
+        self.assertEqual(set(block["rows"]), set(wide["rows"]) | {"heocr-0.4.7", "heocr-0.4.6"})
+        self.assertIn("2de990ea1364", block["rows"]["heocr-0.4.7"]["notes"][0]["en"])
+        self.assertEqual(block["rows"]["heocr"]["P"], {"value": 10.0, "interval": [9.0, 11.0], "adjusted": [8.0, 12.0]})
+        html = f.wide_section("en", self.data, self.config, release={**self.release, "kept": {"wide": block}})
+        self.assertIn("150 retained scan pages from 100 documents.", html)
 
     def test_the_literature_services_have_both_columns_and_their_notes_name_the_column(self):
         section = self.section("literature").replace("&#x27;", "'")
