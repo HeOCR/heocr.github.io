@@ -33,6 +33,14 @@ class OpenLeaderboardTests(unittest.TestCase):
         self.assertIn('data-eligible="false"', html)
         self.assertEqual(board.BEST['modern'], 3)
 
+    def test_only_the_newest_own_row_is_shown(self):
+        data = example()
+        older = dict(data['systems'][1], id='ours-old', version='0.9.10')
+        newer = dict(data['systems'][1], id='ours-new', version='0.10.1')
+        data['systems'] = [data['systems'][0], older, newer, data['systems'][2]]
+        board.prepare(data)
+        self.assertEqual([x['id'] for x in board.SYS], ['external', 'slower', 'ours-new'])
+
     def test_trained_score_stays_visible_and_out_of_ranking(self):
         data = example()
         data['systems'][0]['trained']['modern'] = 'yes'

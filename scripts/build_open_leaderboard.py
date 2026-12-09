@@ -42,6 +42,16 @@ def trained_on(x: dict, k: str) -> bool:
     return (x.get("trained") or {}).get(k) == "yes"
 
 
+def version_key(version: str):
+    return tuple(int(n) if n.isdigit() else n for n in re.split(r"[.+_-]", version))
+
+
+def latest_own(systems: list) -> list:
+    """One heocr row per table (Shay, 2026-12-09): of our own rows, only the newest release is shown; the data keeps the rest."""
+    newest = max((x for x in systems if x.get("ours")), key=lambda x: version_key(x["version"]), default=None)
+    return [x for x in systems if not x.get("ours") or x is newest]
+
+
 def unranked(x: dict, k: str) -> bool:
     """Shown but not ranked: a row declared trained on the set, or HeOCR's own system (never ranked, never the best mark)."""
     return trained_on(x, k) or bool(x.get("ours"))
@@ -52,7 +62,7 @@ def prepare(data: dict) -> None:
     global D, SETS, RANKED, SYS, BEST
     D, SETS = data, list(data["sets"])
     RANKED = [s for s in SETS if not s.get("soon")]
-    SYS = data["systems"]
+    SYS = latest_own(data["systems"])
     for x in SYS:
         for s in RANKED:
             if x["scores"].get(s["k"]) is not None and (x.get("trained") or {}).get(s["k"]) not in ("yes", "no", "unknown"):
