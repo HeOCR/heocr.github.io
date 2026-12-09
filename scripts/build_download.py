@@ -66,10 +66,10 @@ DESKTOP_DOWNLOADS = (
      "f34a9cb94760c0e0d8ed0a2760fcd38c5213fe63a64284cb3b30bd78856096fe"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
-ANDROID_VERSION = "0.4.7"
+ANDROID_VERSION = "0.4.8.3"
 ANDROID_TAG = f"android-v{ANDROID_VERSION}"
 ANDROID_APK = f"HeOCR-android-{ANDROID_VERSION}-arm64.apk"
-ANDROID_SHA256 = "4f4f84b7f44f905e2461d2e06cb7b10861862b9902f650f22692d8457e901f6f"
+ANDROID_SHA256 = "d7f480e1f1c852b0b586af561ea6f81c1b547f95963dafea18c0161ffc28c4c8"
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
 # The Proofreader's published installers, as on its own page (scripts/build_proofreader.py --sync-release keeps this file).
 PROOFREADER = json.loads((ROOT / "assets" / "proofreader" / "releases.json").read_text(encoding="utf-8"))
@@ -253,7 +253,7 @@ def android_card(lang: str) -> str:
     install = notes(text["android_install"], f"<ol>{steps}</ol>")
     return (
         f'<article class="card" id="android"><h3>{escape(text["android_title"])}</h3>\n'
-        f'<p><bdi dir="ltr">v{ANDROID_VERSION} · Android 7.0+ · ARM64 · 52.8 MB</bdi></p>\n'
+        f'<p><bdi dir="ltr">v{ANDROID_VERSION} · Android 7.0+ · ARM64 · 65.1 MB</bdi></p>\n'
         f'<p>{escape(text["android_offline"])}</p>\n'
         f'<div class="row"><a class="btn primary" href="{apk}">{escape(text["android_get"])}</a>'
         f'<a href="{apk}.sha256">{escape(text["android_checksum"])}</a>'
