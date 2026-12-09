@@ -229,7 +229,6 @@ def main_submit(lang):
 <p class="lb-caveat">{INFO}<span>{t["opening"]}</span></p>
 <p class="lede">{t["intro"]}</p>
 <div class="lb-actions"><a class="btn primary" href="{SUBMISSIONS}SUBMITTING.md">{t["guide"]}</a></div>
-<p class="lb-caveat">{INFO}<span>{t["availability"]}</span></p>
 </div></div>
 <div class="wrap">
 <ol class="lb-steps">
