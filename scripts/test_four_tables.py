@@ -82,25 +82,48 @@ class FourTablesTest(unittest.TestCase):
             card = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
             self.assertIn('<details class="benchmark-notes benchmark-notes-table"><summary>', card.split("</table>", 1)[1])
 
-    def test_rivok_direct_input_follows_defaults_without_entering_the_summary(self):
+    def test_rivok_one_row_uses_direct_lines_and_default_pages_with_visible_summary_disclosures(self):
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "rivok")
-        baseline = copy.deepcopy(card)
-        baseline["results"]["rows"] = [row for row in baseline["results"]["rows"] if not row.get("follows_defaults")]
-        self.assertEqual(f.external_summaries([card], "0.4.6"), f.external_summaries([baseline], "0.4.6"))
-        direct = next(row for row in card["results"]["rows"] if row.get("follows_defaults"))
-        for lang in self.pages:
+        ours, = (row for row in card["results"]["rows"] if row.get("ours"))
+        self.assertEqual(ours["name"], "heocr 0.4.6")
+        self.assertEqual([cell["value"] for cell in ours["cells"]], [1.34, 3.25, 0.38, 1.35, 3.25, 0.43])
+        overview, = f.external_summaries([card], "0.4.6")
+        self.assertEqual(overview["ours"]["figure"], ours["cells"][0])
+        for index, part in enumerate(overview["metrics"]):
+            self.assertEqual(part["ours"]["figure"], ours["cells"][index])
+        for lang, html in self.pages.items():
             table = f.external_table(lang, card)
-            paired = re.search(
-                r'id="(external-rivok-table-row-\d+)"><th scope="row">.*?</tr>'
-                r'<tr class="ours" data-follows="\1"><th scope="row">(.*?)</tr>', table)
-            self.assertIsNotNone(paired)
-            row = paired[2]
-            self.assertIn(direct["name"][lang], row)
-            self.assertIn(m.icon(m.TEXT[lang]["about"], f'<small class="benchmark-fraction">{f.e(direct["note"][lang])}</small>'), row)
-            self.assertEqual(row.count('<span class="star"'), 4)
-            self.assertNotIn("best-mark", row)
-            for note in direct["cell_overlaps"]:
+            row, = re.findall(r'<tr class="ours"[^>]*>(.*?)</tr>', table)
+            self.assertIn(ours["name"], row)
+            self.assertIn(m.icon(m.TEXT[lang]["about"], f'<small class="benchmark-fraction">{f.e(ours["note"][lang])}</small>'), row)
+            self.assertEqual(row.count('<span class="star"'), 6)
+            summary = html.split('id="xs-rivok">', 1)[1].split("</li>", 1)[0]
+            collapsed, expanded = summary.split("</summary>", 1)
+            self.assertIn('class="xs-place with-overlap"', collapsed)
+            self.assertIn(f.e(ours["cell_overlaps"][0]["summary"][lang]), collapsed)
+            for note in ours["cell_overlaps"]:
                 self.assertEqual(row.count(f.e(note[lang])), 2)
+                self.assertIn(f'<small class="xs-overlap-note">* {f.e(note["summary"][lang])}</small>', expanded)
+
+    def test_glotocr_defaults_to_both_sentence_views_with_neutral_comparison(self):
+        card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "glotocr")
+        summary, = f.external_summaries([card], "0.4.6")
+        self.assertEqual(summary["status"], "close")
+        self.assertTrue(summary["flags"]["overlap"])
+        self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.6", "en": "heocr 0.4.6"})
+        for lang, label in (("he", "מערכת להשוואה"), ("en", "Comparison system")):
+            section = self.section("external-benchmarks", lang)
+            row = section.split('id="xs-glotocr">', 1)[1].split("</li>", 1)[0]
+            article = section.split('id="external-glotocr">', 1)[1].split("</article>", 1)[0]
+            self.assertIn('data-paired-columns="1 2"', article)
+            self.assertIn('id="external-glotocr-metric-paired" value="paired" checked', article)
+            self.assertIn(label, row)
+            self.assertIn("xs-star", row)
+            self.assertNotRegex(row, r'\b(?:Best other|We lead|better than|Runner-up)\b|מובילים|הטובה מלבדנו')
+            for block in (row, article):
+                self.assertIn(f.e(card["results"]["notes"][0][lang]), block)
+                self.assertIn(f.e(card["results"]["rows"][0]["overlap"][lang]), block)
+                self.assertIn('<details class="benchmark-notes benchmark-notes-table"><summary>', block)
 
     def test_external_summary_keeps_card_order_and_uses_signed_primary_figures(self):
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))

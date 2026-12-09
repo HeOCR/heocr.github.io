@@ -742,6 +742,7 @@ EXTERNAL_TEXT = {
     "he": {
         "title": "בנצ'מרקים חיצוניים",
         "full_details": "כל הפירוט",
+        "paired": "שתי תצוגות המשפטים",
         "intro": "אחרים יצרו את הבנצ'מרקים האלה. הם אינם חלק מקבוצות הבחינה השמורות של HeOCR. מוצג כאן רק חומר מודפס בכתב עברי. אלא אם נאמר אחרת בכרטיס, את המערכות המוצגות הרצנו אנחנו.",
         "soon": "בקרוב",
         "no_printed": "אין בסט הזה עברית מודפסת",
@@ -751,6 +752,7 @@ EXTERNAL_TEXT = {
     "en": {
         "title": "External benchmarks",
         "full_details": "Full details",
+        "paired": "Both sentence views",
         "intro": "Other teams created these benchmarks. They are separate from HeOCR’s held-out sets. Only printed Hebrew-script material is shown. Unless a card says otherwise, HeOCR ran the systems shown.",
         "soon": "TBA",
         "no_printed": "No printed Hebrew in this set",
@@ -763,7 +765,7 @@ EXTERNAL_SHORT_DESCRIPTIONS = {
     "dictarashi": {"he": "שורות בכתב רש״י", "en": "Rashi script lines"},
     "rivok": {"he": "ספרים ישנים וטקסט סינתטי", "en": "Old books and synthetic text"},
     "hebocrbench": {"he": "מסמכים מודפסים בעברית מודרנית", "en": "Modern Hebrew printed documents"},
-    "glotocr": {"he": "טקסט עברי סינתטי", "en": "Synthetic Hebrew text"},
+    "glotocr": {"he": "סט סינתטי שבנו אחרים", "en": "Synthetic set made by others"},
     "omniparsebench": {"he": "תמונות וקובצי PDF", "en": "Page images and PDFs"},
     "metatr": {"he": "מסמכים במגוון שפות", "en": "Multilingual documents"},
     "churro-ds": {"he": "עמודים מאוספים היסטוריים", "en": "Pages from historical collections"},
@@ -775,15 +777,18 @@ EXTERNAL_PART_COUNTS = {"rivok": 3, "omniparsebench": 2, "cc-ocr-mtvqa-rrc-mlt":
 EXTERNAL_METRIC_NAMES = {"rivok": {"he": "שגיאות תווים", "en": "Character errors"}}
 
 
-def external_metric(spec, rows, primary_index, selected):
+def external_metric(spec, rows, primary_index, selected, *, interval_places=1):
     """Rank the visible figures for one metric, with at most one HeOCR row."""
     higher = spec.get("higher", False)
     measured = []
     for row in rows:
         cell = row["cells"][primary_index] or {}
         if not cell.get("not_shown") and cell.get("value") is not None:
+            summary_overlap = next((block.get("summary") for block in row.get("cell_overlaps", ())
+                                    if primary_index + 1 in block["columns"]), None)
             measured.append({"name": row["name"], "figure": cell, "ours": row is selected,
-                             "overlap": row.get("overlap"), "note": row.get("note")})
+                             "overlap": row.get("overlap"), "note": row.get("note"),
+                             "summary_overlap": summary_overlap, "interval_places": row.get("interval_places", interval_places)})
     measured.sort(key=lambda row: Fraction(str(row["figure"]["value"])), reverse=higher)
     previous = None
     for index, row in enumerate(measured, 1):
@@ -798,19 +803,20 @@ def external_metric(spec, rows, primary_index, selected):
             "systems": measured, "ours": ours, "other": other}
 
 
-def external_standing(metric):
-    """A non-leading result is close only when both published intervals intersect."""
+def external_standing(metric, *, neutral=False):
+    """Use intersecting published intervals for Close where no lead is stated."""
     if not metric or not metric["ours"]:
         return "none"
     ours, other = metric["ours"], metric["other"]
     if not other:
         return "measured"
-    if ours["rank"] == 1:
+    first = ours["rank"] == 1
+    if first and not neutral:
         return "lead"
     intervals = [row["figure"].get("interval") for row in (ours, other)]
     if all(intervals) and max(bounds[0] for bounds in intervals) <= min(bounds[1] for bounds in intervals):
         return "close"
-    return "behind"
+    return "measured" if first else "behind"
 
 
 def external_summaries(cards, current_release):
@@ -826,7 +832,7 @@ def external_summaries(cards, current_release):
         results = card.get("results") or {}
         released = []
         for row in results.get("rows", ()):
-            if not row.get("ours") or row.get("follows_defaults"):
+            if not row.get("ours"):
                 continue
             name = row["name"]["en"] if isinstance(row["name"], dict) else row["name"]
             match = re.fullmatch(r"heocr (\d+\.\d+\.\d+)(?:, (.+))?", name)
@@ -837,11 +843,14 @@ def external_summaries(cards, current_release):
         chosen = max(released, key=lambda row: row[:2], default=None)
         selected = chosen[3] if chosen else None
         rows = [row for row in results.get("rows", ()) if row is selected or not row.get("ours")]
-        metrics = [external_metric(spec, rows, index, selected) for index, spec in enumerate(results.get("columns", ()))]
+        interval_places = results.get("interval_places", 1)
+        metrics = [external_metric(spec, rows, index, selected, interval_places=interval_places)
+                   for index, spec in enumerate(results.get("columns", ()))]
         primary = metrics[0] if metrics else None
         ours = primary["ours"] if primary else None
         other = primary["other"] if primary else None
         card_id = card["id"]
+        neutral = results.get("neutral_comparison", False)
         summaries.append({
             "id": card_id,
             "name": card["name"],
@@ -854,10 +863,11 @@ def external_summaries(cards, current_release):
             "metric": primary,
             "metrics": metrics,
             "metric_name": EXTERNAL_METRIC_NAMES.get(card_id),
-            "status": external_standing(primary),
+            "status": external_standing(primary, neutral=neutral),
+            "neutral_comparison": neutral,
             "notes": results.get("notes", ()),
             "part_count": EXTERNAL_PART_COUNTS.get(card_id, 0),
-            "flags": {"overlap": bool(selected and selected.get("overlap")), "older_version": bool(chosen and chosen[0] < current),
+            "flags": {"overlap": bool(ours and (ours["overlap"] or ours["summary_overlap"])), "older_version": bool(chosen and chosen[0] < current),
                       "not_measured": ours is None, "several_parts": card_id in EXTERNAL_PART_COUNTS},
         })
     return summaries
@@ -891,12 +901,8 @@ def external_table(lang, card):
         cells = entry["cells"]
         if len(cells) != len(columns) or all(cell is None for cell in cells):
             raise tables.DataError(f'{name}: invalid cells for {entry["name"]}')
-        attached = entry.get("follows_defaults", False)
-        if attached:
-            if not rows or not rows[-1]["ours"] or rows[-1]["follows"] is not None or not entry.get("ours"):
-                raise tables.DataError(f"{name}: the direct-input row must follow the default row")
-            if not re.fullmatch(r"[0-9a-f]{64}", entry.get("source_sha256", "")):
-                raise tables.DataError(f"{name}: the direct-input row needs a scorer file SHA-256")
+        if "source_sha256" in entry and not re.fullmatch(r"[0-9a-f]{64}", entry["source_sha256"]):
+            raise tables.DataError(f"{name}: invalid row scorer file SHA-256")
         cell_overlaps = {column: block[lang] for block in entry.get("cell_overlaps", ()) for column in block["columns"]}
         figures = {}
         for column, cell in zip(columns, cells):
@@ -913,7 +919,7 @@ def external_table(lang, card):
                     raise tables.DataError(f'{name}: a count that does not match its value for {entry["name"]}')
                 figure["count"] = (passed, of)
             if "interval" in cell:
-                figure["extra"] = tables.detail(tables.STR[lang], cell, places=2 if attached else 1)
+                figure["extra"] = tables.detail(tables.STR[lang], cell, places=entry.get("interval_places", results.get("interval_places", 1)))
             if column in cell_overlaps:
                 figure["star"] = True
                 figure["extra"] = figure.get("extra", "") + f'<small class="benchmark-fraction">* {e(cell_overlaps[column])}</small>'
@@ -924,8 +930,7 @@ def external_table(lang, card):
         rows.append({"id": i, "family": str(i), "name": short(entry["name"][lang]) if isinstance(entry["name"], dict) else short(entry["name"]), "ours": entry.get("ours", False),
                      "paid": entry.get("paid", False), "about": disclosure, "about_label": main_sets.TEXT[lang]["about"],
                      "star": bool(overlap), "visible": [],
-                     "rank": rows[-1]["rank"] if attached else figures[1].get("value"), "figures": figures,
-                     "follows": rows[-1]["id"] if attached else None,
+                     "rank": figures[1].get("value"), "figures": figures,
                      "choice_rank": next(figure["value"] for figure in figures.values() if "value" in figure)})
     families = [row["family"] for row in rows]
     higher = specs[0].get("higher", False)
@@ -938,25 +943,23 @@ def external_table(lang, card):
     # Use each row's unrounded values for the Show buttons, and retain the initial order for ties.
     head, _, body = table.partition("<tbody>")
     ordered = iter(main_sets.ordered(rows, higher=higher))
-    anchors = {row["follows"] for row in rows if row["follows"] is not None}
-
     def sort_values(match):
-        row = next(ordered)
-        if row["follows"] is not None:
-            return match.group(0)[:-1] + f' data-follows="{table_id}-row-{row["follows"]}">'
-        figures = row["figures"]
+        figures = next(ordered)["figures"]
         attrs = "".join(f' data-sort-{col}="{float(figures[col]["value"])}"' for col in columns if "value" in figures[col])
-        if row["id"] in anchors:
-            attrs += f' id="{table_id}-row-{row["id"]}"'
         return match.group(0)[:-1] + attrs + ">"
 
     table = head + "<tbody>" + re.sub(r'<tr(?: class="[^"]*")?>', sort_values, body)
     t = TEXT[lang]
     all_label = t["lit_both"] if len(columns) == 2 else t["choice_all"]
+    paired = results.get("paired_columns")
+    options = [("all", all_label), *zip(map(str, columns), labels)]
+    if paired:
+        options.insert(0, ("paired", EXTERNAL_TEXT[lang]["paired"]))
     controls = choice_inputs(f'external-{card["id"]}-metric', t["lit_show"],
-                             [("all", all_label), *zip(map(str, columns), labels)], "all")
+                             options, "paired" if paired else "all")
     directions = " ".join(str(column) for column, spec in zip(columns, specs) if spec.get("higher", False))
-    return (f'<div class="controls external-controls" hidden data-higher="{directions}">{controls}</div>{table}')
+    pair_attr = f' data-paired-columns="{e(" ".join(map(str, paired)))}"' if paired else ""
+    return (f'<div class="controls external-controls" hidden data-higher="{directions}"{pair_attr}>{controls}</div>{table}')
 
 
 def external_section(lang, cards, current_release):
@@ -1041,19 +1044,18 @@ if (literature) {
 document.querySelectorAll('.external-controls').forEach(function (controls) {
   var table = controls.nextElementSibling.querySelector('table');
   var body = table.tBodies[0], rows = Array.from(body.rows);
-  var sortable = rows.filter(function (row) { return !row.dataset.follows; });
-  var attachments = rows.filter(function (row) { return row.dataset.follows; });
   var higher = controls.dataset.higher.split(' ');
   function showMetric() {
     var selected = controls.querySelector('input:checked').value;
     var all = selected === 'all';
+    var paired = selected === 'paired';
+    var visible = paired ? controls.dataset.pairedColumns.split(' ') : [selected];
     Array.from(table.rows).forEach(function (row) {
       Array.from(row.cells).forEach(function (cell, column) {
-        cell.hidden = !all && column > 0 && String(column) !== selected;
+        cell.hidden = !all && column > 0 && !visible.includes(String(column));
       });
     });
-    rearrange(body, sortable, all ? null : 'data-sort-' + selected, higher.includes(selected));
-    attachments.forEach(function (row) { document.getElementById(row.dataset.follows).after(row); });
+    rearrange(body, rows, all || paired ? null : 'data-sort-' + selected, higher.includes(selected));
   }
   controls.addEventListener('change', showMetric);
   showMetric();

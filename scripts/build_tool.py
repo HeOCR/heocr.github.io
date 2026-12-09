@@ -23,6 +23,7 @@ import shell  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "benchmarks" / "chooser.json"
+IVRIT_HANDWRITING_URL = "https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark"
 AXES = (("doc", ("forms", "office", "literature", "pointed")), ("script", ("print", "handwriting")),
         ("age", ("new", "old")), ("capture", ("scanner", "phone", "pdf")))
 
@@ -40,6 +41,7 @@ STR = {
         "low": "נמוך עדיף", "high": "גבוה עדיף", "main": "המדד הראשי",
         "all": "לכל מדדי הביצועים", "footer": "HeOCR: קוד, מודלים ונתונים פתוחים לקריאת עברית.",
         "noscript": "העמוד מציג את הטבלה המתאימה בעזרת JavaScript. כל המדידות נמצאות גם בעמוד מדדי הביצועים.",
+        "ivrit_licence": "מבוסס על CC BY 4.0, עם תנאים נוספים",
     },
     "en": {
         "title": "Which text extraction tool should I use?",
@@ -54,6 +56,7 @@ STR = {
         "low": "lower is better", "high": "higher is better", "main": "main measure",
         "all": "All benchmarks", "footer": "HeOCR: open code, models and data for reading Hebrew.",
         "noscript": "This page shows the matching table with JavaScript. Every measurement is also on the benchmarks page.",
+        "ivrit_licence": "CC BY 4.0-based, with additional conditions",
     },
 }
 # Which words can stand together. The kind of writing decides the others: the only handwriting set is single lines of recent
@@ -116,6 +119,8 @@ def figure(value: float | None) -> str:
 def set_line(table: dict, lang: str) -> str:
     """The line under the title. A table with a source address (a licence credit) shows it as a link."""
     text, url = table["set_" + lang], table.get("source_url")
+    if url == IVRIT_HANDWRITING_URL:
+        text = text.replace("(CC BY 4.0,", f'({STR[lang]["ivrit_licence"]},', 1)
     if not url:
         return e(text)
     if not url.startswith("https://"):

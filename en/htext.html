@@ -48,7 +48,7 @@
 <p class="lede"><b>Open Hebrew text for training OCR recognizers.</b></p>
 <p class="note">Looking to extract text from a file or an image? Go to the <a href="download.html">download page</a>. This page is for people who build or train models.</p>
 <p class="lede">htext holds 80,179,706 lines of Hebrew text, plain and with niqqud. Every work or document carries its own rights record: its status in Israel and in the US, its licence and its credit line. htext is published as three releases, one per licence (CC0, CC BY, CC BY-SA), so you can pick the terms you need; the core release, htext-cc0, can be used without conditions.</p>
-<p class="note">Updated 2026-12-03. Figures come from each corpus card and are rebuilt from <a href="../htext/corpora.json">corpora.json</a>.</p>
+<p class="note">Updated 2026-12-08. Figures come from each corpus card and are rebuilt from <a href="../htext/corpora.json">corpora.json</a>.</p>
 </div></div>
 <nav class="wrap" aria-label="On this page"><div class="toc"><a href="#releases">Releases</a><a href="#what">What htext is</a><a href="#corpora">Corpora</a><a href="#rights">Rights</a><a href="#use">Download and use</a><a href="#credit">Credit</a><a href="#licence">Licence</a></div></nav>
 <main id="main" class="wrap doc ht">
@@ -82,36 +82,40 @@
 <h2>What htext is</h2>
 <p>htext collects Hebrew text whose rights are clear enough to publish openly, and turns it into training lines for <a href="https://github.com/HeOCR/hocrsyngen">hocrsyngen</a>, HeOCR's synthetic page generator. The generator renders each line onto synthetic pages, so the recognizers learn real Hebrew vocabulary, spelling and punctuation, not only made-up text.</p>
 <p>Each source has its own builder, its own corpus and its own card. A build reads a pinned copy of the source, computes rights per entry, cleans and cuts the text, and checks that no line overlaps HeOCR's evaluation text. Only the files a card lists are published.</p>
-<div class="stats"><div class="stat"><b>80,179,706</b><span>lines</span></div><div class="stat"><b><span dir="ltr">3,873.7 MB</span></b><span>of text</span></div><div class="stat"><b>17</b><span>corpus versions</span></div></div>
+<div class="stats"><div class="stat"><b>80,179,706</b><span>lines</span></div><div class="stat"><b><span dir="ltr">3,896.5 MB</span></b><span>of text</span></div><div class="stat"><b>17</b><span>corpus versions</span></div></div>
 <p class="note">The total adds the line counts of the three published releases (htext-cc0 v1.2, htext-by, htext-by-sa); they are de-duplicated builds from component versions that differ slightly from today’s source repositories, so the per-source counts differ from it slightly.</p>
 </section>
 <section id="corpora">
 <h2>Text sources</h2>
 <div class="source-list">
 <article class="card source-card"><h3>Project Ben-Yehuda</h3>
-<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-pby"><bdi dir="ltr">htext-pby</bdi></a> · CC0 1.0 · 13,573,140 lines (11,921,307 unpointed + 1,651,833 pointed)</p>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-pby"><bdi dir="ltr">htext-pby</bdi></a> · CC0 1.0 · 14,042,643 lines (12,358,292 unpointed + 1,684,351 pointed)</p>
 <details class="versions"><summary>Versions</summary>
 <div class="source-version">
 <h4 id="pby">Project Ben-Yehuda public-domain lines</h4>
-<span class="status">pby-v3.2</span><span class="status">htext-cc0</span>
+<span class="status">pby-v3.3</span><span class="status">htext-cc0</span>
 <p>Prose, articles, memoirs, letters, fables, poetry, reference works and drama transcribed by Project Ben-Yehuda volunteers, cut into lines, plain and with niqqud. Only works in the public domain in Israel are included.</p>
 <div class="tablewrap"><table>
-<thead><tr><th>File</th><th>Variant</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<thead><tr><th>File</th><th>Variant</th><th>Subset</th><th>Lines</th><th>Works</th><th>Size</th></tr></thead>
 <tbody>
-<tr><td><code>pby_lines_il_plain_v3.txt</code></td><td>Israel</td><td>plain</td><td class="num">11,921,307</td><td class="num"><span dir="ltr">542.6 MB</span></td></tr>
-<tr><td><code>pby_lines_il_niqqud_v3.txt</code></td><td>Israel</td><td>niqqud</td><td class="num">1,651,833</td><td class="num"><span dir="ltr">117.6 MB</span></td></tr>
+<tr><td><code>pby_lines_il_plain_v3.3.txt</code></td><td>Israel</td><td>plain</td><td class="num">12,358,292</td><td class="num">16,430</td><td class="num"><span dir="ltr">562.8 MB</span></td></tr>
+<tr><td><code>pby_lines_il_niqqud_v3.3.txt</code></td><td>Israel</td><td>niqqud</td><td class="num">1,684,351</td><td class="num">15,746</td><td class="num"><span dir="ltr">120.2 MB</span></td></tr>
+<tr><td><code>pby_lines_il_us_plain_v3.3.txt</code></td><td>Israel + US</td><td>plain</td><td class="num">425,430</td><td class="num">577</td><td class="num"><span dir="ltr">19.8 MB</span></td></tr>
+<tr><td><code>pby_lines_il_us_niqqud_v3.3.txt</code></td><td>Israel + US</td><td>niqqud</td><td class="num">19,253</td><td class="num">333</td><td class="num"><span dir="ltr">1.4 MB</span></td></tr>
 </tbody></table></div>
+<p class="note"><b>Israel</b>: every line comes from a work that is public domain in Israel. <b>Israel + US</b>: the subset that is also public domain in the US. <b>niqqud</b> lines are pointed; <b>plain</b> lines carry no points.</p>
 <ul class="facts">
 <li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
 <li>Source: <a href="https://benyehuda.org">Project Ben-Yehuda</a> (Public domain (PBY&#x27;s dump licence))</li>
-<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.2">pby-v3.2</a>, 2026-12-03</li>
-<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.2/card/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.3">pby-v3.3</a>, 2026-12-08</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.3/releases/pby-v3.3/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
 <li>Earlier version: pby-v3.1, withdrawn 2026-12-03: replaced after a rights re-check of some works</li>
 <li>Earlier version: pby-v2.1, withdrawn 2026-12-03: replaced after a rights re-check of some works</li>
 <li>Earlier version: pby-v1.1, withdrawn 2026-12-03: replaced after a rights re-check of some works</li>
-<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24770770"><span dir="ltr">10.5281/zenodo.24770770</span></a></li>
-<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.2">HeOCR/htext-pby</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24981932"><span dir="ltr">10.5281/zenodo.24981932</span></a></li>
+<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.3">HeOCR/htext-pby</a></li>
 <li>Text: transcribed by people.</li>
+<li>25,284 of 26,455 catalogue works have lines in this corpus; 714 also in the Israel + US variant.</li>
 </ul>
 </div>
 </details></article>
@@ -500,7 +504,7 @@ grep -E &#x27;_v2\.txt$&#x27; SHA256SUMS | sha256sum -c</code></pre>
 <h2>Credit</h2>
 <p>Follow the attribution terms for CC BY and CC BY-SA material. For CC0 material, HeOCR also asks that you carry these acknowledgements into dataset or model cards. Each source is listed once; the NOTICE and edition files of every version are linked after its credit line.</p>
 <div class="credit-source"><h3>Project Ben-Yehuda</h3>
-<p class="credit">Credit: Project Ben-Yehuda volunteers (<a href="https://benyehuda.org"><bdi dir="ltr">pby-v3.2</bdi></a>)</p>
+<p class="credit">Credit: Project Ben-Yehuda volunteers (<a href="https://benyehuda.org"><bdi dir="ltr">pby-v3.3</bdi></a>)</p>
 </div>
 <div class="credit-source"><h3>The Knesset of Israel</h3>
 <p class="credit">Credit: The Knesset of Israel (Knesset database, plenary records, Divrei ha-Knesset) (<a href="https://main.knesset.gov.il"><bdi dir="ltr">knesset-plenary-v1</bdi></a>)</p>
