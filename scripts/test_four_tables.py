@@ -263,6 +263,7 @@ class FourTablesTest(unittest.TestCase):
                                      ("en", "was not compared in pairs", "page images were sent to the service")):
             section = self.section("wide", lang)
             self.assertNotIn("historical-benchmark", section)
+            self.assertEqual(section.count({"en": "give identical text on these pages", "he": "מפיקות טקסט זהה"}[lang]), 1)
             order, letters = section.split('<div class="view" data-measure="O">')
             for part, measure in ((order, "P"), (letters, "O")):
                 found = self.rows(part)

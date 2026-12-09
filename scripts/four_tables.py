@@ -546,7 +546,8 @@ def wide_section(lang, data, config, wide=None, release=None):
         # one table: every reader and this release, all on the retained pages (lead 12-09, Shay's objection to the split)
         scope = f'{t["release_wide"].format(pages=kept["pages"], documents=kept["documents"])} {t["earlier_count"].format(pages=kept["earlier_pages"])}'
         return (f'<section id="wide" class="wrap domain"><h2>{e(w["title"])} <small class="set-code"><bdi dir="ltr">wide-modern v1</bdi></small></h2>'
-                f'<p class="note">{e(w["lower"])}</p><p class="note">{e(scope)}</p>{controls}{"".join(views)}'
+                f'<p class="note">{e(w["lower"])}</p><p class="note">{e(scope)}</p>'
+                f'{"".join(f"<p class=\"note\">{e(line[lang])}</p>" for line in kept.get("lines", []))}{controls}{"".join(views)}'
                 f'{notes_box(lang, [e(n) for n in w["notes"][:1]] + [e(n) for n in w["notes"][2:]])}</section>\n')
     historical = f'<p class="note">{e(w["set"])}</p>{controls}{"".join(views)}{notes_box(lang, [e(n) for n in w["notes"]])}'
     if release:
