@@ -469,28 +469,29 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn('class="star"', row("old-books")[2])
             self.assertNotIn('class="star"', row("literature")[2])
 
-    def test_the_page_opens_with_our_sets_at_a_glance_one_lean_row_each(self):
-        """Shay 12-10: set · heocr's main figure · place · best other · link; every note behind a marker, the full table's words."""
+    def test_the_page_opens_with_our_sets_at_a_glance_drawn_as_the_external_summary(self):
+        """Shay 12-10: our sets' summary is the external summary card, row for row, read from each set's own full table."""
         for lang, html in self.pages.items():
-            glance_part = re.search(r'<section id="at-a-glance".*?</section>', html, re.S).group(0)
+            part = re.search(r'<section id="at-a-glance".*?</section>', html, re.S).group(0)
             self.assertLess(html.index('id="at-a-glance"'), html.index('id="modern"'))
-            rows = re.findall(r"<tr><th scope=\"row\">(.*?)</th>(.*?)</tr>", glance_part, re.S)
-            anchors = [re.search(r'href="#([^"]+)"', th).group(1) for th, _ in rows]
-            self.assertEqual(anchors, ["modern", "wide", "old-books", "literature", "literature", "handwriting", "office-files", "pdf-files"])
-            for (th, cells), anchor in zip(rows, anchors):
-                self.assertIn(f'id="{anchor}"', html)
-                bare = re.sub(r'<span class="xs-note-body" role="note">.*?</span></span>', "", th + cells, flags=re.S)
-                self.assertNotRegex(bare, r"interval|מרווח|±")                   # no intervals or explanations in the cells
-                tds = re.findall(r"<td[^>]*>(.*?)</td>", bare, re.S)
-                self.assertEqual(len(tds), 4)
-                figure = re.sub(r"<[^>]+>", "", tds[0])
-                self.assertRegex(figure, r"^\d+\.\d+%$")
-                self.assertRegex(re.sub(r"<[^>]+>", "", tds[1]), r"^\d+ (of|מתוך) \d+$")
+            self.assertIn('<div class="xs" role="region" aria-labelledby="xso-title">', part)
+            items = re.findall(r'<li class="xs-item" id="xso-([^"]+)"><details name="xso">(.*?)</details></li>', part, re.S)
+            self.assertEqual([key for key, _ in items], ["modern", "wide", "old-books", "literature-unpointed", "literature-pointed",
+                                                         "handwriting", "office-files", "pdf-files"])
+            for key, body in items:
+                summary = body.split("</summary>", 1)[0]
+                self.assertRegex(summary, r'<span class="xs-status (lead|close|behind)">')
+                self.assertIn('<span class="xs-primary"', summary)
+                self.assertIn('class="xs-strip"', summary)
+                figure = re.search(r'<span class="xs-primary"[^>]*>✦</span><bdi dir="ltr">([\d.]+)%</bdi>', summary).group(1)
+                anchor = re.search(r'<a class="xs-tofull" href="#([^"]+)"', body).group(1)
                 section = re.search(rf'<section id="{anchor}" .*?</section>', html, re.S).group(0)
                 ours = next(r for r in self.rows(section) if "ours" in r[0])
-                self.assertIn(figure, re.sub(r"<[^>]+>", "", ours[3]))             # the full table's own figure
-            for body in re.findall(r'<span class="xs-note-body" role="note">(.*?)</span></span>', glance_part, re.S):
-                self.assertTrue(re.sub(r"<[^>]+>", "", body).strip())
+                shown = re.findall(r"\d+\.\d+", re.sub(r"<[^>]+>", "", ours[3]))
+                self.assertTrue(any(abs(float(x) - float(figure)) < 0.051 for x in shown), (key, figure, shown))   # the full table's own figure
+        standing = {key: re.search(r'xs-status (\w+)', body).group(1) for key, body in re.findall(
+            r'<li class="xs-item" id="xso-([^"]+)"><details name="xso">(.*?)</details></li>', self.pages["en"], re.S)}
+        self.assertEqual(standing["old-books"], "lead")                     # first: leads, as on the external card
 
     def test_one_notes_box_per_section_and_the_page_opens_with_one_sentence(self):
         for key in SECTIONS:

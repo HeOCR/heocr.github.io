@@ -644,7 +644,8 @@ def service_row(lang, config, set_id, lane, columns):
     return {"id": lane, "name": short(NAMES[lane]), "plain": full, "family": main_sets.family_of(config, lane), "paid": spec.get("paid", True), "ours": False,
             "heocr": False, "partial": False, "about": behind_icon(short(full)), "about_label": main_sets.TEXT[lang]["about"],
             "notes": notes, "visible": [f'<span class="row-note">{e(label[lang])}</span>' for label in spec.get("visible", [])],
-            "figures": {c: {"value": Fraction(str(cells[c]["value"])) / 100, "extra": tables.detail(tables.STR[lang], cells[c])} for c in columns}}
+            "figures": {c: {"value": Fraction(str(cells[c]["value"])) / 100, "extra": tables.detail(tables.STR[lang], cells[c]),
+                            **({"interval": cells[c]["interval"]} if cells[c].get("interval") else {})} for c in columns}}
 
 
 def services(set_config):
@@ -663,7 +664,8 @@ def system_figure(lang, config, set_id, lane, column):
     if not cell or cell.get("value") is None:
         raise main_sets.SetError(f"{set_id}: {lane} has no figure")
     notes = [f'<span class="row-note">{e(n[lang])}</span>' for n in config["sets"][set_id].get("view_notes", {}).get(lane, [])]
-    return {"value": Fraction(str(cell["value"])) / 100, "extra": tables.detail(tables.STR[lang], cell, ours=True)}, notes
+    return {"value": Fraction(str(cell["value"])) / 100, "extra": tables.detail(tables.STR[lang], cell, ours=True),
+            **({"interval": cell["interval"]} if cell.get("interval") else {})}, notes
 
 
 def old_books_rows(lang, config, scores):
@@ -798,7 +800,7 @@ def kept_literature_rows(lang, config, scores, release, data=None):
             c = cell["unpointed"]
             parts = [f'{e(label)}{main_sets.rel.numbers(f"{low:.2f}–{high:.2f}")}'
                      for label, (low, high) in ((rt["interval_work"], c["work"]), (rt["interval_book"], c["book"]))]
-            entry["figures"]["unpointed"] = {"value": Fraction(str(c["value"])) / 100,
+            entry["figures"]["unpointed"] = {"value": Fraction(str(c["value"])) / 100, "interval": c["work"],   # ours is by work too
                                              "extra": f'<small class="benchmark-fraction">{"<br>".join(parts)}</small>'}
             if cell.get("blocked"):   # the refusal note counted the earlier set's images; count the retained ones
                 earlier = (f' of {kept["earlier_pages"]} images', f' מתוך {kept["earlier_pages"]} תמונות')
@@ -1287,7 +1289,8 @@ def page(lang, data, config, scores, combined):
         card_section(lang, born_digital_pdf, data["heocr_version"], "pdf-files", mark=True),
         external_section(lang, external, data["heocr_version"]),
     ]
-    at_a_glance = glance.section(lang, data["heocr_version"], glance_specs(lang, config, handwriting, born_digital, born_digital_pdf), RENDERED)
+    at_a_glance = glance.section(lang, data["heocr_version"], glance_specs(lang, config, handwriting, born_digital, born_digital_pdf),
+                                 RENDERED, external_summaries)
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
@@ -1301,20 +1304,18 @@ def glance_specs(lang, config, *cards):
     """Our held-out sets, one row each: the table on this page that holds the set and the column it ranks by."""
     t, codes = TEXT[lang], config["sets"]["p-hist-open"]["code"]
     character = t["col_filtered"]
-    main = f'{t["choice_all"]} · {t["measure_P"]}'
     specs = [
-        {"anchor": "modern", "table": "modern-all-P", "column": "all", "title": t["modern"], "metric": character, "scope": main,
-         "codes": "PH1 · PS-v1 · P-mod-open v0.1", "places": 1, "scale": 100},
-        {"anchor": "wide", "table": "wide-P", "column": "P", "title": WIDE[lang]["title"], "metric": character, "scope": t["measure_P"],
-         "codes": "wide-modern v1", "places": 1, "scale": 1},
-        {"anchor": "old-books", "table": "p-hist-open-table", "column": "filtered", "title": t["old"], "metric": character,
-         "codes": codes, "places": 2, "scale": 100},
+        {"key": "modern", "anchor": "modern", "table": "modern-all-P", "column": "all", "title": t["modern"], "metric": character,
+         "description": f'{t["choice_all"]} · {t["measure_P"]} · PH1 · PS-v1 · P-mod-open v0.1', "scale": 100},
+        {"key": "wide", "anchor": "wide", "table": "wide-P", "column": "P", "title": WIDE[lang]["title"], "metric": character,
+         "description": f'{t["measure_P"]} · wide-modern v1', "scale": 1},
+        {"key": "old-books", "anchor": "old-books", "table": "p-hist-open-table", "column": "filtered", "title": t["old"],
+         "metric": character, "description": codes, "scale": 100},
     ]
     for column in ("unpointed", "pointed"):
-        specs.append({"anchor": "literature", "table": "literature-table", "column": column, "title": f'{t["literature"]} · {t[column]}',
-                      "metric": character, "codes": "PBY-H v1 · PBY-H v0.1", "places": 2, "scale": 100})
+        specs.append({"key": f"literature-{column}", "anchor": "literature", "table": "literature-table", "column": column,
+                      "title": f'{t["literature"]} · {t[column]}', "metric": character, "description": "PBY-H v1 · PBY-H v0.1",
+                      "scale": 100})
     for card, anchor in zip(cards, ("handwriting", "office-files", "pdf-files")):
-        specs.append({"anchor": anchor, "table": f'external-{card["id"]}-table', "column": 1, "title": card["title"][lang],
-                      "metric": card["results"]["columns"][0]["label"][lang], "codes": card["name"], "places": 2, "scale": 100,
-                      "about_is_note": True})        # a card row's "about" is its overlap and note wording, not a description
+        specs.append({"key": anchor, "anchor": anchor, "card": card, "title": card["title"][lang], "description": card["name"]})
     return specs
