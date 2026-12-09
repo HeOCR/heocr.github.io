@@ -234,9 +234,10 @@ class FourTablesTest(unittest.TestCase):
             our_tables = html.split('<section id="external-benchmarks"', 1)[0]
             wide = re.search(r'<section id="wide" .*?</section>', our_tables, re.S).group(0)
             literature = re.search(r'<section id="literature" .*?</section>', our_tables, re.S).group(0)
-            for table in re.findall(r"<table>.*?</table>", wide + literature, re.S):   # this release and the two before it, same pages
+            reports = re.search(r'<section id="reports" .*?</section>', our_tables, re.S).group(0)
+            for table in re.findall(r"<table>.*?</table>", wide + literature + reports, re.S):   # this release and the two before it, same pages
                 self.assertEqual(sorted(r[1].split(" ")[1] for r in self.rows(table) if "ours" in r[0]), ["0.4.6", "0.4.7", "0.4.8"])
-            our_tables = our_tables.replace(wide, "").replace(literature, "")
+            our_tables = our_tables.replace(wide, "").replace(literature, "").replace(reports, "")
             for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
                 rows = self.rows(table)
                 ours = [r for r in rows if "ours" in r[0]]
@@ -254,7 +255,7 @@ class FourTablesTest(unittest.TestCase):
                 ("en", "chosen after a held-out result was known", "chosen after a result on this set was known", "tuned on calibration pages",
                  "tuned on other reports from the same collection"),
                 ("he", "שתוצאה מסט מבחן סגור הייתה ידועה", "שתוצאה על הקבוצה הזאת הייתה ידועה", "כוונו על עמודי כיול", "כוונו על דוחות אחרים מאותו אוסף")):
-            wide, ucw = self.section("wide", lang), self.earlier_comparison("reports", lang)          # wide: one table on the kept pages
+            wide, ucw = self.section("wide", lang), self.section("reports", lang)                     # one table each, on the kept pages
             self.assertEqual((wide.count(wide_order), wide.count(calibration)), (2, 2))       # one table per measure
             self.assertEqual((ucw.count(order), ucw.count(reports), ucw.count(calibration)), (1, 1, 0))
 
@@ -464,7 +465,7 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn('class="star"', official_row[2])
         self.assertNotIn("OpenAI models had a part in completing", self.view("office", "P"))
         reports = [n.removesuffix(" Paid") for n in marked(self.section("reports"), 0, "c")]
-        self.assertEqual(reports, ["Gemini 3.8 Flash"])                                      # higher is better there
+        self.assertEqual(reports, ["Mistral OCR 4.1"])                                       # higher is better there (retained pages)
         lowest = {0: "OpenAI gpt-6.1-terra", 1: "Gemini 3.8 Flash"}                        # literature, retained pages
         for column, winner in lowest.items():
             for kind in ("c", "o"):
@@ -578,20 +579,24 @@ class FourTablesTest(unittest.TestCase):
         self.assertNotIn("ahead of", self.pages["en"])
         self.assertNotIn("beats", self.pages["en"])
 
-    def test_resized_release_rows_are_separate_from_the_earlier_comparisons(self):
+    def test_kept_reports_is_one_table_with_three_releases_two_places_and_the_caveats_on_this_one(self):
+        kept = self.release["kept"]["reports"]
         for lang in self.pages:
-            for key, metrics in (("reports", ("recall",)),):     # wide and literature: one kept-page table each
-                with self.subTest(lang=lang, key=key):
-                    current, earlier = self.section(key, lang).split('<details class="method historical-benchmark">', 1)
-                    rows = self.rows(current)
-                    self.assertEqual(len(rows), 1)
-                    self.assertTrue(rows[0][1].startswith(self.current_reader))
-                    self.assertEqual(self.values(rows[0][3]), [f'{self.release["sets"][key][m]["value"]:.2f}%' for m in metrics])
-                    self.assertNotIn("best-mark", current)
-                    self.assertNotIn(self.current_reader, earlier)
-                    self.assertIn(self.previous_reader, earlier)
-            statement = "The denominator changed" if lang == "en" else "המכנה השתנה"
-            self.assertIn(statement, self.section("reports", lang))
+            with self.subTest(lang=lang):
+                html = self.section("reports", lang)
+                self.assertNotIn("historical-benchmark", html)
+                self.assertEqual(html.count("<table"), 1)
+                self.assertIn(str(kept["earlier_pages"]), html)
+                self.assertEqual(html.count({"en": "give identical text on these pages", "he": "מפיקות טקסט זהה"}[lang]), 1)
+                ours = {r[1].split(" ")[1]: r for r in self.rows(html) if "ours" in r[0]}
+                self.assertEqual(sorted(ours), ["0.4.6", "0.4.7", "0.4.8"])
+                for version, row in ours.items():
+                    self.assertEqual(self.values(row[3])[:1], [f'{kept["ours"][version]["value"]:.2f}%'])
+                order = "chosen after a held-out result was known" if lang == "en" else "שתוצאה מסט מבחן סגור הייתה ידועה"
+                self.assertEqual([order in ours[v][2] for v in ("0.4.6", "0.4.7", "0.4.8")], [False, False, True])
+                others = [r for r in self.rows(html) if "ours" not in r[0]]
+                self.assertEqual(len(others), len(kept["rows"]))
+                self.assertFalse(any("djusted" in r[3] or "מותאם" in r[3] for r in others))       # baselines: plain interval only
 
     def test_kept_pages_give_one_wide_table_with_every_reader_and_this_release(self):
         wide = json.loads(f.WIDE_SCAN.read_text(encoding="utf-8"))

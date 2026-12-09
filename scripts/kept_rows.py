@@ -118,6 +118,33 @@ def literature_block(pbyh, pointed, source, pointed_source):
     return block
 
 
+UCW_LANES = ("rivok-full", "rivok-lite", "rivok-paddle", "tessdata-best", "tessdata-fast", "claude-haiku-5-5", "gemini-3-8-flash",
+             "google-vision", "google-docai", "gpt-6.1-terra", "mistral-ocr-4")
+EARLIER_UCW_PAGES = 335
+
+
+def ucw_block(result, source):
+    """UC-W on the retained pages: field recall (already in percent) per reader, and heocr 0.4.8, 0.4.7 and 0.4.6."""
+    lanes = result["lanes"]
+    rows = {lane: {"value": lanes[lane]["field_recall_pct"], "interval": list(lanes[lane]["ci95"])}
+            for lane in UCW_LANES if lane in lanes}          # a reader with no lane in the file gets no row, as before
+    ours, hits = {}, {}
+    for lane, version in LIT_OURS.items():
+        cell = lanes[lane]
+        hits[version] = (cell["hits"], cell["blank_pages"])
+        ours[version] = {"value": cell["field_recall_pct"], "evaluations": result["n_evaluations"], "interval": list(cell["ci95"])}
+        if cell.get("adjusted_ci95"):                          # the file has it for this release only
+            ours[version].update(adjusted_interval=list(cell["adjusted_ci95"]), adjusted_of=result["n_evaluations"])
+        if "heocr-" + version in WHEELS:
+            ours[version]["notes"] = [wheel_note("heocr-" + version)]
+    block = {"pages": result["counts"]["pages"], "reports": result["counts"]["reports"], "values": result["counts"]["values"],
+             "evaluations": result["n_evaluations"], "earlier_pages": EARLIER_UCW_PAGES, "rows": rows, "ours": ours, "source": source}
+    alike = [v for v in LIT_OURS.values() if hits[v] == hits["0.4.8"]]
+    if len(alike) > 1:
+        block["lines"] = [same_text(alike)]          # equal counts here; eval compared the texts (0 differing pages)
+    return block
+
+
 def checked(path, digest):
     body = Path(path).read_bytes()
     assert hashlib.sha256(body).hexdigest() == digest, "not the signed bytes"
@@ -132,6 +159,8 @@ def main(argv):
     elif section == "literature":        # PBY-H kept result, then the release's pointed result (24 pages, not resized)
         (pbyh, source), (pointed, pointed_source) = checked(path, digest), checked(*more)
         block = literature_block(pbyh, pointed, source, pointed_source)
+    elif section == "reports":
+        block = ucw_block(*checked(path, digest))
     else:
         raise SystemExit(f"not wired: {section}")
     release.setdefault("kept", {})[section] = block

@@ -54,7 +54,9 @@ class FillTest(unittest.TestCase):
         self.run_fill("--check")
         html = tables.page("en", data)
         self.assertIn("4.1%", html)
-        self.assertIn("in preparation", html)                              # the unfilled cells say so; no figure is invented
+        import four_tables                                                 # the tables on this page now come from kept results:
+        pending = four_tables.cell_html("en", {"figures": {"c": {"status": "pending"}}}, "c")
+        self.assertIn("in preparation", pending)                           # an unfilled cell says so; no figure is invented
 
     def test_a_changed_file_a_missing_pointer_and_a_hand_edit_are_all_refused(self):
         self.run_fill()
