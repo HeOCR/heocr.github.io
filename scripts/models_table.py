@@ -29,7 +29,7 @@ MODEL_ROWS = (
     ((("heocr-tess-modern v1.0", f"{HF}/heocr-tess-modern/tree/d3a9c4214bfd04ff9701e724057853d272703c92"),), "package", "Apache-2.0"),
     ((("heocr-tess-oldprint v1.1", f"{OLD_PRINT_HUB}/tree/{OLD_PRINT_REVISION}"),
       ("heocr-tess-literature v1.0", f"{HF}/heocr-tess-literature/tree/3d0ac705c1160de30655d981e66474e9c396e2b2"),
-      ("heocr-tess-pointed v1.0", f"{HF}/heocr-tess-pointed/tree/729d1dd7202b29dae8985bcaa229788aa13c0256"), "MEASURED"), "download", "Apache-2.0"),
+      ("heocr-tess-pointed v1.0", f"{HF}/heocr-tess-pointed/tree/729d1dd7202b29dae8985bcaa229788aa13c0256")), "download", "Apache-2.0"),
     ((("heocr-flatten-uvdoc v1.0", f"{HF}/heocr-flatten-uvdoc/tree/0ba4107b4c4fbd58336e398a102c027c9e6276af"), "UVDOC"), "package", "MIT"),
     ((("PP-OCRv5 mobile", "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/tree/e6f4fa85f00e168c862bc462aebca69eef9b3d3d"), "PADDLE"), "package", "Apache-2.0"),
     ((("heocr-order v1.0", "https://github.com/HeOCR/heocr/blob/v0.4.6/src/heocr/models_data/order.onnx"),), "package", "Apache-2.0"),
@@ -55,7 +55,7 @@ def table(lang: str) -> str:
                 names.append(f'<bdi dir="ltr">{pad}</bdi>')
             else:
                 names.append(f'<bdi dir="ltr">{html.escape(part)}</bdi>')
-        model = " ".join(names) if len(parts) != 4 else '<bdi dir="ltr">' + ", ".join(names[:3]) + " " + names[3] + "</bdi>"
+        model = " ".join(names) if len(parts) != 3 else '<bdi dir="ltr">' + ", ".join(names) + "</bdi>"
         rows += (f'        <tr><th scope="row">{html.escape(label)}</th><td>{model}</td>'
                  f'<td>{html.escape(t["models_" + where])}</td><td><bdi dir="ltr">{licence}</bdi></td></tr>\n')
     head = "".join(f'<th scope="col">{html.escape(h)}</th>' for h in t["models_head"])
