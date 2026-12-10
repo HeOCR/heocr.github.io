@@ -10,6 +10,7 @@ import main_sets
 TEXT = {
     "he": {
         "title": "במבט אחד",
+        "script": "סוג כתב", "printed": "מודפס", "handwritten": "כתב יד",
         "primary": "המדד הראשי", "overlap": "חפיפה אפשרית עם נתוני האימון",
         "key_close": "קרובים: מרווחי הסמך חופפים",
         "key_scale": "כל פס בקנה מידה משלו", "key_rank": "הדירוג לפי המערכות המוצגות",
@@ -30,6 +31,7 @@ TEXT = {
     },
     "en": {
         "title": "At a glance",
+        "script": "Script", "printed": "Printed", "handwritten": "Handwritten",
         "primary": "primary figure", "overlap": "possible overlap with training data",
         "key_close": "Close: confidence intervals overlap",
         "key_scale": "Each strip has its own scale", "key_rank": "Ranks cover the systems shown",
@@ -184,7 +186,7 @@ def detail(row, t, lang):
     return f'<div class="xs-detail">{"".join(out)}</div>'
 
 
-def row_html(row, t, lang, prefix="xs"):
+def row_html(row, t, lang, prefix="xs", script=False):
     status, metric = row["status"], row["metric"]
     state_label = escape(localized(row["status_label"], lang)) if row["status_label"] else t[status]
     other_label = t["comparison_system"] if row["neutral_comparison"] else t["best_other"]
@@ -234,7 +236,8 @@ def row_html(row, t, lang, prefix="xs"):
         elif disclosure:
             place = f'<span class="xs-place">{place_text(metric, t)}</span>'
     mark = f'<span class="xs-status {status}"><i aria-hidden="true"></i>{state_label}</span>'
-    summary = (f'<summary><span class="xs-row">{mark}{bench}{ours}{place}'
+    script_cell = f'<span class="xs-script">{t[row["script"]] if row.get("script") else DASH}</span>' if script else ""
+    summary = (f'<summary><span class="xs-row">{mark}{bench}{script_cell}{ours}{place}'
                f'<span class="xs-gapcol">{strip(row, t, other_label)}{other}</span>'
                f'<span class="xs-open" title="{t["details"]}">{CHEV}</span></span></summary>')
     return f'<li class="xs-item" id="{prefix}-{escape(row["id"])}"><details name="{prefix}">{summary}{detail(row, t, lang)}</details></li>\n'
@@ -246,9 +249,11 @@ def card(rows, lang, *, prefix="xs", text=None):
     key = (f'<ul class="xs-key"><li><span class="xs-primary">✦</span>{t["primary"]}</li>'
            + (f'<li><span class="xs-star">*</span>{t["overlap"]}</li>' if any(row["flags"]["overlap"] for row in rows) or prefix == "xs" else "")
            + f'<li>{t["key_close"]}</li><li>{t["key_rank"]}</li><li>{t["key_scale"]}</li></ul>')
+    script = any(row.get("script") for row in rows)  # a script-type column (printed / handwritten) when any row names one
     cols = (f'<div class="xs-cols" aria-hidden="true"><span>{t["standing"]}</span><span>{t["benchmark"]}</span>'
-            f'<span>HeOCR <span class="xs-primary">✦</span></span><span>{t["place"]}</span><span></span></div>')
-    items = "".join(row_html(row, t, lang, prefix) for row in rows)
-    return (f'<div class="xs" role="region" aria-labelledby="{prefix}-title"><div class="xs-head">'
+            + (f'<span>{t["script"]}</span>' if script else "")
+            + f'<span>HeOCR <span class="xs-primary">✦</span></span><span>{t["place"]}</span><span></span></div>')
+    items = "".join(row_html(row, t, lang, prefix, script) for row in rows)
+    return (f'<div class="xs{" has-script" if script else ""}" role="region" aria-labelledby="{prefix}-title"><div class="xs-head">'
             f'<h3 id="{prefix}-title"><span class="bb" data-tag="h3 · summary">{t["title"]}</span></h3>{key}</div>'
             f'{cols}<ul class="xs-list">\n{items}</ul></div>\n')

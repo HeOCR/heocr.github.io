@@ -59,6 +59,12 @@
 .xs-cols { padding: 10px var(--xs-pad) 8px; font: 600 var(--fs-micro)/1.3 var(--font-body); color: var(--muted); border-bottom: 1px solid var(--line); }
 .xs-cols span { white-space: nowrap; }
 
+/* the script-type column (printed / handwritten): only on a card whose rows name one (the external summary) */
+.xs.has-script :is(.xs-cols, .xs-row) { grid-template-columns: var(--xs-chip-w) minmax(0, 1.1fr) 6.6em minmax(10em, 1fr) 6.4em 22px;
+  grid-template-areas: "status bench script ours place open" ". gap gap gap gap ."; }
+.xs.has-script .xs-cols { grid-template-areas: none; }
+.xs-script { grid-area: script; font-size: var(--fs-small); color: var(--muted); }
+
 /* ---------- a row ---------- */
 .xs-list { margin: 0; padding: 0; list-style: none; }
 .xs-item { border-bottom: 1px solid var(--line); }
@@ -178,9 +184,13 @@
   .xs-row > * { white-space: normal; }
   .xs-ver, .xs-figure, .xs-place, .xs-status { white-space: nowrap; }
 }
+@container xs (max-width: 45em) {
+  .xs.has-script .xs-row { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "status bench open" "script ours place" "gap gap gap"; }
+}
 @container xs (max-width: 25em) {
   .xs-head, .xs-row, .xs-detail { --xs-pad: 12px; }
   .xs-row { grid-template-areas: "status place open" "bench bench bench" "ours ours ours" "gap gap gap"; }
+  .xs.has-script .xs-row { grid-template-areas: "status place open" "bench bench bench" "script ours ours" "gap gap gap"; }
   .xs-name { font-size: 0.95rem; }
   .xs-detail :is(th, td) { padding: 6px 8px; }
 }
@@ -190,6 +200,7 @@
 @container xs (max-width: 16em) {
   .xs-ver, .xs-figure, .xs-place, .xs-status { white-space: normal; }
   .xs-row { grid-template-areas: "status open" "place place" "bench bench" "ours ours" "gap gap"; grid-template-columns: minmax(0, 1fr) auto; }
+  .xs.has-script .xs-row { grid-template-areas: "status open" "place place" "bench bench" "script script" "ours ours" "gap gap"; }
   .xs-place { text-align: start; }
 }
 [dir="rtl"] .xs-strip .better svg { transform: scaleX(-1); }  /* the arrow points out of the better end */

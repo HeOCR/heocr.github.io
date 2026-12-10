@@ -2,6 +2,7 @@
   {
     "id": "dictarashi",
     "name": "DictaRashi",
+    "script": "printed",
     "description": {
       "en": "Rashi script lines (DictaRashi's public test set, 1,120 lines).",
       "he": "שורות בכתב רש״י (סט הבדיקה הפומבי של DictaRashi, ‏1,120 שורות)."
@@ -404,6 +405,7 @@
   {
     "id": "rivok",
     "name": "Rivok Labs benchmark",
+    "script": "printed",
     "description": {
       "en": "Printed Hebrew part of Rivok Labs' public benchmark: 1,087 old-book lines, 180 synthetic mixed lines and 9 pages, each group on its own. We ran heocr; every other row is Rivok Labs' published output, re-scored by us on the same images. The vendor ran the original benchmark. On the other rows the asterisk says that overlap was not checked.",
       "he": "החלק בעברית מודפסת מהמדד הפומבי של Rivok Labs:‏ 1,087 שורות מספרים ישנים, 180 שורות מעורבות סינתטיות ו־9 עמודים, כל קבוצה לבדה. את heocr הרצנו אנחנו; כל שורה אחרת היא הפלט ש־Rivok Labs פרסמה, שמדדנו מחדש על אותן תמונות. המדד המקורי נערך בידי החברה שפיתחה אותו. בשאר השורות הכוכבית מציינת שהחפיפה לא נבדקה."
@@ -1317,6 +1319,7 @@
   {
     "id": "hebocrbench",
     "name": "HebOCRBench v1",
+    "script": "printed",
     "sources": {
       "HebOCRBench v1": "https://huggingface.co/datasets/ssdataanalysis/hebocrbench-v1"
     }
@@ -1324,6 +1327,7 @@
   {
     "id": "glotocr",
     "name": "GlotOCR Bench",
+    "script": "printed",
     "description": {
       "he": "החלק בכתב עברי בסט סינתטי שבנו אחרים (טקסט מרונדר).",
       "en": "Hebrew-script part of a synthetic set made by others (rendered text)."
@@ -2707,6 +2711,7 @@
   {
     "id": "omniparsebench",
     "name": "OmniParseBench",
+    "script": "printed",
     "description": {
       "en": "The 30 Hebrew-script tests of Datalab's OmniParseBench, from 5 documents: 18 on page images and 12 on PDF files. On the PDF files heocr read the file's own text layer, not OCR, so the two parts are shown apart and are not added. We ran heocr; every other row is the owner's published result, on the image tests only. Of the 51 systems in the owner's results, 7 passed more image tests than heocr and 4 passed as many. All 11 are shown, with 4 others. Datalab, which made the benchmark, also makes six of the systems shown (Datalab accurate and balanced, Surya OCR 2 and 2.5, chandra-ocr-2, Indra OCR); they are six of the 7 that passed more image tests than heocr.",
       "he": "30 הבדיקות בכתב עברי של OmniParseBench מבית Datalab, מתוך 5 מסמכים: 18 על תמונות עמוד ו־12 על קובצי PDF. בקובצי ה־PDF קרא heocr את שכבת הטקסט שבקובץ עצמו, ולא בזיהוי תווים, ולכן שני החלקים מוצגים בנפרד ואינם מחוברים. את heocr הרצנו אנחנו; כל שורה אחרת היא התוצאה שפרסם בעל המדד, בבדיקות התמונה בלבד. מתוך 51 המערכות בתוצאות של בעל המדד, 7 עברו יותר בדיקות תמונה מ־heocr ו־4 עברו אותו מספר. כל ה־11 מוצגות, ועוד 4. Datalab, שיצרה את המדד, מפתחת גם שש מהמערכות המוצגות (Datalab accurate ו־balanced,‏ Surya OCR 2 ו־2.5,‏ chandra-ocr-2,‏ Indra OCR); הן שש מתוך 7 שעברו יותר בדיקות תמונה מ־heocr."
@@ -3115,36 +3120,28 @@
   {
     "id": "metatr",
     "name": "METATR",
+    "script": "handwritten",
+    "description": {
+      "en": "Handwritten Hebrew: the 10 test pages of METATR labelled Churro-Hebrew, read as whole pages. METATR's Hebrew pages are drawn from CHURRO's test set; the two rows are not independent and are never pooled. Its terms follow those of its sources, CHURRO-DS among them (research use only): we read it to measure, and publish only our scores and counts, never its page images or text.",
+      "he": "עברית בכתב יד: 10 עמודי הבדיקה של METATR שמסומנים Churro-Hebrew, נקראים כעמודים שלמים. עמודי העברית של METATR לקוחים מסט הבדיקה של CHURRO; שתי השורות אינן בלתי תלויות ולעולם אינן מאוחדות. תנאי השימוש בו הם אלה של המקורות שלו, ובהם CHURRO-DS (למטרות מחקר בלבד): קראנו אותו כדי למדוד, ואנחנו מפרסמים רק את הציונים והספירות שלנו, לעולם לא את תמונות העמודים או את הטקסט שלו."
+    },
     "sources": {
       "METATR": "https://huggingface.co/datasets/Teklia/ATR-benchmark"
     },
-    "no_row": {
-      "summary": {
-        "he": "אין עברית מודפסת",
-        "en": "No printed Hebrew"
-      },
-      "text": {
-        "he": "אין בסט הזה עברית מודפסת: כל עשרת העמודים בעברית כתובים בכתב יד. (נבדק ב־8 בדצמבר 2026.)",
-        "en": "No printed Hebrew in this set: its 10 Hebrew pages are all handwritten. (Checked 8 December 2026.)"
-      }
-    }
+    "not_measured_yet": true
   },
   {
     "id": "churro-ds",
     "name": "CHURRO-DS",
+    "script": "handwritten",
+    "description": {
+      "en": "Handwritten Hebrew: the 30 test pages of CHURRO-DS whose main language and script are Hebrew, read as whole pages. METATR's Hebrew pages are drawn from CHURRO's test set; the two rows are not independent and are never pooled. CHURRO-DS may be used for research purposes only: we read it to measure, and publish only our scores and counts, never its page images or text.",
+      "he": "עברית בכתב יד: 30 עמודי הבדיקה של CHURRO-DS שהשפה והכתב העיקריים בהם הם עברית, נקראים כעמודים שלמים. עמודי העברית של METATR לקוחים מסט הבדיקה של CHURRO; שתי השורות אינן בלתי תלויות ולעולם אינן מאוחדות. מותר להשתמש ב־CHURRO-DS למטרות מחקר בלבד: קראנו אותו כדי למדוד, ואנחנו מפרסמים רק את הציונים והספירות שלנו, לעולם לא את תמונות העמודים או את הטקסט שלו."
+    },
     "sources": {
       "CHURRO-DS": "https://github.com/stanford-oval/Churro"
     },
-    "no_row": {
-      "summary": {
-        "he": "אין עברית מודפסת",
-        "en": "No printed Hebrew"
-      },
-      "text": {
-        "he": "אין בסט הזה עברית מודפסת: כל עמודי הבדיקה בעברית כתובים בכתב יד. (נבדק ב־8 בדצמבר 2026.)",
-        "en": "No printed Hebrew in this set: its Hebrew test pages are all handwritten. (Checked 8 December 2026.)"
-      }
-    }
+    "not_measured_yet": true
   },
   {
     "id": "cc-ocr-mtvqa-rrc-mlt",
@@ -3160,7 +3157,7 @@
         "en": "No Hebrew part"
       },
       "text": {
-        "he": "אין חלק בעברית: CC-OCR, \u200fMTVQA ו־RRC-MLT 2019 אינם מפרסמים תת־סט בעברית. (נבדק ב־8 בדצמבר 2026.)",
+        "he": "אין חלק בעברית: CC-OCR, ‏MTVQA ו־RRC-MLT 2019 אינם מפרסמים תת־סט בעברית. (נבדק ב־8 בדצמבר 2026.)",
         "en": "No Hebrew part: CC-OCR, MTVQA and RRC-MLT 2019 publish no Hebrew subset. (Checked 8 December 2026.)"
       }
     }
