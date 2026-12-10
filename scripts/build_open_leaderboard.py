@@ -35,6 +35,17 @@ SCORE_COMMAND = r"""python -m openlb.public_results score \
   --settings 'REPRODUCTION_COMMAND_AND_SETTINGS' \
   --by 'PUBLIC_NAME' --cc0"""
 CHECK_COMMAND = "python -m openlb.public_results check submissions/SET/SYSTEM-VERSION.json"
+# Preview-only proposals. They cannot be published or ranked before eval approval.
+PROPOSED = [
+    ("dictarashi-test", "DictaRashi", "printed"),
+    ("glotocr-heb", "GlotOCR", "printed"),
+    ("rivok-v1-oldbooks", "Rivok old books", "printed"),
+    ("rivok-v1-mixed-he", "Rivok mixed lines", "printed"),
+    ("rivok-v1-pages", "Rivok pages", "printed"),
+    ("omniparse-heb", "OmniParseBench", "printed"),
+    ("churro-ds-heb", "CHURRO-DS", "handwritten"),
+    ("metatr", "METATR", "handwritten"),
+]
 D = SETS = RANKED = SYS = BEST = None
 
 
@@ -175,6 +186,9 @@ def table(l):
               f'<span><span class="lb-none">—</span>{t["legend_none"]}</span>' + (f'<span>{t["legend_avg"]}</span>' if multi else '') + '</p>')
     line_sets = [s for s in RANKED if s.get("measure") == "line"]
     metric = (t["metric"] if multi else t["metric_single"]) + "".join(" " + t["metric_line"].format(s=esc(s[l])) for s in line_sets)
+    if any(s.get("k") == "omniparse-heb" for s in SETS):
+        metric += (" OmniParseBench: שיעור כישלון (נמוך יותר טוב)." if l == "he" else
+                   " OmniParseBench: failure share (lower is better).")
     return (controls + f'<p class="lb-metric">{metric}</p>'
             + f'<div class="lb-tablewrap" role="region" aria-labelledby="lb-cap" tabindex="0"><table class="lb-table" role="table"><caption id="lb-cap" class="benchmark-sr-only">{t["caption"] if multi else t["caption_single"]}</caption>'
             + f'<thead role="rowgroup"><tr role="row">{"".join(head)}</tr></thead>{"".join(rows)}</table></div>' + legend + provenance(l))
@@ -298,6 +312,13 @@ def load_board(a):
             missing.append("scorer SHA-256")
         if missing:
             sys.exit("build_open_leaderboard: the data file lacks: " + ", ".join(missing))
+    if a.proposed_preview:
+        for key, label, script in PROPOSED:
+            he_type = "כתב יד" if script == "handwritten" else "דפוס"
+            en_type = "handwritten" if script == "handwritten" else "printed"
+            data["sets"].append({"k": key, "id": label, "he": label, "en": label,
+                                 "he_sub": he_type + " · ממתין לאישור", "en_sub": en_type + " · awaiting approval",
+                                 "soon": True})
     prepare(data)
 
 
@@ -307,9 +328,12 @@ def main():
     ap.add_argument("--data", type=Path, default=DATA)
     ap.add_argument("--preview", type=Path, help="write here instead of the site (needed for example data)")
     ap.add_argument("--sha256", help="expected SHA-256 of the results JSON (required for release data)")
+    ap.add_argument("--proposed-preview", action="store_true", help="show unapproved set columns in an offline preview only")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     out = (a.preview or ROOT).resolve()
+    if a.proposed_preview and (not a.preview or a.submit_only):
+        sys.exit("build_open_leaderboard: --proposed-preview requires a full offline --preview")
     if a.preview and out.is_relative_to(ROOT):
         sys.exit("build_open_leaderboard: write previews outside the site checkout")
     if not a.submit_only:
