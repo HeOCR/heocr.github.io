@@ -155,6 +155,13 @@ overlap notes. It stays separate from submission results and ranking. Update
 this snapshot with the next release's published evidence and regenerate both
 board pages.
 
+The other published reader figures come from
+`benchmarks/external-benchmarks.json` and the registered v0 results at
+`leaderboard/results.json`. The builder preserves the published input scope
+and states whether HeOCR measured a figure or the authors reported it. These
+references do not enter the submission rankings. Regenerate the bilingual
+board when either source changes.
+
 Only the exact approved release data belongs at `open-leaderboard/results.json`.
 The board build checks the release identity, download links under `links.sets`
 and `links.zenodo`, the public scorer link and its SHA-256, the scoring command
