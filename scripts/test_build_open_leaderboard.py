@@ -146,6 +146,45 @@ class OpenLeaderboardTests(unittest.TestCase):
             self.assertEqual(reference.count('href="benchmarks.html#external-'), 6)
             self.assertIn("תוצאות שפורסמו עבור", board.published_reference("he"))
 
+    def test_other_published_figures_keep_their_source_and_scope(self):
+        data = example()
+        catalog = json.loads(board.CATALOG_PATH.read_text())
+        with patch.object(board, "CATALOG", catalog):
+            board.prepare(board.add_catalog(data))
+            html = board.published_comparisons("en")
+            dicta = html.split('id="published-readers-dictarashi-test"', 1)[1].split("</table>", 1)[0]
+            self.assertIn("1.44% [1.11, 1.81]", dicta)
+            self.assertIn("Measured by HeOCR", dicta)
+            self.assertIn('href="benchmarks.html#external-dictarashi"', dicta)
+            mixed = html.split('id="published-readers-rivok-v1-mixed-he"', 1)[1].split("</table>", 1)[0]
+            self.assertIn("Rivok Paddle", mixed)
+            self.assertIn("3.87%", mixed)
+            self.assertIn("HeOCR scored outputs published by Rivok Labs.", html)
+            omni = html.split('id="published-readers-omniparse-heb"', 1)[1].split("</table>", 1)[0]
+            self.assertIn("Reported by authors", omni)
+            self.assertIn("17/18", omni)
+            self.assertIn("1/18 (5.56%)", omni)
+            self.assertNotIn("/30", omni)
+            self.assertIn("65 original carrier images", html)
+            self.assertIn("56 pixel-matched carrier images", html)
+            self.assertNotIn("Indra OCR", board.table("en"))
+
+    def test_handwriting_catalog_shows_unmeasured_and_pending_separately(self):
+        data = example()
+        catalog = json.loads(board.CATALOG_PATH.read_text())
+        with patch.object(board, "CATALOG", catalog):
+            board.prepare(board.add_catalog(data))
+            for language, labels in (
+                ("en", ("Handwritten", "Not measured yet", "Pending approval")),
+                ("he", ("כתב יד", "טרם נמדד", "ממתין לאישור")),
+            ):
+                catalog_html = board.external_sets(language)
+                for key in ("churro-ds-heb", "metatr"):
+                    row = catalog_html.split(catalog[key]["dataset"], 1)[1].split("</tr>", 1)[0]
+                    for label in labels:
+                        self.assertIn(label, row)
+                self.assertNotIn('data-k="metatr"', board.table(language))
+
     def test_submit_only_builds_two_guides_without_results_or_a_live_board(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

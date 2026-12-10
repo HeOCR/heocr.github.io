@@ -19,7 +19,8 @@ from math import isfinite
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shell  # noqa: E402
-from openlb import EXTERNAL, PUBLISHED, SUBMIT, T, esc  # noqa: E402
+from openlb import EXTERNAL, OTHER_READERS, PUBLISHED, SUBMIT, T, esc  # noqa: E402
+from openlb_published import UNMEASURED, VIEWS, external_readers, registered_readers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "open-leaderboard" / "results.json"
@@ -190,7 +191,11 @@ def table(l):
             sub = external_metric(l, CATALOG[s["k"]])
         label = esc(s[l])
         if s.get("soon"):
-            head.append(f'<th scope="col" role="columnheader" class="lb-soon">{label}<small>{EXTERNAL[l]["pending"]}</small></th>')
+            status = EXTERNAL[l]["pending"]
+            if s["k"] in UNMEASURED:
+                script = EXTERNAL[l][s["script_type"]]
+                status += f' · {script} · {EXTERNAL[l]["unmeasured"]}'
+            head.append(f'<th scope="col" role="columnheader" class="lb-soon">{label}<small>{status}</small></th>')
         else:
             sorted_column = ' aria-sort="ascending"' if s == default_set() else ""
             head.append(f'<th scope="col" role="columnheader" data-k="{s["k"]}" data-set{sorted_column}><button class="lb-sort" type="button"><span>{label}<small>{sub}</small></span>{SORT_AR}</button></th>')
@@ -203,10 +208,11 @@ def table(l):
         last = x["avg"]
         tags = f'<span class="reader-access{" reader-access-open" if x["type"] == "open" else ""}{" reader-access-free-closed" if x["type"] == "free-closed" else ""}">{t["type"][x["type"]]}</span><span class="lb-run">{t["run"][x["run"]]}</span>'
         if x.get("ours"): tags += f'<span class="lb-ours">{t["ours"]}</span>'
-        if x.get("run_by") == "heocr": tags += f'<span class="lb-run">{t["run_by_us"]}</span>'
+        if x.get("run_by") == "heocr" or x.get("ours"):
+            tags += f'<span class="lb-run">{OTHER_READERS[l]["measured"]}</span>'
         vdate = verified(x)
         if vdate: tags += f'<span class="lb-ok" title="{t["legend_ok"]}">{CHECK}{t["verified_word"]}</span>'
-        elif x.get("run_by") != "heocr": tags += f'<span class="lb-self">{t["self_reported"]}</span>'   # a row HeOCR ran is not self-reported
+        elif x.get("run_by") != "heocr" and not x.get("ours"): tags += f'<span class="lb-self">{t["self_reported"]}</span>'   # a row HeOCR ran is not self-reported
         nid = "n-" + l + "-" + re.sub(r"[^A-Za-z0-9_-]", "-", str(x["id"]))
         name = f'{esc(x["name"])} {esc(x["version"])}'
         single_rank = x["ranks"].get(default_set()["k"]) if default_set() else None
@@ -237,11 +243,18 @@ def table(l):
         cells.append(f'<td class="num lb-meta" role="cell" data-k="date" data-v="{x["date"].replace("-", "")}" data-label="{t["date"]}"><bdi dir="ltr">{fdate(x["date"])}</bdi></td>')
         trained = "<br>".join(f'{esc(s[l])}: {t["trained"][d]}' for s in RANKED if x["scores"].get(s["k"]) is not None
                               and (d := (x.get("trained") or {}).get(s["k"], "unknown")) != "unknown")      # only a declared yes or no is shown
+        links = []
+        for s in RANKED:
+            path = x.get("provenance", {}).get(s["k"], {}).get("submission", "")
+            if isinstance(path, str) and re.fullmatch(r"submissions/[a-z0-9-]+/[a-z0-9א-ת-]+\.json", path):
+                label = esc(s["id"])
+                links.append(f'<a href="{SUBMISSIONS}{esc(path)}"><bdi>{label}</bdi></a>')
+        source = f'<dt>{OTHER_READERS[l]["source"]}</dt><dd>{" · ".join(links)}</dd>' if links else ""
         files_url = x.get("files_url")
         files = f'<dt>{t["n_files"]}</dt><dd><a href="{esc(files_url)}" dir="ltr">{t["files"]}</a></dd>' if files_url else ""       # each row's outputs are linked only when the row has a URL
         note = (f'<dl class="lb-note"><dt>{t["n_settings"]}</dt><dd dir="auto">{esc(x["settings"])}</dd><dt>{t["n_by"]}</dt><dd dir="auto">{esc(x["by"])}</dd>'
-                f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{t["n_verified_yes"].format(d=fdate(vdate)) if vdate else t["run_by_us_long"] if x.get("run_by") == "heocr" else t["self_reported_long"]}</dd>'
-                + (f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd>' if trained else "") + f'{files}</dl>')
+                f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{t["n_verified_yes"].format(d=fdate(vdate)) if vdate else t["run_by_us_long"] if x.get("run_by") == "heocr" or x.get("ours") else t["self_reported_long"]}</dd>'
+                + (f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd>' if trained else "") + f'{source}{files}</dl>')
         ncols = 2 + int(multi) + len(SETS) + 2
         rows.append(f'<tbody class="lb-entry" role="rowgroup" data-type="{x["type"]}" data-run="{x["run"]}"><tr class="lb-row" role="row">{"".join(cells)}</tr>'
                     f'<tr class="lb-note-row" role="row" id="{nid}"><td colspan="{ncols}" role="cell">{note}</td></tr></tbody>')
@@ -289,6 +302,8 @@ def main_board(l, root):
     nver = sum(1 for x in SYS if verified(x))
     leader = (f'<div class="lb-leader"><span class="k">{t["leader_k"]}</span><span class="who"><span class="num1">1</span><span dir="ltr">{esc(lead["name"])} <span class="v">{esc(lead["version"])}</span></span></span>'
               f'<span class="sub">{t["leader_sub"].format(a="<b>%.1f</b>" % lead["avg"], v=(t["verified_word"] if verified(lead) else t["self_reported"]))}</span></div>') if lead else ""
+    references = (f'<a class="lb-textlink" href="#published-readers">{EXTERNAL[l]["figures"]}</a>'
+                  if CATALOG and not D.get("example") else "")
     single = default_set()
     default_sort = "avg" if multi_rank() else single["k"] if single else ""
     return f'''<main id="main" class="lb" data-best-label="{t["best"]}" data-default-sort="{esc(default_sort)}">
@@ -297,7 +312,7 @@ def main_board(l, root):
 <div class="lb-head-grid"><div>
 <h1><span class="bb" data-tag="{t["tag"]}">{t["title"]}</span></h1>
 <p class="lede">{t["lede"]}</p>
-<div class="lb-actions"><a class="btn primary" href="open-leaderboard-submit.html">{t["submit"]}</a><a class="btn" href="open-leaderboard-submit.html#step-1">{t["getsets"]}</a><a class="lb-textlink" href="open-leaderboard-submit.html#step-2">{t["format"]}</a></div>
+<div class="lb-actions"><a class="btn primary" href="open-leaderboard-submit.html">{t["submit"]}</a><a class="btn" href="open-leaderboard-submit.html#step-1">{t["getsets"]}</a><a class="lb-textlink" href="open-leaderboard-submit.html#step-2">{t["format"]}</a>{references}</div>
 </div>
 <div>{leader}<p class="lb-stats"><span>{t["stats"].format(n=len(SYS), v=nver, d=fdate(D["updated"]))}</span></p></div>
 </div>
@@ -307,6 +322,7 @@ def main_board(l, root):
 {f'<p class="lb-example">{t["example"]}</p>' if D.get("example") else ""}
 {table(l)}
 {published_reference(l)}
+{published_comparisons(l)}
 {external_sets(l)}
 <div class="lb-bottom"><p>{t["bottom"]}<span class="sub">{t["bottom_sub"]}</span></p><a class="btn primary" href="open-leaderboard-submit.html">{t["submit"]}</a></div>
 </div>
@@ -350,11 +366,78 @@ def published_reference(lang):
             if "overlap" in entry:
                 detail += f'<br>{esc(entry["overlap"][lang])}'
         rows.append(f'<tr><th scope="row"><a href="{link}">{esc(pin[lang])}</a><br>{size}</th>'
-                    f'<td>{figure}</td><td>{detail}</td></tr>')
+                    f'<td>{figure}</td><td>{OTHER_READERS[lang]["measured"]}<br>{detail}</td></tr>')
     return (f'<section class="lb-datasets lb-reference" aria-labelledby="published-heocr">'
             f'<h2 id="published-heocr">{t["heading"].format(system=label)}</h2><p>{t["intro"]}</p>'
             f'<div class="lb-dataset-scroll" role="region" aria-labelledby="published-heocr" tabindex="0">'
             f'<table><thead><tr>{columns}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
+
+
+def published_comparisons(lang):
+    """Show the published comparison scopes alongside the submitted leaderboard."""
+    if D.get("example") or not CATALOG:
+        return ""
+    t = OTHER_READERS[lang]
+
+    def cer(cell):
+        if cell is None or cell.get("not_shown"):
+            return "—"
+        formatted = f'{cell["value"]:.2f}%'
+        if interval := cell.get("interval"):
+            formatted += f" [{interval[0]:.2f}, {interval[1]:.2f}]"
+        return f'<bdi dir="ltr">{formatted}</bdi>'
+
+    def group(key, name, metrics, rows, note=""):
+        columns = "".join(f'<th scope="col">{label}</th>' for label in (t["reader"], *metrics, t["measurement"]))
+        return (f'<details><summary><bdi>{esc(name)}</bdi></summary>{note}'
+                f'<div class="lb-dataset-scroll" role="region" aria-label="{esc(name)}" tabindex="0">'
+                f'<table id="published-readers-{key}"><thead><tr>{columns}</tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table></div></details>')
+
+    def measurement(source, reported=False):
+        label = t["reported" if reported else "measured"]
+        return f'{label} · <a href="{esc(source)}">{t["source"]}</a>'
+
+    groups = []
+    registered = []
+    for reader, version, value, scope in registered_readers():
+        scope_label = t["matched" if scope == 56 else "original"].format(n=scope)
+        label = measurement("/leaderboard/results.json")
+        registered.append(f'<tr><th scope="row"><bdi>{esc(reader)}</bdi><br><bdi>{esc(version)}</bdi></th>'
+                          f'<td>{cer({"value": value})}</td><td>{label}<br>{scope_label}</td></tr>')
+    groups.append(group("p-mod-open-v0", t["registered"], (t["cer"],), registered,
+                        f'<p>{t["registered_scope"]}</p>'))
+
+    for key, (card, records) in external_readers().items():
+        pin = CATALOG.get(key)
+        if not pin:
+            continue
+        omni = card == "omniparsebench"
+        source = f"benchmarks.html#external-{card}"
+        rows = []
+        for row in records:
+            name = row["name"][lang] if isinstance(row["name"], dict) else row["name"]
+            label = measurement(source, reported=omni)
+            if omni:
+                passed, tests = row["score"]["count"]
+                if tests != 18 or not 0 <= passed <= tests:
+                    raise ValueError("The published OmniParse comparison must use 18 image tests")
+                failed = tests - passed
+                scores = (f'<td><bdi dir="ltr">{passed}/{tests}</bdi></td>'
+                          f'<td><bdi dir="ltr">{failed}/{tests} ({100 * failed / tests:.2f}%)</bdi></td>')
+                if row["detail"]:
+                    label += f'<br>{t["omni_overlap"]}'
+            else:
+                scores = f'<td>{cer(row["score"])}</td><td>{cer(row["owner"])}</td>'
+                if row["detail"]:
+                    label += f'<br>{esc(row["detail"][lang])}'
+            rows.append(f'<tr><th scope="row"><bdi>{esc(name)}</bdi></th>{scores}<td>{label}</td></tr>')
+        note = t["omni_scope"] if omni else t["rescored"] if card in ("glotocr", "rivok") else ""
+        metrics = (t["image_passes"], t["image_failures"]) if omni else (t["cer"], t["owner_cer"])
+        groups.append(group(key, pin[lang], metrics, rows, f'<p>{note}</p>' if note else ""))
+
+    return (f'<section class="lb-datasets lb-comparisons" aria-labelledby="published-readers">'
+            f'<h2 id="published-readers">{t["heading"]}</h2><p>{t["intro"]}</p>{"".join(groups)}</section>')
 
 
 def external_metric(lang, pin):
@@ -382,7 +465,7 @@ def external_sets(lang, *, guide=False):
         return ""
     t = EXTERNAL[lang]
     columns = "".join(f'<th scope="col">{t[key]}</th>' for key in
-                      ("set", "script", "units", "metric", "access", "status"))
+                      ("set", "script", "units", "metric", "access", "figures", "status"))
     rows = []
     commands = []
     for key, pin in CATALOG.items():
@@ -395,9 +478,15 @@ def external_sets(lang, *, guide=False):
         units = f'{pin["carriers"]} {t[pin["unit"]]}'
         if "tests" in pin:
             units += f' · {pin["tests"]} {t["tests"]}'
+        figures = "—"
+        if key in VIEWS:
+            url = ("open-leaderboard.html" if guide else "") + f"#published-readers-{key}"
+            figures = f'<a href="{url}">{t["view_figures"]}</a>'
+        elif key in UNMEASURED:
+            figures = t["unmeasured"]
         rows.append(f'<tr><th scope="row"><a href="{source}">{name}</a></th>'
                     f'<td>{t[pin["script_type"]]}</td><td>{units}</td><td>{external_metric(lang, pin)}</td>'
-                    f'<td>{esc(access)}</td><td>{t["approved" if approved else "pending"]}</td></tr>')
+                    f'<td>{esc(access)}</td><td>{figures}</td><td>{t["approved" if approved else "pending"]}</td></tr>')
         if guide:
             extras = "external,omni" if pin["metric"] == "test_pass" else "external"
             install = f"python -m pip install 'heocr-bench[{extras}] @ git+{SCORER}.git@{pin['bench_commit']}'"

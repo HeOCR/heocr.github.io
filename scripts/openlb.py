@@ -162,6 +162,7 @@ EXTERNAL = {
         "title": "External sets", "set": "Set", "script": "Script type", "units": "Units",
         "metric": "Ranking metric", "access": "Licence and access", "status": "Submissions",
         "printed": "Printed", "handwritten": "Handwritten", "pending": "Pending approval", "approved": "Open",
+        "figures": "Published figures", "view_figures": "View figures", "unmeasured": "Not measured yet",
         "line": "lines", "image": "images", "page": "pages", "tests": "tests",
         "micro_cer": "Pooled CER", "test_pass": "Failure share",
         "gated": "Request access and download your copy.", "user-download": "Download your own copy.",
@@ -177,6 +178,7 @@ EXTERNAL = {
         "title": "מערכי הערכה חיצוניים", "set": "מערך", "script": "סוג כתב", "units": "יחידות",
         "metric": "מדד הדירוג", "access": "רישיון וגישה", "status": "הגשות",
         "printed": "דפוס", "handwritten": "כתב יד", "pending": "ממתין לאישור", "approved": "פתוח",
+        "figures": "תוצאות שפורסמו", "view_figures": "לתוצאות", "unmeasured": "טרם נמדד",
         "line": "שורות", "image": "תמונות", "page": "עמודים", "tests": "מבחנים",
         "micro_cer": "שיעור שגיאות תווים מצרפי", "test_pass": "שיעור כישלון",
         "gated": "בקשו גישה והורידו עותק בעצמכם.", "user-download": "הורידו עותק בעצמכם.",
@@ -211,6 +213,36 @@ PUBLISHED = {
         "set": "מערך", "figure": "תוצאה שפורסמה", "details": "פרטי הניקוד",
         "cer": "שיעור שגיאות תווים", "owner": "שיעור שגיאות תווים לפי יוצרי המערך",
         "omni": 'עברו <bdi dir="ltr">{images}</bdi> מבחני זיהוי תווים בתמונות ו־<bdi dir="ltr">{pdfs}</bdi> מבחני שכבת טקסט ב־PDF. המדידה מבוססת על פלטי <bdi dir="ltr">{version}</bdi>, כמפורט בדוח שפורסם.',
+    },
+}
+
+
+OTHER_READERS = {
+    "en": {
+        "heading": "Other published reader figures",
+        "intro": "These figures come from the linked benchmark tables and sit outside the submission rankings. Brackets show 95% intervals where the source reports them.",
+        "reader": "Reader", "cer": "CER", "owner_cer": "CER with authors’ scorer",
+        "image_passes": "Image tests passed", "image_failures": "Image tests failed", "measurement": "Measurement and source",
+        "source": "Published source", "measured": "Measured by HeOCR", "reported": "Reported by authors",
+        "rescored": "HeOCR scored outputs published by Rivok Labs.",
+        "omni_scope": "The authors report the 18 image OCR tests here. The PDF tests have a separate input scope.",
+        "omni_overlap": "The authors say this model helped create or verify some benchmark tests.",
+        "registered": "P-mod-open v0 · registered measurements",
+        "registered_scope": "These earlier figures use the registered image scopes. The submission table uses the public release inputs.",
+        "original": "{n} original carrier images", "matched": "{n} pixel-matched carrier images",
+    },
+    "he": {
+        "heading": "תוצאות שפורסמו למנועים נוספים",
+        "intro": "התוצאות לקוחות מטבלאות המדידה המקושרות ומוצגות בנפרד מדירוג ההגשות. רווחי סמך של 95% מופיעים בסוגריים מרובעים כאשר המקור מציג אותם.",
+        "reader": "מנוע זיהוי", "cer": "שיעור שגיאות תווים", "owner_cer": "שיעור שגיאות תווים לפי מדד המחברים",
+        "image_passes": "מבחני תמונה שעברו", "image_failures": "מבחני תמונה שנכשלו", "measurement": "מדידה ומקור",
+        "source": "מקור התוצאה", "measured": "נמדד בידי HeOCR", "reported": "דווח בידי המחברים",
+        "rescored": "צוות HeOCR חישב את הציונים מפלטים שפרסמה Rivok Labs.",
+        "omni_scope": "המחברים פרסמו כאן תוצאות ל־18 מבחני זיהוי תווים בתמונות. מבחני ה־PDF מבוססים על קלט נפרד.",
+        "omni_overlap": "לפי המחברים, המודל השתתף ביצירה או באימות של חלק ממבחני המערך.",
+        "registered": "P-mod-open v0 · מדידות רשומות",
+        "registered_scope": "התוצאות הקודמות מחושבות על קבוצות התמונות של המדידה הרשומה. טבלת ההגשות משתמשת בקלט של הגרסה הציבורית.",
+        "original": "{n} תמונות מקור", "matched": "{n} תמונות תואמות פיקסלים",
     },
 }
 
