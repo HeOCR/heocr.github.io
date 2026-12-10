@@ -15,10 +15,11 @@ import json
 import re
 import sys
 from pathlib import Path
+from math import isfinite
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shell  # noqa: E402
-from openlb import SUBMIT, T, esc  # noqa: E402
+from openlb import EXTERNAL, SUBMIT, T, esc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "open-leaderboard" / "results.json"
@@ -35,7 +36,57 @@ SCORE_COMMAND = r"""python -m openlb.public_results score \
   --settings 'REPRODUCTION_COMMAND_AND_SETTINGS' \
   --by 'PUBLIC_NAME' --cc0"""
 CHECK_COMMAND = "python -m openlb.public_results check submissions/SET/SYSTEM-VERSION.json"
-D = SETS = RANKED = SYS = BEST = None
+CATALOG_PATH = ROOT / "open-leaderboard" / "external-sets.json"
+CATALOG = {}
+D = SETS = RANKED = ACTIVE = SYS = BEST = None
+
+
+def add_catalog(data):
+    """Join the intake catalog to published scores without changing the release JSON."""
+    published = {entry["k"]: entry for entry in data["sets"]}
+    sets = [entry for entry in data["sets"] if entry["k"] not in CATALOG]
+    if any("script_type" in entry for entry in sets):
+        raise ValueError("Published external set is missing from the intake catalog")
+    for key, pin in CATALOG.items():
+        entry = {"k": key, "id": pin["display_id"], "en": pin["en"], "he": pin["he"],
+                 "release": pin["dataset_revision"], "metric": pin["metric"], "script_type": pin["script_type"]}
+        if key in published and published[key] != entry:
+            raise ValueError(f"Published set identity differs from the catalog: {key}")
+        for row in data["systems"]:
+            value = row["scores"].get(key)
+            if value is None:
+                continue
+            if pin["approved"] is not True:
+                raise ValueError(f"Published score for a set pending approval: {key}")
+            if key not in published:
+                raise ValueError(f"No published set identity for {key}")
+            proof = row.get("provenance", {}).get(key, {})
+            fields = ("dataset_revision", "manifest_sha256", "bench_commit", "scorer_version",
+                      "headline_view", "carriers")
+            if any(proof.get(field) != pin[field] for field in fields):
+                raise ValueError(f"Published score pins differ from the catalog: {key}")
+            if pin["metric"] == "test_pass":
+                passed, denominator = proof.get("passed"), pin["tests"]
+                if type(passed) is not int or not 0 <= passed <= denominator:
+                    raise ValueError(f"Invalid passed count: {key}")
+                numerator = denominator - passed
+                valid = proof.get("tests") == denominator
+            else:
+                numerator, denominator = proof.get("edits"), pin["chars"]
+                valid = proof.get("chars") == denominator and type(numerator) is int and numerator >= 0
+            if not valid or value != 100 * numerator / denominator:
+                raise ValueError(f"Published score differs from its counts: {key}")
+            owner = proof.get("owner_metric")
+            if pin["owner_metric"]:
+                if (not isinstance(owner, dict) or owner.get("name") != pin["owner_metric"]
+                        or type(owner.get("value")) not in (int, float)
+                        or not isfinite(owner["value"]) or owner["value"] < 0):
+                    raise ValueError(f"Invalid owner metric: {key}")
+            elif owner is not None:
+                raise ValueError(f"Unexpected owner metric: {key}")
+        entry["soon"] = pin["approved"] is not True
+        sets.append(entry)
+    return {**data, "sets": sets}
 
 
 def trained_on(x: dict, k: str) -> bool:
@@ -58,11 +109,14 @@ def unranked(x: dict, k: str) -> bool:
 
 
 def prepare(data: dict) -> None:
-    """Average rank: rank within each set (ties share the mean place), then the mean over the sets a system has; needs two sets."""
-    global D, SETS, RANKED, SYS, BEST
+    """Rank within each set, then average a system’s ranks across at least two independent sets."""
+    global D, SETS, RANKED, ACTIVE, SYS, BEST
     D, SETS = data, list(data["sets"])
     RANKED = [s for s in SETS if not s.get("soon")]
     SYS = latest_own(data["systems"])
+    ACTIVE = [s for s in RANKED if any(x["scores"].get(s["k"]) is not None for x in SYS)]
+    # METATR is a subset of CHURRO. Give it a per-set rank, without a second vote in average rank.
+    average_sets = {s["k"] for s in ACTIVE} - {"metatr"}
     for x in SYS:
         for s in RANKED:
             if x["scores"].get(s["k"]) is not None and (x.get("trained") or {}).get(s["k"]) not in ("yes", "no", "unknown"):
@@ -78,14 +132,35 @@ def prepare(data: dict) -> None:
             same = sum(1 for w, _ in vals if w == v)
             x.setdefault("ranks", {})[s["k"]] = less + (same + 1) / 2
     for x in SYS:
-        r = list(x.get("ranks", {}).values())
+        r = [rank for key, rank in x["ranks"].items() if key in average_sets]
         x["avg"] = round(sum(r) / len(r), 2) if len(r) >= 2 else None
-    if len(RANKED) == 1:
-        key = RANKED[0]["k"]
+    if default_set() is not None:
+        key = default_set()["k"]
         SYS.sort(key=lambda x: (x["scores"].get(key) is None, unranked(x, key), x["scores"].get(key) or 0))
     else:
         SYS.sort(key=lambda x: (x["avg"] is None, x["avg"] if x["avg"] is not None else 0))
     BEST = {s["k"]: min((x["scores"][s["k"]] for x in SYS if x["scores"].get(s["k"]) is not None and not trained_on(x, s["k"]) and not x.get("ours")), default=None) for s in RANKED}
+
+
+
+def multi_rank():
+    return sum(s["k"] != "metatr" for s in ACTIVE) >= 2
+
+
+def default_set():
+    if multi_rank() or not ACTIVE:
+        return None
+    return next((s for s in ACTIVE if s["k"] != "metatr"), ACTIVE[0])
+
+
+def verified(x):
+    dates = []
+    for s in RANKED:
+        key = s["k"]
+        if x["scores"].get(key) is not None:
+            proof = x.get("provenance", {}).get(key, {})
+            dates.append(proof.get("verified") if key in CATALOG else x["verified"])
+    return max(dates) if dates and all(dates) else None
 
 
 SORT_AR = '<svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5L6 10l3.5-3.5"/></svg>'
@@ -103,18 +178,21 @@ def pct(v): return f"{v:.1f}%"
 
 def table(l):
     t = T[l]
-    multi = len(RANKED) >= 2
+    multi = multi_rank()
     head = [f'<th class="lb-pos" scope="col" role="columnheader"><span class="benchmark-sr-only">{t["pos"]}</span>#</th>',
             f'<th class="lb-sys" scope="col" role="columnheader">{t["system"]}</th>']
     if multi:
         head.append(f'<th scope="col" role="columnheader" data-k="avg" aria-sort="ascending"><button class="lb-sort" type="button">{t["avg"]}{SORT_AR}</button></th>')
     for s in SETS:
-        sub = s.get(l + "_sub") or s["id"]
+        sub = esc(s.get(l + "_sub") or s["id"])
+        if s["k"] in CATALOG:
+            sub = external_metric(l, CATALOG[s["k"]])
+        label = esc(s[l])
         if s.get("soon"):
-            head.append(f'<th scope="col" role="columnheader" class="lb-soon">{s[l]}<small>{sub}</small></th>')
+            head.append(f'<th scope="col" role="columnheader" class="lb-soon">{label}<small>{EXTERNAL[l]["pending"]}</small></th>')
         else:
-            sorted_column = ' aria-sort="ascending"' if len(RANKED) == 1 else ""
-            head.append(f'<th scope="col" role="columnheader" data-k="{s["k"]}" data-set{sorted_column}><button class="lb-sort" type="button"><span>{s[l]}<small>{sub}</small></span>{SORT_AR}</button></th>')
+            sorted_column = ' aria-sort="ascending"' if s == default_set() else ""
+            head.append(f'<th scope="col" role="columnheader" data-k="{s["k"]}" data-set{sorted_column}><button class="lb-sort" type="button"><span>{label}<small>{sub}</small></span>{SORT_AR}</button></th>')
     head += [f'<th scope="col" role="columnheader" data-k="size" data-first="desc"><button class="lb-sort" type="button">{t["size"]}{SORT_AR}</button></th>',
              f'<th scope="col" role="columnheader" data-k="date" data-first="desc"><button class="lb-sort" type="button">{t["date"]}{SORT_AR}</button></th>']
     rows = []
@@ -125,11 +203,12 @@ def table(l):
         tags = f'<span class="reader-access{" reader-access-open" if x["type"] == "open" else ""}{" reader-access-free-closed" if x["type"] == "free-closed" else ""}">{t["type"][x["type"]]}</span><span class="lb-run">{t["run"][x["run"]]}</span>'
         if x.get("ours"): tags += f'<span class="lb-ours">{t["ours"]}</span>'
         if x.get("run_by") == "heocr": tags += f'<span class="lb-run">{t["run_by_us"]}</span>'
-        if x["verified"]: tags += f'<span class="lb-ok" title="{t["legend_ok"]}">{CHECK}{t["verified_word"]}</span>'
+        vdate = verified(x)
+        if vdate: tags += f'<span class="lb-ok" title="{t["legend_ok"]}">{CHECK}{t["verified_word"]}</span>'
         elif x.get("run_by") != "heocr": tags += f'<span class="lb-self">{t["self_reported"]}</span>'   # a row HeOCR ran is not self-reported
         nid = "n-" + l + "-" + re.sub(r"[^A-Za-z0-9_-]", "-", str(x["id"]))
         name = f'{esc(x["name"])} {esc(x["version"])}'
-        single_rank = x.get("ranks", {}).get(RANKED[0]["k"]) if len(RANKED) == 1 else None
+        single_rank = x["ranks"].get(default_set()["k"]) if default_set() else None
         shown_rank = pos if multi and x["avg"] is not None else single_rank
         cells = [f'<td class="lb-pos{" top" if shown_rank is not None and shown_rank <= 3 else ""}" role="cell"><span>{f"{shown_rank:g}" if shown_rank is not None else "–"}</span></td>',
                  f'<th class="lb-sys" scope="row" role="rowheader"><div class="lb-sysrow"><div><span class="lb-name" dir="ltr">{esc(x["name"])} <span class="lb-ver">{esc(x["version"])}</span></span>'
@@ -139,7 +218,7 @@ def table(l):
             cells.append(f'<td class="num lb-avg" role="cell" data-k="avg" data-v="{x["avg"] if x["avg"] is not None else ""}" data-label="{t["avg"]}"' + (f' title="{t["unranked"]}"' if x["avg"] is None else "") + f'>{("%.1f" % x["avg"]) if x["avg"] is not None else "<span class=lb-none>–</span>"}</td>')
         for s in SETS:
             if s.get("soon"):
-                cells.append(f'<td class="lb-soon" role="cell" aria-label="{s[l]}: {s.get(l + "_sub")}">·</td>'); continue
+                cells.append(f'<td class="lb-soon" role="cell" aria-label="{esc(s[l])} · {EXTERNAL[l]["pending"]}">·</td>'); continue
             v = x["scores"].get(s["k"])
             lab = s.get(l + "_short") or s[l]
             if v is None:
@@ -148,9 +227,10 @@ def table(l):
                 declaration = x["trained"][s["k"]]
                 flagged = declaration == "yes"
                 best = v == BEST[s["k"]] and not flagged and not x.get("ours")
+                owner = owner_display(l, x, s["k"])
                 cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="{v}" data-trained="{declaration}" data-eligible="{str(not flagged and not x.get("ours")).lower()}" data-label="{esc(lab)}"><span class="lb-v{" benchmark-best" if best else ""}"><bdi dir="ltr">{pct(v)}</bdi>'
                              + (f'<span class="benchmark-sr-only"> ({t["best"]})</span>' if best else "")
-                             + (f'<span class="lb-flag" title="{t["trained_flag_title"]}">{t["trained_flag"]}</span>' if flagged else "") + '</span></td>')   # "training unknown" is not shown (Shay, 2026-12-09)
+                             + (f'<span class="lb-flag" title="{t["trained_flag_title"]}">{t["trained_flag"]}</span>' if flagged else "") + f'</span>{owner}</td>')   # "training unknown" is not shown (Shay, 2026-12-09)
         sz = fsize(x["params"])
         cells.append(f'<td class="num lb-meta" role="cell" data-k="size" data-v="{x["params"] or ""}" data-label="{t["size"]}">' + (f'<bdi dir="ltr">{sz}</bdi>' if sz else f'<span title="{t["nosize"]}">—</span>') + '</td>')
         cells.append(f'<td class="num lb-meta" role="cell" data-k="date" data-v="{x["date"].replace("-", "")}" data-label="{t["date"]}"><bdi dir="ltr">{fdate(x["date"])}</bdi></td>')
@@ -159,7 +239,7 @@ def table(l):
         files_url = x.get("files_url")
         files = f'<dt>{t["n_files"]}</dt><dd><a href="{esc(files_url)}" dir="ltr">{t["files"]}</a></dd>' if files_url else ""       # each row's outputs are linked only when the row has a URL
         note = (f'<dl class="lb-note"><dt>{t["n_settings"]}</dt><dd dir="auto">{esc(x["settings"])}</dd><dt>{t["n_by"]}</dt><dd dir="auto">{esc(x["by"])}</dd>'
-                f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{t["n_verified_yes"].format(d=fdate(x["verified"])) if x["verified"] else t["run_by_us_long"] if x.get("run_by") == "heocr" else t["self_reported_long"]}</dd>'
+                f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{t["n_verified_yes"].format(d=fdate(vdate)) if vdate else t["run_by_us_long"] if x.get("run_by") == "heocr" else t["self_reported_long"]}</dd>'
                 + (f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd>' if trained else "") + f'{files}</dl>')
         ncols = 2 + int(multi) + len(SETS) + 2
         rows.append(f'<tbody class="lb-entry" role="rowgroup" data-type="{x["type"]}" data-run="{x["run"]}"><tr class="lb-row" role="row">{"".join(cells)}</tr>'
@@ -175,8 +255,10 @@ def table(l):
               f'<span><span class="lb-none">—</span>{t["legend_none"]}</span>' + (f'<span>{t["legend_avg"]}</span>' if multi else '') + '</p>')
     line_sets = [s for s in RANKED if s.get("measure") == "line"]
     metric = (t["metric"] if multi else t["metric_single"]) + "".join(" " + t["metric_line"].format(s=esc(s[l])) for s in line_sets)
+    if any(s["k"] in CATALOG for s in SETS):
+        metric = EXTERNAL[l]["rank_metric"] + (" " + EXTERNAL[l]["average"] if multi else "")
     return (controls + f'<p class="lb-metric">{metric}</p>'
-            + f'<div class="lb-tablewrap" role="region" aria-labelledby="lb-cap" tabindex="0"><table class="lb-table" role="table"><caption id="lb-cap" class="benchmark-sr-only">{t["caption"] if multi else t["caption_single"]}</caption>'
+            + f'<div class="lb-tablewrap" role="region" aria-labelledby="lb-cap" tabindex="0"><table class="lb-table" role="table"><caption id="lb-cap" class="benchmark-sr-only">{EXTERNAL[l]["caption"] if CATALOG else t["caption"] if multi else t["caption_single"]}</caption>'
             + f'<thead role="rowgroup"><tr role="row">{"".join(head)}</tr></thead>{"".join(rows)}</table></div>' + legend + provenance(l))
 
 
@@ -203,10 +285,11 @@ def main_board(l, root):
     t = T[l]
     ranked = [x for x in SYS if x["avg"] is not None]
     lead = ranked[0] if ranked else None
-    nver = sum(1 for x in SYS if x["verified"])
+    nver = sum(1 for x in SYS if verified(x))
     leader = (f'<div class="lb-leader"><span class="k">{t["leader_k"]}</span><span class="who"><span class="num1">1</span><span dir="ltr">{esc(lead["name"])} <span class="v">{esc(lead["version"])}</span></span></span>'
-              f'<span class="sub">{t["leader_sub"].format(a="<b>%.1f</b>" % lead["avg"], v=(t["verified_word"] if lead["verified"] else t["self_reported"]))}</span></div>') if lead else ""
-    default_sort = "avg" if len(RANKED) >= 2 else (RANKED[0]["k"] if RANKED else "")
+              f'<span class="sub">{t["leader_sub"].format(a="<b>%.1f</b>" % lead["avg"], v=(t["verified_word"] if verified(lead) else t["self_reported"]))}</span></div>') if lead else ""
+    single = default_set()
+    default_sort = "avg" if multi_rank() else single["k"] if single else ""
     return f'''<main id="main" class="lb" data-best-label="{t["best"]}" data-default-sort="{esc(default_sort)}">
 <div class="lb-band"><div class="wrap page-head">
 <p class="lb-kicker">{t["kicker"]}</p>
@@ -222,9 +305,70 @@ def main_board(l, root):
 <div class="wrap">
 {f'<p class="lb-example">{t["example"]}</p>' if D.get("example") else ""}
 {table(l)}
+{external_sets(l)}
 <div class="lb-bottom"><p>{t["bottom"]}<span class="sub">{t["bottom_sub"]}</span></p><a class="btn primary" href="open-leaderboard-submit.html">{t["submit"]}</a></div>
 </div>
 </main>'''
+
+
+def external_metric(lang, pin):
+    return EXTERNAL[lang][pin["metric"]]
+
+
+def owner_display(lang, row, key):
+    owner = row.get("provenance", {}).get(key, {}).get("owner_metric")
+    if owner is None:
+        return ""
+    names = {
+        "dictarashi_letters_cer": "DictaRashi CER",
+        "glotocr_cer_mean": "GlotOCR CER",
+        "rivok_oldbooks_cer": "Rivok CER",
+        "rivok_mixed_cer": "Rivok CER",
+        "rivok_page_cer": "Rivok CER",
+        "churro_nls_mean": "CHURRO NLS ↑",
+    }
+    return (f'<small class="lb-owner" title="{EXTERNAL[lang]["owner"]}"><bdi dir="ltr">'
+            f'{esc(names.get(owner["name"], owner["name"]))} {owner["value"]:.2%}</bdi></small>')
+
+
+def external_sets(lang, *, guide=False):
+    if not CATALOG:
+        return ""
+    t = EXTERNAL[lang]
+    columns = "".join(f'<th scope="col">{t[key]}</th>' for key in
+                      ("set", "script", "units", "metric", "access", "status"))
+    rows = []
+    commands = []
+    for key, pin in CATALOG.items():
+        approved = pin["approved"] is True
+        name = esc(pin[lang])
+        source = esc(f'{pin["dataset"]}/tree/{pin["dataset_revision"]}')
+        access = t["licence"].get(key, pin["licence"])
+        if pin["access"] in ("gated", "user-download"):
+            access += " " + t[pin["access"]]
+        units = f'{pin["carriers"]} {t[pin["unit"]]}'
+        if "tests" in pin:
+            units += f' · {pin["tests"]} {t["tests"]}'
+        rows.append(f'<tr><th scope="row"><a href="{source}">{name}</a></th>'
+                    f'<td>{t[pin["script_type"]]}</td><td>{units}</td><td>{external_metric(lang, pin)}</td>'
+                    f'<td>{esc(access)}</td><td>{t["approved" if approved else "pending"]}</td></tr>')
+        if guide:
+            extras = "external,omni" if pin["metric"] == "test_pass" else "external"
+            install = f"python -m pip install 'heocr-bench[{extras}] @ git+{SCORER}.git@{pin['bench_commit']}'"
+            local = " --data ../dataset" if pin["access"] != "upstream" else ""
+            units_cmd = f"heocr-bench units --set {key}{local}"
+            score = f"heocr-bench score --set {key} --preds ../reader-output{local}"
+            if approved:
+                score += "\n" + SCORE_COMMAND.replace("p-mod-open-v0", key + local)
+            commands.append(f'<details><summary>{name}</summary>'
+                            f'<p>{t["pin"]} <bdi dir="ltr">{esc(pin["manifest_sha256"])}</bdi></p>'
+                            f'<pre class="lb-code" dir="ltr"><code>{esc(chr(10).join((install, units_cmd, score)))}</code></pre>'
+                            '</details>')
+    note = f'<p>{t["local"]}</p><p>{t["omni"]}</p>{"".join(commands)}' if guide else ""
+    return (f'<section class="lb-datasets" aria-labelledby="external-sets"><h2 id="external-sets">{t["title"]}</h2>'
+            f'<div class="lb-dataset-scroll" role="region" aria-labelledby="external-sets" tabindex="0">'
+            f'<table><thead><tr>{columns}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+            f'<p class="lb-prov">{t["overlap"]}</p>{note}</section>')
 
 
 def main_submit(lang):
@@ -246,6 +390,7 @@ def main_submit(lang):
 <div class="lb-actions"><a class="btn primary" href="{SUBMISSIONS}SUBMITTING.md">{t["guide"]}</a></div>
 </div></div>
 <div class="wrap">
+{external_sets(lang, guide=True)}
 <ol class="lb-steps">
 <li id="step-1"><h2>{install}</h2><p>{t["install"]}</p>
 <p>{t["version_note"]}</p>
@@ -266,6 +411,8 @@ def main_submit(lang):
 def page(lang: str, key: str, title: str, desc: str, main: str) -> str:
     p = shell.prefix(lang)
     head = shell.head(lang, esc(title), esc(desc), key)
+    style = f'<link rel="stylesheet" href="{p}{shell._versioned("open-leaderboard-sets.css")}">'
+    head = head.replace("</head>", style + "\n</head>", 1)
     board = key == "open_lb"
     script = f'<script src="{p}{shell._versioned("heocr-leaderboard.js")}"></script>\n' if board else ""
     return (head + shell.header(lang, key) + main + "\n"
@@ -298,10 +445,11 @@ def load_board(a):
             missing.append("scorer SHA-256")
         if missing:
             sys.exit("build_open_leaderboard: the data file lacks: " + ", ".join(missing))
-    prepare(data)
+    prepare(add_catalog(data))
 
 
 def main():
+    global CATALOG
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--submit-only", action="store_true", help="build only the guide, with no leaderboard results")
     ap.add_argument("--data", type=Path, default=DATA)
@@ -312,6 +460,7 @@ def main():
     out = (a.preview or ROOT).resolve()
     if a.preview and out.is_relative_to(ROOT):
         sys.exit("build_open_leaderboard: write previews outside the site checkout")
+    CATALOG = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     if not a.submit_only:
         load_board(a)
 

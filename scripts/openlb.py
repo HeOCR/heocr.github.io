@@ -10,7 +10,7 @@ from html import escape as esc
 T = {
  "he": {
   "title": "טבלת הדירוג הפתוחה", "tag": "h1 · open", "kicker": "זירה פתוחה · כל אחד יכול להגיש",
-  "lede": "מי הכי טוב בזיהוי טקסט עברי עכשיו? חוקרים, חברות ופרויקטים אחרים מגישים כאן תוצאות, וכולם נבחנים על אותם מערכים פתוחים ובאותו מדד.",
+  "lede": "מי הכי טוב בזיהוי טקסט עברי עכשיו? חוקרים, חברות ופרויקטים אחרים מגישים כאן תוצאות, ולכל מערך יש גרסת ניקוד קבועה לכל המערכות.",
   "submit": "הגשת תוצאה", "getsets": "הורדת המערכים", "format": "הפורמט וסקריפט הניקוד",
   "leader_k": "בראש הטבלה עכשיו", "avg": "דירוג ממוצע", "leader_sub": "דירוג ממוצע {a} · {v}",
   "verified_word": "אומת", "notverified_word": "לא אומת עדיין",
@@ -41,7 +41,7 @@ T = {
  },
  "en": {
   "title": "Open leaderboard", "tag": "h1 · open", "kicker": "An open arena · anyone can submit",
-  "lede": "Who’s best at Hebrew OCR right now? Researchers, companies and other projects submit results here, and every system is tested on the same open sets with the same measure.",
+  "lede": "Who’s best at Hebrew OCR right now? Researchers, companies and other projects submit results here, and each set uses the same pinned scorer for every system.",
   "submit": "Submit a result", "getsets": "Download the sets", "format": "Format and scoring script",
   "leader_k": "On top right now", "avg": "Average rank", "leader_sub": "Average rank {a} · {v}",
   "verified_word": "Verified", "notverified_word": "Not verified yet",
@@ -108,7 +108,7 @@ T["en"].update({
 SUBMIT = {
     "he": {
         "intro": "הריצו את מערכת זיהוי הטקסט שלכם על מערך פתוח שאושר, חשבו את הציון אצלכם והגישו את קובץ התוצאות לבדיקה.",
-        "opening": 'המערך היחיד שאושר להגשה הוא <bdi dir="ltr">P-mod-open v0</bdi>.',
+        "opening": 'אפשר להגיש תוצאות ל־<bdi dir="ltr">P-mod-open v0</bdi> ולמערכים החיצוניים שמסומנים כפתוחים להגשה.',
         "guide": "מדריך ההגשה ב־GitHub",
         "scorer": "הוראות סקריפט הניקוד הציבורי",
         "dataset_link": '<bdi dir="ltr">P-mod-open v0</bdi> ב־Hugging Face',
@@ -132,7 +132,7 @@ SUBMIT = {
     },
     "en": {
         "intro": "Run your OCR system on an approved open set, score it locally, and submit the results file for review.",
-        "opening": "P-mod-open v0 is the only set approved for submissions.",
+        "opening": "Submissions are open for P-mod-open v0 and for external sets marked Open.",
         "guide": "Submission guide on GitHub",
         "scorer": "Public scorer instructions",
         "dataset_link": "P-mod-open v0 on Hugging Face",
@@ -153,6 +153,46 @@ SUBMIT = {
         "review": "CI checks the schema, release pins and digest. We review results before they appear on the leaderboard.",
         "self_reported": "A submitted figure is the submitter's own; we check the file and may not re-run the system.",
         "held": "We score the held-out sets.",
+    },
+}
+
+
+EXTERNAL = {
+    "en": {
+        "title": "External sets", "set": "Set", "script": "Script type", "units": "Units",
+        "metric": "Ranking metric", "access": "Licence and access", "status": "Submissions",
+        "printed": "Printed", "handwritten": "Handwritten", "pending": "Pending approval", "approved": "Open",
+        "line": "lines", "image": "images", "page": "pages", "tests": "tests",
+        "micro_cer": "Pooled CER", "test_pass": "Failure share",
+        "gated": "Request access and download your copy.", "user-download": "Download your own copy.",
+        "rank_metric": "Lower is better. OCR columns show character error rate. OmniParseBench shows the share of tests that failed.",
+        "average": "Average rank counts CHURRO-DS and leaves METATR as a separate comparison.",
+        "caption": "Open leaderboard scores by set",
+        "overlap": "METATR’s 10 pages come from CHURRO-DS. The two sets are scored separately and never pooled.",
+        "local": "Run the pinned scorer locally for each set. When the set is open for submissions, generate the aggregate JSON with the intake command.",
+        "licence": {}, "pin": "Manifest SHA-256", "owner": "Owner metric",
+        "omni": "Use Python 3.12+ for OmniParseBench and save page HTML as UTF-8 in each prediction file.",
+    },
+    "he": {
+        "title": "מערכי הערכה חיצוניים", "set": "מערך", "script": "סוג כתב", "units": "יחידות",
+        "metric": "מדד הדירוג", "access": "רישיון וגישה", "status": "הגשות",
+        "printed": "דפוס", "handwritten": "כתב יד", "pending": "ממתין לאישור", "approved": "פתוח",
+        "line": "שורות", "image": "תמונות", "page": "עמודים", "tests": "מבחנים",
+        "micro_cer": "שיעור שגיאות תווים מצרפי", "test_pass": "שיעור כישלון",
+        "gated": "בקשו גישה והורידו עותק בעצמכם.", "user-download": "הורידו עותק בעצמכם.",
+        "rank_metric": "ערך נמוך עדיף. עמודות זיהוי הטקסט מציגות את שיעור שגיאות התווים. OmniParseBench מציג את שיעור המבחנים שנכשלו.",
+        "average": "הדירוג הממוצע כולל את CHURRO-DS. אפשר להשוות בנפרד את התוצאות ב־METATR.",
+        "caption": "ציוני טבלת הדירוג הפתוחה לפי מערך",
+        "overlap": "עשרת העמודים של METATR לקוחים מתוך CHURRO-DS. מחשבים ומציגים את ציוני המערכים בנפרד.",
+        "local": "הריצו מקומית את גרסת הניקוד המוצמדת לכל מערך. כשהמערך פתוח להגשה, הפיקו קובץ תוצאות מסכם באמצעות פקודת ההגשה.",
+        "licence": {
+            "glotocr-heb": "להערכה בלבד. אין להשתמש במערך לאימון או להפיץ אותו.",
+            "omniparse-heb": "המבחנים ברישיון CC BY 4.0. עמודי FinePDFs ברישיון ODC-BY. זכויות המסמכים האחרים תלויות במקור.",
+            "churro-ds-heb": "לצורכי מחקר בלבד. HeOCR אינה מפיצה את המערך.",
+            "metatr": "לא צוין רישיון. HeOCR אינה מפיצה את המערך. משתמשים בעותק מקומי לניקוד בלבד.",
+        },
+        "pin": "גיבוב SHA-256 של המניפסט", "owner": "המדד של יוצרי המערך",
+        "omni": "ל־OmniParseBench נדרש Python בגרסה 3.12 ומעלה. שמרו בכל קובץ פלט את ה־HTML של העמוד בקידוד UTF-8.",
     },
 }
 

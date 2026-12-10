@@ -26,7 +26,7 @@
 
   function cell(tb, k) { return tb.querySelector('[data-k="' + k + '"]'); }
   function val(tb, k) { var c = cell(tb, k); if (!c || c.dataset.v === "" || c.dataset.v == null) return null; var n = Number(c.dataset.v); return isNaN(n) ? c.dataset.v : n; }
-  function trained(tb, k) { var c = cell(tb, k); return c && c.dataset.trained === "yes"; }
+  function ineligible(tb, k) { var c = cell(tb, k); return c && c.dataset.eligible === "false"; }
   function visible() { return entries.filter(function (tb) { return !tb.hidden; }); }
 
   function apply() {
@@ -40,7 +40,7 @@
     entries = entries.slice().sort(function (a, b) {
       var x = val(a, k), y = val(b, k);
       if (x === null && y === null) return 0; if (x === null) return 1; if (y === null) return -1;
-      if (Boolean(trained(a, k)) !== Boolean(trained(b, k))) return trained(a, k) ? 1 : -1;
+      if (Boolean(ineligible(a, k)) !== Boolean(ineligible(b, k))) return ineligible(a, k) ? 1 : -1;
       return (x < y ? -1 : x > y ? 1 : 0) * dir;
     });
     entries.forEach(function (tb) { table.appendChild(tb); });
@@ -48,11 +48,11 @@
     var shown = visible();
     var setSort = table.querySelector('thead th[data-set][data-k="' + k + '"]');
     var rankKey = setSort ? k : defaultSort;
-    var scores = shown.filter(function (tb) { return !trained(tb, rankKey); })
+    var scores = shown.filter(function (tb) { return !ineligible(tb, rankKey); })
       .map(function (tb) { return val(tb, rankKey); }).filter(function (v) { return v !== null; });
     shown.forEach(function (tb) {
       var v = val(tb, rankKey), rank = null;
-      if (v !== null && !trained(tb, rankKey)) {
+      if (v !== null && !ineligible(tb, rankKey)) {
         var lower = scores.filter(function (score) { return score < v; }).length;
         var tied = scores.filter(function (score) { return score === v; }).length;
         rank = lower + (rankKey === "avg" ? 1 : (tied + 1) / 2);
