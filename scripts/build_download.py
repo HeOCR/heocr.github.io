@@ -1,4 +1,4 @@
-"""Generate the English and Hebrew model downloads and app status pages."""
+"""Generate the Hebrew and English downloads pages from the release pins and approved design."""
 
 from __future__ import annotations
 
@@ -6,9 +6,10 @@ import argparse
 from html import escape
 import json
 import sys
+from urllib.parse import quote
 from pathlib import Path
 
-import cta
+from download_design import T as DESIGN, hero_art, ico, step_art
 import models_table
 import shell
 
@@ -78,255 +79,303 @@ PROOFREADER = json.loads((ROOT / "assets" / "proofreader" / "releases.json").rea
 PROOFREADER_REPO = "https://github.com/HeOCR/heocr-proofreader"
 T = {
     "en": {
-        "title": "Download HeOCR",
         "models": "OCR models",
+        "proof_go": "Instructions and files to try",
+        "package_setup": "Quick start",
+        "older": "Previous versions",
         "about": "HeOCR for desktop (Mac and Windows), the proofreading app and the heocr Python package. All free, open and running locally.",
-        "compass": "Which model for your document?",
-        "compass_note": f"Each figure is for the model file alone, an earlier Tesseract model scored before heocr 0.4. The current release, heocr {PACKAGE_VERSION}, reads with more parts: its figures, and every other reader’s, are on the <a href=\"benchmarks.html\">benchmarks page</a>.",
-        "use_modern": "Modern printed document, unpointed",
-        "why_modern": "The model alone, measured on the P-mod-open v0 held-out set: 14.77% character errors, not shown better than Rivok Tesseract Full (14.80%).",
-        "use_phist": "Old book, newspaper or law, unpointed",
-        "why_phist": "The model alone, measured on the P-hist-open v0.1 held-out set (C2): 14.07% character errors.",
-        "use_literature": "Literary print, unpointed",
-        "why_literature": "The model alone, measured on the PBY-H v1 held-out set (corrected run): 3.85% character errors; not shown better than Rivok Tesseract Lite.",
-        "use_pointed": "Pointed (niqqud) print",
-        "why_pointed": "The model alone, measured on the PBY-H pointed held-out set: 17.38% character errors. The set is small: two book editions, 21 of its 24 pages from one (Katzenelson, 1910). Google’s readers are more accurate.",
         "variants": "heocr-tess-oldprint or heocr-tess-oldprint-full?",
         "variants_text": "heocr-tess-oldprint is the version our published held-out numbers belong to. heocr-tess-oldprint-full was also trained on our public test-set pages, so it has no independent score.",
         "package_text": "The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.",
         "package_install": f"The {PACKAGE_VERSION} wheel is about {PACKAGE_WHEEL_MB} MB. It includes the modern-print model, the photo detector, the flattener for curled photographed sheets, the line reader for ordinary scans and the reader of handwritten lines. Use --no-ocr-line-reader to turn the line reader off, and --no-handwriting-lines to keep handwritten-looking one-line images on the print readers.",
         "package_models": "For old, literary or pointed print, run heocr --download-model old-print, modern-literature or pointed. It fetches the selected model and a shared 31 MB line reader. Then use the same name with --ocr-model.",
-        "package_repo": "HeOCR/heocr on GitHub",
-        "quick_start": "Quick start",
         "advanced": "Advanced: use the traineddata directly",
         "quick_start_file": f"This downloads {QUICK_START_MODEL}.traineddata, the measured model for old print.",
         "instructions": "With Tesseract 5 and curl installed, save your page as page.png and run these commands in the same directory. The result is written to out.txt.",
-        "pmod_benchmark": "P-mod-open held-out result",
-        "modern": "Modern unpointed printed documents. Evaluated on the P-mod-open v0 held-out set.",
         "benchmarks": "See all benchmarks",
         "model_benchmark": "Held-out result on P-hist-open (C2)",
-        "pbyh_benchmark": "PBY-H held-out result",
-        "pointed_benchmark": "PBY-H pointed held-out result",
-        "literature": "Unpointed literary print. Evaluated on the PBY-H v1 held-out set.",
-        "pointed": "Pointed (niqqud) literary print. Evaluated on the PBY-H v0.1 pointed held-out set, where Google’s readers score better.",
-        "measured_latest": "Best / Latest. Evaluated on the P-hist-open held-out set (C2).",
         "measured_previous": "Previous version. Evaluated on the P-hist-open held-out set (C2).",
         "full_v10": "Also trained on our public test-set pages, so it has no independent score.",
-        "apps": "Apps",
         "full_v11": "Also trained on our public test-set pages, so it has no independent score.",
-        "coming": "In development.",
-        "desktop_mac": "For macOS 13 or later, on Apple silicon and Intel. Signed and notarized by Apple.",
-        "desktop_win": "For 64-bit Windows. This installer is not yet code-signed: when SmartScreen warns you, check the file against the SHA-256 below, then click More info and Run anyway.",
-        "desktop_get": "Download {file}",
-        "desktop_title": "HeOCR desktop app",
-        "desktop_what": "Drop in a PDF, a Word file or a picture of a page and get its text. For any document.",
-        "proof_title": "HeOCR Proofreader (trial version)",
-        "proof_what": "For proofreading a scanned Hebrew book: a draft of each page, the places worth checking marked, and a Word file at the end. For Windows and Mac.",
-        "proof_go": "Download, instructions and files to try",
-        "desktop_about": "Version 0.4.6 uses the selected model’s line reader on suitable pages and records which model it used. Plus and minus signs stay before their numbers. Searchable PDFs can include text read from embedded images, and the app recovers tables with faint rulings. A shaded table cell marks an uncertain reading, so check that figure against the original. The app includes line readers for old, literary and pointed print and reads offline.",
-        "desktop_staging": "Desktop 0.4.6 installers are being prepared. Previous installers are on GitHub.",
+        "desktop_staging": f"Desktop {DESKTOP_VERSION} installers are being prepared. Previous installers are on GitHub.",
         "package_notes": f"What’s new in {PACKAGE_VERSION}",
-        "notes": "Release notes",
-        "releases": "Releases on GitHub",
-        "code_signing": "Code signing policy",
         "privacy": "Privacy policy",
     },
     "he": {
-        "title": "הורדת HeOCR",
         "models": "מודלים לזיהוי תווים",
+        "proof_go": "הוראות וקבצים לניסיון",
+        "package_setup": "התחלה מהירה",
+        "older": "גרסאות קודמות",
         "about": "HeOCR למחשב (Mac ו־Windows), אפליקציית ההגהה וחבילת heocr לפייתון. הכול חינמי, פתוח ורץ מקומית.",
-        "compass": "איזה מודל מתאים למסמך שלכם?",
-        "compass_note": f"כל נתון מתייחס לקובץ המודל לבדו, מודל Tesseract קודם שנמדד לפני heocr 0.4. הגרסה הנוכחית, heocr {PACKAGE_VERSION}, קוראת עם עוד חלקים: הנתונים שלה ושל כל מנוע אחר נמצאים ב<a href=\"benchmarks.html\">עמוד מדדי הביצועים</a>.",
-        "use_modern": "מסמך מודפס מודרני, ללא ניקוד",
-        "why_modern": "המודל לבדו, נבדק על מערך המבחן P-mod-open v0: 14.77% שגיאות תווים; לא הוכח שהוא טוב יותר מ־Rivok Tesseract Full (14.80%).",
-        "use_phist": "ספר, עיתון או חוק ישן, ללא ניקוד",
-        "why_phist": "המודל לבדו, נבדק על מערך המבחן P-hist-open v0.1 (C2): 14.07% שגיאות תווים.",
-        "use_literature": "ספרות בדפוס, ללא ניקוד",
-        "why_literature": "המודל לבדו, נבדק על מערך המבחן PBY-H v1 (ההרצה המתוקנת): 3.85% שגיאות תווים; לא הוכח שהוא טוב יותר מ־Rivok Tesseract Lite.",
-        "use_pointed": "דפוס מנוקד",
-        "why_pointed": "המודל לבדו, נבדק על מערך המבחן PBY-H המנוקד: 17.38% שגיאות תווים. המערך קטן: שתי מהדורות של ספרים, ו־21 מתוך 24 העמודים שלו מאחת מהן (קצנלסון, 1910). המנועים של Google מדויקים יותר.",
         "variants": "heocr-tess-oldprint או heocr-tess-oldprint-full?",
         "variants_text": "heocr-tess-oldprint היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. heocr-tess-oldprint-full אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.",
         "package_text": "חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.",
         "package_install": f"קובץ ה־wheel של גרסה {PACKAGE_VERSION} הוא כ־{PACKAGE_WHEEL_MB} MB. הוא כולל את מודל הדפוס המודרני, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים, את קורא השורות לסריקות רגילות ואת קורא השורות בכתב יד. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader, וכדי להשאיר תמונות של שורה אחת שנראית כתובה ביד אצל קוראי הדפוס השתמשו ב־--no-handwriting-lines.",
         "package_models": "לדפוס ישן, לספרות או לדפוס מנוקד, הריצו heocr --download-model עם old-print, modern-literature או pointed. הפקודה מורידה את המודל ואת קורא השורות המשותף, כ־31 MB. לאחר מכן בחרו באותו שם עם --ocr-model.",
-        "package_repo": "HeOCR/heocr ב־GitHub",
-        "quick_start": "התחלה מהירה",
         "advanced": "מתקדם: שימוש ישיר בקובצי traineddata",
         "quick_start_file": f"הפקודה מורידה את הקובץ {QUICK_START_MODEL}.traineddata, המודל שנמדד לדפוס ישן.",
         "instructions": "התקינו Tesseract 5 ו־curl, שמרו את העמוד בשם page.png והריצו את הפקודות מאותה תיקייה. התוצאה תישמר בקובץ out.txt.",
-        "pmod_benchmark": "תוצאות על מערך המבחן P-mod-open",
-        "modern": "מסמכים מודרניים בדפוס לא מנוקד. נבדק על מערך המבחן P-mod-open v0.",
         "benchmarks": "לכל מדדי ההערכה",
         "model_benchmark": "תוצאות על מערך המבחן P-hist-open (C2)",
-        "pbyh_benchmark": "תוצאות על מערך המבחן PBY-H",
-        "pointed_benchmark": "תוצאות על מערך המבחן המנוקד PBY-H",
-        "literature": "ספרות בדפוס לא מנוקד. נבדק על מערך המבחן PBY-H v1.",
-        "pointed": "ספרות בדפוס מנוקד. נבדק על מערך המבחן המנוקד PBY-H v0.1, שבו המנועים של Google משיגים תוצאות טובות יותר.",
-        "measured_latest": "הגרסה הטובה והעדכנית ביותר. נבדקה על מערך המבחן P-hist-open (C2).",
         "measured_previous": "גרסה קודמת. נבדקה על מערך המבחן P-hist-open (C2).",
         "full_v10": "אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.",
-        "apps": "יישומים",
         "full_v11": "אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.",
-        "coming": "בפיתוח.",
-        "desktop_mac": "ל־macOS 13 ומעלה, במחשבי Apple silicon ו־Intel. חתומה ומאושרת (notarized) על ידי Apple.",
-        "desktop_win": "ל־Windows ‏64 ביט. המתקין עוד לא חתום בחתימת קוד: כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמטה, ואז לחצו על More info ועל Run anyway.",
-        "desktop_get": "הורדת {file}",
-        "desktop_title": "HeOCR לשולחן העבודה",
-        "desktop_what": "גוררים לתוכה קובץ PDF, קובץ Word או תמונה של עמוד, ומקבלים את הטקסט. לכל מסמך.",
-        "proof_title": "HeOCR Proofreader (גרסת ניסיון)",
-        "proof_what": "להגהת ספר עברי סרוק: טיוטה של כל עמוד, סימון המקומות שכדאי לבדוק, ובסוף קובץ Word. ל־Windows ול־Mac.",
-        "proof_go": "הורדה, הוראות וקבצים לניסיון",
-        "desktop_about": "גרסה 0.4.6 משתמשת בקורא השורות של המודל שנבחר בדפים שמתאימים לכך, ומתעדת באיזה מודל השתמשה. סימני פלוס ומינוס נשארים לפני המספר. בקובצי PDF עם טקסט שניתן לחפש בו אפשר לקרוא גם טקסט מתוך תמונות משובצות, והאפליקציה משחזרת טבלאות עם קווים חלשים. תא מוצלל בטבלה מסמן קריאה לא ודאית, ולכן בדקו את המספר מול המקור. קוראי השורות לדפוס ישן, לספרות ולדפוס מנוקד כלולים במתקין, והקריאה מתבצעת בלי אינטרנט.",
-        "desktop_staging": "המתקינים של גרסת 0.4.6 בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
+        "desktop_staging": f"המתקינים של גרסת {DESKTOP_VERSION} בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
         "package_notes": f"מה חדש בגרסה {PACKAGE_VERSION}",
-        "notes": "הערות הגרסה",
-        "releases": "גרסאות ב־GitHub",
-        "code_signing": "מדיניות חתימת קוד",
         "privacy": "מדיניות פרטיות",
     },
 }
 
 
-T["en"].update({
-    "choices": (("Modern documents", "Letters, forms, tables and reports in modern print, photos too."),
-                ("Old print", "Old books, newspapers and laws, Rashi script included."),
-                ("Literature", "Prose and poetry in print, without niqqud."),
-                ("Pointed", "Text with niqqud.")),
-    "desktop_win": "For 64-bit Windows.",
-    "win_warn_title": "Windows will show a warning: how to continue?",
-    "win_warn": "This installer is not yet code-signed. When SmartScreen warns you, check the file against the SHA-256 above, then click More info and Run anyway.",
-    "desktop_new": "What’s new in {version}",
-    "android_title": "Android (beta)",
-    "android_get": "Download APK",
-    "android_checksum": "SHA-256 file",
-    "android_offline": "HeOCR has no internet permission.",
-    "android_install": "Installation instructions",
-    "android_steps": (
-        "Download and open the APK on your phone.",
-        "If Android asks, go to Settings and temporarily allow installation from the browser or file manager that opened it. On Android 7, use Unknown sources in Security settings.",
-        "Return to the installer. You can turn off the permission again after installation. The previous beta can update in place.",
-    ),
-    "proof_dl": "Download for {os}",
-    "older": "Previous versions",
-    "package_steps": ("For old print, literature or pointed print, download the model once: <code>heocr --download-model old-print</code> (or <code>modern-literature</code>, <code>pointed</code>).",
-                      "It fetches the selected model and a shared 31 MB line reader.",
-                      "Then use the same name with <code>--ocr-model</code>."),
-})
-T["he"].update({
-    "choices": (("מסמכים מודרניים", "מכתבים, טפסים, טבלאות ודוחות בדפוס חדש, גם בצילום."),
-                ("דפוס ישן", "ספרים, עיתונים וחוקים ישנים, כולל דפוס רש״י."),
-                ("ספרות", "פרוזה ושירה בדפוס, בלי ניקוד."),
-                ("מנוקד", "טקסט עם ניקוד.")),
-    "desktop_win": "ל־Windows ‏64 ביט.",
-    "win_warn_title": "Windows יציג אזהרה — איך ממשיכים?",
-    "win_warn": "המתקין עוד לא חתום בחתימת קוד. כשתופיע אזהרה של SmartScreen, בדקו את הקובץ מול ה־SHA-256 שלמעלה, ואז לחצו על More info ועל Run anyway.",
-    "desktop_new": "מה חדש ב־{version}",
-    "android_title": "אנדרואיד (גרסת בטא)",
-    "android_get": "הורדת APK",
-    "android_checksum": "קובץ SHA-256",
-    "android_offline": "לאפליקציה אין הרשאת אינטרנט.",
-    "android_install": "הוראות התקנה",
-    "android_steps": (
-        "הורידו את קובץ ה־APK ופתחו אותו בטלפון.",
-        "אם Android מבקשת הרשאה, פתחו את ההגדרות ואפשרו זמנית התקנה ממקור זה לדפדפן או למנהל הקבצים שממנו פתחתם את הקובץ. ב־Android 7 ההרשאה נקראת ״מקורות לא מוכרים״ ומופיעה בהגדרות האבטחה.",
-        "חזרו להתקנה. בסיום אפשר לכבות שוב את ההרשאה. מי שכבר התקין את גרסת הבטא הקודמת יכול לעדכן בלי להסיר אותה.",
-    ),
-    "proof_dl": "הורדה ל־{os}",
-    "older": "גרסאות קודמות",
-    "package_steps": ("לדפוס ישן, לספרות או לדפוס מנוקד, מורידים את המודל פעם אחת: <code>heocr --download-model old-print</code> (או <code>modern-literature</code>, <code>pointed</code>).",
-                      "הפקודה מורידה את המודל הנבחר ואת קורא השורות המשותף, כ־31 MB.",
-                      "לאחר מכן בוחרים באותו שם עם <code>--ocr-model</code>."),
-})
+DESKTOP_MB = {"mac": "202 MB", "win": "151.8 MB"}  # GitHub release assets: 201,971,810 and 151,759,077 bytes.
+NEXT_DESKTOP = "0.4.9"
+SYSTEMS = ("mac", "win", "android", "ios")
+ANCHORS = {"mac": "macos", "win": "windows", "android": "android", "proof": "proofreader"}
+# Populate only for published stores. Each entry is (listing URL, {lang: (official asset path, badge alt)}).
+STORE_BADGES = {}
+MODEL_DOWNLOADS = (
+    ("heocr-tess-oldprint", f"{MODEL_HUB}/resolve/{models_table.OLD_PRINT_REVISION}/{QUICK_START_MODEL}.traineddata"),
+    ("heocr-tess-oldprint-full", f"{FULL_MODEL_HUB}/resolve/v1.1/phist_v2.traineddata"),
+)
+CREDIT = {"he": "נוצר ומתוחזק בידי שי פלצ'י אפק", "en": "Created and maintained by Shay Palachy Affek"}
 
 
-def notes(summary: str, body: str, ident: str = "") -> str:
-    """The site's collapsed box (the benchmarks page's notes box)."""
-    ident = f' id="{ident}"' if ident else ""
-    return (f'<details class="benchmark-notes"{ident}><summary>{escape(summary)}</summary>'
-            f'<div class="benchmark-notes-body">{body}</div></details>\n')
+def app_releases() -> dict:
+    release = f"{DESKTOP_REPO}/releases"
+    desktop = {
+        system: {
+            "version": DESKTOP_VERSION, "file": file, "size": DESKTOP_MB[system], "sha": sha,
+            "ext": Path(file).suffix, "glyph": glyph, "url": f"{release}/download/v{DESKTOP_VERSION}/{file}" if DESKTOP_READY else "",
+            "notes": f"{release}/tag/v{DESKTOP_VERSION}" if DESKTOP_READY else release,
+        }
+        for system, glyph, (_, _, file, sha) in zip(SYSTEMS[:2], ("laptop", "desktop"), DESKTOP_DOWNLOADS, strict=True)
+    }
+    proof_tag = quote(PROOFREADER["tag"], safe="")
+    proof_base = f"{PROOFREADER_REPO}/releases"
+    mac = PROOFREADER.get("macos")
+    windows = PROOFREADER.get("windows")
+    proof = {
+        "version": PROOFREADER["tag"].removeprefix("v").split("+", 1)[0], "glyph": "proofread",
+        "notes": f"{proof_base}/tag/{proof_tag}",
+        "url": f"{proof_base}/download/{proof_tag}/{mac['name']}" if mac else "proofreader.html",
+        "win_url": f"{proof_base}/download/{proof_tag}/{windows['name']}" if windows else "",
+        "size": f"{mac['size'] / 1_000_000:.1f} MB" if mac else "",
+    }
+    return desktop | {
+        "android": {"version": ANDROID_VERSION, "file": ANDROID_APK, "size": f"{ANDROID_MB} MB",
+                    "sha": ANDROID_SHA256, "ext": ".apk", "glyph": "phone",
+                    "url": f"{release}/download/{ANDROID_TAG}/{ANDROID_APK}", "notes": f"{release}/tag/{ANDROID_TAG}"},
+        "ios": {"glyph": "phone-tablet"},
+        "proof": proof,
+    }
 
 
-def android_card(lang: str) -> str:
-    text = T[lang]
-    apk = f"{DESKTOP_REPO}/releases/download/{ANDROID_TAG}/{ANDROID_APK}"
-    release = f"{DESKTOP_REPO}/releases/tag/{ANDROID_TAG}"
-    steps = "".join(f"<li>{escape(step)}</li>" for step in text["android_steps"])
-    install = notes(text["android_install"], f"<ol>{steps}</ol>")
+def num(value: str) -> str:
+    return f'<bdi class="num" dir="ltr">{escape(value)}</bdi>'
+
+
+def details(summary: str, body: str, ident: str, cls: str) -> str:
+    return (f'<details id="{ident}" class="{cls}"><summary>{escape(summary)}</summary>'
+            f'<div class="body">{body}</div></details>\n')
+
+
+def badge(system: str, lang: str) -> str:
+    if system not in STORE_BADGES:
+        return ""
+    listing, artwork = STORE_BADGES[system]
+    asset, alt = artwork[lang]
+    if not (ROOT / asset).is_file():
+        raise ValueError(f"Missing official store badge: {asset}")
+    return (f'<a class="store-badge" href="{escape(listing)}">'
+            f'<img src="{shell.prefix(lang)}{escape(asset)}" alt="{escape(alt)}"></a>')
+
+
+def html_link(url: str, label: str, icon: str = "") -> str:
+    return f'<a href="{escape(url)}">{escape(label)}{ico(icon) if icon else ""}</a>'
+
+
+def hero(lang: str, apps: dict) -> str:
+    t = DESIGN[lang]
+    choices = []
+    alternatives = []
+    for system in SYSTEMS:
+        app = apps[system]
+        alternatives.append(f'<a class="btn" href="#app-{system}">{escape(t["name"][system])}</a>')
+        store = badge(system, lang)
+        if store:
+            action = store
+        elif system == "ios":
+            action = (f'<span class="btn-hero soon">{ico("clock")}<span>{t["hero"][system]}</span></span>'
+                      f'<p class="meanwhile">{t["ios_meanwhile"]}</p>')
+        elif app["url"]:
+            fields = [num(app[key]) for key in ("version", "ext", "size")]
+            if system == "android":
+                fields.append(t["hero_beta"])
+            action = (f'<a class="btn-hero" href="{escape(app["url"])}">{ico("download")}<span>'
+                      f'{t["hero"][system]}<small>{" · ".join(fields)}</small></span></a>')
+        else:
+            continue  # The standard chooser remains visible when that desktop release is still staging.
+        choices.append(f'<div data-for="{system}" hidden>{action}</div>')
+    promises = "".join(f'<li>{ico(icon)}{escape(copy)}</li>' for icon, copy in t["promises"])
     return (
-        f'<article class="card" id="android"><h3>{escape(text["android_title"])}</h3>\n'
-        f'<p><bdi dir="ltr">v{ANDROID_VERSION} · Android 7.0+ · ARM64 · {ANDROID_MB} MB</bdi></p>\n'
-        f'<p>{escape(text["android_offline"])}</p>\n'
-        f'<div class="row"><a class="btn primary" href="{apk}">{escape(text["android_get"])}</a>'
-        f'<a href="{apk}.sha256">{escape(text["android_checksum"])}</a>'
-        f'<a href="{release}">{escape(text["notes"])}</a></div>\n'
-        f'{install}<p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" '
-        f'dir="ltr">{ANDROID_SHA256}</code></p></article>\n'
+        f'<section class="dl-hero"><div><h1>{shell.boxed(escape(t["title"]))}</h1>\n'
+        f'<p class="dl-lede">{escape(t["lede"])}</p><ul class="dl-promises">{promises}</ul>\n'
+        f'<div class="dl-go" id="dl-go">{"".join(choices)}<div class="choose" data-choose>'
+        f'<span class="muted">{escape(t["choose"])}</span>{"".join(alternatives)}</div>'
+        f'<a class="dl-other" href="#apps">{t["other"]}{ico("chevron-down")}</a></div></div>'
+        f'<div class="dl-art">{hero_art(lang)}</div></section>\n'
+    )
+
+
+def app_card(system: str, lang: str, app: dict) -> str:
+    t, more = DESIGN[lang], T[lang]
+    store = badge(system, lang)
+    tags = [f'<span class="tag-state yours yours-flag">{ico("check")}{t["yours"]}</span>'] if system != "proof" else []
+    for kind, show in (("beta", system == "android"), ("soon", system == "ios" and not store),
+                       ("trial", system == "proof")):
+        if show:
+            tags.append(f'<span class="tag-state {kind}">{ico("clock") if kind == "soon" else ""}{t[kind]}</span>')
+    top = (f'<div class="top"><span class="glyph">{ico(app["glyph"])}</span><div>'
+           f'<h3>{escape(t["name"][system])}<span class="for">{escape(t["for"][system])}</span></h3>'
+           f'<div class="tags">{"".join(tags)}</div></div></div>')
+    facts, links, note = [], [], ""
+    if system == "ios":
+        facts.extend((("k_version", "—"), ("k_needs", "—")))
+        action = store or f'<span class="btn-dl soon">{ico("clock")}{t["ios_soon_btn"]}</span>'
+        if not store:
+            note = t["ios_soon_note"]
+    else:
+        facts = [("k_version", num(app["version"]))]
+        if app.get("size"):
+            facts.append(("k_size", f'{num(app["size"])} · {t["file"][system]}'))
+        facts.append(("k_needs", t["needs"][system]))
+        if system in ("mac", "win") and not app["url"]:
+            action = f'<a class="btn-dl secondary" href="{escape(app["notes"])}">GitHub</a>'
+            note = more["desktop_staging"]
+        elif store:
+            action = store
+            links.append(html_link(app["url"], t["apk_small"]))
+        else:
+            style = " secondary" if system == "proof" else ""
+            action = f'<a class="btn-dl{style}" href="{escape(app["url"])}">{ico("download")}{t["btn"][system]}</a>'
+        links.append(html_link(app["notes"], t["whatsnew"], "external"))
+        if system == "mac" and NEXT_DESKTOP and NEXT_DESKTOP != DESKTOP_VERSION:
+            note = ico("clock") + t["next"].format(v=num(NEXT_DESKTOP))
+        if system == "proof":
+            if app["win_url"]:
+                links.append(html_link(app["win_url"], t["proof_win"]))
+            links.append(html_link("proofreader.html", more["proof_go"]))
+    fact_list = "".join(f'<dt>{t[key]}</dt><dd>{value}</dd>' for key, value in facts)
+    extra = f'<div class="links">{"".join(links)}</div>' if links else ""
+    if note:
+        extra += f'<span class="next">{note}</span>'
+    badge_slot = f' data-store-slot="{system}"' if system in ("android", "ios") else ""
+    anchor = f'<span class="dl-anchor" id="{ANCHORS[system]}" aria-hidden="true"></span>' if system in ANCHORS else ""
+    element, style = ("article", " quiet") if system == "proof" else ("li", "")
+    return (f'<{element} class="app-card{style}" id="app-{system}" data-os="{system}">{anchor}{top}'
+            f'<dl>{fact_list}</dl><div class="act"{badge_slot}>{action}{extra}</div></{element}>\n')
+
+
+def first_steps(lang: str) -> str:
+    t = DESIGN[lang]
+    steps = "".join(
+        f'<li><div class="pic">{step_art(i)}</div><h3>{escape(title)}</h3><p>{escape(body)}</p></li>'
+        for i, (title, body) in enumerate(t["steps"])
+    )
+    warnings = "".join(
+        f'<details id="{ident}"><summary>{ico(glyph)}{t[key]}{ico("chevron-down", "chev")}</summary>'
+        f'<div class="body">{t[key + "_body"]}</div></details>'
+        for ident, key, glyph in (("mac-help", "warn_mac", "laptop"), ("win-help", "warn_win", "desktop"),
+                                  ("apk-help", "warn_android", "phone"))
+    )
+    return (f'<section class="dl-section" id="first-steps"><h2>{t["steps_h"]}</h2><ol class="dl-steps">{steps}</ol>'
+            f'<div class="dl-warn">{warnings}</div></section>\n')
+
+
+def previous_models(lang: str) -> str:
+    t = T[lang]
+    cards = []
+    for name, version, anchor, description, hub, doi, result, result_label in MODEL_RELEASES:
+        if anchor not in ("phist-v10", "phist-full-v11", "phist-full-v10"):
+            continue
+        links = [html_link(f"{hub}/tree/{version}", "Hugging Face"), html_link(f"https://doi.org/{doi}", "Zenodo")]
+        if result:
+            links.append(html_link(result, t[result_label]))
+        cards.append(f'<div class="card" id="{anchor}"><h3><bdi dir="ltr">{name} {version}</bdi></h3>'
+                     f'<p>{escape(t[description])}</p><div class="row">{"".join(links)}</div></div>')
+    return (f'<div class="grid">{"".join(cards)}</div><h3 id="variants">{escape(t["variants"])}</h3>'
+            f'<p>{escape(t["variants_text"])}</p>')
+
+
+def developers(lang: str) -> str:
+    t, extra = DESIGN[lang], T[lang]
+    headers = "".join(f'<th scope="col">{escape(label)}</th>' for label in t["th"])
+    models = "".join(
+        f'<tr id="{ident}"><th class="mono" scope="row"><bdi dir="ltr">{name}</bdi></th><td class="mono">v1.1</td>'
+        f'<td class="mono">5.7 MB</td><td><bdi dir="ltr">Apache-2.0</bdi></td>'
+        f'<td><a href="{escape(url)}">{ico("download")}{t["get"]}</a></td></tr>'
+        for ident, (name, url) in zip(("phist-v11", "oldprint-full-v11"), MODEL_DOWNLOADS, strict=True)
+    )
+    links = "".join(f'<li><a href="{escape(url)}">{ico(icon)}{escape(label)}</a></li>'
+                    for icon, label, url in t["links"])
+    quick = (f'<p>{escape(extra["package_text"])}</p><p>{escape(extra["package_install"])}</p>'
+             f'<p>{escape(extra["package_models"])}</p><pre class="quick-start"><code>{escape(PACKAGE_INSTALL)}</code></pre>'
+             f'<p>{html_link(PACKAGE_PYPI, "PyPI")} · '
+             f'{html_link(f"{PACKAGE_REPO}/releases/tag/v{PACKAGE_VERSION}", extra["package_notes"])}</p>')
+    install = details(extra["package_setup"], quick, "python-setup", "download-extra")
+    tess = escape(extra["instructions"]).replace("Tesseract 5", html_link(TESSERACT, "Tesseract 5"), 1)
+    advanced = details(extra["advanced"], f'<p>{tess}</p><pre class="quick-start"><code>{escape(QUICK_START)}</code></pre>'
+                       f'<p>{escape(extra["quick_start_file"])}</p>', "tesseract", "download-extra")
+    catalog = details(extra["models"], models_table.table(lang) + details(extra["older"], previous_models(lang), "older", "download-extra")
+                      + f'<p>{html_link("benchmarks.html", extra["benchmarks"])}</p>', "model-catalog", "download-extra")
+    return (
+        f'<section class="dl-dev" aria-labelledby="dev-h"><div class="wrap"><details id="dev" open>'
+        f'<summary><h2><span id="dev-h">{t["dev_h"]}</span><span class="hint">{t["dev_hint"]}</span>'
+        f'{ico("chevron-down", "chev")}</h2></summary><div class="inner">'
+        f'<div id="quick-start"><h3>{t["pip_h"]}</h3><p>{t["pip_p"]}</p>'
+        f'<div class="code-copy"><code>pip install heocr</code><button hidden type="button" data-copy="pip install heocr" '
+        f'data-copied="{escape(t["copied"])}">{ico("copy")}<span aria-live="polite">{t["copy"]}</span></button></div>'
+        f'<ul class="dev-links">{links}</ul>{install}</div>'
+        f'<div id="models"><h3>{t["models_h"]}</h3><p>{t["models_p"]}</p>'
+        f'<div class="tablewrap" tabindex="0" role="region" aria-label="{escape(t["models_h"])}">'
+        f'<table><thead><tr>{headers}</tr></thead><tbody>{models}</tbody></table></div>'
+        f'<p class="choose">{t["choose_model"]}</p>{catalog}{advanced}</div></div></details></div></section>\n'
+    )
+
+
+def page_footer(lang: str, apps: dict) -> str:
+    t = DESIGN[lang]
+    pins = [(app["file"], app["sha"]) for app in (apps[key] for key in SYSTEMS[:3]) if app["sha"]]
+    pins.extend((PROOFREADER[system]["name"], PROOFREADER[system]["sha256"])
+                for system in ("macos", "windows") if PROOFREADER.get(system))
+    hashes = "".join(f'<dt>{escape(file)}</dt><dd>{escape(sha)}</dd>' for file, sha in pins)
+    links = html_link(f"{DESKTOP_REPO}/releases", t["all"])
+    return (
+        f'<div class="wrap"><div class="dl-foot"><p>{t["lic"]}</p><p>{links}</p>'
+        f'<p class="dl-credit">{escape(CREDIT[lang], quote=False)}</p>'
+        f'<details><summary>{ico("shield")}{t["sums"]}{ico("chevron-down")}</summary>'
+        f'<dl class="sums">{hashes}</dl></details></div></div>\n'
     )
 
 
 def page(lang: str) -> str:
-    raw = T[lang]
-    text = {key: escape(value) if isinstance(value, str) else value for key, value in raw.items()}
-    older = [r for r in MODEL_RELEASES if r[2] in ("phist-v10", "phist-full-v11", "phist-full-v10")]
-    model_cards = []
-    for title, version, anchor, description, hub, doi, result, result_label in older:
-        benchmark = f'<a href="{result}">{text[result_label]}</a>' if result else ""
-        model_cards.append(
-            f'<div class="card" id="{anchor}"><h3><bdi dir="ltr">{title} {version}</bdi></h3>'
-            f'<p>{text[description]}</p>'
-            f'<div class="row"><a href="{hub}/tree/{version}">Hugging Face</a>'
-            f'<a href="https://doi.org/{doi}">Zenodo</a>{benchmark}</div></div>\n'
-        )
-    choices = "".join(f"<li><strong>{escape(name)}:</strong> {escape(line)}</li>\n" for name, line in raw["choices"])
-    cards = ""
-    for platform, note, name, digest in DESKTOP_DOWNLOADS if DESKTOP_READY else ():
-        warn = notes(raw["win_warn_title"], f'<p>{escape(raw["win_warn"])}</p>') if platform == "Windows" else ""
-        cards += (f'<div class="card" id="{platform.lower()}"><h3><bdi dir="ltr">{platform} {DESKTOP_VERSION}</bdi></h3><p>{text[note]}</p>'
-                  f'<div class="row"><a href="{DESKTOP_REPO}/releases/download/v{DESKTOP_VERSION}/{name}">'
-                  f'{text["desktop_get"].replace("{file}", f"<bdi dir=\"ltr\">{name}</bdi>")}</a></div>'
-                  f'<p class="note">SHA-256 <code style="display: block; white-space: normal; word-break: break-all" dir="ltr">{digest}</code></p>{warn}</div>\n')
-    proof = PROOFREADER["tag"].removeprefix("v")
-    proof_links = f'<a href="proofreader.html">{text["proof_go"]}</a>' + "".join(
-        f'<a href="{PROOFREADER_REPO}/releases/download/{PROOFREADER["tag"]}/{escape(PROOFREADER[system]["name"])}">'
-        f'{text["proof_dl"].replace("{os}", label)}</a>'
-        for system, label in (("windows", "Windows"), ("macos", "Mac")) if PROOFREADER.get(system)
-    )
-    proofreader = (
-        f'<h3 id="proofreader">{text["proof_title"]}</h3>\n'
-        f'<div class="card"><h3><bdi dir="ltr">HeOCR Proofreader {proof}</bdi></h3><p>{text["proof_what"]}</p>'
-        f'<div class="row">{proof_links}</div></div>\n'
-    )
-    desktop_status = (f'<p><a href="{DESKTOP_REPO}/releases/tag/v{DESKTOP_VERSION}">{text["desktop_new"].replace("{version}", DESKTOP_VERSION)}</a></p>\n'
-                      if DESKTOP_READY else f'<p>{text["desktop_staging"]} <a href="{DESKTOP_REPO}/releases">{text["releases"]}</a></p>\n')
-    steps = "".join(f"<li>{s}</li>\n" for s in raw["package_steps"])
-    tess = text["instructions"].replace("Tesseract 5", '<a href="' + TESSERACT + '">Tesseract 5</a>', 1)
-    advanced = (f'<p>{tess}</p>\n'
-                f'<pre class="quick-start"><code>{escape(QUICK_START)}</code></pre>\n<p class="note">{text["quick_start_file"]}</p>')
-    previous = (f'<div class="grid">\n{"".join(model_cards)}</div>\n<h3 id="variants">{text["variants"]}</h3>\n<p>{text["variants_text"]}</p>')
+    t, more = DESIGN[lang], T[lang]
+    apps = app_releases()
+    prefix = shell.prefix(lang)
+    head = shell.head(lang, escape(t["title"]), escape(more["about"]), "download")
+    assets = (f'<link rel="stylesheet" href="{prefix}{shell._versioned("heocr-download.css")}">\n'
+              f'<script defer src="{prefix}{shell._versioned("heocr-download.js")}"></script>\n')
+    head = head.replace("</head>", assets + "</head>")
+    cards = "".join(app_card(system, lang, apps[system]) for system in SYSTEMS)
+    proof = app_card("proof", lang, apps["proof"])
     return (
-        shell.head(lang, text["title"], text["about"], "download")
-        + shell.header(lang, "download")
-        + '<main id="main" class="wrap doc">\n'
-        + shell.page_head(text["title"], f'<p class="lede">{text["about"]}</p>')
-        + f'<section id="apps">\n<h2>{text["apps"]}</h2>\n'
-        + f'<h3 id="desktop">{text["desktop_title"]}</h3>\n<p>{text["desktop_what"]}</p>\n<div class="grid">\n{cards}</div>\n'
-        + desktop_status
-        + cta.download_lead(lang)
-        + android_card(lang)
-        + proofreader
-        + '</section>\n'
-        + f'<section id="quick-start">\n<h2>{text["quick_start"]}</h2>\n<p>{text["package_text"]}</p>\n'
-          f'<p>{text["package_install"]}</p>\n<pre class="quick-start"><code>{escape(PACKAGE_INSTALL)}</code></pre>\n'
-          f'<ul>\n{steps}</ul>\n'
-          f'<p><a href="{PACKAGE_PYPI}">PyPI</a> · <a href="{PACKAGE_REPO}/releases/tag/v{PACKAGE_VERSION}">{text["package_notes"]}</a> · <a href="{PACKAGE_REPO}">{text["package_repo"]}</a></p>\n</section>\n'
-        + f'<section id="models">\n<h2>{text["models"]}</h2>\n{models_table.table(lang)}'
-          + notes(raw["older"], previous, "older") + '</section>\n'
-        + f'<section id="tesseract">\n' + notes(raw["advanced"], advanced) + '</section>\n'
-        + f'<p><a href="benchmarks.html">{text["benchmarks"]}</a></p>\n'
-        + "</main>\n"
-        + shell.footer([f'<p><a href="privacy.html">{text["privacy"]}</a></p>'], lang)
-        + shell.tail(lang)
+        head + shell.header(lang, "download")
+        + f'<main id="main" class="dl"><div class="wrap">{hero(lang, apps)}'
+        + f'<section class="dl-section" id="apps"><span id="desktop" class="dl-anchor" aria-hidden="true"></span>'
+          f'<h2>{t["apps_h"]}</h2><p class="sub">{t["apps_sub"]}</p><ul class="dl-apps">{cards}</ul>'
+          f'<div class="dl-more"><div class="label">{t["more_label"]}<p>{t["more_text"]}</p></div>{proof}</div></section>'
+        + first_steps(lang) + "</div>\n" + developers(lang) + page_footer(lang, apps) + "</main>\n"
+        + shell.footer([f'<p>{html_link("privacy.html", more["privacy"])}</p>'], lang) + shell.tail(lang)
     )
 
 
