@@ -18,7 +18,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sentence  # noqa: E402
 import build_release_benchmark as rel  # noqa: E402
+import build_system_tables as system_tables  # noqa: E402
 import cta  # noqa: E402
+import four_tables  # noqa: E402
 import shell  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +29,8 @@ IVRIT_HANDWRITING_URL = "https://huggingface.co/datasets/ivrit-ai/hebrew-handwri
 AXES = (("doc", ("forms", "office", "literature", "pointed")), ("script", ("print", "handwriting")),
         ("age", ("new", "old")), ("capture", ("scanner", "phone", "pdf", "docx", "pptx", "xlsx")))
 OFFICE_FILES = ("docx", "pptx", "xlsx")   # Office files read as files: measured on recent office documents only (Office v1)
+PDF_TABLE = "pdf_text_layer"
+PDF_CASES = ("office|print|new|pdf", "forms|print|new|pdf")
 
 STR = {
     "he": {
@@ -42,6 +46,8 @@ STR = {
         "system": "מערכת", "paid": "בתשלום", "best": "הטוב בעמודה", "more": "פרטים", "preset": "ההגדרה של heocr למקרה הזה:",
         "low": "נמוך עדיף", "high": "גבוה עדיף", "main": "המדד הראשי",
         "all": "לכל מדדי הביצועים", "footer": "HeOCR: קוד, מודלים ונתונים פתוחים לקריאת עברית.",
+        "pdf_scope": "ההשוואה כוללת סוגים שונים של מסמכים בעברית עם שכבת טקסט.",
+        "pdf_benchmark": "להשוואת קובצי PDF בעמוד מדדי הביצועים",
         "noscript": "העמוד מציג את הטבלה המתאימה בעזרת JavaScript. כל המדידות נמצאות גם בעמוד מדדי הביצועים.",
         "ivrit_licence": "מבוסס על CC BY 4.0, עם תנאים נוספים",
     },
@@ -58,6 +64,8 @@ STR = {
         "system": "System", "paid": "paid", "best": "best in the column", "more": "Details", "preset": "The heocr setting for this case:",
         "low": "lower is better", "high": "higher is better", "main": "main measure",
         "all": "All benchmarks", "footer": "HeOCR: open code, models and data for reading Hebrew.",
+        "pdf_scope": "The comparison pools several kinds of Hebrew documents with a text layer.",
+        "pdf_benchmark": "PDF comparison on the benchmarks page",
         "noscript": "This page shows the matching table with JavaScript. Every measurement is also on the benchmarks page.",
         "ivrit_licence": "CC BY 4.0-based, with additional conditions",
     },
@@ -120,6 +128,13 @@ def load(path: Path = DATA) -> dict:
             key = f"{doc}|{script}|{age}|{kind}"
             if key not in data["cases"]:
                 data["cases"][key] = {"table": data["cases"][f"office|print|new|{kind}"]["table"], "exact": False}
+    # Derive these routes from the published PDF-D card, whose results pool document kinds.
+    # Keep the signed chooser data on disk unchanged.
+    for key in PDF_CASES:
+        data["cases"][key].update(
+            table=PDF_TABLE, exact=False,
+            why_en=STR["en"]["pdf_scope"], why_he=STR["he"]["pdf_scope"],
+        )
     return data
 
 
@@ -180,6 +195,21 @@ def render_table(lang: str, ident: str, table: dict) -> str:
             f'<p class="note">* {e(t["main"])}</p>\n{notes}</section>\n')
 
 
+def render_pdf_comparison(lang: str) -> str:
+    """Reuse the live PDF card's rows, rounding and notes in the chooser."""
+    card = json.loads(four_tables.BORN_DIGITAL_PDF.read_text(encoding="utf-8"))
+    current_release = json.loads(system_tables.DATA.read_text(encoding="utf-8"))["heocr_version"]
+    card["results"]["together"] = True  # Keep all columns visible without the benchmarks page's filters.
+    table = four_tables.external_table(lang, card, current_release, mark=True)
+    notes = four_tables.notes_box(lang, [e(note[lang]) for note in card["results"].get("notes", [])])
+    return (
+        f'<section data-table="{PDF_TABLE}" hidden>\n'
+        f'<h2>{e(card["title"][lang])} <small class="set-code">{four_tables.short(card["name"])}</small></h2>\n'
+        f'<p class="note">{e(card["description"][lang])}</p>\n{table}{notes}\n'
+        f'<p><a href="benchmarks.html#pdf-files">{e(STR[lang]["pdf_benchmark"])}</a></p>\n</section>\n'
+    )
+
+
 def build(lang: str, data: dict) -> str:
     t = STR[lang]
     picks = [sentence.pick(name, t["labels"][name], [(v, t[name][v]) for v in (*values, *(("hand",) if name == "doc" else ()))], DEFAULT[name])
@@ -196,6 +226,7 @@ def build(lang: str, data: dict) -> str:
         f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<p class="note" id="why" hidden></p>\n<p id="preset" hidden><strong>{e(t["preset"])}</strong> <span></span></p>\n'
         f'<p class="note" id="near" hidden><strong>{e(t["near"])}</strong></p>\n<div id="tables">\n'
         + "".join(render_table(lang, i, table) for i, table in data["tables"].items())
+        + render_pdf_comparison(lang)
         + f'</div>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n<p><a href="benchmarks.html">{e(t["all"])}</a></p>\n</div>\n'
         + cta.next_help(lang, "tool_next")
         + sentence.data_block("tool-data", cases)

@@ -79,6 +79,14 @@ class LaunchPages(unittest.TestCase):
             self.assertFalse(cases[f"forms|print|old|{kind}"]["exact"])
             self.assertEqual(cases[f"forms|print|old|{kind}"]["table"], f"office_{kind}")
 
+    def test_recent_office_and_forms_pdfs_use_the_pooled_pdf_benchmark(self):
+        data = build_tool.load()
+        for doc in ("office", "forms"):
+            case = data["cases"][f"{doc}|print|new|pdf"]
+            self.assertEqual(case["table"], "pdf_text_layer")
+            self.assertFalse(case["exact"])
+        self.assertEqual(data["cases"]["office|print|old|pdf"]["table"], "old_print")
+
 
 if __name__ == "__main__":
     unittest.main()
