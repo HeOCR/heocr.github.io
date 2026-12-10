@@ -267,7 +267,9 @@ def home_layout(lang: str, text: str) -> str:
         + '    </div>\n'
         for group, repos in t["groups"]
     )
+    record_label = "רשומת המסמך (JSON)" if lang == "he" else "Document record (JSON)"
     code = (f'  <section id="tools">\n    <h2>{html.escape(t["code"])}</h2>\n{groups}'
+            f'    <p><a href="record.html">{html.escape(record_label)}</a></p>\n'
             f'    <p class="sub">{html.escape(t["help"])}</p>\n  </section>')
     return re.sub(r'^  <section id="tools">.*?^  </section>', lambda _: code, text, count=1, flags=re.M | re.S)
 

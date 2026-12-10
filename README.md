@@ -23,6 +23,15 @@ python3 scripts/apply_shell.py --check   # fails if a hand-written page's shell 
 
 The home page's introduction and model release status are maintained by `scripts/apply_shell.py`. Run the builder for changes to those sections.
 
+## Document record
+
+The bilingual record overview is generated from `scripts/build_record.py`. Its links point to the authoritative engine reference, JSON Schema and v1 compatibility contract.
+
+```
+python3 scripts/build_record.py
+python3 scripts/build_record.py --check
+```
+
 ## Dataset catalog
 
 The Hebrew and English homepages use the pinned Hub releases in

@@ -1,0 +1,24 @@
+name: Document record pages
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/record-pages.yml'
+      - 'record.html'
+      - 'en/record.html'
+      - 'scripts/build_record.py'
+      - 'scripts/shell.py'
+      - 'scripts/apply_shell.py'
+      - 'index.html'
+      - 'en/index.html'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -B scripts/build_record.py --check
+      - run: python -B scripts/apply_shell.py --check
