@@ -59,6 +59,8 @@ python3 scripts/build_datasets.py --check
 documents and photographs, and only eval-signed bytes are published. The older per-model page and the v0 leaderboard page are retired:
 their addresses redirect to the benchmarks page (`scripts/build_redirects.py`).
 
+After updating the PDF-D T card, regenerate the chooser as well with `python3 scripts/build_tool.py`. The chooser renders the published PDF figures from the same card data.
+
 ```
 python3 scripts/build_system_tables.py
 python3 scripts/build_system_tables.py --check
