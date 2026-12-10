@@ -11,9 +11,9 @@ import build_open_leaderboard as board
 
 def example():
     def row(name, score, ours=False):
-        return {'id': name, 'name': name, 'version': '1', 'scores': {'modern': score},
+        return {'id': name, 'name': name, 'version': '1.0', 'scores': {'modern': score},
                 'trained': {'modern': 'no'}, 'type': 'open', 'run': 'local',
-                'ours': ours, 'verified': None, 'settings': 'run', 'by': 'team',
+                'ours': ours, 'verified': None, 'settings': 'default settings' if ours else 'run', 'by': 'team',
                 'params': None, 'date': '2026-12-01'}
     return {'sets': [{'k': 'modern', 'id': 'P-mod-open v0.1', 'en': 'Modern', 'he': 'מודרני', 'release': 'test'}],
             'systems': [row('slower', 9), row('ours', 1, True), row('external', 3)],
@@ -24,22 +24,26 @@ class OpenLeaderboardTests(unittest.TestCase):
     def test_single_set_sorts_and_hides_average(self):
         data = example()
         board.prepare(data)
-        self.assertEqual([x['id'] for x in board.SYS], ['external', 'slower', 'ours'])
+        self.assertEqual([x['id'] for x in board.SYS], ['ours', 'external', 'slower'])
         self.assertEqual({x['id']: x['ranks'].get('modern') for x in board.SYS},
-                         {'external': 1, 'slower': 2, 'ours': None})          # our own row is shown, never ranked
+                         {'ours': 1, 'external': 2, 'slower': 3})
         html = board.table('en')
         self.assertNotIn('data-k="avg"', html)
         self.assertNotIn('Average rank', html)
-        self.assertIn('data-eligible="false"', html)
-        self.assertEqual(board.BEST['modern'], 3)
+        self.assertIn('data-v="1" data-trained="no" data-eligible="true"', html)
+        self.assertIn('Measured by HeOCR (our own system)', html)
+        self.assertEqual(board.BEST['modern'], 1)
 
     def test_only_the_newest_own_row_is_shown(self):
         data = example()
         older = dict(data['systems'][1], id='ours-old', version='0.9.10')
         newer = dict(data['systems'][1], id='ours-new', version='0.10.1')
-        data['systems'] = [data['systems'][0], older, newer, data['systems'][2]]
+        custom = dict(newer, id='ours-custom', version='0.11.0', settings='custom model')
+        unmeasured = dict(newer, id='ours-empty', version='0.12.0', scores={})
+        prerelease = dict(newer, id='ours-rc', version='0.13.0-rc1')
+        data['systems'] = [data['systems'][0], older, newer, custom, unmeasured, prerelease, data['systems'][2]]
         board.prepare(data)
-        self.assertEqual([x['id'] for x in board.SYS], ['external', 'slower', 'ours-new'])
+        self.assertEqual([x['id'] for x in board.SYS], ['ours-new', 'external', 'slower'])
 
     def test_trained_score_stays_visible_and_out_of_ranking(self):
         data = example()
@@ -47,9 +51,9 @@ class OpenLeaderboardTests(unittest.TestCase):
         data['systems'][0]['scores']['modern'] = 0
         data['systems'][2]['trained']['modern'] = 'unknown'
         board.prepare(data)
-        self.assertEqual([x['id'] for x in board.SYS], ['external', 'slower', 'ours'])
-        self.assertEqual([x['ranks'] for x in board.SYS], [{'modern': 1}, {}, {}])
-        self.assertEqual(board.BEST['modern'], 3)
+        self.assertEqual([x['id'] for x in board.SYS], ['ours', 'external', 'slower'])
+        self.assertEqual([x['ranks'] for x in board.SYS], [{'modern': 1}, {'modern': 2}, {}])
+        self.assertEqual(board.BEST['modern'], 1)
         html = board.table('en')
         self.assertIn('data-v="0" data-trained="yes" data-eligible="false"', html)
         self.assertIn('>trained</span>', html)
@@ -128,23 +132,45 @@ class OpenLeaderboardTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "differs from its counts"):
                 board.add_catalog(data)
 
-    def test_published_heocr_figures_render_outside_the_submission_table(self):
-        data = example()
-        data["updated"] = "2026-12-10"
+    def test_primary_measurement_stays_on_one_ranked_row_in_both_languages(self):
+        data = json.loads(board.DATA.read_bytes())
         catalog = json.loads(board.CATALOG_PATH.read_text())
+        key = "p-mod-open-v0"
         with patch.object(board, "CATALOG", catalog):
+            expected = max(
+                (row for row in data["systems"] if row.get("ours") and key in row["scores"]),
+                key=lambda row: tuple(map(int, row["version"].split("."))),
+            )
+            data["systems"].append({**expected, "id": "own-external-only", "version": "100.0.0", "scores": {}})
             board.prepare(board.add_catalog(data))
-            table = board.table("en")
-            self.assertNotIn("0.4.8.4", table)
-            self.assertNotIn('data-k="rivok-v1-oldbooks"', table)
-            reference = board.published_reference("en")
-            self.assertIn("heocr 0.4.8.4", reference)
-            self.assertIn("7.62% [4.28, 11.86]", reference)
-            self.assertIn("8/30 (26.67%)", reference)
-            self.assertIn("0.4.8.3", reference)
-            self.assertIn("85.8%", reference)
-            self.assertEqual(reference.count('href="benchmarks.html#external-'), 6)
-            self.assertIn("תוצאות שפורסמו עבור", board.published_reference("he"))
+            own, = [row for row in board.SYS if row.get("ours")]
+            self.assertEqual(own["id"], expected["id"])
+            rank = own["ranks"][key]
+            self.assertEqual(rank, 1 + sum(row["scores"].get(key, float("inf")) < own["scores"][key]
+                                           for row in board.SYS if row["trained"].get(key) != "yes"))
+            for lang, label in (
+                ("en", "Measured by HeOCR (our own system)"),
+                ("he", "נמדד בידי HeOCR (המערכת שלנו)"),
+            ):
+                markup = board.main_board(lang, "")
+                row, = [row for row in markup.split('<tbody class="lb-entry"') if label in row]
+                self.assertIn(f'<span>{rank:g}</span>', row)
+                self.assertIn(f'<span class="lb-ver">{expected["version"]}</span>', row)
+                self.assertIn('data-eligible="true"', row)
+                self.assertNotIn('class="lb-self"', row)
+                self.assertIn("8/30 (26.67%)", row)  # published reference, in the same row's notes
+                self.assertNotIn('id="published-heocr"', markup)
+
+    def test_own_results_are_eligible_across_scored_columns(self):
+        data = example()
+        data["sets"].append({"k": "second", "en": "Second", "he": "שני", "id": "Second", "release": "test"})
+        for row, score in zip(data["systems"], (2, 3, 1), strict=True):
+            row["scores"]["second"] = score
+            row["trained"]["second"] = "no"
+        board.prepare(data)
+        own, = [row for row in board.SYS if row.get("ours")]
+        self.assertEqual(own["ranks"], {"modern": 1, "second": 3})
+        self.assertEqual(own["avg"], 2)
 
     def test_other_published_figures_keep_their_source_and_scope(self):
         data = example()
