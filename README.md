@@ -148,6 +148,13 @@ git -C ../open-leaderboard-public show INTAKE_COMMIT:openlb/external_sets.json >
 python3 scripts/build_open_leaderboard.py --sha256 "$(shasum -a 256 open-leaderboard/results.json | cut -c1-64)"
 ```
 
+The published HeOCR figures section uses
+`open-leaderboard/published-heocr.json`. It copies aggregate figures from the
+existing external benchmark reports and preserves their metric, intervals and
+overlap notes. It stays separate from submission results and ranking. Update
+this snapshot with the next release's published evidence and regenerate both
+board pages.
+
 Only the exact approved release data belongs at `open-leaderboard/results.json`.
 The board build checks the release identity, download links under `links.sets`
 and `links.zenodo`, the public scorer link and its SHA-256, the scoring command

@@ -19,7 +19,7 @@ from math import isfinite
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shell  # noqa: E402
-from openlb import EXTERNAL, SUBMIT, T, esc  # noqa: E402
+from openlb import EXTERNAL, PUBLISHED, SUBMIT, T, esc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "open-leaderboard" / "results.json"
@@ -37,6 +37,7 @@ SCORE_COMMAND = r"""python -m openlb.public_results score \
   --by 'PUBLIC_NAME' --cc0"""
 CHECK_COMMAND = "python -m openlb.public_results check submissions/SET/SYSTEM-VERSION.json"
 CATALOG_PATH = ROOT / "open-leaderboard" / "external-sets.json"
+REFERENCE_PATH = ROOT / "open-leaderboard" / "published-heocr.json"
 CATALOG = {}
 D = SETS = RANKED = ACTIVE = SYS = BEST = None
 
@@ -305,10 +306,55 @@ def main_board(l, root):
 <div class="wrap">
 {f'<p class="lb-example">{t["example"]}</p>' if D.get("example") else ""}
 {table(l)}
+{published_reference(l)}
 {external_sets(l)}
 <div class="lb-bottom"><p>{t["bottom"]}<span class="sub">{t["bottom_sub"]}</span></p><a class="btn primary" href="open-leaderboard-submit.html">{t["submit"]}</a></div>
 </div>
 </main>'''
+
+
+def published_reference(lang):
+    """Show published HeOCR aggregates separately from submissions and their ranking."""
+    if D.get("example") or not CATALOG:
+        return ""
+    published = json.loads(REFERENCE_PATH.read_text(encoding="utf-8"))
+    t = PUBLISHED[lang]
+    version = esc(published["version"])
+    release = esc(published["release"])
+    label = f'<a href="{release}"><bdi dir="ltr">heocr {version}</bdi></a>'
+    columns = "".join(f'<th scope="col">{t[key]}</th>' for key in ("set", "figure", "details"))
+    units = EXTERNAL[lang]
+
+    def cer(cell):
+        lo, hi = cell["interval"]
+        return f'<bdi dir="ltr">{cell["value"]:.2f}% [{lo:.2f}, {hi:.2f}]</bdi>'
+
+    rows = []
+    for key, entry in published["rows"].items():
+        pin = CATALOG[key]
+        link = f'benchmarks.html#external-{esc(entry["source"])}'
+        size = f'{pin["carriers"]:,} {units[pin["unit"]]}'
+        if "image_tests" in entry:
+            images_passed, image_total = entry["image_tests"]
+            pdfs_passed, pdf_total = entry["pdf_tests"]
+            tests = image_total + pdf_total
+            if tests != pin["tests"]:
+                raise ValueError("Published OmniParse test count differs from the catalog")
+            failures = tests - images_passed - pdfs_passed
+            figure = f'{units["test_pass"]} <bdi dir="ltr">{failures}/{tests} ({100 * failures / tests:.2f}%)</bdi>'
+            detail = t["omni"].format(images=f"{images_passed}/{image_total}", pdfs=f"{pdfs_passed}/{pdf_total}",
+                                      version=esc(entry["output_version"]))
+        else:
+            figure = f'{t["cer"]} {cer(entry["cer"])}'
+            detail = f'{t["owner"]} {cer(entry["owner_cer"])}'
+            if "overlap" in entry:
+                detail += f'<br>{esc(entry["overlap"][lang])}'
+        rows.append(f'<tr><th scope="row"><a href="{link}">{esc(pin[lang])}</a><br>{size}</th>'
+                    f'<td>{figure}</td><td>{detail}</td></tr>')
+    return (f'<section class="lb-datasets lb-reference" aria-labelledby="published-heocr">'
+            f'<h2 id="published-heocr">{t["heading"].format(system=label)}</h2><p>{t["intro"]}</p>'
+            f'<div class="lb-dataset-scroll" role="region" aria-labelledby="published-heocr" tabindex="0">'
+            f'<table><thead><tr>{columns}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
 
 
 def external_metric(lang, pin):

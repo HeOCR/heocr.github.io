@@ -197,6 +197,24 @@ EXTERNAL = {
 }
 
 
+PUBLISHED = {
+    "en": {
+        "heading": "Published figures for {system}",
+        "intro": "HeOCR’s own benchmark figures are shown separately from the submission rankings. The linked benchmark reports describe the scoring methods. Brackets show 95% intervals for character error rate.",
+        "set": "Set", "figure": "Published figure", "details": "Scoring details",
+        "cer": "Character error rate", "owner": "Owner’s character error rate",
+        "omni": '<bdi dir="ltr">{images}</bdi> image OCR tests and <bdi dir="ltr">{pdfs}</bdi> PDF text layer tests passed. Uses <bdi dir="ltr">{version}</bdi> outputs, as documented in the published report.',
+    },
+    "he": {
+        "heading": "תוצאות שפורסמו עבור {system}",
+        "intro": "תוצאות המדידה של HeOCR מוצגות בנפרד מדירוג ההגשות. דוחות המדידה המקושרים מסבירים איך חושבו הציונים. בסוגריים מרובעים מופיעים רווחי סמך של 95% לשיעור שגיאות התווים.",
+        "set": "מערך", "figure": "תוצאה שפורסמה", "details": "פרטי הניקוד",
+        "cer": "שיעור שגיאות תווים", "owner": "שיעור שגיאות תווים לפי יוצרי המערך",
+        "omni": 'עברו <bdi dir="ltr">{images}</bdi> מבחני זיהוי תווים בתמונות ו־<bdi dir="ltr">{pdfs}</bdi> מבחני שכבת טקסט ב־PDF. המדידה מבוססת על פלטי <bdi dir="ltr">{version}</bdi>, כמפורט בדוח שפורסם.',
+    },
+}
+
+
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 def xlink(l, lead, label, href):

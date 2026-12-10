@@ -1,0 +1,123 @@
+{
+  "version": "0.4.8.4",
+  "release": "https://github.com/HeOCR/heocr/releases/tag/v0.4.8.4",
+  "rows": {
+    "dictarashi-test": {
+      "source": "dictarashi",
+      "source_sha256": "f2644ee5f0b6bdc13551d72cc2d7d3464c08ff1e077569864c0edd86b573ca5c",
+      "cer": {
+        "value": 2.09,
+        "interval": [
+          1.48,
+          2.87
+        ]
+      },
+      "owner_cer": {
+        "value": 1.72,
+        "interval": [
+          1.23,
+          2.27
+        ]
+      }
+    },
+    "glotocr-heb": {
+      "source": "glotocr",
+      "source_sha256": "21be81f3ca35b62b70eb06288982146e268dafe18f8c0f08156c7db436f6d990",
+      "cer": {
+        "value": 21.79,
+        "interval": [
+          17.06,
+          26.5
+        ]
+      },
+      "owner_cer": {
+        "value": 19.41,
+        "interval": [
+          15.39,
+          23.43
+        ]
+      }
+    },
+    "rivok-v1-oldbooks": {
+      "source": "rivok",
+      "source_sha256": "e68f14c554a49bdfa87362807d8906ab90ee3bef4db9044852f33a5e05020d0f",
+      "cer": {
+        "value": 7.62,
+        "interval": [
+          4.28,
+          11.86
+        ]
+      },
+      "owner_cer": {
+        "value": 7.6,
+        "interval": [
+          4.26,
+          11.85
+        ]
+      },
+      "overlap": {
+        "he": "85.8% מתמונות השורות האלה מתאימות לנתוני האימון של heocr (500 מתוך 1,087 זהות בית אחר בית). זה אינו מדד לקריאה של ספרים שלא נראו.",
+        "en": "85.8% of these line images match heocr's training data (500 of 1,087 byte for byte). Not a measure of unseen books."
+      }
+    },
+    "rivok-v1-mixed-he": {
+      "source": "rivok",
+      "source_sha256": "e68f14c554a49bdfa87362807d8906ab90ee3bef4db9044852f33a5e05020d0f",
+      "cer": {
+        "value": 4.72,
+        "interval": [
+          2.42,
+          7.33
+        ]
+      },
+      "owner_cer": {
+        "value": 4.72,
+        "interval": [
+          2.42,
+          7.33
+        ]
+      },
+      "overlap": {
+        "he": "11 מתוך 180 השורות נמצאות גם בנתוני האימון של heocr כטקסט.",
+        "en": "11 of the 180 lines are also in heocr's training data as text."
+      }
+    },
+    "rivok-v1-pages": {
+      "source": "rivok",
+      "source_sha256": "e68f14c554a49bdfa87362807d8906ab90ee3bef4db9044852f33a5e05020d0f",
+      "cer": {
+        "value": 0.43,
+        "interval": [
+          0.12,
+          0.58
+        ]
+      },
+      "owner_cer": {
+        "value": 0.38,
+        "interval": [
+          0.1,
+          0.56
+        ]
+      },
+      "overlap": {
+        "he": "ל־4 מתוך 9 העמודים יש טקסט משותף עם נתוני האימון של heocr.",
+        "en": "4 of the 9 pages share text with heocr's training data."
+      }
+    },
+    "omniparse-heb": {
+      "source": "omniparsebench",
+      "source_sha256": "511cf91110a0b78ad83de07d9c9d77239c7a0a85c08ae51652fc6b7305209a25",
+      "image_tests": [
+        10,
+        18
+      ],
+      "pdf_tests": [
+        12,
+        12
+      ],
+      "output_version": "0.4.8.3"
+    }
+  },
+  "source": "https://github.com/HeOCR/heocr.github.io/blob/126839f74ed860de019e8f235e2415924441d3c2/benchmarks/external-benchmarks.json",
+  "source_sha256": "4338cd1527701b651ad080a62543c6400489e039bcde5144165fdb91d326aaec"
+}

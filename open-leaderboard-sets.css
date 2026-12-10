@@ -6,8 +6,9 @@
 .lb-datasets table { width: 100%; min-width: 42rem; border-collapse: collapse; font-size: var(--fs-small, 0.9rem); }
 .lb-datasets :is(th, td) { text-align: start; padding: 0.65rem; border-bottom: 1px solid var(--lb-line); }
 .lb-datasets thead { background: var(--lb-surface); }
-.lb-datasets td:last-child { white-space: nowrap; }
+.lb-datasets:not(.lb-reference) td:last-child { white-space: nowrap; }
 .lb-datasets details { padding-block: 0.5rem; border-bottom: 1px solid var(--lb-line); }
 .lb-datasets summary { cursor: pointer; }
 .lb-datasets bdi { overflow-wrap: anywhere; }
 .lb-owner { display: block; color: var(--lb-muted); margin-block-start: 0.25em; font-size: 0.72rem; }
+.lb-reference td:nth-child(2) { white-space: nowrap; }

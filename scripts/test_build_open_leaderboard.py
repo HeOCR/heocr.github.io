@@ -128,6 +128,24 @@ class OpenLeaderboardTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "differs from its counts"):
                 board.add_catalog(data)
 
+    def test_published_heocr_figures_render_outside_the_submission_table(self):
+        data = example()
+        data["updated"] = "2026-12-10"
+        catalog = json.loads(board.CATALOG_PATH.read_text())
+        with patch.object(board, "CATALOG", catalog):
+            board.prepare(board.add_catalog(data))
+            table = board.table("en")
+            self.assertNotIn("0.4.8.4", table)
+            self.assertNotIn('data-k="rivok-v1-oldbooks"', table)
+            reference = board.published_reference("en")
+            self.assertIn("heocr 0.4.8.4", reference)
+            self.assertIn("7.62% [4.28, 11.86]", reference)
+            self.assertIn("8/30 (26.67%)", reference)
+            self.assertIn("0.4.8.3", reference)
+            self.assertIn("85.8%", reference)
+            self.assertEqual(reference.count('href="benchmarks.html#external-'), 6)
+            self.assertIn("תוצאות שפורסמו עבור", board.published_reference("he"))
+
     def test_submit_only_builds_two_guides_without_results_or_a_live_board(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
