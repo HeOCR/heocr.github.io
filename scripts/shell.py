@@ -32,7 +32,7 @@ PAGES = {
     "privacy": "privacy.html",  # linked from the Download page, not in the header
     "code-signing": "code-signing.html",  # linked from the footers and the apps sections, not in the header
 }
-LINKED_PAGES = PAGES | {"methodology": "methodology.html", "leaderboard": "leaderboard.html",
+LINKED_PAGES = PAGES | {"record": "record.html", "methodology": "methodology.html", "leaderboard": "leaderboard.html",
                        "bench_models": "benchmarks-models.html",
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
                        "help": "help.html", "tool": "which-tool.html",
