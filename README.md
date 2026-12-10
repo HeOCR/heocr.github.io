@@ -148,12 +148,14 @@ git -C ../open-leaderboard-public show INTAKE_COMMIT:openlb/external_sets.json >
 python3 scripts/build_open_leaderboard.py --sha256 "$(shasum -a 256 open-leaderboard/results.json | cut -c1-64)"
 ```
 
-The published HeOCR figures section uses
+The published external figures in the HeOCR row’s notes use
 `open-leaderboard/published-heocr.json`. It copies aggregate figures from the
 existing external benchmark reports and preserves their metric, intervals and
 overlap notes. It stays separate from submission results and ranking. Update
-this snapshot with the next release's published evidence and regenerate both
-board pages.
+this snapshot with the next release’s published evidence and regenerate both
+board pages. The ranking shows the latest stable HeOCR release with a published
+default-settings score on P-mod-open v0. Identify the default settings in the
+submission’s settings field (for example, "default auto mode").
 
 The other published reader figures come from
 `benchmarks/external-benchmarks.json` and the registered v0 results at

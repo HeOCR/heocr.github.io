@@ -95,19 +95,19 @@ def trained_on(x: dict, k: str) -> bool:
     return (x.get("trained") or {}).get(k) == "yes"
 
 
-def version_key(version: str):
-    return tuple(int(n) if n.isdigit() else n for n in re.split(r"[.+_-]", version))
-
-
-def latest_own(systems: list) -> list:
-    """One heocr row per table (Shay, 2026-12-09): of our own rows, only the newest release is shown; the data keeps the rest."""
-    newest = max((x for x in systems if x.get("ours")), key=lambda x: version_key(x["version"]), default=None)
-    return [x for x in systems if not x.get("ours") or x is newest]
-
-
-def unranked(x: dict, k: str) -> bool:
-    """Shown but not ranked: a row declared trained on the set, or HeOCR's own system (never ranked, never the best mark)."""
-    return trained_on(x, k) or bool(x.get("ours"))
+def latest_own(systems, ranked_keys):
+    """Select one released HeOCR system with defaults and a measured score."""
+    # Keep the primary public score visible until the new version is measured on it.
+    eligible_sets = {"p-mod-open-v0"} if "p-mod-open-v0" in ranked_keys else ranked_keys
+    releases = [
+        row for row in systems
+        if row.get("ours") and re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", row["version"])
+        and re.search(r"(?<![\w-])default(?:s| (?:auto )?(?:mode|settings))\b",
+                      row.get("settings", ""), re.IGNORECASE)
+        and any(row["scores"].get(key) is not None for key in eligible_sets)
+    ]
+    newest = max(releases, key=lambda row: tuple(map(int, row["version"].split("."))), default=None)
+    return [row for row in systems if not row.get("ours") or row is newest]
 
 
 def prepare(data: dict) -> None:
@@ -115,7 +115,7 @@ def prepare(data: dict) -> None:
     global D, SETS, RANKED, ACTIVE, SYS, BEST
     D, SETS = data, list(data["sets"])
     RANKED = [s for s in SETS if not s.get("soon")]
-    SYS = latest_own(data["systems"])
+    SYS = latest_own(data["systems"], {s["k"] for s in RANKED})
     ACTIVE = [s for s in RANKED if any(x["scores"].get(s["k"]) is not None for x in SYS)]
     # METATR is a subset of CHURRO. Give it a per-set rank, without a second vote in average rank.
     average_sets = {s["k"] for s in ACTIVE} - {"metatr"}
@@ -125,11 +125,11 @@ def prepare(data: dict) -> None:
                 raise ValueError(f"Missing or invalid training declaration for {s['k']}")
         x["ranks"] = {}
     for s in RANKED:
-        vals = sorted((x["scores"].get(s["k"]), x["id"]) for x in SYS if x["scores"].get(s["k"]) is not None and not unranked(x, s["k"]))
+        vals = sorted((x["scores"].get(s["k"]), x["id"]) for x in SYS if x["scores"].get(s["k"]) is not None and not trained_on(x, s["k"]))
         for x in SYS:
             v = x["scores"].get(s["k"])
-            if v is None or unranked(x, s["k"]):
-                continue                      # a row declared trained on the set, or our own, is shown, marked, not ranked
+            if v is None or trained_on(x, s["k"]):
+                continue                      # training disclosure controls rank on this set
             less = sum(1 for w, _ in vals if w < v)
             same = sum(1 for w, _ in vals if w == v)
             x.setdefault("ranks", {})[s["k"]] = less + (same + 1) / 2
@@ -138,10 +138,10 @@ def prepare(data: dict) -> None:
         x["avg"] = round(sum(r) / len(r), 2) if len(r) >= 2 else None
     if default_set() is not None:
         key = default_set()["k"]
-        SYS.sort(key=lambda x: (x["scores"].get(key) is None, unranked(x, key), x["scores"].get(key) or 0))
+        SYS.sort(key=lambda x: (x["scores"].get(key) is None, trained_on(x, key), x["scores"].get(key) or 0))
     else:
         SYS.sort(key=lambda x: (x["avg"] is None, x["avg"] if x["avg"] is not None else 0))
-    BEST = {s["k"]: min((x["scores"][s["k"]] for x in SYS if x["scores"].get(s["k"]) is not None and not trained_on(x, s["k"]) and not x.get("ours")), default=None) for s in RANKED}
+    BEST = {s["k"]: min((x["scores"][s["k"]] for x in SYS if x["scores"].get(s["k"]) is not None and not trained_on(x, s["k"])), default=None) for s in RANKED}
 
 
 
@@ -207,12 +207,13 @@ def table(l):
         if x["avg"] is None or x["avg"] != last: pos = i + 1
         last = x["avg"]
         tags = f'<span class="reader-access{" reader-access-open" if x["type"] == "open" else ""}{" reader-access-free-closed" if x["type"] == "free-closed" else ""}">{t["type"][x["type"]]}</span><span class="lb-run">{t["run"][x["run"]]}</span>'
-        if x.get("ours"): tags += f'<span class="lb-ours">{t["ours"]}</span>'
-        if x.get("run_by") == "heocr" or x.get("ours"):
-            tags += f'<span class="lb-run">{OTHER_READERS[l]["measured"]}</span>'
+        measured = measurement_label(l, x)
+        if measured:
+            css = "lb-ours" if x.get("ours") else "lb-run"
+            tags += f'<span class="{css}">{measured}</span>'
         vdate = verified(x)
         if vdate: tags += f'<span class="lb-ok" title="{t["legend_ok"]}">{CHECK}{t["verified_word"]}</span>'
-        elif x.get("run_by") != "heocr" and not x.get("ours"): tags += f'<span class="lb-self">{t["self_reported"]}</span>'   # a row HeOCR ran is not self-reported
+        elif not measured: tags += f'<span class="lb-self">{t["self_reported"]}</span>'   # a row HeOCR ran is not self-reported
         nid = "n-" + l + "-" + re.sub(r"[^A-Za-z0-9_-]", "-", str(x["id"]))
         name = f'{esc(x["name"])} {esc(x["version"])}'
         single_rank = x["ranks"].get(default_set()["k"]) if default_set() else None
@@ -233,9 +234,9 @@ def table(l):
             else:
                 declaration = x["trained"][s["k"]]
                 flagged = declaration == "yes"
-                best = v == BEST[s["k"]] and not flagged and not x.get("ours")
+                best = v == BEST[s["k"]] and not flagged
                 owner = owner_display(l, x, s["k"])
-                cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="{v}" data-trained="{declaration}" data-eligible="{str(not flagged and not x.get("ours")).lower()}" data-label="{esc(lab)}"><span class="lb-v{" benchmark-best" if best else ""}"><bdi dir="ltr">{pct(v)}</bdi>'
+                cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="{v}" data-trained="{declaration}" data-eligible="{str(not flagged).lower()}" data-label="{esc(lab)}"><span class="lb-v{" benchmark-best" if best else ""}"><bdi dir="ltr">{pct(v)}</bdi>'
                              + (f'<span class="benchmark-sr-only"> ({t["best"]})</span>' if best else "")
                              + (f'<span class="lb-flag" title="{t["trained_flag_title"]}">{t["trained_flag"]}</span>' if flagged else "") + f'</span>{owner}</td>')   # "training unknown" is not shown (Shay, 2026-12-09)
         sz = fsize(x["params"])
@@ -252,9 +253,11 @@ def table(l):
         source = f'<dt>{OTHER_READERS[l]["source"]}</dt><dd>{" · ".join(links)}</dd>' if links else ""
         files_url = x.get("files_url")
         files = f'<dt>{t["n_files"]}</dt><dd><a href="{esc(files_url)}" dir="ltr">{t["files"]}</a></dd>' if files_url else ""       # each row's outputs are linked only when the row has a URL
+        references = published_reference(l) if x.get("ours") else ""
+        status = t["n_verified_yes"].format(d=fdate(vdate)) if vdate else measured or t["self_reported_long"]
         note = (f'<dl class="lb-note"><dt>{t["n_settings"]}</dt><dd dir="auto">{esc(x["settings"])}</dd><dt>{t["n_by"]}</dt><dd dir="auto">{esc(x["by"])}</dd>'
-                f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{t["n_verified_yes"].format(d=fdate(vdate)) if vdate else t["run_by_us_long"] if x.get("run_by") == "heocr" or x.get("ours") else t["self_reported_long"]}</dd>'
-                + (f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd>' if trained else "") + f'{source}{files}</dl>')
+                f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{status}</dd>'
+                + (f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd>' if trained else "") + f'{source}{files}{references}</dl>')
         ncols = 2 + int(multi) + len(SETS) + 2
         rows.append(f'<tbody class="lb-entry" role="rowgroup" data-type="{x["type"]}" data-run="{x["run"]}"><tr class="lb-row" role="row">{"".join(cells)}</tr>'
                     f'<tr class="lb-note-row" role="row" id="{nid}"><td colspan="{ncols}" role="cell">{note}</td></tr></tbody>')
@@ -300,8 +303,9 @@ def main_board(l, root):
     ranked = [x for x in SYS if x["avg"] is not None]
     lead = ranked[0] if ranked else None
     nver = sum(1 for x in SYS if verified(x))
+    lead_status = (measurement_label(l, lead) or (t["verified_word"] if verified(lead) else t["self_reported"])) if lead else ""
     leader = (f'<div class="lb-leader"><span class="k">{t["leader_k"]}</span><span class="who"><span class="num1">1</span><span dir="ltr">{esc(lead["name"])} <span class="v">{esc(lead["version"])}</span></span></span>'
-              f'<span class="sub">{t["leader_sub"].format(a="<b>%.1f</b>" % lead["avg"], v=(t["verified_word"] if verified(lead) else t["self_reported"]))}</span></div>') if lead else ""
+              f'<span class="sub">{t["leader_sub"].format(a="<b>%.1f</b>" % lead["avg"], v=lead_status)}</span></div>') if lead else ""
     references = (f'<a class="lb-textlink" href="#published-readers">{EXTERNAL[l]["figures"]}</a>'
                   if CATALOG and not D.get("example") else "")
     single = default_set()
@@ -321,7 +325,6 @@ def main_board(l, root):
 <div class="wrap">
 {f'<p class="lb-example">{t["example"]}</p>' if D.get("example") else ""}
 {table(l)}
-{published_reference(l)}
 {published_comparisons(l)}
 {external_sets(l)}
 <div class="lb-bottom"><p>{t["bottom"]}<span class="sub">{t["bottom_sub"]}</span></p><a class="btn primary" href="open-leaderboard-submit.html">{t["submit"]}</a></div>
@@ -329,8 +332,14 @@ def main_board(l, root):
 </main>'''
 
 
+def measurement_label(lang, row):
+    if row.get("ours"):
+        return T[lang]["ours_measured"]
+    return OTHER_READERS[lang]["measured"] if row.get("run_by") == "heocr" else ""
+
+
 def published_reference(lang):
-    """Show published HeOCR aggregates separately from submissions and their ranking."""
+    """Keep externally published figures in the single ranked HeOCR row’s notes."""
     if D.get("example") or not CATALOG:
         return ""
     published = json.loads(REFERENCE_PATH.read_text(encoding="utf-8"))
@@ -338,7 +347,6 @@ def published_reference(lang):
     version = esc(published["version"])
     release = esc(published["release"])
     label = f'<a href="{release}"><bdi dir="ltr">heocr {version}</bdi></a>'
-    columns = "".join(f'<th scope="col">{t[key]}</th>' for key in ("set", "figure", "details"))
     units = EXTERNAL[lang]
 
     def cer(cell):
@@ -365,12 +373,9 @@ def published_reference(lang):
             detail = f'{t["owner"]} {cer(entry["owner_cer"])}'
             if "overlap" in entry:
                 detail += f'<br>{esc(entry["overlap"][lang])}'
-        rows.append(f'<tr><th scope="row"><a href="{link}">{esc(pin[lang])}</a><br>{size}</th>'
-                    f'<td>{figure}</td><td>{OTHER_READERS[lang]["measured"]}<br>{detail}</td></tr>')
-    return (f'<section class="lb-datasets lb-reference" aria-labelledby="published-heocr">'
-            f'<h2 id="published-heocr">{t["heading"].format(system=label)}</h2><p>{t["intro"]}</p>'
-            f'<div class="lb-dataset-scroll" role="region" aria-labelledby="published-heocr" tabindex="0">'
-            f'<table><thead><tr>{columns}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
+        rows.append(f'<li><a href="{link}">{esc(pin[lang])}</a> · {size} · {figure}<br>{detail}</li>')
+    return (f'<dt>{t["heading"].format(system=label)}</dt>'
+            f'<dd><p>{t["intro"]}</p><ul>{"".join(rows)}</ul></dd>')
 
 
 def published_comparisons(lang):
