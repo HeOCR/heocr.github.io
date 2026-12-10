@@ -134,6 +134,18 @@ python3 scripts/build_open_leaderboard.py --submit-only
 python3 scripts/build_open_leaderboard.py --submit-only --check
 ```
 
+The builder reads the external set names, status, source terms and scorer pins
+from `open-leaderboard/external-sets.json`, a copy of `openlb/external_sets.json`
+in [open-leaderboard-public](https://github.com/HeOCR/open-leaderboard-public).
+After intake changes a set approval flag, copy the catalog from the reviewed
+intake commit and rebuild both languages. Keep the catalog separate from the
+signed results file.
+
+```sh
+git -C ../open-leaderboard-public show INTAKE_COMMIT:openlb/external_sets.json > open-leaderboard/external-sets.json
+python3 scripts/build_open_leaderboard.py --sha256 "$(shasum -a 256 open-leaderboard/results.json | cut -c1-64)"
+```
+
 Only the exact approved release data belongs at `open-leaderboard/results.json`.
 The board build checks the release identity, download links under `links.sets`
 and `links.zenodo`, the public scorer link and its SHA-256, the scoring command

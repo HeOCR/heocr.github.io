@@ -10,6 +10,7 @@ on:
       - "scripts/openlb.py"
       - "scripts/check_open_leaderboard_source.py"
       - "heocr-leaderboard.css"
+      - "open-leaderboard-sets.css"
       - "heocr-leaderboard.js"
 permissions:
   contents: read

@@ -97,6 +97,37 @@ class OpenLeaderboardTests(unittest.TestCase):
                     self.assertIn(f'{board.SUBMISSIONS}SUBMITTING.md', guide)
                     self.assertNotIn('heocr-0.4.6-example.zip', guide)
 
+    def test_external_columns_gate_scores_and_rank_omni_by_failure_share(self):
+        data = example()
+        catalog = json.loads(board.CATALOG_PATH.read_text())
+        key = "omniparse-heb"
+        pin = catalog[key]
+        data["sets"].append({"k": key, "id": pin["display_id"], "en": pin["en"], "he": pin["he"],
+                             "release": pin["dataset_revision"], "metric": pin["metric"],
+                             "script_type": pin["script_type"]})
+        rows = [x for x in data["systems"] if not x["ours"]]
+        for row, passed in zip(rows, (27, 24)):
+            row["scores"][key] = 100 * (pin["tests"] - passed) / pin["tests"]
+            row["trained"][key] = "unknown"
+            proof_fields = ("dataset_revision", "manifest_sha256", "bench_commit", "scorer_version",
+                            "headline_view", "carriers", "tests")
+            row["provenance"] = {key: {**{field: pin[field] for field in proof_fields}, "passed": passed}}
+        with patch.object(board, "CATALOG", catalog):
+            self.assertIn("Pending approval", board.external_sets("en"))
+            self.assertIn("כתב יד", board.external_sets("he"))
+            with self.assertRaisesRegex(ValueError, "pending approval"):
+                board.add_catalog(data)
+            pin["approved"] = True
+            board.prepare(board.add_catalog(data))
+            self.assertEqual(board.BEST[key], 10)
+            self.assertEqual(rows[0]["ranks"][key], 1)
+            html = board.table("en")
+            self.assertIn("Failure share", html)
+            self.assertIn('data-v="10.0"', html)
+            rows[0]["scores"][key] = 90
+            with self.assertRaisesRegex(ValueError, "differs from its counts"):
+                board.add_catalog(data)
+
     def test_submit_only_builds_two_guides_without_results_or_a_live_board(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
