@@ -27,6 +27,13 @@ DATA = ROOT / "open-leaderboard" / "results.json"
 OUTPUT = {"he": "open-leaderboard.html", "en": "en/open-leaderboard.html"}
 OUTPUT_SUBMIT = {"he": "open-leaderboard-submit.html", "en": "en/open-leaderboard-submit.html"}
 SUBMISSIONS = "https://github.com/HeOCR/open-leaderboard-public/blob/main/"
+# Display license corrections for exact measured model versions in published results.
+RESTRICTED_WEIGHTS = {
+    "surya-2-5": (
+        "Modified AI Pubs Open RAIL-M",
+        "https://huggingface.co/datalab-to/surya-ocr-2.5-gguf/blob/bb8e8dc4ee1dd3609bf31b3f738d70589ffb7ec2/LICENSE",
+    ),
+}
 SCORER = "https://github.com/HeOCR/heocr-bench"
 SCORER_COMMIT = "830bd1e314f165cf034db15871a39c61db5e52f5"
 DATASET = "https://huggingface.co/datasets/HeOCR/p-mod-open-v0/tree/8a333595aa86eada04af089845347b28134fd31b"
@@ -206,7 +213,9 @@ def table(l):
     for i, x in enumerate(SYS):
         if x["avg"] is None or x["avg"] != last: pos = i + 1
         last = x["avg"]
-        tags = f'<span class="reader-access{" reader-access-open" if x["type"] == "open" else ""}{" reader-access-free-closed" if x["type"] == "free-closed" else ""}">{t["type"][x["type"]]}</span><span class="lb-run">{t["run"][x["run"]]}</span>'
+        weights_license = RESTRICTED_WEIGHTS.get(x["id"])
+        row_type = "restricted" if weights_license else x["type"]
+        tags = f'<span class="reader-access{" reader-access-open" if row_type == "open" else ""}{" reader-access-free-closed" if row_type == "free-closed" else ""}">{t["type"][row_type]}</span><span class="lb-run">{t["run"][x["run"]]}</span>'
         measured = measurement_label(l, x)
         if measured:
             css = "lb-ours" if x.get("ours") else "lb-run"
@@ -251,6 +260,9 @@ def table(l):
                 label = esc(s["id"])
                 links.append(f'<a href="{SUBMISSIONS}{esc(path)}"><bdi>{label}</bdi></a>')
         source = f'<dt>{OTHER_READERS[l]["source"]}</dt><dd>{" · ".join(links)}</dd>' if links else ""
+        if weights_license:
+            license_name, license_url = weights_license
+            source += f'<dt>{t["n_weights_license"]}</dt><dd><a href="{esc(license_url)}"><bdi>{esc(license_name)}</bdi></a></dd>'
         files_url = x.get("files_url")
         files = f'<dt>{t["n_files"]}</dt><dd><a href="{esc(files_url)}" dir="ltr">{t["files"]}</a></dd>' if files_url else ""       # each row's outputs are linked only when the row has a URL
         references = published_reference(l) if x.get("ours") else ""
@@ -259,7 +271,7 @@ def table(l):
                 f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{status}</dd>'
                 + (f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd>' if trained else "") + f'{source}{files}{references}</dl>')
         ncols = 2 + int(multi) + len(SETS) + 2
-        rows.append(f'<tbody class="lb-entry" role="rowgroup" data-type="{x["type"]}" data-run="{x["run"]}"><tr class="lb-row" role="row">{"".join(cells)}</tr>'
+        rows.append(f'<tbody class="lb-entry" role="rowgroup" data-type="{row_type}" data-run="{x["run"]}"><tr class="lb-row" role="row">{"".join(cells)}</tr>'
                     f'<tr class="lb-note-row" role="row" id="{nid}"><td colspan="{ncols}" role="cell">{note}</td></tr></tbody>')
     opts = ([("avg", t["avg"])] if multi else []) + [(s["k"], s[l] + (f' ({s.get(l + "_sub")})' if s.get(l + "_sub") else "")) for s in RANKED] + [("size:desc", t["size"]), ("date:desc", t["date"])]
     controls = (f'<div class="lb-controls" data-js hidden><fieldset class="lb-filters"><legend>{t["filters"]}</legend>'
