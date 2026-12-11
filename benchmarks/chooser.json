@@ -572,11 +572,11 @@
      },
      "detail_he": "heocr 0.4.10 | שגיאות תווים, כולל סדר קריאה: מרווח 0.15–0.39% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.24% | אותיות בלבד, בלי סדר: מרווח 0.14–0.44% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 0.25%",
      "notes_he": [
-      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, אינה מזיזה אף נתון שלהם ביותר מ־0.04 נקודות אחוז. הנתונים המוצגים הם מהריצות של 0.4.8."
+      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, לא מוצאת אף סוג טקסט שבו 0.4.10 גרועה יותר: הנתונים של הסטים כולם זזים לכל היותר ב־0.04 נקודות אחוז, והשינויים הגדולים יותר, עד 0.11 נקודות בחלק מסוגי המסמכים, הם כולם פחות שגיאות. הנתונים המוצגים הם מהריצות של 0.4.8."
      ],
      "detail_en": "heocr 0.4.10 | Character errors, reading order included: interval 0.15–0.39% · the set's registered figure, pooled over all characters (errors not capped): 0.24% | Letters only, no order: interval 0.14–0.44% · the set's registered figure, pooled over all characters (errors not capped): 0.25%",
      "notes_en": [
-      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, moves none of their figures by more than 0.04 percentage points. The figures shown are those of the 0.4.8 runs."
+      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, finds no type of text where 0.4.10 is worse: whole-set figures move by at most 0.04 percentage points, and the larger moves, up to 0.11 points on some kinds of document, are all fewer errors. The figures shown are those of the 0.4.8 runs."
      ]
     },
     {
@@ -958,11 +958,11 @@
      },
      "detail_he": "heocr 0.4.10 | שגיאות תווים, כולל סדר קריאה: מרווח 0.56–1.57% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.02% | אותיות בלבד, בלי סדר: מרווח 0.62–1.75% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.15%",
      "notes_he": [
-      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, אינה מזיזה אף נתון שלהם ביותר מ־0.04 נקודות אחוז. הנתונים המוצגים הם מהריצות של 0.4.8."
+      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, לא מוצאת אף סוג טקסט שבו 0.4.10 גרועה יותר: הנתונים של הסטים כולם זזים לכל היותר ב־0.04 נקודות אחוז, והשינויים הגדולים יותר, עד 0.11 נקודות בחלק מסוגי המסמכים, הם כולם פחות שגיאות. הנתונים המוצגים הם מהריצות של 0.4.8."
      ],
      "detail_en": "heocr 0.4.10 | Character errors, reading order included: interval 0.56–1.57% · the set's registered figure, pooled over all characters (errors not capped): 1.02% | Letters only, no order: interval 0.62–1.75% · the set's registered figure, pooled over all characters (errors not capped): 1.15%",
      "notes_en": [
-      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, moves none of their figures by more than 0.04 percentage points. The figures shown are those of the 0.4.8 runs."
+      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, finds no type of text where 0.4.10 is worse: whole-set figures move by at most 0.04 percentage points, and the larger moves, up to 0.11 points on some kinds of document, are all fewer errors. The figures shown are those of the 0.4.8 runs."
      ]
     },
     {
@@ -1338,11 +1338,11 @@
      },
      "detail_he": "heocr 0.4.10 | שגיאות תווים, כולל סדר קריאה: מרווח 2.22–6.08% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.66% | אותיות בלבד, בלי סדר: מרווח 2.34–6.35% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.92% | שטוח: מרווח 0.53–8.48% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 3.30% | בזווית: מרווח 3.30–14.63% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.99% | מקומט: מרווח 2.34–4.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 2.91% | חשוך: מרווח 0.81–1.98% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 1.44%",
      "notes_he": [
-      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, אינה מזיזה אף נתון שלהם ביותר מ־0.04 נקודות אחוז. הנתונים המוצגים הם מהריצות של 0.4.8."
+      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, לא מוצאת אף סוג טקסט שבו 0.4.10 גרועה יותר: הנתונים של הסטים כולם זזים לכל היותר ב־0.04 נקודות אחוז, והשינויים הגדולים יותר, עד 0.11 נקודות בחלק מסוגי המסמכים, הם כולם פחות שגיאות. הנתונים המוצגים הם מהריצות של 0.4.8."
      ],
      "detail_en": "heocr 0.4.10 | Character errors, reading order included: interval 2.22–6.08% · the set's registered figure, pooled over all characters (errors not capped): 3.66% | Letters only, no order: interval 2.34–6.35% · the set's registered figure, pooled over all characters (errors not capped): 3.92% | Flat: interval 0.53–8.48% · the set's registered figure, pooled over all characters (errors not capped): 3.30% | Angle: interval 3.30–14.63% · the set's registered figure, pooled over all characters (errors not capped): 6.99% | Crumpled: interval 2.34–4.16% · the set's registered figure, pooled over all characters (errors not capped): 2.91% | Dark: interval 0.81–1.98% · the set's registered figure, pooled over all characters (errors not capped): 1.44%",
      "notes_en": [
-      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, moves none of their figures by more than 0.04 percentage points. The figures shown are those of the 0.4.8 runs."
+      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, finds no type of text where 0.4.10 is worse: whole-set figures move by at most 0.04 percentage points, and the larger moves, up to 0.11 points on some kinds of document, are all fewer errors. The figures shown are those of the 0.4.8 runs."
      ]
     },
     {
@@ -1983,11 +1983,11 @@
      },
      "detail_he": "heocr 0.4.10 | שגיאות תווים, כולל סדר קריאה: מרווח 3.84–23.68% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 9.89% | אותיות בלבד, בלי סדר: מרווח 1.45–5.01%",
      "notes_he": [
-      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, אינה מזיזה אף נתון שלהם ביותר מ־0.04 נקודות אחוז. הנתונים המוצגים הם מהריצות של 0.4.8."
+      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, לא מוצאת אף סוג טקסט שבו 0.4.10 גרועה יותר: הנתונים של הסטים כולם זזים לכל היותר ב־0.04 נקודות אחוז, והשינויים הגדולים יותר, עד 0.11 נקודות בחלק מסוגי המסמכים, הם כולם פחות שגיאות. הנתונים המוצגים הם מהריצות של 0.4.8."
      ],
      "detail_en": "heocr 0.4.10 | Character errors, reading order included: interval 3.84–23.68% · the set's registered figure, pooled over all characters (errors not capped): 9.89% | Letters only, no order: interval 1.45–5.01%",
      "notes_en": [
-      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, moves none of their figures by more than 0.04 percentage points. The figures shown are those of the 0.4.8 runs."
+      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, finds no type of text where 0.4.10 is worse: whole-set figures move by at most 0.04 percentage points, and the larger moves, up to 0.11 points on some kinds of document, are all fewer errors. The figures shown are those of the 0.4.8 runs."
      ]
     },
     {
@@ -2381,11 +2381,11 @@
      },
      "detail_he": "heocr 0.4.10 | שגיאות תווים, כולל סדר קריאה: מרווח 2.85–25.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.99% | אותיות בלבד, בלי סדר: מרווח 2.18–3.35%",
      "notes_he": [
-      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, אינה מזיזה אף נתון שלהם ביותר מ־0.04 נקודות אחוז. הנתונים המוצגים הם מהריצות של 0.4.8."
+      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, לא מוצאת אף סוג טקסט שבו 0.4.10 גרועה יותר: הנתונים של הסטים כולם זזים לכל היותר ב־0.04 נקודות אחוז, והשינויים הגדולים יותר, עד 0.11 נקודות בחלק מסוגי המסמכים, הם כולם פחות שגיאות. הנתונים המוצגים הם מהריצות של 0.4.8."
      ],
      "detail_en": "heocr 0.4.10 | Character errors, reading order included: interval 2.85–25.16% · the set's registered figure, pooled over all characters (errors not capped): 5.99% | Letters only, no order: interval 2.18–3.35%",
      "notes_en": [
-      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, moves none of their figures by more than 0.04 percentage points. The figures shown are those of the 0.4.8 runs."
+      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, finds no type of text where 0.4.10 is worse: whole-set figures move by at most 0.04 percentage points, and the larger moves, up to 0.11 points on some kinds of document, are all fewer errors. The figures shown are those of the 0.4.8 runs."
      ]
     },
     {
@@ -2725,11 +2725,11 @@
      },
      "detail_he": "heocr 0.4.10 | שגיאות תווים, כולל סדר קריאה: מרווח 0.51–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.37% | אותיות בלבד, בלי סדר: מרווח 0.70–3.46%",
      "notes_he": [
-      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, אינה מזיזה אף נתון שלהם ביותר מ־0.04 נקודות אחוז. הנתונים המוצגים הם מהריצות של 0.4.8."
+      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, לא מוצאת אף סוג טקסט שבו 0.4.10 גרועה יותר: הנתונים של הסטים כולם זזים לכל היותר ב־0.04 נקודות אחוז, והשינויים הגדולים יותר, עד 0.11 נקודות בחלק מסוגי המסמכים, הם כולם פחות שגיאות. הנתונים המוצגים הם מהריצות של 0.4.8."
      ],
      "detail_en": "heocr 0.4.10 | Character errors, reading order included: interval 0.51–42.03% · the set's registered figure, pooled over all characters (errors not capped): 5.37% | Letters only, no order: interval 0.70–3.46%",
      "notes_en": [
-      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, moves none of their figures by more than 0.04 percentage points. The figures shown are those of the 0.4.8 runs."
+      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, finds no type of text where 0.4.10 is worse: whole-set figures move by at most 0.04 percentage points, and the larger moves, up to 0.11 points on some kinds of document, are all fewer errors. The figures shown are those of the 0.4.8 runs."
      ]
     },
     {
@@ -3123,11 +3123,11 @@
      },
      "detail_he": "heocr 0.4.10 | שגיאות תווים: הערכות על הקבוצה: 11 · מרווח 7.74–17.08% · מרווח מותאם 5.98–19.87% | כל השורות: הערכות על הקבוצה: 11 · מרווח 7.71–17.40% · מרווח מותאם 5.85–19.92% | סוג הדפוס שנבחר: ישן.",
      "notes_he": [
-      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, אינה מזיזה אף נתון שלהם ביותר מ־0.04 נקודות אחוז. הנתונים המוצגים הם מהריצות של 0.4.8."
+      "heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, לא מוצאת אף סוג טקסט שבו 0.4.10 גרועה יותר: הנתונים של הסטים כולם זזים לכל היותר ב־0.04 נקודות אחוז, והשינויים הגדולים יותר, עד 0.11 נקודות בחלק מסוגי המסמכים, הם כולם פחות שגיאות. הנתונים המוצגים הם מהריצות של 0.4.8."
      ],
      "detail_en": "heocr 0.4.10 | Character errors: evaluations on this set: 11 · interval 7.74–17.08% · adjusted interval 5.98–19.87% | All lines: evaluations on this set: 11 · interval 7.71–17.40% · adjusted interval 5.85–19.92% | Print kind chosen: old print.",
      "notes_en": [
-      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, moves none of their figures by more than 0.04 percentage points. The figures shown are those of the 0.4.8 runs."
+      "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, finds no type of text where 0.4.10 is worse: whole-set figures move by at most 0.04 percentage points, and the larger moves, up to 0.11 points on some kinds of document, are all fewer errors. The figures shown are those of the 0.4.8 runs."
      ]
     },
     {
@@ -3492,9 +3492,9 @@
        6.5407
       ]
      },
-     "detail_he": "heocr 0.4.10 | שגיאות תווים: הערכות על הקבוצה: 11 · מרווח 1.71–6.54% · מרווח מותאם 1.43–7.77% · לפי ספרים 1.63–8.09% | heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, אינה מזיזה אף נתון שלהם ביותר מ־0.04 נקודות אחוז. הנתונים המוצגים הם מהריצות של 0.4.8.",
+     "detail_he": "heocr 0.4.10 | שגיאות תווים: הערכות על הקבוצה: 11 · מרווח 1.71–6.54% · מרווח מותאם 1.43–7.77% · לפי ספרים 1.63–8.09% | heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, לא מוצאת אף סוג טקסט שבו 0.4.10 גרועה יותר: הנתונים של הסטים כולם זזים לכל היותר ב־0.04 נקודות אחוז, והשינויים הגדולים יותר, עד 0.11 נקודות בחלק מסוגי המסמכים, הם כולם פחות שגיאות. הנתונים המוצגים הם מהריצות של 0.4.8.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.10 | Character errors: evaluations on this set: 11 · interval 1.71–6.54% · adjusted interval 1.43–7.77% · by printed book 1.63–8.09% | heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, moves none of their figures by more than 0.04 percentage points. The figures shown are those of the 0.4.8 runs.",
+     "detail_en": "heocr 0.4.10 | Character errors: evaluations on this set: 11 · interval 1.71–6.54% · adjusted interval 1.43–7.77% · by printed book 1.63–8.09% | heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, finds no type of text where 0.4.10 is worse: whole-set figures move by at most 0.04 percentage points, and the larger moves, up to 0.11 points on some kinds of document, are all fewer errors. The figures shown are those of the 0.4.8 runs.",
      "notes_en": []
     },
     {
@@ -3775,9 +3775,9 @@
        13.8219
       ]
      },
-     "detail_he": "heocr 0.4.10 | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 11 · מרווח 8.92–13.82% · מרווח מותאם 7.78–14.62% | heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, אינה מזיזה אף נתון שלהם ביותר מ־0.04 נקודות אחוז. הנתונים המוצגים הם מהריצות של 0.4.8.",
+     "detail_he": "heocr 0.4.10 | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 11 · מרווח 8.92–13.82% · מרווח מותאם 7.78–14.62% | heocr 0.4.10 (קובץ ה־wheel שפורסם, SHA-256 8d766f36…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.8 בכל הקלטים של PH1 ו־PS-v1. בשאר סטי הבחינה השמורים (P-mod-open, הסריקות המדומות של הסט הרחב, P-hist-open ו־PBY-H) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם 0.4.8.4, שהפלט שלה זהה לזה של 0.4.8, לא מוצאת אף סוג טקסט שבו 0.4.10 גרועה יותר: הנתונים של הסטים כולם זזים לכל היותר ב־0.04 נקודות אחוז, והשינויים הגדולים יותר, עד 0.11 נקודות בחלק מסוגי המסמכים, הם כולם פחות שגיאות. הנתונים המוצגים הם מהריצות של 0.4.8.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.10 | Character errors, points included: evaluations on this set: 11 · interval 8.92–13.82% · adjusted interval 7.78–14.62% | heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, moves none of their figures by more than 0.04 percentage points. The figures shown are those of the 0.4.8 runs.",
+     "detail_en": "heocr 0.4.10 | Character errors, points included: evaluations on this set: 11 · interval 8.92–13.82% · adjusted interval 7.78–14.62% | heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, finds no type of text where 0.4.10 is worse: whole-set figures move by at most 0.04 percentage points, and the larger moves, up to 0.11 points on some kinds of document, are all fewer errors. The figures shown are those of the 0.4.8 runs.",
      "notes_en": []
     },
     {
