@@ -1,58 +1,58 @@
 {
-  "version": "0.4.8.4",
-  "release": "https://github.com/HeOCR/heocr/releases/tag/v0.4.8.4",
+  "version": "0.4.10",
+  "release": "https://github.com/HeOCR/heocr/releases/tag/v0.4.10",
   "rows": {
     "dictarashi-test": {
       "source": "dictarashi",
-      "source_sha256": "f2644ee5f0b6bdc13551d72cc2d7d3464c08ff1e077569864c0edd86b573ca5c",
+      "source_sha256": "09e8f2ba9ecf13ed6289d3c3aa5523e4713f0807b9df59850e94c331f8641c75",
       "cer": {
-        "value": 2.09,
+        "value": 1.91,
         "interval": [
-          1.48,
-          2.87
+          1.36,
+          2.57
         ]
       },
       "owner_cer": {
-        "value": 1.72,
+        "value": 1.54,
         "interval": [
-          1.23,
-          2.27
+          1.11,
+          2.08
         ]
       }
     },
     "glotocr-heb": {
       "source": "glotocr",
-      "source_sha256": "21be81f3ca35b62b70eb06288982146e268dafe18f8c0f08156c7db436f6d990",
+      "source_sha256": "0872e8272bdd73857d6c703b92de3e07a3c10482becc2e7e272e1f80f3ba7ebf",
       "cer": {
-        "value": 21.79,
+        "value": 21.9,
         "interval": [
-          17.06,
-          26.5
+          17.14,
+          26.7
         ]
       },
       "owner_cer": {
-        "value": 19.41,
+        "value": 19.37,
         "interval": [
-          15.39,
-          23.43
+          15.36,
+          23.41
         ]
       }
     },
     "rivok-v1-oldbooks": {
       "source": "rivok",
-      "source_sha256": "e68f14c554a49bdfa87362807d8906ab90ee3bef4db9044852f33a5e05020d0f",
+      "source_sha256": "f99b4c691ebfcf9f6ff2f28e7a6fabe59f504ee4f73affe899a5ff58f4b7b87f",
       "cer": {
-        "value": 7.62,
+        "value": 4.44,
         "interval": [
-          4.28,
-          11.86
+          2.5,
+          6.99
         ]
       },
       "owner_cer": {
-        "value": 7.6,
+        "value": 4.42,
         "interval": [
-          4.26,
-          11.85
+          2.48,
+          6.98
         ]
       },
       "overlap": {
@@ -62,19 +62,19 @@
     },
     "rivok-v1-mixed-he": {
       "source": "rivok",
-      "source_sha256": "e68f14c554a49bdfa87362807d8906ab90ee3bef4db9044852f33a5e05020d0f",
+      "source_sha256": "f99b4c691ebfcf9f6ff2f28e7a6fabe59f504ee4f73affe899a5ff58f4b7b87f",
       "cer": {
-        "value": 4.72,
+        "value": 4.17,
         "interval": [
-          2.42,
-          7.33
+          1.89,
+          6.77
         ]
       },
       "owner_cer": {
-        "value": 4.72,
+        "value": 4.17,
         "interval": [
-          2.42,
-          7.33
+          1.89,
+          6.77
         ]
       },
       "overlap": {
@@ -84,7 +84,7 @@
     },
     "rivok-v1-pages": {
       "source": "rivok",
-      "source_sha256": "e68f14c554a49bdfa87362807d8906ab90ee3bef4db9044852f33a5e05020d0f",
+      "source_sha256": "f99b4c691ebfcf9f6ff2f28e7a6fabe59f504ee4f73affe899a5ff58f4b7b87f",
       "cer": {
         "value": 0.43,
         "interval": [
@@ -106,7 +106,7 @@
     },
     "omniparse-heb": {
       "source": "omniparsebench",
-      "source_sha256": "511cf91110a0b78ad83de07d9c9d77239c7a0a85c08ae51652fc6b7305209a25",
+      "source_sha256": "a1aa9df362b03900e9e4aa825b4eb6b286eeeaae8d8fd44aff417ab3881e469f",
       "image_tests": [
         10,
         18
@@ -115,9 +115,9 @@
         12,
         12
       ],
-      "output_version": "0.4.8.3"
+      "output_version": "0.4.10"
     }
   },
-  "source": "https://github.com/HeOCR/heocr.github.io/blob/126839f74ed860de019e8f235e2415924441d3c2/benchmarks/external-benchmarks.json",
-  "source_sha256": "4338cd1527701b651ad080a62543c6400489e039bcde5144165fdb91d326aaec"
+  "source": "https://github.com/HeOCR/heocr.github.io/blob/174163bdb8a82dfa2eaeafce0fbd5aca80ea8aa2/benchmarks/external-benchmarks.json",
+  "source_sha256": "8d21f04068340021baff2386ed0f092417df74c18d1b38be099fea96f65d03df"
 }
