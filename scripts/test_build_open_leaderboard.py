@@ -34,6 +34,22 @@ class OpenLeaderboardTests(unittest.TestCase):
         self.assertIn('Measured by HeOCR (our own system)', html)
         self.assertEqual(board.BEST['modern'], 1)
 
+    def test_surya_restricted_weights_are_disclosed_in_both_languages(self):
+        data = example()
+        surya = data["systems"][2]
+        surya.update(id="surya-2-5", name="surya", version="2.5", run_by="heocr")
+        board.prepare(data)
+        for lang in ("en", "he"):
+            with self.subTest(lang=lang):
+                html = board.table(lang)
+                start = html.index('<tbody class="lb-entry" role="rowgroup" data-type="restricted"')
+                row = html[start:html.index("</tbody>", start)]
+                self.assertIn('data-v="3"', row)
+                self.assertIn('Modified AI Pubs Open RAIL-M', row)
+                self.assertIn('/bb8e8dc4ee1dd3609bf31b3f738d70589ffb7ec2/LICENSE', row)
+                self.assertNotIn('reader-access-open', row)
+        self.assertEqual(surya["type"], "open")
+
     def test_only_the_newest_own_row_is_shown(self):
         data = example()
         older = dict(data['systems'][1], id='ours-old', version='0.9.10')

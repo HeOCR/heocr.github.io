@@ -1,6 +1,6 @@
 /* HeOCR open leaderboard: sorting, filters, the per-system notes. No framework, no network.
    The table is complete in the HTML (it works and reads fine without this script); this only reorders and hides.
-   Markup it expects: table.lb-table; one <tbody class="lb-entry" data-type="open|free-closed|paid" data-run="local|cloud"> per system,
+   Markup it expects: table.lb-table; one <tbody class="lb-entry" data-type="open|restricted|free-closed|paid" data-run="local|cloud"> per system,
    holding tr.lb-row (cells with data-k="<column key>" and data-v="<number>") and tr.lb-note-row;
    sortable <th data-k> with a button.lb-sort; filter buttons [data-filter]; select#lb-sortsel; .lb-count. */
 (function () {
