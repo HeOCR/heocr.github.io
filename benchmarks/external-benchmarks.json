@@ -2777,5 +2777,151 @@
         "en": "No Hebrew part: CC-OCR, MTVQA and RRC-MLT 2019 publish no Hebrew subset. (Checked 8 December 2026.)"
       }
     }
+  },
+  {
+    "id": "docatlas-hebrew",
+    "name": "DocAtlas-Bench Hebrew",
+    "description": {
+      "en": "66 Hebrew pages from Heakl et al.'s public DocAtlas-Bench test split, at Hugging Face revision 54088436. The benchmark includes rendered native documents and uses synthetic layouts in its RTL pipeline. The paper's best result is DocAtlas-DeepSeek at 83.37 Overall, reported by the authors for the full multilingual benchmark. The best unadapted model is DeepSeek-OCR at 81.66 Overall on that same scope. The paper and leaderboard give multilingual baselines only.",
+      "he": "66 עמודים בעברית מתוך סט המבחן הציבורי של DocAtlas-Bench מאת Heakl ועמיתיו, בגרסה 54088436 ב־Hugging Face. שיטת הכנת המדד כוללת רינדור מסמכים מקוריים וגם פריסות סינתטיות במסלול לשפות מימין לשמאל. התוצאה הטובה ביותר במאמר היא 83.37 במדד המשוקלל של DocAtlas-DeepSeek, לפי המחברים, על המדד הרב־לשוני המלא. המודל המוביל ללא התאמה, DeepSeek-OCR, קיבל 81.66 באותו היקף. במאמר ובלוח הדירוג לא פורסם נתון לעברית בלבד."
+    },
+    "sources": {
+      "Hebrew subset source at 54088436": "https://huggingface.co/datasets/ahmedheakl/DocAtlas-Bench/tree/54088436641ae3cc0cf1fef62ce3114e938bc74a",
+      "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+      "Paper and multilingual leaderboard": "https://ahmedheakl.github.io/DocAtlas/#leaderboard",
+      "Authors' scoring code": "https://github.com/ahmedheakl/DocAtlas/tree/bbb9bea96237e542001b6e0fe2cd0faee724c57f/eval"
+    },
+    "results": {
+      "source_sha256": "faf2e942866c329ea7773453efeeaf47c15b2399c3b1d5a89177ab10c3ef9288",
+      "together": true,
+      "columns": [
+        {
+          "label": {
+            "en": "Overall",
+            "he": "ציון משוקלל"
+          },
+          "higher": true
+        },
+        {
+          "label": {
+            "en": "Text edit distance",
+            "he": "מרחק עריכה של הטקסט"
+          },
+          "higher": false
+        },
+        {
+          "label": {
+            "en": "Table TEDS",
+            "he": "דמיון טבלאות TEDS"
+          },
+          "higher": true
+        },
+        {
+          "label": {
+            "en": "Reading-order edit distance",
+            "he": "מרחק עריכה של סדר הקריאה"
+          },
+          "higher": false
+        }
+      ],
+      "rows": [
+        {
+          "name": {
+            "en": "heocr 0.4.10, defaults",
+            "he": "heocr 0.4.10, ברירות מחדל"
+          },
+          "ours": true,
+          "note": {
+            "en": "Measured by HeOCR on all 66 images with the published 0.4.10 wheel (8d766f36…), offline and at defaults. A format adapter presents the OCR words in left-to-right visual sequence within each detected Hebrew line, as the source references commonly do, and exports detected tables as HTML. The authors' scorer and references are unchanged. The Hebrew language-macro score covers 217 matched text elements, 64 reference tables and 42 scorable reading-order pages. HeOCR emitted 15 tables. The alternative page-average Overall is 39.26. The checked training rosters share exact line or block text with 9 of 66 pages, with zero eight-word matches. The screen covered the verified print roster and available handwriting additions.",
+            "he": "נמדד על ידי HeOCR בכל 66 התמונות, בגרסה 0.4.10 שפורסמה (8d766f36…), ללא רשת ובהגדרות ברירת המחדל. מתאם הפלט מסדר את מילות הזיהוי משמאל לימין בתוך כל שורה עברית בהתאם לסדר החזותי שמופיע ברבים מנתוני הייחוס, ומייצא את הטבלאות שזוהו כ־HTML. נתוני הייחוס והניקוד של המחברים נשארו כפי שפורסמו. ממוצע השפה העברית מבוסס על 217 רכיבי טקסט מותאמים, 64 טבלאות ייחוס ו־42 עמודים שניתנו לניקוד בסדר הקריאה. HeOCR הפיק 15 טבלאות. הציון המשוקלל לפי ממוצע עמודים הוא 39.26. ב־9 מתוך 66 עמודים נמצאה התאמת שורה או גוש טקסט לנתוני האימון שנבדקו, ובאף עמוד לא נמצא רצף תואם של שמונה מילים. הסריקה כיסתה את מאגר האימון המאומת של קורא הדפוס ואת התוספות הזמינות לקורא כתב היד."
+          },
+          "cells": [
+            {
+              "value": 38.2
+            },
+            {
+              "value": 29.13
+            },
+            {
+              "value": 5.54
+            },
+            {
+              "value": 17.92
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "hazefira-historical-press",
+    "name": "HaZefira",
+    "description": {
+      "en": "34 real scans of Hebrew historical press, with the regions transcribed by OmiLab retained, following Rivok Labs' page protocol. The newspaper ran from 1862 to 1931. The tested pages date to July–August 1874 and January 1887. The underlying issues are public domain in the U.S. The public source archive supplies the scans and annotations without a stated reusable-data licence. Fetch it from OmiLab.",
+      "he": "34 סריקות של עמודי עיתונות עברית היסטורית, שבהן נשמרו אזורי הטקסט שתומללו ב־OmiLab לפי שיטת בדיקת העמודים של Rivok Labs. העיתון יצא בשנים 1862–1931. העמודים שנבדקו הם מיולי–אוגוסט 1874 ומינואר 1887. הגיליונות המקוריים נמצאים בנחלת הכלל בארה״ב. את הסריקות ואת התמלול אפשר לקבל ישירות מהארכיון הציבורי של OmiLab, שאין בו רישיון מפורש לשימוש חוזר."
+    },
+    "sources": {
+      "OmiLab source archive": "https://github.com/omilab/historical_press/tree/4908643b90bde64f56704b7375e49e13028fe049",
+      "National Library of Israel source catalog": "https://www.nli.org.il/en/newspapers/hzf",
+      "Rivok Labs' page scorer": "https://github.com/RivoksLab/tesseract-heb-rivok/blob/c95e6894cafebf3e43fd2a6444bf5d66b1c302b3/eval/hazefira.py",
+      "Rivok Labs' published results": "https://rivoklabs.com/research/tesseract-hebrew"
+    },
+    "results": {
+      "source_sha256": "8c5ccbde71bb66f05434200fd20cdf5747be5b58bdeda12578a5be646f828c54",
+      "columns": [
+        {
+          "label": {
+            "en": "Word F1",
+            "he": "מדד F1 למילים"
+          },
+          "higher": true
+        },
+        {
+          "label": {
+            "en": "Word error rate in reading order",
+            "he": "שיעור שגיאות מילים לפי סדר הקריאה"
+          },
+          "higher": false
+        }
+      ],
+      "together": true,
+      "rows": [
+        {
+          "name": {
+            "en": "heocr 0.4.10, defaults",
+            "he": "heocr 0.4.10, ברירות מחדל"
+          },
+          "ours": true,
+          "note": {
+            "en": "Measured by HeOCR on 34 masked page images. Published 0.4.10 wheel (8d766f36…), offline at defaults. Word F1 compares page word counts regardless of order. WER measures the word sequence against the PAGE reading order. The screen found exact line text matches on 4 of 34 pages across the checked training rosters and zero eight-word matches. Coverage is limited to the verified print roster and checked handwriting additions.",
+            "he": "נמדד על ידי HeOCR ב־34 תמונות עמוד שבהן הוסתרו האזורים שלא תומללו. גרסה 0.4.10 שפורסמה (8d766f36…), ללא רשת ובהגדרות ברירת המחדל. מדד F1 משווה את ספירות המילים בעמוד בלי להתחשב בסדר. שיעור השגיאות לפי סדר הקריאה משווה את רצף המילים לסדר בקובצי PAGE. נמצאו התאמות מדויקות של שורות ב־4 מתוך 34 עמודים ולא נמצאו התאמות של שמונה מילים. הסריקה כיסתה את מאגר האימון המאומת של קורא הדפוס ואת התוספות שנבדקו לקורא כתב היד."
+          },
+          "cells": [
+            {
+              "value": 95.15
+            },
+            {
+              "value": 17.78
+            }
+          ]
+        },
+        {
+          "name": "heb_rivok 2.0 (float)",
+          "ours": false,
+          "note": {
+            "en": "Reported by Rivok Labs on the same 34 masked pages, using Tesseract PSM 3. The sources give the 92.2% word F1 for the float model. The reading-order WER published in the repository is for the int8 model.",
+            "he": "פורסם על ידי Rivok Labs על אותם 34 עמודים ממוסכים, ב־Tesseract עם PSM 3. מדד F1 של 92.2% שייך לגרסת float. שיעור שגיאות לפי סדר הקריאה פורסם במאגר עבור גרסת int8."
+          },
+          "cells": [
+            {
+              "value": 92.2
+            },
+            {
+              "not_shown": true
+            }
+          ]
+        }
+      ]
+    }
   }
 ]

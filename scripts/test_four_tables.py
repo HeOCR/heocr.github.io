@@ -49,7 +49,8 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(html.count(f'id="{old}"'), 1, (lang, old))
 
     def test_external_benchmarks_are_below_ours_and_in_the_requested_order(self):
-        expected = ["dictarashi", "rivok", "hebocrbench", "glotocr", "omniparsebench", "metatr", "churro-ds", "cc-ocr-mtvqa-rrc-mlt"]
+        expected = ["dictarashi", "rivok", "hebocrbench", "glotocr", "omniparsebench", "metatr", "churro-ds", "cc-ocr-mtvqa-rrc-mlt",
+                    "docatlas-hebrew", "hazefira-historical-press"]
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
         for lang, html in self.pages.items():
             self.assertIn('href="#external-benchmarks"', html)
@@ -227,7 +228,7 @@ class FourTablesTest(unittest.TestCase):
             summary, details = section.split('<div class="external-cards">', 1)
             self.assertEqual(re.findall(r'<li class="xs-item" id="xs-([^"]+)">', summary),
                              re.findall(r'<article class="external-card" id="external-([^"]+)">', details))
-            self.assertEqual(summary.count('<details name="xs">'), 8)
+            self.assertEqual(summary.count('<details name="xs">'), 10)
             self.assertNotIn('<details name="xs" open', summary)
             self.assertIn(f'{unmeasured}</span>', summary)
             self.assertIn('aria-label="primary figure">✦' if lang == "en" else 'aria-label="המדד הראשי">✦', summary)
