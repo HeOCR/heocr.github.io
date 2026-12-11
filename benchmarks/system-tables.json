@@ -2,16 +2,16 @@
   "schema": "heocr.system_tables.v1",
   "status": "measured",
   "status_note": "Scores for heocr and other readers. Empty cells indicate unavailable measurements.",
-  "heocr_version": "0.4.10",
+  "heocr_version": "0.4.11",
   "heocr_runs": {
-    "version": "0.4.10"
+    "version": "0.4.11"
   },
   "systems": [
     {
       "id": "heocr",
       "name": {
-        "he": "{{heocr 0.4.10}}, ברירות מחדל",
-        "en": "{{heocr 0.4.10}}, defaults"
+        "he": "{{heocr 0.4.11}}, ברירות מחדל",
+        "en": "{{heocr 0.4.11}}, defaults"
       },
       "parts": {
         "detector": {
@@ -1296,7 +1296,7 @@
       }
     },
     "ph1|heocr|all": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         0.3752676975067293,
         0.9753894233116851
@@ -1316,7 +1316,7 @@
       "value": 0.6441136671177267
     },
     "ph1|heocr|all_o": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         0.40373389564636,
         1.106906104679925
@@ -1336,7 +1336,7 @@
       "value": 0.7193400836623792
     },
     "ph1|heocr|phone": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         0.5701189484051822,
         1.5472363372394482
@@ -1356,7 +1356,7 @@
       "value": 1.0178753936966816
     },
     "ph1|heocr|phone_o": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         0.6262846088743804,
         1.7554729450640232
@@ -1376,7 +1376,7 @@
       "value": 1.150031387319523
     },
     "ph1|heocr|scanner": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         0.13849020496550335,
         0.3837102220403152
@@ -1396,7 +1396,7 @@
       "value": 0.24081742888008642
     },
     "ph1|heocr|scanner_o": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         0.13290240734587852,
         0.43171006681881924
@@ -3816,7 +3816,7 @@
       }
     },
     "psv1|heocr|all": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         2.217692720792853,
         5.620510881892315
@@ -3836,7 +3836,7 @@
       "value": 3.6615083153293475
     },
     "psv1|heocr|all_o": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         2.3702969504014737,
         5.981434198285929
@@ -3856,7 +3856,7 @@
       "value": 3.9243305464679508
     },
     "psv1|heocr|angle": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         3.3561389037152054,
         12.694354487434426
@@ -3876,7 +3876,7 @@
       "value": 6.9905709357048345
     },
     "psv1|heocr|angle_o": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         3.852822860313497,
         13.321952453211939
@@ -3896,7 +3896,7 @@
       "value": 7.53261440284341
     },
     "psv1|heocr|crumpled": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         2.2447924484248096,
         3.8218975771364705
@@ -3916,7 +3916,7 @@
       "value": 2.9091091795206756
     },
     "psv1|heocr|crumpled_o": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         2.315612201936694,
         3.985929474729164
@@ -3936,7 +3936,7 @@
       "value": 3.0090068258007188
     },
     "psv1|heocr|flat": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         0.5540631296171927,
         8.867822318526544
@@ -3956,7 +3956,7 @@
       "value": 3.3026846874005598
     },
     "psv1|heocr|flat_o": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         0.6365113759479957,
         9.173733420308764
@@ -3976,7 +3976,7 @@
       "value": 3.4876206631931828
     },
     "psv1|heocr|lowlight": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         0.9378575581940616,
         1.9936356404136835
@@ -3996,7 +3996,7 @@
       "value": 1.4436684586913195
     },
     "psv1|heocr|lowlight_o": {
-      "evaluations": 17,
+      "evaluations": 18,
       "interval": [
         1.0623097471578555,
         2.30799840827696
