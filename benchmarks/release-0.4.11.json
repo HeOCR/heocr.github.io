@@ -1,13 +1,13 @@
 {
-  "version": "0.4.10",
-  "previous_version": "0.4.10",
+  "version": "0.4.11",
+  "previous_version": "0.4.11",
   "sets": {
     "wide": {
       "O": {
-        "evaluations": 12,
+        "evaluations": 13,
         "interval": [
-          5.557638031398835,
-          9.253153384015262
+          5.56,
+          9.25
         ],
         "source": {
           "path": "results-0410b/wide-scan.json",
@@ -19,15 +19,15 @@
             "scale": 100,
             "value": "/figures/by_document/lanes/heocr-0.4.10b/O/value"
           },
-          "sha256": "51f9f27d72271e16cba6bb1cb83e22e632910c9cae5e80b2620138eca2ef3aff"
+          "sha256": "19bc46e52775fa6278cf447eb110ede9cf10e52791c6c350387a9222369a107f"
         },
-        "value": 7.255889629348965
+        "value": 7.26
       },
       "P": {
-        "evaluations": 12,
+        "evaluations": 13,
         "interval": [
-          6.315392864388604,
-          9.885460495558672
+          6.31,
+          9.89
         ],
         "source": {
           "path": "results-0410b/wide-scan.json",
@@ -39,9 +39,9 @@
             "scale": 100,
             "value": "/figures/by_document/lanes/heocr-0.4.10b/P/value"
           },
-          "sha256": "51f9f27d72271e16cba6bb1cb83e22e632910c9cae5e80b2620138eca2ef3aff"
+          "sha256": "19bc46e52775fa6278cf447eb110ede9cf10e52791c6c350387a9222369a107f"
         },
-        "value": 7.999538798570276
+        "value": 8.0
       },
       "documents": {
         "value": 150,
@@ -68,7 +68,7 @@
     },
     "literature": {
       "by_book": {
-        "evaluations": 15,
+        "evaluations": 16,
         "interval": [
           1.6284390215287148,
           8.102351552830786
@@ -99,7 +99,7 @@
         }
       },
       "pointed": {
-        "evaluations": 15,
+        "evaluations": 16,
         "interval": [
           8.921069539860623,
           13.827226531158063
@@ -130,7 +130,7 @@
         }
       },
       "unpointed": {
-        "evaluations": 15,
+        "evaluations": 16,
         "interval": [
           1.7008401049844701,
           6.5486445276144085
@@ -160,10 +160,10 @@
       "rows": {
         "heocr": {
           "P": {
-            "evaluations": 12,
+            "evaluations": 13,
             "interval": [
-              6.315392864388604,
-              9.885460495558672
+              6.31,
+              9.89
             ],
             "source": {
               "path": "results-0410b/wide-scan.json",
@@ -175,15 +175,15 @@
                 "scale": 100,
                 "value": "/figures/by_document/lanes/heocr-0.4.10b/P/value"
               },
-              "sha256": "51f9f27d72271e16cba6bb1cb83e22e632910c9cae5e80b2620138eca2ef3aff"
+              "sha256": "19bc46e52775fa6278cf447eb110ede9cf10e52791c6c350387a9222369a107f"
             },
-            "value": 7.999538798570276
+            "value": 8.0
           },
           "O": {
-            "evaluations": 12,
+            "evaluations": 13,
             "interval": [
-              5.557638031398835,
-              9.253153384015262
+              5.56,
+              9.25
             ],
             "source": {
               "path": "results-0410b/wide-scan.json",
@@ -195,9 +195,9 @@
                 "scale": 100,
                 "value": "/figures/by_document/lanes/heocr-0.4.10b/O/value"
               },
-              "sha256": "51f9f27d72271e16cba6bb1cb83e22e632910c9cae5e80b2620138eca2ef3aff"
+              "sha256": "19bc46e52775fa6278cf447eb110ede9cf10e52791c6c350387a9222369a107f"
             },
-            "value": 7.255889629348965
+            "value": 7.26
           }
         },
         "rivok-full": {
@@ -617,9 +617,9 @@
         }
       },
       "ours": {
-        "0.4.10": {
+        "0.4.11": {
           "by_book": {
-            "evaluations": 15,
+            "evaluations": 16,
             "interval": [
               1.6284390215287148,
               8.102351552830786
@@ -639,7 +639,7 @@
             "value": 3.875021420003427
           },
           "pointed": {
-            "evaluations": 15,
+            "evaluations": 16,
             "interval": [
               8.921069539860623,
               13.827226531158063
@@ -659,7 +659,7 @@
             "value": 11.405626705857653
           },
           "unpointed": {
-            "evaluations": 15,
+            "evaluations": 16,
             "interval": [
               1.7008401049844701,
               6.5486445276144085

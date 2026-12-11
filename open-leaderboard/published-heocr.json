@@ -1,6 +1,6 @@
 {
-  "version": "0.4.10",
-  "release": "https://github.com/HeOCR/heocr/releases/tag/v0.4.10",
+  "version": "0.4.11",
+  "release": "https://github.com/HeOCR/heocr/releases/tag/v0.4.11",
   "rows": {
     "dictarashi-test": {
       "source": "dictarashi",
@@ -22,19 +22,19 @@
     },
     "glotocr-heb": {
       "source": "glotocr",
-      "source_sha256": "0872e8272bdd73857d6c703b92de3e07a3c10482becc2e7e272e1f80f3ba7ebf",
+      "source_sha256": "ee0e15524bfcc4b5f28103df6ddbdff004c8d67a7474998d617a14f420f17965",
       "cer": {
-        "value": 21.9,
+        "value": 22.01,
         "interval": [
-          17.14,
-          26.7
+          17.22,
+          26.77
         ]
       },
       "owner_cer": {
-        "value": 19.37,
+        "value": 19.56,
         "interval": [
-          15.36,
-          23.41
+          15.55,
+          23.67
         ]
       }
     },
@@ -115,7 +115,7 @@
         12,
         12
       ],
-      "output_version": "0.4.10"
+      "output_version": "0.4.11"
     }
   },
   "source": "https://github.com/HeOCR/heocr.github.io/blob/174163bdb8a82dfa2eaeafce0fbd5aca80ea8aa2/benchmarks/external-benchmarks.json",

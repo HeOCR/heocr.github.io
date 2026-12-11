@@ -11,7 +11,7 @@
  },
  "sources": {},
  "results": {
-  "source_sha256": "c4014bf1e312fc31966ff45e4836b6ef7e372f2d87a839c289b23b23054e45ec",
+  "source_sha256": "b30236cc741a7735fea3797c010f507e6c36db18a397a15d0a6c8f1dca3ffd4e",
   "columns": [
    {
     "label": {
@@ -44,42 +44,42 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.10",
-     "he": "heocr 0.4.10"
+     "en": "heocr 0.4.11",
+     "he": "heocr 0.4.11"
     },
     "cells": [
      {
-      "value": 3.15,
+      "value": 3.19,
       "interval": [
-       1.39,
-       5.49
+       1.41,
+       5.53
       ]
      },
      {
-      "value": 93.56,
+      "value": 93.52,
       "interval": [
-       82.86,
-       99.0
+       82.81,
+       98.94
       ]
      },
      {
-      "value": 96.18,
+      "value": 95.94,
       "interval": [
-       92.17,
-       98.85
+       92.1,
+       98.61
       ]
      },
      {
-      "value": 76.48,
+      "value": 75.83,
       "interval": [
-       65.14,
-       86.08
+       64.77,
+       85.34
       ]
      }
     ],
     "note": {
-     "en": "Version 0.4.10, the published wheel (SHA-256 8d766f36…), default settings, output as Markdown (--format markdown); read as Markdown, so page routes are not scored. No document gave an empty output or failed.",
-     "he": "גרסה 0.4.10, קובץ ה־wheel שפורסם (SHA-256 8d766f36…), בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown); נקרא כ־Markdown, ולכן מסלולי העמודים אינם נמדדים. אף מסמך לא נתן פלט ריק או נכשל."
+     "en": "Version 0.4.11, the published wheel (SHA-256 df8c1354…), default settings, output as Markdown (--format markdown); read as Markdown, so page routes are not scored. No document gave an empty output or failed.",
+     "he": "גרסה 0.4.11, קובץ ה־wheel שפורסם (SHA-256 df8c1354…), בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown); נקרא כ־Markdown, ולכן מסלולי העמודים אינם נמדדים. אף מסמך לא נתן פלט ריק או נכשל."
     },
     "ours": true
    },
