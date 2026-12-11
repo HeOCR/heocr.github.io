@@ -107,11 +107,9 @@ class FourTablesTest(unittest.TestCase):
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "rivok")
         rows = [row for row in card["results"]["rows"] if row.get("ours")]
         names = [row["name"]["en"] if isinstance(row["name"], dict) else row["name"] for row in rows]
-        self.assertEqual(names, ["heocr 0.4.10, defaults", "heocr 0.4.8, direct line input", "heocr 0.4.6"])
-        ours, direct, earlier = rows
+        self.assertEqual(names, ["heocr 0.4.10, defaults"])                 # older and non-default heocr rows are off (Shay 12-09)
+        ours, = rows
         self.assertEqual([cell["value"] for cell in ours["cells"]], [4.42, 4.17, 0.38, 4.44, 4.17, 0.43])
-        self.assertEqual([cell.get("value") for cell in direct["cells"]], [1.34, 3.25, None, 1.35, 3.25, None])
-        self.assertEqual([cell["value"] for cell in earlier["cells"]], [1.34, 3.25, 0.38, 1.35, 3.25, 0.43])
         overview, = f.external_summaries([card], self.current)
         self.assertEqual(overview["ours"]["name"], ours["name"])
         for index, part in enumerate(overview["metrics"]):
