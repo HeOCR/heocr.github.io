@@ -2,20 +2,20 @@
   "schema": "heocr.system_tables.v1",
   "status": "measured",
   "status_note": "Scores for heocr and other readers. Empty cells indicate unavailable measurements.",
-  "heocr_version": "0.4.8.4",
+  "heocr_version": "0.4.10",
   "heocr_runs": {
     "version": "0.4.8",
     "note": {
-      "he": "{{heocr 0.4.8.4}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 02444887…}}) מפיקה בדיוק את אותו פלט כמו {{heocr 0.4.8}} בכל הקלטים של הקבוצות האלה, ולכן הנתונים הם מהריצות של {{0.4.8}}.",
-      "en": "heocr 0.4.8.4 (the published wheel, SHA-256 02444887…) gives exactly the same output as heocr 0.4.8 on every input of these sets, so the figures are those of the 0.4.8 runs."
+      "he": "{{heocr 0.4.10}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 8d766f36…}}) מפיקה בדיוק את אותו פלט כמו {{heocr 0.4.8}} בכל הקלטים של {{PH1}} ו־{{PS-v1}}. בשאר סטי הבחינה השמורים ({{P-mod-open}}, הסריקות המדומות של הסט הרחב, {{P-hist-open}} ו־{{PBY-H}}) היא קוראת חלק מהעמודים אחרת, והשוואה מזווגת עם {{0.4.8.4}}, שהפלט שלה זהה לזה של {{0.4.8}}, לא מוצאת אף סוג טקסט שבו 0.4.10 גרועה יותר: הנתונים של הסטים כולם זזים לכל היותר ב־0.04 נקודות אחוז, והשינויים הגדולים יותר, עד 0.11 נקודות בחלק מסוגי המסמכים, הם כולם פחות שגיאות. הנתונים המוצגים הם מהריצות של {{0.4.8}}.",
+      "en": "heocr 0.4.10 (the published wheel, SHA-256 8d766f36…) gives exactly the same output as heocr 0.4.8 on every input of PH1 and PS-v1. On the other held-out sets (P-mod-open, the simulated scans of the wide set, P-hist-open and PBY-H) it reads some pages differently, and a paired comparison with 0.4.8.4, whose output equals that of 0.4.8, finds no type of text where 0.4.10 is worse: whole-set figures move by at most 0.04 percentage points, and the larger moves, up to 0.11 points on some kinds of document, are all fewer errors. The figures shown are those of the 0.4.8 runs."
     }
   },
   "systems": [
     {
       "id": "heocr",
       "name": {
-        "he": "{{heocr 0.4.8.4}}, ברירות מחדל",
-        "en": "{{heocr 0.4.8.4}}, defaults"
+        "he": "{{heocr 0.4.10}}, ברירות מחדל",
+        "en": "{{heocr 0.4.10}}, defaults"
       },
       "parts": {
         "detector": {

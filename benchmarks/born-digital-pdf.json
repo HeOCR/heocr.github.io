@@ -11,7 +11,7 @@
  },
  "sources": {},
  "results": {
-  "source_sha256": "c91359c5b757b9619a9a96926934ff6f6a70cc22938897730de3c71c38b545cc",
+  "source_sha256": "c4014bf1e312fc31966ff45e4836b6ef7e372f2d87a839c289b23b23054e45ec",
   "columns": [
    {
     "label": {
@@ -44,42 +44,42 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.8.4",
-     "he": "heocr 0.4.8.4"
+     "en": "heocr 0.4.10",
+     "he": "heocr 0.4.10"
     },
     "cells": [
      {
-      "value": 3.36,
+      "value": 3.15,
       "interval": [
-       1.59,
-       5.69
+       1.39,
+       5.49
       ]
      },
      {
-      "value": 92.26,
+      "value": 93.56,
       "interval": [
-       82.5,
-       98.66
+       82.86,
+       99.0
       ]
      },
      {
-      "value": 77.02,
+      "value": 96.18,
       "interval": [
-       54.5,
-       98.14
+       92.17,
+       98.85
       ]
      },
      {
-      "value": 60.6,
+      "value": 76.48,
       "interval": [
-       41.42,
-       79.66
+       65.14,
+       86.08
       ]
      }
     ],
     "note": {
-     "en": "Version 0.4.8.4, the published wheel, default settings, output as Markdown (--format markdown); read as Markdown, so page routes are not scored. Read on 9 December 2026.",
-     "he": "גרסה 0.4.8.4, קובץ ה־wheel שפורסם, בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown); נקרא כ־Markdown, ולכן מסלולי העמודים אינם נמדדים. נקראה ב־9.12.2026."
+     "en": "Version 0.4.10, the published wheel (SHA-256 8d766f36…), default settings, output as Markdown (--format markdown); read as Markdown, so page routes are not scored. No document gave an empty output or failed.",
+     "he": "גרסה 0.4.10, קובץ ה־wheel שפורסם (SHA-256 8d766f36…), בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown); נקרא כ־Markdown, ולכן מסלולי העמודים אינם נמדדים. אף מסמך לא נתן פלט ריק או נכשל."
     },
     "ours": true
    },
