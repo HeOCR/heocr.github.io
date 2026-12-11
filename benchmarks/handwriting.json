@@ -36,6 +36,7 @@
           "en": "heocr 0.4.10",
           "he": "heocr 0.4.10"
         },
+        "source_sha256": "be1da2e9428294caa07e2db9016d7815279a9288d7ed2631b7aef555f56c8fab",
         "ours": true,
         "cells": [
           {
@@ -46,12 +47,16 @@
             ]
           },
           {
-            "value": 81.42
+            "value": 81.42,
+            "interval": [
+              73.77,
+              89.88
+            ]
           }
         ],
         "note": {
-          "en": "Version 0.4.10, the published wheel (SHA-256 8d766f36…), default settings. It returned no text for 6 of the 225 lines; they count as errors. heocr 0.4.8.4 had 61.18% character errors on these lines: on the same lines, 0.4.10 has 27.70 points fewer (95% interval 22.08 to 33.09).",
-          "he": "גרסה 0.4.10, קובץ ה־wheel שפורסם (SHA-256 8d766f36…), בהגדרות ברירת המחדל. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות. ב־heocr 0.4.8.4 היו 61.18% שגיאות תווים בשורות האלה: על אותן שורות, ב־0.4.10 יש 27.70 נקודות פחות (רווח 95% מ־22.08 עד 33.09)."
+          "en": "Version 0.4.10, the published wheel (SHA-256 8d766f36…), default settings. It returned no text for 6 of the 225 lines; they count as errors. heocr 0.4.8.4 had 61.18% character errors on these lines: on the same lines, 0.4.10 has 27.70 points fewer (95% interval 22.08 to 33.09), and 24.64 points fewer word errors (18.18 to 34.06).",
+          "he": "גרסה 0.4.10, קובץ ה־wheel שפורסם (SHA-256 8d766f36…), בהגדרות ברירת המחדל. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות. ב־heocr 0.4.8.4 היו 61.18% שגיאות תווים בשורות האלה: על אותן שורות, ב־0.4.10 יש 27.70 נקודות פחות (רווח 95% מ־22.08 עד 33.09), ו־24.64 נקודות פחות שגיאות מילים (מ־18.18 עד 34.06)."
         }
       },
       {
