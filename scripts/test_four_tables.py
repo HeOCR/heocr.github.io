@@ -64,14 +64,15 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual(re.findall(r'<article class="external-card" id="external-([^"]+)">', section), expected)
             self.assertEqual(section.count('class="note external-sources"'), len(expected))
             placeholder = "בקרוב" if lang == "he" else "TBA"
+            not_measured = "לא נמדד עדיין." if lang == "he" else "Not measured yet."
             for card in cards:
                 if not (card.get("results") or card.get("no_printed_hebrew_checked") or card.get("no_row")):
                     article = section.split(f'id="external-{card["id"]}">', 1)[1].split("</article>", 1)[0]
-                    self.assertIn(f"<p>{placeholder}</p>", article)
+                    self.assertIn(f"<p>{not_measured if card.get('not_measured_yet') else placeholder}</p>", article)
 
     def test_external_no_row_cards_and_summary_use_their_dispositions(self):
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
-        excluded = {"metatr", "churro-ds", "cc-ocr-mtvqa-rrc-mlt"}
+        excluded = {"cc-ocr-mtvqa-rrc-mlt"}
         self.assertTrue(excluded.issubset(card["id"] for card in cards if card.get("no_row")))
         for card in (card for card in cards if card["id"] in excluded):
             for lang in self.pages:
@@ -82,6 +83,27 @@ class FourTablesTest(unittest.TestCase):
                 self.assertIn(f'{card["no_row"]["summary"][lang]}</span>', row)
                 self.assertNotIn('class="xs-strip none"', row)
                 self.assertNotIn("<table>", row + article)
+
+    def test_every_external_row_names_its_script_type(self):
+        """Eval's external amendment 8 (Shay, 12-10): printed or handwritten on every set; CHURRO-DS and METATR are handwriting rows."""
+        cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
+        scripts = {card["id"]: card.get("script") for card in cards}
+        self.assertEqual({k for k, v in scripts.items() if v == "handwritten"}, {"churro-ds", "metatr"})
+        self.assertEqual({k for k, v in scripts.items() if v is None}, {"cc-ocr-mtvqa-rrc-mlt"})
+        for card in cards:
+            if card["id"] in ("churro-ds", "metatr"):
+                self.assertNotIn("no_row", card)
+                self.assertIn("never pooled", card["description"]["en"])
+                self.assertIn("research", card["description"]["en"])
+        for lang in self.pages:
+            section = self.section("external-benchmarks", lang)
+            labels = {"printed": "מודפס", "handwritten": "כתב יד", None: "—"} if lang == "he" else \
+                     {"printed": "Printed", "handwritten": "Handwritten", None: "—"}
+            self.assertIn('<div class="xs has-script"', section)
+            self.assertIn("<span>סוג כתב</span>" if lang == "he" else "<span>Script</span>", section)
+            for card_id, script in scripts.items():
+                row = section.split(f'id="xs-{card_id}">', 1)[1].split("</li>", 1)[0]
+                self.assertIn(f'<span class="xs-script">{labels[script]}</span>', row)
 
     def test_external_results_keep_partial_rows_visible_and_put_overlap_behind_an_icon(self):
         card = {"id": "fixture", "name": "Fixture", "results": {

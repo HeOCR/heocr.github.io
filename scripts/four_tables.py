@@ -882,8 +882,9 @@ EXTERNAL_TEXT = {
         "title": "בנצ'מרקים חיצוניים",
         "full_details": "כל הפירוט",
         "paired": "שתי תצוגות המשפטים",
-        "intro": "אחרים יצרו את הבנצ'מרקים האלה. הם אינם חלק מקבוצות הבחינה השמורות של HeOCR. מוצג כאן רק חומר מודפס בכתב עברי. אלא אם נאמר אחרת בכרטיס, את המערכות המוצגות הרצנו אנחנו.",
+        "intro": "אחרים יצרו את הבנצ'מרקים האלה. הם אינם חלק מקבוצות הבחינה השמורות של HeOCR. מוצג כאן חומר בכתב עברי, מודפס או בכתב יד, ועמודת סוג הכתב אומרת איזה. אלא אם נאמר אחרת בכרטיס, את המערכות המוצגות הרצנו אנחנו.",
         "soon": "בקרוב",
+        "not_measured": "לא נמדד עדיין.",
         "no_printed": "אין בסט הזה עברית מודפסת",
         "checked": "נבדק ב־",
         "cell_overlap": "מרווח וחפיפה עם נתוני האימון",
@@ -892,8 +893,9 @@ EXTERNAL_TEXT = {
         "title": "External benchmarks",
         "full_details": "Full details",
         "paired": "Both sentence views",
-        "intro": "Other teams created these benchmarks. They are separate from HeOCR’s held-out sets. Only printed Hebrew-script material is shown. Unless a card says otherwise, HeOCR ran the systems shown.",
+        "intro": "Other teams created these benchmarks. They are separate from HeOCR’s held-out sets. Hebrew-script material is shown, printed or handwritten, and the Script column says which. Unless a card says otherwise, HeOCR ran the systems shown.",
         "soon": "TBA",
+        "not_measured": "Not measured yet.",
         "no_printed": "No printed Hebrew in this set",
         "checked": "Checked on ",
         "cell_overlap": "Interval and training overlap",
@@ -906,8 +908,8 @@ EXTERNAL_SHORT_DESCRIPTIONS = {
     "hebocrbench": {"he": "מסמכים מודפסים בעברית מודרנית", "en": "Modern Hebrew printed documents"},
     "glotocr": {"he": "סט סינתטי שבנו אחרים", "en": "Synthetic set made by others"},
     "omniparsebench": {"he": "תמונות וקובצי PDF", "en": "Page images and PDFs"},
-    "metatr": {"he": "מסמכים במגוון שפות", "en": "Multilingual documents"},
-    "churro-ds": {"he": "עמודים מאוספים היסטוריים", "en": "Pages from historical collections"},
+    "metatr": {"he": "10 עמודים בכתב יד, מתוך CHURRO-DS", "en": "10 handwritten pages, from CHURRO-DS"},
+    "churro-ds": {"he": "30 עמודים בכתב יד מאוספים היסטוריים", "en": "30 handwritten pages from historical collections"},
     "cc-ocr-mtvqa-rrc-mlt": {"he": "טקסט בתמונות ובמסמכים", "en": "Text in images and documents"},
 }
 # Different scoring rules for a part still count as one part.
@@ -1011,6 +1013,7 @@ def external_summaries(cards, current_release):
             "metric_name": EXTERNAL_METRIC_NAMES.get(card_id),
             "status": "excluded" if no_row else external_standing(primary, neutral=neutral),
             "status_label": no_row["summary"] if no_row else None,
+            "script": card.get("script"),
             "neutral_comparison": neutral,
             "notes": results.get("notes", ()),
             "part_count": EXTERNAL_PART_COUNTS.get(card_id, 0),
@@ -1140,7 +1143,7 @@ def external_section(lang, cards, current_release):
             if notes:
                 content += notes_box(lang, [e(note[lang]) for note in notes])
         else:
-            content = f'<p>{e(t["soon"])}</p>'
+            content = f'<p>{e(t["not_measured"] if card.get("not_measured_yet") else t["soon"])}</p>'
         rendered.append(f'<article class="external-card" id="external-{e(card_id)}"><h3>{short(name)}</h3>'
                         f'{description}{content}<p class="note external-sources">{links}</p></article>\n')
     return ('<section id="external-benchmarks" class="wrap domain">'
