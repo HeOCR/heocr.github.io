@@ -1167,7 +1167,13 @@
                 23.67
               ]
             },
-            null,
+            {
+              "value": 16.91,
+              "interval": [
+                12.83,
+                21.38
+              ]
+            },
             {
               "value": 11.93,
               "interval": [
@@ -1189,7 +1195,13 @@
                 32.43
               ]
             },
-            null,
+            {
+              "value": 23.58,
+              "interval": [
+                18.15,
+                29.33
+              ]
+            },
             {
               "value": 22.01,
               "interval": [
@@ -1197,7 +1209,13 @@
                 26.77
               ]
             },
-            null,
+            {
+              "value": 18.47,
+              "interval": [
+                13.93,
+                23.32
+              ]
+            },
             {
               "value": 11.89,
               "interval": [
@@ -1219,17 +1237,23 @@
                 38.67
               ]
             },
-            null
+            {
+              "value": 27.1,
+              "interval": [
+                20.75,
+                33.78
+              ]
+            }
           ],
           "overlap": {
             "en": "4 of the 100 sentences share a run of six Hebrew words with the training data of heocr's line reader; none matches as a whole line and no image is byte-identical. All four are outside the 78-sentence view. Several training pools and the stock Tesseract's training data were not checked.",
             "he": "‏4 מתוך 100 המשפטים חולקים רצף של שש מילים בעברית עם נתוני האימון של קורא השורות של heocr; אף משפט אינו מופיע כשורה שלמה ואין תמונה זהה בית אחר בית. ארבעתם מחוץ לתצוגת 78 המשפטים. כמה ממאגרי האימון ונתוני האימון של Tesseract הסטנדרטי לא נבדקו."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. Version 0.4.11, the published wheel (SHA-256 df8c1354…), default settings.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.11, קובץ ה־wheel שפורסם (SHA-256 df8c1354…), בהגדרות ברירת המחדל."
+            "en": "External set, made by others. Not our held-out set. Version 0.4.11, the published wheel (SHA-256 df8c1354…), default settings. Every one of the 200 images returned text.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.11, קובץ ה־wheel שפורסם (SHA-256 df8c1354…), בהגדרות ברירת המחדל. כל 200 התמונות החזירו טקסט."
           },
-          "source_sha256": "0872e8272bdd73857d6c703b92de3e07a3c10482becc2e7e272e1f80f3ba7ebf"
+          "source_sha256": "ee0e15524bfcc4b5f28103df6ddbdff004c8d67a7474998d617a14f420f17965"
         },
         {
           "name": "Rivok Full",

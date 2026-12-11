@@ -22,7 +22,7 @@
     },
     "glotocr-heb": {
       "source": "glotocr",
-      "source_sha256": "0872e8272bdd73857d6c703b92de3e07a3c10482becc2e7e272e1f80f3ba7ebf",
+      "source_sha256": "ee0e15524bfcc4b5f28103df6ddbdff004c8d67a7474998d617a14f420f17965",
       "cer": {
         "value": 22.01,
         "interval": [

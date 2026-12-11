@@ -310,7 +310,7 @@ class FourTablesTest(unittest.TestCase):
     def test_the_pdf_files_section_shows_0_4_11_from_its_scorer_file(self):
         # Lead 12-09: PDF-D T small set (eval's drawn 40 documents) next to the Office files, one heocr row
         card = json.loads(f.BORN_DIGITAL_PDF.read_text(encoding="utf-8"))
-        self.assertEqual(card["results"]["source_sha256"], "c4014bf1e312fc31966ff45e4836b6ef7e372f2d87a839c289b23b23054e45ec")
+        self.assertEqual(card["results"]["source_sha256"], "b30236cc741a7735fea3797c010f507e6c36db18a397a15d0a6c8f1dca3ffd4e")
         for lang, html in self.pages.items():
             section = html.split('<section id="pdf-files"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]

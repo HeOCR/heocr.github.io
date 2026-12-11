@@ -4068,7 +4068,7 @@
    "preset": "none",
    "preset_he": "אין הגדרה להמליץ עליה: במדידה היחידה שלנו (heocr 0.4.11, ברירות מחדל) כשליש מהתווים עדיין שגויים. מגרסה 0.4.8.4 תמונה של שורה אחת בכתב יד נקראת כברירת מחדל בקורא כתב היד; דפים בכתב יד עדיין אינם מחולקים לשורות.",
    "preset_en": "No setting to recommend: in our only measurement (heocr 0.4.11, defaults) about a third of the characters were still wrong. Since 0.4.8.4, a one-line handwritten image goes to the handwriting reader by default; handwritten pages are not yet split into lines.",
-   "on_site": "eval's ivrit.ai figures for the 0.4.11 read (heocr row), and benchmarks/results.json (Tesseract rows); on the benchmark page (handwriting)",
+   "on_site": "eval's ivrit.ai result for the 0.4.11 read, b317bc5a… (heocr row), and benchmarks/results.json (Tesseract rows); on the benchmark page (handwriting)",
    "best": {
     "cer": [
      "mishkefet"

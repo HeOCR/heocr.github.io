@@ -36,7 +36,7 @@
           "en": "heocr 0.4.11",
           "he": "heocr 0.4.11"
         },
-        "source_sha256": "be1da2e9428294caa07e2db9016d7815279a9288d7ed2631b7aef555f56c8fab",
+        "source_sha256": "b317bc5af913981339c1ccdbaac6e7b386343241cd14b2852f527ff0d2ea24ad",
         "ours": true,
         "cells": [
           {
@@ -55,8 +55,8 @@
           }
         ],
         "note": {
-          "en": "Version 0.4.11, the published wheel (SHA-256 df8c1354…), default settings. Lines it returned no text for count as errors.",
-          "he": "גרסה 0.4.11, קובץ ה־wheel שפורסם (SHA-256 df8c1354…), בהגדרות ברירת המחדל. שורות שלא הוחזר להן טקסט נספרות כשגיאות."
+          "en": "Version 0.4.11, the published wheel (SHA-256 df8c1354…), default settings. It returned no text for 6 of the 225 lines; they count as errors.",
+          "he": "גרסה 0.4.11, קובץ ה־wheel שפורסם (SHA-256 df8c1354…), בהגדרות ברירת המחדל. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         }
       },
       {
