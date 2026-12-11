@@ -118,6 +118,6 @@
       "output_version": "0.4.11"
     }
   },
-  "source": "https://github.com/HeOCR/heocr.github.io/blob/174163bdb8a82dfa2eaeafce0fbd5aca80ea8aa2/benchmarks/external-benchmarks.json",
-  "source_sha256": "8d21f04068340021baff2386ed0f092417df74c18d1b38be099fea96f65d03df"
+  "source": "https://github.com/HeOCR/heocr.github.io/blob/e8b32fa0153625721e6b59edffbfc67825e9a1d8/benchmarks/external-benchmarks.json",
+  "source_sha256": "64667a569cf8a9e024893df81e6bb3d93045ecf1ac458c0f20258d0c10ea4c43"
 }
