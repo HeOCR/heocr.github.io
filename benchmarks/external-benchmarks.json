@@ -181,8 +181,8 @@
             }
           ],
           "overlap": {
-            "en": "Lines it returned no text for count as errors. 3 (0.3%) of the set's 1,115 distinct lines (1 of them with four or more words) are in the training text of heocr's line readers; the training text of its Tesseract models was not checked.",
-            "he": "שורות שלא הוחזר להן טקסט נספרות כשגיאות. 3 (0.3%) מתוך 1,115 השורות השונות בסט (אחת מהן בת ארבע מילים או יותר) נמצאות בטקסט האימון של קוראי השורות של heocr; טקסט האימון של מודלי ה־Tesseract שלה לא נבדק."
+            "en": "It returned no text for 6 of the 1,120 lines; they count as errors. 3 (0.3%) of the set's 1,115 distinct lines (1 of them with four or more words) are in the training text of heocr's line readers; the training text of its Tesseract models was not checked.",
+            "he": "ל־6 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. 3 (0.3%) מתוך 1,115 השורות השונות בסט (אחת מהן בת ארבע מילים או יותר) נמצאות בטקסט האימון של קוראי השורות של heocr; טקסט האימון של מודלי ה־Tesseract שלה לא נבדק."
           },
           "note": {
             "en": "External set, made by others. Not our held-out set. Version 0.4.10, the published wheel (SHA-256 8d766f36…), default settings. On the same lines, with the authors' scorer, heocr 0.4.10 has fewer character errors than 0.4.8.4 (difference 0.17 points, 95% interval 0.02 to 0.41). Since 0.4.8 a standalone line image is read in single-line mode.",
@@ -545,8 +545,8 @@
           ],
           "interval_places": 2,
           "note": {
-            "en": "External set, made by others. Not our held-out set. Version 0.4.10, the published wheel (SHA-256 8d766f36…), default settings: every line image and every page was given to the package as an image file. Inputs with no output count as errors. A different input mode from the direct-line row below; the two are never pooled.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.10, קובץ ה־wheel שפורסם (SHA-256 8d766f36…), בהגדרות ברירת המחדל: כל תמונת שורה וכל עמוד הועברו לחבילה כקובץ תמונה. קלטים שלא היה להם פלט נספרים כשגיאות. זה אופן קלט שונה משל שורת הקלט הישיר שלמטה; השניים לעולם אינם מאוחדים."
+            "en": "External set, made by others. Not our held-out set. Version 0.4.10, the published wheel (SHA-256 8d766f36…), default settings: every line image and every page was given to the package as an image file. It returned no text for 5 of the 1,276 inputs, all synthetic mixed lines; they count as errors. A different input mode from the direct-line row below; the two are never pooled.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.10, קובץ ה־wheel שפורסם (SHA-256 8d766f36…), בהגדרות ברירת המחדל: כל תמונת שורה וכל עמוד הועברו לחבילה כקובץ תמונה. ל־5 מתוך 1,276 הקלטים, כולם שורות סינתטיות מעורבות, לא הוחזר טקסט; הם נספרים כשגיאות. זה אופן קלט שונה משל שורת הקלט הישיר שלמטה; השניים לעולם אינם מאוחדים."
           },
           "source_sha256": "f99b4c691ebfcf9f6ff2f28e7a6fabe59f504ee4f73affe899a5ff58f4b7b87f"
         },
@@ -1513,8 +1513,8 @@
             "he": "‏4 מתוך 100 המשפטים חולקים רצף של שש מילים בעברית עם נתוני האימון של קורא השורות של heocr; אף משפט אינו מופיע כשורה שלמה ואין תמונה זהה בית אחר בית. ארבעתם מחוץ לתצוגת 78 המשפטים. כמה ממאגרי האימון ונתוני האימון של Tesseract הסטנדרטי לא נבדקו."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. Version 0.4.10, the published wheel (SHA-256 8d766f36…), default settings. Images with no text count as errors.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.10, קובץ ה־wheel שפורסם (SHA-256 8d766f36…), בהגדרות ברירת המחדל. תמונות שלא הוחזר להן טקסט נספרות כשגיאות."
+            "en": "External set, made by others. Not our held-out set. Version 0.4.10, the published wheel (SHA-256 8d766f36…), default settings. Every one of the 200 images returned text.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. גרסה 0.4.10, קובץ ה־wheel שפורסם (SHA-256 8d766f36…), בהגדרות ברירת המחדל. כל 200 התמונות החזירו טקסט."
           },
           "source_sha256": "0872e8272bdd73857d6c703b92de3e07a3c10482becc2e7e272e1f80f3ba7ebf"
         },
@@ -3160,7 +3160,7 @@
         "en": "No Hebrew part"
       },
       "text": {
-        "he": "אין חלק בעברית: CC-OCR, \u200fMTVQA ו־RRC-MLT 2019 אינם מפרסמים תת־סט בעברית. (נבדק ב־8 בדצמבר 2026.)",
+        "he": "אין חלק בעברית: CC-OCR, ‏MTVQA ו־RRC-MLT 2019 אינם מפרסמים תת־סט בעברית. (נבדק ב־8 בדצמבר 2026.)",
         "en": "No Hebrew part: CC-OCR, MTVQA and RRC-MLT 2019 publish no Hebrew subset. (Checked 8 December 2026.)"
       }
     }
