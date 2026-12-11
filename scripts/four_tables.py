@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COMBINED = ROOT / "benchmarks" / "modern-documents.json"
 REGISTERED_V01 = ROOT / "benchmarks" / "pmod-registered-v01.json"   # the set's pooled figure per capture type, P-mod-open v0.1
 WIDE_SCAN = ROOT / "benchmarks" / "wide-scan.json"        # the wide set's scan row, as eval wrote it (file named inside)
-RELEASE_CHECK = ROOT / "benchmarks" / "release-0.4.8.json"
+RELEASE_CHECK = ROOT / "benchmarks" / "release-0.4.10.json"
 EXTERNAL = ROOT / "benchmarks" / "external-benchmarks.json"
 HANDWRITING = ROOT / "benchmarks" / "handwriting.json"     # one set made by others: modern handwritten lines
 BORN_DIGITAL = ROOT / "benchmarks" / "born-digital.json"   # Office files read as files (Office v1 small set)
@@ -38,7 +38,7 @@ COLUMNS = {"all": ("all", "photo", "scan"), "office": ("all", "photo", "scan"),
            "official": ("all", "photo", "scan", "digital"), "hard": ("all", "flat", "angle", "crumpled", "lowlight")}
 SET_OF = {"office": "ph1", "official": "p-mod-open", "hard": "psv1"}
 # one system's key (also the key in scorer's combined file) -> its id on PH1 / PS-v1 and its lane on P-mod-open
-HEOCR = "heocr-0.4.8"     # the lane of our runs (system-tables.json "heocr_runs"); rows are named after "heocr_version"
+HEOCR = "heocr-0.4.10"    # the lane of our runs (system-tables.json "heocr_runs"); rows are named after "heocr_version"
 SYSTEMS = {
     HEOCR: ("heocr", HEOCR), "rivok-full": ("rivok_tesseract", "rivok-full"),
     "rivok-lite": ("rivok_tesseract_lite", "rivok-lite"), "rivok-paddle": ("rivok_paddle", "rivok-paddle-native"),
@@ -528,8 +528,8 @@ def wide_rows(lang, data, config, wide, measure):
                                                                  runs_note(data))
                                        if system == "heocr" else f'<small class="benchmark-fraction">{e(f"heocr {version}")}</small>')   # this release's parts only
         cell = given[measure]
-        detail = {"evaluations": wide["evaluations"], "interval": cell["interval"], "adjusted_interval": cell.get("adjusted"),
-                  "adjusted_of": wide["evaluations"]}
+        detail = {"evaluations": cell.get("evaluations", wide["evaluations"]), "interval": cell["interval"],   # a row's own count, when its file gives one
+                  "adjusted_interval": cell.get("adjusted"), "adjusted_of": wide["evaluations"]}
         row["figures"] = {measure: {"value": cell["value"], "detail": detail}}
         row["rank"], row["choice_rank"] = cell["value"], given["P"]["value"]      # a family's row is chosen once, on the main measure
         row["notes"] = [f'<span class="row-note">{e(note[lang])}</span>' for note in given.get("notes", [])]

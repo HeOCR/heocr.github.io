@@ -233,7 +233,7 @@
     "cer": 2.382540375381929
    }
   },
-  "heocr-0.4.8": {
+  "heocr-0.4.10": {
    "scan": {
     "edits": 2258,
     "chars": 22828,
@@ -245,9 +245,9 @@
     "cer": 0.059924990348022726
    },
    "digital": {
-    "edits": 615,
+    "edits": 611,
     "chars": 11455,
-    "cer": 0.053688345700567436
+    "cer": 0.05333915320820602
    }
   }
  },
@@ -267,12 +267,13 @@
    ]
   },
   {
-   "path": "rc048-20261208/new-modern-ph1-ps_v1-pmod.json",
-   "sha256": "3bb1ea3fe9f7c8d028d371957b6501466fe49a15237c428b361e32a26617f633",
+   "path": "site-0410/modern-registered-0410.json",
+   "sha256": "c59a56cf350261eb1b7e8e31d5b3dff6ba41debe966467fc197bdb7bbb3ecd36",
    "lanes": [
-    "heocr-0.4.8"
+    "heocr-0.4.10"
    ],
-   "pointer": "/pmod/lanes/heocr-0.4.8-candidate/P/filtered/<column>"
+   "pointer": "/figures/pmod/<column>/P/value",
+   "note": "cer from the file; chars are the set's reference characters, unchanged; edits = cer × chars (whole numbers)"
   }
  ]
 }
