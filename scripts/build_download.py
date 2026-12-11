@@ -59,20 +59,20 @@ PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.8.4"
+DESKTOP_VERSION = "0.4.10"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "2e5828f6c229ac388865fd23a751740d0b26f7bcc148aa029ce163e74bc8f608"),
+     "091b74fbe538571064b1438631fde03e7b62c5275cd06b61b5959aacd723d99e"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "9391615c39c54622ec76ba6340a823d6e7e54bcbadf4acdd696708a8488a3a18"),
+     "ddbb4944551f1879bc5b19c9f86a68886e23a977c84065fc9035ab1c699f7d7a"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
-ANDROID_VERSION = "0.4.8.4"
+ANDROID_VERSION = "0.4.10"
 ANDROID_TAG = f"android-v{ANDROID_VERSION}"
 ANDROID_APK = f"HeOCR-android-{ANDROID_VERSION}-arm64.apk"
-ANDROID_SHA256 = "222cbc724099b9561bfa16a52ed0a7e9e6a1901f19ec3b7170b3ebfea172daee"
-ANDROID_MB = "65.5"  # 65,470,307 bytes
+ANDROID_SHA256 = "456ff3ed29f984a16a6826da2d75a532e506bb2c3615ef4c2b55ae56c09c409c"
+ANDROID_MB = "73.8"  # 73,838,595 bytes
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
 # The Proofreader's published installers, as on its own page (scripts/build_proofreader.py --sync-release keeps this file).
 PROOFREADER = json.loads((ROOT / "assets" / "proofreader" / "releases.json").read_text(encoding="utf-8"))
@@ -127,7 +127,7 @@ T = {
 }
 
 
-DESKTOP_MB = {"mac": "202 MB", "win": "151.8 MB"}  # GitHub release assets: 201,971,810 and 151,759,077 bytes.
+DESKTOP_MB = {"mac": "185.6 MB", "win": "135.3 MB"}  # GitHub release assets: 185,611,236 and 135,335,952 bytes.
 NEXT_DESKTOP = "0.4.9"
 SYSTEMS = ("mac", "win", "android", "ios")
 ANCHORS = {"mac": "macos", "win": "windows", "android": "android", "proof": "proofreader"}
