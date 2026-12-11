@@ -1,6 +1,6 @@
-"""Turn eval's signed kept-page result for wide-modern into the "kept" block of benchmarks/release-0.4.8.json.
+"""Turn eval's signed kept-page result for wide-modern into the "kept" block of benchmarks/release-0.4.10.json.
 
-    python scripts/kept_rows.py wide RESULT.json SHA256        # writes release-0.4.8.json["kept"]["wide"]
+    python scripts/kept_rows.py wide RESULT.json SHA256        # writes release-0.4.10.json["kept"]["wide"]
 
 The result is the scorer's layout (renderings.scan.by_document.lanes[lane][P|O]), reproduced and
 signed by eval. Only eval's signed file may be used: the sha256 given must match its bytes.
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RELEASE = ROOT / "benchmarks" / "release-0.4.8.json"
+RELEASE = ROOT / "benchmarks" / "release-0.4.10.json"
 EARLIER_WIDE_PAGES = 474
 
 # the scorer's lane ids -> the row ids of benchmarks/wide-scan.json

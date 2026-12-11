@@ -258,21 +258,21 @@ class FourTablesTest(unittest.TestCase):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
 
-    def test_the_current_release_row_is_0_4_10_with_the_runs_of_0_4_8(self):
-        # 0.4.10 gives byte-identical output to 0.4.8 on PH1 and PS-v1; on the other held-out sets it reads some pages
-        # differently, by at most 0.04 points in scorer's paired check against 0.4.8.4: the 0.4.8 runs, said in the note
+    def test_the_current_release_row_is_0_4_10_with_its_own_runs(self):
+        # 12-11: every held-out figure is 0.4.10's own read with the published wheel (scorer-x TO-SITE-0410), so no
+        # runs note: the version shown is the version whose runs give the figures
         self.assertEqual(self.current, "0.4.10")
-        self.assertEqual(f.runs_version(self.data), self.release["version"])           # the 0.4.8 release check still applies
+        self.assertEqual(f.runs_version(self.data), self.release["version"])
+        self.assertEqual(self.release["version"], "0.4.10")
         self.assertEqual(f.HEOCR, f'heocr-{f.runs_version(self.data)}')
+        self.assertIsNone(f.runs_note(self.data))
         for lang, html in self.pages.items():
-            note = f.runs_note(self.data)[lang].replace("{{", "").replace("}}", "")
-            self.assertIn("8d766f36", note)
-            self.assertIn("0.04", note)
             for key in SECTIONS:
                 section = re.sub(r"<[^>]+>", "", self.section(key, lang))
                 ours = [r for r in self.rows(self.section(key, lang)) if "ours" in r[0]]
                 self.assertTrue(ours and all(r[1].startswith("heocr 0.4.10") for r in ours), (lang, key))
-                self.assertIn(note, section, (lang, key))
+                self.assertNotIn("0.4.8 runs", section, (lang, key))
+                self.assertNotIn("מהריצות של 0.4.8", section, (lang, key))
             external = self.section("external-benchmarks", lang)
             for card in ("dictarashi", "rivok", "glotocr", "omniparsebench"):
                 article = external.split(f'id="external-{card}">', 1)[1].split("</article>", 1)[0]
@@ -683,7 +683,7 @@ class FourTablesTest(unittest.TestCase):
             self.assertNotIn("model alone", label)
 
     def test_latest_heocr_has_a_figure_in_every_choice(self):
-        self.assertEqual([k for k in self.config["cells"] if "heocr-0.4.0" in k or "heocr-0.4.1" in k], [])
+        self.assertEqual([k for k in self.config["cells"] if re.search(r"\|heocr-0\.4\.[01]\|", k)], [])
         for docs in f.DOCS:
             value = self.combined["views"][docs]["columns"]["all"][f.HEOCR]["P"]["ratio"]
             ours = next(r for r in self.rows(self.view(docs, "P")) if "ours" in r[0])
