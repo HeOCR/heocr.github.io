@@ -33,8 +33,8 @@
     "rows": [
       {
         "name": {
-          "en": "heocr 0.4.12",
-          "he": "heocr 0.4.12"
+          "en": "heocr 0.4.13",
+          "he": "heocr 0.4.13"
         },
         "source_sha256": "b317bc5af913981339c1ccdbaac6e7b386343241cd14b2852f527ff0d2ea24ad",
         "ours": true,
@@ -55,8 +55,8 @@
           }
         ],
         "note": {
-          "en": "Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), default settings. It returned no text for 6 of the 225 lines; they count as errors.",
-          "he": "גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), בהגדרות ברירת המחדל. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+          "en": "heocr 0.4.13 (the published wheel, SHA-256 64fd2dcf…) gives exactly the same output as heocr 0.4.12 on every input of this set, so the figures are those of the 0.4.12 run. Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), default settings. It returned no text for 6 of the 225 lines; they count as errors.",
+          "he": "heocr 0.4.13 (קובץ ה־wheel שפורסם, SHA-256 64fd2dcf…) מפיקה בדיוק את אותו פלט כמו heocr 0.4.12 בכל הקלטים של הסט הזה, ולכן הנתונים הם מהריצה של 0.4.12. גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), בהגדרות ברירת המחדל. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         }
       },
       {
