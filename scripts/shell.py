@@ -45,6 +45,8 @@ OPEN_LB_LIVE = True
 CODE_SIGNING = {"he": "מדיניות חתימת קוד", "en": "Code signing policy"}
 ABOUT = {"he": "אודות", "en": "About"}
 HELP_CTA = {"he": "אני רוצה לעזור!", "en": "I want to help!"}
+CONTRIBUTE_CODE = {"he": "תרומת קוד", "en": "Contribute code"}
+CONTRIBUTING_URL = "https://github.com/HeOCR/heocr/blob/main/CONTRIBUTING.md"
 # The tool chooser (which-tool.html) is reached from the home hero, the benchmarks page and the download page's model choice.
 TOOL_ASK = {"he": "באיזה כלי כדאי לי להשתמש?", "en": "Which tool should I use?"}
 TOOL_HINT = {"he": "בוחרים את סוג המסמך ורואים את הטבלה המתאימה.", "en": "Pick your kind of document and see its table."}
@@ -187,6 +189,7 @@ def partner(lang: str, *, leaderboard: bool = False) -> str:
     links = [f'<a href="about.html">{ABOUT[lang]}</a>', f'<a href="rights.html">{STR[lang]["nav"]["rights"]}</a>', f'<a href="code-signing.html">{CODE_SIGNING[lang]}</a>']
     if HELP_LIVE:
         links.append(f'<a href="help.html">{HELP_CTA[lang]}</a>')
+        links.append(f'<a href="{CONTRIBUTING_URL}">{CONTRIBUTE_CODE[lang]}</a>')     # the code path, next to the data path
     if OPEN_LB_LIVE or leaderboard:
         import openlb
         links.append(f'<a href="open-leaderboard.html">{openlb.T[lang]["x_footer"]}</a>')
