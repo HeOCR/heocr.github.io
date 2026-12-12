@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About HeOCR</title>
+<meta name="description" content="Why HeOCR exists, who builds it, how it is licensed, evaluated and funded, and how to reach us.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+Hebrew:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../heocr-cta.css?v=21988e13fd">
+<link rel="stylesheet" href="../heocr-leaderboard.css?v=9005331712">
+<script>(function(){try{if(localStorage.getItem("heocr-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}})()</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HeOCR">
+<meta property="og:title" content="About HeOCR">
+<meta property="og:description" content="Why HeOCR exists, who builds it, how it is licensed, evaluated and funded, and how to reach us.">
+<meta property="og:url" content="https://heocr.org/en/about.html">
+<meta property="og:image" content="https://heocr.org/og-image-en-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://heocr.org/en/about.html">
+<link rel="alternate" hreflang="he" href="https://heocr.org/about.html">
+<link rel="alternate" hreflang="en" href="https://heocr.org/en/about.html">
+<link rel="alternate" hreflang="x-default" href="https://heocr.org/about.html">
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="./" aria-label="HeOCR"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+<nav class="site-nav" aria-label="Site"><a href="download.html">Download</a><a href="benchmarks.html">Benchmarks</a><a href="datasets.html">Datasets</a><a href="htext.html">Text corpora</a><a href="rights.html">Rights &amp; takedown</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>I want to help!</a></nav>
+<div class="tools">
+<div class="lang-toggle" role="group" aria-label="Language / שפה">
+<span aria-current="page" lang="en">English</span>
+        <a href="../about.html" lang="he" hreflang="he">עברית</a>
+</div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"><svg class="ico i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.6 5.6 0 0 1 6.4 3 5.6 5.6 0 1 0 13 9.6z"></path></svg><svg class="ico i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"></path></svg><span class="label">Night mode</span></button>
+</div>
+</div>
+</header>
+<div class="band gridband"><div class="wrap page-head">
+<h1><span class="bb" data-tag="h1 · 0.99">About HeOCR</span></h1>
+<p class="lede">HeOCR reads Hebrew text out of public documents and makes it free to use.</p>
+</div></div>
+<main id="main" class="wrap doc">
+<section id="mission"><h2>Mission</h2><p>Much of what is public in Hebrew, such as laws, official publications, archives, old books and forms, is published as images or scanned PDFs. Its text cannot be searched, quoted, read aloud or analysed. HeOCR turns those pages into text, on the user's own computer.</p><p>We treat this as public language infrastructure. The reader, the models, the training data we may share and the evaluation are open, so anyone can use them, check them and build on them.</p><p>We work in the open. The sets we test on, how we score and the results, including where other systems do better, are all published.</p></section>
+<section id="founder"><h2>Who builds it</h2><p>HeOCR was founded by Shay Palachy Affek, who leads the project.</p><p>It is built by one person directing AI coding agents. The agents write most of the code, run the experiments and prepare the releases. A person makes the decisions on data sources, rights, evaluation and what is released.</p></section>
+<section id="licences"><h2>Licences</h2><p>Code and model weights: Apache-2.0.</p><p>Data: each dataset carries its own licence: CC0 1.0 for what HeOCR made itself, and CC BY 4.0 or CC BY-SA 4.0 where the source requires it. Datasets under different licences are released separately and are not mixed. Rights and permitted uses are stated with each release on the <a href="datasets.html">datasets page</a>.</p><p>Takedown requests and rights questions: <a href="rights.html">Rights &amp; takedown</a>.</p></section>
+<section id="evaluation"><h2>How decisions and evaluation work</h2><p>Test sets are held out: their sources are never used for training, tuning or choosing a model, and their reference texts are sealed. A set is registered before it is scored.</p><p>Results are published on every set that is shown, including those where another system does better than HeOCR. A new release is not published if it is worse than the release before it on any reported kind of text.</p><p>Anyone can submit a result on public sets to the <a href="open-leaderboard.html">open leaderboard</a>, with the same scorer we use. How the sets are built and scored: <a href="methodology.html">benchmark methodology</a> and <a href="how-heocr-is-built.html">how HeOCR is built</a>.</p></section>
+<section id="users"><h2>Who uses it</h2><p>A public-interest group analysing government tenders, testing HeOCR on its own documents.</p><p>A project reviewing welfare-inspection reports, testing HeOCR on its own documents.</p></section>
+<section id="funding"><h2>Funding</h2><p>HeOCR is self-funded so far. It has no outside funding.</p></section>
+<section id="contact"><h2>Contact</h2><p>Email: <a href="mailto:heocrproject@gmail.com">heocrproject@gmail.com</a>. Code and issues: <a href="https://github.com/HeOCR">github.com/HeOCR</a>.</p></section>
+<p><a href="how-heocr-is-built.html">How HeOCR is built</a></p></main>
+<footer class="site-footer">
+<div class="wrap foot">
+<div class="foot-brand">He<b>OCR</b></div>
+<div class="foot-text">
+<p><a href="./">HeOCR</a></p>
+<p><a href="about.html">About</a> · <a href="rights.html">Rights &amp; takedown</a> · <a href="code-signing.html">Code signing policy</a> · <a href="help.html">I want to help!</a> · <a href="open-leaderboard.html">Open leaderboard</a></p><p class="foot-partner"><span>In partnership with DataHack</span><a href="https://datahack.org.il"><img class="dh-day" src="../assets/datahack-logo-dark-blue.svg" alt="DataHack" width="120" height="20"><img class="dh-night" src="../assets/datahack-logo-white.png" alt="DataHack" width="126" height="20"></a></p>
+</div>
+</div>
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>
