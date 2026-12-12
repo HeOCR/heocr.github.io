@@ -25,12 +25,75 @@
    "id": "P-mod-open v0",
    "k": "p-mod-open-v0",
    "release": "8a333595aa86eada04af089845347b28134fd31b"
+  },
+  {
+   "en": "Rivok pages",
+   "he": "Rivok: עמודים",
+   "id": "Rivok pages",
+   "k": "rivok-v1-pages",
+   "metric": "micro_cer",
+   "release": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+   "script_type": "printed"
+  },
+  {
+   "en": "Rivok mixed lines",
+   "he": "Rivok: שורות מעורבות",
+   "id": "Rivok mixed lines",
+   "k": "rivok-v1-mixed-he",
+   "metric": "micro_cer",
+   "release": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+   "script_type": "printed"
+  },
+  {
+   "en": "METATR Hebrew pages",
+   "he": "METATR בעברית",
+   "id": "METATR",
+   "k": "metatr",
+   "metric": "micro_cer",
+   "release": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
+   "script_type": "handwritten"
+  },
+  {
+   "en": "CHURRO-DS Hebrew pages",
+   "he": "CHURRO-DS בעברית",
+   "id": "CHURRO-DS",
+   "k": "churro-ds-heb",
+   "metric": "micro_cer",
+   "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+   "script_type": "handwritten"
+  },
+  {
+   "en": "GlotOCR Hebrew script",
+   "he": "GlotOCR בכתב עברי",
+   "id": "GlotOCR",
+   "k": "glotocr-heb",
+   "metric": "micro_cer",
+   "release": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+   "script_type": "printed"
+  },
+  {
+   "en": "Rashi-script lines",
+   "he": "שורות דפוס רש״י",
+   "id": "DictaRashi",
+   "k": "dictarashi-test",
+   "metric": "micro_cer",
+   "release": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+   "script_type": "printed"
+  },
+  {
+   "en": "Rivok old-book lines",
+   "he": "Rivok: ספרים ישנים",
+   "id": "Rivok old books",
+   "k": "rivok-v1-oldbooks",
+   "metric": "micro_cer",
+   "release": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+   "script_type": "printed"
   }
  ],
  "source": {
   "dataset": "HeOCR/open-leaderboard-results",
-  "results_sha256": "5af51b4839b0c03af47a92b1c64f6cb96551d117f466dc455c7e9dce4aea6107",
-  "revision": "385a97e108246394b85ab57040c08e8288656c63"
+  "results_sha256": "d1169836b83d37f20b195578649abccc398a28467c25951e33b88db698e74ac3",
+  "revision": "837f0133175fa25107c906ee8c9d11cb96acee21"
  },
  "systems": [
   {
@@ -142,6 +205,74 @@
    "name": "Tessdata Best Hebrew",
    "params": null,
    "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 96078,
+     "file_sha256": "1800be97804154504a4687cd2f929880568ec94f6b561bd2c5c880a457796fc1",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.3151287180190084
+     },
+     "result_sha256": "71652990f1efde5cd18d663824c1001ef81f3bdbf9c344f8aec56ef5d5a6286d",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/tessdata-best-hebrew-5-5-3-tessdata-best-dbaa827a.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 18429,
+     "file_sha256": "54aaf5151098494639b8027b349d1708cc861c231656cd89c655524401103aa4",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.33702522470281243
+     },
+     "result_sha256": "63f34b7f2ecc7019dc2370a65ff3e6c913654e20969bfcc68fc7274c9a100df3",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/tessdata-best-hebrew-5-5-3-tessdata-best-dbaa827a.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 4614,
+     "file_sha256": "ac2c327c60640cd4905b18393f95ff487b49cbe1362f68511c5ecc0ae016a068",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.28871713779721686
+     },
+     "result_sha256": "aa6624a80e25e137eece77595c092aa8aaa6ed2afd36684ad95ce89e2ee1dfb7",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/tessdata-best-hebrew-5-5-3-tessdata-best-dbaa827a.json",
+     "verified": null
+    },
+    "metatr": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 10,
+     "chars": 23560,
+     "dataset_revision": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
+     "edits": 16464,
+     "file_sha256": "381f4cfeeeb86df7710010a2838c749ea0fd30fb678590e4653fbef0865052da",
+     "headline_view": "all",
+     "manifest_sha256": "91bfc2a9b2bd831b23bea06807cbb012b3073e226ed2bfb04e8eb3142cae093e",
+     "result_sha256": "5cbe290bbba72b60f36af3d14850e485065d4c60e27c8640c50b7448d63b9a41",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/metatr/tessdata-best-hebrew-5-5-3-tessdata-best-dbaa827a.json",
+     "verified": null
+    },
     "p-mod-open-v0": {
      "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
      "carriers": 65,
@@ -154,16 +285,84 @@
      "result_sha256": "e6b50ac55938c551f8b973958cd66d2bb087dd4126f090f08dde220c97ae6a38",
      "scorer_version": "0.1.0",
      "submission": "submissions/p-mod-open-v0/tessdata-best-hebrew-5-5-3-tessdata-best-dbaa827a.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 656,
+     "file_sha256": "88dcd97428fd2e4643734405038a3f196f1fce9f6292c5293a6e47bf84520ab2",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.2244269586041738
+     },
+     "result_sha256": "306678bb3fbe07179d4f01868e37221b1584ce22c88c446a2259dac61a6fa83e",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/tessdata-best-hebrew-5-5-3-tessdata-best-dbaa827a.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 6545,
+     "file_sha256": "d5992ef478949e7f4cd6ee8fd1137a9c416bcabaf0615389dc4f8f0d64bd86e6",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.1123519517228224
+     },
+     "result_sha256": "421f57db6518ae4b69ab04b8f8ad7ca9836a91abea273a262651d52dba43b298",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/tessdata-best-hebrew-5-5-3-tessdata-best-dbaa827a.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 283,
+     "file_sha256": "782c3c575d632b9ce9233ef1a83135994fd59a4fecdead1cd47c97adb0b542bd",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.04198347107438016
+     },
+     "result_sha256": "44a4ad6393162e2a13306b0bd6d3a7fa0c40bf3bc0307faee91086e957da4d20",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/tessdata-best-hebrew-5-5-3-tessdata-best-dbaa827a.json",
+     "verified": null
     }
    },
    "run": "local",
    "run_by": "heocr",
    "scores": {
-    "p-mod-open-v0": 15.95
+    "churro-ds-heb": 79.02061092559998,
+    "dictarashi-test": 34.70294699180868,
+    "glotocr-heb": 37.81967213114754,
+    "metatr": 69.88115449915111,
+    "p-mod-open-v0": 15.95,
+    "rivok-v1-mixed-he": 22.44269586041738,
+    "rivok-v1-oldbooks": 11.349645377772383,
+    "rivok-v1-pages": 4.677685950413223
    },
-   "settings": "Tesseract 5.5.3 · tessdata_best dbaa827a; outputs saved from the 2026-11-23 run on the v0 board; run by HeOCR",
+   "settings": "Tesseract 5.5.3 · tessdata_best dbaa827a. P-mod-open v0: outputs saved from the 2026-11-23 run on the v0 board; run by HeOCR. External sets (Rivok old books, mixed lines and pages, DictaRashi, GlotOCR, CHURRO-DS, METATR): fresh run of 2026-12-12 by HeOCR, tesseract IMAGE stdout -l heb --oem 1 -c page_separator=, one thread, the set owner's page-segmentation mode on line sets (--psm 13 Rivok old books and DictaRashi, 7 Rivok mixed lines, 6 GlotOCR) and --psm 3 on page sets.",
    "trained": {
-    "p-mod-open-v0": "unknown"
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "metatr": "unknown",
+    "p-mod-open-v0": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
    },
    "type": "open",
    "verified": null,
@@ -176,6 +375,74 @@
    "name": "Tessdata Fast Hebrew",
    "params": null,
    "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 98146,
+     "file_sha256": "1fccc9695be2cc9693699352b2d1878b293c030182ec08efaf461d90c134cf3f",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.2939554670092471
+     },
+     "result_sha256": "f319561725aef1f39c85772b5e14019438ffed8e3f27cbdff140e78c520b7eef",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/tessdata-fast-hebrew-5-5-3-tessdata-fast-11f9e43a.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 19825,
+     "file_sha256": "3e99bd8ea7c2ad7cbb26a5015ea0161b4f0442c4e6366c1a18ca8eb9f13e0975",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.3497632163912245
+     },
+     "result_sha256": "de3d0cecf0d9da876ce177cbfcb9be51cf19c9131303fbf320f779aff04db583",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/tessdata-fast-hebrew-5-5-3-tessdata-fast-11f9e43a.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 3865,
+     "file_sha256": "25325b77504f7c49256461e59b53ab4af655ef6be72df3fc2d6c5e05fc479b32",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.2755592439512249
+     },
+     "result_sha256": "a5cb05c059b0ca56af93af2e70a1ce0e33426a8f2fbe3503dd54ad6ede0c8710",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/tessdata-fast-hebrew-5-5-3-tessdata-fast-11f9e43a.json",
+     "verified": null
+    },
+    "metatr": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 10,
+     "chars": 23560,
+     "dataset_revision": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
+     "edits": 17043,
+     "file_sha256": "a6d04da27eb3a08d627412fba953eaad0a418c6f7331af7b02af89265c4df6e6",
+     "headline_view": "all",
+     "manifest_sha256": "91bfc2a9b2bd831b23bea06807cbb012b3073e226ed2bfb04e8eb3142cae093e",
+     "result_sha256": "bcedabfb4b14f26675ac1d76fa509b901b1b2bc2d81625a0640cff798e528dd7",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/metatr/tessdata-fast-hebrew-5-5-3-tessdata-fast-11f9e43a.json",
+     "verified": null
+    },
     "p-mod-open-v0": {
      "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
      "carriers": 65,
@@ -188,16 +455,84 @@
      "result_sha256": "55b962d7d954d8f98880eb1598f541fe9d1a315213e0074649307cca54b171c8",
      "scorer_version": "0.1.0",
      "submission": "submissions/p-mod-open-v0/tessdata-fast-hebrew-5-5-3-tessdata-fast-11f9e43a.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 660,
+     "file_sha256": "8de2cf116532908e4f4119ed9c84db27ebad5eaf0079d5ced23a0e16acf65527",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.2254533014026685
+     },
+     "result_sha256": "2ee7e381b1d5d8d8f248f02efbfb1402ca4b8954b282bfeb5b12578ba5e79969",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/tessdata-fast-hebrew-5-5-3-tessdata-fast-11f9e43a.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 6551,
+     "file_sha256": "8392b3b44187ab8933f8516d59dbf44a497ea2c0461992b49f69dd1359d6651c",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.1124386564239513
+     },
+     "result_sha256": "d69b29fc804a053cb7cecf63c88d1cd6fa6ddbcc003bde92b6e247023b33c6a2",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/tessdata-fast-hebrew-5-5-3-tessdata-fast-11f9e43a.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 276,
+     "file_sha256": "6e1160b9a3485856bf956c150efa5bc41730068506115223abab4c6188b4c770",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.038677685950413224
+     },
+     "result_sha256": "9da9d3730aa0f5e019d36d36a31fdee52ca3a379cfe6cd0f3314691bce7467f5",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/tessdata-fast-hebrew-5-5-3-tessdata-fast-11f9e43a.json",
+     "verified": null
     }
    },
    "run": "local",
    "run_by": "heocr",
    "scores": {
-    "p-mod-open-v0": 15.74
+    "churro-ds-heb": 80.72146464231079,
+    "dictarashi-test": 37.33170134638923,
+    "glotocr-heb": 31.68032786885246,
+    "metatr": 72.33870967741936,
+    "p-mod-open-v0": 15.74,
+    "rivok-v1-mixed-he": 22.57954156688334,
+    "rivok-v1-oldbooks": 11.36004994190785,
+    "rivok-v1-pages": 4.56198347107438
    },
-   "settings": "Tesseract 5.5.3 · tessdata_fast 11f9e43a; outputs saved from the 2026-11-23 run on the v0 board; run by HeOCR",
+   "settings": "Tesseract 5.5.3 · tessdata_fast 11f9e43a. P-mod-open v0: outputs saved from the 2026-11-23 run on the v0 board; run by HeOCR. External sets (Rivok old books, mixed lines and pages, DictaRashi, GlotOCR, CHURRO-DS, METATR): fresh run of 2026-12-12 by HeOCR, tesseract IMAGE stdout -l heb --oem 1 -c page_separator=, one thread, the set owner's page-segmentation mode on line sets (--psm 13 Rivok old books and DictaRashi, 7 Rivok mixed lines, 6 GlotOCR) and --psm 3 on page sets.",
    "trained": {
-    "p-mod-open-v0": "unknown"
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "metatr": "unknown",
+    "p-mod-open-v0": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
    },
    "type": "open",
    "verified": null,
@@ -210,6 +545,74 @@
    "name": "Rivok Full",
    "params": null,
    "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 99579,
+     "file_sha256": "b517396a62cf42574c41e4c74de55d51015dcdc6e8a781487967709b0f8b0ec5",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.2931269530146165
+     },
+     "result_sha256": "f6a3498da3999bc85e169fdf006bdb65d283a41e5f73d0f371e00c6c7c76df59",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/rivok-full-5-5-3-rivok-full-09ef1830.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 3319,
+     "file_sha256": "82d4ad8bc221bf349cdc819c85b6a1b39ab9c65a9c36692e46f4e0b69318d6d7",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.05879965207306466
+     },
+     "result_sha256": "1393d9afb0b3b8adbe5f0dda929d04763be89a5994bb55f46e91498bb93104d7",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/rivok-full-5-5-3-rivok-full-09ef1830.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 2613,
+     "file_sha256": "8d59126f24d66921c843c7780a84a47f971fa05fd81b74d59fab76de42fd776d",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.17847755355403094
+     },
+     "result_sha256": "76de5c5cc78fba496ae0e3b291cff5e2c106b821cd8ee266cb3bded6b1f131ca",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/rivok-full-5-5-3-rivok-full-09ef1830.json",
+     "verified": null
+    },
+    "metatr": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 10,
+     "chars": 23560,
+     "dataset_revision": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
+     "edits": 17465,
+     "file_sha256": "f2dce38b5b041108c1c3c3bef2b545dd3be8e753117590c6b48ab5ba531f19a1",
+     "headline_view": "all",
+     "manifest_sha256": "91bfc2a9b2bd831b23bea06807cbb012b3073e226ed2bfb04e8eb3142cae093e",
+     "result_sha256": "10e1bf41d14d2f57e74b7871c6a0b9c0b3bbba4c8b3234f7e0f99dc24448e937",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/metatr/rivok-full-5-5-3-rivok-full-09ef1830.json",
+     "verified": null
+    },
     "p-mod-open-v0": {
      "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
      "carriers": 65,
@@ -222,16 +625,84 @@
      "result_sha256": "a142b351ba46e7e818f5787fdb640db736e1f883077ba4e083a90bad2bdc3802",
      "scorer_version": "0.1.0",
      "submission": "submissions/p-mod-open-v0/rivok-full-5-5-3-rivok-full-09ef1830.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 521,
+     "file_sha256": "612c723f3e13e4fda883c677c765f31f7b6ab5977beabb45387bdbe40bc1b588",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.17824153267191242
+     },
+     "result_sha256": "95e424f69c1eaaef24c9992aa757416d4a57f3a75e344444dcfe28c983af5f1b",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/rivok-full-5-5-3-rivok-full-09ef1830.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 1584,
+     "file_sha256": "e1d44a63eafbd05a3c5fa41371ccd947d96675759e3bd10f803331a8fead0cf5",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.02734666273605355
+     },
+     "result_sha256": "579b283d73eae20a19d2b939727c07c3b143da70e28ca72d4c0732068b8a56e1",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/rivok-full-5-5-3-rivok-full-09ef1830.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 69,
+     "file_sha256": "56c691c4d7a28c0a552e7a9cac6f80a7ac38f99808133dcbb6fe1b16aea95535",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.01090909090909091
+     },
+     "result_sha256": "1e6bbce6bbf0f2246985d35873cf5e049e335eb26113e4792f7586f92190388a",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/rivok-full-5-5-3-rivok-full-09ef1830.json",
+     "verified": null
     }
    },
    "run": "local",
    "run_by": "heocr",
    "scores": {
-    "p-mod-open-v0": 14.8
+    "churro-ds-heb": 81.90005428256542,
+    "dictarashi-test": 6.249882308633839,
+    "glotocr-heb": 21.418032786885245,
+    "metatr": 74.12988115449915,
+    "p-mod-open-v0": 14.8,
+    "rivok-v1-mixed-he": 17.824153267191242,
+    "rivok-v1-oldbooks": 2.7468049317634002,
+    "rivok-v1-pages": 1.140495867768595
    },
-   "settings": "Tesseract 5.5.3 · Rivok full 09ef1830; outputs saved from the 2026-11-23 run on the v0 board; run by HeOCR",
+   "settings": "Tesseract 5.5.3 · Rivok full 09ef1830. P-mod-open v0: outputs saved from the 2026-11-23 run on the v0 board; run by HeOCR. External sets (Rivok old books, mixed lines and pages, DictaRashi, GlotOCR, CHURRO-DS, METATR): fresh run of 2026-12-12 by HeOCR, tesseract IMAGE stdout -l heb_rivok --oem 1 -c page_separator=, one thread, the set owner's page-segmentation mode on line sets (--psm 13 Rivok old books and DictaRashi, 7 Rivok mixed lines, 6 GlotOCR) and --psm 3 on page sets.",
    "trained": {
-    "p-mod-open-v0": "unknown"
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "metatr": "unknown",
+    "p-mod-open-v0": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
    },
    "type": "open",
    "verified": null,
@@ -244,6 +715,74 @@
    "name": "Rivok Lite",
    "params": null,
    "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 97853,
+     "file_sha256": "84053a6343d72914b85e27d55f70c9b714d050cbdf37de2433d0f07a199e8e19",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.3123921074360213
+     },
+     "result_sha256": "14af5f2aef6e64b4c934371725a6ae84c57aadfda6eeff75cc8969c8c788e244",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/rivok-lite-5-5-3-rivok-lite-59da073a.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 4014,
+     "file_sha256": "c1333d14f8fc1239cbbbbfac7e078c25ff727a7f98e9445a0ae0add58924f829",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.07205953416449212
+     },
+     "result_sha256": "0991d457edc4217c0dfd898888e93750485ed171346f6655362382ce60dcda2c",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/rivok-lite-5-5-3-rivok-lite-59da073a.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 2941,
+     "file_sha256": "37c218b24c18b75c9b0bc3acb06faee91936de471eae5561718880beb4d028c7",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.20327292417590523
+     },
+     "result_sha256": "949260983ce5c5e176c9d3f4f3c00109a2799ed77024d96ac12a9d341b89dc82",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/rivok-lite-5-5-3-rivok-lite-59da073a.json",
+     "verified": null
+    },
+    "metatr": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 10,
+     "chars": 23560,
+     "dataset_revision": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
+     "edits": 17232,
+     "file_sha256": "fdeffcfebcbd4971b797a93ea9a6b583df1a6440f7ac11cfa6c23db384aa1701",
+     "headline_view": "all",
+     "manifest_sha256": "91bfc2a9b2bd831b23bea06807cbb012b3073e226ed2bfb04e8eb3142cae093e",
+     "result_sha256": "0fa77f195e1c2c6f36155f5a74457428a547a4f8bb8e4ac23ba576d383faa013",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/metatr/rivok-lite-5-5-3-rivok-lite-59da073a.json",
+     "verified": null
+    },
     "p-mod-open-v0": {
      "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
      "carriers": 65,
@@ -256,16 +795,84 @@
      "result_sha256": "1787d6e23268707d8955d73b95bf525b0ddc05a184e27a9eb299e394d6df7623",
      "scorer_version": "0.1.0",
      "submission": "submissions/p-mod-open-v0/rivok-lite-5-5-3-rivok-lite-59da073a.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 622,
+     "file_sha256": "a1ac21d46c2a85609dfa6acce4047c7b987f82bfb82c49d8d0d97d742da9435b",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.21074238795757783
+     },
+     "result_sha256": "030edd89c89e9ad6ee7a2ed55ea3931d913f03dee8a9ecddd5fb1c59805549a3",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/rivok-lite-5-5-3-rivok-lite-59da073a.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 2781,
+     "file_sha256": "7a2346f5336821074b37f3ea413771273e397bd4b9f8d7c6b6a07227505e72bf",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.04810376818631106
+     },
+     "result_sha256": "d0e878f50df0ed0c74824698eeeffdf355c2986c26a707da5a9357c92afa19f2",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/rivok-lite-5-5-3-rivok-lite-59da073a.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 117,
+     "file_sha256": "00e4ee901ecd7494b01aa4fd669edf0307c9eee0fa96f5a274ea3d8eab149493",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.019173553719008266
+     },
+     "result_sha256": "3e9a8565aa1ae035be945d63a0342c2daaf4f43ff70e20c355ae3216211bcd1f",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/rivok-lite-5-5-3-rivok-lite-59da073a.json",
+     "verified": null
     }
    },
    "run": "local",
    "run_by": "heocr",
    "scores": {
-    "p-mod-open-v0": 15.44
+    "churro-ds-heb": 80.48048295033968,
+    "dictarashi-test": 7.5586103003483665,
+    "glotocr-heb": 24.10655737704918,
+    "metatr": 73.1409168081494,
+    "p-mod-open-v0": 15.44,
+    "rivok-v1-mixed-he": 21.279507355456722,
+    "rivok-v1-oldbooks": 4.822515476789151,
+    "rivok-v1-pages": 1.9338842975206612
    },
-   "settings": "Tesseract 5.5.3 · Rivok lite 59da073a; outputs saved from the 2026-11-23 run on the v0 board; run by HeOCR",
+   "settings": "Tesseract 5.5.3 · Rivok lite 59da073a. P-mod-open v0: outputs saved from the 2026-11-23 run on the v0 board; run by HeOCR. External sets (Rivok old books, mixed lines and pages, DictaRashi, GlotOCR, CHURRO-DS, METATR): fresh run of 2026-12-12 by HeOCR, tesseract IMAGE stdout -l heb_rivok_lite --oem 1 -c page_separator=, one thread, the set owner's page-segmentation mode on line sets (--psm 13 Rivok old books and DictaRashi, 7 Rivok mixed lines, 6 GlotOCR) and --psm 3 on page sets.",
    "trained": {
-    "p-mod-open-v0": "unknown"
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "metatr": "unknown",
+    "p-mod-open-v0": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
    },
    "type": "open",
    "verified": null,
@@ -482,6 +1089,74 @@
    "name": "surya",
    "params": 689000000,
    "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 89578,
+     "file_sha256": "1173c2a74aa49b4eb2117f7123e02cf6d1719fd6877f117258d89f709aa1ea70",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.45360568580656013
+     },
+     "result_sha256": "39f050800200587f10085f895d81995a90720032bfed9d94f9dfd32079436b95",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/surya-2-5.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 7927,
+     "file_sha256": "c56809308cb36bacaab939b6679e60b1c7bb6d1e3d91e1de3986dbfb70c5d8f9",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.12861699043200928
+     },
+     "result_sha256": "64b0026495acd3585808095030a06eaf68d8346a82229ffe90aefa33a5c67967",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/surya-2-5.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 9638,
+     "file_sha256": "c402271c554b72b651be0759dd10c04846ce8d3ffc1632fd04681efc4a2f2282",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.2079891205318846
+     },
+     "result_sha256": "3d7bfbb562ffa4425c384d72ffa8d34ecffcf75dca0b8812558f394d987b2c51",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/surya-2-5.json",
+     "verified": null
+    },
+    "metatr": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 10,
+     "chars": 23560,
+     "dataset_revision": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
+     "edits": 15622,
+     "file_sha256": "1b7a3d1bd0ee543f0ddd12ce1877ecc5bc758e04872a8a95c5d47c2939012c10",
+     "headline_view": "all",
+     "manifest_sha256": "91bfc2a9b2bd831b23bea06807cbb012b3073e226ed2bfb04e8eb3142cae093e",
+     "result_sha256": "a2401a1b2c68f0059ba83a47f51c77627c93e24b6f987442a7e4aecd79fce34a",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/metatr/surya-2-5.json",
+     "verified": null
+    },
     "p-mod-open-v0": {
      "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
      "carriers": 65,
@@ -494,16 +1169,84 @@
      "result_sha256": "971c7e1ca9b7ec61ac48bedb7d56637b635c3acf851bca202c204a77639d4389",
      "scorer_version": "0.1.0",
      "submission": "submissions/p-mod-open-v0/surya-2-5.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 734,
+     "file_sha256": "6758ffd7b8dec927a00f7685c4c685d55a18cc3b21e290462b5beb1b7a33c195",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.25042764283270613
+     },
+     "result_sha256": "53d97af26a822f3fbe73ffe58fd67707f8e902dfd682c04173a0694cb7ae28a9",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/surya-2-5.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 7323,
+     "file_sha256": "1816ed54aff5463a769d3858f4764aba06a8ae1cce73f4a3c1f68d65d357e8e9",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.12679695493089635
+     },
+     "result_sha256": "6564d7d173230ed60bc93f1a9453f406398ad09d8a8236aaa7618056f438b5cd",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/surya-2-5.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 95,
+     "file_sha256": "97d0166fbcf7e16e5928b1b2998ddf4e8f14d1cf2374b1ca2040ab40233d6230",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.01487603305785124
+     },
+     "result_sha256": "0520b738379b66d0c4f9ef3bef977141737b2b33aa5b38476f8d5b2169494083",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/surya-2-5.json",
+     "verified": null
     }
    },
    "run": "local",
    "run_by": "heocr",
    "scores": {
-    "p-mod-open-v0": 7.34
+    "churro-ds-heb": 73.67460069415887,
+    "dictarashi-test": 14.927031352979945,
+    "glotocr-heb": 79.0,
+    "metatr": 66.30730050933786,
+    "p-mod-open-v0": 7.34,
+    "rivok-v1-mixed-he": 25.11118713650359,
+    "rivok-v1-oldbooks": 12.698770527337992,
+    "rivok-v1-pages": 1.5702479338842976
    },
    "settings": "surya-ocr 0.24.1 (pip install surya-ocr==0.24.1), model datalab-to/surya-ocr-2.5-gguf at bb8e8dc4ee1dd3609bf31b3f738d70589ffb7ec2 via llama.cpp llama-server on Apple Metal; surya_ocr IMAGES_DIR --output_dir OUT (full-page mode, defaults); blocks in Surya's reading order, HTML to text with one line per paragraph, heading, list item, line break or table row (cells joined by spaces), via the script in the submission PR",
    "trained": {
-    "p-mod-open-v0": "unknown"
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "metatr": "unknown",
+    "p-mod-open-v0": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
    },
    "type": "open",
    "verified": null,
@@ -550,6 +1293,74 @@
    "name": "Tesseract Stock Hebrew",
    "params": null,
    "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 96172,
+     "file_sha256": "a241124e64f4f46f3573b4f4839e4f07141a4cf074ecb2a67a4ae85ef9c2037a",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.3144983215860959
+     },
+     "result_sha256": "2e04bce9d9fc5a422d5a0ddf2a11446b803da104ba0998e830a01f1cada67bd7",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/tesseract-stock-hebrew-5-5-3-tessdata-ced78752.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 22293,
+     "file_sha256": "c9554a8e4940bfe825b937e127eda2f34a6cb195167bf2104fb30f11aa7dd992",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.39215231468058376
+     },
+     "result_sha256": "b05eca6baee90452f8d357148d6378c441a804fd98f28a17e3b638259de4628e",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/tesseract-stock-hebrew-5-5-3-tessdata-ced78752.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 4111,
+     "file_sha256": "437866f702559a64e0fdb948352fcdf8a8e47c58ee6306905143e165d1a989aa",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.30160829907774345
+     },
+     "result_sha256": "570f541078cbbc3100d5d16c7cbe3a32a4888824730f2e114b58bce4310d6ad1",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/tesseract-stock-hebrew-5-5-3-tessdata-ced78752.json",
+     "verified": null
+    },
+    "metatr": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 10,
+     "chars": 23560,
+     "dataset_revision": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
+     "edits": 16520,
+     "file_sha256": "3250ba85b94e7d44f094b381476970b6e6a5211d20f4d611006e3e8cbaa60398",
+     "headline_view": "all",
+     "manifest_sha256": "91bfc2a9b2bd831b23bea06807cbb012b3073e226ed2bfb04e8eb3142cae093e",
+     "result_sha256": "2ddfd599f1a95d30103bf5e6266d0652e8dc3d11317531841c62f2dda68c8384",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/metatr/tesseract-stock-hebrew-5-5-3-tessdata-ced78752.json",
+     "verified": null
+    },
     "p-mod-open-v0": {
      "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
      "carriers": 65,
@@ -562,16 +1373,84 @@
      "result_sha256": "fd78ca242c40458fce366ed7161582cd49dc043369487dab117437f5b16f2eea",
      "scorer_version": "0.1.0",
      "submission": "submissions/p-mod-open-v0/tesseract-stock-hebrew-5-5-3-tessdata-ced78752.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 722,
+     "file_sha256": "d1a4f39b9cb91a8e13097c86d2573b82e3ac82b61e5adc6f490f0a719caf9a68",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.24700650017105713
+     },
+     "result_sha256": "d9596791221fd01fa92bdc28d9aa3263e5d7fdce120efc6c0929899068391718",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/tesseract-stock-hebrew-5-5-3-tessdata-ced78752.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 10744,
+     "file_sha256": "d2e4f69c0e707bb09beb80e2ad70c20ae4421b69330d691b9bfec0a234b37c3e",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.1851665597308686
+     },
+     "result_sha256": "4e4bb319a747fe5190d4dc18d4fbd1ed0e8c74c85acb4de3f2e91a97e373ae83",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/tesseract-stock-hebrew-5-5-3-tessdata-ced78752.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 275,
+     "file_sha256": "2cf1222284b976f81fcdf4edf9150854ab888a969d8204b8a812d762c2755b29",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.04049586776859504
+     },
+     "result_sha256": "3347455b69e517dbda98590e1993a92b527b584dbbf1efcb609c585009968c3c",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/tesseract-stock-hebrew-5-5-3-tessdata-ced78752.json",
+     "verified": null
     }
    },
    "run": "local",
    "run_by": "heocr",
    "scores": {
-    "p-mod-open-v0": 15.94
+    "churro-ds-heb": 79.09792245817775,
+    "dictarashi-test": 41.979098013369736,
+    "glotocr-heb": 33.69672131147541,
+    "metatr": 70.11884550084889,
+    "p-mod-open-v0": 15.94,
+    "rivok-v1-mixed-he": 24.700650017105712,
+    "rivok-v1-oldbooks": 18.631106178577003,
+    "rivok-v1-pages": 4.545454545454546
    },
    "settings": "Tesseract 5.5.3; upstream standard tessdata at ced78752cc61322fb554c280d13360b35b8684e4, heb.traineddata SHA256 7da6ea6b7a2620ec8e8b41de2967a13d429635a56657a0b30b622501a573d3e1; -l heb --oem 1 --psm 3 -c page_separator=; native images; Mac CPU. Measured by HeOCR.",
    "trained": {
-    "p-mod-open-v0": "unknown"
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "metatr": "unknown",
+    "p-mod-open-v0": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
    },
    "type": "open",
    "verified": null,
@@ -584,6 +1463,74 @@
    "name": "Rivok PaddleOCR Hebrew",
    "params": null,
    "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 99253,
+     "file_sha256": "73024598f40ad567f6ea419206ca06119d00be10b52e906f887157d6a25f3e15",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.25925684046490655
+     },
+     "result_sha256": "8e0cbabdee18506a0fdb6630a485824395997943c3f97aec2ba61a161cb86809",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/rivok-paddleocr-hebrew-0-1-2-word-cascade-53ce0eff.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 29551,
+     "file_sha256": "3be069a337c2f9b94c77ce738aa1e675e7e9af3db30fe0cd7e08c291ca1026a5",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.5383589446216295
+     },
+     "result_sha256": "ae042018eabe7627db11c2685fb273d89fa0643da754a71ac0ccb56495b26bd7",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/rivok-paddleocr-hebrew-0-1-2-word-cascade-53ce0eff.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 6213,
+     "file_sha256": "b575e395e2efccc3b446d61346195b28b48dfd5334773f364f55cca8e917abdd",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.4065435708350572
+     },
+     "result_sha256": "6474ff0c4fdc6c2474943f0d36a3220bd4998102f09c8c4230900c0c3d104e8d",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/rivok-paddleocr-hebrew-0-1-2-word-cascade-53ce0eff.json",
+     "verified": null
+    },
+    "metatr": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 10,
+     "chars": 23560,
+     "dataset_revision": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
+     "edits": 18243,
+     "file_sha256": "0380143adc3f24090a9b9b7cfefdb596caadc3b38ea360b5fb077a55ff8bb953",
+     "headline_view": "all",
+     "manifest_sha256": "91bfc2a9b2bd831b23bea06807cbb012b3073e226ed2bfb04e8eb3142cae093e",
+     "result_sha256": "e7e6e19be48980987b6312eae384907adf7334067d5bbb45a0295aa023db96ee",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/metatr/rivok-paddleocr-hebrew-0-1-2-word-cascade-53ce0eff.json",
+     "verified": null
+    },
     "p-mod-open-v0": {
      "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
      "carriers": 65,
@@ -596,16 +1543,84 @@
      "result_sha256": "ac76ef537a0acdc229f62111a1502669b76efb881dacfc8b42cbb4d84c95c96e",
      "scorer_version": "0.1.0",
      "submission": "submissions/p-mod-open-v0/rivok-paddleocr-hebrew-0-1-2-word-cascade-53ce0eff.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 708,
+     "file_sha256": "e4a2df610b27be20a4010c334ac59e4f7f98ca84afe858cad74f21e5886a9624",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.24221690044474856
+     },
+     "result_sha256": "9620008ea8b50cbe7615d21cebe65549eb06f06790bfd701dd3dc923924fb0a4",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/rivok-paddleocr-hebrew-0-1-2-word-cascade-53ce0eff.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 13445,
+     "file_sha256": "07d69ccd7f22926356061f4a3997dd3da23e6a5222850a6ebb99219a966e1e1c",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.23271541782995475
+     },
+     "result_sha256": "4aca440872193b123bf4e702369d00094628d5e1ee9f47e05c5f41a658edcf6c",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/rivok-paddleocr-hebrew-0-1-2-word-cascade-53ce0eff.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 455,
+     "file_sha256": "43c363d4960183b55cc587d263a4fc38ef70d64f5878a8fbeebcb6ee9168af5c",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.07305785123966942
+     },
+     "result_sha256": "9c3a59680f272f631e94b16e8693c0fb1a48118515da285da24c5b1d9e11375a",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/rivok-paddleocr-hebrew-0-1-2-word-cascade-53ce0eff.json",
+     "verified": null
     }
    },
    "run": "local",
    "run_by": "heocr",
    "scores": {
-    "p-mod-open-v0": 17.84
+    "churro-ds-heb": 81.63193130788085,
+    "dictarashi-test": 55.64636098295829,
+    "glotocr-heb": 50.92622950819672,
+    "metatr": 77.4320882852292,
+    "p-mod-open-v0": 17.84,
+    "rivok-v1-mixed-he": 24.221690044474855,
+    "rivok-v1-oldbooks": 23.31489413355992,
+    "rivok-v1-pages": 7.520661157024794
    },
    "settings": "Rivok paddleocr-hebrew 0.1.2; Apache-2.0 ONNX at 53ce0efff265dd68cd64a8f64f83620346a25d80; HebrewOCR.word, rec_mode=cascade, default thresholds, CPUExecutionProvider, ORT 1.32.0 single thread; logical line order. Measured by HeOCR.",
    "trained": {
-    "p-mod-open-v0": "unknown"
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "metatr": "unknown",
+    "p-mod-open-v0": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
    },
    "type": "open",
    "verified": null,
@@ -618,6 +1633,38 @@
    "name": "Kraken PP-OCRv6 Medium",
    "params": null,
    "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 66670,
+     "file_sha256": "62ac4e0c647f14d35c44bc363e80cb4f0d40756a33cb8dfc3633af45a9c158b1",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.7510970748347312
+     },
+     "result_sha256": "06a6c78bd86c5b733a3bec03218e5127dd0554a5e5ad3b50c7d4732aa33ac519",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/kraken-pp-ocrv6-medium-7-3-medium-f7fd70f3.json",
+     "verified": null
+    },
+    "metatr": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 10,
+     "chars": 23560,
+     "dataset_revision": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
+     "edits": 5502,
+     "file_sha256": "cd6c60cfd792d07dc1f96f10000c69b64dc7b23de5bf661bcad6656d5c0fe7d3",
+     "headline_view": "all",
+     "manifest_sha256": "91bfc2a9b2bd831b23bea06807cbb012b3073e226ed2bfb04e8eb3142cae093e",
+     "result_sha256": "5b33e62f0c0835ad11aee00b1afe7fe571395cbc2b4a12a961b0bfcad16e3b13",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/metatr/kraken-pp-ocrv6-medium-7-3-medium-f7fd70f3.json",
+     "verified": null
+    },
     "p-mod-open-v0": {
      "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
      "carriers": 65,
@@ -630,16 +1677,40 @@
      "result_sha256": "df68fb22c1874801d199d6eff2a15c578eee79a6632ec489cae87a2acb480da8",
      "scorer_version": "0.1.0",
      "submission": "submissions/p-mod-open-v0/kraken-pp-ocrv6-medium-7-3-medium-f7fd70f3.json"
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 528,
+     "file_sha256": "3c6ec354574e2317ba30371556a961f5cdf0731ec4e32e6e4033527b5e1f294d",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.08628099173553719
+     },
+     "result_sha256": "f9629be194754b8157b384c2897f9a620cd6de590244be7b6b43a1ef3f6aa504",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/kraken-pp-ocrv6-medium-7-3-medium-f7fd70f3.json",
+     "verified": null
     }
    },
    "run": "local",
    "run_by": "heocr",
    "scores": {
-    "p-mod-open-v0": 18.46
+    "churro-ds-heb": 54.8336157123353,
+    "metatr": 23.35314091680815,
+    "p-mod-open-v0": 18.46,
+    "rivok-v1-pages": 8.727272727272727
    },
    "settings": "Kraken 7.3; PP-OCRv6 Medium f7fd70f3fd22b615f41bada4674ac2462f938339; built-in blla.mlmodel; horizontal-rl, logical BiDi R; Torch 2.14.0 CPU FP32, batch 1, one thread; native images. Measured by HeOCR.",
    "trained": {
-    "p-mod-open-v0": "unknown"
+    "churro-ds-heb": "unknown",
+    "metatr": "unknown",
+    "p-mod-open-v0": "unknown",
+    "rivok-v1-pages": "unknown"
    },
    "type": "open",
    "verified": null,
@@ -652,6 +1723,74 @@
    "name": "OCRmyPDF Hebrew (Tessdata Best)",
    "params": null,
    "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 96325,
+     "file_sha256": "573c027546ef0b0b0e2f22a8e27b9e1746f54091938907cf387874ab6bf938df",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.3159741963381755
+     },
+     "result_sha256": "99ac3de9f3fd72f610cb12edcb18d793a1569b8908763094805e6037b90b05b6",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/ocrmypdf-hebrew-tessdata-best-17-15-1-tesseract-5-5-3.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 22269,
+     "file_sha256": "3511ef19efb8d1531f677305bdbc69ef969b500d13a6b0cab14422ba0e31590f",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.3926742050835991
+     },
+     "result_sha256": "ea2859271ea61ac30042e67688d0bafe0691c113c6e3c99dd48742b56381a942",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/ocrmypdf-hebrew-tessdata-best-17-15-1-tesseract-5-5-3.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 4008,
+     "file_sha256": "2e6458705de07ff38e9e363ba656f3756e838b1e772cece32088653371d357e1",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.2873001080169319
+     },
+     "result_sha256": "ef5a8769eaa51a11b8f19d65bfa4ebd2859cdf8db97662c8e74959db50a85ed2",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/ocrmypdf-hebrew-tessdata-best-17-15-1-tesseract-5-5-3.json",
+     "verified": null
+    },
+    "metatr": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 10,
+     "chars": 23560,
+     "dataset_revision": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
+     "edits": 16524,
+     "file_sha256": "14ea449a538194fe1134e6e4e7e09aaaf8c554e688362a02cadbd929a41493d2",
+     "headline_view": "all",
+     "manifest_sha256": "91bfc2a9b2bd831b23bea06807cbb012b3073e226ed2bfb04e8eb3142cae093e",
+     "result_sha256": "b904fd2c9a48ef4f13837d77825a046088dd842e81b84116227c2424d109459f",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/metatr/ocrmypdf-hebrew-tessdata-best-17-15-1-tesseract-5-5-3.json",
+     "verified": null
+    },
     "p-mod-open-v0": {
      "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
      "carriers": 65,
@@ -664,16 +1803,84 @@
      "result_sha256": "0edcb5a75f746549e9a5c8be851b8edfac3640be55901824514a25850de567b2",
      "scorer_version": "0.1.0",
      "submission": "submissions/p-mod-open-v0/ocrmypdf-hebrew-tessdata-best-17-15-1-tesseract-5-5-3.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 1128,
+     "file_sha256": "9805f967d0b39c5e01d11d309797184f26baa1b5cb107dd83c3194069bba54a3",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.38590489223400615
+     },
+     "result_sha256": "2364a5dac87ae436dc24ea66b6b12284ecea809c3bac031ac5297f553b659b8e",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/ocrmypdf-hebrew-tessdata-best-17-15-1-tesseract-5-5-3.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 10179,
+     "file_sha256": "c17f6048348175e991d1c4ba928ad4c6fb4df83619095901c53b36e42f65fec0",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.17540361038375502
+     },
+     "result_sha256": "5c8f8f262281875e567880b124868c695a489b6115c171e937411bb42421d43c",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/ocrmypdf-hebrew-tessdata-best-17-15-1-tesseract-5-5-3.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 250,
+     "file_sha256": "9d00ade2f458d1d4e3810ec5ad842239c881a3396e518920aeaa09a806b8d86f",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.036694214876033054
+     },
+     "result_sha256": "aa004da1bfc488ccc4d380facc07806da503f338e40f3d74f19c0bcd92474d70",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/ocrmypdf-hebrew-tessdata-best-17-15-1-tesseract-5-5-3.json",
+     "verified": null
     }
    },
    "run": "local",
    "run_by": "heocr",
    "scores": {
-    "p-mod-open-v0": 15.83
+    "churro-ds-heb": 79.22375931439475,
+    "dictarashi-test": 41.93390452876377,
+    "glotocr-heb": 32.85245901639344,
+    "metatr": 70.1358234295416,
+    "p-mod-open-v0": 15.83,
+    "rivok-v1-mixed-he": 38.59048922340062,
+    "rivok-v1-oldbooks": 17.651343055820487,
+    "rivok-v1-pages": 4.132231404958677
    },
    "settings": "Typical user workflow. OCRmyPDF 17.15.1, Tesseract 5.5.3, tessdata_best heb dbaa827a. ocrmypdf -l heb --jobs 1 --sidecar PRED.txt IMAGE OUT.pdf. Use embedded DPI where accepted and --image-dpi 300 for five missing or low-DPI carriers. Default OCR and PDF options. Measured by HeOCR on Mac CPU.",
    "trained": {
-    "p-mod-open-v0": "unknown"
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "metatr": "unknown",
+    "p-mod-open-v0": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
    },
    "type": "open",
    "verified": null,
@@ -721,6 +1928,74 @@
    "ours": true,
    "params": null,
    "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 99575,
+     "file_sha256": "240b20745f72fc64efdc1c1d4e31d8655137c6df220fd8ee0a5b2c26dd52603d",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.2766603002543587
+     },
+     "result_sha256": "f9c89ec9abf0d54dc71d3e4d5464b668e11edd41d805f9098d9d4b78106e63c6",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/heocr-0-4-12.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 1013,
+     "file_sha256": "b2a09553ad28b80e489911fc790c2f84f54aa9b2d5520f2506a97543d68e8a46",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.015444090074417705
+     },
+     "result_sha256": "d769f581013aa3065958876167b711f2a22d20e6ee03dcde194205ff4edd055a",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/heocr-0-4-12.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 2685,
+     "file_sha256": "f5e1f5cc8c5a4a46507623a600e95eda98419963876d922a5339fa245b9960c8",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.1955745345241871
+     },
+     "result_sha256": "8a59abb7ab0eb923712c1451ee9eb2932f2a800486f5fbbebd0f5516db77ab41",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/heocr-0-4-12.json",
+     "verified": null
+    },
+    "metatr": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 10,
+     "chars": 23560,
+     "dataset_revision": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
+     "edits": 17400,
+     "file_sha256": "549dc16739a47d6689b5ebaa0a6116017f88c329877da2a7b2196fdce84f575c",
+     "headline_view": "all",
+     "manifest_sha256": "91bfc2a9b2bd831b23bea06807cbb012b3073e226ed2bfb04e8eb3142cae093e",
+     "result_sha256": "70c9677be580fdf6aa8e0191266eec3d8e4e088833657f9b21ea18f4d1c09797",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/metatr/heocr-0-4-12.json",
+     "verified": null
+    },
     "p-mod-open-v0": {
      "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
      "carriers": 65,
@@ -733,19 +2008,920 @@
      "result_sha256": "567866bb2b41af1eff8fe5c90d1d97d1e3c743ce7a4f880cb36abe285c21f707",
      "scorer_version": "0.1.0",
      "submission": "submissions/p-mod-open-v0/heocr-0-4-12.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 122,
+     "file_sha256": "bd3a54369cb3a713fe22f438cd045eb2b0269de2e987927cde4a4916113d1ec9",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.041737940472117686
+     },
+     "result_sha256": "3df0a2dfde34f3032bb610fedfd72c585ec8388b074f2d0be99818c4255e5e27",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/heocr-0-4-12.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 2560,
+     "file_sha256": "c6c295010a802a15a421def4eb87029cb967de8b5337a1c38cbcd4249893fb49",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.044219397575736556
+     },
+     "result_sha256": "737ca30254f7be14edb82383e703ebb433e6d2e0bd5b30759e569a16dbbb8056",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/heocr-0-4-12.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 24,
+     "file_sha256": "16bd1436939d8a95666978ab8f40cab49a5c162d42cec6d2dd5f3189455fbfe9",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.0036363636363636364
+     },
+     "result_sha256": "dbcfbdea01045947abcfea4bfe9f7fbab368920822e1cd8125f4d871b2e66ace",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/heocr-0-4-12.json",
+     "verified": null
     }
    },
    "run": "local",
    "scores": {
-    "p-mod-open-v0": 8.43
+    "churro-ds-heb": 81.89676443011531,
+    "dictarashi-test": 1.907541662743621,
+    "glotocr-heb": 22.008196721311474,
+    "metatr": 73.85398981324279,
+    "p-mod-open-v0": 8.43,
+    "rivok-v1-mixed-he": 4.173794047211769,
+    "rivok-v1-oldbooks": 4.439280697799434,
+    "rivok-v1-pages": 0.39669421487603307
    },
-   "settings": "heocr 0.4.12, default auto mode, wheel 8e4d4facd566a6f3cd5804b3febbe9c4ad23eca7c9a26339b85dad3c3301f011; pip install heocr==0.4.12; heocr IMAGE -f text -o ID.txt per public image, with Tesseract 5.5.3 on PATH. Read from the same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
+   "settings": "heocr 0.4.12, default install, bundled models only: pip install heocr==0.4.12 with no heocr --download-model (external sets read with HEOCR_MODELS set to an empty folder); default auto mode, wheel 8e4d4facd566a6f3cd5804b3febbe9c4ad23eca7c9a26339b85dad3c3301f011; heocr IMAGE -f text -o ID.txt per public image, Tesseract 5.5.3 on PATH. Same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
    "trained": {
-    "p-mod-open-v0": "no"
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "no",
+    "glotocr-heb": "no",
+    "metatr": "unknown",
+    "p-mod-open-v0": "no",
+    "rivok-v1-mixed-he": "yes",
+    "rivok-v1-oldbooks": "yes",
+    "rivok-v1-pages": "yes"
    },
    "type": "open",
    "verified": null,
    "version": "0.4.12"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "rivok-paddleocr-hebrew-line-mode-0-1-2-line-cascade-53ce0eff",
+   "name": "Rivok PaddleOCR Hebrew, line mode",
+   "params": null,
+   "provenance": {
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 17292,
+     "file_sha256": "828934549c29a74c5e5a0593dcdd14009aa915fc7942f5c2f9536fdb5f514475",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.3294481492219967
+     },
+     "result_sha256": "d31c58e86cba1b5cb87acbc5656797661dbe7a095897408929b82eb35edb6734",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/rivok-paddleocr-hebrew-line-mode-0-1-2-line-cascade-53ce0eff.json",
+     "verified": null
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 113,
+     "file_sha256": "02930c3b3ffb42b5d5b05fc1b984dd0d151d3fcfbc8bec9d37207c8b2e16c29d",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.0386589120766336
+     },
+     "result_sha256": "c823916db77415b357eefaacc7f8f751a481baacd46d3e08d195ff4c7c373cf2",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/rivok-paddleocr-hebrew-line-mode-0-1-2-line-cascade-53ce0eff.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 5564,
+     "file_sha256": "9b626815980fbeb45ee2a6212b48b4dbb9edbb0406866697e1c3b4a6170462a6",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.09591274038878388
+     },
+     "result_sha256": "3fccb26d2ea1ff75238452d6f421c6ecf65f9bc894a1f9b1f9b4a2e28b4b7501",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/rivok-paddleocr-hebrew-line-mode-0-1-2-line-cascade-53ce0eff.json",
+     "verified": null
+    }
+   },
+   "run": "local",
+   "run_by": "heocr",
+   "scores": {
+    "dictarashi-test": 32.561905658600885,
+    "rivok-v1-mixed-he": 3.8658912076633594,
+    "rivok-v1-oldbooks": 9.648499141623459
+   },
+   "settings": "Rivok paddleocr-hebrew 0.1.2; Apache-2.0 ONNX at 53ce0efff265dd68cd64a8f64f83620346a25d80; line mode: recognition only on each whole line image (PlanECascade.rec_crops, mode=cascade, server-svtrv2 CTC + NRTR fallback), no detection, as Rivok's benchmark reads line images. Line sets only. CPUExecutionProvider, ORT 1.32.0 single thread; logical line order. Measured by HeOCR.",
+   "trained": {
+    "dictarashi-test": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "0.1.2-line-cascade-53ce0eff"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12",
+   "name": "Claude Haiku 5.5 (run 2026-12-12, external sets)",
+   "params": null,
+   "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 103885,
+     "file_sha256": "4f55307ca3ba6d877114a4c9cc16d00d090845b9a75817d5f940d471bdd2d5d2",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.3185281850461819
+     },
+     "result_sha256": "4a06bd784df333c9fa6b6773c75378877750a1964cee48affb352cbe367f48dd",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 15621,
+     "file_sha256": "e7ac330eab43badd7fa058d42241a8d9ce8a1b9f92103463f28e6dc1415cd660",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.2576012370735479
+     },
+     "result_sha256": "958a2c26fcef2d44ff102da0d60ad3e61d04f4fee89b1ed9f272906e9e970e12",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 4518,
+     "file_sha256": "7b04213a4430c03211e38e21345e7b86449f42145a74c0a7b9d03f6d3309a2df",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.14965717486173863
+     },
+     "result_sha256": "0df4e1beaec2c659c6667c189ae03472ae5d56decdad4d529b47aff1315230b1",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 487,
+     "file_sha256": "d7b95ae7cf5b150ca9c92af06f8d90ff749907aa5b27c30912e2a2774668e97f",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.16660964762230585
+     },
+     "result_sha256": "ca2fb7f2af92d2c7b91bad0715cc7e526b5450c2d5ace879581fb6352c0ff67c",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 8122,
+     "file_sha256": "bb19901709155c8cff5f646ad6ad4336a13ca9673d43a3222acbddeda5f22e19",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.14070438899197116
+     },
+     "result_sha256": "723464199454734f503f09ad437190c2403fc1b34a11fd958da161d59ba30dfd",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 75,
+     "file_sha256": "457062df7d893a63591ccaaae52131b1da27e21aabbf0ada812d1dfb152b7a2a",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.012231404958677685
+     },
+     "result_sha256": "65d33d5e000ac248aa0e74b6b4a14ba93c54a3b7c59cc2ea2ef8f397391928db",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12.json",
+     "verified": null
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "churro-ds-heb": 85.44158044511704,
+    "dictarashi-test": 29.415309292910273,
+    "glotocr-heb": 37.032786885245905,
+    "rivok-v1-mixed-he": 16.660964762230584,
+    "rivok-v1-oldbooks": 14.084311651377737,
+    "rivok-v1-pages": 1.2396694214876034
+   },
+   "settings": "claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent.",
+   "trained": {
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
+   },
+   "type": "paid",
+   "verified": null,
+   "version": "claude-haiku-5-5-2026-12-12"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12",
+   "name": "Google Document AI OCR (run 2026-12-12, external sets)",
+   "params": null,
+   "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 104946,
+     "file_sha256": "fc991f75dc54b4de1b74b6f52225a4ff9eab6558179c6eaafc4bae500e023ef7",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.22081677322625784
+     },
+     "result_sha256": "c9df6a1d45481b371e83a2b3547e7e0961a8c73321500d490c3dedfd74055d29",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 16339,
+     "file_sha256": "b9216d76da7879f40cf9b2a503842985237a72ec71bb832cf6f8ca4f90c81ae9",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.30747076447279403
+     },
+     "result_sha256": "488a21ed5f15b781cbac60e469e4f4986923e014891e851a7be6fb0dcb957a93",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 1990,
+     "file_sha256": "afd33ebf5675edfdf685b5628a89d08b562dd808fa00b30bac0ebe18792efe99",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.1536539959652846
+     },
+     "result_sha256": "bb93bbe4e03c2390aef3c7c3bcf93882867767dffa056b2f22426fe86401f030",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 943,
+     "file_sha256": "9200ff5b8835a057002f25c6aba5e6720aea90860f3ed949b439c61481018181",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.3226137529934998
+     },
+     "result_sha256": "ceb9023ae97e441d771ddf55aa01743dcbb6b9327ccdae6c08d7ad95aff0bdac",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 1760,
+     "file_sha256": "8410ba529c5f8154059846ad4be3a76c66c94a0010e12f7ea04260e3570c6268",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.029913121889468847
+     },
+     "result_sha256": "b3517553d005947b845b22ba2ab44c6c33bb9d32187293c376ad8ed6c8cfb993",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 327,
+     "file_sha256": "0fd21ede0ae96d0c15a781f161131508177fff02ce411199dd00054b2c57194c",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.05057851239669422
+     },
+     "result_sha256": "821ae1d2891754da863f8b061cf3ad17942de17140fe450c78968c90116a5344",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12.json",
+     "verified": null
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "churro-ds-heb": 86.31421380751074,
+    "dictarashi-test": 30.76734770737219,
+    "glotocr-heb": 16.311475409836067,
+    "rivok-v1-mixed-he": 32.261375299349986,
+    "rivok-v1-oldbooks": 3.0520054797371112,
+    "rivok-v1-pages": 5.404958677685951
+   },
+   "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent.",
+   "trained": {
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
+   },
+   "type": "paid",
+   "verified": null,
+   "version": "pretrained-ocr-v2.1-run-2026-12-12"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "gemini-3-8-flash-run-2026-12-12-external-sets-gemini-3-8-flash-2026-12-12",
+   "name": "Gemini 3.8 Flash (run 2026-12-12, external sets)",
+   "params": null,
+   "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 93706,
+     "file_sha256": "4e5afdeb31bd8e9e0ed513ea7864f95ff1671f214d9664ef729c4b56f27f9887",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.4320662008380356
+     },
+     "result_sha256": "7ca49d74cec389345bbe8b5aafc7fdd8712099caf708206d88f0c8f9cb23ef87",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/gemini-3-8-flash-run-2026-12-12-external-sets-gemini-3-8-flash-2026-12-12.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 1813,
+     "file_sha256": "6144e12061b032786f8e7096683fb8a516a46ffa56c1a594683f7daedfcbb6d3",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.12172802793746391
+     },
+     "result_sha256": "bedcb63d3f18a936edfb90f67b38a9c9d220e4b54d7052278ee7e3e9d9af43c6",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/gemini-3-8-flash-run-2026-12-12-external-sets-gemini-3-8-flash-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 296,
+     "file_sha256": "aba3e8635f472b23d12f70131f6900ec2aa7ec331fa8d92fbe3a3f0c865dea50",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.10126582278481013
+     },
+     "result_sha256": "de33771acdd0b453b689abe82297e8419d940b6790d878680dd4574fd8e55f55",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/gemini-3-8-flash-run-2026-12-12-external-sets-gemini-3-8-flash-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 2080,
+     "file_sha256": "02fbfb334e6c5af903d83231f92d8055afd43489e1fec6bd78a247d5006f2d77",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.34297520661157027
+     },
+     "result_sha256": "f33908fc51e19b07a1ba4f5afb46003e2b8c9d53e41ba2f5dcd989a86ddb7a72",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/gemini-3-8-flash-run-2026-12-12-external-sets-gemini-3-8-flash-2026-12-12.json",
+     "verified": null
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "churro-ds-heb": 77.06972842268024,
+    "glotocr-heb": 14.860655737704919,
+    "rivok-v1-mixed-he": 10.126582278481013,
+    "rivok-v1-pages": 34.3801652892562
+   },
+   "settings": "gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent.",
+   "trained": {
+    "churro-ds-heb": "unknown",
+    "glotocr-heb": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-pages": "unknown"
+   },
+   "type": "paid",
+   "verified": null,
+   "version": "gemini-3.8-flash-2026-12-12"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12",
+   "name": "GPT-6.1-terra (run 2026-12-12, external sets)",
+   "params": null,
+   "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 110480,
+     "file_sha256": "de19b3f6c52f8b79a014f9a9db4cda6ab1b2fe6cb9253298f092e3687c8f486a",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.20315865515080178
+     },
+     "result_sha256": "0f74e7fe6e1113afa039a18dbaec48878193348e8e5064705d51bf890a094efa",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 14161,
+     "file_sha256": "a912d845a6932608df048764f0442f587c2065c0180187085ef4599a53c2c163",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.2603846525562965
+     },
+     "result_sha256": "4f02a5b0e4b4708e04025662b88d0be4faa389d17856054b04c686dad2a622d0",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 864,
+     "file_sha256": "30775d28180768eb44c09f833a03d27152c9b2dcd121d15f4cad100010558f28",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.07829383538149907
+     },
+     "result_sha256": "e555b079d399ce755f03919516d257534f1cdee038496b9cce1a6fc602d7824f",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 454,
+     "file_sha256": "a60d3eecbad384c8d3da49379983207922265e5d90f3fc14bce81a603c2e981d",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.15531987683886417
+     },
+     "result_sha256": "65a5642bfb659e3923da7045b921bd077fc28b7cb6047048a1ec9ee40cadc6bf",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 4925,
+     "file_sha256": "6aaec270a84c63a2679640b8023baa8dc55bd8a8055d2c079df6612ab7bc3b5f",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.08524806214992976
+     },
+     "result_sha256": "4c94550c3bb2f97f496b8742f4fecb71297709cd34b4e3dff79d2a0b0e8c182d",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 41,
+     "file_sha256": "f5f40664465cdb8a0416d7e0f88f0b8fb19c4074103c5dd87deb4032eda28c2d",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.006776859504132231
+     },
+     "result_sha256": "53e920bc6a1466b98b8d3f5cdc3aca2f813755beca58a6875ae209e7faabe94d",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12.json",
+     "verified": null
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "churro-ds-heb": 90.86572467224845,
+    "dictarashi-test": 26.666038979380474,
+    "glotocr-heb": 7.081967213114754,
+    "rivok-v1-mixed-he": 15.531987683886419,
+    "rivok-v1-oldbooks": 8.540413061196178,
+    "rivok-v1-pages": 0.6776859504132231
+   },
+   "settings": "gpt-6.1-terra, responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent.",
+   "trained": {
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
+   },
+   "type": "paid",
+   "verified": null,
+   "version": "gpt-6.1-terra-2026-12-12"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "mistral-ocr-4-1-run-2026-12-12-external-sets-mistral-ocr-4-2026-12-12",
+   "name": "Mistral OCR 4.1 (run 2026-12-12, external sets)",
+   "params": null,
+   "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 130733,
+     "file_sha256": "3f2aab842011bd030ae51cd9385aa281508250587009397026506c84c8a07fcc",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.24896349162913103
+     },
+     "result_sha256": "0c893ad0f901e3dc8761f86f3d5d2773d128df6a5d1437e8ebc1cd85821507a5",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/mistral-ocr-4-1-run-2026-12-12-external-sets-mistral-ocr-4-2026-12-12.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 18127,
+     "file_sha256": "021696d14be0c25f519c878404c9ec727fbc1c0c6309c07a65800f4a6b7c89ca",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.21186580774034336
+     },
+     "result_sha256": "11561e4d51c56c7e70d11570b14e3676878d73562a12b5d6479ceab5c5ba6222",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/mistral-ocr-4-1-run-2026-12-12-external-sets-mistral-ocr-4-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 485,
+     "file_sha256": "46a37b84727c41346caaea32b2118585541a2fa277fd28d4237053f61546fbd6",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.16592541908997605
+     },
+     "result_sha256": "1a07ba6eafb12067048a007af4f5e5bee7b80b27e03b52166dfaecc65b12dea8",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/mistral-ocr-4-1-run-2026-12-12-external-sets-mistral-ocr-4-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 36,
+     "file_sha256": "c8994dfe5cedb27f0ce7a444c8421a021040390925f6ce2aee7bf963b03e89cb",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.005785123966942148
+     },
+     "result_sha256": "23508034135f6440ebd1c7d5a60ee04e3519d54d8dfff5fc2ee4b8df5f2c0f92",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/mistral-ocr-4-1-run-2026-12-12-external-sets-mistral-ocr-4-2026-12-12.json",
+     "verified": null
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "churro-ds-heb": 107.52307009030645,
+    "glotocr-heb": 148.58196721311475,
+    "rivok-v1-mixed-he": 16.592541908997607,
+    "rivok-v1-pages": 0.5950413223140496
+   },
+   "settings": "mistral-ocr-4 (Mistral OCR 4.1), no other setting; page markdown to plain lines (image links, heading/emphasis marks, table rules dropped; table cells joined by spaces). Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent.",
+   "trained": {
+    "churro-ds-heb": "unknown",
+    "glotocr-heb": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-pages": "unknown"
+   },
+   "type": "paid",
+   "verified": null,
+   "version": "mistral-ocr-4-2026-12-12"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12",
+   "name": "Google Cloud Vision (run 2026-12-12, external sets)",
+   "params": null,
+   "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 104836,
+     "file_sha256": "8f53c5242af5fe21adb7b5894d07e8eaeaf362a82df82389874d78074bf54713",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.22889316131958584
+     },
+     "result_sha256": "5fc88095dcc55902f80615b0e4d71f6ac768386d7c216e5536ab153049e97575",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/churro-ds-heb/google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 16480,
+     "file_sha256": "d3199c81e7b7c488061e7b0836342cc79dd2956f57b5c9190ff6152eee025288",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.3076447279404658
+     },
+     "result_sha256": "84557db6b588dd63c0054cba2912551aa3f75f17377d8fb3fcc809e6726daade",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/dictarashi-test/google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 2362,
+     "file_sha256": "a9e3f73465e601f0a43b0659374f0277712b4958040230665a9aeb40bee1e11f",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.1785371887656086
+     },
+     "result_sha256": "f2a763850d83be2501cb1721fa6c804987eb87af1002a092a8ece25d3840fd9e",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/glotocr-heb/google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 279,
+     "file_sha256": "aad5c4ef4e0ae88bf2d2a8d4b5f68683eb176f1bbbbe2f2ad101cc3e20188e5b",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.09544988026000684
+     },
+     "result_sha256": "f4714d274979ae038874f2c6afd43c399760d5d6b6c1380f02fba3d79bf74d0f",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-mixed-he/google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 2126,
+     "file_sha256": "91e20a6ebe17512fa71ff55b8b5574d60ca2bafda6a29f66831e325c7b821949",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.03625990601210398
+     },
+     "result_sha256": "5ac03d98e2ba49dd290698c5cd6e3f3c71a73d1498aba195c2f3548e8b89403f",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-oldbooks/google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 205,
+     "file_sha256": "1c3c068d289d22f2893997bbc0756010e758e62833ffd49581bf06e0d88cd11b",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.030082644628099172
+     },
+     "result_sha256": "cf2c89f78d363d7739a52eb21ed5152f61d6f1b95a5ffe6646b8137b18b75a6f",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/rivok-v1-pages/google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12.json",
+     "verified": null
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "churro-ds-heb": 86.2237428651325,
+    "dictarashi-test": 31.032859429432257,
+    "glotocr-heb": 19.360655737704917,
+    "rivok-v1-mixed-he": 9.544988026000684,
+    "rivok-v1-oldbooks": 3.6866838920006244,
+    "rivok-v1-pages": 3.3884297520661155
+   },
+   "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent.",
+   "trained": {
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
+   },
+   "type": "paid",
+   "verified": null,
+   "version": "builtin-stable-2026-12-12"
   }
  ],
  "updated": "2026-12-12"
