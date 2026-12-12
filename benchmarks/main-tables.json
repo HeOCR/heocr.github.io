@@ -84,7 +84,7 @@
           "old": "tessdata-fast"
         },
         "gpt-6.1-terra": {},
-        "heocr-0.4.11": {
+        "heocr-0.4.12": {
           "system": "heocr"
         },
         "mistral-ocr-4": {},
@@ -99,7 +99,7 @@
         }
       },
       "view_notes": {
-        "heocr-0.4.11": []
+        "heocr-0.4.12": []
       }
     },
     "p-hist-open": {
@@ -112,7 +112,7 @@
         "claude-haiku-5-5": {},
         "gemini-3-8-flash": {},
         "gpt-6.1-terra": {},
-        "heocr-0.4.11": {
+        "heocr-0.4.12": {
           "system": true
         },
         "mistral-ocr-4": {},
@@ -148,7 +148,7 @@
             "values": []
           }
         ],
-        "heocr-0.4.11": [],
+        "heocr-0.4.12": [],
         "mistral-ocr-4": [
           {
             "en": "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us.",
@@ -175,7 +175,7 @@
         "claude-haiku-5-5": {},
         "gemini-3-8-flash": {},
         "gpt-6.1-terra": {},
-        "heocr-0.4.11": {
+        "heocr-0.4.12": {
           "system": true
         },
         "mistral-ocr-4": {}
@@ -195,7 +195,7 @@
             ]
           }
         ],
-        "heocr-0.4.11": [
+        "heocr-0.4.12": [
           {
             "en": "Full system on the repaired set.",
             "he": "המערכת המלאה על הסט לאחר התיקון.",
@@ -221,7 +221,7 @@
         "claude-haiku-5-5": {},
         "gemini-3-8-flash": {},
         "gpt-6.1-terra": {},
-        "heocr-0.4.11": {
+        "heocr-0.4.12": {
           "system": true
         },
         "mistral-ocr-4": {},
@@ -239,7 +239,7 @@
         "niqqud_kept"
       ],
       "view_notes": {
-        "heocr-0.4.11": [],
+        "heocr-0.4.12": [],
         "mistral-ocr-4": [
           {
             "en": "Mistral OCR 4.1; paid service; run by HeOCR; the account's no-training setting is as relayed by the account's operator, not verified by us.",
@@ -1155,8 +1155,8 @@
         }
       }
     },
-    "p-hist-open|heocr-0.4.11|all": {
-      "evaluations": 16,
+    "p-hist-open|heocr-0.4.12|all": {
+      "evaluations": 17,
       "interval": [
         7.7067669172932325,
         17.394250861241318
@@ -1175,8 +1175,8 @@
       },
       "value": 12.81824023398551
     },
-    "p-hist-open|heocr-0.4.11|filtered": {
-      "evaluations": 16,
+    "p-hist-open|heocr-0.4.12|filtered": {
+      "evaluations": 17,
       "interval": [
         7.747381323824381,
         17.074571404442192
@@ -1195,8 +1195,8 @@
       },
       "value": 12.63153120464441
     },
-    "p-mod-open|heocr-0.4.11|O": {
-      "evaluations": 14,
+    "p-mod-open|heocr-0.4.12|O": {
+      "evaluations": 15,
       "interval": [
         1.8914141122369987,
         3.4773617762298645
@@ -1215,8 +1215,8 @@
       },
       "value": 2.4755532681420482
     },
-    "p-mod-open|heocr-0.4.11|P": {
-      "evaluations": 14,
+    "p-mod-open|heocr-0.4.12|P": {
+      "evaluations": 15,
       "interval": [
         3.600034357619876,
         13.67615360929046
@@ -1235,8 +1235,8 @@
       },
       "value": 7.147211000070877
     },
-    "pby-h-open|heocr-0.4.11|consonantal": {
-      "evaluations": 16,
+    "pby-h-open|heocr-0.4.12|consonantal": {
+      "evaluations": 17,
       "interval": [
         1.7008401049844701,
         6.5486445276144085
@@ -1255,8 +1255,8 @@
       },
       "value": 3.875021420003427
     },
-    "pby-h-open|heocr-0.4.11|consonantal_book": {
-      "evaluations": 16,
+    "pby-h-open|heocr-0.4.12|consonantal_book": {
+      "evaluations": 17,
       "interval": [
         1.6284390215287148,
         8.102351552830786
@@ -1275,8 +1275,8 @@
       },
       "value": 3.875021420003427
     },
-    "pby-h-pointed|heocr-0.4.11|niqqud_kept": {
-      "evaluations": 16,
+    "pby-h-pointed|heocr-0.4.12|niqqud_kept": {
+      "evaluations": 17,
       "interval": [
         8.921069539860623,
         13.827226531158063
