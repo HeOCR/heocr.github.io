@@ -26,10 +26,10 @@
     "verdict": "clean: no hit for the PDF sha, the crop sha, the id or the URL in the lineage records searched (reservations incl. PDF-D T, htext, modern/pipeline/ops/synth-gen/lead manifests); test and sealed folders not opened, no pixel join. eval: PDF in no registered set (2026-12-06). Note: the sitting's document text is part of the htext Knesset text corpus, so the reference text is not independent of our text training."
   },
   "model": {
-    "name": "heocr 0.4.5, defaults",
-    "url": "https://pypi.org/project/heocr/0.4.5/"
+    "name": "heocr 0.4.12, defaults",
+    "url": "https://pypi.org/project/heocr/0.4.12/"
   },
-  "package": "https://pypi.org/project/heocr/0.4.5/",
+  "package": "https://pypi.org/project/heocr/0.4.12/",
   "command": "heocr page.png -o out.txt",
   "output": [
     "דונות מ-82,838.000 ל״י ל-112,970,000 ל״י — בערך",
@@ -52,5 +52,12 @@
     "שטרי-כסף מחוץ למחנות 100 119 131",
     "שטרי-כסף מחוץ לבאנקים 100 119 119",
     "שטרי-כסף מחוץ לבאנקים ומחוץ למחנות 100 127 127"
-  ]
+  ],
+  "reread": {
+    "date": "2026-12-12",
+    "by": "heocr-apps",
+    "command": "heocr page.png -o out.txt",
+    "wheel_sha256": "8e4d4facd566a6f3cd5804b3febbe9c4ad23eca7c9a26339b85dad3c3301f011",
+    "result": "identical to the 0.4.5 output, all 20 lines"
+  }
 }
