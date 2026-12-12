@@ -35,8 +35,8 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.11",
-     "he": "heocr 0.4.11"
+     "en": "heocr 0.4.12",
+     "he": "heocr 0.4.12"
     },
     "cells": [
      {
@@ -63,8 +63,8 @@
     ],
     "ours": true,
     "note": {
-     "en": "Version 0.4.11, the published wheel (SHA-256 df8c1354…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs). Its figures, intervals included, are those of 0.4.8.4.",
-     "he": "גרסה 0.4.11, קובץ ה־wheel שפורסם (SHA-256 df8c1354…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs). הנתונים שלה, כולל המרווחים, זהים לאלה של 0.4.8.4."
+     "en": "Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs). Its figures, intervals included, are those of 0.4.8.4.",
+     "he": "גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs). הנתונים שלה, כולל המרווחים, זהים לאלה של 0.4.8.4."
     }
    },
    {
@@ -371,8 +371,8 @@
   ],
   "notes": [
    {
-    "en": "Tables: heocr 0.4.11 placed 100% / 100% / 83.4% of table cells correctly (F1, Word / PowerPoint / Excel).",
-    "he": "טבלאות: heocr 0.4.11 מיקם נכון 100% / 100% / 83.4% מתאי הטבלאות (F1‏, Word / PowerPoint / Excel)."
+    "en": "Tables: heocr 0.4.12 placed 100% / 100% / 83.4% of table cells correctly (F1, Word / PowerPoint / Excel).",
+    "he": "טבלאות: heocr 0.4.12 מיקם נכון 100% / 100% / 83.4% מתאי הטבלאות (F1‏, Word / PowerPoint / Excel)."
    },
    {
     "en": "With only 17 files from three publishers the intervals are wide; formats and the two routes (file and converted PDF) are never pooled.",

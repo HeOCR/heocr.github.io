@@ -1,10 +1,10 @@
 {
-  "version": "0.4.11",
-  "previous_version": "0.4.11",
+  "version": "0.4.12",
+  "previous_version": "0.4.12",
   "sets": {
     "wide": {
       "O": {
-        "evaluations": 13,
+        "evaluations": 14,
         "interval": [
           5.56,
           9.25
@@ -24,7 +24,7 @@
         "value": 7.26
       },
       "P": {
-        "evaluations": 13,
+        "evaluations": 14,
         "interval": [
           6.31,
           9.89
@@ -68,7 +68,7 @@
     },
     "literature": {
       "by_book": {
-        "evaluations": 16,
+        "evaluations": 17,
         "interval": [
           1.6284390215287148,
           8.102351552830786
@@ -99,7 +99,7 @@
         }
       },
       "pointed": {
-        "evaluations": 16,
+        "evaluations": 18,
         "interval": [
           8.921069539860623,
           13.827226531158063
@@ -130,7 +130,7 @@
         }
       },
       "unpointed": {
-        "evaluations": 16,
+        "evaluations": 17,
         "interval": [
           1.7008401049844701,
           6.5486445276144085
@@ -160,7 +160,7 @@
       "rows": {
         "heocr": {
           "P": {
-            "evaluations": 13,
+            "evaluations": 14,
             "interval": [
               6.31,
               9.89
@@ -180,7 +180,7 @@
             "value": 8.0
           },
           "O": {
-            "evaluations": 13,
+            "evaluations": 14,
             "interval": [
               5.56,
               9.25
@@ -617,9 +617,9 @@
         }
       },
       "ours": {
-        "0.4.11": {
+        "0.4.12": {
           "by_book": {
-            "evaluations": 16,
+            "evaluations": 17,
             "interval": [
               1.6284390215287148,
               8.102351552830786
@@ -639,7 +639,7 @@
             "value": 3.875021420003427
           },
           "pointed": {
-            "evaluations": 16,
+            "evaluations": 18,
             "interval": [
               8.921069539860623,
               13.827226531158063
@@ -659,7 +659,7 @@
             "value": 11.405626705857653
           },
           "unpointed": {
-            "evaluations": 16,
+            "evaluations": 17,
             "interval": [
               1.7008401049844701,
               6.5486445276144085

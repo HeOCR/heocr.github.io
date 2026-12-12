@@ -233,7 +233,7 @@
     "cer": 2.382540375381929
    }
   },
-  "heocr-0.4.11": {
+  "heocr-0.4.12": {
    "scan": {
     "edits": 2258,
     "chars": 22828,
@@ -270,7 +270,7 @@
    "path": "site-0410/modern-registered-0410.json",
    "sha256": "c59a56cf350261eb1b7e8e31d5b3dff6ba41debe966467fc197bdb7bbb3ecd36",
    "lanes": [
-    "heocr-0.4.11"
+    "heocr-0.4.12"
    ],
    "pointer": "/figures/pmod/<column>/P/value",
    "note": "cer from the file; chars are the set's reference characters, unchanged; edits = cer × chars (whole numbers)"
