@@ -1,6 +1,6 @@
 {
-  "version": "0.4.11",
-  "release": "https://github.com/HeOCR/heocr/releases/tag/v0.4.11",
+  "version": "0.4.12",
+  "release": "https://github.com/HeOCR/heocr/releases/tag/v0.4.12",
   "rows": {
     "dictarashi-test": {
       "source": "dictarashi",
@@ -115,9 +115,9 @@
         12,
         12
       ],
-      "output_version": "0.4.11"
+      "output_version": "0.4.12"
     }
   },
-  "source": "https://github.com/HeOCR/heocr.github.io/blob/e8b32fa0153625721e6b59edffbfc67825e9a1d8/benchmarks/external-benchmarks.json",
-  "source_sha256": "64667a569cf8a9e024893df81e6bb3d93045ecf1ac458c0f20258d0c10ea4c43"
+  "source": "https://github.com/HeOCR/heocr.github.io/blob/e22fad9c7a689a2268f3e0c65ea6f1349a16387f/benchmarks/external-benchmarks.json",
+  "source_sha256": "a1edf5d090b8428f703da60fd96b56b8e7fb680b0e7831845cedb1f59f2349b8"
 }
