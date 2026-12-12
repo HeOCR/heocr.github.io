@@ -36,12 +36,14 @@ LINKED_PAGES = PAGES | {"record": "record.html", "methodology": "methodology.htm
                        "bench_models": "benchmarks-models.html",
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
                        "help": "help.html", "tool": "which-tool.html",
-                       "open_lb": "open-leaderboard.html", "open_lb_submit": "open-leaderboard-submit.html"}
+                       "open_lb": "open-leaderboard.html", "open_lb_submit": "open-leaderboard-submit.html",
+                       "about": "about.html", "how_built": "how-heocr-is-built.html"}  # About: linked first in every footer
 # Launch switch: True puts the help button in every header and on the home page, and lets search engines list the help page.
 HELP_LIVE = True
 # The open leaderboard: True writes its four small links (footer, benchmarks, help, datasets). Only with real, signed data (eval).
 OPEN_LB_LIVE = True
 CODE_SIGNING = {"he": "מדיניות חתימת קוד", "en": "Code signing policy"}
+ABOUT = {"he": "אודות", "en": "About"}
 HELP_CTA = {"he": "אני רוצה לעזור!", "en": "I want to help!"}
 # The tool chooser (which-tool.html) is reached from the home hero, the benchmarks page and the download page's model choice.
 TOOL_ASK = {"he": "באיזה כלי כדאי לי להשתמש?", "en": "Which tool should I use?"}
@@ -182,7 +184,7 @@ DATAHACK_URL = "https://datahack.org.il"
 
 def partner(lang: str, *, leaderboard: bool = False) -> str:
     """The partnership strip, the footer's last line on every page (DataHack logo from assets/)."""
-    links = [f'<a href="rights.html">{STR[lang]["nav"]["rights"]}</a>', f'<a href="code-signing.html">{CODE_SIGNING[lang]}</a>']
+    links = [f'<a href="about.html">{ABOUT[lang]}</a>', f'<a href="rights.html">{STR[lang]["nav"]["rights"]}</a>', f'<a href="code-signing.html">{CODE_SIGNING[lang]}</a>']
     if HELP_LIVE:
         links.append(f'<a href="help.html">{HELP_CTA[lang]}</a>')
     if OPEN_LB_LIVE or leaderboard:

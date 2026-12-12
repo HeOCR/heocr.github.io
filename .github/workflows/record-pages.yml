@@ -6,6 +6,11 @@ on:
       - 'record.html'
       - 'en/record.html'
       - 'scripts/build_record.py'
+      - 'scripts/build_about.py'
+      - 'about.html'
+      - 'en/about.html'
+      - 'how-heocr-is-built.html'
+      - 'en/how-heocr-is-built.html'
       - 'scripts/shell.py'
       - 'scripts/apply_shell.py'
       - 'index.html'
@@ -22,3 +27,4 @@ jobs:
           python-version: '3.12'
       - run: python -B scripts/build_record.py --check
       - run: python -B scripts/apply_shell.py --check
+      - run: python -B scripts/build_about.py --check
