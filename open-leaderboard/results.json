@@ -29,8 +29,8 @@
  ],
  "source": {
   "dataset": "HeOCR/open-leaderboard-results",
-  "results_sha256": "8b6f62c63b36aef0ca66b6b18a8e6e96f4629e87170ded0716ca4a9c9a8b0868",
-  "revision": "8ef503f4584dd6677e2d4df0dcd7c85065422f0d"
+  "results_sha256": "5af51b4839b0c03af47a92b1c64f6cb96551d117f466dc455c7e9dce4aea6107",
+  "revision": "385a97e108246394b85ab57040c08e8288656c63"
  },
  "systems": [
   {
@@ -542,7 +542,211 @@
    "type": "open",
    "verified": null,
    "version": "0.4.8.3"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "tesseract-stock-hebrew-5-5-3-tessdata-ced78752",
+   "name": "Tesseract Stock Hebrew",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 11242,
+     "file_sha256": "23cbfe51ae786ab732ed56fec7fbd77631c9106c8266aaff357915d5c540c37b",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "fd78ca242c40458fce366ed7161582cd49dc043369487dab117437f5b16f2eea",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/tesseract-stock-hebrew-5-5-3-tessdata-ced78752.json"
+    }
+   },
+   "run": "local",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 15.94
+   },
+   "settings": "Tesseract 5.5.3; upstream standard tessdata at ced78752cc61322fb554c280d13360b35b8684e4, heb.traineddata SHA256 7da6ea6b7a2620ec8e8b41de2967a13d429635a56657a0b30b622501a573d3e1; -l heb --oem 1 --psm 3 -c page_separator=; native images; Mac CPU. Measured by HeOCR.",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "5.5.3-tessdata-ced78752"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "rivok-paddleocr-hebrew-0-1-2-word-cascade-53ce0eff",
+   "name": "Rivok PaddleOCR Hebrew",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 12584,
+     "file_sha256": "a670ee7310cf8d2cf8f631a727248736d3a742e6f7140122993a28f8e71b5bf1",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "ac76ef537a0acdc229f62111a1502669b76efb881dacfc8b42cbb4d84c95c96e",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/rivok-paddleocr-hebrew-0-1-2-word-cascade-53ce0eff.json"
+    }
+   },
+   "run": "local",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 17.84
+   },
+   "settings": "Rivok paddleocr-hebrew 0.1.2; Apache-2.0 ONNX at 53ce0efff265dd68cd64a8f64f83620346a25d80; HebrewOCR.word, rec_mode=cascade, default thresholds, CPUExecutionProvider, ORT 1.32.0 single thread; logical line order. Measured by HeOCR.",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "0.1.2-word-cascade-53ce0eff"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "kraken-pp-ocrv6-medium-7-3-medium-f7fd70f3",
+   "name": "Kraken PP-OCRv6 Medium",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 13023,
+     "file_sha256": "0a60abc95bc924dfd224e7f975dcec7d1af775ab7cec2e6b2ceca97b4b322f69",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "df68fb22c1874801d199d6eff2a15c578eee79a6632ec489cae87a2acb480da8",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/kraken-pp-ocrv6-medium-7-3-medium-f7fd70f3.json"
+    }
+   },
+   "run": "local",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 18.46
+   },
+   "settings": "Kraken 7.3; PP-OCRv6 Medium f7fd70f3fd22b615f41bada4674ac2462f938339; built-in blla.mlmodel; horizontal-rl, logical BiDi R; Torch 2.14.0 CPU FP32, batch 1, one thread; native images. Measured by HeOCR.",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "7.3-medium-f7fd70f3"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "ocrmypdf-hebrew-tessdata-best-17-15-1-tesseract-5-5-3",
+   "name": "OCRmyPDF Hebrew (Tessdata Best)",
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 11169,
+     "file_sha256": "75d7a9ef2fade4885db96912b13204e024b0a5fdf8f7a324daf0c7beb775ed8d",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "0edcb5a75f746549e9a5c8be851b8edfac3640be55901824514a25850de567b2",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/ocrmypdf-hebrew-tessdata-best-17-15-1-tesseract-5-5-3.json"
+    }
+   },
+   "run": "local",
+   "run_by": "heocr",
+   "scores": {
+    "p-mod-open-v0": 15.83
+   },
+   "settings": "Typical user workflow. OCRmyPDF 17.15.1, Tesseract 5.5.3, tessdata_best heb dbaa827a. ocrmypdf -l heb --jobs 1 --sidecar PRED.txt IMAGE OUT.pdf. Use embedded DPI where accepted and --image-dpi 300 for five missing or low-DPI carriers. Default OCR and PDF options. Measured by HeOCR on Mac CPU.",
+   "trained": {
+    "p-mod-open-v0": "unknown"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "17.15.1-tesseract-5.5.3"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "heocr-0-4-11",
+   "name": "heocr",
+   "ours": true,
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 5949,
+     "file_sha256": "bba5b20bd09d4ec852534afa13fe922e702028e945fa74f341870140feeb2408",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "b93baa68007a756c1244f352ed048f6029976aa7bd5e652ad4b3dad9c78245d7",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/heocr-0-4-11.json"
+    }
+   },
+   "run": "local",
+   "scores": {
+    "p-mod-open-v0": 8.43
+   },
+   "settings": "heocr 0.4.11, default auto mode, wheel df8c13547caad5ce9aca81b2dd9faaf0d312877585f9af01b9c8c5b0c282cfdd; pip install heocr==0.4.11; heocr IMAGE -f text -o ID.txt per public image, with Tesseract 5.5.3 on PATH. Read from the same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
+   "trained": {
+    "p-mod-open-v0": "no"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "0.4.11"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "heocr-0-4-12",
+   "name": "heocr",
+   "ours": true,
+   "params": null,
+   "provenance": {
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 5949,
+     "file_sha256": "cab8642862d3ff3691bdd9fbb7ad75e5d1c0014b7afb4096a6ef772d416ed4c8",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "567866bb2b41af1eff8fe5c90d1d97d1e3c743ce7a4f880cb36abe285c21f707",
+     "scorer_version": "0.1.0",
+     "submission": "submissions/p-mod-open-v0/heocr-0-4-12.json"
+    }
+   },
+   "run": "local",
+   "scores": {
+    "p-mod-open-v0": 8.43
+   },
+   "settings": "heocr 0.4.12, default auto mode, wheel 8e4d4facd566a6f3cd5804b3febbe9c4ad23eca7c9a26339b85dad3c3301f011; pip install heocr==0.4.12; heocr IMAGE -f text -o ID.txt per public image, with Tesseract 5.5.3 on PATH. Read from the same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
+   "trained": {
+    "p-mod-open-v0": "no"
+   },
+   "type": "open",
+   "verified": null,
+   "version": "0.4.12"
   }
  ],
- "updated": "2026-12-09"
+ "updated": "2026-12-12"
 }
