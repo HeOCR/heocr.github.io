@@ -4056,12 +4056,12 @@
     }
    ],
    "notes_he": [
-    "שורת heocr: קריאה רשומה אחת של heocr 0.4.12, שנמדדה ב-11.12.2026, אותן 225 שורות, מדד #3138 (NFKC ונרמול העמודים המקובע). שורת Mishkefet: קריאה אחת שלנו, אותן שורות ואותו מדד. שורות Tesseract: מדידה קודמת מ-20.11.2026 על אותן שורות, בנרמול line_fold_v1.",
+    "שורת heocr: קריאה רשומה אחת של heocr 0.4.12, שנמדדה ב-12.12.2026, אותן 225 שורות, מדד #3138 (NFKC ונרמול העמודים המקובע). שורת Mishkefet: קריאה אחת שלנו, אותן שורות ואותו מדד. שורות Tesseract: מדידה קודמת מ-20.11.2026 על אותן שורות, בנרמול line_fold_v1.",
     "Tesseract טועה ברוב התווים בשורות האלה, ו־heocr 0.4.12 בכשליש מהם. שירותים בתשלום ומנועי Rivok לא נבדקו על הקבוצה.",
     "שגיאת מילים יכולה לעבור 100% כשהמנוע ממציא מילים."
    ],
    "notes_en": [
-    "heocr row: one registered read of heocr 0.4.12, scored 11 December 2026, the same 225 lines, the #3138 measure (NFKC and the pinned page normalisation). Mishkefet row: one read by us, the same lines and measure. Tesseract rows: an earlier measurement of 20 November 2026 on the same lines, under line_fold_v1.",
+    "heocr row: one registered read of heocr 0.4.12, scored 12 December 2026, the same 225 lines, the #3138 measure (NFKC and the pinned page normalisation). Mishkefet row: one read by us, the same lines and measure. Tesseract rows: an earlier measurement of 20 November 2026 on the same lines, under line_fold_v1.",
     "Tesseract gets most characters wrong on these lines; heocr 0.4.12 about a third. Paid services and Rivok were not run on this set.",
     "Word error can pass 100% when a reader invents words."
    ],
