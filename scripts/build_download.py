@@ -68,11 +68,11 @@ DESKTOP_DOWNLOADS = (
      "ddbb4944551f1879bc5b19c9f86a68886e23a977c84065fc9035ab1c699f7d7a"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
-ANDROID_VERSION = "0.4.10"
+ANDROID_VERSION = "0.4.11"
 ANDROID_TAG = f"android-v{ANDROID_VERSION}"
 ANDROID_APK = f"HeOCR-android-{ANDROID_VERSION}-arm64.apk"
-ANDROID_SHA256 = "456ff3ed29f984a16a6826da2d75a532e506bb2c3615ef4c2b55ae56c09c409c"
-ANDROID_MB = "73.8"  # 73,838,595 bytes
+ANDROID_SHA256 = "c95f2a3fa45298716d602e0fae68e530c9e75263ea96d08e9bb2d727b92fcd44"
+ANDROID_MB = "74.0"  # 73,986,051 bytes
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
 # The Proofreader's published installers, as on its own page (scripts/build_proofreader.py --sync-release keeps this file).
 PROOFREADER = json.loads((ROOT / "assets" / "proofreader" / "releases.json").read_text(encoding="utf-8"))
