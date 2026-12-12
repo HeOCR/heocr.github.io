@@ -2,16 +2,20 @@
   "schema": "heocr.system_tables.v1",
   "status": "measured",
   "status_note": "Scores for heocr and other readers. Empty cells indicate unavailable measurements.",
-  "heocr_version": "0.4.12",
+  "heocr_version": "0.4.13",
   "heocr_runs": {
-    "version": "0.4.12"
+    "version": "0.4.12",
+    "note": {
+      "he": "{{heocr 0.4.13}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 64fd2dcf…}}) מפיקה בדיוק את אותו פלט כמו {{heocr 0.4.12}} בכל הקלטים של הקבוצות האלה, ולכן הנתונים הם מהריצות של {{0.4.12}}.",
+      "en": "heocr 0.4.13 (the published wheel, SHA-256 64fd2dcf…) gives exactly the same output as heocr 0.4.12 on every input of these sets, so the figures are those of the 0.4.12 runs."
+    }
   },
   "systems": [
     {
       "id": "heocr",
       "name": {
-        "he": "{{heocr 0.4.12}}, ברירות מחדל",
-        "en": "{{heocr 0.4.12}}, defaults"
+        "he": "{{heocr 0.4.13}}, ברירות מחדל",
+        "en": "{{heocr 0.4.13}}, defaults"
       },
       "parts": {
         "detector": {
