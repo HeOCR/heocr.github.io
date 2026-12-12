@@ -170,7 +170,10 @@ class OpenLeaderboardTests(unittest.TestCase):
             ):
                 markup = board.main_board(lang, "")
                 row, = [row for row in markup.split('<tbody class="lb-entry"') if label in row]
-                self.assertIn(f'<span>{rank:g}</span>', row)
+                # The place column shows the average-rank position once two or more sets rank, else the set's own rank.
+                shown = (1 + sum(r["avg"] is not None and r["avg"] < own["avg"] for r in board.SYS)
+                         if board.multi_rank() and own["avg"] is not None else rank)
+                self.assertIn(f'<span>{shown:g}</span>', row)
                 self.assertIn(f'<span class="lb-ver">{expected["version"]}</span>', row)
                 self.assertIn('data-eligible="true"', row)
                 self.assertNotIn('class="lb-self"', row)
