@@ -230,6 +230,20 @@ class OpenLeaderboardTests(unittest.TestCase):
                         self.assertIn(label, row)
                 self.assertIn('data-k="metatr"', board.table(language))
 
+    def test_metatr_column_says_hosted_readers_were_not_run(self):
+        data = example()
+        catalog = json.loads(board.CATALOG_PATH.read_text())
+        data["systems"].append({**data["systems"][2], "id": "hosted", "name": "hosted", "run": "cloud", "type": "paid"})
+        with patch.object(board, "CATALOG", catalog):
+            board.prepare(board.add_catalog(data))
+            for language in ("en", "he"):
+                table = board.table(language)
+                self.assertIn(board.EXTERNAL[language]["local_only"], table)
+                hosted = table.split('dir="ltr">hosted ', 1)[1].split("</tr>", 1)[0]
+                local = table.split('dir="ltr">external ', 1)[1].split("</tr>", 1)[0]
+                self.assertIn(board.EXTERNAL[language]["local_only_cell"], hosted)
+                self.assertNotIn(board.EXTERNAL[language]["local_only_cell"], local)
+
     def test_submit_only_builds_two_guides_without_results_or_a_live_board(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
