@@ -128,7 +128,7 @@ T = {
 
 
 DESKTOP_MB = {"mac": "185.7 MB", "win": "135.4 MB"}  # GitHub release assets: 185,686,320 and 135,368,828 bytes.
-NEXT_DESKTOP = "0.4.9"
+NEXT_DESKTOP = None  # set to the next version only once it has a date
 SYSTEMS = ("mac", "win", "android", "ios")
 ANCHORS = {"mac": "macos", "win": "windows", "android": "android", "proof": "proofreader"}
 # Populate only for published stores. Each entry is (listing URL, {lang: (official asset path, badge alt)}).

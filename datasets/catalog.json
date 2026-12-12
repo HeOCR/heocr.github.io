@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-12",
   "datasets": [
     {
       "id": "HeOCR/htext-knesset-laws",
@@ -359,6 +359,29 @@
         "words": null,
         "characters": null,
         "bytes": 137799
+      },
+      "partial_pages": null
+    },
+    {
+      "id": "HeOCR/open-leaderboard-results",
+      "revision": "385a97e108246394b85ab57040c08e8288656c63",
+      "group": "benchmarks",
+      "title": "Open leaderboard results",
+      "description": {
+        "en": "The published results of the open leaderboard: one file per merged result and the results.json the board reads.",
+        "he": "התוצאות שפורסמו בטבלת הדירוג הפתוחה: קובץ לכל תוצאה שהתקבלה, וקובץ results.json שהטבלה קוראת."
+      },
+      "license": "cc0-1.0",
+      "access": "public",
+      "dois": [],
+      "counts": {
+        "documents": null,
+        "pages": null,
+        "images": null,
+        "lines": null,
+        "words": null,
+        "characters": null,
+        "bytes": 52531
       },
       "partial_pages": null
     },
@@ -852,6 +875,29 @@
         "words": null,
         "characters": null,
         "bytes": 156556886
+      },
+      "partial_pages": null
+    },
+    {
+      "id": "HeOCR/phone-photos",
+      "revision": "9f5fbdcf1549f455da002ba262cf4ec8ebbacc04",
+      "group": "real",
+      "title": "Phone photos of printed Hebrew pages",
+      "description": {
+        "en": "95 phone photos of printed pages, each with the page’s text: tilt, folds, curl and shadows left as photographed. heocr is trained and tuned on them, so they are not for comparing heocr with other systems.",
+        "he": "95 תצלומי טלפון של עמודים מודפסים, כל אחד עם הטקסט של העמוד: הטיה, קפלים, עיקול וצללים כפי שצולמו. heocr אומן וכוונן עליהם, ולכן הם לא מתאימים להשוואה בין heocr למערכות אחרות."
+      },
+      "license": "per-image",
+      "access": "public",
+      "dois": [],
+      "counts": {
+        "documents": null,
+        "pages": 95,
+        "images": 95,
+        "lines": null,
+        "words": null,
+        "characters": null,
+        "bytes": 647808862
       },
       "partial_pages": null
     },

@@ -98,6 +98,16 @@ def add_catalog(data):
     return {**data, "sets": sets}
 
 
+def overlap_notes(x: dict) -> dict:
+    """Training-overlap notes of HeOCR's own release, from the published external figures: {set key: {he, en}}."""
+    if not x.get("ours") or not REFERENCE_PATH.exists():
+        return {}
+    published = json.loads(REFERENCE_PATH.read_text(encoding="utf-8"))
+    if published.get("version") != x["version"]:
+        return {}
+    return {k: row["overlap"] for k, row in published["rows"].items() if "overlap" in row}
+
+
 def trained_on(x: dict, k: str) -> bool:
     return (x.get("trained") or {}).get(k) == "yes"
 
@@ -245,9 +255,11 @@ def table(l):
                 flagged = declaration == "yes"
                 best = v == BEST[s["k"]] and not flagged
                 owner = owner_display(l, x, s["k"])
+                note = overlap_notes(x).get(s["k"])
+                mark = f'<sup class="lb-ov" title="{esc(note[l])}">*</sup>' if note else ""
                 cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="{v}" data-trained="{declaration}" data-eligible="{str(not flagged).lower()}" data-label="{esc(lab)}"><span class="lb-v{" benchmark-best" if best else ""}"><bdi dir="ltr">{pct(v)}</bdi>'
                              + (f'<span class="benchmark-sr-only"> ({t["best"]})</span>' if best else "")
-                             + (f'<span class="lb-flag" title="{t["trained_flag_title"]}">{t["trained_flag"]}</span>' if flagged else "") + f'</span>{owner}</td>')   # "training unknown" is not shown (Shay, 2026-12-09)
+                             + (f'<span class="lb-flag" title="{t["trained_flag_title"]}">{t["trained_flag"]}</span>' if flagged else "") + f'{mark}</span>{owner}</td>')   # "training unknown" is not shown (Shay, 2026-12-09)
         sz = fsize(x["params"])
         cells.append(f'<td class="num lb-meta" role="cell" data-k="size" data-v="{x["params"] or ""}" data-label="{t["size"]}">' + (f'<bdi dir="ltr">{sz}</bdi>' if sz else f'<span title="{t["nosize"]}">—</span>') + '</td>')
         cells.append(f'<td class="num lb-meta" role="cell" data-k="date" data-v="{x["date"].replace("-", "")}" data-label="{t["date"]}"><bdi dir="ltr">{fdate(x["date"])}</bdi></td>')
@@ -266,10 +278,12 @@ def table(l):
         files_url = x.get("files_url")
         files = f'<dt>{t["n_files"]}</dt><dd><a href="{esc(files_url)}" dir="ltr">{t["files"]}</a></dd>' if files_url else ""       # each row's outputs are linked only when the row has a URL
         references = published_reference(l) if x.get("ours") else ""
+        shown_overlap = [(s, n) for s in RANKED if x["scores"].get(s["k"]) is not None and (n := overlap_notes(x).get(s["k"]))]
+        overlap = (f'<dt>{t["n_overlap"]}</dt><dd>' + "<br>".join(f'* {esc(s[l])}: {esc(n[l])}' for s, n in shown_overlap) + '</dd>') if shown_overlap else ""
         status = t["n_verified_yes"].format(d=fdate(vdate)) if vdate else measured or t["self_reported_long"]
         note = (f'<dl class="lb-note"><dt>{t["n_settings"]}</dt><dd dir="auto">{esc(x["settings"])}</dd><dt>{t["n_by"]}</dt><dd dir="auto">{esc(x["by"])}</dd>'
                 f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{status}</dd>'
-                + (f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd>' if trained else "") + f'{source}{files}{references}</dl>')
+                + (f'<dt>{t["n_trained"]}</dt><dd>{trained}</dd>' if trained else "") + overlap + f'{source}{files}{references}</dl>')
         ncols = 2 + int(multi) + len(SETS) + 2
         rows.append(f'<tbody class="lb-entry" role="rowgroup" data-type="{row_type}" data-run="{x["run"]}"><tr class="lb-row" role="row">{"".join(cells)}</tr>'
                     f'<tr class="lb-note-row" role="row" id="{nid}"><td colspan="{ncols}" role="cell">{note}</td></tr></tbody>')
@@ -281,7 +295,8 @@ def table(l):
                 f'<label class="lb-sortsel">{t["sortby"]} <select id="lb-sortsel">' + "".join(f'<option value="{k}">{v}</option>' for k, v in opts) + '</select></label>'
                 f'<span class="lb-count" data-tpl="{t["count"]}">{t["count"].format(n=len(SYS), t=len(SYS))}</span><span class="lb-live benchmark-sr-only" aria-live="polite"></span></div>')
     legend = (f'<p class="lb-legend"><span><span class="benchmark-best" aria-hidden="true">X.X%</span>{t["legend_best"]}</span><span class="lb-ok">{CHECK}{t["verified_word"]}</span><span>{t["legend_ok"]}</span>'
-              f'<span><span class="lb-none">—</span>{t["legend_none"]}</span>' + (f'<span>{t["legend_avg"]}</span>' if multi else '') + '</p>')
+              f'<span><span class="lb-none">—</span>{t["legend_none"]}</span>'
+              + (f'<span><sup class="lb-ov">*</sup>{t["legend_overlap"]}</span>' if any(x["scores"].get(k) is not None for x in SYS for k in overlap_notes(x)) else '') + (f'<span>{t["legend_avg"]}</span>' if multi else '') + '</p>')
     line_sets = [s for s in RANKED if s.get("measure") == "line"]
     metric = (t["metric"] if multi else t["metric_single"]) + "".join(" " + t["metric_line"].format(s=esc(s[l])) for s in line_sets)
     if any(s["k"] in CATALOG for s in SETS):

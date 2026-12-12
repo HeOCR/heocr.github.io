@@ -94,6 +94,8 @@ LICENSES = {
     "apache-2.0": {"en": "Apache-2.0", "he": "Apache-2.0"},
     "mixed-per-page": {"en": "No single licence: each page keeps its source’s licence (made-up pages CC0 1.0; official gazette pages public domain in Israel; literary excerpts public domain in Israel).",
                        "he": "אין רישיון אחד: כל עמוד שומר את רישיון המקור שלו (עמודים בדויים ב־CC0 1.0; עמודי רשומות בנחלת הכלל בישראל; קטעי ספרות בנחלת הכלל בישראל)."},
+    "per-image": {"en": "No single licence: the photographs are CC0 1.0; each printed page keeps its source’s licence (CC0 1.0, CC BY 4.0, CC BY-SA 4.0 or public domain), given per image.",
+                  "he": "אין רישיון אחד: התצלומים ב־CC0 1.0; כל עמוד מודפס שומר את רישיון המקור שלו (CC0 1.0, CC BY 4.0, CC BY-SA 4.0 או נחלת הכלל), לפי הרשום לכל תמונה."},
     "mixed-benchmark": {"en": "CC0 for HeOCR captures and annotations. Source rights vary.",
                         "he": "תצלומי HeOCR והתיוגים ב־CC0. זכויות המקור משתנות לפי פריט."},
     "gazette": {"en": "CC0 annotations and metadata. Official source terms apply.",
