@@ -20,6 +20,9 @@ from math import isfinite
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shell  # noqa: E402
 from openlb import EXTERNAL, OTHER_READERS, PUBLISHED, SUBMIT, T, esc  # noqa: E402
+
+# Sets whose terms do not allow sending images to a third-party API: hosted readers are not run on them.
+LOCAL_ONLY = {"metatr"}
 from openlb_published import UNMEASURED, VIEWS, external_readers, registered_readers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -206,6 +209,8 @@ def table(l):
         sub = esc(s.get(l + "_sub") or s["id"])
         if s["k"] in CATALOG:
             sub = external_metric(l, CATALOG[s["k"]])
+        if s["k"] in LOCAL_ONLY:
+            sub += f' · {EXTERNAL[l]["local_only"]}'
         label = esc(s[l])
         if s.get("soon"):
             status = EXTERNAL[l]["pending"]
@@ -248,7 +253,10 @@ def table(l):
                 cells.append(f'<td class="lb-soon" role="cell" aria-label="{esc(s[l])} · {EXTERNAL[l]["pending"]}">·</td>'); continue
             v = x["scores"].get(s["k"])
             lab = s.get(l + "_short") or s[l]
-            if v is None:
+            if v is None and s["k"] in LOCAL_ONLY and x["run"] == "cloud":
+                why = EXTERNAL[l]["local_only_cell"]
+                cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="" data-label="{esc(lab)}"><span class="lb-none" title="{why}">—</span><span class="benchmark-sr-only">{why}</span></td>')
+            elif v is None:
                 cells.append(f'<td class="num lb-set" role="cell" data-k="{s["k"]}" data-v="" data-label="{esc(lab)}"><span class="lb-none" title="{t["legend_none"]}">—</span><span class="benchmark-sr-only">{t["legend_none"]}</span></td>')
             else:
                 declaration = x["trained"][s["k"]]

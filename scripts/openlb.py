@@ -173,6 +173,8 @@ EXTERNAL = {
         "local": "Run the pinned scorer locally for each set. When the set is open for submissions, generate the aggregate JSON with the intake command.",
         "licence": {}, "pin": "Manifest SHA-256", "owner": "Owner metric",
         "omni": "Use Python 3.12+ for OmniParseBench and save page HTML as UTF-8 in each prediction file.",
+        "local_only": "local readers only",
+        "local_only_cell": "Not sent: the set states no licence, so hosted readers were not run on it",
     },
     "he": {
         "title": "מערכי הערכה חיצוניים", "set": "מערך", "script": "סוג כתב", "units": "יחידות",
@@ -195,6 +197,8 @@ EXTERNAL = {
         },
         "pin": "גיבוב SHA-256 של המניפסט", "owner": "המדד של יוצרי המערך",
         "omni": "ל־OmniParseBench נדרש Python בגרסה 3.12 ומעלה. שמרו בכל קובץ פלט את ה־HTML של העמוד בקידוד UTF-8.",
+        "local_only": "קוראים מקומיים בלבד",
+        "local_only_cell": "לא נשלח: למערך אין רישיון מוצהר, ולכן לא הרצנו עליו קוראים בענן",
     },
 }
 

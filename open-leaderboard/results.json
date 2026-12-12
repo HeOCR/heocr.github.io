@@ -92,8 +92,8 @@
  ],
  "source": {
   "dataset": "HeOCR/open-leaderboard-results",
-  "results_sha256": "d1169836b83d37f20b195578649abccc398a28467c25951e33b88db698e74ac3",
-  "revision": "837f0133175fa25107c906ee8c9d11cb96acee21"
+  "results_sha256": "68040e676c5488332750c75e8ef777e8aaa9fa9610d1d5990058b3d48ab530e9",
+  "revision": "ea99be41d5ebb4aa7c9f0d41ffdeb3c6217abac8"
  },
  "systems": [
   {
@@ -877,210 +877,6 @@
    "type": "open",
    "verified": null,
    "version": "5.5.3-Rivok_lite-59da073a"
-  },
-  {
-   "by": "HeOCR",
-   "date": "2026-12-09",
-   "id": "claude-haiku-5-5-run-2026-12-09-65-carriers-claude-haiku-5-5-2026-12-09",
-   "name": "Claude Haiku 5.5 (run 2026-12-09, 65 carriers)",
-   "params": null,
-   "provenance": {
-    "p-mod-open-v0": {
-     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
-     "carriers": 65,
-     "chars": 70545,
-     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
-     "edits": 6301,
-     "file_sha256": "1543423508bd1b7b36cc172b40074e866346c17cb4f3287d09ca6ae82c1ddfea",
-     "headline_view": "filtered",
-     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "33d9097d6771921f1b031aee9b85749174c81a2f020217f2a58174cec13c4c22",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/p-mod-open-v0/claude-haiku-5-5-run-2026-12-09-65-carriers-claude-haiku-5-5-2026-12-09.json"
-    }
-   },
-   "run": "cloud",
-   "run_by": "heocr",
-   "scores": {
-    "p-mod-open-v0": 8.93
-   },
-   "settings": "claude-haiku-5-5, batch API, max_tokens 16000, effort low. Hosted, run 2026-12-09, one image per request on the 65 published images; not the v0 board's 56-carrier row.",
-   "trained": {
-    "p-mod-open-v0": "unknown"
-   },
-   "type": "paid",
-   "verified": "2026-12-09",
-   "version": "claude-haiku-5-5-2026-12-09"
-  },
-  {
-   "by": "HeOCR",
-   "date": "2026-12-09",
-   "id": "gemini-3-8-flash-run-2026-12-09-65-carriers-gemini-3-8-flash-2026-12-09",
-   "name": "Gemini 3.8 Flash (run 2026-12-09, 65 carriers)",
-   "params": null,
-   "provenance": {
-    "p-mod-open-v0": {
-     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
-     "carriers": 65,
-     "chars": 70545,
-     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
-     "edits": 10294,
-     "file_sha256": "b80e7f79eab1cf82d07ba18a5ad8b32a2abd16b7b2bd66b1e49bf7e948c5c44a",
-     "headline_view": "filtered",
-     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "636ad6faf4c45c39bc783b47566dbc4e2cbf11f4d56f8325683042c203b2e140",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/p-mod-open-v0/gemini-3-8-flash-run-2026-12-09-65-carriers-gemini-3-8-flash-2026-12-09.json"
-    }
-   },
-   "run": "cloud",
-   "run_by": "heocr",
-   "scores": {
-    "p-mod-open-v0": 14.59
-   },
-   "settings": "gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW. Hosted, run 2026-12-09, one image per request. Flagged diagnostic with no launch weight: Gemini took part in building the references. Outside the test.",
-   "trained": {
-    "p-mod-open-v0": "unknown"
-   },
-   "type": "paid",
-   "verified": "2026-12-09",
-   "version": "gemini-3.8-flash-2026-12-09"
-  },
-  {
-   "by": "HeOCR",
-   "date": "2026-12-09",
-   "id": "google-cloud-vision-run-2026-12-09-65-carriers-builtin-stable-2026-12-09",
-   "name": "Google Cloud Vision (run 2026-12-09, 65 carriers)",
-   "params": null,
-   "provenance": {
-    "p-mod-open-v0": {
-     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
-     "carriers": 65,
-     "chars": 70545,
-     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
-     "edits": 11275,
-     "file_sha256": "7fec355346682ec401fa66f01a4d87962b4f55adafb31c13703df9d677982551",
-     "headline_view": "filtered",
-     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "e0444708ecfaefeb1b55c01262e98151ea2c75db8224f8d8490c91f660f9591a",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/p-mod-open-v0/google-cloud-vision-run-2026-12-09-65-carriers-builtin-stable-2026-12-09.json"
-    }
-   },
-   "run": "cloud",
-   "run_by": "heocr",
-   "scores": {
-    "p-mod-open-v0": 15.98
-   },
-   "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION. Hosted, run 2026-12-09. REST requests with no language hint, each image in its own media type. The response names no model.",
-   "trained": {
-    "p-mod-open-v0": "unknown"
-   },
-   "type": "paid",
-   "verified": "2026-12-09",
-   "version": "builtin-stable-2026-12-09"
-  },
-  {
-   "by": "HeOCR",
-   "date": "2026-12-09",
-   "id": "google-document-ai-ocr-run-2026-12-09-65-carriers-pretrained-ocr-v2-1-2024-08-07",
-   "name": "Google Document AI OCR (run 2026-12-09, 65 carriers)",
-   "params": null,
-   "provenance": {
-    "p-mod-open-v0": {
-     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
-     "carriers": 65,
-     "chars": 70545,
-     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
-     "edits": 12659,
-     "file_sha256": "14642113cf1028497ff5770791049ef3f7fddee7e32f7ad411aa77b3ab2464b2",
-     "headline_view": "filtered",
-     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "e66cf73f30bfc62a37c63f9a47de69ace10842f6fc271e56d1bc41719e4fb156",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/p-mod-open-v0/google-document-ai-ocr-run-2026-12-09-65-carriers-pretrained-ocr-v2-1-2024-08-07.json"
-    }
-   },
-   "run": "cloud",
-   "run_by": "heocr",
-   "scores": {
-    "p-mod-open-v0": 17.94
-   },
-   "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber. Hosted, run 2026-12-09. REST requests with no language hint, each image in its own media type.",
-   "trained": {
-    "p-mod-open-v0": "unknown"
-   },
-   "type": "paid",
-   "verified": "2026-12-09",
-   "version": "pretrained-ocr-v2.1-2024-08-07"
-  },
-  {
-   "by": "HeOCR",
-   "date": "2026-12-09",
-   "id": "gpt-6-1-terra-run-2026-12-09-65-carriers-gpt-6-1-terra-2026-12-09",
-   "name": "GPT-6.1-terra (run 2026-12-09, 65 carriers)",
-   "params": null,
-   "provenance": {
-    "p-mod-open-v0": {
-     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
-     "carriers": 65,
-     "chars": 70545,
-     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
-     "edits": 2887,
-     "file_sha256": "10e03c70f5e801f8d69c99a35692709eb5e16f7c6c4a3e9a77019ef3ef1a57c5",
-     "headline_view": "filtered",
-     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "12cb1b8c6701fc61b56760af20a3b60dd8772da36ed0a3fbc3339e2bcbb990f5",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/p-mod-open-v0/gpt-6-1-terra-run-2026-12-09-65-carriers-gpt-6-1-terra-2026-12-09.json"
-    }
-   },
-   "run": "cloud",
-   "run_by": "heocr",
-   "scores": {
-    "p-mod-open-v0": 4.09
-   },
-   "settings": "gpt-6.1-terra, responses API, max_output_tokens 128000, reasoning low, store false, detail original. Hosted, run 2026-12-09, one image per request.",
-   "trained": {
-    "p-mod-open-v0": "unknown"
-   },
-   "type": "paid",
-   "verified": "2026-12-09",
-   "version": "gpt-6.1-terra-2026-12-09"
-  },
-  {
-   "by": "HeOCR",
-   "date": "2026-12-09",
-   "id": "mistral-ocr-4-1-run-2026-12-09-65-carriers-mistral-ocr-4-2026-12-09",
-   "name": "Mistral OCR 4.1 (run 2026-12-09, 65 carriers)",
-   "params": null,
-   "provenance": {
-    "p-mod-open-v0": {
-     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
-     "carriers": 65,
-     "chars": 70545,
-     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
-     "edits": 11376,
-     "file_sha256": "40f76595e057221fa217f97c3425a0ae149229794b112fa3d98afc5d3bdd82a2",
-     "headline_view": "filtered",
-     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "1aa8d293a0df431bbd8e8788b2f3810d940de999d4ea6c5338c8c6628625cbd7",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/p-mod-open-v0/mistral-ocr-4-1-run-2026-12-09-65-carriers-mistral-ocr-4-2026-12-09.json"
-    }
-   },
-   "run": "cloud",
-   "run_by": "heocr",
-   "scores": {
-    "p-mod-open-v0": 16.13
-   },
-   "settings": "mistral-ocr-4 (Mistral OCR 4.1), no other setting. Hosted, run 2026-12-09, one image per request.",
-   "trained": {
-    "p-mod-open-v0": "unknown"
-   },
-   "type": "paid",
-   "verified": "2026-12-09",
-   "version": "mistral-ocr-4-2026-12-09"
   },
   {
    "by": "HeOCR (example of the public flow)",
@@ -1923,176 +1719,6 @@
   {
    "by": "HeOCR",
    "date": "2026-12-12",
-   "id": "heocr-0-4-12",
-   "name": "heocr",
-   "ours": true,
-   "params": null,
-   "provenance": {
-    "churro-ds-heb": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 30,
-     "chars": 121586,
-     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
-     "edits": 99575,
-     "file_sha256": "240b20745f72fc64efdc1c1d4e31d8655137c6df220fd8ee0a5b2c26dd52603d",
-     "headline_view": "all",
-     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
-     "owner_metric": {
-      "name": "churro_nls_mean",
-      "value": 0.2766603002543587
-     },
-     "result_sha256": "f9c89ec9abf0d54dc71d3e4d5464b668e11edd41d805f9098d9d4b78106e63c6",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/churro-ds-heb/heocr-0-4-12.json",
-     "verified": null
-    },
-    "dictarashi-test": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 1120,
-     "chars": 53105,
-     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
-     "edits": 1013,
-     "file_sha256": "b2a09553ad28b80e489911fc790c2f84f54aa9b2d5520f2506a97543d68e8a46",
-     "headline_view": "all",
-     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
-     "owner_metric": {
-      "name": "dictarashi_letters_cer",
-      "value": 0.015444090074417705
-     },
-     "result_sha256": "d769f581013aa3065958876167b711f2a22d20e6ee03dcde194205ff4edd055a",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/dictarashi-test/heocr-0-4-12.json",
-     "verified": null
-    },
-    "glotocr-heb": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 200,
-     "chars": 12200,
-     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
-     "edits": 2685,
-     "file_sha256": "f5e1f5cc8c5a4a46507623a600e95eda98419963876d922a5339fa245b9960c8",
-     "headline_view": "all",
-     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
-     "owner_metric": {
-      "name": "glotocr_cer_mean",
-      "value": 0.1955745345241871
-     },
-     "result_sha256": "8a59abb7ab0eb923712c1451ee9eb2932f2a800486f5fbbebd0f5516db77ab41",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/glotocr-heb/heocr-0-4-12.json",
-     "verified": null
-    },
-    "metatr": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 10,
-     "chars": 23560,
-     "dataset_revision": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
-     "edits": 17400,
-     "file_sha256": "549dc16739a47d6689b5ebaa0a6116017f88c329877da2a7b2196fdce84f575c",
-     "headline_view": "all",
-     "manifest_sha256": "91bfc2a9b2bd831b23bea06807cbb012b3073e226ed2bfb04e8eb3142cae093e",
-     "result_sha256": "70c9677be580fdf6aa8e0191266eec3d8e4e088833657f9b21ea18f4d1c09797",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/metatr/heocr-0-4-12.json",
-     "verified": null
-    },
-    "p-mod-open-v0": {
-     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
-     "carriers": 65,
-     "chars": 70545,
-     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
-     "edits": 5949,
-     "file_sha256": "cab8642862d3ff3691bdd9fbb7ad75e5d1c0014b7afb4096a6ef772d416ed4c8",
-     "headline_view": "filtered",
-     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "567866bb2b41af1eff8fe5c90d1d97d1e3c743ce7a4f880cb36abe285c21f707",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/p-mod-open-v0/heocr-0-4-12.json"
-    },
-    "rivok-v1-mixed-he": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 180,
-     "chars": 2923,
-     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
-     "edits": 122,
-     "file_sha256": "bd3a54369cb3a713fe22f438cd045eb2b0269de2e987927cde4a4916113d1ec9",
-     "headline_view": "all",
-     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
-     "owner_metric": {
-      "name": "rivok_mixed_cer",
-      "value": 0.041737940472117686
-     },
-     "result_sha256": "3df0a2dfde34f3032bb610fedfd72c585ec8388b074f2d0be99818c4255e5e27",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-mixed-he/heocr-0-4-12.json",
-     "verified": null
-    },
-    "rivok-v1-oldbooks": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 1087,
-     "chars": 57667,
-     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
-     "edits": 2560,
-     "file_sha256": "c6c295010a802a15a421def4eb87029cb967de8b5337a1c38cbcd4249893fb49",
-     "headline_view": "all",
-     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
-     "owner_metric": {
-      "name": "rivok_oldbooks_cer",
-      "value": 0.044219397575736556
-     },
-     "result_sha256": "737ca30254f7be14edb82383e703ebb433e6d2e0bd5b30759e569a16dbbb8056",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-oldbooks/heocr-0-4-12.json",
-     "verified": null
-    },
-    "rivok-v1-pages": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 9,
-     "chars": 6050,
-     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
-     "edits": 24,
-     "file_sha256": "16bd1436939d8a95666978ab8f40cab49a5c162d42cec6d2dd5f3189455fbfe9",
-     "headline_view": "all",
-     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
-     "owner_metric": {
-      "name": "rivok_page_cer",
-      "value": 0.0036363636363636364
-     },
-     "result_sha256": "dbcfbdea01045947abcfea4bfe9f7fbab368920822e1cd8125f4d871b2e66ace",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-pages/heocr-0-4-12.json",
-     "verified": null
-    }
-   },
-   "run": "local",
-   "scores": {
-    "churro-ds-heb": 81.89676443011531,
-    "dictarashi-test": 1.907541662743621,
-    "glotocr-heb": 22.008196721311474,
-    "metatr": 73.85398981324279,
-    "p-mod-open-v0": 8.43,
-    "rivok-v1-mixed-he": 4.173794047211769,
-    "rivok-v1-oldbooks": 4.439280697799434,
-    "rivok-v1-pages": 0.39669421487603307
-   },
-   "settings": "heocr 0.4.12, default install, bundled models only: pip install heocr==0.4.12 with no heocr --download-model (external sets read with HEOCR_MODELS set to an empty folder); default auto mode, wheel 8e4d4facd566a6f3cd5804b3febbe9c4ad23eca7c9a26339b85dad3c3301f011; heocr IMAGE -f text -o ID.txt per public image, Tesseract 5.5.3 on PATH. Same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
-   "trained": {
-    "churro-ds-heb": "unknown",
-    "dictarashi-test": "no",
-    "glotocr-heb": "no",
-    "metatr": "unknown",
-    "p-mod-open-v0": "no",
-    "rivok-v1-mixed-he": "yes",
-    "rivok-v1-oldbooks": "yes",
-    "rivok-v1-pages": "yes"
-   },
-   "type": "open",
-   "verified": null,
-   "version": "0.4.12"
-  },
-  {
-   "by": "HeOCR",
-   "date": "2026-12-12",
    "id": "rivok-paddleocr-hebrew-line-mode-0-1-2-line-cascade-53ce0eff",
    "name": "Rivok PaddleOCR Hebrew, line mode",
    "params": null,
@@ -2172,8 +1798,8 @@
   {
    "by": "HeOCR",
    "date": "2026-12-12",
-   "id": "claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12",
-   "name": "Claude Haiku 5.5 (run 2026-12-12, external sets)",
+   "id": "claude-haiku-5-5-claude-haiku-5-5",
+   "name": "Claude Haiku 5.5",
    "params": null,
    "provenance": {
     "churro-ds-heb": {
@@ -2182,16 +1808,17 @@
      "chars": 121586,
      "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
      "edits": 103885,
-     "file_sha256": "4f55307ca3ba6d877114a4c9cc16d00d090845b9a75817d5f940d471bdd2d5d2",
+     "file_sha256": "e93517dbd448ea128cb6d17e51291bc6991a396bf08096ce280c768c523e87a5",
      "headline_view": "all",
      "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
      "owner_metric": {
       "name": "churro_nls_mean",
       "value": 0.3185281850461819
      },
-     "result_sha256": "4a06bd784df333c9fa6b6773c75378877750a1964cee48affb352cbe367f48dd",
+     "result_sha256": "b23830b546ed043cd4c1d0a5b3b599d1d9324668ece07218388602ddb4b5fa5a",
      "scorer_version": "0.1.0",
-     "submission": "submissions/churro-ds-heb/claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12.json",
+     "settings": "claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/churro-ds-heb/claude-haiku-5-5-claude-haiku-5-5.json",
      "verified": null
     },
     "dictarashi-test": {
@@ -2200,16 +1827,17 @@
      "chars": 53105,
      "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
      "edits": 15621,
-     "file_sha256": "e7ac330eab43badd7fa058d42241a8d9ce8a1b9f92103463f28e6dc1415cd660",
+     "file_sha256": "9ca9bb6a9c660a16c626ec4c1540547ff9a5053190595ffbadde5c8cee51e531",
      "headline_view": "all",
      "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
      "owner_metric": {
       "name": "dictarashi_letters_cer",
       "value": 0.2576012370735479
      },
-     "result_sha256": "958a2c26fcef2d44ff102da0d60ad3e61d04f4fee89b1ed9f272906e9e970e12",
+     "result_sha256": "174ea1a90a1a6507a3658a82ae4c28c139b15bbbd6008b1c8a1d230ce96eacc2",
      "scorer_version": "0.1.0",
-     "submission": "submissions/dictarashi-test/claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12.json",
+     "settings": "claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/dictarashi-test/claude-haiku-5-5-claude-haiku-5-5.json",
      "verified": null
     },
     "glotocr-heb": {
@@ -2218,17 +1846,32 @@
      "chars": 12200,
      "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
      "edits": 4518,
-     "file_sha256": "7b04213a4430c03211e38e21345e7b86449f42145a74c0a7b9d03f6d3309a2df",
+     "file_sha256": "3d1e15814e7f08896e9f56cfa64e8cfe785bba80c56d3242711ca1cb29fbcd1a",
      "headline_view": "all",
      "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
      "owner_metric": {
       "name": "glotocr_cer_mean",
       "value": 0.14965717486173863
      },
-     "result_sha256": "0df4e1beaec2c659c6667c189ae03472ae5d56decdad4d529b47aff1315230b1",
+     "result_sha256": "4898065135d8f45c13f81637da6924edf3604f3595292870292dacecdf6a0b73",
      "scorer_version": "0.1.0",
-     "submission": "submissions/glotocr-heb/claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12.json",
+     "settings": "claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/glotocr-heb/claude-haiku-5-5-claude-haiku-5-5.json",
      "verified": null
+    },
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 6301,
+     "file_sha256": "2ac283100d1a24a9a3d755783785017d923863a6cbe25da466a891fd16a20ddd",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "94cdbd1a264d9877a9004dfe5575b7670a0d55dddb2d23ed2b814f6e73cf0358",
+     "scorer_version": "0.1.0",
+     "settings": "claude-haiku-5-5, batch API, max_tokens 16000, effort low. Hosted, run 2026-12-09, one image per request on the 65 published images; not the v0 board's 56-carrier row.",
+     "submission": "submissions/p-mod-open-v0/claude-haiku-5-5-claude-haiku-5-5.json"
     },
     "rivok-v1-mixed-he": {
      "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
@@ -2236,16 +1879,17 @@
      "chars": 2923,
      "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
      "edits": 487,
-     "file_sha256": "d7b95ae7cf5b150ca9c92af06f8d90ff749907aa5b27c30912e2a2774668e97f",
+     "file_sha256": "e1966d3a2bdcd494b738a227d61fa3e01384df8f840073ea06b6197da3979829",
      "headline_view": "all",
      "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
      "owner_metric": {
       "name": "rivok_mixed_cer",
       "value": 0.16660964762230585
      },
-     "result_sha256": "ca2fb7f2af92d2c7b91bad0715cc7e526b5450c2d5ace879581fb6352c0ff67c",
+     "result_sha256": "4e9fb77811f8b416cfd43372ad156146852b7029f6c30752e95d7bd29d6b616d",
      "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-mixed-he/claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12.json",
+     "settings": "claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-mixed-he/claude-haiku-5-5-claude-haiku-5-5.json",
      "verified": null
     },
     "rivok-v1-oldbooks": {
@@ -2254,16 +1898,17 @@
      "chars": 57667,
      "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
      "edits": 8122,
-     "file_sha256": "bb19901709155c8cff5f646ad6ad4336a13ca9673d43a3222acbddeda5f22e19",
+     "file_sha256": "334345e9142b34b398736c63c61ff9fea2d574599b3f9f7356f0badaea94a924",
      "headline_view": "all",
      "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
      "owner_metric": {
       "name": "rivok_oldbooks_cer",
       "value": 0.14070438899197116
      },
-     "result_sha256": "723464199454734f503f09ad437190c2403fc1b34a11fd958da161d59ba30dfd",
+     "result_sha256": "8bd4ce16a45183789c8a5d8b9791518f8e7f613b829ca9172d47c200ee45a956",
      "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-oldbooks/claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12.json",
+     "settings": "claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-oldbooks/claude-haiku-5-5-claude-haiku-5-5.json",
      "verified": null
     },
     "rivok-v1-pages": {
@@ -2272,16 +1917,17 @@
      "chars": 6050,
      "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
      "edits": 75,
-     "file_sha256": "457062df7d893a63591ccaaae52131b1da27e21aabbf0ada812d1dfb152b7a2a",
+     "file_sha256": "2c9eae9437add7dbc3eef9ec65583bddb7a3700a0c0f1d1703257c736a5d317f",
      "headline_view": "all",
      "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
      "owner_metric": {
       "name": "rivok_page_cer",
       "value": 0.012231404958677685
      },
-     "result_sha256": "65d33d5e000ac248aa0e74b6b4a14ba93c54a3b7c59cc2ea2ef8f397391928db",
+     "result_sha256": "40291cb8c073a3a24d8304f0ba08072d0d20bbcfdb0a782284b05a11a460cf2f",
      "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-pages/claude-haiku-5-5-run-2026-12-12-external-sets-claude-haiku-5-5-2026-12-12.json",
+     "settings": "claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-pages/claude-haiku-5-5-claude-haiku-5-5.json",
      "verified": null
     }
    },
@@ -2291,266 +1937,30 @@
     "churro-ds-heb": 85.44158044511704,
     "dictarashi-test": 29.415309292910273,
     "glotocr-heb": 37.032786885245905,
+    "p-mod-open-v0": 8.93,
     "rivok-v1-mixed-he": 16.660964762230584,
     "rivok-v1-oldbooks": 14.084311651377737,
     "rivok-v1-pages": 1.2396694214876034
    },
-   "settings": "claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent.",
+   "settings": "P-mod-open v0: claude-haiku-5-5, batch API, max_tokens 16000, effort low. Hosted, run 2026-12-09, one image per request on the 65 published images; not the v0 board's 56-carrier row. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR, DictaRashi, Rivok old books: claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
    "trained": {
     "churro-ds-heb": "unknown",
     "dictarashi-test": "unknown",
     "glotocr-heb": "unknown",
+    "p-mod-open-v0": "unknown",
     "rivok-v1-mixed-he": "unknown",
     "rivok-v1-oldbooks": "unknown",
     "rivok-v1-pages": "unknown"
    },
    "type": "paid",
-   "verified": null,
-   "version": "claude-haiku-5-5-2026-12-12"
+   "verified": "2026-12-09",
+   "version": "claude-haiku-5-5"
   },
   {
    "by": "HeOCR",
    "date": "2026-12-12",
-   "id": "google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12",
-   "name": "Google Document AI OCR (run 2026-12-12, external sets)",
-   "params": null,
-   "provenance": {
-    "churro-ds-heb": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 30,
-     "chars": 121586,
-     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
-     "edits": 104946,
-     "file_sha256": "fc991f75dc54b4de1b74b6f52225a4ff9eab6558179c6eaafc4bae500e023ef7",
-     "headline_view": "all",
-     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
-     "owner_metric": {
-      "name": "churro_nls_mean",
-      "value": 0.22081677322625784
-     },
-     "result_sha256": "c9df6a1d45481b371e83a2b3547e7e0961a8c73321500d490c3dedfd74055d29",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/churro-ds-heb/google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12.json",
-     "verified": null
-    },
-    "dictarashi-test": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 1120,
-     "chars": 53105,
-     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
-     "edits": 16339,
-     "file_sha256": "b9216d76da7879f40cf9b2a503842985237a72ec71bb832cf6f8ca4f90c81ae9",
-     "headline_view": "all",
-     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
-     "owner_metric": {
-      "name": "dictarashi_letters_cer",
-      "value": 0.30747076447279403
-     },
-     "result_sha256": "488a21ed5f15b781cbac60e469e4f4986923e014891e851a7be6fb0dcb957a93",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/dictarashi-test/google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12.json",
-     "verified": null
-    },
-    "glotocr-heb": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 200,
-     "chars": 12200,
-     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
-     "edits": 1990,
-     "file_sha256": "afd33ebf5675edfdf685b5628a89d08b562dd808fa00b30bac0ebe18792efe99",
-     "headline_view": "all",
-     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
-     "owner_metric": {
-      "name": "glotocr_cer_mean",
-      "value": 0.1536539959652846
-     },
-     "result_sha256": "bb93bbe4e03c2390aef3c7c3bcf93882867767dffa056b2f22426fe86401f030",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/glotocr-heb/google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12.json",
-     "verified": null
-    },
-    "rivok-v1-mixed-he": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 180,
-     "chars": 2923,
-     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
-     "edits": 943,
-     "file_sha256": "9200ff5b8835a057002f25c6aba5e6720aea90860f3ed949b439c61481018181",
-     "headline_view": "all",
-     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
-     "owner_metric": {
-      "name": "rivok_mixed_cer",
-      "value": 0.3226137529934998
-     },
-     "result_sha256": "ceb9023ae97e441d771ddf55aa01743dcbb6b9327ccdae6c08d7ad95aff0bdac",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-mixed-he/google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12.json",
-     "verified": null
-    },
-    "rivok-v1-oldbooks": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 1087,
-     "chars": 57667,
-     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
-     "edits": 1760,
-     "file_sha256": "8410ba529c5f8154059846ad4be3a76c66c94a0010e12f7ea04260e3570c6268",
-     "headline_view": "all",
-     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
-     "owner_metric": {
-      "name": "rivok_oldbooks_cer",
-      "value": 0.029913121889468847
-     },
-     "result_sha256": "b3517553d005947b845b22ba2ab44c6c33bb9d32187293c376ad8ed6c8cfb993",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-oldbooks/google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12.json",
-     "verified": null
-    },
-    "rivok-v1-pages": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 9,
-     "chars": 6050,
-     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
-     "edits": 327,
-     "file_sha256": "0fd21ede0ae96d0c15a781f161131508177fff02ce411199dd00054b2c57194c",
-     "headline_view": "all",
-     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
-     "owner_metric": {
-      "name": "rivok_page_cer",
-      "value": 0.05057851239669422
-     },
-     "result_sha256": "821ae1d2891754da863f8b061cf3ad17942de17140fe450c78968c90116a5344",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-pages/google-document-ai-ocr-run-2026-12-12-external-sets-pretrained-ocr-v2-1-run-2026-12-12.json",
-     "verified": null
-    }
-   },
-   "run": "cloud",
-   "run_by": "heocr",
-   "scores": {
-    "churro-ds-heb": 86.31421380751074,
-    "dictarashi-test": 30.76734770737219,
-    "glotocr-heb": 16.311475409836067,
-    "rivok-v1-mixed-he": 32.261375299349986,
-    "rivok-v1-oldbooks": 3.0520054797371112,
-    "rivok-v1-pages": 5.404958677685951
-   },
-   "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent.",
-   "trained": {
-    "churro-ds-heb": "unknown",
-    "dictarashi-test": "unknown",
-    "glotocr-heb": "unknown",
-    "rivok-v1-mixed-he": "unknown",
-    "rivok-v1-oldbooks": "unknown",
-    "rivok-v1-pages": "unknown"
-   },
-   "type": "paid",
-   "verified": null,
-   "version": "pretrained-ocr-v2.1-run-2026-12-12"
-  },
-  {
-   "by": "HeOCR",
-   "date": "2026-12-12",
-   "id": "gemini-3-8-flash-run-2026-12-12-external-sets-gemini-3-8-flash-2026-12-12",
-   "name": "Gemini 3.8 Flash (run 2026-12-12, external sets)",
-   "params": null,
-   "provenance": {
-    "churro-ds-heb": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 30,
-     "chars": 121586,
-     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
-     "edits": 93706,
-     "file_sha256": "4e5afdeb31bd8e9e0ed513ea7864f95ff1671f214d9664ef729c4b56f27f9887",
-     "headline_view": "all",
-     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
-     "owner_metric": {
-      "name": "churro_nls_mean",
-      "value": 0.4320662008380356
-     },
-     "result_sha256": "7ca49d74cec389345bbe8b5aafc7fdd8712099caf708206d88f0c8f9cb23ef87",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/churro-ds-heb/gemini-3-8-flash-run-2026-12-12-external-sets-gemini-3-8-flash-2026-12-12.json",
-     "verified": null
-    },
-    "glotocr-heb": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 200,
-     "chars": 12200,
-     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
-     "edits": 1813,
-     "file_sha256": "6144e12061b032786f8e7096683fb8a516a46ffa56c1a594683f7daedfcbb6d3",
-     "headline_view": "all",
-     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
-     "owner_metric": {
-      "name": "glotocr_cer_mean",
-      "value": 0.12172802793746391
-     },
-     "result_sha256": "bedcb63d3f18a936edfb90f67b38a9c9d220e4b54d7052278ee7e3e9d9af43c6",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/glotocr-heb/gemini-3-8-flash-run-2026-12-12-external-sets-gemini-3-8-flash-2026-12-12.json",
-     "verified": null
-    },
-    "rivok-v1-mixed-he": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 180,
-     "chars": 2923,
-     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
-     "edits": 296,
-     "file_sha256": "aba3e8635f472b23d12f70131f6900ec2aa7ec331fa8d92fbe3a3f0c865dea50",
-     "headline_view": "all",
-     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
-     "owner_metric": {
-      "name": "rivok_mixed_cer",
-      "value": 0.10126582278481013
-     },
-     "result_sha256": "de33771acdd0b453b689abe82297e8419d940b6790d878680dd4574fd8e55f55",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-mixed-he/gemini-3-8-flash-run-2026-12-12-external-sets-gemini-3-8-flash-2026-12-12.json",
-     "verified": null
-    },
-    "rivok-v1-pages": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 9,
-     "chars": 6050,
-     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
-     "edits": 2080,
-     "file_sha256": "02fbfb334e6c5af903d83231f92d8055afd43489e1fec6bd78a247d5006f2d77",
-     "headline_view": "all",
-     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
-     "owner_metric": {
-      "name": "rivok_page_cer",
-      "value": 0.34297520661157027
-     },
-     "result_sha256": "f33908fc51e19b07a1ba4f5afb46003e2b8c9d53e41ba2f5dcd989a86ddb7a72",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-pages/gemini-3-8-flash-run-2026-12-12-external-sets-gemini-3-8-flash-2026-12-12.json",
-     "verified": null
-    }
-   },
-   "run": "cloud",
-   "run_by": "heocr",
-   "scores": {
-    "churro-ds-heb": 77.06972842268024,
-    "glotocr-heb": 14.860655737704919,
-    "rivok-v1-mixed-he": 10.126582278481013,
-    "rivok-v1-pages": 34.3801652892562
-   },
-   "settings": "gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent.",
-   "trained": {
-    "churro-ds-heb": "unknown",
-    "glotocr-heb": "unknown",
-    "rivok-v1-mixed-he": "unknown",
-    "rivok-v1-pages": "unknown"
-   },
-   "type": "paid",
-   "verified": null,
-   "version": "gemini-3.8-flash-2026-12-12"
-  },
-  {
-   "by": "HeOCR",
-   "date": "2026-12-12",
-   "id": "gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12",
-   "name": "GPT-6.1-terra (run 2026-12-12, external sets)",
+   "id": "gpt-6-1-terra-gpt-6-1-terra",
+   "name": "GPT-6.1-terra",
    "params": null,
    "provenance": {
     "churro-ds-heb": {
@@ -2559,16 +1969,17 @@
      "chars": 121586,
      "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
      "edits": 110480,
-     "file_sha256": "de19b3f6c52f8b79a014f9a9db4cda6ab1b2fe6cb9253298f092e3687c8f486a",
+     "file_sha256": "7b5d8ebb91b8b45a16401b7f3f6ce3797f1dc09eb95923cc3cee8c482de208d5",
      "headline_view": "all",
      "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
      "owner_metric": {
       "name": "churro_nls_mean",
       "value": 0.20315865515080178
      },
-     "result_sha256": "0f74e7fe6e1113afa039a18dbaec48878193348e8e5064705d51bf890a094efa",
+     "result_sha256": "71e739b5324466e86ecb2d9c6ab191820f0e9cfd403d0a3c700b9a1c049fa98b",
      "scorer_version": "0.1.0",
-     "submission": "submissions/churro-ds-heb/gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12.json",
+     "settings": "gpt-6.1-terra, Responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/churro-ds-heb/gpt-6-1-terra-gpt-6-1-terra.json",
      "verified": null
     },
     "dictarashi-test": {
@@ -2577,16 +1988,17 @@
      "chars": 53105,
      "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
      "edits": 14161,
-     "file_sha256": "a912d845a6932608df048764f0442f587c2065c0180187085ef4599a53c2c163",
+     "file_sha256": "e4c731a90ac6b7920dedb748ce6fb0b32a5fc63176d4a7b36ece5a7c6af1bff7",
      "headline_view": "all",
      "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
      "owner_metric": {
       "name": "dictarashi_letters_cer",
       "value": 0.2603846525562965
      },
-     "result_sha256": "4f02a5b0e4b4708e04025662b88d0be4faa389d17856054b04c686dad2a622d0",
+     "result_sha256": "8e2d1771bc0ae4255cfa66e2e9140399794a4023476101ddff2078f5f1526707",
      "scorer_version": "0.1.0",
-     "submission": "submissions/dictarashi-test/gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12.json",
+     "settings": "gpt-6.1-terra, Responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/dictarashi-test/gpt-6-1-terra-gpt-6-1-terra.json",
      "verified": null
     },
     "glotocr-heb": {
@@ -2595,17 +2007,32 @@
      "chars": 12200,
      "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
      "edits": 864,
-     "file_sha256": "30775d28180768eb44c09f833a03d27152c9b2dcd121d15f4cad100010558f28",
+     "file_sha256": "3bce86cfb981203ccdcb7ed3c35e7324f0b382f1f7b1675eaa0e3915257c45a0",
      "headline_view": "all",
      "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
      "owner_metric": {
       "name": "glotocr_cer_mean",
       "value": 0.07829383538149907
      },
-     "result_sha256": "e555b079d399ce755f03919516d257534f1cdee038496b9cce1a6fc602d7824f",
+     "result_sha256": "c1a940fa5a5d401ce77b2c15743b9bc16ffedd17c8ff8303cc6a8390cb61f871",
      "scorer_version": "0.1.0",
-     "submission": "submissions/glotocr-heb/gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12.json",
+     "settings": "gpt-6.1-terra, Responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/glotocr-heb/gpt-6-1-terra-gpt-6-1-terra.json",
      "verified": null
+    },
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 2887,
+     "file_sha256": "7cfd8ee4a91e930780a9cb80a7526240dac3f178c27e1eee0f26e57fe9268367",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "e68a3a93d7d7a260a37be51382dc94d8ae3be2da602c91cb0a541d17d277cc1c",
+     "scorer_version": "0.1.0",
+     "settings": "gpt-6.1-terra, responses API, max_output_tokens 128000, reasoning low, store false, detail original. Hosted, run 2026-12-09, one image per request.",
+     "submission": "submissions/p-mod-open-v0/gpt-6-1-terra-gpt-6-1-terra.json"
     },
     "rivok-v1-mixed-he": {
      "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
@@ -2613,16 +2040,17 @@
      "chars": 2923,
      "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
      "edits": 454,
-     "file_sha256": "a60d3eecbad384c8d3da49379983207922265e5d90f3fc14bce81a603c2e981d",
+     "file_sha256": "bfb08020053f1b3c3d7a00c152059a5f6ae9327566b2f6cbeb742727e4bcc5aa",
      "headline_view": "all",
      "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
      "owner_metric": {
       "name": "rivok_mixed_cer",
       "value": 0.15531987683886417
      },
-     "result_sha256": "65a5642bfb659e3923da7045b921bd077fc28b7cb6047048a1ec9ee40cadc6bf",
+     "result_sha256": "626cf9d75c2308148b3d233550d6b555505ac513cbd8f6fd633aaf5fa0c92ec0",
      "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-mixed-he/gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12.json",
+     "settings": "gpt-6.1-terra, Responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-mixed-he/gpt-6-1-terra-gpt-6-1-terra.json",
      "verified": null
     },
     "rivok-v1-oldbooks": {
@@ -2631,16 +2059,17 @@
      "chars": 57667,
      "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
      "edits": 4925,
-     "file_sha256": "6aaec270a84c63a2679640b8023baa8dc55bd8a8055d2c079df6612ab7bc3b5f",
+     "file_sha256": "3d72f8bb4420c7ba600085cae3f86a8ebf081d27b2aaeff8dbe6c56e0d193bde",
      "headline_view": "all",
      "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
      "owner_metric": {
       "name": "rivok_oldbooks_cer",
       "value": 0.08524806214992976
      },
-     "result_sha256": "4c94550c3bb2f97f496b8742f4fecb71297709cd34b4e3dff79d2a0b0e8c182d",
+     "result_sha256": "361845b37161c7c9b34cd726dd2a7b27faf41aca1b3afd415cf5a5548ab418de",
      "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-oldbooks/gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12.json",
+     "settings": "gpt-6.1-terra, Responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-oldbooks/gpt-6-1-terra-gpt-6-1-terra.json",
      "verified": null
     },
     "rivok-v1-pages": {
@@ -2649,16 +2078,17 @@
      "chars": 6050,
      "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
      "edits": 41,
-     "file_sha256": "f5f40664465cdb8a0416d7e0f88f0b8fb19c4074103c5dd87deb4032eda28c2d",
+     "file_sha256": "f9624a98d7002eec3d4187c7d3d7cfc3dba37a8c20e0b37ac41580c66c3e5d75",
      "headline_view": "all",
      "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
      "owner_metric": {
       "name": "rivok_page_cer",
       "value": 0.006776859504132231
      },
-     "result_sha256": "53e920bc6a1466b98b8d3f5cdc3aca2f813755beca58a6875ae209e7faabe94d",
+     "result_sha256": "2cd55855df4aa5ac353b9f73bcecfc760675f96527f48c8497ecdf2304c6d511",
      "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-pages/gpt-6-1-terra-run-2026-12-12-external-sets-gpt-6-1-terra-2026-12-12.json",
+     "settings": "gpt-6.1-terra, Responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-pages/gpt-6-1-terra-gpt-6-1-terra.json",
      "verified": null
     }
    },
@@ -2668,127 +2098,30 @@
     "churro-ds-heb": 90.86572467224845,
     "dictarashi-test": 26.666038979380474,
     "glotocr-heb": 7.081967213114754,
+    "p-mod-open-v0": 4.09,
     "rivok-v1-mixed-he": 15.531987683886419,
     "rivok-v1-oldbooks": 8.540413061196178,
     "rivok-v1-pages": 0.6776859504132231
    },
-   "settings": "gpt-6.1-terra, responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent.",
+   "settings": "P-mod-open v0: gpt-6.1-terra, responses API, max_output_tokens 128000, reasoning low, store false, detail original. Hosted, run 2026-12-09, one image per request. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR, DictaRashi, Rivok old books: gpt-6.1-terra, Responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
    "trained": {
     "churro-ds-heb": "unknown",
     "dictarashi-test": "unknown",
     "glotocr-heb": "unknown",
+    "p-mod-open-v0": "unknown",
     "rivok-v1-mixed-he": "unknown",
     "rivok-v1-oldbooks": "unknown",
     "rivok-v1-pages": "unknown"
    },
    "type": "paid",
-   "verified": null,
-   "version": "gpt-6.1-terra-2026-12-12"
+   "verified": "2026-12-09",
+   "version": "gpt-6.1-terra"
   },
   {
    "by": "HeOCR",
    "date": "2026-12-12",
-   "id": "mistral-ocr-4-1-run-2026-12-12-external-sets-mistral-ocr-4-2026-12-12",
-   "name": "Mistral OCR 4.1 (run 2026-12-12, external sets)",
-   "params": null,
-   "provenance": {
-    "churro-ds-heb": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 30,
-     "chars": 121586,
-     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
-     "edits": 130733,
-     "file_sha256": "3f2aab842011bd030ae51cd9385aa281508250587009397026506c84c8a07fcc",
-     "headline_view": "all",
-     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
-     "owner_metric": {
-      "name": "churro_nls_mean",
-      "value": 0.24896349162913103
-     },
-     "result_sha256": "0c893ad0f901e3dc8761f86f3d5d2773d128df6a5d1437e8ebc1cd85821507a5",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/churro-ds-heb/mistral-ocr-4-1-run-2026-12-12-external-sets-mistral-ocr-4-2026-12-12.json",
-     "verified": null
-    },
-    "glotocr-heb": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 200,
-     "chars": 12200,
-     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
-     "edits": 18127,
-     "file_sha256": "021696d14be0c25f519c878404c9ec727fbc1c0c6309c07a65800f4a6b7c89ca",
-     "headline_view": "all",
-     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
-     "owner_metric": {
-      "name": "glotocr_cer_mean",
-      "value": 0.21186580774034336
-     },
-     "result_sha256": "11561e4d51c56c7e70d11570b14e3676878d73562a12b5d6479ceab5c5ba6222",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/glotocr-heb/mistral-ocr-4-1-run-2026-12-12-external-sets-mistral-ocr-4-2026-12-12.json",
-     "verified": null
-    },
-    "rivok-v1-mixed-he": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 180,
-     "chars": 2923,
-     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
-     "edits": 485,
-     "file_sha256": "46a37b84727c41346caaea32b2118585541a2fa277fd28d4237053f61546fbd6",
-     "headline_view": "all",
-     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
-     "owner_metric": {
-      "name": "rivok_mixed_cer",
-      "value": 0.16592541908997605
-     },
-     "result_sha256": "1a07ba6eafb12067048a007af4f5e5bee7b80b27e03b52166dfaecc65b12dea8",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-mixed-he/mistral-ocr-4-1-run-2026-12-12-external-sets-mistral-ocr-4-2026-12-12.json",
-     "verified": null
-    },
-    "rivok-v1-pages": {
-     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
-     "carriers": 9,
-     "chars": 6050,
-     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
-     "edits": 36,
-     "file_sha256": "c8994dfe5cedb27f0ce7a444c8421a021040390925f6ce2aee7bf963b03e89cb",
-     "headline_view": "all",
-     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
-     "owner_metric": {
-      "name": "rivok_page_cer",
-      "value": 0.005785123966942148
-     },
-     "result_sha256": "23508034135f6440ebd1c7d5a60ee04e3519d54d8dfff5fc2ee4b8df5f2c0f92",
-     "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-pages/mistral-ocr-4-1-run-2026-12-12-external-sets-mistral-ocr-4-2026-12-12.json",
-     "verified": null
-    }
-   },
-   "run": "cloud",
-   "run_by": "heocr",
-   "scores": {
-    "churro-ds-heb": 107.52307009030645,
-    "glotocr-heb": 148.58196721311475,
-    "rivok-v1-mixed-he": 16.592541908997607,
-    "rivok-v1-pages": 0.5950413223140496
-   },
-   "settings": "mistral-ocr-4 (Mistral OCR 4.1), no other setting; page markdown to plain lines (image links, heading/emphasis marks, table rules dropped; table cells joined by spaces). Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent.",
-   "trained": {
-    "churro-ds-heb": "unknown",
-    "glotocr-heb": "unknown",
-    "rivok-v1-mixed-he": "unknown",
-    "rivok-v1-pages": "unknown"
-   },
-   "type": "paid",
-   "verified": null,
-   "version": "mistral-ocr-4-2026-12-12"
-  },
-  {
-   "by": "HeOCR",
-   "date": "2026-12-12",
-   "id": "google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12",
-   "name": "Google Cloud Vision (run 2026-12-12, external sets)",
+   "id": "google-cloud-vision-builtin-stable",
+   "name": "Google Cloud Vision",
    "params": null,
    "provenance": {
     "churro-ds-heb": {
@@ -2797,16 +2130,17 @@
      "chars": 121586,
      "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
      "edits": 104836,
-     "file_sha256": "8f53c5242af5fe21adb7b5894d07e8eaeaf362a82df82389874d78074bf54713",
+     "file_sha256": "7f39262dbae2fe232a817765ad55ae036228bede5fa9e5bfc5adcaab8ea52e21",
      "headline_view": "all",
      "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
      "owner_metric": {
       "name": "churro_nls_mean",
       "value": 0.22889316131958584
      },
-     "result_sha256": "5fc88095dcc55902f80615b0e4d71f6ac768386d7c216e5536ab153049e97575",
+     "result_sha256": "35d57364dad0afd3586f784f633929c1d54217df6839802afa47fbff7b835c26",
      "scorer_version": "0.1.0",
-     "submission": "submissions/churro-ds-heb/google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12.json",
+     "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/churro-ds-heb/google-cloud-vision-builtin-stable.json",
      "verified": null
     },
     "dictarashi-test": {
@@ -2815,16 +2149,17 @@
      "chars": 53105,
      "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
      "edits": 16480,
-     "file_sha256": "d3199c81e7b7c488061e7b0836342cc79dd2956f57b5c9190ff6152eee025288",
+     "file_sha256": "2c8eb2e1333f7de36e2586b32f9a033ba97b0b8e26b3931fcc64c6689eee548b",
      "headline_view": "all",
      "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
      "owner_metric": {
       "name": "dictarashi_letters_cer",
       "value": 0.3076447279404658
      },
-     "result_sha256": "84557db6b588dd63c0054cba2912551aa3f75f17377d8fb3fcc809e6726daade",
+     "result_sha256": "68a552fda113f600723a987091b219c0a71bb6b0c7f762b30180686bbccf5260",
      "scorer_version": "0.1.0",
-     "submission": "submissions/dictarashi-test/google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12.json",
+     "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/dictarashi-test/google-cloud-vision-builtin-stable.json",
      "verified": null
     },
     "glotocr-heb": {
@@ -2833,17 +2168,32 @@
      "chars": 12200,
      "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
      "edits": 2362,
-     "file_sha256": "a9e3f73465e601f0a43b0659374f0277712b4958040230665a9aeb40bee1e11f",
+     "file_sha256": "8c41b31706ec6376922989ac3ba74529ba95af420ae3a581e990c7b6c8936b26",
      "headline_view": "all",
      "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
      "owner_metric": {
       "name": "glotocr_cer_mean",
       "value": 0.1785371887656086
      },
-     "result_sha256": "f2a763850d83be2501cb1721fa6c804987eb87af1002a092a8ece25d3840fd9e",
+     "result_sha256": "cc0eecb3a867e9475e6c395b44563c9a35432d4b3a050d326a1dabd56bd4c727",
      "scorer_version": "0.1.0",
-     "submission": "submissions/glotocr-heb/google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12.json",
+     "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/glotocr-heb/google-cloud-vision-builtin-stable.json",
      "verified": null
+    },
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 11275,
+     "file_sha256": "b37d2289fa26ef248789c4bb2ef98f91ba782dbc0f6e9e51c7f1d522fdedd3a3",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "d660d862d58dfb33a98e248a1865049745624c0bf7b0f7dcf6687c558d7c2eef",
+     "scorer_version": "0.1.0",
+     "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION. Hosted, run 2026-12-09. REST requests with no language hint, each image in its own media type. The response names no model.",
+     "submission": "submissions/p-mod-open-v0/google-cloud-vision-builtin-stable.json"
     },
     "rivok-v1-mixed-he": {
      "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
@@ -2851,16 +2201,17 @@
      "chars": 2923,
      "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
      "edits": 279,
-     "file_sha256": "aad5c4ef4e0ae88bf2d2a8d4b5f68683eb176f1bbbbe2f2ad101cc3e20188e5b",
+     "file_sha256": "1322708aac386ca026c4cb3ba2469959a323a6a57a55356352db699f8a71add8",
      "headline_view": "all",
      "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
      "owner_metric": {
       "name": "rivok_mixed_cer",
       "value": 0.09544988026000684
      },
-     "result_sha256": "f4714d274979ae038874f2c6afd43c399760d5d6b6c1380f02fba3d79bf74d0f",
+     "result_sha256": "fe339f43a82081bb7305b7f7a956ce11b7693c9573ef65f710394b77a0f0f056",
      "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-mixed-he/google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12.json",
+     "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-mixed-he/google-cloud-vision-builtin-stable.json",
      "verified": null
     },
     "rivok-v1-oldbooks": {
@@ -2869,16 +2220,17 @@
      "chars": 57667,
      "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
      "edits": 2126,
-     "file_sha256": "91e20a6ebe17512fa71ff55b8b5574d60ca2bafda6a29f66831e325c7b821949",
+     "file_sha256": "7cb8418c010fb884ac5d9c1991df21d4222acf10c7b218cea651630bf1ef2d3a",
      "headline_view": "all",
      "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
      "owner_metric": {
       "name": "rivok_oldbooks_cer",
       "value": 0.03625990601210398
      },
-     "result_sha256": "5ac03d98e2ba49dd290698c5cd6e3f3c71a73d1498aba195c2f3548e8b89403f",
+     "result_sha256": "caaa9a0885430c36704bed1600c92fb4df90c08bc0e0c30aa91fdf029cc31f25",
      "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-oldbooks/google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12.json",
+     "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-oldbooks/google-cloud-vision-builtin-stable.json",
      "verified": null
     },
     "rivok-v1-pages": {
@@ -2887,16 +2239,17 @@
      "chars": 6050,
      "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
      "edits": 205,
-     "file_sha256": "1c3c068d289d22f2893997bbc0756010e758e62833ffd49581bf06e0d88cd11b",
+     "file_sha256": "dec17e81f99c140fa05115488688a0dd7ef39d794e4b4f0b4599b86a6ab55cbf",
      "headline_view": "all",
      "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
      "owner_metric": {
       "name": "rivok_page_cer",
       "value": 0.030082644628099172
      },
-     "result_sha256": "cf2c89f78d363d7739a52eb21ed5152f61d6f1b95a5ffe6646b8137b18b75a6f",
+     "result_sha256": "b93af83cd87004c8248707256e0d23980c1daef11b8762c0f41c2b0182c8b7be",
      "scorer_version": "0.1.0",
-     "submission": "submissions/rivok-v1-pages/google-cloud-vision-run-2026-12-12-external-sets-builtin-stable-2026-12-12.json",
+     "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-pages/google-cloud-vision-builtin-stable.json",
      "verified": null
     }
    },
@@ -2906,23 +2259,602 @@
     "churro-ds-heb": 86.2237428651325,
     "dictarashi-test": 31.032859429432257,
     "glotocr-heb": 19.360655737704917,
+    "p-mod-open-v0": 15.98,
     "rivok-v1-mixed-he": 9.544988026000684,
     "rivok-v1-oldbooks": 3.6866838920006244,
     "rivok-v1-pages": 3.3884297520661155
    },
-   "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent.",
+   "settings": "P-mod-open v0: builtin/stable, DOCUMENT_TEXT_DETECTION. Hosted, run 2026-12-09. REST requests with no language hint, each image in its own media type. The response names no model. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR, DictaRashi, Rivok old books: builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
    "trained": {
     "churro-ds-heb": "unknown",
     "dictarashi-test": "unknown",
     "glotocr-heb": "unknown",
+    "p-mod-open-v0": "unknown",
     "rivok-v1-mixed-he": "unknown",
     "rivok-v1-oldbooks": "unknown",
     "rivok-v1-pages": "unknown"
    },
    "type": "paid",
+   "verified": "2026-12-09",
+   "version": "builtin-stable"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "google-document-ai-ocr-pretrained-ocr-v2-1-2024-08-07",
+   "name": "Google Document AI OCR",
+   "params": null,
+   "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 104946,
+     "file_sha256": "cac062471b682d8d7cfe6866391f6aa050bd4c446ecbf20614121e55f2c07469",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.22081677322625784
+     },
+     "result_sha256": "e74473b77d90286b91755bbf6c33e983a200d4479f00da7f67840c6e37ecc8f9",
+     "scorer_version": "0.1.0",
+     "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/churro-ds-heb/google-document-ai-ocr-pretrained-ocr-v2-1-2024-08-07.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 16339,
+     "file_sha256": "69219720ca08ce2b7f2aa735f8abc61046067ee6e0c4d4e25bf5af39f60f9a6d",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.30747076447279403
+     },
+     "result_sha256": "86d520ec27fc856836bcb71600ed1df82c4d8440127c8de45b9afefef1d6e828",
+     "scorer_version": "0.1.0",
+     "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/dictarashi-test/google-document-ai-ocr-pretrained-ocr-v2-1-2024-08-07.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 1990,
+     "file_sha256": "8ffc10f2468f13e0f4c97dc976ebfba5ed7b000ddf32024423bab202a00503f2",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.1536539959652846
+     },
+     "result_sha256": "02b983fd02bb6de89fcb84c6577709e72b50b40195db9beca630ea7a492b8760",
+     "scorer_version": "0.1.0",
+     "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/glotocr-heb/google-document-ai-ocr-pretrained-ocr-v2-1-2024-08-07.json",
+     "verified": null
+    },
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 12659,
+     "file_sha256": "8383b656aa0193f4c5db1d9280509f2801aa49f6a92718498c6c0b3901671366",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "2dfcc75134dfebb083acd5ed2f22775e7ad8e09f4cca82b483c5c4d7b805023c",
+     "scorer_version": "0.1.0",
+     "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber. Hosted, run 2026-12-09. REST requests with no language hint, each image in its own media type.",
+     "submission": "submissions/p-mod-open-v0/google-document-ai-ocr-pretrained-ocr-v2-1-2024-08-07.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 943,
+     "file_sha256": "1a8b7369d26e2740f0175c52f28a9e66bed8d7674b981ce1ea5ba2b0fb7438ab",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.3226137529934998
+     },
+     "result_sha256": "3035f480633ab051ca404ebba83804b5f8b44368cbcc076bca4e5e36961e4865",
+     "scorer_version": "0.1.0",
+     "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-mixed-he/google-document-ai-ocr-pretrained-ocr-v2-1-2024-08-07.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 1734,
+     "file_sha256": "995a22ef6a652655cfa0ff4d23fe64ae71c0f7784c496a90d50bd73ef06d0eda",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.02946225744359859
+     },
+     "result_sha256": "b9d5984b314aec8890382c192df2f219791fd447ad68753263bb049fb06ffd8f",
+     "scorer_version": "0.1.0",
+     "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-oldbooks/google-document-ai-ocr-pretrained-ocr-v2-1-2024-08-07.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 327,
+     "file_sha256": "b76e81bac07de5749ba6fd3bb2e3425d4d83c04714537833160ea99958d9cd3c",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.05057851239669422
+     },
+     "result_sha256": "06535f7267146d793fe99cd02fa0246826572b7c216b2c19f8baf6c748f9f78b",
+     "scorer_version": "0.1.0",
+     "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-pages/google-document-ai-ocr-pretrained-ocr-v2-1-2024-08-07.json",
+     "verified": null
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "churro-ds-heb": 86.31421380751074,
+    "dictarashi-test": 30.76734770737219,
+    "glotocr-heb": 16.311475409836067,
+    "p-mod-open-v0": 17.94,
+    "rivok-v1-mixed-he": 32.261375299349986,
+    "rivok-v1-oldbooks": 3.006919035150086,
+    "rivok-v1-pages": 5.404958677685951
+   },
+   "settings": "P-mod-open v0: pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber. Hosted, run 2026-12-09. REST requests with no language hint, each image in its own media type. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR, DictaRashi, Rivok old books: pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+   "trained": {
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "unknown",
+    "glotocr-heb": "unknown",
+    "p-mod-open-v0": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-oldbooks": "unknown",
+    "rivok-v1-pages": "unknown"
+   },
+   "type": "paid",
+   "verified": "2026-12-09",
+   "version": "pretrained-ocr-v2.1-2024-08-07"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "gemini-3-8-flash-gemini-3-8-flash",
+   "name": "Gemini 3.8 Flash",
+   "params": null,
+   "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 93706,
+     "file_sha256": "0329a144cd5a2b1b91285a0b863cf3e4254d7fde20219907b65130db337ed111",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.4320662008380356
+     },
+     "result_sha256": "b418f9cafa9996f0c86a001acf641ad765592f8cc32d76181baee78d51ac6ee5",
+     "scorer_version": "0.1.0",
+     "settings": "gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/churro-ds-heb/gemini-3-8-flash-gemini-3-8-flash.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 1813,
+     "file_sha256": "bdbfbc7db084b7b76fd81af4642698dd7297ffae70373481a1da58d341da3e35",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.12172802793746391
+     },
+     "result_sha256": "46a620df008cce82085bda8bc776fd6990f47af889e3bb587ce07da6c58a6969",
+     "scorer_version": "0.1.0",
+     "settings": "gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/glotocr-heb/gemini-3-8-flash-gemini-3-8-flash.json",
+     "verified": null
+    },
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 10294,
+     "file_sha256": "71b19248d622e2998c75f70ec07369eb434ed6fe93f8d9b03a5940b6872429db",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "670404788ef0458669e78d8a2b99195772d64fcc335bd7167f0b682423a592a9",
+     "scorer_version": "0.1.0",
+     "settings": "gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW. Hosted, run 2026-12-09, one image per request. Flagged diagnostic with no launch weight: Gemini took part in building the references. Outside the test.",
+     "submission": "submissions/p-mod-open-v0/gemini-3-8-flash-gemini-3-8-flash.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 296,
+     "file_sha256": "b8b40618c14c8c0eab43cdc72afc42c3eefea76f3d9b213b5bed2f55cc6ace55",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.10126582278481013
+     },
+     "result_sha256": "34967902466d6c70d9a6f97f757739023a8bc9cea6d1b41852a863320ee47724",
+     "scorer_version": "0.1.0",
+     "settings": "gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-mixed-he/gemini-3-8-flash-gemini-3-8-flash.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 2080,
+     "file_sha256": "352d46c212f23035f29d405798397cf205093aa1ea50f3e56f9361c59bcfe9c7",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.34297520661157027
+     },
+     "result_sha256": "fc6879cdf6629ef6b7c7f6c525c45d89c2070d7c4129708ddaf9c4c266207ad4",
+     "scorer_version": "0.1.0",
+     "settings": "gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-pages/gemini-3-8-flash-gemini-3-8-flash.json",
+     "verified": null
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "churro-ds-heb": 77.06972842268024,
+    "glotocr-heb": 14.860655737704919,
+    "p-mod-open-v0": 14.59,
+    "rivok-v1-mixed-he": 10.126582278481013,
+    "rivok-v1-pages": 34.3801652892562
+   },
+   "settings": "P-mod-open v0: gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW. Hosted, run 2026-12-09, one image per request. Flagged diagnostic with no launch weight: Gemini took part in building the references. Outside the test. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR: gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+   "trained": {
+    "churro-ds-heb": "unknown",
+    "glotocr-heb": "unknown",
+    "p-mod-open-v0": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-pages": "unknown"
+   },
+   "type": "paid",
+   "verified": "2026-12-09",
+   "version": "gemini-3.8-flash"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "mistral-ocr-4-1-mistral-ocr-4",
+   "name": "Mistral OCR 4.1",
+   "params": null,
+   "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 130733,
+     "file_sha256": "0b44ce1ebb788424e0ebc39e2b084c4d949f421a1a551a55e79d4d1b29312224",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.24896349162913103
+     },
+     "result_sha256": "63ec2c5652a801ed3e9f681b9b02013e347b993593979da99c9744f76b8ddd09",
+     "scorer_version": "0.1.0",
+     "settings": "mistral-ocr-4 (Mistral OCR 4.1), no other setting; page markdown to plain lines (image links, heading/emphasis marks, table rules dropped; table cells joined by spaces). Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/churro-ds-heb/mistral-ocr-4-1-mistral-ocr-4.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 18127,
+     "file_sha256": "ee81896355ca4f3e32a4743f00ead6b2490c6b85756178c35b3d3fc557f06b7f",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.21186580774034336
+     },
+     "result_sha256": "131277203a05c00ec2e1d4e0eb5fca98bc73bacfe8dc6109bfe66c00eedfa476",
+     "scorer_version": "0.1.0",
+     "settings": "mistral-ocr-4 (Mistral OCR 4.1), no other setting; page markdown to plain lines (image links, heading/emphasis marks, table rules dropped; table cells joined by spaces). Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/glotocr-heb/mistral-ocr-4-1-mistral-ocr-4.json",
+     "verified": null
+    },
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 11376,
+     "file_sha256": "d5937ac3f03129bdd6b65b52835f89d94df9fc0d0551c7a697cfb3054e082d06",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "3f5cba0aa41b3e90da4f08e6ede819957ae6a072003af5eb13d9fb631154013b",
+     "scorer_version": "0.1.0",
+     "settings": "mistral-ocr-4 (Mistral OCR 4.1), no other setting. Hosted, run 2026-12-09, one image per request.",
+     "submission": "submissions/p-mod-open-v0/mistral-ocr-4-1-mistral-ocr-4.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 485,
+     "file_sha256": "1f4e75a7da36e0627845d6e67a8f81ae0e4c35d1547acde3eb822fe46481a6a0",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.16592541908997605
+     },
+     "result_sha256": "7aa4c74cb07b83f656e06a41d11225460a1cb15a878fd39ba6b2f8b12a1e4d04",
+     "scorer_version": "0.1.0",
+     "settings": "mistral-ocr-4 (Mistral OCR 4.1), no other setting; page markdown to plain lines (image links, heading/emphasis marks, table rules dropped; table cells joined by spaces). Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-mixed-he/mistral-ocr-4-1-mistral-ocr-4.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 36,
+     "file_sha256": "d44d6f0a45bc9dbbb9b4e1a068b34c82230fc8bfa2d346fc61f8472bf0418f89",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.005785123966942148
+     },
+     "result_sha256": "8a1c25bb71467ba57a54f6f6cfc362aaad9d3bc8ec3990dcdb3b3fd2d0c24f3d",
+     "scorer_version": "0.1.0",
+     "settings": "mistral-ocr-4 (Mistral OCR 4.1), no other setting; page markdown to plain lines (image links, heading/emphasis marks, table rules dropped; table cells joined by spaces). Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+     "submission": "submissions/rivok-v1-pages/mistral-ocr-4-1-mistral-ocr-4.json",
+     "verified": null
+    }
+   },
+   "run": "cloud",
+   "run_by": "heocr",
+   "scores": {
+    "churro-ds-heb": 107.52307009030645,
+    "glotocr-heb": 148.58196721311475,
+    "p-mod-open-v0": 16.13,
+    "rivok-v1-mixed-he": 16.592541908997607,
+    "rivok-v1-pages": 0.5950413223140496
+   },
+   "settings": "P-mod-open v0: mistral-ocr-4 (Mistral OCR 4.1), no other setting. Hosted, run 2026-12-09, one image per request. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR: mistral-ocr-4 (Mistral OCR 4.1), no other setting; page markdown to plain lines (image links, heading/emphasis marks, table rules dropped; table cells joined by spaces). Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+   "trained": {
+    "churro-ds-heb": "unknown",
+    "glotocr-heb": "unknown",
+    "p-mod-open-v0": "unknown",
+    "rivok-v1-mixed-he": "unknown",
+    "rivok-v1-pages": "unknown"
+   },
+   "type": "paid",
+   "verified": "2026-12-09",
+   "version": "mistral-ocr-4"
+  },
+  {
+   "by": "HeOCR",
+   "date": "2026-12-12",
+   "id": "heocr-0-4-13",
+   "name": "heocr",
+   "ours": true,
+   "params": null,
+   "provenance": {
+    "churro-ds-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 30,
+     "chars": 121586,
+     "dataset_revision": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+     "edits": 99575,
+     "file_sha256": "7899bb8ad7e0277a49a76a9601e6c11590c9d538e059fea5594ca6e78ea5b0a4",
+     "headline_view": "all",
+     "manifest_sha256": "af9843b8247083f3bc968415fbbb71fddc2d898e36b8f6b020f3be0736d4b9b8",
+     "owner_metric": {
+      "name": "churro_nls_mean",
+      "value": 0.2766603002543587
+     },
+     "result_sha256": "e215be07b8a8a6b30cd7ad5d68b4d903964613c9b2a47c3680e321ffbc7f3ad0",
+     "scorer_version": "0.1.0",
+     "settings": "heocr 0.4.13, default install, bundled models only: pip install heocr==0.4.13 with no heocr --download-model (every set read with HEOCR_MODELS set to an empty folder); default auto mode, wheel 64fd2dcfa9e7628bc63fcbab92d0f75eefe42f9c957a4a5f012d96b0bd6ff23e; heocr IMAGE -f text -o ID.txt per public image, Tesseract 5.5.3 on PATH. Same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
+     "submission": "submissions/churro-ds-heb/heocr-0-4-13.json",
+     "verified": null
+    },
+    "dictarashi-test": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1120,
+     "chars": 53105,
+     "dataset_revision": "fc3b92ca07a8703b2726a63600afc71d8ba2525d",
+     "edits": 1013,
+     "file_sha256": "9b04543cdb97d7d95db15c29050c9fcfbdbc2d2794e86005589f9f14c0c5fb1d",
+     "headline_view": "all",
+     "manifest_sha256": "c1f3db8ddb4651becf51027bf720acdf9951798d0cf8dbf6a617c5e2ad027688",
+     "owner_metric": {
+      "name": "dictarashi_letters_cer",
+      "value": 0.015444090074417705
+     },
+     "result_sha256": "23211cebb024ae5134eb5088aadb5e49e789291fdff9b6249a83ecd4be3b1413",
+     "scorer_version": "0.1.0",
+     "settings": "heocr 0.4.13, default install, bundled models only: pip install heocr==0.4.13 with no heocr --download-model (every set read with HEOCR_MODELS set to an empty folder); default auto mode, wheel 64fd2dcfa9e7628bc63fcbab92d0f75eefe42f9c957a4a5f012d96b0bd6ff23e; heocr IMAGE -f text -o ID.txt per public image, Tesseract 5.5.3 on PATH. Same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
+     "submission": "submissions/dictarashi-test/heocr-0-4-13.json",
+     "verified": null
+    },
+    "glotocr-heb": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 200,
+     "chars": 12200,
+     "dataset_revision": "6a4b2d6785399357b46af6c989173ba3d9e9be8e",
+     "edits": 2685,
+     "file_sha256": "62f687249770307118f368dc37138bd8311ecd8417789576f7a8f61df3298bb7",
+     "headline_view": "all",
+     "manifest_sha256": "aa0a932584a3801e8273d6b1d0df496acdef44578f5b08932bc01bea3521efb2",
+     "owner_metric": {
+      "name": "glotocr_cer_mean",
+      "value": 0.1955745345241871
+     },
+     "result_sha256": "58704f4acef1129a439c62c42269c571f2d6806924a2a14c6002d0ca7f6b40ec",
+     "scorer_version": "0.1.0",
+     "settings": "heocr 0.4.13, default install, bundled models only: pip install heocr==0.4.13 with no heocr --download-model (every set read with HEOCR_MODELS set to an empty folder); default auto mode, wheel 64fd2dcfa9e7628bc63fcbab92d0f75eefe42f9c957a4a5f012d96b0bd6ff23e; heocr IMAGE -f text -o ID.txt per public image, Tesseract 5.5.3 on PATH. Same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
+     "submission": "submissions/glotocr-heb/heocr-0-4-13.json",
+     "verified": null
+    },
+    "metatr": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 10,
+     "chars": 23560,
+     "dataset_revision": "8a7b26adcf5d054f173c8f288dbdaca4d3fd5d7f",
+     "edits": 17400,
+     "file_sha256": "089922b6f37d7c550042d1587df63381fbdf1932521dabbb40fb3ebdcc83c4a4",
+     "headline_view": "all",
+     "manifest_sha256": "91bfc2a9b2bd831b23bea06807cbb012b3073e226ed2bfb04e8eb3142cae093e",
+     "result_sha256": "3a01e12bfa8fda064f7c9c5059e593ce09d5b9a583d7e6175013abb2f5c70dba",
+     "scorer_version": "0.1.0",
+     "settings": "heocr 0.4.13, default install, bundled models only: pip install heocr==0.4.13 with no heocr --download-model (every set read with HEOCR_MODELS set to an empty folder); default auto mode, wheel 64fd2dcfa9e7628bc63fcbab92d0f75eefe42f9c957a4a5f012d96b0bd6ff23e; heocr IMAGE -f text -o ID.txt per public image, Tesseract 5.5.3 on PATH. Same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
+     "submission": "submissions/metatr/heocr-0-4-13.json",
+     "verified": null
+    },
+    "p-mod-open-v0": {
+     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
+     "carriers": 65,
+     "chars": 70545,
+     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
+     "edits": 5949,
+     "file_sha256": "f988194a2d29827af011cb52f41523e6967b624646e7110a31618188d94bf1d4",
+     "headline_view": "filtered",
+     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+     "result_sha256": "d96dc98fbec71c61b7d1e1ca1ef451f6b17973050d5c12ffd970ecbb270b66b0",
+     "scorer_version": "0.1.0",
+     "settings": "heocr 0.4.13, default install, bundled models only: pip install heocr==0.4.13 with no heocr --download-model (every set read with HEOCR_MODELS set to an empty folder); default auto mode, wheel 64fd2dcfa9e7628bc63fcbab92d0f75eefe42f9c957a4a5f012d96b0bd6ff23e; heocr IMAGE -f text -o ID.txt per public image, Tesseract 5.5.3 on PATH. Same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
+     "submission": "submissions/p-mod-open-v0/heocr-0-4-13.json"
+    },
+    "rivok-v1-mixed-he": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 180,
+     "chars": 2923,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 122,
+     "file_sha256": "f0b9a406f23dd1ca90f2994d2cda6fe512058b24c581863c00bb58d7d29c296d",
+     "headline_view": "all",
+     "manifest_sha256": "492905f96d35dcc38d0dead5d983aa29a071aee3c4d5ff1fa581e0ae8a099191",
+     "owner_metric": {
+      "name": "rivok_mixed_cer",
+      "value": 0.041737940472117686
+     },
+     "result_sha256": "483318a1521b86cab3be995f21872c430abbf6eef9ff41b055569ee03104dad5",
+     "scorer_version": "0.1.0",
+     "settings": "heocr 0.4.13, default install, bundled models only: pip install heocr==0.4.13 with no heocr --download-model (every set read with HEOCR_MODELS set to an empty folder); default auto mode, wheel 64fd2dcfa9e7628bc63fcbab92d0f75eefe42f9c957a4a5f012d96b0bd6ff23e; heocr IMAGE -f text -o ID.txt per public image, Tesseract 5.5.3 on PATH. Same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
+     "submission": "submissions/rivok-v1-mixed-he/heocr-0-4-13.json",
+     "verified": null
+    },
+    "rivok-v1-oldbooks": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 1087,
+     "chars": 57667,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 2560,
+     "file_sha256": "40060c002299388d823028580a7eaf51749c451b85bb66e774a77cacbafc853f",
+     "headline_view": "all",
+     "manifest_sha256": "2cd224a5f34e09a4739a5ba59a6c9d0b207efe0ef41eefeed6cad84d880d2891",
+     "owner_metric": {
+      "name": "rivok_oldbooks_cer",
+      "value": 0.044219397575736556
+     },
+     "result_sha256": "75bfc9c5124be9443669d7c5fb1ba7ff82fedab66038c1ec6fc898bf685a4b17",
+     "scorer_version": "0.1.0",
+     "settings": "heocr 0.4.13, default install, bundled models only: pip install heocr==0.4.13 with no heocr --download-model (every set read with HEOCR_MODELS set to an empty folder); default auto mode, wheel 64fd2dcfa9e7628bc63fcbab92d0f75eefe42f9c957a4a5f012d96b0bd6ff23e; heocr IMAGE -f text -o ID.txt per public image, Tesseract 5.5.3 on PATH. Same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
+     "submission": "submissions/rivok-v1-oldbooks/heocr-0-4-13.json",
+     "verified": null
+    },
+    "rivok-v1-pages": {
+     "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
+     "carriers": 9,
+     "chars": 6050,
+     "dataset_revision": "2173f31b44fcd3dd7ef57fff0fc9c9803c65d9e2",
+     "edits": 24,
+     "file_sha256": "e663793099fabb523e182476aa74f1544af86e03f4ac8f1c359c951d18c8ed85",
+     "headline_view": "all",
+     "manifest_sha256": "e982214d66dc6ae16745a01dbcd5f9d57c7049cbe2572cdef7d521befba88449",
+     "owner_metric": {
+      "name": "rivok_page_cer",
+      "value": 0.0036363636363636364
+     },
+     "result_sha256": "3122e4294cb85c3f29b7ae47658b7c39851329f4b910400ab06ec28b365a08a7",
+     "scorer_version": "0.1.0",
+     "settings": "heocr 0.4.13, default install, bundled models only: pip install heocr==0.4.13 with no heocr --download-model (every set read with HEOCR_MODELS set to an empty folder); default auto mode, wheel 64fd2dcfa9e7628bc63fcbab92d0f75eefe42f9c957a4a5f012d96b0bd6ff23e; heocr IMAGE -f text -o ID.txt per public image, Tesseract 5.5.3 on PATH. Same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
+     "submission": "submissions/rivok-v1-pages/heocr-0-4-13.json",
+     "verified": null
+    }
+   },
+   "run": "local",
+   "scores": {
+    "churro-ds-heb": 81.89676443011531,
+    "dictarashi-test": 1.907541662743621,
+    "glotocr-heb": 22.008196721311474,
+    "metatr": 73.85398981324279,
+    "p-mod-open-v0": 8.43,
+    "rivok-v1-mixed-he": 4.173794047211769,
+    "rivok-v1-oldbooks": 4.439280697799434,
+    "rivok-v1-pages": 0.39669421487603307
+   },
+   "settings": "heocr 0.4.13, default install, bundled models only: pip install heocr==0.4.13 with no heocr --download-model (every set read with HEOCR_MODELS set to an empty folder); default auto mode, wheel 64fd2dcfa9e7628bc63fcbab92d0f75eefe42f9c957a4a5f012d96b0bd6ff23e; heocr IMAGE -f text -o ID.txt per public image, Tesseract 5.5.3 on PATH. Same public images as every other row (State emblem masked). No knowledge of whether third-party base weights inside the models saw this set",
+   "trained": {
+    "churro-ds-heb": "unknown",
+    "dictarashi-test": "no",
+    "glotocr-heb": "no",
+    "metatr": "unknown",
+    "p-mod-open-v0": "no",
+    "rivok-v1-mixed-he": "yes",
+    "rivok-v1-oldbooks": "yes",
+    "rivok-v1-pages": "yes"
+   },
+   "type": "open",
    "verified": null,
-   "version": "builtin-stable-2026-12-12"
+   "version": "0.4.13"
   }
  ],
- "updated": "2026-12-12"
+ "updated": "2026-12-13"
 }
