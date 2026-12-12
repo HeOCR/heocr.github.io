@@ -92,8 +92,8 @@
  ],
  "source": {
   "dataset": "HeOCR/open-leaderboard-results",
-  "results_sha256": "68040e676c5488332750c75e8ef777e8aaa9fa9610d1d5990058b3d48ab530e9",
-  "revision": "ea99be41d5ebb4aa7c9f0d41ffdeb3c6217abac8"
+  "results_sha256": "77fe36600f0aad97b4e3c160247522f9f7e70f59970b7da10c65ceb8f7bede8e",
+  "revision": "288fec026f0bc5c89aded2d8d689229d4f848ddb"
  },
  "systems": [
   {
@@ -1864,13 +1864,13 @@
      "carriers": 65,
      "chars": 70545,
      "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
-     "edits": 6301,
-     "file_sha256": "2ac283100d1a24a9a3d755783785017d923863a6cbe25da466a891fd16a20ddd",
+     "edits": 6657,
+     "file_sha256": "42387eac8124286c9167566bfe4005d9a2726edb04c43677523924e04b9173d9",
      "headline_view": "filtered",
      "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "94cdbd1a264d9877a9004dfe5575b7670a0d55dddb2d23ed2b814f6e73cf0358",
+     "result_sha256": "15df5c684e729a687f44ce832500386a5d73f63fc20913256ddd12d881d9808f",
      "scorer_version": "0.1.0",
-     "settings": "claude-haiku-5-5, batch API, max_tokens 16000, effort low. Hosted, run 2026-12-09, one image per request on the 65 published images; not the v0 board's 56-carrier row.",
+     "settings": "claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-13 on the 65 published images, one per request. Replaces the 2026-12-09 run, whose prompt was not published. Failed or refused requests sent once more.",
      "submission": "submissions/p-mod-open-v0/claude-haiku-5-5-claude-haiku-5-5.json"
     },
     "rivok-v1-mixed-he": {
@@ -1937,12 +1937,12 @@
     "churro-ds-heb": 85.44158044511704,
     "dictarashi-test": 29.415309292910273,
     "glotocr-heb": 37.032786885245905,
-    "p-mod-open-v0": 8.93,
+    "p-mod-open-v0": 9.44,
     "rivok-v1-mixed-he": 16.660964762230584,
     "rivok-v1-oldbooks": 14.084311651377737,
     "rivok-v1-pages": 1.2396694214876034
    },
-   "settings": "P-mod-open v0: claude-haiku-5-5, batch API, max_tokens 16000, effort low. Hosted, run 2026-12-09, one image per request on the 65 published images; not the v0 board's 56-carrier row. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR, DictaRashi, Rivok old books: claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+   "settings": "P-mod-open v0: claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-13 on the 65 published images, one per request. Replaces the 2026-12-09 run, whose prompt was not published. Failed or refused requests sent once more. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR, DictaRashi, Rivok old books: claude-haiku-5-5, Message Batches API, max_tokens 16000, effort low; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
    "trained": {
     "churro-ds-heb": "unknown",
     "dictarashi-test": "unknown",
@@ -1953,7 +1953,7 @@
     "rivok-v1-pages": "unknown"
    },
    "type": "paid",
-   "verified": "2026-12-09",
+   "verified": null,
    "version": "claude-haiku-5-5"
   },
   {
@@ -2025,13 +2025,13 @@
      "carriers": 65,
      "chars": 70545,
      "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
-     "edits": 2887,
-     "file_sha256": "7cfd8ee4a91e930780a9cb80a7526240dac3f178c27e1eee0f26e57fe9268367",
+     "edits": 3468,
+     "file_sha256": "aebac672a95ac5dc91ade37bf03c78d3cc609a2b6fcd687800b3c8f1c646fe33",
      "headline_view": "filtered",
      "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "e68a3a93d7d7a260a37be51382dc94d8ae3be2da602c91cb0a541d17d277cc1c",
+     "result_sha256": "db8b120ce35f739d7779ffa3efe44085e09e67775ab6969f3ef9fd987239bed1",
      "scorer_version": "0.1.0",
-     "settings": "gpt-6.1-terra, responses API, max_output_tokens 128000, reasoning low, store false, detail original. Hosted, run 2026-12-09, one image per request.",
+     "settings": "gpt-6.1-terra, Responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-13 on the 65 published images, one per request. Replaces the 2026-12-09 run, whose prompt was not published. Failed or refused requests sent once more.",
      "submission": "submissions/p-mod-open-v0/gpt-6-1-terra-gpt-6-1-terra.json"
     },
     "rivok-v1-mixed-he": {
@@ -2098,12 +2098,12 @@
     "churro-ds-heb": 90.86572467224845,
     "dictarashi-test": 26.666038979380474,
     "glotocr-heb": 7.081967213114754,
-    "p-mod-open-v0": 4.09,
+    "p-mod-open-v0": 4.92,
     "rivok-v1-mixed-he": 15.531987683886419,
     "rivok-v1-oldbooks": 8.540413061196178,
     "rivok-v1-pages": 0.6776859504132231
    },
-   "settings": "P-mod-open v0: gpt-6.1-terra, responses API, max_output_tokens 128000, reasoning low, store false, detail original. Hosted, run 2026-12-09, one image per request. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR, DictaRashi, Rivok old books: gpt-6.1-terra, Responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+   "settings": "P-mod-open v0: gpt-6.1-terra, Responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-13 on the 65 published images, one per request. Replaces the 2026-12-09 run, whose prompt was not published. Failed or refused requests sent once more. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR, DictaRashi, Rivok old books: gpt-6.1-terra, Responses API, max_output_tokens 128000, reasoning low, store false, detail original; prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" then image. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
    "trained": {
     "churro-ds-heb": "unknown",
     "dictarashi-test": "unknown",
@@ -2114,7 +2114,7 @@
     "rivok-v1-pages": "unknown"
    },
    "type": "paid",
-   "verified": "2026-12-09",
+   "verified": null,
    "version": "gpt-6.1-terra"
   },
   {
@@ -2187,12 +2187,12 @@
      "chars": 70545,
      "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
      "edits": 11275,
-     "file_sha256": "b37d2289fa26ef248789c4bb2ef98f91ba782dbc0f6e9e51c7f1d522fdedd3a3",
+     "file_sha256": "2640fb08c76841fbedab87ae7d4a9a6d964e6f804834fe64e1b2833ca9de39ba",
      "headline_view": "filtered",
      "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "d660d862d58dfb33a98e248a1865049745624c0bf7b0f7dcf6687c558d7c2eef",
+     "result_sha256": "bd0c06aa871b2bed5b076b98d0bbcf2d51948673d97a3d3f321b990f17dee7ac",
      "scorer_version": "0.1.0",
-     "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION. Hosted, run 2026-12-09. REST requests with no language hint, each image in its own media type. The response names no model.",
+     "settings": "builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-13 on the 65 published images, one per request. Replaces the 2026-12-09 run, whose prompt was not published. Failed or refused requests sent once more.",
      "submission": "submissions/p-mod-open-v0/google-cloud-vision-builtin-stable.json"
     },
     "rivok-v1-mixed-he": {
@@ -2264,7 +2264,7 @@
     "rivok-v1-oldbooks": 3.6866838920006244,
     "rivok-v1-pages": 3.3884297520661155
    },
-   "settings": "P-mod-open v0: builtin/stable, DOCUMENT_TEXT_DETECTION. Hosted, run 2026-12-09. REST requests with no language hint, each image in its own media type. The response names no model. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR, DictaRashi, Rivok old books: builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+   "settings": "P-mod-open v0: builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-13 on the 65 published images, one per request. Replaces the 2026-12-09 run, whose prompt was not published. Failed or refused requests sent once more. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR, DictaRashi, Rivok old books: builtin/stable, DOCUMENT_TEXT_DETECTION, fullTextAnnotation.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
    "trained": {
     "churro-ds-heb": "unknown",
     "dictarashi-test": "unknown",
@@ -2275,7 +2275,7 @@
     "rivok-v1-pages": "unknown"
    },
    "type": "paid",
-   "verified": "2026-12-09",
+   "verified": null,
    "version": "builtin-stable"
   },
   {
@@ -2347,13 +2347,13 @@
      "carriers": 65,
      "chars": 70545,
      "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
-     "edits": 12659,
-     "file_sha256": "8383b656aa0193f4c5db1d9280509f2801aa49f6a92718498c6c0b3901671366",
+     "edits": 12668,
+     "file_sha256": "7d05816e9688a1cffbf4a0dcc9d0f722dc967bd1879993abcca58d4a73026079",
      "headline_view": "filtered",
      "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "2dfcc75134dfebb083acd5ed2f22775e7ad8e09f4cca82b483c5c4d7b805023c",
+     "result_sha256": "5b78daad8fea8ccb55e5ba922d7a5b26f70d75eb231272f66b1ceebcd02c958f",
      "scorer_version": "0.1.0",
-     "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber. Hosted, run 2026-12-09. REST requests with no language hint, each image in its own media type.",
+     "settings": "pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-13 on the 65 published images, one per request. Replaces the 2026-12-09 run, whose prompt was not published. Failed or refused requests sent once more.",
      "submission": "submissions/p-mod-open-v0/google-document-ai-ocr-pretrained-ocr-v2-1-2024-08-07.json"
     },
     "rivok-v1-mixed-he": {
@@ -2420,12 +2420,12 @@
     "churro-ds-heb": 86.31421380751074,
     "dictarashi-test": 30.76734770737219,
     "glotocr-heb": 16.311475409836067,
-    "p-mod-open-v0": 17.94,
+    "p-mod-open-v0": 17.96,
     "rivok-v1-mixed-he": 32.261375299349986,
     "rivok-v1-oldbooks": 3.006919035150086,
     "rivok-v1-pages": 5.404958677685951
    },
-   "settings": "P-mod-open v0: pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber. Hosted, run 2026-12-09. REST requests with no language hint, each image in its own media type. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR, DictaRashi, Rivok old books: pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+   "settings": "P-mod-open v0: pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-13 on the 65 published images, one per request. Replaces the 2026-12-09 run, whose prompt was not published. Failed or refused requests sent once more. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR, DictaRashi, Rivok old books: pretrained-ocr-v2.1-2024-08-07, fieldMask text,pages.pageNumber, document.text; REST, no language hint. Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
    "trained": {
     "churro-ds-heb": "unknown",
     "dictarashi-test": "unknown",
@@ -2436,7 +2436,7 @@
     "rivok-v1-pages": "unknown"
    },
    "type": "paid",
-   "verified": "2026-12-09",
+   "verified": null,
    "version": "pretrained-ocr-v2.1-2024-08-07"
   },
   {
@@ -2489,13 +2489,13 @@
      "carriers": 65,
      "chars": 70545,
      "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
-     "edits": 10294,
-     "file_sha256": "71b19248d622e2998c75f70ec07369eb434ed6fe93f8d9b03a5940b6872429db",
+     "edits": 8707,
+     "file_sha256": "599418c52cb032a449e7b0ace6ae0ef33cc4c6525a6ccc8028fb4d8870a8fd40",
      "headline_view": "filtered",
      "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "670404788ef0458669e78d8a2b99195772d64fcc335bd7167f0b682423a592a9",
+     "result_sha256": "28087fcd9a00c3ca2a9bbb2ad3c1338a99489f8acae5313fefd5548c1e3bd27c",
      "scorer_version": "0.1.0",
-     "settings": "gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW. Hosted, run 2026-12-09, one image per request. Flagged diagnostic with no launch weight: Gemini took part in building the references. Outside the test.",
+     "settings": "gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-13 on the 65 published images, one per request. Replaces the 2026-12-09 run, whose prompt was not published. Failed or refused requests sent once more.",
      "submission": "submissions/p-mod-open-v0/gemini-3-8-flash-gemini-3-8-flash.json"
     },
     "rivok-v1-mixed-he": {
@@ -2542,11 +2542,11 @@
    "scores": {
     "churro-ds-heb": 77.06972842268024,
     "glotocr-heb": 14.860655737704919,
-    "p-mod-open-v0": 14.59,
+    "p-mod-open-v0": 12.34,
     "rivok-v1-mixed-he": 10.126582278481013,
     "rivok-v1-pages": 34.3801652892562
    },
-   "settings": "P-mod-open v0: gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW. Hosted, run 2026-12-09, one image per request. Flagged diagnostic with no launch weight: Gemini took part in building the references. Outside the test. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR: gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+   "settings": "P-mod-open v0: gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-13 on the 65 published images, one per request. Replaces the 2026-12-09 run, whose prompt was not published. Failed or refused requests sent once more. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR: gemini-3.8-flash, maxOutputTokens 65536, temperature 0, seed 0, thinkingLevel LOW; image then prompt \"Transcribe all the text in this image exactly as written, in reading order. Output only the transcribed text, one line per line of text in the image, with no commentary, translation or formatting.\" Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
    "trained": {
     "churro-ds-heb": "unknown",
     "glotocr-heb": "unknown",
@@ -2555,7 +2555,7 @@
     "rivok-v1-pages": "unknown"
    },
    "type": "paid",
-   "verified": "2026-12-09",
+   "verified": null,
    "version": "gemini-3.8-flash"
   },
   {
@@ -2603,20 +2603,6 @@
      "submission": "submissions/glotocr-heb/mistral-ocr-4-1-mistral-ocr-4.json",
      "verified": null
     },
-    "p-mod-open-v0": {
-     "bench_commit": "830bd1e314f165cf034db15871a39c61db5e52f5",
-     "carriers": 65,
-     "chars": 70545,
-     "dataset_revision": "8a333595aa86eada04af089845347b28134fd31b",
-     "edits": 11376,
-     "file_sha256": "d5937ac3f03129bdd6b65b52835f89d94df9fc0d0551c7a697cfb3054e082d06",
-     "headline_view": "filtered",
-     "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
-     "result_sha256": "3f5cba0aa41b3e90da4f08e6ede819957ae6a072003af5eb13d9fb631154013b",
-     "scorer_version": "0.1.0",
-     "settings": "mistral-ocr-4 (Mistral OCR 4.1), no other setting. Hosted, run 2026-12-09, one image per request.",
-     "submission": "submissions/p-mod-open-v0/mistral-ocr-4-1-mistral-ocr-4.json"
-    },
     "rivok-v1-mixed-he": {
      "bench_commit": "b677c99537b91bc663ab012fd5aca1d1c2bc13d0",
      "carriers": 180,
@@ -2661,20 +2647,18 @@
    "scores": {
     "churro-ds-heb": 107.52307009030645,
     "glotocr-heb": 148.58196721311475,
-    "p-mod-open-v0": 16.13,
     "rivok-v1-mixed-he": 16.592541908997607,
     "rivok-v1-pages": 0.5950413223140496
    },
-   "settings": "P-mod-open v0: mistral-ocr-4 (Mistral OCR 4.1), no other setting. Hosted, run 2026-12-09, one image per request. | Rivok pages, Rivok mixed lines, CHURRO-DS, GlotOCR: mistral-ocr-4 (Mistral OCR 4.1), no other setting; page markdown to plain lines (image links, heading/emphasis marks, table rules dropped; table cells joined by spaces). Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
+   "settings": "mistral-ocr-4 (Mistral OCR 4.1), no other setting; page markdown to plain lines (image links, heading/emphasis marks, table rules dropped; table cells joined by spaces). Run 2026-12-12, one image per request, original PNG (CHURRO pages over 4.5 MB re-encoded once as JPEG, downscaled as needed). METATR not sent. Failed or refused requests sent once more.",
    "trained": {
     "churro-ds-heb": "unknown",
     "glotocr-heb": "unknown",
-    "p-mod-open-v0": "unknown",
     "rivok-v1-mixed-he": "unknown",
     "rivok-v1-pages": "unknown"
    },
    "type": "paid",
-   "verified": "2026-12-09",
+   "verified": null,
    "version": "mistral-ocr-4"
   },
   {
@@ -2856,5 +2840,5 @@
    "version": "0.4.13"
   }
  ],
- "updated": "2026-12-13"
+ "updated": "2026-12-12"
 }
