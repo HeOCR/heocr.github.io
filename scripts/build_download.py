@@ -59,13 +59,13 @@ PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.12"
+DESKTOP_VERSION = "0.4.13"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "9d9ec56a6999eb8e2631853172fc169809bba1b62662307d69b44e9e568afbc5"),
+     "ea8e578e827837009a2f1afaba79ea1d37895c4f94bc5e74344d5815fee13441"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "2685051d2faa01e448d57d588824396d184682248c5a366e96ad8f483b10662d"),
+     "b3da0cab311e36c19a6a4e9aab6915736d1e559b126f06f4db50e4966350b959"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
 ANDROID_VERSION = "0.4.13"
@@ -127,7 +127,7 @@ T = {
 }
 
 
-DESKTOP_MB = {"mac": "185.7 MB", "win": "135.4 MB"}  # GitHub release assets: 185,686,320 and 135,368,828 bytes.
+DESKTOP_MB = {"mac": "185.7 MB", "win": "135.4 MB"}  # GitHub release assets: 185,680,596 and 135,368,828 bytes.
 NEXT_DESKTOP = None  # set to the next version only once it has a date
 SYSTEMS = ("mac", "win", "android", "ios")
 ANCHORS = {"mac": "macos", "win": "windows", "android": "android", "proof": "proofreader"}
