@@ -211,21 +211,21 @@ class OpenLeaderboardTests(unittest.TestCase):
             self.assertIn("56 pixel-matched carrier images", html)
             self.assertNotIn("Indra OCR", board.table("en"))
 
-    def test_handwriting_catalog_shows_unmeasured_and_pending_separately(self):
+    def test_handwriting_catalog_shows_unmeasured_and_open_separately(self):
         data = example()
         catalog = json.loads(board.CATALOG_PATH.read_text())
         with patch.object(board, "CATALOG", catalog):
             board.prepare(board.add_catalog(data))
             for language, labels in (
-                ("en", ("Handwritten", "Not measured yet", "Pending approval")),
-                ("he", ("כתב יד", "טרם נמדד", "ממתין לאישור")),
+                ("en", ("Handwritten", "Not measured yet", "Open")),
+                ("he", ("כתב יד", "טרם נמדד", "פתוח")),
             ):
                 catalog_html = board.external_sets(language)
                 for key in ("churro-ds-heb", "metatr"):
                     row = catalog_html.split(catalog[key]["dataset"], 1)[1].split("</tr>", 1)[0]
                     for label in labels:
                         self.assertIn(label, row)
-                self.assertNotIn('data-k="metatr"', board.table(language))
+                self.assertIn('data-k="metatr"', board.table(language))
 
     def test_submit_only_builds_two_guides_without_results_or_a_live_board(self):
         with tempfile.TemporaryDirectory() as tmp:
