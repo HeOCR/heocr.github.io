@@ -476,7 +476,7 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn('<div class="xs" role="region" aria-labelledby="xso-title">', part)
             items = re.findall(r'<li class="xs-item" id="xso-([^"]+)"><details name="xso">(.*?)</details></li>', part, re.S)
             self.assertEqual([key for key, _ in items], ["modern", "wide", "old-books", "literature-unpointed", "literature-pointed",
-                                                         "handwriting", "office-files", "pdf-files"])
+                                                         "handwriting", "office-files", "pdf-files", "table-scans"])
             for key, body in items:
                 summary = body.split("</summary>", 1)[0]
                 self.assertRegex(summary, r'<span class="xs-status (lead|close|behind)">')
