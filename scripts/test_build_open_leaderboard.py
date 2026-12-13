@@ -244,6 +244,17 @@ class OpenLeaderboardTests(unittest.TestCase):
                 self.assertIn(board.EXTERNAL[language]["local_only_cell"], hosted)
                 self.assertNotIn(board.EXTERNAL[language]["local_only_cell"], local)
 
+    def test_a_cell_note_shows_in_the_row_details(self):
+        data = example()
+        row = data["systems"][2]
+        key = next(k for k in row["scores"] if row["scores"][k] is not None)
+        row.setdefault("provenance", {}).setdefault(key, {})["note"] = {"en": "On 2 of 9 lines the reader returned markup.", "he": "ב־2 מתוך 9 שורות הוחזר סימון."}
+        board.prepare(data)
+        for language, text in (("en", "On 2 of 9 lines the reader returned markup."), ("he", "ב־2 מתוך 9 שורות הוחזר סימון.")):
+            table = board.table(language)
+            self.assertIn(board.T[language]["n_cell_notes"], table)
+            self.assertIn(text, table)
+
     def test_submit_only_builds_two_guides_without_results_or_a_live_board(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
