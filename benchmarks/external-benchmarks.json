@@ -875,17 +875,49 @@
     "id": "churro-ds",
     "name": "CHURRO-DS",
     "sources": {
-      "CHURRO-DS": "https://github.com/stanford-oval/Churro"
+      "CHURRO-DS": "https://github.com/stanford-oval/Churro",
+      "Pinkas (official train/test split)": "https://zenodo.org/records/3569694"
     },
-    "no_row": {
-      "summary": {
-        "he": "אין עברית מודפסת",
-        "en": "No printed Hebrew"
-      },
-      "text": {
-        "he": "אין בסט הזה עברית מודפסת: כל עמודי הבדיקה בעברית כתובים בכתב יד. (נבדק ב־8 בדצמבר 2026.)",
-        "en": "No printed Hebrew in this set: its Hebrew test pages are all handwritten. (Checked 8 December 2026.)"
-      }
+    "description": {
+      "en": "Historical handwritten pages: the 30 Hebrew pages of CHURRO-DS's test split, a set made by others. Not our held-out set. Character errors over all 30 pages.",
+      "he": "עמודים היסטוריים בכתב יד: 30 העמודים בעברית בחלק המבחן של CHURRO-DS, סט שיצרו אחרים. זה אינו סט בחינה שמור שלנו. שגיאות תווים על פני כל 30 העמודים."
+    },
+    "results": {
+      "source_sha256": "a573ad00395e4ed342ef00e1d340670779106f746401fbed31e9c5f17f43bed6",
+      "columns": [
+        {
+          "label": {
+            "en": "Character errors",
+            "he": "שגיאות תווים"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "name": {
+            "en": "heocr 0.4.13",
+            "he": "heocr 0.4.13"
+          },
+          "ours": true,
+          "cells": [
+            {
+              "value": 77.78,
+              "interval": [
+                74.58,
+                80.57
+              ]
+            }
+          ],
+          "overlap": {
+            "en": "CHURRO-DS draws pages from the Pinkas dataset without keeping Pinkas's own train/test split. 5 of its 30 Hebrew pages are in Pinkas's official TRAIN split, which HeOCR trains on. For handwriting, the Pinkas official test set is the right measure (see Pinkas, linked below).",
+            "he": "CHURRO-DS לוקח עמודים ממאגר Pinkas בלי לשמור על החלוקה של Pinkas עצמו לאימון ולמבחן. 5 מתוך 30 העמודים שלו בעברית נמצאים בחלק האימון הרשמי של Pinkas, ש־HeOCR מתאמנת עליו. לכתב יד, סט המבחן הרשמי של Pinkas הוא המדד הנכון (ראו את Pinkas בקישור למטה)."
+          },
+          "note": {
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.13, the published wheel (SHA-256 64fd2dcf…), default settings, on all 30 Hebrew pages; every page returned text. Both texts are compared after NFKC, without niqqud, cantillation or direction marks, and with spaces collapsed. 95% interval over the 30 pages.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.13, קובץ ה־wheel שפורסם (SHA-256 64fd2dcf…), בהגדרות ברירת המחדל, על כל 30 העמודים בעברית; כל העמודים החזירו טקסט. שני הטקסטים מושווים אחרי NFKC, בלי ניקוד, טעמים וסימני כיווניות, ועם רווחים מאוחדים. רווח 95% על פני 30 העמודים."
+          }
+        }
+      ]
     }
   },
   {

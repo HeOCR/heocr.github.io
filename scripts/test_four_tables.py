@@ -72,7 +72,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_external_no_row_cards_and_summary_use_their_dispositions(self):
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
-        excluded = {"metatr", "churro-ds", "cc-ocr-mtvqa-rrc-mlt"}
+        excluded = {"metatr", "cc-ocr-mtvqa-rrc-mlt"}
         self.assertTrue(excluded.issubset(card["id"] for card in cards if card.get("no_row")))
         for card in (card for card in cards if card["id"] in excluded):
             for lang in self.pages:
@@ -257,8 +257,10 @@ class FourTablesTest(unittest.TestCase):
                 if row.get("ours"):
                     self.assertTrue(row["name"]["en"].startswith("heocr 0.4.13"), (card["id"], row["name"]))
                     self.assertIn("64fd2dcf", row["note"]["en"])
-                    self.assertIn("gives exactly the same output as heocr 0.4.12", row["note"]["en"])
                     self.assertIn("64fd2dcf", row["note"]["he"])
+                    if card["id"] == "churro-ds":   # measured on 0.4.13 itself (12-12), not carried over from 0.4.12
+                        continue
+                    self.assertIn("gives exactly the same output as heocr 0.4.12", row["note"]["en"])
                     self.assertIn("מפיקה בדיוק את אותו פלט כמו heocr 0.4.12", row["note"]["he"])
         # Lead 12-09: every table shows the latest version; no external summary carries the "older version" flag
         cards = [card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card.get("results")]
