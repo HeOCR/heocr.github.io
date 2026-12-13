@@ -805,5 +805,15 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual(re.findall(r"[֐-׿]", re.sub(r"<[^>]+>", "", en)), [])
 
 
+class RatioColumnTest(unittest.TestCase):
+    def test_a_ratio_column_prints_the_publisher_metric_as_given(self):
+        card = {"id": "ratio-fixture", "name": "Fixture", "results": {"source_sha256": "a" * 64, "together": True,
+                "columns": [{"label": {"en": "Character errors", "he": "x"}},
+                            {"label": {"en": "Similarity", "he": "y"}, "format": "ratio", "higher": True}],
+                "rows": [{"name": {"en": "Other", "he": "Other"}, "cells": [{"value": 50.0}, {"value": 0.5}]}]}}
+        html = f.external_table("en", card, "0.4.14")
+        scores = re.findall(r'benchmark-score">(?:<bdi dir="ltr">)?([^<]+)<', html)
+        self.assertEqual(scores, ["50.00%", "0.500"])
+
 if __name__ == "__main__":
     unittest.main()
