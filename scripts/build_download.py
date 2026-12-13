@@ -59,20 +59,20 @@ PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.13"
+DESKTOP_VERSION = "0.4.14"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "ea8e578e827837009a2f1afaba79ea1d37895c4f94bc5e74344d5815fee13441"),
+     "33d1259338611da7e009f5644af22becb922174cac868e6b60b9b5fe1a45e65d"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "b3da0cab311e36c19a6a4e9aab6915736d1e559b126f06f4db50e4966350b959"),
+     "032cfb79560c87c299150596ad37333b87f04ee1eb2636c6327b31d5d61d1e14"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
-ANDROID_VERSION = "0.4.13"
+ANDROID_VERSION = "0.4.14"
 ANDROID_TAG = f"android-v{ANDROID_VERSION}"
 ANDROID_APK = f"HeOCR-android-{ANDROID_VERSION}-arm64.apk"
-ANDROID_SHA256 = "7cc707f38eff0b84802a4cb3a0633665d5518bd4e1193926288838d2e7ac3477"
-ANDROID_MB = "74.0"  # 73,998,339 bytes
+ANDROID_SHA256 = "c8676e0fd4da262feed9a398d40aa48020e1cf9eaddc74eef92e6b9ecf292dd9"
+ANDROID_MB = "74.0"  # 74,043,395 bytes
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
 # The Proofreader's published installers, as on its own page (scripts/build_proofreader.py --sync-release keeps this file).
 PROOFREADER = json.loads((ROOT / "assets" / "proofreader" / "releases.json").read_text(encoding="utf-8"))
