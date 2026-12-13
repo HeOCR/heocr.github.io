@@ -27,6 +27,7 @@ WIDE_SCAN = ROOT / "benchmarks" / "wide-scan.json"        # the wide set's scan 
 RELEASE_CHECK = ROOT / "benchmarks" / "release-0.4.12.json"
 EXTERNAL = ROOT / "benchmarks" / "external-benchmarks.json"
 HANDWRITING = ROOT / "benchmarks" / "handwriting.json"     # one set made by others: modern handwritten lines
+TABLE_SCANS = ROOT / "benchmarks" / "table-scans.json"   # tables printed and scanned (our held-out table-scans v1)
 BORN_DIGITAL = ROOT / "benchmarks" / "born-digital.json"   # Office files read as files (Office v1 small set)
 BORN_DIGITAL_PDF = ROOT / "benchmarks" / "born-digital-pdf.json"  # PDF files with their text inside (PDF-D T small set)
 e = tables.e
@@ -1347,6 +1348,8 @@ def page(lang, data, config, scores, combined):
     toc.append(("office-files", e(born_digital["title"][lang]), "Office v1"))
     born_digital_pdf = json.loads(BORN_DIGITAL_PDF.read_text(encoding="utf-8"))
     toc.append(("pdf-files", e(born_digital_pdf["title"][lang]), "PDF-D T"))
+    table_scans = json.loads(TABLE_SCANS.read_text(encoding="utf-8"))
+    toc.append(("table-scans", e(table_scans["title"][lang]), "table-scans v1"))
     toc.append(("external-benchmarks", e(EXTERNAL_TEXT[lang]["title"]), None))
     external = json.loads(EXTERNAL.read_text(encoding="utf-8"))
     # the release check of 0.4.8 holds for a later version only when that version's runs are 0.4.8's (identical output)
@@ -1362,9 +1365,10 @@ def page(lang, data, config, scores, combined):
         handwriting_section(lang, handwriting, data["heocr_version"]),
         card_section(lang, born_digital, data["heocr_version"], "office-files", mark=True),
         card_section(lang, born_digital_pdf, data["heocr_version"], "pdf-files", mark=True),
+        card_section(lang, table_scans, data["heocr_version"], "table-scans", mark=True),
         external_section(lang, external, data["heocr_version"]),
     ]
-    at_a_glance = glance.section(lang, data["heocr_version"], glance_specs(lang, config, handwriting, born_digital, born_digital_pdf),
+    at_a_glance = glance.section(lang, data["heocr_version"], glance_specs(lang, config, handwriting, born_digital, born_digital_pdf, table_scans),
                                  RENDERED, external_summaries)
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
@@ -1391,6 +1395,6 @@ def glance_specs(lang, config, *cards):
         specs.append({"key": f"literature-{column}", "anchor": "literature", "table": "literature-table", "column": column,
                       "title": f'{t["literature"]} · {t[column]}', "metric": character, "description": "PBY-H v1 · PBY-H v0.1",
                       "scale": 100})
-    for card, anchor in zip(cards, ("handwriting", "office-files", "pdf-files")):
+    for card, anchor in zip(cards, ("handwriting", "office-files", "pdf-files", "table-scans")):
         specs.append({"key": anchor, "anchor": anchor, "card": card, "title": card["title"][lang], "description": card["name"]})
     return specs

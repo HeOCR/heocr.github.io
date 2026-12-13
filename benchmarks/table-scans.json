@@ -1,0 +1,117 @@
+{
+ "id": "table-scans-v1",
+ "name": "table-scans v1",
+ "title": {
+  "en": "Tables in scans",
+  "he": "טבלאות בסריקות"
+ },
+ "description": {
+  "en": "Hebrew tables, with some English, from real public documents: statistical reports, financial statements and forms. 40 pages were printed and scanned; 8 pages from five other documents are simulated scans. This is our held-out table-scans v1 set. The measure is value recall: the share of the table's cell values, taken from the source file's own table data, that appear in the reader's output. Higher is better. 95% intervals over documents: 20 for the scanned pages and only 5 for the simulated ones, so that column's intervals are very wide.",
+  "he": "טבלאות בעברית, עם מעט אנגלית, ממסמכים ציבוריים אמיתיים: דוחות סטטיסטיים, דוחות כספיים וטפסים. 40 עמודים הודפסו ונסרקו; 8 עמודים מחמישה מסמכים אחרים הם סריקות מדומות. זהו סט הבחינה השמור שלנו table-scans v1. המדד הוא כיסוי הערכים: החלק מערכי התאים בטבלה, כפי שהם בנתוני הטבלה של קובץ המקור עצמו, שמופיע בפלט של הקורא. גבוה יותר עדיף. רווחי 95% על פני מסמכים: 20 בעמודים הסרוקים ורק 5 בעמודים המדומים, ולכן הרווחים בעמודה הזו רחבים מאוד."
+ },
+ "sources": {},
+ "results": {
+  "source_sha256": "79afa1e68a95c84084a4a7389382228b435feb3e3fdfa16ba9c1efcaabc993b5",
+  "interval_places": 1,
+  "columns": [
+   {
+    "label": {
+     "en": "Printed and scanned (40 pages)",
+     "he": "הודפס ונסרק (40 עמודים)"
+    },
+    "higher": true
+   },
+   {
+    "label": {
+     "en": "Real documents, simulated scan (8 pages)",
+     "he": "מסמכים אמיתיים, סריקה מדומה (8 עמודים)"
+    },
+    "higher": true
+   }
+  ],
+  "rows": [
+   {
+    "name": {
+     "en": "heocr 0.4.14",
+     "he": "heocr 0.4.14"
+    },
+    "ours": true,
+    "cells": [
+     {
+      "value": 81.6,
+      "interval": [
+       74.5,
+       89.9
+      ]
+     },
+     {
+      "value": 98.1,
+      "interval": [
+       90.7,
+       98.7
+      ]
+     }
+    ],
+    "note": {
+     "en": "The published wheel (SHA-256 7d24ea3a…), default settings, bundled models only.",
+     "he": "קובץ ה־wheel שפורסם (SHA-256 7d24ea3a…), בהגדרות ברירת המחדל, עם המודלים המצורפים בלבד."
+    }
+   },
+   {
+    "name": {
+     "en": "Rivok Full",
+     "he": "Rivok Full"
+    },
+    "source_sha256": "4f01893d5edd6aaeae28c857129e960ca100b6a9ec7fafd80f65f917fadbfc1a",
+    "cells": [
+     {
+      "value": 88.8,
+      "interval": [
+       83.4,
+       92.8
+      ]
+     },
+     {
+      "value": 63.8,
+      "interval": [
+       2.8,
+       88.6
+      ]
+     }
+    ],
+    "note": {
+     "en": "Rivok's full Hebrew model (heb_rivok) on Tesseract, page segmentation mode 3. It outputs plain text with no table structure.",
+     "he": "המודל המלא של Rivok לעברית (heb_rivok) על Tesseract, מצב חלוקת עמוד 3. הוא מפיק טקסט רגיל בלי מבנה טבלה."
+    }
+   },
+   {
+    "name": {
+     "en": "Gemini 3.8 Flash",
+     "he": "Gemini 3.8 Flash"
+    },
+    "paid": true,
+    "source_sha256": "4f01893d5edd6aaeae28c857129e960ca100b6a9ec7fafd80f65f917fadbfc1a",
+    "cells": [
+     {
+      "value": 80.3,
+      "interval": [
+       70.1,
+       91.8
+      ]
+     },
+     {
+      "value": 97.8,
+      "interval": [
+       89.7,
+       98.6
+      ]
+     }
+    ],
+    "note": {
+     "en": "Paid cloud service, one read per page.",
+     "he": "שירות ענן בתשלום, קריאה אחת לכל עמוד."
+    }
+   }
+  ]
+ }
+}
