@@ -410,9 +410,75 @@ def choice_inputs(name, legend, options, checked):
 
 RENDERED = {}   # (lang, table id) -> the rows each table drew, for the page's at-a-glance table (Shay 12-10)
 
+# Shay 12-13: every benchmark table shows two heocr rows. The first is heocr as a system (the newest release, its defaults),
+# drawn by each table's own builder. The second is our best single model read directly on that set, drawn here from
+# benchmarks/best-models.json (eval's figures) wherever that file has an entry for the table's id. No disclaimer.
+BEST_MODELS = ROOT / "benchmarks" / "best-models.json"
+BEST_MODEL_LABEL = {"he": "heocr – המודל הטוב ביותר שלנו לסט זה", "en": "heocr best model: {model}"}
+BEST_MODEL_DATA = None          # loaded on first use; tests set it
+
+
+def best_models():
+    global BEST_MODEL_DATA
+    if BEST_MODEL_DATA is None:
+        BEST_MODEL_DATA = json.loads(BEST_MODELS.read_text(encoding="utf-8")).get("tables", {}) if BEST_MODELS.exists() else {}
+    return BEST_MODEL_DATA
+
+
+def best_model_row(lang, table_id, columns, entry):
+    """Our best single model on this table's set, read directly: one row, its figures in percent as eval signs them."""
+    model = f'{entry["model"]} v{entry["version"]}'
+    if not re.fullmatch(r"[0-9a-f]{64}", entry.get("source_sha256", "")):
+        raise tables.DataError(f"{table_id}: a best-model row needs eval's signed file SHA-256")
+    wide = table_id.startswith("wide-")       # the wide tables keep percent values and their figure detail apart
+    figures = {}
+    for column in columns:
+        cell = entry["figures"].get(str(column))
+        if cell is None:
+            figures[column] = {"status": "not_measured"}
+        elif wide:
+            figures[column] = {"value": float(cell["value"]),
+                               "detail": {"evaluations": cell.get("evaluations"), "interval": cell.get("interval")}}
+        else:
+            figures[column] = {"value": Fraction(str(cell["value"])) / 100,
+                               "extra": tables.detail(tables.STR[lang], cell, ours=True, places=entry.get("interval_places", 1))}
+    about = [f'<small class="benchmark-fraction">{short(model)}</small>']
+    if entry.get("settings"):
+        about.append(f'<small class="benchmark-fraction">{e(entry["settings"][lang])}</small>')
+    first = next((figures[c]["value"] for c in columns if "value" in figures[c]), None)
+    # The Hebrew label starts with "heocr", so its direction is set, not guessed: it reads from the right like the page.
+    name = f'<bdi dir="{"rtl" if lang == "he" else "ltr"}">{e(BEST_MODEL_LABEL[lang].format(model=model))}</bdi>'
+    return {"id": "heocr-best-model", "name": name, "ours": True, "best_model": True,
+            "family": None, "paid": False, "partial": False, "plain": "heocr", "visible": [], "notes": [],
+            "about": "".join(about), "about_label": main_sets.TEXT[lang]["about"], "figures": figures,
+            "rank": first, "choice_rank": first}
+
+
+def with_best_model(lang, table_id, columns, rows, higher=False):
+    """The rows with our best model added, where the data has one; it takes a column's best mark when its figure is best."""
+    entry = best_models().get(table_id)
+    if not entry or any(row.get("best_model") for row in rows):
+        return rows
+    row = best_model_row(lang, table_id, columns, entry)
+    for column in columns:
+        value = row["figures"][column].get("value")
+        if value is None or not any(column in r.get("best", {}) for r in rows):
+            continue                          # a table that marks no best figure stays unmarked
+        for kind in ("closed", "open"):
+            marked = [r for r in rows if kind in r.get("best", {}).get(column, set())]
+            current = marked[0]["figures"][column]["value"] if marked else None
+            if current is None or (value > current if higher else value < current):
+                for r in marked:
+                    r["best"][column].discard(kind)
+                row.setdefault("best", {}).setdefault(column, set()).add(kind)
+            elif value == current:
+                row.setdefault("best", {}).setdefault(column, set()).add(kind)
+    return [*rows, row]
+
 
 def render(lang, table_id, caption, columns, labels, rows, cell, families, higher=False):
     t = TEXT[lang]
+    rows = with_best_model(lang, table_id, list(columns), rows, higher=higher)
     RENDERED[(lang, table_id)] = {"id": table_id, "columns": list(columns), "rows": rows, "higher": higher}
     return main_sets.render_table(lang, table_id, caption, [e(main_sets.TEXT[lang]["system"]), *labels], rows, columns, cell,
                                   families=families, higher=higher, labels=(t["show"], t["hide"]), choice_note=False, choice_mark=False)
@@ -965,7 +1031,7 @@ def chosen_ours(results, current_release):
     current = tuple(map(int, current_release.split(".")))
     released = []
     for row in results.get("rows", ()):
-        if not row.get("ours"):
+        if not row.get("ours") or row.get("best_model"):
             continue
         name = row["name"]["en"] if isinstance(row["name"], dict) else row["name"]
         match = re.fullmatch(r"heocr (\d+(?:\.\d+){2,3})(?:, (.+))?", name)
@@ -1098,6 +1164,8 @@ def external_table(lang, card, current_release, *, mark=False):
             for row in rows:
                 if row["figures"][column].get("value") == best and best is not None:
                     row.setdefault("best", {})[column] = {"closed", "open"}
+    rows = with_best_model(lang, table_id, columns, rows, higher=higher)     # before the sort values below are read
+    families = [row["family"] for row in rows if row["family"] is not None]
     table = render(lang, table_id, name, columns, [e(label) for label in labels], rows,
                    lambda row, c: external_cell(lang, row, c), families, higher=higher)
     # "together": the columns are halves that are only ever read side by side, so there is nothing to choose or hide
