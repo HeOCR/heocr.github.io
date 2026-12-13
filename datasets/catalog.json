@@ -363,29 +363,6 @@
       "partial_pages": null
     },
     {
-      "id": "HeOCR/open-leaderboard-results",
-      "revision": "385a97e108246394b85ab57040c08e8288656c63",
-      "group": "benchmarks",
-      "title": "Open leaderboard results",
-      "description": {
-        "en": "The published results of the open leaderboard: one file per merged result and the results.json the board reads.",
-        "he": "התוצאות שפורסמו בטבלת הדירוג הפתוחה: קובץ לכל תוצאה שהתקבלה, וקובץ results.json שהטבלה קוראת."
-      },
-      "license": "cc0-1.0",
-      "access": "public",
-      "dois": [],
-      "counts": {
-        "documents": null,
-        "pages": null,
-        "images": null,
-        "lines": null,
-        "words": null,
-        "characters": null,
-        "bytes": 52531
-      },
-      "partial_pages": null
-    },
-    {
       "id": "HeOCR/c1-synthetic-train-v1",
       "revision": "0fb40628068aa45c186822af4b3538c9320be50b",
       "group": "synthetic",
