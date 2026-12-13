@@ -49,7 +49,7 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(html.count(f'id="{old}"'), 1, (lang, old))
 
     def test_external_benchmarks_are_below_ours_and_in_the_requested_order(self):
-        expected = ["dictarashi", "rivok", "hebocrbench", "glotocr", "omniparsebench", "metatr", "churro-ds", "cc-ocr-mtvqa-rrc-mlt",
+        expected = ["dictarashi", "hebocrbench", "glotocr", "omniparsebench", "metatr", "churro-ds", "cc-ocr-mtvqa-rrc-mlt",
                     "docatlas-hebrew", "hazefira-historical-press"]
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
         for lang, html in self.pages.items():
@@ -104,58 +104,29 @@ class FourTablesTest(unittest.TestCase):
             card = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
             self.assertIn('<details class="benchmark-notes benchmark-notes-table"><summary>', card.split("</table>", 1)[1])
 
-    def test_rivok_shows_only_the_default_row_with_visible_summary_disclosures(self):
-        card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "rivok")
-        rows = [row for row in card["results"]["rows"] if row.get("ours")]
-        names = [row["name"]["en"] if isinstance(row["name"], dict) else row["name"] for row in rows]
-        self.assertEqual(names, ["heocr 0.4.13, defaults"])                 # older and non-default heocr rows are off (Shay 12-09)
-        ours, = rows
-        self.assertEqual([cell["value"] for cell in ours["cells"]], [4.42, 4.17, 0.38, 4.44, 4.17, 0.43])
-        overview, = f.external_summaries([card], self.current)
-        self.assertEqual(overview["ours"]["name"], ours["name"])
-        for index, part in enumerate(overview["metrics"]):
-            self.assertEqual(part["ours"]["figure"], ours["cells"][index])
+    def test_the_rivok_labs_set_and_rows_from_its_results_are_withdrawn(self):
+        cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))   # Shay 2026-12-13: taken down
+        self.assertNotIn("rivok", [card["id"] for card in cards])
+        for card in cards:
+            for row in (card.get("results") or {}).get("rows", ()):
+                self.assertNotIn("rivok", json.dumps(row["name"]).lower(), card["id"])
         for lang, html in self.pages.items():
-            table = f.external_table(lang, card, self.current)
-            found = re.findall(r'<tr class="ours"[^>]*>(.*?)</tr>', table)
-            self.assertEqual(len(found), 1)                                   # one heocr row: the current release's defaults (Shay 12-09)
-            for item, stars in ((ours, 6),):
-                row, = (row for row in found if f.e(item["name"][lang]) in row)
-                self.assertIn(m.icon(m.TEXT[lang]["about"], f'<small class="benchmark-fraction">{f.e(item["note"][lang])}</small>'), row)
-                self.assertIn("64fd2dcf", row)                                # the 0.4.13 wheel
-                self.assertIn("8e4d4fac", row)                                # the 0.4.12 wheel, whose run gives the figures
-                self.assertEqual(row.count('<span class="star"'), stars)
-            summary = html.split('id="xs-rivok">', 1)[1].split("</li>", 1)[0]
-            collapsed, expanded = summary.split("</summary>", 1)
-            # Shay 12-10: in the summary row a note is only a marker; its words, unchanged, are in the marker's body
-            note = collapsed.split('<span class="xs-note star"', 1)[1]
-            self.assertIn('<span class="xs-note-body" role="note">', note)
-            self.assertIn(f.e(ours["cell_overlaps"][0]["summary"][lang]), note)
-            self.assertNotIn("with-overlap", collapsed)
-            outside = re.sub(r'<span class="xs-note-body" role="note">.*?</span></span></span>', "", collapsed)
-            self.assertNotIn(f.e(ours["cell_overlaps"][0]["summary"][lang]), outside)
-            for note in ours["cell_overlaps"]:
-                self.assertIn(f'<small class="xs-overlap-note">* {f.e(note["summary"][lang])}</small>', expanded)
+            self.assertNotIn("external-rivok", html, lang)
+            self.assertNotIn("rivoklabs.com", html, lang)
 
-    def test_glotocr_defaults_to_both_sentence_views_with_neutral_comparison(self):
+    def test_glotocr_shows_only_our_row(self):
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "glotocr")
+        self.assertEqual([row.get("ours") for row in card["results"]["rows"]], [True])
         summary, = f.external_summaries([card], self.current)
-        self.assertEqual(summary["status"], "close")                   # 0.4.13 (0.4.12's output): its interval meets the comparison system's
-        self.assertTrue(summary["flags"]["overlap"])
+        self.assertEqual(summary["status"], "measured")
         self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.13", "en": "heocr 0.4.13"})
-        for lang, label in (("he", "מערכת להשוואה"), ("en", "Comparison system")):
+        for lang in self.pages:
             section = self.section("external-benchmarks", lang)
             row = section.split('id="xs-glotocr">', 1)[1].split("</li>", 1)[0]
             article = section.split('id="external-glotocr">', 1)[1].split("</article>", 1)[0]
-            self.assertIn('data-paired-columns="1 2"', article)
-            self.assertIn('id="external-glotocr-metric-paired" value="paired" checked', article)
-            self.assertIn(label, row)
-            self.assertIn("xs-star", row)
-            self.assertNotRegex(row, r'\b(?:Best other|We lead|better than|Runner-up)\b|מובילים|הטובה מלבדנו')
+            self.assertIn('<span class="xs-status measured">', row)
             for block in (row, article):
                 self.assertIn(f.e(card["results"]["notes"][0][lang]), block)
-                self.assertIn(f.e(card["results"]["rows"][0]["overlap"][lang]), block)
-                self.assertIn('<details class="benchmark-notes benchmark-notes-table"><summary>', block)
 
     def test_external_summary_keeps_card_order_and_uses_signed_primary_figures(self):
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
@@ -229,7 +200,7 @@ class FourTablesTest(unittest.TestCase):
             summary, details = section.split('<div class="external-cards">', 1)
             self.assertEqual(re.findall(r'<li class="xs-item" id="xs-([^"]+)">', summary),
                              re.findall(r'<article class="external-card" id="external-([^"]+)">', details))
-            self.assertEqual(summary.count('<details name="xs">'), 10)
+            self.assertEqual(summary.count('<details name="xs">'), 9)
             self.assertNotIn('<details name="xs" open', summary)
             self.assertIn(f'{unmeasured}</span>', summary)
             self.assertIn('aria-label="primary figure">✦' if lang == "en" else 'aria-label="המדד הראשי">✦', summary)
@@ -274,7 +245,7 @@ class FourTablesTest(unittest.TestCase):
                 self.assertTrue(ours and all(r[1].startswith("heocr 0.4.13") for r in ours), (lang, key))
                 self.assertIn(note, section, (lang, key))
             external = self.section("external-benchmarks", lang)
-            for card in ("dictarashi", "rivok", "glotocr", "omniparsebench", "docatlas-hebrew", "hazefira-historical-press"):
+            for card in ("dictarashi", "glotocr", "omniparsebench", "docatlas-hebrew", "hazefira-historical-press"):
                 article = external.split(f'id="external-{card}">', 1)[1].split("</article>", 1)[0]
                 names = [re.sub(r"<[^>]+>", "", row.split("<details")[0]) for row in re.findall(r'<tr class="ours"[^>]*><th scope="row">(.*?)</th>', article, re.S)]
                 self.assertEqual(len(names), 1, card)
