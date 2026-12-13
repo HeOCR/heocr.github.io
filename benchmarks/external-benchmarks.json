@@ -879,8 +879,8 @@
       "Pinkas (official train/test split)": "https://zenodo.org/records/3569694"
     },
     "description": {
-      "en": "Historical handwritten pages: the 30 Hebrew pages of CHURRO-DS's test split, a set made by others. Not our held-out set. Character errors over all 30 pages.",
-      "he": "עמודים היסטוריים בכתב יד: 30 העמודים בעברית בחלק המבחן של CHURRO-DS, סט שיצרו אחרים. זה אינו סט בחינה שמור שלנו. שגיאות תווים על פני כל 30 העמודים."
+      "en": "Historical handwritten pages: the 30 Hebrew pages of CHURRO-DS's test split, a set made by others. Not our held-out set. Character errors over all 30 pages. Every system tested on this set scores between 55% and 108% CER (board data). The set is dense historical manuscripts (medieval Bible manuscripts and community ledgers); most systems, HeOCR included, miss many of the lines.",
+      "he": "עמודים היסטוריים בכתב יד: 30 העמודים בעברית בחלק המבחן של CHURRO-DS, סט שיצרו אחרים. זה אינו סט בחינה שמור שלנו. שגיאות תווים על פני כל 30 העמודים. כל המערכות שנבדקו על הסט הזה מקבלות בין 55% ל־108% שגיאות תווים (נתוני לוח התוצאות). הסט הוא כתבי יד היסטוריים צפופים (כתבי יד של המקרא מימי הביניים ופנקסי קהילות); רוב המערכות, ובהן HeOCR, מחמיצות שורות רבות."
     },
     "results": {
       "source_sha256": "a573ad00395e4ed342ef00e1d340670779106f746401fbed31e9c5f17f43bed6",
@@ -890,6 +890,14 @@
             "en": "Character errors",
             "he": "שגיאות תווים"
           }
+        },
+        {
+          "label": {
+            "en": "CHURRO's own metric (board scorer): mean normalized Levenshtein similarity, higher is better",
+            "he": "המדד של CHURRO (מחשב לוח התוצאות): דמיון לוונשטיין מנורמל ממוצע, גבוה יותר עדיף"
+          },
+          "format": "ratio",
+          "higher": true
         }
       ],
       "rows": [
@@ -906,6 +914,9 @@
                 74.58,
                 80.57
               ]
+            },
+            {
+              "value": 0.277
             }
           ],
           "overlap": {
@@ -913,11 +924,12 @@
             "he": "CHURRO-DS לוקח עמודים ממאגר Pinkas בלי לשמור על החלוקה של Pinkas עצמו לאימון ולמבחן. 5 מתוך 30 העמודים שלו בעברית נמצאים בחלק האימון הרשמי של Pinkas, ש־HeOCR מתאמנת עליו. לכתב יד, סט המבחן הרשמי של Pinkas הוא המדד הנכון (ראו את Pinkas בקישור למטה)."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.14 (the published wheel, SHA-256 7d24ea3a…) gives exactly the same text output as heocr 0.4.13 at default settings on every input of this set, so the figures are those of the 0.4.13 run. heocr 0.4.13, the published wheel (SHA-256 64fd2dcf…), default settings, on all 30 Hebrew pages; every page returned text. Both texts are compared after NFKC, without niqqud, cantillation or direction marks, and with spaces collapsed. 95% interval over the 30 pages.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.14 (קובץ ה־wheel שפורסם, SHA-256 7d24ea3a…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.13 בהגדרות ברירת המחדל בכל הקלטים של הסט הזה, ולכן הנתונים הם מהריצה של 0.4.13. heocr 0.4.13, קובץ ה־wheel שפורסם (SHA-256 64fd2dcf…), בהגדרות ברירת המחדל, על כל 30 העמודים בעברית; כל העמודים החזירו טקסט. שני הטקסטים מושווים אחרי NFKC, בלי ניקוד, טעמים וסימני כיווניות, ועם רווחים מאוחדים. רווח 95% על פני 30 העמודים."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.14 (the published wheel, SHA-256 7d24ea3a…) gives exactly the same text output as heocr 0.4.13 at default settings on every input of this set, so the figures are those of the 0.4.13 run. heocr 0.4.13, the published wheel (SHA-256 64fd2dcf…), default settings, on all 30 Hebrew pages; every page returned text. Both texts are compared after NFKC, without niqqud, cantillation or direction marks, and with spaces collapsed. 95% interval over the 30 pages. CHURRO's own metric is the open leaderboard's scorer value for heocr 0.4.13 on the same 30 pages (result file SHA-256 e215be07…, 0.2767); it is not part of our sealed read.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.14 (קובץ ה־wheel שפורסם, SHA-256 7d24ea3a…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.13 בהגדרות ברירת המחדל בכל הקלטים של הסט הזה, ולכן הנתונים הם מהריצה של 0.4.13. heocr 0.4.13, קובץ ה־wheel שפורסם (SHA-256 64fd2dcf…), בהגדרות ברירת המחדל, על כל 30 העמודים בעברית; כל העמודים החזירו טקסט. שני הטקסטים מושווים אחרי NFKC, בלי ניקוד, טעמים וסימני כיווניות, ועם רווחים מאוחדים. רווח 95% על פני 30 העמודים. המדד של CHURRO הוא הערך שחישב מחשב לוח התוצאות הפתוח עבור heocr 0.4.13 על אותם 30 העמודים (קובץ התוצאה SHA-256 e215be07…, 0.2767); הוא אינו חלק מהקריאה החתומה שלנו."
           }
         }
-      ]
+      ],
+      "together": true
     }
   },
   {

@@ -602,7 +602,8 @@ def reader_cell(lang, row, column, label):
     star = '<span class="star" aria-hidden="true">*</span>' if figure.get("star") else ""
     # a small visible tag beside the figure, written before it so the figure itself stays in line with the column's others
     tag = f'<span class="reader-access row-tag figure-tag">{e(figure["alone_tag"])}</span> ' if figure.get("alone_tag") else ""
-    return (f'<td class="num">{tag}<strong class="benchmark-score">{score(lang, main_sets.rel.percentage(figure["value"]), row.get("best", {}).get(column))}{star}'
+    shown = f'{float(figure["value"]):.3f}' if figure.get("ratio") else main_sets.rel.percentage(figure["value"])
+    return (f'<td class="num">{tag}<strong class="benchmark-score">{score(lang, shown, row.get("best", {}).get(column))}{star}'
             f'</strong>{extra}</td>')
 
 
@@ -1047,6 +1048,7 @@ def external_table(lang, card, current_release, *, mark=False):
         raise tables.DataError(f"{name}: external results need columns and rows")
     labels = [spec["label"][lang] for spec in specs]
     table_id = f'external-{card["id"]}-table'
+    spec_of = dict(zip(columns, specs))
     rows = []
     for i, entry in enumerate(results["rows"]):
         cells = entry["cells"]
@@ -1063,7 +1065,11 @@ def external_table(lang, card, current_release, *, mark=False):
             if cell.get("not_shown"):
                 figures[column] = {"status": "not_measured", "not_shown": True}
                 continue
-            figure = {"value": Fraction(str(cell["value"])) / 100}
+            # A "ratio" column (a publisher's own 0-1 metric) keeps its value as given and prints three decimals.
+            ratio = spec_of[column].get("format") == "ratio"
+            figure = {"value": Fraction(str(cell["value"])) if ratio else Fraction(str(cell["value"])) / 100}
+            if ratio:
+                figure["ratio"] = True
             if "count" in cell:
                 passed, of = cell["count"]
                 if not 0 <= passed <= of or abs(100 * passed / of - cell["value"]) > 0.01:
