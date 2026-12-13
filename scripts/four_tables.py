@@ -255,13 +255,15 @@ def runs_version(data):
     return data.get("heocr_runs", {}).get("version", data["heocr_version"])
 
 
-def runs_note(data):
-    """The one sentence saying the shown version's output equals that of the version whose runs are shown (None if they are one)."""
-    return data.get("heocr_runs", {}).get("note")
+def runs_note(data, section=None):
+    """The one sentence saying the shown version's output equals that of the version whose runs are shown (None if they are one).
+    A section whose sets the shown version does not read identically has its own sentence ("sections"), saying where it differs."""
+    runs = data.get("heocr_runs", {})
+    return runs.get("sections", {}).get(section) or runs.get("note")
 
 
-def runs_about(lang, data):
-    note = runs_note(data)
+def runs_about(lang, data, section=None):
+    note = runs_note(data, section)
     return f'<small class="benchmark-fraction">{tables.rich(note[lang])}</small>' if note else ""
 
 
@@ -524,7 +526,7 @@ def wide_rows(lang, data, config, wide, measure):
             full = tables.rich(entry["name"][lang].replace(old, version))
             row["name"] = short(f"heocr {version}")
             row["about"] = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, {**{k: v for k, v in entry["parts"].items() if k != "flatten"}, "recognizer": WIDE[lang]["reader"]},
-                                                                 runs_note(data))
+                                                                 runs_note(data, "wide"))
                                        if system == "heocr" else f'<small class="benchmark-fraction">{e(f"heocr {version}")}</small>')   # this release's parts only
         cell = given[measure]
         detail = {"evaluations": cell.get("evaluations", wide["evaluations"]), "interval": cell["interval"],   # a row's own count, when its file gives one
@@ -819,7 +821,7 @@ def kept_literature_rows(lang, config, scores, release, data=None):
                "notes": [f'<span class="row-note">{e(note[lang])}</span>' for note in figures.get("notes", [])]}
         if version == release["version"]:          # the caveats, as on the release row before
             caveats = [t["ours_lit_kind"], *[note[lang] for note in config["sets"]["pby-h-open"]["view_notes"][previous_lane][:2]]]
-            row["about"] = "".join(f'<small class="benchmark-fraction">{e(note)}</small>' for note in caveats if note) + (runs_about(lang, data) if data else "")
+            row["about"] = "".join(f'<small class="benchmark-fraction">{e(note)}</small>' for note in caveats if note) + (runs_about(lang, data, "literature") if data else "")
         else:
             row["about"] = f'<small class="benchmark-fraction">{e(t["ours_lit_kind"])}</small>'
         row["figures"] = {column: {**_from_cell(figures[column]), "extra": tables.detail(s, figures[column], ours=True, places=2)}
