@@ -340,29 +340,6 @@
       "partial_pages": null
     },
     {
-      "id": "HeOCR/hebrew-ocr-leaderboard-results",
-      "revision": "d798f5a3be4e8731751d591010210324aeb3f65c",
-      "group": "benchmarks",
-      "title": "Hebrew OCR leaderboard results",
-      "description": {
-        "en": "Machine-readable result records for the registered Hebrew OCR leaderboard.",
-        "he": "רשומות תוצאות קריאות למכונה מלוח ההשוואה של מערכות זיהוי תווים בעברית."
-      },
-      "license": "cc0-1.0",
-      "access": "public",
-      "dois": [],
-      "counts": {
-        "documents": null,
-        "pages": null,
-        "images": null,
-        "lines": null,
-        "words": null,
-        "characters": null,
-        "bytes": 137799
-      },
-      "partial_pages": null
-    },
-    {
       "id": "HeOCR/c1-synthetic-train-v1",
       "revision": "0fb40628068aa45c186822af4b3538c9320be50b",
       "group": "synthetic",
