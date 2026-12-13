@@ -52,7 +52,6 @@ T = {
                     "A set is registered before it is scored.",
                     "Results are published on every set that is shown, including those where another system does better than HeOCR. "
                     "A new release is not published if it is worse than the release before it on any reported kind of text.",
-                    f'Anyone can submit a result on public sets to the <a href="open-leaderboard.html">open leaderboard</a>, with the same scorer we use. '
                     f'How the sets are built and scored: <a href="methodology.html">benchmark methodology</a> and '
                     f'<a href="how-heocr-is-built.html">how HeOCR is built</a>.',
                 ]),
@@ -95,8 +94,6 @@ T = {
                     "On each set HeOCR is compared with 12 to 14 other systems, open and commercial, run on the same images. Every figure is shown with "
                     f'its confidence interval. See the <a href="benchmarks.html">benchmarks</a> and the '
                     f'<a href="methodology.html">methodology</a>.',
-                    f"Other teams' public benchmarks are run too, and an <a href=\"open-leaderboard.html\">open leaderboard</a> takes outside results "
-                    "on public sets with a public scorer.",
                 ]),
                 ("packaging", "Local packaging", [
                     "Reading happens on the user's own device, and documents never leave it. The same reader ships as a Python package "
@@ -142,7 +139,6 @@ T = {
                     "כל קבוצה נרשמת לפני שהיא נבדקת.",
                     "התוצאות מתפרסמות על כל קבוצה שמוצגת, גם כשמערכת אחרת טובה מ־HeOCR. "
                     "גרסה חדשה לא מתפרסמת אם היא גרועה מהגרסה שלפניה בסוג טקסט כלשהו שעליו אנחנו מדווחים.",
-                    f'כל אחד יכול להגיש תוצאה על קבוצות פומביות ל<a href="open-leaderboard.html">טבלת הדירוג הפתוחה</a>, עם אותו כלי חישוב שבו אנחנו משתמשים. '
                     f'איך הקבוצות נבנות ונבדקות: <a href="methodology.html">שיטת המבחנים</a> ו'
                     f'<a href="how-heocr-is-built.html">איך HeOCR נבנה</a>.',
                 ]),
@@ -185,8 +181,6 @@ T = {
                     "בכל קבוצה HeOCR מושווה ל־12 עד 14 מערכות אחרות, פתוחות ומסחריות, שרצות על אותן תמונות. כל נתון מוצג עם "
                     f'רווח הסמך שלו. ראו את <a href="benchmarks.html">מדדי הביצועים</a> ואת '
                     f'<a href="methodology.html">שיטת המבחנים</a>.',
-                    f'אנחנו מריצים גם מבחנים פומביים של צוותים אחרים, ו<a href="open-leaderboard.html">טבלת הדירוג הפתוחה</a> מקבלת תוצאות מבחוץ '
-                    "על קבוצות פומביות, עם כלי חישוב פומבי.",
                 ]),
                 ("packaging", "אריזה מקומית", [
                     f'הקריאה מתבצעת במכשיר של המשתמש, והמסמכים לא יוצאים ממנו. אותו כלי מופץ כחבילת Python '

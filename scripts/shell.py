@@ -36,12 +36,9 @@ LINKED_PAGES = PAGES | {"record": "record.html", "methodology": "methodology.htm
                        "bench_models": "benchmarks-models.html",
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
                        "help": "help.html", "tool": "which-tool.html",
-                       "open_lb": "open-leaderboard.html", "open_lb_submit": "open-leaderboard-submit.html",
                        "about": "about.html", "how_built": "how-heocr-is-built.html"}  # About: linked first in every footer
 # Launch switch: True puts the help button in every header and on the home page, and lets search engines list the help page.
 HELP_LIVE = True
-# The open leaderboard: True writes its four small links (footer, benchmarks, help, datasets). Only with real, signed data (eval).
-OPEN_LB_LIVE = True
 CODE_SIGNING = {"he": "מדיניות חתימת קוד", "en": "Code signing policy"}
 ABOUT = {"he": "אודות", "en": "About"}
 HELP_CTA = {"he": "אני רוצה לעזור!", "en": "I want to help!"}
@@ -127,7 +124,6 @@ def head_assets(lang: str, title: str, desc: str | None, page: str) -> str:
         f'<link rel="stylesheet" href="{p}site.css">',
         *([f'<link rel="stylesheet" href="{p}{_versioned("ext-summary.css")}">'] if page == "bench" else []),
         f'<link rel="stylesheet" href="{p}{_versioned("heocr-cta.css")}">',
-        *([f'<link rel="stylesheet" href="{p}{_versioned("heocr-leaderboard.css")}">'] if OPEN_LB_LIVE or page in ("open_lb", "open_lb_submit") else []),
         f'<script>(function(){{try{{if(localStorage.getItem("{STORAGE_KEY}")==="dark")document.documentElement.dataset.theme="dark"}}catch(e){{}}}})()</script>',
         f'<link rel="icon" href="{p}favicon.svg" type="image/svg+xml">',
         f'<link rel="icon" href="{p}favicon.ico" sizes="48x48">',
@@ -184,15 +180,12 @@ def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_li
 DATAHACK_URL = "https://datahack.org.il"
 
 
-def partner(lang: str, *, leaderboard: bool = False) -> str:
+def partner(lang: str) -> str:
     """The partnership strip, the footer's last line on every page (DataHack logo from assets/)."""
     links = [f'<a href="about.html">{ABOUT[lang]}</a>', f'<a href="rights.html">{STR[lang]["nav"]["rights"]}</a>', f'<a href="code-signing.html">{CODE_SIGNING[lang]}</a>']
     if HELP_LIVE:
         links.append(f'<a href="help.html">{HELP_CTA[lang]}</a>')
         links.append(f'<a href="{CONTRIBUTING_URL}">{CONTRIBUTE_CODE[lang]}</a>')     # the code path, next to the data path
-    if OPEN_LB_LIVE or leaderboard:
-        import openlb
-        links.append(f'<a href="open-leaderboard.html">{openlb.T[lang]["x_footer"]}</a>')
     link = f'<p>{" · ".join(links)}</p>'                       # Shay: the same line on every page
     return (link + f'<p class="foot-partner"><span>{STR[lang]["partner"]}</span>'
             f'<a href="{DATAHACK_URL}"><img class="dh-day" src="{prefix(lang)}assets/datahack-logo-dark-blue.svg" '
@@ -201,10 +194,10 @@ def partner(lang: str, *, leaderboard: bool = False) -> str:
             'width="126" height="20"></a></p>')
 
 
-def footer(lines: list[str], lang: str, *, leaderboard: bool = False) -> str:
+def footer(lines: list[str], lang: str) -> str:
     """The footer: the brand, then the page's own lines (each a ready <p>…</p>), then the partnership strip."""
     return ('<footer class="site-footer">\n<div class="wrap foot">\n<div class="foot-brand">He<b>OCR</b></div>\n'
-            '<div class="foot-text">\n' + "\n".join([*lines, partner(lang, leaderboard=leaderboard)]) + '\n</div>\n</div>\n</footer>\n')
+            '<div class="foot-text">\n' + "\n".join([*lines, partner(lang)]) + '\n</div>\n</div>\n</footer>\n')
 
 
 def tail(lang: str) -> str:

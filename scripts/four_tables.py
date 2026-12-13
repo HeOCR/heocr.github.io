@@ -18,7 +18,6 @@ import glance
 import main_sets
 import reader_access
 import cta
-import openlb
 import shell
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1296,7 +1295,7 @@ def page(lang, data, config, scores, combined):
         '<main id="main" class="bench benchmark-page">\n',
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>' + cta.bench_lead(lang)),
         at_a_glance, shell.toc(lang, toc), *sections,
-        f'<div class="wrap">{openlb.xlink(lang, "x_bench_lead", "x_bench", "open-leaderboard.html") if shell.OPEN_LB_LIVE else ""}{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
+        f'<div class="wrap">{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
     ])
 
 
