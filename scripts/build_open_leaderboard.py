@@ -288,6 +288,9 @@ def table(l):
         references = published_reference(l) if x.get("ours") else ""
         shown_overlap = [(s, n) for s in RANKED if x["scores"].get(s["k"]) is not None and (n := overlap_notes(x).get(s["k"]))]
         overlap = (f'<dt>{t["n_overlap"]}</dt><dd>' + "<br>".join(f'* {esc(s[l])}: {esc(n[l])}' for s, n in shown_overlap) + '</dd>') if shown_overlap else ""
+        cell_notes = [(s, n) for s in RANKED if x["scores"].get(s["k"]) is not None
+                      and isinstance(n := x.get("provenance", {}).get(s["k"], {}).get("note"), dict) and n.get(l)]
+        overlap += (f'<dt>{t["n_cell_notes"]}</dt><dd>' + "<br>".join(f'{esc(s[l])}: {esc(n[l])}' for s, n in cell_notes) + '</dd>') if cell_notes else ""   # maintainer's factual note on one cell
         status = t["n_verified_yes"].format(d=fdate(vdate)) if vdate else measured or t["self_reported_long"]
         note = (f'<dl class="lb-note"><dt>{t["n_settings"]}</dt><dd dir="auto">{esc(x["settings"])}</dd><dt>{t["n_by"]}</dt><dd dir="auto">{esc(x["by"])}</dd>'
                 f'<dt>{t["n_date"]}</dt><dd><bdi dir="ltr">{fdate(x["date"])}</bdi></dd><dt>{t["n_verified"]}</dt><dd>{status}</dd>'
