@@ -51,6 +51,7 @@ COPY = {
         "pending": "Publication pending",
         "versions": "Versions",
         "experimental": "EXPERIMENTAL",
+        "synthetic_policy": "We generate Hebrew lines and pages in print and handwriting and release them under CC0 1.0 for training and development only, while reserving benchmark evaluation for held-out examples from real documents.",
         "synthetic_note": "In handwriting, synthetic data already improves results on a real test set held out from training: the handwriting reader in heocr 0.4.15, heocr-reader-handwriting v1.2, was trained mainly on lines made by our handwriting generators (64,000, then 24,000 more), plus 557 real lines from Pinkas and 261 other real modern lines. On the ivrit.ai set, heocr 0.4.15 has 32.1% character errors, against 61.2% for heocr 0.4.8.4. In print, our best results still come from training on images of real lines and their transcriptions.",
         "by_source": {"real": "Real image datasets by source", "text": "Text corpora by source"},
         "legacy": "Also on GitHub",
@@ -76,6 +77,7 @@ COPY = {
         "pending": "טרם פורסם",
         "versions": "גרסאות",
         "experimental": "ניסיוני",
+        "synthetic_policy": "אנחנו מייצרים שורות ועמודים בעברית בדפוס ובכתב יד ומפרסמים אותם בתנאי CC0 1.0 לאימון ולפיתוח בלבד, ובמדדי הביצועים משתמשים רק בדוגמאות ממסמכים אמיתיים שנשמרו בנפרד מנתוני האימון.",
         "synthetic_note": "בכתב יד, נתונים סינתטיים כבר משפרים את התוצאות על סט מבחן אמיתי שהופרד מהאימון: קורא כתב היד של heocr 0.4.15, heocr-reader-handwriting v1.2, אומן בעיקר על שורות שיצרו מחוללי כתב היד שלנו (64,000, ואחריהן עוד 24,000), ועוד 557 שורות אמיתיות מ-Pinkas ו-261 שורות אמיתיות מודרניות אחרות. על סט ivrit.ai שיעור שגיאות התווים של heocr 0.4.15 הוא 32.1%, לעומת 61.2% ב-heocr 0.4.8.4. בדפוס, התוצאות הטובות ביותר שלנו עדיין מגיעות מאימון על תמונות של שורות אמיתיות ותמלולן.",
         "by_source": {"real": "מאגרי תמונות לפי מקור", "text": "מאגרי טקסט לפי מקור"},
         "legacy": "מאגרים נוספים ב־GitHub",
@@ -389,6 +391,7 @@ def catalog(data: dict, lang: str, *, summary: bool) -> str:
         title = escape(group[lang])
         if key == "synthetic":
             lines.append(f'    <h3 id="{key}">{title} <span class="status">{escape(t["experimental"])}</span></h3>')
+            lines.append(f'    <p class="sub">{escape(t["synthetic_policy"])}</p>')
             lines.append(f'    <p class="sub">{escape(t["synthetic_note"])}</p>')
         else:
             lines.append(f'    <h3 id="{key}">{title}</h3>')

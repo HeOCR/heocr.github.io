@@ -5,6 +5,8 @@ on:
       - ".github/workflows/benchmark-pages.yml"
       - "benchmarks.html"
       - "en/benchmarks.html"
+      - "datasets.html"
+      - "en/datasets.html"
       - "which-tool.html"
       - "en/which-tool.html"
       - "benchmarks/born-digital-pdf.json"
@@ -13,6 +15,7 @@ on:
       - "benchmarks/external-benchmarks.json"
       - "ext-summary.css"
       - "scripts/build_system_tables.py"
+      - "scripts/build_datasets.py"
       - "scripts/build_tool.py"
       - "scripts/test_launch_pages.py"
       - "scripts/four_tables.py"
@@ -32,5 +35,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -B scripts/build_system_tables.py --check
+      - run: python -B scripts/build_datasets.py --check
       - run: python -B -m unittest
         working-directory: scripts
