@@ -22,13 +22,15 @@ T = {
 HF = "https://huggingface.co/HeOCR"
 OLD_PRINT_HUB = f"{HF}/heocr-tess-oldprint"
 OLD_PRINT_REVISION = "d0b76e181a541ff8f94fab0b00fe95bd95a4f284"
+# The old-print model inside the heocr 0.4.15 package (v1.2); the stand-alone quick start keeps v1.1 and its DOI.
+PACKAGE_OLD_PRINT_REVISION = "57d1addb7dd5bfc4c1ef94c0862f4a75990a75ba"
 # Names and model card revisions from pipeline's 0.4.6 naming handoff. The order network ships inside the wheel.
 MODEL_ROWS = (
     ((("heocr-reader-modern v1.0", f"{HF}/heocr-reader-modern/tree/569a601b9349deb7ed743b28cb3a5d204966f0a5"),), "package", "Apache-2.0"),
     ((("heocr-reader-print v1.0", f"{HF}/heocr-reader-print/tree/bc5a1b2608617bbeff88907edf6bf00f683d4a21"),), "download", "Apache-2.0"),
     ((("heocr-tess-modern v1.0", f"{HF}/heocr-tess-modern/tree/d3a9c4214bfd04ff9701e724057853d272703c92"),), "package", "Apache-2.0"),
-    ((("heocr-tess-oldprint v1.1", f"{OLD_PRINT_HUB}/tree/{OLD_PRINT_REVISION}"),
-      ("heocr-tess-literature v1.0", f"{HF}/heocr-tess-literature/tree/3d0ac705c1160de30655d981e66474e9c396e2b2"),
+    ((("heocr-tess-oldprint v1.2", f"{OLD_PRINT_HUB}/tree/{PACKAGE_OLD_PRINT_REVISION}"),
+      ("heocr-tess-literature v1.1", f"{HF}/heocr-tess-literature/tree/ccac07846d66dcf6d408df3633a561916ea0b6b8"),
       ("heocr-tess-pointed v1.0", f"{HF}/heocr-tess-pointed/tree/729d1dd7202b29dae8985bcaa229788aa13c0256")), "package", "Apache-2.0"),
     ((("heocr-flatten-uvdoc v1.0", f"{HF}/heocr-flatten-uvdoc/tree/0ba4107b4c4fbd58336e398a102c027c9e6276af"), "UVDOC"), "package", "MIT"),
     ((("PP-OCRv5 mobile", "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/tree/e6f4fa85f00e168c862bc462aebca69eef9b3d3d"), "PADDLE"), "package", "Apache-2.0"),
