@@ -207,17 +207,9 @@ def load(path: Path = DATA) -> dict:
     return data
 
 
-def chooser(lang: str, data: dict) -> str:
+def chooser(lang: str, data: dict, active: tuple[str, ...]) -> str:
     t = STR[lang]
     # The Worker activates the new choices. Render legacy choices while its catalogue is loading.
-    active = VERBS + tuple(k for k in PRINT_SCAN_KINDS if any(p["verb"] == k for p in data["packages"]))
-    rules = {"driver": "verb", "allowed": {
-        verb: {"size": [str(s) for s in SIZES if verb in VERBS or any(
-            p["verb"] == verb and p["size"] == s for p in data["packages"])],
-               "device": [d for d in DEVICES if verb in VERBS or any(
-                   p["verb"] == verb and d in p["devices"] for p in data["packages"])]}
-        for verb in active
-    }}
     words = " ".join((
         e(t["lead_in"]),
         sentence.pick("verb", t["verb_label"], [(v, t["verb"][v]) for v in VERBS], "print"),
@@ -304,8 +296,16 @@ def ways_to_help(lang: str, print_chooser: str) -> str:
 
 def build(lang: str, data: dict) -> str:
     t = STR[lang]
+    active = VERBS + tuple(k for k in PRINT_SCAN_KINDS if any(p["verb"] == k for p in data["packages"]))
+    rules = {"driver": "verb", "allowed": {
+        verb: {"size": [str(s) for s in SIZES if verb in VERBS or any(
+            p["verb"] == verb and p["size"] == s for p in data["packages"])],
+               "device": [d for d in DEVICES if verb in VERBS or any(
+                   p["verb"] == verb and d in p["devices"] for p in data["packages"])]}
+        for verb in active
+    }}
     main = (
-        ways_to_help(lang, chooser(lang, data))
+        ways_to_help(lang, chooser(lang, data, active))
         + cta.next_ask(lang, "help_next")
         + (sentence.data_block("sentence-rules", rules) if len(active) > len(VERBS) else "")
         + sentence.data_block("help-data", {"lang": lang, "labels": {"package": t["package"], "sheets": t["sheets"],
