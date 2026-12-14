@@ -59,7 +59,7 @@ class LaunchPages(unittest.TestCase):
     def test_the_chooser_data_is_the_signed_file(self):
         import hashlib
         digest = hashlib.sha256((ROOT / "benchmarks" / "chooser.json").read_bytes()).hexdigest()
-        self.assertEqual(digest, "647b41144e80218a5b6f51543a033f985de54ef4f6425d09dd058640d116b8de",     # 12-13: heocr 0.4.14 rows, figures unchanged (PBY-H v1: no 0.4.14 figure in eval's records); counts unchanged
+        self.assertEqual(digest, "95ecdcded560ac59fe58b2f93324cf7040db4515b59c46180c061fbfa480e64a",     # 12-14: heocr 0.4.15 rows, figures unchanged (P-mod-open, P-hist-open, PBY-H v1: no 0.4.15 figure in eval's records; Office v1 held at 0.4.14); counts unchanged
                          "benchmarks/chooser.json changed: check the new data, then update this digest")
 
     def test_every_possible_sentence_has_a_case(self):
