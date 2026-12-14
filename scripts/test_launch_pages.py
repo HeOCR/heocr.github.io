@@ -1,6 +1,7 @@
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import build_help
 import build_tool
@@ -25,6 +26,25 @@ class LaunchPages(unittest.TestCase):
                 for device in build_help.DEVICES:
                     got = [p for p in packages if p["verb"] == verb and p["size"] == size and device in p["devices"]]
                     self.assertGreaterEqual(len(got), 10, (verb, size, device))
+
+    def test_help_has_one_open_contribution_link_and_three_ways(self):
+        for lang in ("he", "en"):
+            with self.subTest(lang=lang):
+                html = build_help.build(lang, build_help.load())
+                self.assertEqual(html.count('class="way-card"'), 3)
+                self.assertEqual(html.count(f'href="{build_help.LABEL_URL}"'), 1)
+                self.assertIn('href="#label"', html)
+                self.assertNotIn('id="donate"', html)
+                self.assertNotIn('class="bb"', html.split('<main id="main"', 1)[1].split("</main>", 1)[0])
+
+    def test_donation_url_enables_the_card_and_section(self):
+        with patch.object(build_help, "DONATION_URL", "https://example.org/donate"):
+            for lang in ("he", "en"):
+                with self.subTest(lang=lang):
+                    html = build_help.build(lang, build_help.load())
+                    self.assertEqual(html.count('class="way-card"'), 4)
+                    self.assertIn('id="donate"', html)
+                    self.assertIn('href="https://example.org/donate"', html)
 
     def test_the_file_decides_the_marks_and_notes(self):
         table = {"title_he": "t", "title_en": "t", "set_he": "s", "set_en": "s", "main": "c", "best": {"c": []},
