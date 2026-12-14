@@ -209,7 +209,7 @@ def load(path: Path = DATA) -> dict:
 
 def chooser(lang: str, data: dict) -> str:
     t = STR[lang]
-    # A new option appears only with its admitted catalogue entry. Retain the legacy choices and DOM ids.
+    # The Worker activates the new choices. Render legacy choices while its catalogue is loading.
     active = VERBS + tuple(k for k in PRINT_SCAN_KINDS if any(p["verb"] == k for p in data["packages"]))
     rules = {"driver": "verb", "allowed": {
         verb: {"size": [str(s) for s in SIZES if verb in VERBS or any(
@@ -220,7 +220,7 @@ def chooser(lang: str, data: dict) -> str:
     }}
     words = " ".join((
         e(t["lead_in"]),
-        sentence.pick("verb", t["verb_label"], [(v, t["verb"][v]) for v in active], "print"),
+        sentence.pick("verb", t["verb_label"], [(v, t["verb"][v]) for v in VERBS], "print"),
         sentence.pick("device", t["device_label"], [(d, t["device"][d]) for d in DEVICES], "phone"),
         sentence.pick("size", t["size_label"], [(str(n), str(n)) for n in SIZES], "5"),
         e(t["pages"]),
@@ -232,11 +232,14 @@ def chooser(lang: str, data: dict) -> str:
         for v in active for d in DEVICES
     )
     upload = f'<a class="btn" id="upload" href="{e(data["upload"])}?lang={lang}">{e(t["upload"])}</a>' if data["upload"] and data["upload_open"] else ""
+    forms = any(p["verb"] in ("fill_form", "scan_form") for p in data["packages"])
+    prefix = "../" if lang == "en" else ""
+    notices = f'<a id="pack-fonts" href="{prefix}help/forms-inv-font-notices.txt" hidden>SIL OFL 1.1</a>' if forms else ""
     soon = "" if data["upload_open"] else f'<p class="warn">{e(t["soon"])}</p>\n'
     return (
         f'<div class="stage">\n<p class="sentence">{words}</p>\n</div>\n<div class="under">\n{steps}'
         f'<div id="package" hidden>\n<p class="actions"><a class="btn primary" id="get" href="#" download>{e(t["get"])}</a>'
-        f'<button class="btn" id="another" type="button">{e(t["another"])}</button></p>\n<p class="pkg" id="pkg-name"></p>\n</div>\n'
+        f'<button class="btn" id="another" type="button">{e(t["another"])}</button></p>\n<p class="pkg" id="pkg-name"></p>{notices}\n</div>\n'
         f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n'
         + (f'<p class="actions">{upload}</p>\n' if upload else soon)
         + f'<p class="fine">{e(t["fine"])}</p>\n<p class="fine">{e(t["why"])}</p>\n</div>\n'
@@ -306,7 +309,8 @@ def build(lang: str, data: dict) -> str:
         + cta.next_ask(lang, "help_next")
         + (sentence.data_block("sentence-rules", rules) if len(active) > len(VERBS) else "")
         + sentence.data_block("help-data", {"lang": lang, "labels": {"package": t["package"], "sheets": t["sheets"],
-            "capture_sheets": t["capture_sheets"]}, "upload": data["upload"], "packages": data["packages"]})
+            "capture_sheets": t["capture_sheets"]}, "upload": data["upload"], "packages": data["packages"],
+            "new_verbs": {v: t["verb"][v] for v in active[len(VERBS):]}})
     )
     return sentence.page(
         lang, "help", t["title"], t["desc"], main, [f'<p>{e(t["footer"])}</p>'],

@@ -4,7 +4,11 @@
   var box = document.getElementById("package"), another = document.getElementById("another");
   var get = document.getElementById("get"), upload = document.getElementById("upload");
   var name = document.getElementById("pkg-name"), none = document.getElementById("none");
+  var fonts = document.getElementById("pack-fonts");
   var current = null, list = [], choice = null;
+  var packs = data.packages.filter(function (p) { return !p.manifest_sha256; });
+  var staged = data.packages.filter(function (p) { return p.manifest_sha256; });
+  var startSearch = location.search;
 
   function seen(key, set) {
     try {
@@ -23,6 +27,7 @@
     get.href = download.href;
     var sheets = current.manifest_sha256 ? data.labels.capture_sheets : data.labels.sheets;
     name.textContent = data.labels.package + " " + current.code + " · " + sheets.replace("{n}", current.pages);
+    if (fonts) fonts.hidden = !["fill_form", "scan_form"].includes(current.verb);
     another.hidden = list.length < 2;
     if (upload) {
       var intake = new URL(data.upload);
@@ -37,7 +42,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-steps]"), function (el) {
       el.hidden = el.getAttribute("data-steps") !== choice.verb + "-" + choice.device;
     });
-    list = data.packages.filter(function (p) {
+    list = packs.filter(function (p) {
       return p.verb === choice.verb && String(p.size) === choice.size && p.devices.indexOf(choice.device) !== -1;
     });
     box.hidden = !list.length;
@@ -46,4 +51,38 @@
   });
   another.addEventListener("click", function () { offer(1); });
   window.sentenceStart();
+
+  if (staged.length && data.upload) {
+    fetch(new URL("/contribute/packs.json", data.upload), { credentials: "omit" })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (publication) {
+        if (!publication || !Array.isArray(publication.packs)) return;
+        var announced = new Map(publication.packs.map(function (pack) { return [pack.id, pack]; }));
+        var available = staged.filter(function (pack) {
+          var live = announced.get(pack.id);
+          return live && live.manifest_sha256 === pack.manifest_sha256 &&
+            live.admission_sha256 === pack.admission_sha256 && live.pdf_sha256 === pack.pdf_sha256;
+        });
+        var verb = document.querySelector(".pick select[name=verb]");
+        Object.keys(data.new_verbs).forEach(function (kind) {
+          var group = staged.filter(function (pack) { return pack.verb === kind; });
+          if (group.length && group.every(function (pack) { return available.includes(pack); })) {
+            verb.add(new Option(data.new_verbs[kind], kind));
+            packs.push.apply(packs, group);
+          }
+        });
+        if (location.search !== startSearch) return;
+        var requested = new URLSearchParams(startSearch);
+        var wanted = requested.get("verb");
+        if (!Object.hasOwn(data.new_verbs, wanted) ||
+            !Array.from(verb.options).some(function (option) { return option.value === wanted; })) return;
+        verb.value = wanted;
+        verb.dispatchEvent(new Event("change"));
+        var size = document.querySelector(".pick select[name=size]");
+        if (Array.from(size.options).some(function (option) { return option.value === requested.get("size"); })) {
+          size.value = requested.get("size");
+          size.dispatchEvent(new Event("change"));
+        }
+      }).catch(function () { /* Leave the legacy choices available if Review is unreachable. */ });
+  }
 })();

@@ -1682,6 +1682,120 @@
    "code": "W-30-10",
    "pages": 30,
    "bytes": 859809
-  }
+  },
+ {
+  "id": "FB-05-01",
+  "verb": "fill_form",
+  "size": 5,
+  "devices": [
+   "phone",
+   "scanner",
+   "copier"
+  ],
+  "url": "https://review.heocr.org/contribute/packs/FB-05-01.pdf?manifest=76eee7f84b5f8ddad4791482cf50710d27ec7c4493ad998d92fa10e61441751b",
+  "code": "FB-05-01",
+  "pages": 5,
+  "bytes": 223961,
+  "split": "train",
+  "origin": "own_synthetic",
+  "manifest_sha256": "76eee7f84b5f8ddad4791482cf50710d27ec7c4493ad998d92fa10e61441751b",
+  "admission_sha256": "3d90f390a1b22cd936b6b5917166064a6e4953dc577255990367c008b2a9ed8f",
+  "pdf_sha256": "eb4d42ca150e3aec99051cea747a784ebd97dbd13346306e228864bf5b326d9e"
+ },
+ {
+  "id": "FB-10-01",
+  "verb": "fill_form",
+  "size": 10,
+  "devices": [
+   "phone",
+   "scanner",
+   "copier"
+  ],
+  "url": "https://review.heocr.org/contribute/packs/FB-10-01.pdf?manifest=8a7b33988e295c310ea8fcba62feaf936366c06a68260d52e37ab54df89ec1fc",
+  "code": "FB-10-01",
+  "pages": 10,
+  "bytes": 305356,
+  "split": "train",
+  "origin": "own_synthetic",
+  "manifest_sha256": "8a7b33988e295c310ea8fcba62feaf936366c06a68260d52e37ab54df89ec1fc",
+  "admission_sha256": "1833bce8df3f7edd37bc9be44bef30cca622466cab01d2694f32b788a385ff3d",
+  "pdf_sha256": "2fe0405107d5f30a9cb9a441cf1fb4e34a43604607fa7757fe9caaf1d08b05b0"
+ },
+ {
+  "id": "FB-20-01",
+  "verb": "fill_form",
+  "size": 20,
+  "devices": [
+   "phone",
+   "scanner",
+   "copier"
+  ],
+  "url": "https://review.heocr.org/contribute/packs/FB-20-01.pdf?manifest=7f725eb75a3c0bdeea40e8c082700c896df8ece2b97d929f4f7942722eaeb936",
+  "code": "FB-20-01",
+  "pages": 20,
+  "bytes": 432913,
+  "split": "train",
+  "origin": "own_synthetic",
+  "manifest_sha256": "7f725eb75a3c0bdeea40e8c082700c896df8ece2b97d929f4f7942722eaeb936",
+  "admission_sha256": "0e1e7f7e3724592dd99cadeeb619e0726d4bb01ddc9681a35f6a84ee085be9ee",
+  "pdf_sha256": "a4918edea9b87321e25b990cdf77a56366ccbc92860a799002b57e27cba89147"
+ },
+ {
+  "id": "FF-05-01",
+  "verb": "scan_form",
+  "size": 5,
+  "devices": [
+   "phone",
+   "scanner",
+   "copier"
+  ],
+  "url": "https://review.heocr.org/contribute/packs/FF-05-01.pdf?manifest=6abfc473e9f73c0e6a690c458defa575a28d037aa97085e534604c03ac2cb3e6",
+  "code": "FF-05-01",
+  "pages": 5,
+  "bytes": 425351,
+  "split": "train",
+  "origin": "own_synthetic",
+  "manifest_sha256": "6abfc473e9f73c0e6a690c458defa575a28d037aa97085e534604c03ac2cb3e6",
+  "admission_sha256": "12e383cb780965e4e17614d491795e8434b7dcedde3227bd82daf0e65edac171",
+  "pdf_sha256": "805ca6c410680e87b7b25bcdf5bb87832ac87209ee67dd0de6587c8320ecdef8"
+ },
+ {
+  "id": "FF-10-01",
+  "verb": "scan_form",
+  "size": 10,
+  "devices": [
+   "phone",
+   "scanner",
+   "copier"
+  ],
+  "url": "https://review.heocr.org/contribute/packs/FF-10-01.pdf?manifest=8dd1d308557d74e5f24c8630b21c5ef1ad39f7b9a54f8de4590cef285e009c2a",
+  "code": "FF-10-01",
+  "pages": 10,
+  "bytes": 700692,
+  "split": "train",
+  "origin": "own_synthetic",
+  "manifest_sha256": "8dd1d308557d74e5f24c8630b21c5ef1ad39f7b9a54f8de4590cef285e009c2a",
+  "admission_sha256": "be4549d89360060b98026084f3d9ef24716fefee45a3ad14fe548ea03a53e95c",
+  "pdf_sha256": "74784d05dcc250f7a22bc1577a3bec9e5e5f6567a5c2495e9ed1d3d7e35b0ccb"
+ },
+ {
+  "id": "FF-20-01",
+  "verb": "scan_form",
+  "size": 20,
+  "devices": [
+   "phone",
+   "scanner",
+   "copier"
+  ],
+  "url": "https://review.heocr.org/contribute/packs/FF-20-01.pdf?manifest=4ce3f8214613420d24cbc48a15dd5a2c91d20932ce7ea4bce48315255612798e",
+  "code": "FF-20-01",
+  "pages": 20,
+  "bytes": 1345818,
+  "split": "train",
+  "origin": "own_synthetic",
+  "manifest_sha256": "4ce3f8214613420d24cbc48a15dd5a2c91d20932ce7ea4bce48315255612798e",
+  "admission_sha256": "1c58c69301b22f3d1a0d31d10eb83058abfdbbf06018c67d81dd6a4659d55ee9",
+  "pdf_sha256": "ecae3539a4547c129afdff322122e240e54285736f1e884152a2ac3a4170f976"
+ }
  ]
 }

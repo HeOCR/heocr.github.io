@@ -49,6 +49,7 @@ class LaunchPages(unittest.TestCase):
 
     def test_new_choices_keep_the_designer_ids_and_require_admitted_train_assets(self):
         data = build_help.load()
+        data["packages"] = [p for p in data["packages"] if p["verb"] in build_help.VERBS]
         kinds = {"fill_form": "FB", "scan_form": "FF", "scan_table": "T"}
         self.assertNotIn('value="fill_form"', build_help.build("en", data))
         for kind, prefix in kinds.items():
@@ -65,7 +66,8 @@ class LaunchPages(unittest.TestCase):
                 for ident in ("get", "another", "upload", "none", "package", "pkg-name", "help-data"):
                     self.assertIn(f'id="{ident}"', html)
                 for verb in kinds:
-                    self.assertIn(f'value="{verb}"', html)
+                    self.assertNotIn(f'value="{verb}"', html)
+                    self.assertIn(f'"{verb}": "{build_help.STR[lang]["verb"][verb]}"', html)
                     self.assertIn(f'data-steps="{verb}-scanner"', html)
                 self.assertIn('"size": ["2"]', html)
             data["packages"][-1]["split"] = "dev"
