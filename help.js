@@ -18,11 +18,18 @@
     var i = isNaN(last) ? Math.floor(Math.random() * list.length) : (last + step) % list.length;
     seen(key, i);
     current = list[i];
-    get.href = current.url + "?download=true";              /* Hugging Face then sends it as a file */
-    name.textContent = data.labels.package + " " + current.code + " · " + data.labels.sheets.replace("{n}", current.pages);
+    var download = new URL(current.url);
+    if (download.hostname === "huggingface.co") download.searchParams.set("download", "true");
+    get.href = download.href;
+    var sheets = current.manifest_sha256 ? data.labels.capture_sheets : data.labels.sheets;
+    name.textContent = data.labels.package + " " + current.code + " · " + sheets.replace("{n}", current.pages);
     another.hidden = list.length < 2;
     if (upload) {
-      upload.href = data.upload + "?package=" + encodeURIComponent(current.id) + "&lang=" + data.lang;
+      var intake = new URL(data.upload);
+      intake.searchParams.set("package", current.id);
+      intake.searchParams.set("lang", data.lang);
+      if (current.manifest_sha256) intake.searchParams.set("manifest", current.manifest_sha256);
+      upload.href = intake.href;
     }
   }
   document.addEventListener("sentence:change", function (ev) {

@@ -1,4 +1,5 @@
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -45,6 +46,32 @@ class LaunchPages(unittest.TestCase):
                     self.assertEqual(html.count('class="way-card"'), 4)
                     self.assertIn('id="donate"', html)
                     self.assertIn('href="https://example.org/donate"', html)
+
+    def test_new_choices_keep_the_designer_ids_and_require_admitted_train_assets(self):
+        data = build_help.load()
+        kinds = {"fill_form": "FB", "scan_form": "FF", "scan_table": "T"}
+        self.assertNotIn('value="fill_form"', build_help.build("en", data))
+        for kind, prefix in kinds.items():
+            code = f"{prefix}-02-01"
+            data["packages"].append(dict(id=code, verb=kind, size=2, pages=2, devices=["phone", "scanner", "copier"],
+                url="https://example.invalid/pack.pdf",code=code,split="train",origin="own_synthetic",
+                manifest_sha256="a"*64,admission_sha256="b"*64,pdf_sha256="c"*64))
+        with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+            path = Path(folder) / "packs.json"
+            path.write_text(json.dumps(data),encoding="utf-8")
+            admitted = build_help.load(path)
+            for lang in ("he", "en"):
+                html = build_help.build(lang, admitted)
+                for ident in ("get", "another", "upload", "none", "package", "pkg-name", "help-data"):
+                    self.assertIn(f'id="{ident}"', html)
+                for verb in kinds:
+                    self.assertIn(f'value="{verb}"', html)
+                    self.assertIn(f'data-steps="{verb}-scanner"', html)
+                self.assertIn('"size": ["2"]', html)
+            data["packages"][-1]["split"] = "dev"
+            path.write_text(json.dumps(data),encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "admitted TRAIN pack"):
+                build_help.load(path)
 
     def test_the_file_decides_the_marks_and_notes(self):
         table = {"title_he": "t", "title_en": "t", "set_he": "s", "set_en": "s", "main": "c", "best": {"c": []},
