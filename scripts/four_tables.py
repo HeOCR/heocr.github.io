@@ -771,7 +771,7 @@ def old_books_section(lang, data, config, scores, version):
         ours["figures"]["filtered"]["extra"] += (f'<small class="benchmark-fraction">{e(t["col_all_lines"])}: '
                                                  f'{main_sets.rel.percentage(over_all["value"])}</small>')
         ours["rank"] = ours["figures"]["filtered"]["value"]
-        ours["about"] = f'<small class="benchmark-fraction">{e(t["ours_old_kind"])}</small>{runs_about(lang, data)}'
+        ours["about"] = f'<small class="benchmark-fraction">{e(t["ours_old_kind"])}</small>{runs_about(lang, data, "old-books")}'
     rows = old_books_rows(lang, config, scores) + [ours]
     mark_best(rows, columns, config["families"])
     table = render(lang, "p-hist-open-table", t["old"], columns, [e(t["col_filtered"])], rows,
