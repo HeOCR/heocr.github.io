@@ -28,11 +28,14 @@ def data_block(ident: str, data: object) -> str:
     return f'<script type="application/json" id="{ident}">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
 
 
-def page(lang: str, page_key: str, title: str, desc: str, main: str, footer_lines: list[str], scripts: list[str], *, listed: bool) -> str:
+def page(lang: str, page_key: str, title: str, desc: str, main: str, footer_lines: list[str], scripts: list[str], *,
+         listed: bool, styles: tuple[str, ...] = (), main_class: str = "wrap") -> str:
     p = shell.prefix(lang)
     head = shell.head(lang, title, desc, page_key)
-    extra = f'<link rel="stylesheet" href="{p}{versioned("sentence.css")}">\n' + ("" if listed else '<meta name="robots" content="noindex">\n')
+    extra = "".join(f'<link rel="stylesheet" href="{p}{versioned(style)}">\n' for style in ("sentence.css", *styles))
+    if not listed:
+        extra += '<meta name="robots" content="noindex">\n'
     head = head.replace("</head>", extra + "</head>", 1).replace('<body class="site">', '<body class="site sentence-page">')
     js = "".join(f'<script src="{p}{versioned(s)}"></script>\n' for s in scripts)
-    return (head + shell.header(lang, page_key) + f'<main id="main" class="wrap">\n{main}</main>\n'
+    return (head + shell.header(lang, page_key) + f'<main id="main" class="{e(main_class)}">\n{main}</main>\n'
             + shell.footer(footer_lines, lang) + js + shell.tail(lang))

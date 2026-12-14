@@ -1,0 +1,102 @@
+/* heocr.org/help.html: ways to help. Loads after site.css, heocr-cta.css and sentence.css; uses the site's tokens only.
+   Logical properties throughout, so the Hebrew page mirrors with dir alone. */
+
+.help4 { --h4-gap: 20px; --h4-section: 72px; --h4-card-pad: 22px; padding-bottom: 8px; }
+.help4 .ico { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+[dir="rtl"] .help4 .ico.flip { transform: scaleX(-1); }
+
+/* ---------- head ---------- */
+.help4-head { padding-block: 40px 8px; max-width: 46em; }
+.help4-head h1 { margin: 0 0 16px; }
+.help4-head .lede { font-size: 1.15rem; line-height: 1.6; margin: 0; }
+
+/* ---------- the ways at a glance ---------- */
+.ways4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--h4-gap); margin: 30px 0 0; padding: 0; list-style: none; }
+.ways4.has-donation { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.way-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: var(--h4-card-pad); background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.way-card .glyph { width: 46px; height: 46px; display: grid; place-items: center; background: var(--accent-soft); border-radius: var(--radius); color: var(--accent); }
+.way-card .glyph .ico { width: 26px; height: 26px; }
+.way-card .n { position: absolute; top: 16px; inset-inline-end: 18px; font: 700 0.8rem/1 var(--font-mono); color: var(--muted); }
+.way-card h2 { margin: 4px 0 0; font: 700 1.15rem/1.3 var(--font-body); }
+.way-card p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.way-card .fit { display: inline-flex; align-self: flex-start; gap: 6px; align-items: center; padding: 1px 8px; background: var(--tag); border-radius: var(--radius); font: 600 0.76rem/1.6 var(--font-body); color: var(--text); }
+.way-card .go { margin-top: auto; padding-top: 6px; }
+/* the whole card is one link (its title), so a tap anywhere goes to the section */
+.way-card a.cover { position: static; color: inherit; text-decoration: none; }
+.way-card a.cover::after { content: ""; position: absolute; inset: 0; }
+.way-card a.cover:focus-visible { outline: none; }
+.way-card:has(a.cover:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.way-card:hover { border-color: var(--accent); }
+.way-card .btn-go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--accent); border-radius: var(--radius);
+  color: var(--accent); font-weight: 700; font-size: 0.95rem; background: var(--bg); }
+.way-card .btn-go .ico { width: 16px; height: 16px; }
+
+/* ---------- each way in full ---------- */
+.way { margin-top: var(--h4-section); padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 76px; }
+.way > header { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+.way > header .glyph { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); border-radius: var(--radius); }
+.way > header .glyph .ico { width: 24px; height: 24px; }
+.way h2 { margin: 0; font: 700 var(--fs-h2, 1.45rem)/1.3 var(--font-display); }
+.way h2 .n { font-family: var(--font-mono); color: var(--muted); font-weight: 500; margin-inline-end: 10px; }
+.way .intro { margin: 6px 0 0; font-size: 1.05rem; line-height: 1.6; max-width: 40em; }
+.way .why { color: var(--muted); font-size: 0.95rem; margin: 6px 0 0; max-width: 40em; }
+.way-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 22px; }
+.site .help4 .way-actions .btn { min-height: 48px; padding-inline: 20px; font-size: 1rem; font-weight: 700; gap: 9px; }
+.help4 .btn .ico { width: 18px; height: 18px; }
+.way-actions .more { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
+.way-actions .more .ico { width: 15px; height: 15px; }
+.way .note { margin: 14px 0 0; color: var(--muted); font-size: var(--fs-small); display: flex; gap: 8px; align-items: flex-start; }
+.way .note .ico { width: 16px; height: 16px; margin-top: 3px; }
+
+/* 1 · the chooser, unchanged in function, inside a frame */
+.chooser { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); padding: 10px 26px 4px; }
+.sentence-page .chooser .stage { padding-block: 18px 10px; text-align: start; }
+.sentence-page .chooser p.sentence { font: 700 clamp(1.3rem, 1rem + 1.6cqi, 1.9rem)/2 var(--font-body); margin: 0; max-width: none; }
+.chooser .under { max-width: none; margin: 0; padding-block: 4px 18px; }
+
+/* 2 · work tracks */
+.tracks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.tracks li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.tracks li .ico { width: 20px; height: 20px; color: var(--accent); margin-top: 2px; }
+.tracks strong { display: block; font-size: 1rem; }
+.tracks span { display: block; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+
+/* 3 · labeling: three short steps */
+.steps3 { display: flex; flex-wrap: wrap; gap: 10px 0; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: s; }
+.steps3 li { display: inline-flex; align-items: center; gap: 10px; padding-inline-end: 34px; position: relative; font-size: 0.98rem; }
+.steps3 li::before { counter-increment: s; content: counter(s); flex: none; width: 26px; height: 26px; display: grid; place-items: center; border: 1.5px solid var(--accent);
+  color: var(--accent); font: 700 0.82rem/1 var(--font-mono); }
+.steps3 li:not(:last-child)::after { content: ""; position: absolute; inset-inline-end: 10px; top: 50%; width: 14px; height: 1.5px; background: var(--line-strong); }
+
+/* 4 · donate: the promise, prominent and plain */
+.promise { margin: 20px 0 0; padding: 20px 22px; border: 2px solid var(--accent); border-radius: var(--radius); background: var(--accent-soft); display: flex; gap: 16px; align-items: flex-start; max-width: 46em; }
+.promise .ico { width: 30px; height: 30px; color: var(--accent); }
+.promise p { margin: 0; font: 700 1.2rem/1.55 var(--font-body); color: var(--text); }
+.way .pays { margin: 14px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+/* the which-tool hand-off stays last */
+.help4 .cta-next { margin-top: var(--h4-section); }
+
+/* ---------- widths ---------- */
+@container site (max-width: 1080px) {
+  .ways4, .ways4.has-donation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container site (max-width: 640px) {
+  .help4 { --h4-gap: 12px; --h4-section: 52px; --h4-card-pad: 18px; }
+  .help4-head { padding-top: 26px; }
+  .ways4, .ways4.has-donation { grid-template-columns: 1fr; }
+  .way-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: start; }
+  .way-card .glyph { grid-row: 1 / 4; width: 42px; height: 42px; }
+  .way-card h2 { margin: 0; padding-inline-end: 24px; }
+  .way-card .fit, .way-card .go { grid-column: 2; }
+  .way-card .go { padding-top: 2px; }
+  .way-card .btn-go { min-height: 40px; }
+  .chooser { padding: 4px 14px 0; }
+  .way > header { gap: 12px; }
+  .site .help4 .way-actions .btn { width: 100%; justify-content: center; }
+  .way-actions .more { margin-inline: auto; }
+  .steps3 { flex-direction: column; align-items: flex-start; }
+  .steps3 li:not(:last-child)::after { display: none; }
+  .promise { padding: 16px; gap: 12px; }
+  .promise p { font-size: 1.08rem; }
+}

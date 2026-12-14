@@ -11,6 +11,7 @@ import re
 import sys
 from html import escape as e
 from pathlib import Path
+from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cta  # noqa: E402
@@ -73,6 +74,98 @@ STR = {
 }
 
 
+LABEL_URL = "https://review.heocr.org/contribute"
+GITHUB_URL = "https://github.com/HeOCR"
+CONTRIBUTING_URL = f"{GITHUB_URL}/heocr/blob/main/CONTRIBUTING.md"
+DONATION_URL = ""
+
+ICONS = {
+    "print": '<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8"/><path d="M7 14h10v6.5H7z"/><path d="M7 11.5h1.5"/>',
+    "code": '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+    "label": '<rect x="3.5" y="4" width="17" height="16"/><path d="M7 9h6M7 13h4"/><path d="M13.5 15.5l2 2 4-4.5"/>',
+    "donate": '<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.3c-.6-.9-1.6-1.3-2.8-1.3-1.6 0-2.8.8-2.8 2 0 2.9 5.8 1.4 5.8 4.2 0 1.2-1.2 2-2.9 2-1.3 0-2.4-.5-3-1.4M12 6.3V8M12 16.2v1.6"/>',
+    "down": '<path d="M12 4v15M6 13l6 6 6-6"/>',
+    "external": '<path d="M11 5H5v14h14v-6"/><path d="M14 4h6v6M20 4l-9 9"/>',
+    "shield": '<path d="M12 3l8 3v6c0 4.5-3.5 7.8-8 9-4.5-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    "info": '<rect x="3.5" y="3.5" width="17" height="17"/><path d="M12 11v6M12 7v1"/>',
+    # work tracks
+    "synth": '<rect x="3.5" y="3.5" width="12" height="15"/><path d="M7 8h5M7 11.5h5M7 15h3"/><path d="M18.5 8.5v4M16.5 10.5h4M19 16v3M17.5 17.5h3"/>',
+    "model": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    "pen": '<path d="M4 20l1.5-4.5L16 5l3 3L8.5 18.5z"/><path d="M13.5 7.5l3 3"/>',
+    "table": '<rect x="3.5" y="4.5" width="17" height="15"/><path d="M3.5 9.5h17M3.5 14.5h17M10 9.5v10"/>',
+    "doc": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    "devices": '<rect x="2.5" y="5" width="13" height="10"/><path d="M1 18.5h16"/><rect x="17.5" y="8" width="5" height="11"/>',
+    "bench": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+}
+
+WAYS = {
+    "he": {
+        "lede": "HeOCR לומד לקרוא עברית מדפים אמיתיים, מקוד פתוח ומאנשים. בחרו את הדרך שמתאימה לכם.",
+        "ways_label": "דרכים לעזור",
+        "ways": [
+            ("print", "print", "להדפיס ולצלם", "מדפיסים כמה עמודים, או מעתיקים אותם בכתב יד, ומצלמים או סורקים.", "צריך מדפסת"),
+            ("dev", "code", "לעזור בפיתוח", "למי שכותבים קוד, מאמנים מודלים או עובדים עם נתונים.", "כותבים קוד"),
+            ("label", "label", "לתייג ולדרג ברשת", "מהמחשב או מהטלפון, בלי להדפיס: מדרגים דוגמאות ובודקים שורות.", "מכל מכשיר"),
+            ("donate", "donate", "לתרום כסף", "כל התרומה מיועדת להוצאות HeOCR.", "דרך עמותה"),
+        ],
+        "go": {"print": "להדפסה ולצילום", "dev": "למסלולי הפיתוח", "label": "לתיוג ברשת", "donate": "לתרומה"},
+        # 1
+        "p_h": "להדפיס ולצלם", "p_intro": "מדפיסים עמודים, או מדפיסים ומעתיקים אותם בכתב יד, ואז מצלמים או סורקים אותם.",
+        # 2
+        "d_h": "לעזור בפיתוח", "d_intro": "למי שכותבים קוד, מאמנים מודלים או עובדים עם נתונים. אלה מסלולי העבודה העיקריים שלנו:",
+        "tracks": [
+            ("synth", "נתונים סינתטיים טובים יותר", "מסמכים מחוללים שנראים אמיתיים, כתב יד, ואפקטים של סריקה וצילום."),
+            ("model", "מודלים גדולים וחזקים יותר", "קורא גדול יותר שרץ על המכשיר, ומודל שפה־ראייה למסמכים למצב GPU כבד."),
+            ("pen", "כתב יד", "קריאת עברית בכתב יד, כולל טפסים שמולאו ביד."),
+            ("table", "טבלאות וטפסים", "מבנה, תאים ושדות."),
+            ("doc", "מסמכים דיגיטליים", "קובצי PDF ו־Office: טקסט ומבנה."),
+            ("devices", "אפליקציות", "Android, אייפון ומחשב."),
+            ("bench", "מדדים והערכה", "מדידה הוגנת ופתוחה על סוגי טקסט רבים."),
+        ],
+        "d_btn": "ל־GitHub", "d_more": "מדריך התרומה",
+        # 3
+        "l_h": "לתייג ולדרג ברשת", "l_intro": "עוזרים מהמחשב או מהטלפון, בלי להדפיס: מדרגים דוגמאות של כתב יד סינתטי, בודקים שורות מסופקות ומסמנים טעויות.",
+        "l_steps": ["נכנסים עם Google או GitHub", "מסכימים פעם אחת לשחרור התיוגים ב־CC0", "מתחילים"],
+        "l_btn": "לאזור התיוג", "l_note": "ההשתתפות מגיל 18.",
+        # 4
+        "m_h": "לתרום כסף", "m_intro": "התרומות עוברות דרך עמותה.",
+        "promise": "100% מהתרומה ישוריינו אך ורק להוצאות פרויקט HeOCR. אין דמי טיפול, אין עלויות תפעוליות ואין שום שימוש אחר בכסף.",
+        "m_pays": "הכסף משלם על זמן אימון על כרטיסי GPU, על מחשוב בענן ועל אחסון.",
+        "m_btn": "לתרומה",
+    },
+    "en": {
+        "lede": "HeOCR learns to read Hebrew from real pages, open code and people. Choose the way that fits you.",
+        "ways_label": "Ways to help",
+        "ways": [
+            ("print", "print", "Print and photograph", "Print a few pages, or copy them by hand, then photograph or scan them.", "You need a printer"),
+            ("dev", "code", "Help with development", "For people who write code, train models or work with data.", "You write code"),
+            ("label", "label", "Label and rate online", "From your computer or phone, no printing: rate samples and check lines.", "Any device"),
+            ("donate", "donate", "Donate money", "All of your donation goes to HeOCR expenses.", "Through a nonprofit"),
+        ],
+        "go": {"print": "To printing", "dev": "To the work tracks", "label": "To labeling", "donate": "To donating"},
+        "p_h": "Print and photograph", "p_intro": "Print pages, or print and copy them by hand, then photograph or scan them.",
+        "d_h": "Help with development", "d_intro": "For people who write code, train models or work with data. These are our main work tracks:",
+        "tracks": [
+            ("synth", "Better synthetic data", "Realistic generated documents, handwriting, and scan and photo effects."),
+            ("model", "Bigger and stronger models", "A larger on-device reader, and a document vision-language model for a heavy GPU mode."),
+            ("pen", "Handwriting", "Reading handwritten Hebrew, including forms filled in by hand."),
+            ("table", "Tables and forms", "Structure, cells and fields."),
+            ("doc", "Digital documents", "PDF and Office files: text and structure."),
+            ("devices", "Apps", "Android, iPhone and desktop."),
+            ("bench", "Benchmarks and evaluation", "Fair, open measurement on many kinds of text."),
+        ],
+        "d_btn": "To GitHub", "d_more": "Contribution guide",
+        "l_h": "Label and rate online", "l_intro": "Help from your computer or phone, without printing: rate synthetic handwriting samples, check doubtful lines, label errors.",
+        "l_steps": ["Sign in with Google or GitHub", "Agree once that your labels are released under CC0", "Start"],
+        "l_btn": "To the labeling area", "l_note": "For ages 18 and over.",
+        "m_h": "Donate money", "m_intro": "Donations go through a nonprofit.",
+        "promise": "100% of your donation is reserved solely for HeOCR project expenses. No handling fees, no operating costs, and no other use of the money.",
+        "m_pays": "The money pays for GPU training time, cloud compute and storage.",
+        "m_btn": "Donate",
+    },
+}
+
+
 def load(path: Path = DATA) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     seen = set()
@@ -93,7 +186,7 @@ def load(path: Path = DATA) -> dict:
     return data
 
 
-def build(lang: str, data: dict) -> str:
+def chooser(lang: str, data: dict) -> str:
     t = STR[lang]
     words = " ".join((
         e(t["lead_in"]),
@@ -109,17 +202,83 @@ def build(lang: str, data: dict) -> str:
     )
     upload = f'<a class="btn" id="upload" href="{e(data["upload"])}?lang={lang}">{e(t["upload"])}</a>' if data["upload"] and data["upload_open"] else ""
     soon = "" if data["upload_open"] else f'<p class="warn">{e(t["soon"])}</p>\n'
-    main = (
-        f'<div class="stage">\n<h1 class="sentence">{words}</h1>\n</div>\n<div class="under">\n{steps}'
+    return (
+        f'<div class="stage">\n<p class="sentence">{words}</p>\n</div>\n<div class="under">\n{steps}'
         f'<div id="package" hidden>\n<p class="actions"><a class="btn primary" id="get" href="#" download>{e(t["get"])}</a>'
         f'<button class="btn" id="another" type="button">{e(t["another"])}</button></p>\n<p class="pkg" id="pkg-name"></p>\n</div>\n'
         f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n'
         + (f'<p class="actions">{upload}</p>\n' if upload else soon)
         + f'<p class="fine">{e(t["fine"])}</p>\n<p class="fine">{e(t["why"])}</p>\n</div>\n'
+    )
+
+
+def icon(name: str, *, flip: bool = False) -> str:
+    classes = "ico flip" if flip else "ico"
+    return f'<svg class="{classes}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+
+
+def section_head(number: int, key: str, glyph: str, title: str, intro: str) -> str:
+    return (f'<section class="way" id="{key}" aria-labelledby="{key}-h">\n'
+            f'<header><span class="glyph">{icon(glyph)}</span><div>'
+            f'<h2 id="{key}-h"><span class="n" aria-hidden="true">{number}</span>{e(title)}</h2>'
+            f'<p class="intro">{e(intro)}</p></div></header>\n')
+
+
+def ways_to_help(lang: str, print_chooser: str) -> str:
+    t = WAYS[lang]
+    if DONATION_URL:
+        url = urlsplit(DONATION_URL)
+        if url.scheme != "https" or not url.hostname:
+            raise SystemExit("DONATION_URL must be an HTTPS address")
+    grid_classes = "ways4 has-donation" if DONATION_URL else "ways4"
+    ways = [way for way in t["ways"] if way[0] != "donate" or DONATION_URL]
+    cards = "\n".join(
+        f'<li class="way-card"><span class="n" aria-hidden="true">{i}</span><span class="glyph">{icon(glyph)}</span>'
+        f'<h2><a class="cover" href="#{key}">{e(title)}</a></h2><p>{e(line)}</p><span class="fit">{e(fit)}</span>'
+        f'<span class="go" aria-hidden="true"><span class="btn-go">{e(t["go"][key])}{icon("down")}</span></span></li>'
+        for i, (key, glyph, title, line, fit) in enumerate(ways, 1)
+    )
+    tracks = "\n".join(
+        f'<li>{icon(glyph)}<div><strong>{e(title)}</strong><span>{e(line)}</span></div></li>'
+        for glyph, title, line in t["tracks"]
+    )
+    steps = "".join(f"<li>{e(step)}</li>" for step in t["l_steps"])
+    external = icon("external", flip=True)
+    donate = ""
+    if DONATION_URL:
+        donate = (
+            section_head(4, "donate", "donate", t["m_h"], t["m_intro"])
+            + f'<div class="promise">{icon("shield")}<p>{e(t["promise"])}</p></div><p class="pays">{e(t["m_pays"])}</p>\n'
+            + f'<div class="way-actions"><a class="btn primary" href="{e(DONATION_URL)}">{e(t["m_btn"])}{external}</a></div>\n</section>\n'
+        )
+    return (
+        f'<div class="help4-head"><h1>{e(STR[lang]["title"])}</h1><p class="lede">{e(t["lede"])}</p></div>\n'
+        f'<nav aria-label="{e(t["ways_label"])}"><ul class="{grid_classes}">\n{cards}\n</ul></nav>\n'
+        + section_head(1, "print", "print", t["p_h"], t["p_intro"])
+        + f'<div class="chooser">\n{print_chooser}</div>\n</section>\n'
+        + section_head(2, "dev", "code", t["d_h"], t["d_intro"])
+        + f'<ul class="tracks">\n{tracks}\n</ul>\n'
+        + f'<div class="way-actions"><a class="btn primary" href="{GITHUB_URL}">{e(t["d_btn"])}{external}</a>'
+        + f'<a class="more" href="{CONTRIBUTING_URL}">{e(t["d_more"])}{external}</a></div>\n</section>\n'
+        + section_head(3, "label", "label", t["l_h"], t["l_intro"])
+        + f'<ol class="steps3">{steps}</ol>\n'
+        + f'<div class="way-actions"><a class="btn primary" id="label-link" href="{LABEL_URL}">{e(t["l_btn"])}{external}</a></div>\n'
+        + f'<p class="note">{icon("info")}{e(t["l_note"])}</p>\n</section>\n'
+        + donate
+    )
+
+
+def build(lang: str, data: dict) -> str:
+    t = STR[lang]
+    main = (
+        ways_to_help(lang, chooser(lang, data))
         + cta.next_ask(lang, "help_next")
         + sentence.data_block("help-data", {"lang": lang, "labels": {"package": t["package"], "sheets": t["sheets"]}, "upload": data["upload"], "packages": data["packages"]})
     )
-    return sentence.page(lang, "help", t["title"], t["desc"], main, [f'<p>{e(t["footer"])}</p>'], ["sentence.js", "help.js"], listed=shell.HELP_LIVE)
+    return sentence.page(
+        lang, "help", t["title"], t["desc"], main, [f'<p>{e(t["footer"])}</p>'],
+        ["sentence.js", "help.js"], listed=shell.HELP_LIVE, styles=("heocr-help.css",), main_class="wrap help4",
+    )
 
 
 def main() -> None:
