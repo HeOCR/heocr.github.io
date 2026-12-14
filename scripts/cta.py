@@ -10,6 +10,7 @@ from html import escape as e
 T = {
     "he": {
         "help": "אני רוצה לעזור!",
+        "contribute": "לתרום",
         "help_line": "מדפיסים כמה עמודים, מצלמים בטלפון ומעלים. התמונות שלכם מלמדות את HeOCR לקרוא עברית.",
         "ask": "באיזה כלי כדאי לי להשתמש?",
         "sentence": 'אני רוצה לחלץ טקסט מ<span class="cta-pick">מסמכים משרדיים</span> <span class="cta-pick">בדפוס חדש</span>',
@@ -24,6 +25,7 @@ T = {
     },
     "en": {
         "help": "I want to help!",
+        "contribute": "Contribute",
         "help_line": "Print a few pages, photograph them with your phone and upload them. Your photos teach HeOCR to read Hebrew.",
         "ask": "Which tool should I use?",
         "sentence": 'I want to extract text from <span class="cta-pick">office documents</span> <span class="cta-pick">in modern print</span>',
@@ -59,6 +61,10 @@ def ask_full(lang):
 
 def help_small(lang, current=False):
     return (f'<a class="cta-help-sm" href="help.html"{" aria-current=\"page\"" if current else ""}>{ICON_SMALL}{T[lang]["help"]}</a>')
+
+
+def contribute(lang):
+    return f'<a class="btn" href="https://review.heocr.org/app/?lang={lang}#open">{T[lang]["contribute"]}</a>'
 
 
 def ask_small(lang):

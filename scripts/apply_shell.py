@@ -243,6 +243,7 @@ def home_layout(lang: str, text: str) -> str:
         '<div class="links">\n'
         + f'      <a class="btn{"" if shell.HELP_LIVE else " primary"}" href="download.html">{html.escape(t["download"])}</a>\n'
         f'      <a class="btn" href="benchmarks.html">{html.escape(t["bench"])}</a>\n'
+        f'      {cta.contribute(lang)}\n'
         f'      <a class="btn" href="{ORG}">GitHub</a>\n'
         '    </div>\n'
         + (cta.doors(lang) if shell.HELP_LIVE else "")

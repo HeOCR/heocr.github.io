@@ -110,7 +110,8 @@ def build(lang: str, data: dict) -> str:
     upload = f'<a class="btn" id="upload" href="{e(data["upload"])}?lang={lang}">{e(t["upload"])}</a>' if data["upload"] and data["upload_open"] else ""
     soon = "" if data["upload_open"] else f'<p class="warn">{e(t["soon"])}</p>\n'
     main = (
-        f'<div class="stage">\n<h1 class="sentence">{words}</h1>\n</div>\n<div class="under">\n{steps}'
+        f'<div class="stage">\n<h1 class="sentence">{words}</h1>\n</div>\n<div class="under">\n'
+        f'<p class="actions">{cta.contribute(lang)}</p>\n{steps}'
         f'<div id="package" hidden>\n<p class="actions"><a class="btn primary" id="get" href="#" download>{e(t["get"])}</a>'
         f'<button class="btn" id="another" type="button">{e(t["another"])}</button></p>\n<p class="pkg" id="pkg-name"></p>\n</div>\n'
         f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n'
