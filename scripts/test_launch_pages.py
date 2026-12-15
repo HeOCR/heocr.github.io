@@ -1,4 +1,5 @@
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -21,11 +22,20 @@ class LaunchPages(unittest.TestCase):
         packages = data["packages"]
         if not packages and not data["upload_open"]:
             self.skipTest("waiting for the published package list")
-        for verb in build_help.VERBS:
+        for verb in ("print",):
             for size in build_help.SIZES:
                 for device in build_help.DEVICES:
                     got = [p for p in packages if p["verb"] == verb and p["size"] == size and device in p["devices"]]
                     self.assertGreaterEqual(len(got), 10, (verb, size, device))
+
+    def test_writing_goes_to_the_signed_in_picker_without_legacy_links(self):
+        data = build_help.load()
+        self.assertFalse(any(row["verb"] == "write" for row in data["packages"]))
+        for lang in ("he", "en"):
+            html = build_help.build(lang, data)
+            self.assertIn("https://review.heocr.org/write/print", html)
+            self.assertIn(build_help.STR[lang]["choose_genre"], html)
+            self.assertNotIn("/write/W-", html)
 
     def test_help_has_one_open_contribution_link_and_three_ways(self):
         for lang in ("he", "en"):
@@ -45,6 +55,34 @@ class LaunchPages(unittest.TestCase):
                     self.assertEqual(html.count('class="way-card"'), 4)
                     self.assertIn('id="donate"', html)
                     self.assertIn('href="https://example.org/donate"', html)
+
+    def test_new_choices_keep_the_designer_ids_and_require_admitted_train_assets(self):
+        data = build_help.load()
+        data["packages"] = [p for p in data["packages"] if p["verb"] in build_help.VERBS]
+        kinds = {"fill_form": "FB", "scan_form": "FF", "scan_table": "T"}
+        self.assertNotIn('value="fill_form"', build_help.build("en", data))
+        for kind, prefix in kinds.items():
+            code = f"{prefix}-02-01"
+            data["packages"].append(dict(id=code, verb=kind, size=2, pages=2, devices=["phone", "scanner", "copier"],
+                url="https://example.invalid/pack.pdf",code=code,split="train",origin="own_synthetic",
+                manifest_sha256="a"*64,admission_sha256="b"*64,pdf_sha256="c"*64))
+        with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+            path = Path(folder) / "packs.json"
+            path.write_text(json.dumps(data),encoding="utf-8")
+            admitted = build_help.load(path)
+            for lang in ("he", "en"):
+                html = build_help.build(lang, admitted)
+                for ident in ("get", "another", "upload", "none", "package", "pkg-name", "help-data"):
+                    self.assertIn(f'id="{ident}"', html)
+                for verb in kinds:
+                    self.assertNotIn(f'value="{verb}"', html)
+                    self.assertIn(f'"{verb}": "{build_help.STR[lang]["verb"][verb]}"', html)
+                    self.assertIn(f'data-steps="{verb}-scanner"', html)
+                self.assertIn('"size": ["2"]', html)
+            data["packages"][-1]["split"] = "dev"
+            path.write_text(json.dumps(data),encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "admitted TRAIN pack"):
+                build_help.load(path)
 
     def test_the_file_decides_the_marks_and_notes(self):
         table = {"title_he": "t", "title_en": "t", "set_he": "s", "set_en": "s", "main": "c", "best": {"c": []},

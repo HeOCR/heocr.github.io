@@ -1,0 +1,30 @@
+name: Contribution chooser pages
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/help-pages.yml'
+      - 'help.html'
+      - 'en/help.html'
+      - 'help.js'
+      - 'help/packages.json'
+      - 'sentence.js'
+      - 'scripts/build_help.py'
+      - 'scripts/test_launch_pages.py'
+      - 'scripts/sentence.py'
+      - 'scripts/shell.py'
+      - 'scripts/cta.py'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -B scripts/build_help.py --check
+      - run: node --check help.js
+      - run: python -B -m unittest test_launch_pages
+        working-directory: scripts

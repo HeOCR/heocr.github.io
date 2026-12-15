@@ -21,6 +21,10 @@ import shell  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "help" / "packages.json"
 VERBS = ("print", "write")
+PRINT_SCAN_KINDS = {"fill_form": "FB", "scan_form": "FF", "scan_table": "T"}
+PACK_PREFIX = {"print": "P", **PRINT_SCAN_KINDS}
+PACK_ORIGINS = {"own_synthetic", "cc0", "public_domain"}
+DIGEST = re.compile(r"[a-f0-9]{64}")
 DEVICES = ("phone", "scanner", "copier")
 SIZES = (2, 5, 10, 15, 20, 30)
 
@@ -30,10 +34,17 @@ STR = {
         "desc": "עזרו ללמד מחשבים לקרוא עברית: מדפיסים כמה עמודים, מצלמים או סורקים, ומעלים.",
         "lead_in": "אני רוצה", "pages": "עמודים",
         "verb_label": "מה עושים", "device_label": "במה", "size_label": "כמה עמודים",
-        "verb": {"print": "להדפיס ולצלם", "write": "להדפיס ולכתוב"},
+        "verb": {"print": "להדפיס ולצלם", "write": "להדפיס ולכתוב", "fill_form": "למלא טופס ביד",
+                 "scan_form": "להדפיס ולצלם טופס מלא", "scan_table": "להדפיס ולצלם טבלאות"},
         "device": {"phone": "בטלפון", "scanner": "בסורק", "copier": "במכונת צילום"},
         "print_step": "הורידו את הקובץ והדפיסו אותו על נייר A4, בגודל מלא (100%), בצד אחד של הדף.",
-        "write_step": "הורידו את הקובץ, הדפיסו על נייר A4 בגודל מלא (100%), והעתיקו בכתב ידכם את הטקסט המודפס במקום המסומן.",
+        "choose_genre": "לבחירת סוג הטקסט", "written_only": "צלמו או סרקו רק את דפי הכתיבה.",
+        "write_step": "היכנסו עם Google או GitHub ובחרו סוג טקסט. בכל הורדה תקבלו טקסטים חדשים. הדפיסו על דפי A4 בצד אחד והעתיקו כל שורה לדף הכתיבה עם הקוד המתאים.",
+        "fill_form_step": "הדפיסו על נייר A4 בגודל 100% או בהתאמה לעמוד. מלאו את הטופס לפי דף הערכים המצורף, בכתב ידכם. השתמשו רק בערכים שניתנו.",
+        "scan_form_step": "הדפיסו את הטופס המלא על נייר A4 בגודל 100% או בהתאמה לעמוד.",
+        "scan_table_step": "הדפיסו את הטבלאות על נייר A4 בגודל 100% או בהתאמה לעמוד.",
+        "capture_only": "השאירו אצלכם את דפי הערכים וההוראות.",
+        "capture_sheets": "{n} עמודים לצילום או לסריקה",
         "cover": "את דף ההוראות, הראשון בקובץ, אין צורך לצלם.", "sheets": "{n} עמודים ודף הוראות",
         "capture": {
             "phone": "צלמו כל עמוד בנפרד בטלפון. כל הדף צריך להיכנס לתמונה, כולל הקוד שעליו. צילום רגיל מספיק.",
@@ -53,10 +64,17 @@ STR = {
         "desc": "Help computers learn to read Hebrew: print a few pages, photograph or scan them, and upload.",
         "lead_in": "I want to", "pages": "pages",
         "verb_label": "What to do", "device_label": "With what", "size_label": "How many pages",
-        "verb": {"print": "print and photograph", "write": "print and handwrite"},
+        "verb": {"print": "print and photograph", "write": "print and handwrite", "fill_form": "fill a blank form by hand",
+                 "scan_form": "print and capture a filled form", "scan_table": "print and capture tables"},
         "device": {"phone": "with my phone", "scanner": "with a scanner", "copier": "with a photocopier"},
         "print_step": "Download the file and print it on A4 paper at full size (100%), one side of each sheet.",
-        "write_step": "Download the file, print it on A4 at full size (100%), and copy the printed Hebrew text by hand in the marked space.",
+        "choose_genre": "Choose a genre", "written_only": "Include only the sheets you wrote on.",
+        "write_step": "Sign in with Google or GitHub and choose a genre. Each download gives you new texts. Print one-sided on A4 and copy each line onto the writing sheet with the matching code.",
+        "fill_form_step": "Print on A4 at 100% or fit to page. Fill the form by hand using only the values on the attached copy sheet.",
+        "scan_form_step": "Print the filled form on A4 at 100% or fit to page.",
+        "scan_table_step": "Print the tables on A4 at 100% or fit to page.",
+        "capture_only": "Capture the worksheet or table pages with their codes visible. Keep any instruction or values sheets for yourself.",
+        "capture_sheets": "{n} pages to capture",
         "cover": "The first sheet, the instructions, does not need to be photographed.", "sheets": "{n} pages and an instruction sheet",
         "capture": {
             "phone": "Photograph each page separately with your phone. The whole sheet must be in the picture, with its code. An ordinary photo is fine.",
@@ -173,21 +191,27 @@ def load(path: Path = DATA) -> dict:
         if p["id"] in seen:
             raise SystemExit(f"{path.name}: package {p['id']} twice")
         seen.add(p["id"])
-        if p["verb"] not in VERBS or p["size"] not in SIZES or not p["devices"] or set(p["devices"]) - set(DEVICES):
+        if p["verb"] not in PACK_PREFIX or p["size"] not in SIZES or not p["devices"] or set(p["devices"]) - set(DEVICES):
             raise SystemExit(f"{path.name}: package {p['id']}: unknown verb, size or device")
         if not p["url"].startswith("https://") or not p["code"]:
             raise SystemExit(f"{path.name}: package {p['id']}: needs a https url and a code")
     if data["upload"] is not None and not data["upload"].startswith("https://review.heocr.org/"):
         raise SystemExit(f"{path.name}: upload must be on review.heocr.org")
-    for p in data["packages"]:                # review.heocr.org reads exactly this form (P print, W handwriting)
-        m = re.fullmatch(r"([PW])-(\d\d)-(0[1-9]|[1-9]\d)", p["id"])
-        if not m or m[1] != {"print": "P", "write": "W"}[p["verb"]] or int(m[2]) != p["size"]:
+    for p in data["packages"]:
+        m = re.fullmatch(r"(P|FB|FF|T)-(\d\d)-(0[1-9]|[1-9]\d)", p["id"])
+        if not m or m[1] != PACK_PREFIX[p["verb"]] or int(m[2]) != p["size"]:
             raise SystemExit(f"{path.name}: package id {p['id']} does not match its verb and size")
+        if p["verb"] in PRINT_SCAN_KINDS and (p.get("split") != "train" or p.get("origin") not in PACK_ORIGINS
+                or p["code"] != p["id"] or p.get("pages") != p["size"]
+                or not all(isinstance(p.get(key), str) and DIGEST.fullmatch(p[key])
+                           for key in ("manifest_sha256", "admission_sha256", "pdf_sha256"))):
+            raise SystemExit(f"{path.name}: {p['id']} needs a pinned, eval-admitted TRAIN pack")
     return data
 
 
-def chooser(lang: str, data: dict) -> str:
+def chooser(lang: str, data: dict, active: tuple[str, ...]) -> str:
     t = STR[lang]
+    # The Worker activates the new choices. Render legacy choices while its catalogue is loading.
     words = " ".join((
         e(t["lead_in"]),
         sentence.pick("verb", t["verb_label"], [(v, t["verb"][v]) for v in VERBS], "print"),
@@ -197,18 +221,22 @@ def chooser(lang: str, data: dict) -> str:
     ))
     steps = "".join(
         f'<ol data-steps="{v}-{d}"{"" if (v, d) == ("print", "phone") else " hidden"}>\n'
-        f'<li>{e(t[v + "_step"])}</li>\n<li>{e(t["capture"][d])} {e(t["cover"])}</li>\n<li>{e(t["upload_step"])}</li>\n</ol>\n'
-        for v in VERBS for d in DEVICES
+        f'<li>{e(t[v + "_step"])}</li>\n<li>{e(t["capture"][d])} {e(t["written_only"] if v == "write" else t["cover"] if v == "print" else t["capture_only"])}</li>\n'
+        f'<li>{e(t["upload_step"])}</li>\n</ol>\n'
+        for v in active for d in DEVICES
     )
     upload = f'<a class="btn" id="upload" href="{e(data["upload"])}?lang={lang}">{e(t["upload"])}</a>' if data["upload"] and data["upload_open"] else ""
+    forms = any(p["verb"] in ("fill_form", "scan_form") for p in data["packages"])
+    prefix = "../" if lang == "en" else ""
+    notices = f'<a id="pack-fonts" href="{prefix}help/forms-inv-font-notices.txt" hidden>SIL OFL 1.1</a>' if forms else ""
     soon = "" if data["upload_open"] else f'<p class="warn">{e(t["soon"])}</p>\n'
     return (
         f'<div class="stage">\n<p class="sentence">{words}</p>\n</div>\n<div class="under">\n{steps}'
-        f'<div id="package" hidden>\n<p class="actions"><a class="btn primary" id="get" href="#" download>{e(t["get"])}</a>'
-        f'<button class="btn" id="another" type="button">{e(t["another"])}</button></p>\n<p class="pkg" id="pkg-name"></p>\n</div>\n'
+        f'<div id="package" hidden>\n<p class="actions"><a class="btn primary" id="get" data-genre="{e(t["choose_genre"])}" href="#" download>{e(t["get"])}</a>'
+        f'<button class="btn" id="another" type="button">{e(t["another"])}</button></p>\n<p class="pkg" id="pkg-name"></p>{notices}\n</div>\n'
         f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n'
         + (f'<p class="actions">{upload}</p>\n' if upload else soon)
-        + f'<p class="fine">{e(t["fine"])}</p>\n<p class="fine">{e(t["why"])}</p>\n</div>\n'
+        + f'<p class="fine" id="print-privacy">{e(t["fine"])}</p>\n<p class="fine">{e(t["why"])}</p>\n</div>\n'
     )
 
 
@@ -270,10 +298,21 @@ def ways_to_help(lang: str, print_chooser: str) -> str:
 
 def build(lang: str, data: dict) -> str:
     t = STR[lang]
+    active = VERBS + tuple(k for k in PRINT_SCAN_KINDS if any(p["verb"] == k for p in data["packages"]))
+    rules = {"driver": "verb", "allowed": {
+        verb: {"size": [str(s) for s in SIZES if verb in VERBS or any(
+            p["verb"] == verb and p["size"] == s for p in data["packages"])],
+               "device": [d for d in DEVICES if verb in VERBS or any(
+                   p["verb"] == verb and d in p["devices"] for p in data["packages"])]}
+        for verb in active
+    }}
     main = (
-        ways_to_help(lang, chooser(lang, data))
+        ways_to_help(lang, chooser(lang, data, active))
         + cta.next_ask(lang, "help_next")
-        + sentence.data_block("help-data", {"lang": lang, "labels": {"package": t["package"], "sheets": t["sheets"]}, "upload": data["upload"], "packages": data["packages"]})
+        + (sentence.data_block("sentence-rules", rules) if len(active) > len(VERBS) else "")
+        + sentence.data_block("help-data", {"lang": lang, "writing": "https://review.heocr.org/write/print", "labels": {"package": t["package"], "sheets": t["sheets"],
+            "capture_sheets": t["capture_sheets"]}, "upload": data["upload"], "packages": data["packages"],
+            "new_verbs": {v: t["verb"][v] for v in active[len(VERBS):]}})
     )
     return sentence.page(
         lang, "help", t["title"], t["desc"], main, [f'<p>{e(t["footer"])}</p>'],
