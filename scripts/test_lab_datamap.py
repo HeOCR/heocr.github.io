@@ -1,0 +1,118 @@
+import json
+import re
+import unittest
+
+import build_lab_datamap as lab
+import lab_counts
+import lab_sources
+
+
+class LabMap(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.lock = json.loads(lab.LOCK.read_text())
+        cls.version, cls.tests = lab.benchmarks()
+
+    def test_aggregate_boundary(self):
+        for invalid in (
+            {"lines": "5"},
+            {"pages": -1},
+            {"pages": True},
+            {"ids": 1},
+            {"files": ["sample"]},
+            {"lines": 3, "detail": "text"},
+        ):
+            with self.assertRaises(ValueError):
+                lab.numbers(invalid, 0)
+        for record in self.lock["training"].values():
+            self.assertNotIn("test", record)
+            self.assertNotIn("dev", record)
+        for _, counts in self.tests.values():
+            self.assertLessEqual(counts.keys(), {"pages", "lines", "images", "files"})
+            lab.numbers(counts, 1)
+
+    def test_public_inventory(self):
+        rows = json.loads(lab_counts.SNAPSHOT.read_text())
+        lab_counts.validate(rows)
+        self.assertEqual(len(rows), 18)
+        self.assertEqual(set().union(*map(set, lab_counts.TRACK_ROWS.values())), set(range(len(rows))))
+        for invalid in ({"ids": 1}, {"note": "private"}, {"lines": True}, {"lines": -1}, {"lines": "225"}):
+            with self.assertRaises(ValueError):
+                lab_counts.validate([{**rows[0], **invalid}, *rows[1:]])
+        with self.assertRaises(ValueError):
+            lab_counts.validate(rows[:-1])
+        with self.assertRaises(ValueError):
+            lab_counts.project(lab_counts.SNAPSHOT)
+        for idx in (3, 8, 11, 15, 16):
+            bad = [dict(row) for row in rows]
+            bad[idx]["lines" if idx == 11 else "pages"] += 100
+            with self.assertRaises(ValueError):
+                lab_counts.validate(bad)
+
+    def test_sizes_are_scoped_and_incomplete_counts_stay_unknown(self):
+        rows = json.loads(lab_counts.SNAPSHOT.read_text())
+        for i in range(2):
+            sizes, forms = lab.inventory("forms", rows, i)
+            planned = ("מתוכנן", "Planned")[i]
+            self.assertEqual(sizes, {"DEV": planned, "TEST": planned})
+            self.assertEqual(forms.count(">250<"), 2)
+            self.assertEqual(forms.count(">8<"), 2)
+            sizes, mobile = lab.inventory("mobile", rows, i)
+            self.assertIn(">156<", sizes["DEV"])
+            self.assertIn("—", mobile)
+            self.assertNotIn("1,929", mobile)
+            _, hw = lab.inventory("nc", rows, i)
+            self.assertEqual(hw.count("—"), 3)
+            for n in (225, 266, 156, 78, 39, 31, 76, 29):
+                self.assertIn(f">{n}<", hw)
+            _, tables = lab.inventory("tables", rows, i)
+            self.assertIn(">9,125<", tables)
+            self.assertIn("—", tables)
+            self.assertIn(">474<", lab.inventory("modern", rows, i)[1])
+            self.assertIn(">364<", lab.inventory("historical", rows, i)[1])
+            self.assertIn(">593<", lab.inventory("pointed", rows, i)[1])
+
+    def test_public_sources_only(self):
+        self.assertEqual(self.version, self.lock["engine"])
+        for name, record in self.lock["cards"].items():
+            self.assertRegex(record["sha256"], r"^[0-9a-f]{64}$")
+            if "repo" in record:
+                self.assertNotIn("-full", record["repo"])
+                self.assertRegex(record["revision"], r"^[a-f0-9]{40}$")
+        for record in self.lock["manifests"].values():
+            self.assertEqual(set(record), {"public_rows", "revision", "sha256"})
+            self.assertIs(type(record["public_rows"]), int)
+        with self.assertRaises(ValueError):
+            lab_sources.count("unrelated 37", r"(\d+) lines")
+
+    def test_shell_rows_and_graphs(self):
+        for lang in lab.shell.LANGS:
+            page = lab.page(lang, self.lock, self.tests)
+            self.assertEqual(page, (lab.ROOT / lab.shell.site_path(lang, "lab") / "index.html").read_text())
+            self.assertIn('href="../lab/" aria-current="page"', page)
+            self.assertNotIn("eval_refs", page)
+            self.assertNotIn("restricted-eval", page)
+            self.assertNotIn("foot-partner", page)
+            self.assertEqual(page.count('role="tab"'), len(lab.TRACKS))
+            bench = (lab.ROOT / lab.shell.site_path(lang, "bench")).read_text()
+            for fragment in re.findall(r'benchmarks.html#([^"]+)', page):
+                self.assertIn(f'id="{fragment}"', bench)
+            for article in re.findall(r"<article.*?</article>", page, re.S):
+                edges = re.findall(r'data-id="(.*?)" data-to="(.*?)"', article)
+                ids = dict(edges)
+                self.assertEqual(len(ids), len(edges))
+                self.assertEqual(ids["out"], "")
+                for source, targets in edges:
+                    for target in targets.split():
+                        self.assertIn(target, ids)
+                        self.assertEqual(source == "counts", target in ("dev", "test"))
+
+    def test_stages_and_units(self):
+        training = self.lock["training"]
+        self.assertIn("samples", training["reader-modern"]["train"])
+        self.assertNotIn("lines", training["reader-modern"]["train"])
+        for key in ("reader-pointed", "reader-handwriting-mobile", "tess-modern"):
+            self.assertEqual(
+                training[key]["train"]["lines"], sum(x["lines"] for x in training[key]["sources"].values())
+            )
+        self.assertEqual(set(self.lock["mobile"]), {"android", "ios"})

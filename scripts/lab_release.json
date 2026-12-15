@@ -1,0 +1,291 @@
+{
+  "engine": "0.4.15",
+  "registry_sha256": "e48e0b50326a22f5b27a2f1046d7edb9798ae8ff505ddeb02d4f67dbf62b1552",
+  "rules": {
+    "tables": "231030359f876aa3e534d3f213d427743fb039e63c9fe8f9250da9b38c8c7257",
+    "forms": "29bf525cb5e47b86c46b6cdbd87e71ceeb21f02433d79571354dd58374f91267",
+    "fields": "1556a22b90a7bf0cfb6bc253879f8534d6a3eb44fb4242d248f6027fa7852b20",
+    "marks": "5b00e776b66e8c30b2fa32a88319e0e811544f0bd1d29962c029b5ce396a6de0",
+    "office": "6e4cef73c416ae6a3a269c75d79c02ca20e8e36c740745179729593eb431b161",
+    "pdf": "4d6e31a7f526b6cece197b2a03014972804399f9b6b7ddd9b01395526d76fca4"
+  },
+  "mobile": {
+    "android": "a05fdc69bbb2f7cc7c3461bed997ac95cd70d9174da401eac8be8722aecde8a8",
+    "ios": "a05fdc69bbb2f7cc7c3461bed997ac95cd70d9174da401eac8be8722aecde8a8"
+  },
+  "manifests": {
+    "pairs": {
+      "revision": "c4376626813153a2b61ebbec8f60b3f14236a427",
+      "sha256": "e5e9990aae85ef3ea1b38f4e5abfb37b685f8d1976515204abbe00a45a10e4da",
+      "public_rows": 47979
+    },
+    "vilna": {
+      "revision": "70ebb7114c3513e162559a674485cc0a0a0a12b5",
+      "sha256": "42b60261af258f5fdc6572ac7e55913bef4cb8a67d7be87839162172c04e4101",
+      "public_rows": 119939
+    }
+  },
+  "cards": {
+    "reader-modern": {
+      "repo": "HeOCR/heocr-reader-modern",
+      "revision": "569a601b9349deb7ed743b28cb3a5d204966f0a5",
+      "sha256": "e325e45b63b8268119c83b20b3cd7dc28b2686c385cb4df6cc6aed781e1922e5",
+      "version": "v1.0",
+      "licence": "apache-2.0"
+    },
+    "reader-print": {
+      "repo": "HeOCR/heocr-reader-print",
+      "revision": "b273382ed4cdfe4c8939ed9f3192dbf9f1c366af",
+      "sha256": "bae449625a31bc4066ec5042e530b880ea2e1607525bcb9c91e3a4d3a69d46b9",
+      "version": "v1.1",
+      "licence": "apache-2.0"
+    },
+    "reader-pointed": {
+      "repo": "HeOCR/heocr-reader-pointed",
+      "revision": "d3434bc477926c51e1901ecef1af48beb744ba66",
+      "sha256": "f6990812a1d9ea38f6ff63470dbd4544f797f15b968dfa2030b7ab22d21ea33d",
+      "version": "v1.0",
+      "licence": "apache-2.0"
+    },
+    "reader-handwriting": {
+      "repo": "HeOCR/heocr-reader-handwriting",
+      "revision": "72cf80e96d29636979009efa5e55132e67104677",
+      "sha256": "f371d3b430e1c6f6ba8e41e4fb4870a890c2e238027329446a8af5cf6d1f51c5",
+      "version": "v1.2",
+      "licence": "apache-2.0"
+    },
+    "tess-modern": {
+      "repo": "HeOCR/heocr-tess-modern",
+      "revision": "e1467be8efaba0b2878a31d878eb2085eb70548c",
+      "sha256": "0a2cdff30bbfe3440aaa69b7e4d716d24e3b497ab2bec5171e575d9e56b06d49",
+      "version": "v1.0",
+      "licence": "apache-2.0"
+    },
+    "tess-oldprint": {
+      "repo": "HeOCR/heocr-tess-oldprint",
+      "revision": "57d1addb7dd5bfc4c1ef94c0862f4a75990a75ba",
+      "sha256": "b14e4884d7b9f4b85927b47d028d7f7c842af80e01d5f92314b64ad69d5fb416",
+      "version": "v1.2",
+      "licence": "apache-2.0"
+    },
+    "tess-literature": {
+      "repo": "HeOCR/heocr-tess-literature",
+      "revision": "ccac07846d66dcf6d408df3633a561916ea0b6b8",
+      "sha256": "6ccfd079ba01b495271c15b22df2cec29f10cfe25e62df5299b6229e804663b2",
+      "version": "v1.1",
+      "licence": "apache-2.0"
+    },
+    "tess-pointed": {
+      "repo": "HeOCR/heocr-tess-pointed",
+      "revision": "729d1dd7202b29dae8985bcaa229788aa13c0256",
+      "sha256": "cd1e7c9f807dedc1ba28630d06edc5e36c442a17f5b6151fe3592239dd7b8a7a",
+      "version": "v1.0",
+      "licence": "apache-2.0"
+    },
+    "reader-handwriting-nc": {
+      "repo": "HeOCR/heocr-reader-handwriting-nc",
+      "revision": "a8439bc6a9ab392b0fd89a84385c5cc62c753aa4",
+      "sha256": "5435c828325fb84bd08b6c1ec5b090c796f6927153935ca1a1db610be5e92481",
+      "version": "v1.0",
+      "licence": "cc-by-nc-sa-4.0"
+    },
+    "reader-handwriting-mobile": {
+      "repo": "HeOCR/heocr-reader-handwriting-mobile",
+      "revision": "34df66cec5b8680cd4007e9de18044e84a60ab99",
+      "sha256": "24cb8dafc1a3805eeaa441a79f717f7b5307fef30bd32e418783eb4564cb96c2",
+      "version": "v1.0",
+      "licence": "apache-2.0"
+    },
+    "upstream": {
+      "repo": "itayinbar/Mishkefet-v1",
+      "revision": "16380452d62839f369c36f17312c94d5d1af1768",
+      "sha256": "8b978a389c9aecc2d03871df7a842ce848dd303681030e82059b2c537f640a5c"
+    },
+    "orient-v1": {
+      "sha256": "ed1ae351069ff5ef8ba9023a28dda788588b48196e3b9baae3e2c690467a1443",
+      "licence": "Apache-2.0",
+      "version": "v1"
+    },
+    "ppocrv5_mobile_det": {
+      "sha256": "0808e5625003dfe6f97cbdda9db4fbc1f6b1bdb6079c44ecacaded36159d56ab",
+      "licence": "Apache-2.0",
+      "version": "v5"
+    }
+  },
+  "training": {
+    "reader-modern": {
+      "sources": {
+        "rivok": {},
+        "pairs": {},
+        "official": {},
+        "sheets": {},
+        "rendered": {}
+      },
+      "train": {
+        "samples": 14000000
+      }
+    },
+    "reader-print": {
+      "sources": {
+        "rivok": {},
+        "pairs": {},
+        "official": {},
+        "sheets": {},
+        "rendered": {},
+        "vilna": {
+          "lines": 123032
+        }
+      },
+      "train": {
+        "samples": 16000000
+      }
+    },
+    "tess-modern": {
+      "sources": {
+        "phone": {
+          "pages": 60,
+          "lines": 700
+        },
+        "rivok": {
+          "lines": 300
+        }
+      },
+      "train": {
+        "lines": 1000
+      }
+    },
+    "tess-oldprint": {
+      "sources": {
+        "books": {},
+        "rivok": {},
+        "historical": {}
+      },
+      "train": {},
+      "steps": 40000
+    },
+    "tess-literature": {
+      "sources": {
+        "books": {},
+        "replay": {},
+        "historical": {}
+      },
+      "train": {
+        "lines": 36192
+      },
+      "steps": 35000
+    },
+    "tess-pointed": {
+      "sources": {
+        "pointedBooks": {
+          "lines": 12001
+        }
+      },
+      "train": {
+        "lines": 12001
+      },
+      "parent": "v1.1"
+    },
+    "reader-pointed": {
+      "sources": {
+        "drawn": {
+          "lines": 47373
+        },
+        "biblical": {
+          "lines": 1546
+        },
+        "prayer": {
+          "lines": 295
+        }
+      },
+      "train": {
+        "lines": 49214
+      },
+      "parent": "v1.1",
+      "convention": 1754
+    },
+    "reader-handwriting": {
+      "sources": {
+        "norhand": {
+          "pages": 4800
+        },
+        "belfort": {},
+        "pinkas": {
+          "lines": 557
+        },
+        "writers": {
+          "lines": 261
+        },
+        "fonts": {
+          "lines": 43588
+        },
+        "gen1": {
+          "lines": 64000
+        },
+        "gen3": {
+          "lines": 24000
+        }
+      },
+      "train": {
+        "lines_min": 132406,
+        "pages_min": 4800
+      }
+    },
+    "reader-handwriting-mobile": {
+      "sources": {
+        "pinkas": {
+          "lines": 177,
+          "pages": 5
+        },
+        "writers": {
+          "lines": 261
+        },
+        "gen3": {
+          "lines": 24000
+        }
+      },
+      "train": {
+        "lines": 24438
+      },
+      "parent": "v1.2"
+    },
+    "reader-handwriting-nc": {
+      "sources": {
+        "scripts": {
+          "approx": 551000
+        },
+        "pinkas": {
+          "lines": 943
+        },
+        "biblia": {
+          "lines": 9276
+        },
+        "diffusion": {
+          "approx": 116000
+        },
+        "glyphs": {
+          "approx": 25000
+        }
+      },
+      "train": {
+        "pretrain": 692000,
+        "specialize": 10219
+      }
+    },
+    "orient-v1": {
+      "sources": {
+        "rivok": {},
+        "official": {},
+        "captures": {},
+        "simulated": {},
+        "openFonts": {}
+      },
+      "train": {}
+    },
+    "ppocrv5_mobile_det": {
+      "sources": {
+        "detector": {}
+      },
+      "train": {}
+    }
+  }
+}

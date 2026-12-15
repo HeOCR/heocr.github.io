@@ -1,0 +1,68 @@
+name: Lab data map
+on:
+  pull_request:
+    paths:
+      - 'lab/**'
+      - 'en/lab/**'
+      - 'lab.*'
+      - 'scripts/*lab*'
+      - 'scripts/shell.py'
+      - '.github/workflows/lab.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'benchmarks/**'
+      - 'scripts/four_tables.py'
+      - 'scripts/main_sets.py'
+  repository_dispatch:
+    types: [heocr-release]
+  workflow_dispatch:
+  schedule:
+    - cron: '26 5 * * *'
+
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -B scripts/build_lab_datamap.py --check
+      - run: node --check lab.js
+      - run: python -B -m unittest test_lab_datamap
+        working-directory: scripts
+  refresh:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: lab-refresh
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -B scripts/build_lab_datamap.py --refresh
+      - run: python -B scripts/build_lab_datamap.py --check
+      - run: python -B -m unittest test_lab_datamap
+        working-directory: scripts
+      - name: Propose changed release metadata for review
+        run: |
+          git add lab/index.html en/lab/index.html scripts/lab_release.json
+          git diff --cached --quiet && exit 0
+          branch="automation/lab-$(git ls-files -s lab/index.html en/lab/index.html scripts/lab_release.json | git hash-object --stdin)"
+          echo "[Open the release PR](https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1&labels=enhancement)" >> "$GITHUB_STEP_SUMMARY"
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            echo "Already proposed $branch"
+            exit 0
+          fi
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(lab): rebuild public release data map'
+          git push origin "$branch"

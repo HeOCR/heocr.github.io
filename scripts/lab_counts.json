@@ -1,0 +1,82 @@
+[
+  {
+    "lines": 225,
+    "writers": 10
+  },
+  {
+    "pages": 6,
+    "lines": 266
+  },
+  {
+    "pages": 5,
+    "lines": 156,
+    "page_clusters": 5
+  },
+  {
+    "pages": 2,
+    "lines": 78
+  },
+  {
+    "lines": 39,
+    "writers": 1
+  },
+  {
+    "lines": 31,
+    "writers": 1
+  },
+  {
+    "pages": 13,
+    "lines": 76
+  },
+  {
+    "lines": 29,
+    "documents": 1
+  },
+  {
+    "pages": 5,
+    "lines": 156,
+    "page_clusters": 5
+  },
+  {
+    "form_families": 8,
+    "target_lines_per_side": 250
+  },
+  {
+    "form_families": 8,
+    "target_lines_per_side": 250
+  },
+  {
+    "pages": 33,
+    "lines": 593,
+    "page_clusters": 33,
+    "scored_lines": 540,
+    "masked_lines": 53
+  },
+  {
+    "lines": 364,
+    "printings": 6
+  },
+  {
+    "pages": 196
+  },
+  {
+    "pages": 42,
+    "table_families": 36,
+    "verified_cells": 9125
+  },
+  {
+    "pages": 40,
+    "variants": 4,
+    "pages_per_variant": 10
+  },
+  {
+    "pages": 48,
+    "print_and_scan_pages": 40,
+    "simulated_pages": 8
+  },
+  {
+    "pages": 474,
+    "documents": 325,
+    "publishers": 236
+  }
+]
