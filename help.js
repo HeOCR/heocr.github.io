@@ -8,7 +8,8 @@
   var current = null, list = [], choice = null;
   var packs = data.packages.filter(function (p) { return !p.manifest_sha256; });
   var staged = data.packages.filter(function (p) { return p.manifest_sha256; });
-  var startSearch = location.search;
+  var startSearch = location.search, downloadLabel = get.textContent;
+  var printPrivacy = document.getElementById("print-privacy");
 
   function seen(key, set) {
     try {
@@ -42,6 +43,24 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-steps]"), function (el) {
       el.hidden = el.getAttribute("data-steps") !== choice.verb + "-" + choice.device;
     });
+    // Only Review can draw fresh pages against the signed-in writer's history.
+    var writing = choice.verb === "write";
+    if (printPrivacy) printPrivacy.hidden = writing;
+    get.toggleAttribute("download", !writing);
+    get.textContent = writing ? get.dataset.genre : downloadLabel;
+    if (writing) {
+      var picker = new URL(data.writing);
+      picker.searchParams.set("lang", data.lang);
+      picker.searchParams.set("size", choice.size);
+      get.href = picker.href;
+      if (upload) upload.href = picker.href;
+      name.textContent = "";
+      box.hidden = false;
+      none.hidden = another.hidden = true;
+      if (fonts) fonts.hidden = true;
+      list = [];
+      return;
+    }
     list = packs.filter(function (p) {
       return p.verb === choice.verb && String(p.size) === choice.size && p.devices.indexOf(choice.device) !== -1;
     });
@@ -49,7 +68,7 @@
     none.hidden = !!list.length;
     if (list.length) offer(1);
   });
-  another.addEventListener("click", function () { offer(1); });
+  another.addEventListener("click", function () { if (list.length) offer(1); });
   window.sentenceStart();
 
   if (staged.length && data.upload) {

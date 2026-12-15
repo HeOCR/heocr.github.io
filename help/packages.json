@@ -1,5 +1,5 @@
 {
- "note": "Ready print packages. ops fills verb print, the kits owner verb write. upload: {id} {verb} {device} {size} {lang} are replaced.",
+ "note": "Static print packages. Handwriting sheets are issued per writer by HeOCR Review.",
  "upload": "https://review.heocr.org/contribute",
  "upload_open": true,
  "packages": [
@@ -844,958 +844,118 @@
    "bytes": 1412791
   },
   {
-   "id": "W-02-01",
-   "verb": "write",
-   "size": 2,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-02-01.pdf",
-   "code": "W-02-01",
-   "pages": 2,
-   "bytes": 108202
-  },
-  {
-   "id": "W-02-02",
-   "verb": "write",
-   "size": 2,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-02-02.pdf",
-   "code": "W-02-02",
-   "pages": 2,
-   "bytes": 112755
-  },
-  {
-   "id": "W-02-03",
-   "verb": "write",
-   "size": 2,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-02-03.pdf",
-   "code": "W-02-03",
-   "pages": 2,
-   "bytes": 107001
-  },
-  {
-   "id": "W-02-04",
-   "verb": "write",
-   "size": 2,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-02-04.pdf",
-   "code": "W-02-04",
-   "pages": 2,
-   "bytes": 108805
-  },
-  {
-   "id": "W-02-05",
-   "verb": "write",
-   "size": 2,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-02-05.pdf",
-   "code": "W-02-05",
-   "pages": 2,
-   "bytes": 109332
-  },
-  {
-   "id": "W-02-06",
-   "verb": "write",
-   "size": 2,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-02-06.pdf",
-   "code": "W-02-06",
-   "pages": 2,
-   "bytes": 110103
-  },
-  {
-   "id": "W-02-07",
-   "verb": "write",
-   "size": 2,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-02-07.pdf",
-   "code": "W-02-07",
-   "pages": 2,
-   "bytes": 108237
-  },
-  {
-   "id": "W-02-08",
-   "verb": "write",
-   "size": 2,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-02-08.pdf",
-   "code": "W-02-08",
-   "pages": 2,
-   "bytes": 126970
-  },
-  {
-   "id": "W-02-09",
-   "verb": "write",
-   "size": 2,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-02-09.pdf",
-   "code": "W-02-09",
-   "pages": 2,
-   "bytes": 109712
-  },
-  {
-   "id": "W-02-10",
-   "verb": "write",
-   "size": 2,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-02-10.pdf",
-   "code": "W-02-10",
-   "pages": 2,
-   "bytes": 110170
-  },
-  {
-   "id": "W-05-01",
-   "verb": "write",
+   "id": "FB-05-01",
+   "verb": "fill_form",
    "size": 5,
    "devices": [
     "phone",
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-05-01.pdf",
-   "code": "W-05-01",
+   "url": "https://review.heocr.org/contribute/packs/FB-05-01.pdf?manifest=76eee7f84b5f8ddad4791482cf50710d27ec7c4493ad998d92fa10e61441751b",
+   "code": "FB-05-01",
    "pages": 5,
-   "bytes": 183188
+   "bytes": 223961,
+   "split": "train",
+   "origin": "own_synthetic",
+   "manifest_sha256": "76eee7f84b5f8ddad4791482cf50710d27ec7c4493ad998d92fa10e61441751b",
+   "admission_sha256": "3d90f390a1b22cd936b6b5917166064a6e4953dc577255990367c008b2a9ed8f",
+   "pdf_sha256": "eb4d42ca150e3aec99051cea747a784ebd97dbd13346306e228864bf5b326d9e"
   },
   {
-   "id": "W-05-02",
-   "verb": "write",
+   "id": "FB-10-01",
+   "verb": "fill_form",
+   "size": 10,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://review.heocr.org/contribute/packs/FB-10-01.pdf?manifest=8a7b33988e295c310ea8fcba62feaf936366c06a68260d52e37ab54df89ec1fc",
+   "code": "FB-10-01",
+   "pages": 10,
+   "bytes": 305356,
+   "split": "train",
+   "origin": "own_synthetic",
+   "manifest_sha256": "8a7b33988e295c310ea8fcba62feaf936366c06a68260d52e37ab54df89ec1fc",
+   "admission_sha256": "1833bce8df3f7edd37bc9be44bef30cca622466cab01d2694f32b788a385ff3d",
+   "pdf_sha256": "2fe0405107d5f30a9cb9a441cf1fb4e34a43604607fa7757fe9caaf1d08b05b0"
+  },
+  {
+   "id": "FB-20-01",
+   "verb": "fill_form",
+   "size": 20,
+   "devices": [
+    "phone",
+    "scanner",
+    "copier"
+   ],
+   "url": "https://review.heocr.org/contribute/packs/FB-20-01.pdf?manifest=7f725eb75a3c0bdeea40e8c082700c896df8ece2b97d929f4f7942722eaeb936",
+   "code": "FB-20-01",
+   "pages": 20,
+   "bytes": 432913,
+   "split": "train",
+   "origin": "own_synthetic",
+   "manifest_sha256": "7f725eb75a3c0bdeea40e8c082700c896df8ece2b97d929f4f7942722eaeb936",
+   "admission_sha256": "0e1e7f7e3724592dd99cadeeb619e0726d4bb01ddc9681a35f6a84ee085be9ee",
+   "pdf_sha256": "a4918edea9b87321e25b990cdf77a56366ccbc92860a799002b57e27cba89147"
+  },
+  {
+   "id": "FF-05-01",
+   "verb": "scan_form",
    "size": 5,
    "devices": [
     "phone",
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-05-02.pdf",
-   "code": "W-05-02",
+   "url": "https://review.heocr.org/contribute/packs/FF-05-01.pdf?manifest=6abfc473e9f73c0e6a690c458defa575a28d037aa97085e534604c03ac2cb3e6",
+   "code": "FF-05-01",
    "pages": 5,
-   "bytes": 189737
+   "bytes": 425351,
+   "split": "train",
+   "origin": "own_synthetic",
+   "manifest_sha256": "6abfc473e9f73c0e6a690c458defa575a28d037aa97085e534604c03ac2cb3e6",
+   "admission_sha256": "12e383cb780965e4e17614d491795e8434b7dcedde3227bd82daf0e65edac171",
+   "pdf_sha256": "805ca6c410680e87b7b25bcdf5bb87832ac87209ee67dd0de6587c8320ecdef8"
   },
   {
-   "id": "W-05-03",
-   "verb": "write",
-   "size": 5,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-05-03.pdf",
-   "code": "W-05-03",
-   "pages": 5,
-   "bytes": 188032
-  },
-  {
-   "id": "W-05-04",
-   "verb": "write",
-   "size": 5,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-05-04.pdf",
-   "code": "W-05-04",
-   "pages": 5,
-   "bytes": 191662
-  },
-  {
-   "id": "W-05-05",
-   "verb": "write",
-   "size": 5,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-05-05.pdf",
-   "code": "W-05-05",
-   "pages": 5,
-   "bytes": 187370
-  },
-  {
-   "id": "W-05-06",
-   "verb": "write",
-   "size": 5,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-05-06.pdf",
-   "code": "W-05-06",
-   "pages": 5,
-   "bytes": 187080
-  },
-  {
-   "id": "W-05-07",
-   "verb": "write",
-   "size": 5,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-05-07.pdf",
-   "code": "W-05-07",
-   "pages": 5,
-   "bytes": 208308
-  },
-  {
-   "id": "W-05-08",
-   "verb": "write",
-   "size": 5,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-05-08.pdf",
-   "code": "W-05-08",
-   "pages": 5,
-   "bytes": 191996
-  },
-  {
-   "id": "W-05-09",
-   "verb": "write",
-   "size": 5,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-05-09.pdf",
-   "code": "W-05-09",
-   "pages": 5,
-   "bytes": 192537
-  },
-  {
-   "id": "W-05-10",
-   "verb": "write",
-   "size": 5,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-05-10.pdf",
-   "code": "W-05-10",
-   "pages": 5,
-   "bytes": 203396
-  },
-  {
-   "id": "W-10-01",
-   "verb": "write",
+   "id": "FF-10-01",
+   "verb": "scan_form",
    "size": 10,
    "devices": [
     "phone",
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-10-01.pdf",
-   "code": "W-10-01",
+   "url": "https://review.heocr.org/contribute/packs/FF-10-01.pdf?manifest=8dd1d308557d74e5f24c8630b21c5ef1ad39f7b9a54f8de4590cef285e009c2a",
+   "code": "FF-10-01",
    "pages": 10,
-   "bytes": 327056
+   "bytes": 700692,
+   "split": "train",
+   "origin": "own_synthetic",
+   "manifest_sha256": "8dd1d308557d74e5f24c8630b21c5ef1ad39f7b9a54f8de4590cef285e009c2a",
+   "admission_sha256": "be4549d89360060b98026084f3d9ef24716fefee45a3ad14fe548ea03a53e95c",
+   "pdf_sha256": "74784d05dcc250f7a22bc1577a3bec9e5e5f6567a5c2495e9ed1d3d7e35b0ccb"
   },
   {
-   "id": "W-10-02",
-   "verb": "write",
-   "size": 10,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-10-02.pdf",
-   "code": "W-10-02",
-   "pages": 10,
-   "bytes": 318232
-  },
-  {
-   "id": "W-10-03",
-   "verb": "write",
-   "size": 10,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-10-03.pdf",
-   "code": "W-10-03",
-   "pages": 10,
-   "bytes": 341890
-  },
-  {
-   "id": "W-10-04",
-   "verb": "write",
-   "size": 10,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-10-04.pdf",
-   "code": "W-10-04",
-   "pages": 10,
-   "bytes": 322122
-  },
-  {
-   "id": "W-10-05",
-   "verb": "write",
-   "size": 10,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-10-05.pdf",
-   "code": "W-10-05",
-   "pages": 10,
-   "bytes": 323138
-  },
-  {
-   "id": "W-10-06",
-   "verb": "write",
-   "size": 10,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-10-06.pdf",
-   "code": "W-10-06",
-   "pages": 10,
-   "bytes": 329160
-  },
-  {
-   "id": "W-10-07",
-   "verb": "write",
-   "size": 10,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-10-07.pdf",
-   "code": "W-10-07",
-   "pages": 10,
-   "bytes": 320660
-  },
-  {
-   "id": "W-10-08",
-   "verb": "write",
-   "size": 10,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-10-08.pdf",
-   "code": "W-10-08",
-   "pages": 10,
-   "bytes": 327878
-  },
-  {
-   "id": "W-10-09",
-   "verb": "write",
-   "size": 10,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-10-09.pdf",
-   "code": "W-10-09",
-   "pages": 10,
-   "bytes": 325487
-  },
-  {
-   "id": "W-10-10",
-   "verb": "write",
-   "size": 10,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-10-10.pdf",
-   "code": "W-10-10",
-   "pages": 10,
-   "bytes": 336233
-  },
-  {
-   "id": "W-15-01",
-   "verb": "write",
-   "size": 15,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-15-01.pdf",
-   "code": "W-15-01",
-   "pages": 15,
-   "bytes": 479125
-  },
-  {
-   "id": "W-15-02",
-   "verb": "write",
-   "size": 15,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-15-02.pdf",
-   "code": "W-15-02",
-   "pages": 15,
-   "bytes": 459742
-  },
-  {
-   "id": "W-15-03",
-   "verb": "write",
-   "size": 15,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-15-03.pdf",
-   "code": "W-15-03",
-   "pages": 15,
-   "bytes": 451576
-  },
-  {
-   "id": "W-15-04",
-   "verb": "write",
-   "size": 15,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-15-04.pdf",
-   "code": "W-15-04",
-   "pages": 15,
-   "bytes": 453676
-  },
-  {
-   "id": "W-15-05",
-   "verb": "write",
-   "size": 15,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-15-05.pdf",
-   "code": "W-15-05",
-   "pages": 15,
-   "bytes": 461553
-  },
-  {
-   "id": "W-15-06",
-   "verb": "write",
-   "size": 15,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-15-06.pdf",
-   "code": "W-15-06",
-   "pages": 15,
-   "bytes": 469585
-  },
-  {
-   "id": "W-15-07",
-   "verb": "write",
-   "size": 15,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-15-07.pdf",
-   "code": "W-15-07",
-   "pages": 15,
-   "bytes": 482817
-  },
-  {
-   "id": "W-15-08",
-   "verb": "write",
-   "size": 15,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-15-08.pdf",
-   "code": "W-15-08",
-   "pages": 15,
-   "bytes": 460281
-  },
-  {
-   "id": "W-15-09",
-   "verb": "write",
-   "size": 15,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-15-09.pdf",
-   "code": "W-15-09",
-   "pages": 15,
-   "bytes": 445167
-  },
-  {
-   "id": "W-15-10",
-   "verb": "write",
-   "size": 15,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-15-10.pdf",
-   "code": "W-15-10",
-   "pages": 15,
-   "bytes": 463789
-  },
-  {
-   "id": "W-20-01",
-   "verb": "write",
+   "id": "FF-20-01",
+   "verb": "scan_form",
    "size": 20,
    "devices": [
     "phone",
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-20-01.pdf",
-   "code": "W-20-01",
+   "url": "https://review.heocr.org/contribute/packs/FF-20-01.pdf?manifest=4ce3f8214613420d24cbc48a15dd5a2c91d20932ce7ea4bce48315255612798e",
+   "code": "FF-20-01",
    "pages": 20,
-   "bytes": 609375
-  },
-  {
-   "id": "W-20-02",
-   "verb": "write",
-   "size": 20,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-20-02.pdf",
-   "code": "W-20-02",
-   "pages": 20,
-   "bytes": 608180
-  },
-  {
-   "id": "W-20-03",
-   "verb": "write",
-   "size": 20,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-20-03.pdf",
-   "code": "W-20-03",
-   "pages": 20,
-   "bytes": 593789
-  },
-  {
-   "id": "W-20-04",
-   "verb": "write",
-   "size": 20,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-20-04.pdf",
-   "code": "W-20-04",
-   "pages": 20,
-   "bytes": 610356
-  },
-  {
-   "id": "W-20-05",
-   "verb": "write",
-   "size": 20,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-20-05.pdf",
-   "code": "W-20-05",
-   "pages": 20,
-   "bytes": 607764
-  },
-  {
-   "id": "W-20-06",
-   "verb": "write",
-   "size": 20,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-20-06.pdf",
-   "code": "W-20-06",
-   "pages": 20,
-   "bytes": 593155
-  },
-  {
-   "id": "W-20-07",
-   "verb": "write",
-   "size": 20,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-20-07.pdf",
-   "code": "W-20-07",
-   "pages": 20,
-   "bytes": 606444
-  },
-  {
-   "id": "W-20-08",
-   "verb": "write",
-   "size": 20,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-20-08.pdf",
-   "code": "W-20-08",
-   "pages": 20,
-   "bytes": 617170
-  },
-  {
-   "id": "W-20-09",
-   "verb": "write",
-   "size": 20,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-20-09.pdf",
-   "code": "W-20-09",
-   "pages": 20,
-   "bytes": 594343
-  },
-  {
-   "id": "W-20-10",
-   "verb": "write",
-   "size": 20,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-20-10.pdf",
-   "code": "W-20-10",
-   "pages": 20,
-   "bytes": 585728
-  },
-  {
-   "id": "W-30-01",
-   "verb": "write",
-   "size": 30,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-30-01.pdf",
-   "code": "W-30-01",
-   "pages": 30,
-   "bytes": 883617
-  },
-  {
-   "id": "W-30-02",
-   "verb": "write",
-   "size": 30,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-30-02.pdf",
-   "code": "W-30-02",
-   "pages": 30,
-   "bytes": 869871
-  },
-  {
-   "id": "W-30-03",
-   "verb": "write",
-   "size": 30,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-30-03.pdf",
-   "code": "W-30-03",
-   "pages": 30,
-   "bytes": 861967
-  },
-  {
-   "id": "W-30-04",
-   "verb": "write",
-   "size": 30,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-30-04.pdf",
-   "code": "W-30-04",
-   "pages": 30,
-   "bytes": 894851
-  },
-  {
-   "id": "W-30-05",
-   "verb": "write",
-   "size": 30,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-30-05.pdf",
-   "code": "W-30-05",
-   "pages": 30,
-   "bytes": 876218
-  },
-  {
-   "id": "W-30-06",
-   "verb": "write",
-   "size": 30,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-30-06.pdf",
-   "code": "W-30-06",
-   "pages": 30,
-   "bytes": 864529
-  },
-  {
-   "id": "W-30-07",
-   "verb": "write",
-   "size": 30,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-30-07.pdf",
-   "code": "W-30-07",
-   "pages": 30,
-   "bytes": 874303
-  },
-  {
-   "id": "W-30-08",
-   "verb": "write",
-   "size": 30,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-30-08.pdf",
-   "code": "W-30-08",
-   "pages": 30,
-   "bytes": 856020
-  },
-  {
-   "id": "W-30-09",
-   "verb": "write",
-   "size": 30,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-30-09.pdf",
-   "code": "W-30-09",
-   "pages": 30,
-   "bytes": 900730
-  },
-  {
-   "id": "W-30-10",
-   "verb": "write",
-   "size": 30,
-   "devices": [
-    "phone",
-    "scanner",
-    "copier"
-   ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/write/W-30-10.pdf",
-   "code": "W-30-10",
-   "pages": 30,
-   "bytes": 859809
-  },
- {
-  "id": "FB-05-01",
-  "verb": "fill_form",
-  "size": 5,
-  "devices": [
-   "phone",
-   "scanner",
-   "copier"
-  ],
-  "url": "https://review.heocr.org/contribute/packs/FB-05-01.pdf?manifest=76eee7f84b5f8ddad4791482cf50710d27ec7c4493ad998d92fa10e61441751b",
-  "code": "FB-05-01",
-  "pages": 5,
-  "bytes": 223961,
-  "split": "train",
-  "origin": "own_synthetic",
-  "manifest_sha256": "76eee7f84b5f8ddad4791482cf50710d27ec7c4493ad998d92fa10e61441751b",
-  "admission_sha256": "3d90f390a1b22cd936b6b5917166064a6e4953dc577255990367c008b2a9ed8f",
-  "pdf_sha256": "eb4d42ca150e3aec99051cea747a784ebd97dbd13346306e228864bf5b326d9e"
- },
- {
-  "id": "FB-10-01",
-  "verb": "fill_form",
-  "size": 10,
-  "devices": [
-   "phone",
-   "scanner",
-   "copier"
-  ],
-  "url": "https://review.heocr.org/contribute/packs/FB-10-01.pdf?manifest=8a7b33988e295c310ea8fcba62feaf936366c06a68260d52e37ab54df89ec1fc",
-  "code": "FB-10-01",
-  "pages": 10,
-  "bytes": 305356,
-  "split": "train",
-  "origin": "own_synthetic",
-  "manifest_sha256": "8a7b33988e295c310ea8fcba62feaf936366c06a68260d52e37ab54df89ec1fc",
-  "admission_sha256": "1833bce8df3f7edd37bc9be44bef30cca622466cab01d2694f32b788a385ff3d",
-  "pdf_sha256": "2fe0405107d5f30a9cb9a441cf1fb4e34a43604607fa7757fe9caaf1d08b05b0"
- },
- {
-  "id": "FB-20-01",
-  "verb": "fill_form",
-  "size": 20,
-  "devices": [
-   "phone",
-   "scanner",
-   "copier"
-  ],
-  "url": "https://review.heocr.org/contribute/packs/FB-20-01.pdf?manifest=7f725eb75a3c0bdeea40e8c082700c896df8ece2b97d929f4f7942722eaeb936",
-  "code": "FB-20-01",
-  "pages": 20,
-  "bytes": 432913,
-  "split": "train",
-  "origin": "own_synthetic",
-  "manifest_sha256": "7f725eb75a3c0bdeea40e8c082700c896df8ece2b97d929f4f7942722eaeb936",
-  "admission_sha256": "0e1e7f7e3724592dd99cadeeb619e0726d4bb01ddc9681a35f6a84ee085be9ee",
-  "pdf_sha256": "a4918edea9b87321e25b990cdf77a56366ccbc92860a799002b57e27cba89147"
- },
- {
-  "id": "FF-05-01",
-  "verb": "scan_form",
-  "size": 5,
-  "devices": [
-   "phone",
-   "scanner",
-   "copier"
-  ],
-  "url": "https://review.heocr.org/contribute/packs/FF-05-01.pdf?manifest=6abfc473e9f73c0e6a690c458defa575a28d037aa97085e534604c03ac2cb3e6",
-  "code": "FF-05-01",
-  "pages": 5,
-  "bytes": 425351,
-  "split": "train",
-  "origin": "own_synthetic",
-  "manifest_sha256": "6abfc473e9f73c0e6a690c458defa575a28d037aa97085e534604c03ac2cb3e6",
-  "admission_sha256": "12e383cb780965e4e17614d491795e8434b7dcedde3227bd82daf0e65edac171",
-  "pdf_sha256": "805ca6c410680e87b7b25bcdf5bb87832ac87209ee67dd0de6587c8320ecdef8"
- },
- {
-  "id": "FF-10-01",
-  "verb": "scan_form",
-  "size": 10,
-  "devices": [
-   "phone",
-   "scanner",
-   "copier"
-  ],
-  "url": "https://review.heocr.org/contribute/packs/FF-10-01.pdf?manifest=8dd1d308557d74e5f24c8630b21c5ef1ad39f7b9a54f8de4590cef285e009c2a",
-  "code": "FF-10-01",
-  "pages": 10,
-  "bytes": 700692,
-  "split": "train",
-  "origin": "own_synthetic",
-  "manifest_sha256": "8dd1d308557d74e5f24c8630b21c5ef1ad39f7b9a54f8de4590cef285e009c2a",
-  "admission_sha256": "be4549d89360060b98026084f3d9ef24716fefee45a3ad14fe548ea03a53e95c",
-  "pdf_sha256": "74784d05dcc250f7a22bc1577a3bec9e5e5f6567a5c2495e9ed1d3d7e35b0ccb"
- },
- {
-  "id": "FF-20-01",
-  "verb": "scan_form",
-  "size": 20,
-  "devices": [
-   "phone",
-   "scanner",
-   "copier"
-  ],
-  "url": "https://review.heocr.org/contribute/packs/FF-20-01.pdf?manifest=4ce3f8214613420d24cbc48a15dd5a2c91d20932ce7ea4bce48315255612798e",
-  "code": "FF-20-01",
-  "pages": 20,
-  "bytes": 1345818,
-  "split": "train",
-  "origin": "own_synthetic",
-  "manifest_sha256": "4ce3f8214613420d24cbc48a15dd5a2c91d20932ce7ea4bce48315255612798e",
-  "admission_sha256": "1c58c69301b22f3d1a0d31d10eb83058abfdbbf06018c67d81dd6a4659d55ee9",
-  "pdf_sha256": "ecae3539a4547c129afdff322122e240e54285736f1e884152a2ac3a4170f976"
- }
+   "bytes": 1345818,
+   "split": "train",
+   "origin": "own_synthetic",
+   "manifest_sha256": "4ce3f8214613420d24cbc48a15dd5a2c91d20932ce7ea4bce48315255612798e",
+   "admission_sha256": "1c58c69301b22f3d1a0d31d10eb83058abfdbbf06018c67d81dd6a4659d55ee9",
+   "pdf_sha256": "ecae3539a4547c129afdff322122e240e54285736f1e884152a2ac3a4170f976"
+  }
  ]
 }
