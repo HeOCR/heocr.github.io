@@ -33,10 +33,19 @@ def smoke(base, output, executable):
                     track = tab.get_attribute("id")[4:]
                     assert tab.get_attribute("aria-selected") == "true"
                     assert page.locator(".lang-toggle a").get_attribute("href").endswith("#" + track)
+                    assert tab.evaluate("""tab => {
+                        const r = tab.getBoundingClientRect(), strip = tab.parentElement.getBoundingClientRect();
+                        return r.left >= strip.left - 1 && r.right <= strip.right + 1;
+                    }""")
                     if output and width in (1320, 360):
                         output.mkdir(parents=True, exist_ok=True)
+                        page.mouse.move(0, 0)
                         page.evaluate("window.scrollTo(0,0)")
-                        page.screenshot(path=output / f"{lang}-{width}-{track}.png", full_page=True)
+                        height = page.evaluate("document.documentElement.scrollHeight")
+                        page.set_viewport_size({"width": width, "height": height})
+                        page.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+                        page.screenshot(path=output / f"{lang}-{width}-{track}.png")
+                        page.set_viewport_size({"width": width, "height": 960})
                     for variant in page.locator("[data-view]:visible").all() or [None]:
                         if variant:
                             variant.click()

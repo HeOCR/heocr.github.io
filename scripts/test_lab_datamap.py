@@ -3,6 +3,7 @@ import re
 import unittest
 
 import build_lab_datamap as lab
+import lab_counts
 import lab_sources
 
 
@@ -25,11 +26,51 @@ class LabMap(unittest.TestCase):
                 lab.numbers(invalid, 0)
         for record in self.lock["training"].values():
             self.assertNotIn("test", record)
-            self.assertLessEqual(set(record["dev"]), {"pages", "lines"})
-            lab.numbers(record["dev"], 0)
+            self.assertNotIn("dev", record)
         for _, counts in self.tests.values():
             self.assertLessEqual(counts.keys(), {"pages", "lines", "images", "files"})
             lab.numbers(counts, 1)
+
+    def test_public_inventory(self):
+        rows = json.loads(lab_counts.SNAPSHOT.read_text())
+        lab_counts.validate(rows)
+        self.assertEqual(len(rows), 18)
+        self.assertEqual(set().union(*map(set, lab_counts.TRACK_ROWS.values())), set(range(len(rows))))
+        for invalid in ({"ids": 1}, {"note": "private"}, {"lines": True}, {"lines": -1}, {"lines": "225"}):
+            with self.assertRaises(ValueError):
+                lab_counts.validate([{**rows[0], **invalid}, *rows[1:]])
+        with self.assertRaises(ValueError):
+            lab_counts.validate(rows[:-1])
+        with self.assertRaises(ValueError):
+            lab_counts.project(lab_counts.SNAPSHOT)
+        for idx in (3, 8, 11, 15, 16):
+            bad = [dict(row) for row in rows]
+            bad[idx]["lines" if idx == 11 else "pages"] += 100
+            with self.assertRaises(ValueError):
+                lab_counts.validate(bad)
+
+    def test_sizes_are_scoped_and_incomplete_counts_stay_unknown(self):
+        rows = json.loads(lab_counts.SNAPSHOT.read_text())
+        for i in range(2):
+            sizes, forms = lab.inventory("forms", rows, i)
+            planned = ("מתוכנן", "Planned")[i]
+            self.assertEqual(sizes, {"DEV": planned, "TEST": planned})
+            self.assertEqual(forms.count(">250<"), 2)
+            self.assertEqual(forms.count(">8<"), 2)
+            sizes, mobile = lab.inventory("mobile", rows, i)
+            self.assertIn(">156<", sizes["DEV"])
+            self.assertIn("—", mobile)
+            self.assertNotIn("1,929", mobile)
+            _, hw = lab.inventory("nc", rows, i)
+            self.assertEqual(hw.count("—"), 3)
+            for n in (225, 266, 156, 78, 39, 31, 76, 29):
+                self.assertIn(f">{n}<", hw)
+            _, tables = lab.inventory("tables", rows, i)
+            self.assertIn(">9,125<", tables)
+            self.assertIn("—", tables)
+            self.assertIn(">474<", lab.inventory("modern", rows, i)[1])
+            self.assertIn(">364<", lab.inventory("historical", rows, i)[1])
+            self.assertIn(">593<", lab.inventory("pointed", rows, i)[1])
 
     def test_public_sources_only(self):
         self.assertEqual(self.version, self.lock["engine"])

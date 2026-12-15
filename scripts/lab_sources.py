@@ -102,7 +102,9 @@ def refresh(version, read=fetch):
         records[name] = dict(
             sha256=digest(raw),
             licence="Apache-2.0",
-            version=field(raw, r"orientation (v[0-9]+)" if name == "orient-v1" else r"PP-OCR(v[0-9]+)_mobile"),
+            version=field(
+                raw, r"orientation (v[0-9]+)" if name == "orient-v1" else r"PP-OCR(v[0-9]+)_mobile"
+            ),
         )
         cards[name] = " ".join(raw.split())
     # Dataset sizes are context for a source, never a claim that every row
@@ -142,8 +144,8 @@ def training(cards):
     """Project card training manifests onto an explicit vocabulary. Never ingest raw rows."""
     result = {}
 
-    def add(key, sources, train=None, dev=None, **extra):
-        result[key] = dict(sources=sources, train=train or {}, dev=dev or {}, **extra)
+    def add(key, sources, train=None, **extra):
+        result[key] = dict(sources=sources, train=train or {}, **extra)
 
     for key in ("reader-modern", "reader-print"):
         c = cards[key]
@@ -227,7 +229,6 @@ def training(cards):
         "reader-handwriting",
         hw,
         {"lines_min": sum(x.get("lines", 0) for x in hw.values()), "pages_min": hw["norhand"]["pages"]},
-        {"lines": count(c, r"During development it was checked on ([\d,]+) lines")},
     )
     c = cards["reader-handwriting-mobile"]
     require(c, "distilled", "INT8")
@@ -246,7 +247,6 @@ def training(cards):
         "reader-handwriting-mobile",
         mobile,
         {"lines": sum(x["lines"] for x in mobile.values())},
-        {"lines": count(c, r"Pinkas DEV \| ([\d,]+)") + count(c, r"synthetic modern handwriting \| ([\d,]+)")},
         parent=field(c, r"handwriting reader (v[\d.]+)"),
     )
     c = cards["upstream"]
@@ -266,7 +266,12 @@ def training(cards):
         },
     )
     require(
-        cards["orient-v1"], "from scratch", "official gazette", "Rivok", "synthetic phone", "open-licence fonts"
+        cards["orient-v1"],
+        "from scratch",
+        "official gazette",
+        "Rivok",
+        "synthetic phone",
+        "open-licence fonts",
     )
     add("orient-v1", dict(rivok={}, official={}, captures={}, simulated={}, openFonts={}))
     require(cards["ppocrv5_mobile_det"], "has not changed it")

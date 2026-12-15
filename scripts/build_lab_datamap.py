@@ -10,6 +10,7 @@ from pathlib import Path
 
 import build_system_tables
 import four_tables
+import lab_counts
 import lab_sources
 import main_sets
 import shell
@@ -99,6 +100,22 @@ RULE_INPUTS = {
     "pdf": ["glyphBoxes"],
 }
 UNITS = {
+    "writers": ("כותבים", "writers"),
+    "page_clusters": ("קבוצות עמודים", "page clusters"),
+    "documents": ("מסמכים", "documents"),
+    "form_families": ("משפחות טפסים", "form families"),
+    "target_lines_per_side": ("שורות יעד", "target lines"),
+    "scored_lines": ("שורות שנבדקו", "scored lines"),
+    "masked_lines": ("שורות מוסתרות", "masked lines"),
+    "printings": ("מהדורות", "printings"),
+    "table_families": ("משפחות טבלאות", "table families"),
+    "verified_cells": ("תאים מאומתים", "verified cells"),
+    "total_cells": ("תאים בסך הכול", "total cells"),
+    "variants": ("גרסאות", "variants"),
+    "pages_per_variant": ("עמודים לגרסה", "pages per variant"),
+    "print_and_scan_pages": ("עמודים שהודפסו ונסרקו", "print-and-scan pages"),
+    "simulated_pages": ("עמודים בהדמיה", "simulated pages"),
+    "publishers": ("מפרסמים", "publishers"),
     "lines": ("שורות", "lines"),
     "pages": ("עמודים", "pages"),
     "images": ("תמונות", "images"),
@@ -208,7 +225,74 @@ def stages(key, rec, i):
     }[key]
 
 
-def panel(track, key, lock, tests, i):
+def inventory(scope, rows, i):
+    """Show panels separately, without inferring model use, totals or unseen counts."""
+
+    def t(he, en):
+        return (he, en)[i]
+
+    groups = lab_counts.groups(scope, rows, i)
+    if not any(groups.values()):
+        return {}, ""
+    planned = scope == "forms"
+    summary = {}
+    sections = []
+    for split, entries in groups.items():
+        if not entries:
+            continue
+        label = t("מתוכנן", "Planned") if planned else ""
+        items = []
+        for name, values in entries:
+            fields = []
+            for unit, n in values.items():
+                if n is None:
+                    fields.append(f"<bdi>—</bdi> {UNITS[unit][i]}")
+                elif n == 1 and unit in ("writers", "documents"):
+                    fields.append(
+                        {"writers": t("כותב אחד", "1 writer"), "documents": t("מסמך אחד", "1 document")}[unit]
+                    )
+                else:
+                    fields.append(numbers({unit: n}, i))
+            details = " · ".join(fields)
+            items.append(f"<div><dt>{name}</dt><dd>{details}</dd></div>")
+        if not label:
+            if len(entries) == 1 or scope == "mobile":
+                label = numbers(
+                    {k: n for k, n in entries[0][1].items() if k in ("pages", "lines") and n is not None}, i
+                )
+            else:
+                label = f"<bdi>{len(entries)}</bdi> " + t("קבוצות", "sets")
+        summary[split] = label
+        heading = f"<bdi>{split}</bdi>" + (f" · {label}" if planned else "")
+        sections.append(f"<div><h4>{heading}</h4><dl>{''.join(items)}</dl></div>")
+    note = t(
+        "הספירות מתייחסות למסלול כולו. חלק מהקבוצות חופפות.",
+        "Counts cover the whole track. Some sets overlap.",
+    )
+    if scope == "modern":
+        note = t(
+            "במפה מוצג גודל המדד המקושר. כאן מוצגת קבוצת בדיקה נפרדת.",
+            "The map shows the linked system benchmark. The figures below cover a separate test set.",
+        )
+    if scope == "mobile":
+        note = t(
+            "קבוצת הבחירה משותפת למסלול כתב היד ולמובייל. גודל הקבוצה הסינתטית אינו ידוע.",
+            "Mobile and handwriting share the same selection panel. The synthetic panel size is unknown.",
+        )
+    if planned:
+        note = t(
+            "יעדי האיסוף לכל חלוקה. האיסוף טרם החל.",
+            "Collection targets for each split. Collection has yet to begin.",
+        )
+    title = t("גודל הקבוצות במסלול", "Set sizes across the track")
+    return (
+        summary,
+        f"""<div class="inventory"><h3>{title} <time>{lab_counts.AS_OF}</time></h3>
+<p>{note}</p><div class="split-groups">{"".join(sections)}</div></div>""",
+    )
+
+
+def panel(track, key, lock, tests, i, rows):
     def t(he, en):
         return (he, en)[i]
 
@@ -219,6 +303,17 @@ def panel(track, key, lock, tests, i):
     if track == "mobile" and key.startswith("tess-"):
         benchmark = {"tess-oldprint": "historical"}.get(key, key.removeprefix("tess-"))
     anchor, test = tests.get(benchmark, (None, {}))
+    scope = "forms" if track == "forms" else benchmark
+    if track == "mobile" and key != "reader-handwriting-mobile":
+        scope = ""
+    split_sizes, breakdown = inventory(scope, rows, i)
+    dev = split_sizes.get("DEV")
+    test_size = numbers(test, i) or split_sizes.get("TEST")
+    inventory_note = t("פירוט הקבוצות מתחת למפה.", "See the set sizes below the map.")
+    if scope == "historical":
+        inventory_note = t("שורות בכתב רש״י.", "Rashi-script lines.")
+    elif scope == "mobile":
+        inventory_note = t("קבוצת הבחירה של קורא כתב היד באנדרואיד.", "Android handwriting selection panel.")
     if rule:
         label = {
             "office": "Office",
@@ -241,7 +336,9 @@ def panel(track, key, lock, tests, i):
             url = f"https://github.com/HeOCR/heocr/blob/v{version}/src/heocr/models_data/NOTICE.{key}"
         sources = rec["sources"]
         terms = card["licence"].upper().replace("APACHE", "Apache")
-    links = f'<a href="{url}">{t("קוד המקור", "Source code") if rule else t("כרטיס המודל", "Model card")} ↗</a>'
+    links = (
+        f'<a href="{url}">{t("קוד המקור", "Source code") if rule else t("כרטיס המודל", "Model card")} ↗</a>'
+    )
     if key == "reader-handwriting-nc":
         upstream = lock["cards"]["upstream"]
         links += f'<a href="{lab_sources.HF}{upstream["repo"]}/tree/{upstream["revision"]}">Mishkefet ↗</a>'
@@ -291,7 +388,9 @@ def panel(track, key, lock, tests, i):
         if not rule and not counts:
             info += " · " + t("מספר שורות האימון לא פורסם", "Training line count unreported")
         left.append(
-            node(uid, name, numbers(counts, i) or (credit if len(credit) <= 19 else missing), kind, info, kind)
+            node(
+                uid, name, numbers(counts, i) or (credit if len(credit) <= 19 else missing), kind, info, kind
+            )
         )
     for kind, group in cats.items():
         middle.append(
@@ -304,7 +403,7 @@ def panel(track, key, lock, tests, i):
                 "out",
             )
         )
-    if rec.get("dev") or test:
+    if dev or test_size:
         middle.append(
             node(
                 "counts",
@@ -312,7 +411,7 @@ def panel(track, key, lock, tests, i):
                 t("ללא פרטי מקור", "Totals only"),
                 "counts",
                 t("ספירות אלה נפרדות מנתוני האימון.", "These counts are separate from training inputs."),
-                " ".join(x for x, active in (("dev", rec.get("dev")), ("test", test)) if active),
+                " ".join(x for x, active in (("dev", dev), ("test", test_size)) if active),
             )
         )
     train_note = t(
@@ -341,18 +440,18 @@ def panel(track, key, lock, tests, i):
         node(
             "dev",
             "DEV",
-            numbers(rec.get("dev", {}), i) or (na if rule else missing),
+            dev or (na if rule else "—"),
             "counts",
-            t("ספירת פיתוח בלבד.", "Development counts only."),
+            inventory_note if dev else (na if rule else missing),
         ),
         node(
             "test",
             "TEST",
-            numbers(test, i) or missing,
+            test_size or "—",
             "counts",
             t("הספירה מתייחסת למדד המערכת המקושר.", "Count for the linked system benchmark.")
             if test
-            else missing,
+            else (inventory_note if test_size else missing),
         ),
     ]
     columns = "".join(
@@ -367,10 +466,13 @@ def panel(track, key, lock, tests, i):
 <div class="model"><h2 dir="ltr">{model}</h2><span class="terms">{terms}</span><div class="links">{links}</div></div>
 <ol class="stages">{chain}</ol>
 <div class="map"><svg aria-hidden="true" focusable="false"></svg>{columns}</div>
-<div class="readout" role="status"></div></article>'''
+<div class="readout" role="status"></div>{breakdown}</article>'''
 
 
-def page(lang, lock, tests):
+def page(lang, lock, tests, rows=None):
+    if rows is None:
+        rows = json.loads(lab_counts.SNAPSHOT.read_text())
+    lab_counts.validate(rows)
     i = shell.LANGS.index(lang)
 
     def t(he, en):
@@ -427,7 +529,7 @@ def page(lang, lock, tests):
             )
         panels.append(
             f'<section role="tabpanel" aria-labelledby="tab-{k}" id="panel-{k}" hidden>{switch}'
-            + "".join(panel(k, key, lock, tests, i) for key in keys)
+            + "".join(panel(k, key, lock, tests, i, rows) for key in keys)
             + "</section>"
         )
     return (
@@ -462,14 +564,23 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--counts-from", type=Path, help="Project an approved public count inventory")
     args = parser.parse_args()
+    rows = (
+        lab_counts.project(args.counts_from)
+        if args.counts_from
+        else json.loads(lab_counts.SNAPSHOT.read_text())
+    )
+    lab_counts.validate(rows)
     version, tests = benchmarks()
     lock = lab_sources.refresh(version) if args.refresh else json.loads(LOCK.read_text())
     if lock["engine"] != version:
         raise SystemExit("Release changed. Run scripts/build_lab_datamap.py --refresh")
     files = {
-        ROOT / shell.site_path(lang, "lab") / "index.html": page(lang, lock, tests) for lang in shell.LANGS
+        ROOT / shell.site_path(lang, "lab") / "index.html": page(lang, lock, tests, rows)
+        for lang in shell.LANGS
     }
+    files[lab_counts.SNAPSHOT] = json.dumps(rows, indent=2) + "\n"
     files[LOCK] = json.dumps(lock, indent=2) + "\n"
     for path, text in files.items():
         if args.check:

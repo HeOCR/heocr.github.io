@@ -184,6 +184,8 @@ The two Lab pages are generated. Run `python3 -B scripts/build_lab_datamap.py --
 
 The release version comes from the system benchmark builder. The importer reads the tagged model registry, the exact card revisions it names, the cards of the separately distributed mobile and NC readers, public training manifests, both mobile conversion pins and the implementation of the structural rules. A changed card format or mismatched pin stops the refresh. Review the parser and bilingual labels when adding a model. Keep sample visits, corpus size and training lines separate. Unknown counts stay unknown. Only numeric aggregates may enter DEV or TEST. Never supply raw evaluation data.
 
+The set inventory uses a separate approved aggregate snapshot. Only numeric fields enter `scripts/lab_counts.json`. After reviewing the row mapping and pin in `scripts/lab_counts.py`, run `python3 -B scripts/build_lab_datamap.py --counts-from /path/to/lab_counts_public.json`. Keep the input outside the site. The builder rejects unapproved bytes and checks shared panels, subsets and subtotals. A release refresh reuses the checked-in counts. Never sum overlapping sets or combine the mobile selection panel with an unknown synthetic panel. Planned targets stay separate from collected sizes.
+
 For an offline rebuild omit `--refresh`. To check the committed outputs run `python3 -B scripts/build_lab_datamap.py --check`, `node --check lab.js` and `(cd scripts && python3 -B -m unittest test_lab_datamap)`.
 
 To check both languages and capture every tab, serve the site root locally on port 8000. With Playwright and headless Chromium installed, run `python3 -B scripts/smoke_lab.py --output /path/to/screenshots`. The same check accepts `--base https://heocr.org/` after deployment.

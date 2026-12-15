@@ -89,3 +89,18 @@
   .lab .node span { font-size: .76rem; }
   .lab .readout { padding: 10px; }
 }
+
+/* Split sizes live outside the training graph. A subset keeps its own row. */
+.lab .inventory { margin-block-start: 22px; }
+.lab .inventory h3 { font-size: 1.05rem; margin: 0 0 4px; }
+.lab .inventory time { color: var(--muted); font: .82rem var(--font-mono); margin-inline-start: .6rem; }
+.lab .inventory p, .lab .inventory dl { font-size: .88rem; }
+.lab .split-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 12px 32px; }
+.lab .inventory h4 { color: var(--accent); margin: 16px 0 6px; }
+.lab .inventory dl, .lab .inventory dd { margin: 0; }
+.lab .inventory dl > div { padding-block: 9px; border-block-start: 1px solid var(--line); }
+.lab .inventory dt { font-weight: 600; }
+.lab .inventory dd { color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (min-width: 980px) {
+  .lab .inventory dl > div { display: grid; grid-template-columns: 35% 1fr; column-gap: 10px; }
+}

@@ -123,8 +123,7 @@
       },
       "train": {
         "samples": 14000000
-      },
-      "dev": {}
+      }
     },
     "reader-print": {
       "sources": {
@@ -139,8 +138,7 @@
       },
       "train": {
         "samples": 16000000
-      },
-      "dev": {}
+      }
     },
     "tess-modern": {
       "sources": {
@@ -154,8 +152,7 @@
       },
       "train": {
         "lines": 1000
-      },
-      "dev": {}
+      }
     },
     "tess-oldprint": {
       "sources": {
@@ -164,7 +161,6 @@
         "historical": {}
       },
       "train": {},
-      "dev": {},
       "steps": 40000
     },
     "tess-literature": {
@@ -176,7 +172,6 @@
       "train": {
         "lines": 36192
       },
-      "dev": {},
       "steps": 35000
     },
     "tess-pointed": {
@@ -188,7 +183,6 @@
       "train": {
         "lines": 12001
       },
-      "dev": {},
       "parent": "v1.1"
     },
     "reader-pointed": {
@@ -206,7 +200,6 @@
       "train": {
         "lines": 49214
       },
-      "dev": {},
       "parent": "v1.1",
       "convention": 1754
     },
@@ -235,9 +228,6 @@
       "train": {
         "lines_min": 132406,
         "pages_min": 4800
-      },
-      "dev": {
-        "lines": 156
       }
     },
     "reader-handwriting-mobile": {
@@ -255,9 +245,6 @@
       },
       "train": {
         "lines": 24438
-      },
-      "dev": {
-        "lines": 1929
       },
       "parent": "v1.2"
     },
@@ -282,8 +269,7 @@
       "train": {
         "pretrain": 692000,
         "specialize": 10219
-      },
-      "dev": {}
+      }
     },
     "orient-v1": {
       "sources": {
@@ -293,15 +279,13 @@
         "simulated": {},
         "openFonts": {}
       },
-      "train": {},
-      "dev": {}
+      "train": {}
     },
     "ppocrv5_mobile_det": {
       "sources": {
         "detector": {}
       },
-      "train": {},
-      "dev": {}
+      "train": {}
     }
   }
 }
