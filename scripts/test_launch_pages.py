@@ -22,11 +22,20 @@ class LaunchPages(unittest.TestCase):
         packages = data["packages"]
         if not packages and not data["upload_open"]:
             self.skipTest("waiting for the published package list")
-        for verb in build_help.VERBS:
+        for verb in ("print",):
             for size in build_help.SIZES:
                 for device in build_help.DEVICES:
                     got = [p for p in packages if p["verb"] == verb and p["size"] == size and device in p["devices"]]
                     self.assertGreaterEqual(len(got), 10, (verb, size, device))
+
+    def test_writing_goes_to_the_signed_in_picker_without_legacy_links(self):
+        data = build_help.load()
+        self.assertFalse(any(row["verb"] == "write" for row in data["packages"]))
+        for lang in ("he", "en"):
+            html = build_help.build(lang, data)
+            self.assertIn("https://review.heocr.org/write/print", html)
+            self.assertIn(build_help.STR[lang]["choose_genre"], html)
+            self.assertNotIn("/write/W-", html)
 
     def test_help_has_one_open_contribution_link_and_three_ways(self):
         for lang in ("he", "en"):

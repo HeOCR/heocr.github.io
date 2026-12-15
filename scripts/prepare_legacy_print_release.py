@@ -126,8 +126,8 @@ def update_catalogue(published, prepared, expected, revision, path):
             raise ValueError(f"{package}: unexpected current catalogue URL")
         entry.update(url=new_url, bytes=record["bytes"])
         seen.add(package)
-    if seen != packages.keys():
-        raise ValueError("the site catalogue and refresh list different legacy packages")
+    if seen != {key for key in packages if key.startswith("P-")}:
+        raise ValueError("only the complete print subset may appear on the site")
     with TemporaryDirectory(prefix=".legacy-catalogue-", dir=path.parent) as temp:
         updated = Path(temp) / path.name
         updated.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

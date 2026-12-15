@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "help" / "packages.json"
 VERBS = ("print", "write")
 PRINT_SCAN_KINDS = {"fill_form": "FB", "scan_form": "FF", "scan_table": "T"}
-PACK_PREFIX = {"print": "P", "write": "W", **PRINT_SCAN_KINDS}
+PACK_PREFIX = {"print": "P", **PRINT_SCAN_KINDS}
 PACK_ORIGINS = {"own_synthetic", "cc0", "public_domain"}
 DIGEST = re.compile(r"[a-f0-9]{64}")
 DEVICES = ("phone", "scanner", "copier")
@@ -38,7 +38,8 @@ STR = {
                  "scan_form": "להדפיס ולצלם טופס מלא", "scan_table": "להדפיס ולצלם טבלאות"},
         "device": {"phone": "בטלפון", "scanner": "בסורק", "copier": "במכונת צילום"},
         "print_step": "הורידו את הקובץ והדפיסו אותו על נייר A4, בגודל מלא (100%), בצד אחד של הדף.",
-        "write_step": "הורידו את הקובץ, הדפיסו על נייר A4 בגודל מלא (100%), והעתיקו בכתב ידכם את הטקסט המודפס במקום המסומן.",
+        "choose_genre": "לבחירת סוג הטקסט", "written_only": "צלמו או סרקו רק את דפי הכתיבה.",
+        "write_step": "היכנסו עם Google או GitHub ובחרו סוג טקסט. בכל הורדה תקבלו טקסטים חדשים. הדפיסו על דפי A4 בצד אחד והעתיקו כל שורה לדף הכתיבה עם הקוד המתאים.",
         "fill_form_step": "הדפיסו על נייר A4 בגודל 100% או בהתאמה לעמוד. מלאו את הטופס לפי דף הערכים המצורף, בכתב ידכם. השתמשו רק בערכים שניתנו.",
         "scan_form_step": "הדפיסו את הטופס המלא על נייר A4 בגודל 100% או בהתאמה לעמוד.",
         "scan_table_step": "הדפיסו את הטבלאות על נייר A4 בגודל 100% או בהתאמה לעמוד.",
@@ -67,7 +68,8 @@ STR = {
                  "scan_form": "print and capture a filled form", "scan_table": "print and capture tables"},
         "device": {"phone": "with my phone", "scanner": "with a scanner", "copier": "with a photocopier"},
         "print_step": "Download the file and print it on A4 paper at full size (100%), one side of each sheet.",
-        "write_step": "Download the file, print it on A4 at full size (100%), and copy the printed Hebrew text by hand in the marked space.",
+        "choose_genre": "Choose a genre", "written_only": "Include only the sheets you wrote on.",
+        "write_step": "Sign in with Google or GitHub and choose a genre. Each download gives you new texts. Print one-sided on A4 and copy each line onto the writing sheet with the matching code.",
         "fill_form_step": "Print on A4 at 100% or fit to page. Fill the form by hand using only the values on the attached copy sheet.",
         "scan_form_step": "Print the filled form on A4 at 100% or fit to page.",
         "scan_table_step": "Print the tables on A4 at 100% or fit to page.",
@@ -196,7 +198,7 @@ def load(path: Path = DATA) -> dict:
     if data["upload"] is not None and not data["upload"].startswith("https://review.heocr.org/"):
         raise SystemExit(f"{path.name}: upload must be on review.heocr.org")
     for p in data["packages"]:
-        m = re.fullmatch(r"(P|W|FB|FF|T)-(\d\d)-(0[1-9]|[1-9]\d)", p["id"])
+        m = re.fullmatch(r"(P|FB|FF|T)-(\d\d)-(0[1-9]|[1-9]\d)", p["id"])
         if not m or m[1] != PACK_PREFIX[p["verb"]] or int(m[2]) != p["size"]:
             raise SystemExit(f"{path.name}: package id {p['id']} does not match its verb and size")
         if p["verb"] in PRINT_SCAN_KINDS and (p.get("split") != "train" or p.get("origin") not in PACK_ORIGINS
@@ -219,7 +221,7 @@ def chooser(lang: str, data: dict, active: tuple[str, ...]) -> str:
     ))
     steps = "".join(
         f'<ol data-steps="{v}-{d}"{"" if (v, d) == ("print", "phone") else " hidden"}>\n'
-        f'<li>{e(t[v + "_step"])}</li>\n<li>{e(t["capture"][d])} {e(t["cover"] if v in VERBS else t["capture_only"])}</li>\n'
+        f'<li>{e(t[v + "_step"])}</li>\n<li>{e(t["capture"][d])} {e(t["written_only"] if v == "write" else t["cover"] if v == "print" else t["capture_only"])}</li>\n'
         f'<li>{e(t["upload_step"])}</li>\n</ol>\n'
         for v in active for d in DEVICES
     )
@@ -230,11 +232,11 @@ def chooser(lang: str, data: dict, active: tuple[str, ...]) -> str:
     soon = "" if data["upload_open"] else f'<p class="warn">{e(t["soon"])}</p>\n'
     return (
         f'<div class="stage">\n<p class="sentence">{words}</p>\n</div>\n<div class="under">\n{steps}'
-        f'<div id="package" hidden>\n<p class="actions"><a class="btn primary" id="get" href="#" download>{e(t["get"])}</a>'
+        f'<div id="package" hidden>\n<p class="actions"><a class="btn primary" id="get" data-genre="{e(t["choose_genre"])}" href="#" download>{e(t["get"])}</a>'
         f'<button class="btn" id="another" type="button">{e(t["another"])}</button></p>\n<p class="pkg" id="pkg-name"></p>{notices}\n</div>\n'
         f'<p class="warn" id="none" hidden>{e(t["none"])}</p>\n<noscript><p class="warn">{e(t["noscript"])}</p></noscript>\n'
         + (f'<p class="actions">{upload}</p>\n' if upload else soon)
-        + f'<p class="fine">{e(t["fine"])}</p>\n<p class="fine">{e(t["why"])}</p>\n</div>\n'
+        + f'<p class="fine" id="print-privacy">{e(t["fine"])}</p>\n<p class="fine">{e(t["why"])}</p>\n</div>\n'
     )
 
 
@@ -308,7 +310,7 @@ def build(lang: str, data: dict) -> str:
         ways_to_help(lang, chooser(lang, data, active))
         + cta.next_ask(lang, "help_next")
         + (sentence.data_block("sentence-rules", rules) if len(active) > len(VERBS) else "")
-        + sentence.data_block("help-data", {"lang": lang, "labels": {"package": t["package"], "sheets": t["sheets"],
+        + sentence.data_block("help-data", {"lang": lang, "writing": "https://review.heocr.org/write/print", "labels": {"package": t["package"], "sheets": t["sheets"],
             "capture_sheets": t["capture_sheets"]}, "upload": data["upload"], "packages": data["packages"],
             "new_verbs": {v: t["verb"][v] for v in active[len(VERBS):]}})
     )
