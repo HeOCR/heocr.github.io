@@ -27,6 +27,14 @@ class ReleasePinsTests(unittest.TestCase):
         self.assertEqual(pins['macos'], dict(name=self.macos, size=172000456, sha256='2' * 64))
         self.assertIn(f'/download/{self.tag}/{self.macos}', builder.downloads('he', pins))
 
+    def test_download_intro_uses_manifest_version_in_both_languages(self):
+        release, manifest = self.release()
+        with patch.object(builder, 'fetch_release_file', side_effect=[json.dumps(release).encode(), manifest]):
+            pins = builder.release_pins(self.tag)
+        for lang in ('he', 'en'):
+            intro = builder.downloads(lang, pins).split('</p>', 1)[0]
+            self.assertIn(self.tag.removeprefix('v'), intro)
+
     def test_wait_for_the_final_installer_and_public_release(self):
         release, _ = self.release()
         release['assets'][1]['name'] = self.macos.replace('-macos.', '-macos-universal-adhoc.')

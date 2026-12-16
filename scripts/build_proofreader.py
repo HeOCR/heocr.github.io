@@ -27,12 +27,13 @@ COPY = {
         "title": "HeOCR Proofreader",
         "intro": "‏HeOCR Proofreader עוזרת לכם להגיה ספרים סרוקים בעברית. פתחו קובץ PDF או תמונות כדי לקבל טיוטת טקסט. השוו אותה לסריקה ותקנו לפי הדפוס. בסוף תוכלו לשמור את הטקסט בקובץ Word.",
         "download": "הורדה והתקנה",
-        "news": "גרסה beta.11 כוללת את מנוע HeOCR 0.4.14. אפשר להתקין אותה מעל גרסת הבטא הקודמת ולשמור את הספרים, ההגדרות והתיקונים המקומיים.",
+        "news": "גרסה {version} כוללת את מנוע HeOCR 0.4.14. אפשר להתקין אותה מעל גרסת הבטא הקודמת ולשמור את הספרים, ההגדרות והתיקונים המקומיים.",
         "download_win": "הורדה ל־Windows",
         "download_mac": "הורדה ל־Mac",
         "availability": "כפתורי ההורדה יופיעו כשההתקנה תהיה זמינה. אם חסר כפתור למחשב שלכם, פנו לשי.",
         "release": "עמוד הגרסה ב־GitHub",
         "checksum": "בדיקת SHA-256",
+        "corrections": "לחצו על Ctrl+F או על Cmd+F כדי לחפש ולהחליף מילה, ביטוי בשורה אחת או סימן בכל העמודים שכבר נקראו. חלון העריכה מבדיל בין מקף עברי (־), קו מפריד קצר (–) ומקף מקלדת (-).",
         "steps": "הגהה של עמוד אחד",
         "actions": (
             "פתחו את HeOCR Proofreader. לחצו על „פתיחת ספר” ובחרו את קובץ הניסיון מתוך „הורדות”.",
@@ -116,12 +117,13 @@ COPY = {
         "title": "HeOCR Proofreader",
         "intro": "HeOCR Proofreader helps you proofread scanned Hebrew books. Open a PDF or images to get a draft. Compare the draft with the scan and correct it to match the print. Save the text as a Word file when you finish.",
         "download": "Download and install",
-        "news": "Beta.11 includes the HeOCR 0.4.14 engine. Install it over the previous beta to keep your local books, settings, and corrections.",
+        "news": "Version {version} includes the HeOCR 0.4.14 engine. Install it over the previous beta to keep your local books, settings, and corrections.",
         "download_win": "Download for Windows",
         "download_mac": "Download for Mac",
         "availability": "Download buttons will appear when the installers are ready. If there’s no button for your computer, contact Shay.",
         "release": "Release on GitHub",
         "checksum": "Check the SHA-256",
+        "corrections": "Press Ctrl+F or Cmd+F to find and replace a word, a phrase on one line or a sign across transcribed pages. The editor identifies Hebrew maqaf (־), en dash (–) and hyphen-minus (-).",
         "steps": "Proofread one page",
         "actions": (
             "Open HeOCR Proofreader. Click Open a book and choose the trial PDF from Downloads.",
@@ -233,7 +235,7 @@ def downloads(lang: str, version: dict) -> str:
     if not all(version[system] for system in ("windows", "macos")):
         blocks.append(f'<p class="note">{e(t["availability"])}</p>')
     else:
-        blocks.append(f'<p>{e(t["news"])}</p>')
+        blocks.append(f'<p>{e(t["news"].format(version=version["tag"].removeprefix("v")))}</p>')
     for system, title, platform, drawing in zip(("win", "mac"), ("Windows", "Mac"),
                                                 ("windows", "macos"), DRAWINGS, strict=True):
         asset = version[platform]
@@ -314,7 +316,7 @@ def page(lang: str, version: dict, samples: list[dict]) -> str:
         + section(t, "download", downloads(lang, version))
         + section(t, "samples", f'<p>{e(t["pick"])}</p>\n' + sample_cards(lang, regular))
         + section(t, "steps", f'<p>{e(t["setup"])}</p><ol>\n{items(t["actions"])}\n</ol>'
-                  f'<p>{e(t["export_note"])}</p><div class="figures">{pictures}</div>')
+                  f'<p>{e(t["corrections"])}</p><p>{e(t["export_note"])}</p><div class="figures">{pictures}</div>')
         + section(t, "feedback", f'<p>{e(t["reply"])}</p><ol>\n{items(t["questions"])}\n</ol>{sheet}')
         + disclosure(t["limits"], f'<p>{e(t["limits_text"])}</p>')
         + disclosure(t["privacy"], donations + privacy)
