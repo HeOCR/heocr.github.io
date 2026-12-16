@@ -9,10 +9,9 @@ from html import escape
 from pathlib import Path
 
 import build_system_tables
-import four_tables
+import lab_training
 import lab_counts
 import lab_sources
-import main_sets
 import shell
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,7 +98,29 @@ RULE_INPUTS = {
     "office": ["word", "slides"],
     "pdf": ["glyphBoxes"],
 }
+SUBGROUPS = {
+    "arabic": ("ערבית", "Arabic"),
+    "english": ("אנגלית", "English"),
+    "norwegian": ("נורווגית", "Norwegian"),
+    "pby": ("פרויקט בן־יהודה", "Project Ben-Yehuda"),
+    "sefaria": ("ספריא", "Sefaria"),
+    "parliament": ("דברי הכנסת", "Parliamentary records"),
+    "laws": ("חוקים", "Statutes"),
+    "photos": ("תצלומים", "Photos"),
+    "scans": ("סריקות", "Scans"),
+    "ballpoint": ("עט כדורי או ג׳ל", "Ballpoint or gel"),
+    "fountain": ("עט נובע", "Fountain pen"),
+    "marker": ("טוש", "Marker"),
+    "phone_a": ("טלפון א׳", "Phone A"),
+    "phone_b": ("טלפון ב׳", "Phone B"),
+}
 UNITS = {
+    "glyph_writers": ("כותבים למאגר האותיות", "glyph-source writers"),
+    "updates": ("עדכונים", "updates"),
+    "font_count": ("גופנים", "fonts"),
+    "styles": ("סגנונות כתיבה", "writing styles"),
+    "calibration": ("דוגמאות לכיול", "calibration crops"),
+    "groups": ("קבוצות מקור", "source groups"),
     "writers": ("כותבים", "writers"),
     "page_clusters": ("קבוצות עמודים", "page clusters"),
     "documents": ("מסמכים", "documents"),
@@ -131,35 +152,16 @@ UNITS = {
 
 
 def benchmarks():
-    """Use the same active view and denominators as four_tables, without copying any rows."""
-    data = build_system_tables.load()
-    scores = main_sets.load_scores()
-    pages, images = four_tables.counts(data, scores, four_tables.load_combined())["all"]
-    release = json.loads(four_tables.RELEASE_CHECK.read_text())
-    lit = release["kept"]["literature"] if four_tables.runs_version(data) == release["version"] else {}
-
-    def description(path, unit):
-        return lab_sources.count(json.loads(path.read_text())["description"]["en"], rf"(\d+) {unit}\b")
-
-    tables = json.loads(four_tables.TABLE_SCANS.read_text())["results"]["columns"]
-    return data["heocr_version"], {
-        "modern": ("modern", dict(pages=pages, images=images)),
-        "historical": ("old-books", dict(pages=scores["phist"]["leaves"])),
-        "literature": ("literature-unpointed", dict(pages=lit.get("pages", scores["pbyh"]["pages"]))),
-        "pointed": ("literature-pointed", dict(pages=lit.get("pointed_pages", scores["pointed"]["pages"]))),
-        "handwriting": ("handwriting", dict(lines=description(four_tables.HANDWRITING, "lines"))),
-        "tables": (
-            "table-scans",
-            dict(pages=sum(lab_sources.count(c["label"]["en"], r"(\d+) pages") for c in tables)),
-        ),
-        "office": ("office-files", dict(files=description(four_tables.BORN_DIGITAL, "files"))),
-        "pdf": (
-            "pdf-files",
-            dict(
-                files=description(four_tables.BORN_DIGITAL_PDF, "documents"),
-                pages=description(four_tables.BORN_DIGITAL_PDF, "pages"),
-            ),
-        ),
+    """Link to the public system rows. Only the approved inventory supplies split sizes."""
+    return build_system_tables.load()["heocr_version"], {
+        "modern": "modern",
+        "historical": "old-books",
+        "literature": "literature-unpointed",
+        "pointed": "literature-pointed",
+        "handwriting": "handwriting",
+        "tables": "table-scans",
+        "office": "office-files",
+        "pdf": "pdf-files",
     }
 
 
@@ -196,7 +198,7 @@ def stages(key, rec, i):
             t("1 · רב־לשוני", "1 · Multilingual"),
             t("2 · עברית", "2 · Hebrew"),
             "Gen 1",
-            "Gen 3",
+            "Gen 3 · " + numbers({"updates": rec.get("updates", 0)}, i),
         ],
         "reader-handwriting-nc": [
             t("אימון רב־לשוני", "Multilingual pretraining"),
@@ -256,7 +258,9 @@ def inventory(scope, rows, i):
             details = " · ".join(fields)
             items.append(f"<div><dt>{name}</dt><dd>{details}</dd></div>")
         if not label:
-            if len(entries) == 1 or scope == "mobile":
+            if split == "TEST" and len(entries) > 1:
+                label = " · ".join(numbers({"lines": item["lines"]}, i) for _, item in entries)
+            elif len(entries) == 1 or scope == "mobile":
                 label = numbers(
                     {k: n for k, n in entries[0][1].items() if k in ("pages", "lines") and n is not None}, i
                 )
@@ -271,8 +275,8 @@ def inventory(scope, rows, i):
     )
     if scope == "modern":
         note = t(
-            "במפה מוצג גודל המדד המקושר. כאן מוצגת קבוצת בדיקה נפרדת.",
-            "The map shows the linked system benchmark. The figures below cover a separate test set.",
+            "קבוצת הבדיקה במסלול נפרדת ממדד המערכת המקושר.",
+            "The track test set is separate from the linked system benchmark.",
         )
     if scope == "mobile":
         note = t(
@@ -302,13 +306,13 @@ def panel(track, key, lock, tests, i, rows):
     benchmark = key if rule else track
     if track == "mobile" and key.startswith("tess-"):
         benchmark = {"tess-oldprint": "historical"}.get(key, key.removeprefix("tess-"))
-    anchor, test = tests.get(benchmark, (None, {}))
+    anchor = tests.get(benchmark)
     scope = "forms" if track == "forms" else benchmark
-    if track == "mobile" and key != "reader-handwriting-mobile":
+    if track == "mobile" and key in ("orient-v1", "ppocrv5_mobile_det"):
         scope = ""
     split_sizes, breakdown = inventory(scope, rows, i)
     dev = split_sizes.get("DEV")
-    test_size = numbers(test, i) or split_sizes.get("TEST")
+    test_size = split_sizes.get("TEST")
     inventory_note = t("פירוט הקבוצות מתחת למפה.", "See the set sizes below the map.")
     if scope == "historical":
         inventory_note = t("שורות בכתב רש״י.", "Rashi-script lines.")
@@ -352,7 +356,7 @@ def panel(track, key, lock, tests, i, rows):
     else:
         links += "<span>" + t("אין שורת מדד שפורסמה", "No published benchmark row") + "</span>"
     chain = "".join(f"<li><bdi>{s}</bdi></li>" for s in stages(key, rec, i))
-    missing = t("לא פורסם", "Unreported")
+    missing = t("אין ספירה נפרדת", "No separate count")
     na = t("לא חל", "N/A")
 
     def node(uid, name, value, kind, detail, dest=""):
@@ -385,13 +389,17 @@ def panel(track, key, lock, tests, i, rows):
                 + t("שורות בחלק הציבורי של מאגר המקור", "Public rows in the source release")
                 + f" · {size:,}"
             )
-        if not rule and not counts:
-            info += " · " + t("מספר שורות האימון לא פורסם", "Training line count unreported")
-        left.append(
-            node(
-                uid, name, numbers(counts, i) or (credit if len(credit) <= 19 else missing), kind, info, kind
-            )
-        )
+        value = numbers(counts, i)
+        if not value:
+            if rule:
+                value = terms
+            elif key == "tess-literature":
+                value = t("בספירה המשותפת", "In shared total")
+            elif key == "ppocrv5_mobile_det":
+                value = t("משקלים מוכנים", "Pretrained weights")
+            else:
+                value = credit
+        left.append(node(uid, name, value, kind, info, kind))
     for kind, group in cats.items():
         middle.append(
             node(
@@ -420,20 +428,32 @@ def panel(track, key, lock, tests, i, rows):
     )
     if "samples" in rec.get("train", {}):
         train_note = t("אותה שורה יכולה להידגם פעמים רבות.", "The same line can be sampled more than once.")
+    if key in lab_training.PINS:
+        train_note = t(
+            "שורות מקובצי האימון. ספירת העמודים כוללת רק את ההדמיות. הדגימות כוללות חזרות ויצירה בזמן האימון.",
+            "Rows in the training files. Page totals cover rendered pages only. Samples include repeats and on-the-fly generation.",
+        )
     if key == "reader-handwriting":
         train_note = t(
-            "סכום השורות והעמודים שדווחו במפורש, בלי לספור מחדש שורות מאימון קודם.",
-            "Reported line and page counts, counting reused training groups once.",
+            "כל קבוצת שורות נספרת פעם אחת. מספר הכותבים מתייחס למקור האותיות של המחולל.",
+            "Each group of lines is counted once. The writer count refers to the generator’s source glyphs.",
         )
     if key == "reader-pointed":
         train_note = t("ספירת השורות בשלב השני.", "Line count for the second stage.")
+    if key == "ppocrv5_mobile_det":
+        train_note = t("מודל חיצוני ללא אימון נוסף.", "External model used without additional training.")
     if rule:
         train_note = t("כללי מבנה ללא אימון נפרד.", "Structure rules require no separate training.")
+    train = dict(rec.get("train", {}))
+    if not rule:
+        if rec.get("steps"):
+            train["steps"] = rec["steps"]
+        train["groups"] = len(sources)
     right = [
         node(
             "out",
             "TRAIN" if not rule else "TRAIN · " + na,
-            numbers(rec.get("train", {}), i) or (stages(key, rec, i)[-1] if rule else missing),
+            numbers(train, i) or stages(key, rec, i)[-1],
             "train",
             train_note,
         ),
@@ -449,11 +469,32 @@ def panel(track, key, lock, tests, i, rows):
             "TEST",
             test_size or "—",
             "counts",
-            t("הספירה מתייחסת למדד המערכת המקושר.", "Count for the linked system benchmark.")
-            if test
-            else (inventory_note if test_size else missing),
+            t("ספירות מצטברות למסלול.", "Aggregate counts for this track.") if test_size else missing,
         ),
     ]
+    if rec.get("parts"):
+        sub = " · ".join(
+            SUBGROUPS[lang][i] + " " + numbers({"lines": n}, i) for lang, n in rec["parts"].items()
+        )
+        detail = t("מתוך שורות האימון המקדים", "Subsets of the pretraining lines")
+        breakdown = f'<div class="inventory"><h3>{detail}</h3><p>{sub}</p></div>' + breakdown
+    if rec.get("breakdown"):
+        parts = []
+        for stage, totals in rec["breakdown"].items():
+            heading = (
+                t("התאמת שיטת הניקוד", "Convention fitting") if stage == "convention" else SOURCES[stage][i]
+            )
+            detail = " · ".join(
+                SUBGROUPS[sub][i] + " " + numbers({"lines": n}, i) for sub, n in totals.items()
+            )
+            parts.append(f"<div><dt>{heading}</dt><dd>{detail}</dd></div>")
+        breakdown = (
+            '<div class="inventory"><h3>'
+            + t("פירוט שורות האימון", "Training line breakdown")
+            + "</h3><dl>"
+            + "".join(parts)
+            + "</dl></div>"
+        ) + breakdown
     columns = "".join(
         f'<div class="lane"><h3>{heading}</h3><div>{"".join(items)}</div></div>'
         for heading, items in [
@@ -563,6 +604,13 @@ def page(lang, lock, tests, rows=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument(
+        "--train-from",
+        nargs=2,
+        type=Path,
+        metavar=("MODERN", "PRINT"),
+        help="Recount the two pinned TRAIN label files offline",
+    )
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--counts-from", type=Path, help="Project an approved public count inventory")
     args = parser.parse_args()
@@ -574,12 +622,19 @@ def main():
     lab_counts.validate(rows)
     version, tests = benchmarks()
     lock = lab_sources.refresh(version) if args.refresh else json.loads(LOCK.read_text())
+    snapshot = (
+        {k: lab_training.project(path, k) for k, path in zip(lab_training.PINS, args.train_from, strict=True)}
+        if args.train_from
+        else json.loads(lab_training.SNAPSHOT.read_text())
+    )
+    lab_training.apply(lock, snapshot)
     if lock["engine"] != version:
         raise SystemExit("Release changed. Run scripts/build_lab_datamap.py --refresh")
     files = {
         ROOT / shell.site_path(lang, "lab") / "index.html": page(lang, lock, tests, rows)
         for lang in shell.LANGS
     }
+    files[lab_training.SNAPSHOT] = json.dumps(snapshot, indent=2) + "\n"
     files[lab_counts.SNAPSHOT] = json.dumps(rows, indent=2) + "\n"
     files[LOCK] = json.dumps(lock, indent=2) + "\n"
     for path, text in files.items():

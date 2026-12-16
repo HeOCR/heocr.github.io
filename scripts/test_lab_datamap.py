@@ -1,3 +1,4 @@
+import copy
 import json
 import re
 import unittest
@@ -5,6 +6,7 @@ import unittest
 import build_lab_datamap as lab
 import lab_counts
 import lab_sources
+import lab_training
 
 
 class LabMap(unittest.TestCase):
@@ -27,9 +29,43 @@ class LabMap(unittest.TestCase):
         for record in self.lock["training"].values():
             self.assertNotIn("test", record)
             self.assertNotIn("dev", record)
-        for _, counts in self.tests.values():
-            self.assertLessEqual(counts.keys(), {"pages", "lines", "images", "files"})
-            lab.numbers(counts, 1)
+        for anchor in self.tests.values():
+            self.assertRegex(anchor, r"^[a-z-]+$")
+
+    def test_training_projections(self):
+        data = json.loads(lab_training.SNAPSHOT.read_text())
+        for bad in ({"ids": ["example"]}, {"lines": False}, {"lines": -1}, {"documents": 0}):
+            corrupt = copy.deepcopy(data)
+            corrupt["reader-print"]["pairs"].update(bad)
+            with self.assertRaises(ValueError):
+                lab_training.apply(copy.deepcopy(self.lock), corrupt)
+        with self.assertRaises(ValueError):
+            lab_training.project(lab_counts.SNAPSHOT, "reader-modern")
+        stale = copy.deepcopy(self.lock)
+        stale["cards"]["reader-modern"]["sha256"] = "a" * 64
+        with self.assertRaises(ValueError):
+            lab_training.apply(stale, data)
+        for lang in lab.shell.LANGS:
+            html = lab.page(lang, self.lock, self.tests)
+            for n in [
+                464909,
+                537004,
+                12317,
+                11817,
+                3200,
+                491,
+                987,
+                128,
+                29818,
+                208,
+                19219,
+                15,
+                30000,
+                4672,
+                6482,
+                69,
+            ]:
+                self.assertIn(f">{n:,}<", html)
 
     def test_public_inventory(self):
         rows = json.loads(lab_counts.SNAPSHOT.read_text())
@@ -110,7 +146,10 @@ class LabMap(unittest.TestCase):
     def test_stages_and_units(self):
         training = self.lock["training"]
         self.assertIn("samples", training["reader-modern"]["train"])
-        self.assertNotIn("lines", training["reader-modern"]["train"])
+        for model in lab_training.PINS:
+            rec = training[model]
+            self.assertEqual(rec["train"]["lines"], sum(v["lines"] for v in rec["sources"].values()))
+            self.assertLess(rec["train"]["lines"], rec["train"]["samples"])
         for key in ("reader-pointed", "reader-handwriting-mobile", "tess-modern"):
             self.assertEqual(
                 training[key]["train"]["lines"], sum(x["lines"] for x in training[key]["sources"].values())

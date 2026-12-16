@@ -175,7 +175,10 @@ def training(cards):
             "phone": {"pages": count(c, r"([\d,]+)-page TRAIN print pack"), "lines": phone},
             "rivok": {"lines": replay},
         },
-        {"lines": phone + replay},
+        {"lines": phone + replay, "pages_min": count(c, r"([\d,]+)-page TRAIN print pack")},
+        breakdown={
+            "phone": {"phone_a": count(c, r"([\d,]+) Phone A"), "phone_b": count(c, r"([\d,]+) Phone B")}
+        },
     )
     c = cards["tess-oldprint"]
     require(c, "Rivok Full", "public-domain books", "Rivok v2 replay", "rendered historical")
@@ -198,7 +201,7 @@ def training(cards):
     add(
         "tess-pointed",
         {"pointedBooks": {"lines": lines}},
-        {"lines": lines},
+        {"lines": lines, "samples": count(c, r"([\d,]+) samples seen")},
         parent=field(c, r"old-print (v[\d.]+), fine-tuned"),
     )
     c = cards["reader-pointed"]
@@ -210,25 +213,50 @@ def training(cards):
             "biblical": {"lines": count(c, r"([\d,]+) Bible lines")},
             "prayer": {"lines": count(c, r"([\d,]+) prayer-book lines")},
         },
-        {"lines": count(c, r"steps on ([\d,]+) lines")},
+        {"lines": count(c, r"steps on ([\d,]+) lines"), "steps": count(c, r"([\d,]+) steps on")},
+        breakdown={
+            "drawn": {
+                "pby": count(c, r"([\d,]+) lines of Project Ben-Yehuda"),
+                "sefaria": count(c, r"([\d,]+) lines of Sefaria"),
+                "parliament": count(c, r"([\d,]+) lines of Knesset"),
+                "laws": count(c, r"([\d,]+) lines of Israeli laws"),
+            },
+            "convention": {
+                "photos": count(c, r"([\d,]+) line images cut from private photos"),
+                "scans": count(c, r"([\d,]+) lines from public-domain scans"),
+            },
+        },
         parent=field(c, r"continued heocr-reader-print (v[\d.]+)"),
         convention=count(c, r"fitted on ([\d,]+) lines"),
     )
     c = cards["reader-handwriting"]
     require(c, "random initialisation", "NorHand", "Belfort", "third-generation generator", "CC BY 4.0")
+    require(c, "Three writers were kept out of training")
+    source_writers = count(c, r"written 10 times by each of (\d+) writers") - 3
     hw = {
         "norhand": {"pages": count(c, r"([\d,]+) TRAIN pages of")},
         "belfort": {},
         "pinkas": {"lines": count(c, r"([\d,]+) lines of \*\*The Pinkas")},
         "writers": {"lines": count(c, r"([\d,]+) real modern handwritten TRAIN")},
         "fonts": {"lines": count(c, r"([\d,]+) HeOCR open-font Hebrew")},
-        "gen1": {"lines": count(c, r"([\d,]+) lines drawn by HeOCR")},
-        "gen3": {"lines": count(c, r"updates on ([\d,]+) lines")},
+        "gen1": {"lines": count(c, r"([\d,]+) lines drawn by HeOCR"), "glyph_writers": source_writers},
+        "gen3": {
+            "lines": count(c, r"updates on ([\d,]+) lines"),
+            "styles": count(c, r"([\d,]+) handwriting styles"),
+        },
     }
     add(
         "reader-handwriting",
         hw,
         {"lines_min": sum(x.get("lines", 0) for x in hw.values()), "pages_min": hw["norhand"]["pages"]},
+        updates=count(c, r"([\d,]+) further updates"),
+        breakdown={
+            "gen3": {
+                "ballpoint": count(c, r"([\d,]+) ballpoint or gel"),
+                "fountain": count(c, r"([\d,]+) fountain-pen"),
+                "marker": count(c, r"([\d,]+) marker"),
+            }
+        },
     )
     c = cards["reader-handwriting-mobile"]
     require(c, "distilled", "INT8")
@@ -246,7 +274,11 @@ def training(cards):
     add(
         "reader-handwriting-mobile",
         mobile,
-        {"lines": sum(x["lines"] for x in mobile.values())},
+        {
+            "lines": sum(x["lines"] for x in mobile.values()),
+            "pages_min": mobile["pinkas"]["pages"],
+            "calibration": count(c, r"calibration used ([\d,]+) TRAIN crops"),
+        },
         parent=field(c, r"handwriting reader (v[\d.]+)"),
     )
     c = cards["upstream"]
@@ -257,7 +289,10 @@ def training(cards):
             "scripts": {"approx": count(c, r"(\d+)k are real handwriting") * 1000},
             "pinkas": {"lines": count(c, r"([\d,]+) lines of real Hebrew")},
             "biblia": {"lines": count(c, r"([\d,]+) lines of real medieval")},
-            "diffusion": {"approx": count(c, r"(\d+)k synthetic Hebrew") * 1000},
+            "diffusion": {
+                "approx": count(c, r"(\d+)k synthetic Hebrew") * 1000,
+                "styles": count(c, r"([\d,]+) writer styles"),
+            },
             "glyphs": {"approx": count(c, r"(\d+)k lines composed") * 1000},
         },
         {
@@ -265,6 +300,13 @@ def training(cards):
             "specialize": count(c, r"is used here: ([\d,]+) of them"),
         },
     )
+    nc = result["reader-handwriting-nc"]
+    known = {
+        "arabic": count(c, r"([\d,]+) real Arabic handwriting lines"),
+        "english": count(c, r"([\d,]+) real English handwriting lines"),
+        "norwegian": count(c, r"([\d,]+) real Norwegian handwriting lines"),
+    }
+    nc["parts"] = known
     require(
         cards["orient-v1"],
         "from scratch",
@@ -273,7 +315,21 @@ def training(cards):
         "synthetic phone",
         "open-licence fonts",
     )
-    add("orient-v1", dict(rivok={}, official={}, captures={}, simulated={}, openFonts={}))
+    add(
+        "orient-v1",
+        dict(
+            rivok={},
+            official={},
+            captures={},
+            simulated={},
+            openFonts={"font_count": count(cards["orient-v1"], r"([\d,]+) open-licence fonts")},
+        ),
+    )
     require(cards["ppocrv5_mobile_det"], "has not changed it")
     add("ppocrv5_mobile_det", dict(detector={}))
+    for rec in result.values():
+        for stage, totals in rec.get("breakdown", {}).items():
+            parent = rec["convention"] if stage == "convention" else rec["sources"][stage]["lines"]
+            if sum(totals.values()) != parent:
+                raise ValueError("Training breakdown disagrees with the stage total")
     return result
