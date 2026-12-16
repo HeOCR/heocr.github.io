@@ -24,7 +24,7 @@ OLD_PRINT_HUB = f"{HF}/heocr-tess-oldprint"
 OLD_PRINT_REVISION = "d0b76e181a541ff8f94fab0b00fe95bd95a4f284"
 # The old-print model inside the heocr 0.4.15 and 0.4.16 packages (v1.2); the stand-alone quick start keeps v1.1 and its DOI.
 PACKAGE_OLD_PRINT_REVISION = "57d1addb7dd5bfc4c1ef94c0862f4a75990a75ba"
-SCAN_TABLES_REVISION = "main"
+SCAN_TABLES_REVISION = "cb91b9437bc4bde535e12232f04a9e10fe76c93b"
 # Names and model card revisions from pipeline's 0.4.6 naming handoff. The order network ships inside the wheel.
 MODEL_ROWS = (
     ((("heocr-reader-modern v1.0", f"{HF}/heocr-reader-modern/tree/569a601b9349deb7ed743b28cb3a5d204966f0a5"),), "package", "Apache-2.0"),

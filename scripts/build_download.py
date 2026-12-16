@@ -53,7 +53,7 @@ QUICK_START = (
 # The engine wheel includes the modern recognizer, photo detector, modern scan line reader and handwriting line reader.
 # Named print downloads add the shared print line reader. Automatic routing is opt-in.
 PACKAGE_VERSION = "0.4.16"
-PACKAGE_WHEEL_MB = 97  # The 0.4.16 rc2 wheel is 96,935,312 bytes; check the published one.
+PACKAGE_WHEEL_MB = 97  # The release wheel is 96,975,986 bytes.
 PACKAGE_REPO = "https://github.com/HeOCR/heocr"
 PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
