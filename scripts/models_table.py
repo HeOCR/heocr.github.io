@@ -9,21 +9,22 @@ T = {
         "models_head": ("What", "Model", "In the package?", "Licence"),
         "models_package": "In the package", "models_download": "One-time download", "models_app": "In the app",
         "models_rows": ("Reading modern documents", "Old print, Rashi, literature and pointed", "Tesseract for modern documents", "Tesseract for old print, literature and pointed",
-                        "Flattening a curled sheet", "Finding lines in photos", "Reading order", "Reading for the proofreading app"),
+                        "Flattening a curled sheet", "Finding lines in photos", "Finding tables on scans", "Reading order", "Reading for the proofreading app"),
     },
     "he": {
         "models_head": ("מה", "מודל", "בחבילה?", "רישיון"),
         "models_package": "בחבילה", "models_download": "הורדה חד־פעמית", "models_app": "באפליקציה",
         "models_rows": ("קריאת מסמכים מודרניים", "דפוס ישן, רש\"י, ספרות ומנוקד", "Tesseract למסמכים מודרניים", "Tesseract לדפוס ישן, לספרות ולמנוקד",
-                        "יישור דף מקופל", "איתור שורות בצילומים", "סדר קריאה", "קריאה לאפליקציית ההגהה"),
+                        "יישור דף מקופל", "איתור שורות בצילומים", "איתור טבלאות בסריקות", "סדר קריאה", "קריאה לאפליקציית ההגהה"),
     },
 }
 
 HF = "https://huggingface.co/HeOCR"
 OLD_PRINT_HUB = f"{HF}/heocr-tess-oldprint"
 OLD_PRINT_REVISION = "d0b76e181a541ff8f94fab0b00fe95bd95a4f284"
-# The old-print model inside the heocr 0.4.15 package (v1.2); the stand-alone quick start keeps v1.1 and its DOI.
+# The old-print model inside the heocr 0.4.15 and 0.4.16 packages (v1.2); the stand-alone quick start keeps v1.1 and its DOI.
 PACKAGE_OLD_PRINT_REVISION = "57d1addb7dd5bfc4c1ef94c0862f4a75990a75ba"
+SCAN_TABLES_REVISION = "main"
 # Names and model card revisions from pipeline's 0.4.6 naming handoff. The order network ships inside the wheel.
 MODEL_ROWS = (
     ((("heocr-reader-modern v1.0", f"{HF}/heocr-reader-modern/tree/569a601b9349deb7ed743b28cb3a5d204966f0a5"),), "package", "Apache-2.0"),
@@ -34,6 +35,8 @@ MODEL_ROWS = (
       ("heocr-tess-pointed v1.0", f"{HF}/heocr-tess-pointed/tree/729d1dd7202b29dae8985bcaa229788aa13c0256")), "package", "Apache-2.0"),
     ((("heocr-flatten-uvdoc v1.0", f"{HF}/heocr-flatten-uvdoc/tree/0ba4107b4c4fbd58336e398a102c027c9e6276af"), "UVDOC"), "package", "MIT"),
     ((("PP-OCRv5 mobile", "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/tree/e6f4fa85f00e168c862bc462aebca69eef9b3d3d"), "PADDLE"), "package", "Apache-2.0"),
+    # New in 0.4.16. SCAN_TABLES_REVISION: the model card commit, filled in when HeOCR/heocr-scan-table-detector is published.
+    ((("heocr-scan-table-detector v1.3", f"{HF}/heocr-scan-table-detector/tree/{SCAN_TABLES_REVISION}"),), "package", "Apache-2.0"),
     ((("heocr-order v1.0", "https://github.com/HeOCR/heocr/blob/v0.4.6/src/heocr/models_data/order.onnx"),), "package", "Apache-2.0"),
     ((("heocr-reader-literature v1.0", f"{HF}/heocr-reader-literature/tree/63cf8292158e39846b64795730564657df670491"),), "app", "Apache-2.0"),
 )
