@@ -115,29 +115,64 @@
   "training": {
     "reader-modern": {
       "sources": {
-        "rivok": {},
-        "pairs": {},
-        "official": {},
-        "sheets": {},
-        "rendered": {}
+        "rivok": {
+          "lines": 4000,
+          "documents": 12
+        },
+        "pairs": {
+          "lines": 95612,
+          "documents": 105
+        },
+        "official": {
+          "lines": 26982,
+          "documents": 79
+        },
+        "sheets": {
+          "lines": 4451,
+          "documents": 9
+        },
+        "rendered": {
+          "lines": 333864,
+          "pages": 12317
+        }
       },
       "train": {
-        "samples": 14000000
+        "samples": 14000000,
+        "lines": 464909,
+        "pages_min": 12317
       }
     },
     "reader-print": {
       "sources": {
-        "rivok": {},
-        "pairs": {},
-        "official": {},
-        "sheets": {},
-        "rendered": {},
+        "rivok": {
+          "lines": 4000,
+          "documents": 12
+        },
+        "pairs": {
+          "lines": 95612,
+          "documents": 105
+        },
+        "official": {
+          "lines": 26982,
+          "documents": 79
+        },
+        "sheets": {
+          "lines": 4451,
+          "documents": 9
+        },
+        "rendered": {
+          "lines": 282927,
+          "pages": 11817
+        },
         "vilna": {
-          "lines": 123032
+          "lines": 123032,
+          "documents": 14
         }
       },
       "train": {
-        "samples": 16000000
+        "samples": 16000000,
+        "lines": 537004,
+        "pages_min": 11817
       }
     },
     "tess-modern": {
@@ -151,7 +186,14 @@
         }
       },
       "train": {
-        "lines": 1000
+        "lines": 1000,
+        "pages_min": 60
+      },
+      "breakdown": {
+        "phone": {
+          "phone_a": 400,
+          "phone_b": 300
+        }
       }
     },
     "tess-oldprint": {
@@ -181,7 +223,8 @@
         }
       },
       "train": {
-        "lines": 12001
+        "lines": 12001,
+        "samples": 60000
       },
       "parent": "v1.1"
     },
@@ -198,7 +241,20 @@
         }
       },
       "train": {
-        "lines": 49214
+        "lines": 49214,
+        "steps": 987
+      },
+      "breakdown": {
+        "drawn": {
+          "pby": 29818,
+          "sefaria": 5683,
+          "parliament": 7121,
+          "laws": 4751
+        },
+        "convention": {
+          "photos": 1546,
+          "scans": 208
+        }
       },
       "parent": "v1.1",
       "convention": 1754
@@ -219,15 +275,25 @@
           "lines": 43588
         },
         "gen1": {
-          "lines": 64000
+          "lines": 64000,
+          "glyph_writers": 15
         },
         "gen3": {
-          "lines": 24000
+          "lines": 24000,
+          "styles": 3200
         }
       },
       "train": {
         "lines_min": 132406,
         "pages_min": 4800
+      },
+      "updates": 4000,
+      "breakdown": {
+        "gen3": {
+          "ballpoint": 19219,
+          "fountain": 3580,
+          "marker": 1201
+        }
       }
     },
     "reader-handwriting-mobile": {
@@ -244,7 +310,9 @@
         }
       },
       "train": {
-        "lines": 24438
+        "lines": 24438,
+        "pages_min": 5,
+        "calibration": 128
       },
       "parent": "v1.2"
     },
@@ -260,7 +328,8 @@
           "lines": 9276
         },
         "diffusion": {
-          "approx": 116000
+          "approx": 116000,
+          "styles": 491
         },
         "glyphs": {
           "approx": 25000
@@ -269,6 +338,11 @@
       "train": {
         "pretrain": 692000,
         "specialize": 10219
+      },
+      "parts": {
+        "arabic": 4672,
+        "english": 6482,
+        "norwegian": 30000
       }
     },
     "orient-v1": {
@@ -277,7 +351,9 @@
         "official": {},
         "captures": {},
         "simulated": {},
-        "openFonts": {}
+        "openFonts": {
+          "font_count": 69
+        }
       },
       "train": {}
     },
