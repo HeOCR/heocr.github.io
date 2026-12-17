@@ -2,25 +2,25 @@
   "schema": "heocr.system_tables.v1",
   "status": "measured",
   "status_note": "Scores for heocr and other readers. Empty cells indicate unavailable measurements.",
-  "heocr_version": "0.4.16",
+  "heocr_version": "0.4.17",
   "heocr_runs": {
     "version": "0.4.12",
     "note": {
-      "he": "{{heocr 0.4.16}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 c0bce78b…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.15}}, {{0.4.14}}, {{0.4.13}} ו־{{0.4.12}} בכל הקלטים של {{PH1}} ו־{{PS-v1}}. ב־{{P-mod-open}} הטקסט שלה שונה מזה של {{0.4.15}}; הטקסט של {{0.4.15}} שונה מזה של {{0.4.14}} ו־{{0.4.13}} ב־{{3}} מתוך {{65}} התמונות, ובשאר הוא בדיוק אותו טקסט כמו של {{0.4.13}} ו־{{0.4.12}}. הנתונים הם עדיין מהריצות של {{0.4.12}}.",
-      "en": "heocr 0.4.16 (the published wheel, SHA-256 c0bce78b…) gives exactly the same text output as heocr 0.4.15, 0.4.14, 0.4.13 and 0.4.12 on every input of PH1 and PS-v1. On P-mod-open its text differs from that of 0.4.15; 0.4.15's differs from that of 0.4.14 and 0.4.13 on 3 of the 65 images, and on the rest it is exactly the same as 0.4.13 and 0.4.12. The figures are still those of the 0.4.12 runs."
+      "he": "{{heocr 0.4.17}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 7be3da77…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.16}}, {{0.4.15}}, {{0.4.14}}, {{0.4.13}} ו־{{0.4.12}} בכל הקלטים של {{PH1}} ו־{{PS-v1}}. ב־{{P-mod-open}} הטקסט שלה שונה מזה של {{0.4.16}}, הטקסט של {{0.4.16}} שונה מזה של {{0.4.15}}, והטקסט של {{0.4.15}} שונה מזה של {{0.4.14}} ו־{{0.4.13}} ב־{{3}} מתוך {{65}} התמונות. הנתונים הרשומים של {{P-mod-open}}, מצטברים, הם של {{0.4.17}} עצמה; שאר הנתונים, כולל הנתונים המשולבים, הם עדיין מהריצות של {{0.4.12}}.",
+      "en": "heocr 0.4.17 (the published wheel, SHA-256 7be3da77…) gives exactly the same text output as heocr 0.4.16, 0.4.15, 0.4.14, 0.4.13 and 0.4.12 on every input of PH1 and PS-v1. On P-mod-open its text differs from that of 0.4.16, 0.4.16's from that of 0.4.15, and 0.4.15's from that of 0.4.14 and 0.4.13 on 3 of the 65 images. The set's registered P-mod-open figures, pooled, are those of 0.4.17 itself; the other figures, the combined ones included, are still those of the 0.4.12 runs."
     },
     "sections": {
       "wide": {
-        "he": "הנתונים הם של {{heocr 0.4.16}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 c0bce78b…}}), בהגדרות ברירת המחדל, לפי מסמך ב־{{150}} המסמכים האלה. הטקסט שלה במסמכים האלה שונה מזה של {{heocr 0.4.15}}.",
-        "en": "The figures are those of heocr 0.4.16 (the published wheel, SHA-256 c0bce78b…), default settings, by document on these 150 documents. Its text on these documents differs from that of heocr 0.4.15."
+        "he": "הנתונים הם של {{heocr 0.4.17}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 7be3da77…}}), בהגדרות ברירת המחדל, לפי מסמך ב־{{150}} המסמכים האלה. הטקסט שלה במסמכים האלה שונה מזה של {{heocr 0.4.16}}.",
+        "en": "The figures are those of heocr 0.4.17 (the published wheel, SHA-256 7be3da77…), default settings, by document on these 150 documents. Its text on these documents differs from that of heocr 0.4.16."
       },
       "literature": {
-        "he": "בעמודים המנוקדים ({{PBY-H v0.1}}) {{heocr 0.4.16}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 c0bce78b…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.15}}, {{0.4.14}}, {{0.4.13}} ו־{{0.4.12}}, ולכן הנתונים שם הם מהריצות של {{0.4.12}}. ב־{{55}} העמודים הלא מנוקדים ({{PBY-H v1}}) היא מפיקה בדיוק את אותו טקסט כמו {{0.4.15}}, שהטקסט שלה שונה מזה של {{0.4.14}} ב־{{28}} עמודים ומזה של {{0.4.13}} ב־{{29}}; העמודה הזאת עדיין מציגה את הנתון של הריצה של {{0.4.12}}, ובהשוואה המזווגת של {{0.4.15}} מול {{0.4.13}} לא סומן הבדל.",
-        "en": "On the pointed pages (PBY-H v0.1) heocr 0.4.16 (the published wheel, SHA-256 c0bce78b…) gives exactly the same text output as heocr 0.4.15, 0.4.14, 0.4.13 and 0.4.12, so those figures are those of the 0.4.12 runs. On the 55 unpointed pages (PBY-H v1) it gives exactly the same text output as 0.4.15, whose text differs from 0.4.14's on 28 pages and from 0.4.13's on 29; that column still shows the 0.4.12 run's figure, and the paired comparison of 0.4.15 with 0.4.13 flags no difference."
+        "he": "בעמודים המנוקדים ({{PBY-H v0.1}}) {{heocr 0.4.17}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 7be3da77…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.16}}, {{0.4.15}}, {{0.4.14}}, {{0.4.13}} ו־{{0.4.12}}, ולכן הנתונים שם הם מהריצות של {{0.4.12}}. ב־{{55}} העמודים הלא מנוקדים ({{PBY-H v1}}) היא מפיקה בדיוק את אותו טקסט כמו {{0.4.16}} ו־{{0.4.15}}, והטקסט של {{0.4.15}} שונה מזה של {{0.4.14}} ב־{{28}} עמודים ומזה של {{0.4.13}} ב־{{29}}; העמודה הזאת עדיין מציגה את הנתון של הריצה של {{0.4.12}}, ובהשוואה המזווגת של {{0.4.15}} מול {{0.4.13}} לא סומן הבדל.",
+        "en": "On the pointed pages (PBY-H v0.1) heocr 0.4.17 (the published wheel, SHA-256 7be3da77…) gives exactly the same text output as heocr 0.4.16, 0.4.15, 0.4.14, 0.4.13 and 0.4.12, so those figures are those of the 0.4.12 runs. On the 55 unpointed pages (PBY-H v1) it gives exactly the same text output as 0.4.16 and 0.4.15, and 0.4.15's text differs from 0.4.14's on 28 pages and from 0.4.13's on 29; that column still shows the 0.4.12 run's figure, and the paired comparison of 0.4.15 with 0.4.13 flags no difference."
       },
       "old-books": {
-        "he": "בכל האזורים בתמונות של הקבוצה הזאת {{heocr 0.4.16}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 c0bce78b…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.15}}. ב־{{16}} מתוך {{30}} האזורים הטקסט של {{0.4.15}} שונה מזה של {{0.4.14}} ו־{{0.4.13}}, ובשאר הוא בדיוק אותו טקסט כמו של {{0.4.14}}, {{0.4.13}} ו־{{0.4.12}}. הנתונים הם עדיין מהריצות של {{0.4.12}}; בהשוואה המזווגת של {{0.4.15}} מול {{0.4.13}} בקבוצה הזאת לא סומן הבדל.",
-        "en": "On every image region of this set heocr 0.4.16 (the published wheel, SHA-256 c0bce78b…) gives exactly the same text output as heocr 0.4.15. On 16 of the 30 regions 0.4.15's text differs from that of 0.4.14 and 0.4.13, and on the rest it is exactly the same as 0.4.14, 0.4.13 and 0.4.12. The figures are still those of the 0.4.12 runs; the paired comparison of 0.4.15 with 0.4.13 on this set flags no difference."
+        "he": "בכל האזורים בתמונות של הקבוצה הזאת {{heocr 0.4.17}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 7be3da77…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.16}} ו־{{0.4.15}}. ב־{{16}} מתוך {{30}} האזורים הטקסט של {{0.4.15}} שונה מזה של {{0.4.14}} ו־{{0.4.13}}, ובשאר הוא בדיוק אותו טקסט כמו של {{0.4.14}}, {{0.4.13}} ו־{{0.4.12}}. הנתונים הם עדיין מהריצות של {{0.4.12}}; בהשוואה המזווגת של {{0.4.15}} מול {{0.4.13}} בקבוצה הזאת לא סומן הבדל.",
+        "en": "On every image region of this set heocr 0.4.17 (the published wheel, SHA-256 7be3da77…) gives exactly the same text output as heocr 0.4.16 and 0.4.15. On 16 of the 30 regions 0.4.15's text differs from that of 0.4.14 and 0.4.13, and on the rest it is exactly the same as 0.4.14, 0.4.13 and 0.4.12. The figures are still those of the 0.4.12 runs; the paired comparison of 0.4.15 with 0.4.13 on this set flags no difference."
       }
     }
   },
@@ -28,8 +28,8 @@
     {
       "id": "heocr",
       "name": {
-        "he": "{{heocr 0.4.16}}, ברירות מחדל",
-        "en": "{{heocr 0.4.16}}, defaults"
+        "he": "{{heocr 0.4.17}}, ברירות מחדל",
+        "en": "{{heocr 0.4.17}}, defaults"
       },
       "parts": {
         "detector": {
@@ -49,8 +49,8 @@
           "en": "heocr-tess-modern v1.0, a fine-tune of Rivok's Tesseract model; on scans, the line reader heocr-reader-modern v1.0 rereads the lines it can handle"
         },
         "tables": {
-          "he": "הכללים של {{heocr}}",
-          "en": "heocr's own rules"
+          "he": "הכללים של {{heocr}} מוצאים את הטבלאות; מגרסה 0.4.17 קורא הטבלאות {{heocr-reader-table v1.0}} קורא את התאים של טבלאות מודרניות עם קווים, טבלאות שורות וגיליונות מספרים צפופים",
+          "en": "heocr's own rules find the tables; since 0.4.17 the table reader heocr-reader-table v1.0 reads the cells of modern ruled tables, row tables and dense numeric sheets"
         }
       },
       "view_notes": []

@@ -235,19 +235,19 @@
   },
   "heocr-0.4.12": {
    "scan": {
-    "edits": 2258,
+    "edits": 2290,
     "chars": 22828,
-    "cer": 0.09891361485894516
+    "cer": 0.1003154021377256
    },
    "photo": {
-    "edits": 2173,
+    "edits": 2197,
     "chars": 36262,
-    "cer": 0.059924990348022726
+    "cer": 0.06058684021841046
    },
    "digital": {
-    "edits": 611,
+    "edits": 609,
     "chars": 11455,
-    "cer": 0.05333915320820602
+    "cer": 0.053164556962025315
    }
   }
  },
@@ -267,13 +267,13 @@
    ]
   },
   {
-   "path": "site-0410/modern-registered-0410.json",
-   "sha256": "c59a56cf350261eb1b7e8e31d5b3dff6ba41debe966467fc197bdb7bbb3ecd36",
+   "path": "heocr-restricted-eval/records/heocr_0417_release_read_2026-12-17/results/pmod-0417-vs-0416.json",
+   "sha256": "76b3ee07b06f7680f3729c792cf54de54a5f5dedc8795b6665c896baf67c6071",
    "lanes": [
     "heocr-0.4.12"
    ],
-   "pointer": "/figures/pmod/<column>/P/value",
-   "note": "cer from the file; chars are the set's reference characters, unchanged; edits = cer × chars (whole numbers)"
+   "pointer": "/figures/figures/<column>/P/heocr-0.4.15/{edits,chars,value}",
+   "note": "heocr 0.4.17's read (the record's lane heocr-0.4.15 is 0.4.17, heocr-0.4.13 is 0.4.16); cer is the file's value"
   }
  ]
 }

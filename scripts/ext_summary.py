@@ -11,7 +11,12 @@ TEXT = {
     "he": {
         "title": "במבט אחד",
         "primary": "המדד הראשי", "overlap": "חפיפה אפשרית עם נתוני האימון",
-        "key_close": "קרובים: מרווחי הסמך חופפים",
+        "key_close": "קרובים: מאחור, ומרווחי הסמך חופפים",
+        "key_lead_star": "מובילים*: לפני כולם בהערכה הנקודתית, אך מרווח הסמך של ההפרש חוצה את האפס",
+        "lead_star_label": "מובילים בהערכה הנקודתית",
+        "lead_star_paired": "לפני כולם בהערכה הנקודתית. ההפרש, HeOCR פחות {vs}: {d} [{lo}, {hi}] (מרווח סמך 95%), והמרווח חוצה את האפס.",
+        "lead_star_overlap": "לפני כולם בהערכה הנקודתית: HeOCR פחות {vs} הוא {d}. אין מרווח סמך מזווג להפרש, ומרווחי הסמך שפורסמו חופפים: HeOCR {ours}, {vs} {other}.",
+        "lead_star_unknown": "לפני כולם בהערכה הנקודתית; לפחות לאחת משתי התוצאות אין מרווח סמך פומבי.",
         "key_scale": "כל פס בקנה מידה משלו", "key_rank": "הדירוג לפי המערכות המוצגות",
         "standing": "מצב", "benchmark": "בנצ'מרק", "place": "מקום",
         "lead": "מובילים", "tie": "שוויון במקום הראשון", "close": "קרובים", "behind": "מאחור",
@@ -31,7 +36,12 @@ TEXT = {
     "en": {
         "title": "At a glance",
         "primary": "primary figure", "overlap": "possible overlap with training data",
-        "key_close": "Close: confidence intervals overlap",
+        "key_close": "Close: behind, and the confidence intervals overlap",
+        "key_lead_star": "We lead*: ahead on the point estimate, but the interval of the difference crosses zero",
+        "lead_star_label": "Ahead on the point estimate",
+        "lead_star_paired": "Ahead on the point estimate. Difference, HeOCR minus {vs}: {d} [{lo}, {hi}] (95% interval), which crosses zero.",
+        "lead_star_overlap": "Ahead on the point estimate: HeOCR minus {vs} is {d}. There is no paired interval of the difference, and the published intervals overlap: HeOCR {ours}, {vs} {other}.",
+        "lead_star_unknown": "Ahead on the point estimate; a published confidence interval is unavailable for one or both results.",
         "key_scale": "Each strip has its own scale", "key_rank": "Ranks cover the systems shown",
         "standing": "Standing", "benchmark": "Benchmark", "place": "Place",
         "lead": "We lead", "tie": "Tied for first", "close": "Close", "behind": "Behind",
@@ -121,6 +131,27 @@ def strip(row, t, other_label):
             f'<i class="m other" style="inset-inline-start:{b:.1%}"></i><i class="m ours" style="inset-inline-start:{a:.1%}"></i></span>')
 
 
+def signed(value, places):
+    return f"{Decimal(str(value)):+.{places}f}".replace("-", "\u2212")
+
+
+def bounds(interval, places):
+    return ltr(f"[{signed(interval[0], places).lstrip('+')}, {signed(interval[1], places).lstrip('+')}]")
+
+
+def lead_star_text(star, t, lang):
+    """The words behind "We lead*" (Shay 12-17): the paired interval of the difference, or else both published intervals."""
+    vs, places = escape(localized(star["vs"], lang)), star["places"]
+    if star["paired"]:
+        lo, hi = (signed(x, places) for x in star["interval"])
+        return escape(t["lead_star_paired"]).format(vs=ltr(vs), d=ltr(signed(star["difference"], places)),
+                                                    lo=ltr(lo), hi=ltr(hi))
+    if star["ours"] and star["other"]:
+        return escape(t["lead_star_overlap"]).format(vs=ltr(vs), d=ltr(signed(star["difference"], 2)),   # as the figures: 2 places
+                                                     ours=bounds(star["ours"], places), other=bounds(star["other"], places))
+    return escape(t["lead_star_unknown"])
+
+
 def figure_with_details(system, lang):
     if not system:
         return DASH
@@ -195,6 +226,8 @@ def row_html(row, t, lang, prefix="xs"):
             state_label = t["tie"]
         else:
             other_label = t["runner_up"]
+            if row.get("lead_star"):
+                state_label += note_marker(t["lead_star_label"], lead_star_text(row["lead_star"], t, lang), star=True)
     description = escape(localized(row["description"] or "", lang))
     primary_label = metric["label"][lang] if metric else ""
     figure_label = f'{row["metric_name"][lang]} ({primary_label})' if row["metric_name"] else primary_label
@@ -245,6 +278,7 @@ def card(rows, lang, *, prefix="xs", text=None):
     t = {**TEXT[lang], **(text or {})}
     key = (f'<ul class="xs-key"><li><span class="xs-primary">✦</span>{t["primary"]}</li>'
            + (f'<li><span class="xs-star">*</span>{t["overlap"]}</li>' if any(row["flags"]["overlap"] for row in rows) or prefix == "xs" else "")
+           + (f'<li>{t["key_lead_star"]}</li>' if any(row.get("lead_star") for row in rows) else "")
            + f'<li>{t["key_close"]}</li><li>{t["key_rank"]}</li><li>{t["key_scale"]}</li></ul>')
     cols = (f'<div class="xs-cols" aria-hidden="true"><span>{t["standing"]}</span><span>{t["benchmark"]}</span>'
             f'<span>HeOCR <span class="xs-primary">✦</span></span><span>{t["place"]}</span><span></span></div>')

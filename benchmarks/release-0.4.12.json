@@ -160,13 +160,13 @@
       "rows": {
         "heocr": {
           "P": {
-            "evaluations": 15,
+            "evaluations": 16,
             "interval": [
-              6.53,
-              10.14
+              6.52,
+              10.13
             ],
             "source": {
-              "path": "heocr-restricted-eval/records/heocr_0416_release_read_2026-12-15/results/wide-scan.json",
+              "path": "heocr-restricted-eval/records/heocr_0417_release_read_2026-12-17/results/wide-scan-0417-vs-0416.json",
               "pointers": {
                 "interval": [
                   "/figures/by_document/lanes/heocr-0.4.15/P/ci95/0",
@@ -175,18 +175,18 @@
                 "scale": 100,
                 "value": "/figures/by_document/lanes/heocr-0.4.15/P/value"
               },
-              "sha256": "8ad25650bfa8c6aeb198290dea5352dc20db154eb054a522b7d38d8a55727cd9"
+              "sha256": "32cfafc3b194649c4cdc182d2a29fa62c8d843ba63ff9cb6eac53da4e1a0d31a"
             },
             "value": 8.23
           },
           "O": {
-            "evaluations": 15,
+            "evaluations": 16,
             "interval": [
-              5.6,
-              9.27
+              5.58,
+              9.25
             ],
             "source": {
-              "path": "heocr-restricted-eval/records/heocr_0416_release_read_2026-12-15/results/wide-scan.json",
+              "path": "heocr-restricted-eval/records/heocr_0417_release_read_2026-12-17/results/wide-scan-0417-vs-0416.json",
               "pointers": {
                 "interval": [
                   "/figures/by_document/lanes/heocr-0.4.15/O/ci95/0",
@@ -195,9 +195,9 @@
                 "scale": 100,
                 "value": "/figures/by_document/lanes/heocr-0.4.15/O/value"
               },
-              "sha256": "8ad25650bfa8c6aeb198290dea5352dc20db154eb054a522b7d38d8a55727cd9"
+              "sha256": "32cfafc3b194649c4cdc182d2a29fa62c8d843ba63ff9cb6eac53da4e1a0d31a"
             },
-            "value": 7.31
+            "value": 7.28
           }
         },
         "rivok-full": {

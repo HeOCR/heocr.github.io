@@ -11,7 +11,7 @@
  },
  "sources": {},
  "results": {
-  "source_sha256": "4fc7a049399755596bad259e5e7ac2f2674dfb41959811c4b1a37da8873b763f",
+  "source_sha256": "611b3f60d67a2a7aa93ea4454f4a67be054fff135b68475a902e4979b5be7a9f",
   "interval_places": 1,
   "columns": [
    {
@@ -32,16 +32,16 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.16",
-     "he": "heocr 0.4.16"
+     "en": "heocr 0.4.17",
+     "he": "heocr 0.4.17"
     },
     "ours": true,
     "cells": [
      {
-      "value": 86.3,
+      "value": 93.0,
       "interval": [
-       79.8,
-       92.6
+       88.1,
+       96.1
       ]
      },
      {
@@ -53,8 +53,8 @@
      }
     ],
     "note": {
-     "en": "The published wheel (SHA-256 c0bce78b…), default settings, bundled models only.",
-     "he": "קובץ ה־wheel שפורסם (SHA-256 c0bce78b…), בהגדרות ברירת המחדל, עם המודלים המצורפים בלבד."
+     "en": "The published wheel (SHA-256 7be3da77…), default settings, with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
+     "he": "קובץ ה־wheel שפורסם (SHA-256 7be3da77…), בהגדרות ברירת המחדל, עם המודלים המצורפים ועם קורא הטבלאות (heocr_lines_table.onnx, קורא טבלאות v1.0, SHA-256 17990456…), שמורד בשימוש הראשון. קורא הטבלאות קרא את התאים ב־34 מתוך 48 העמודים."
     }
    },
    {

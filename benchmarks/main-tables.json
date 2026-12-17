@@ -1196,44 +1196,44 @@
       "value": 12.63153120464441
     },
     "p-mod-open|heocr-0.4.12|O": {
-      "evaluations": 16,
+      "evaluations": 17,
       "interval": [
-        1.8914141122369987,
-        3.4773617762298645
+        1.9075559199569552,
+        3.539910955636826
       ],
       "source": {
-        "path": "site-0410/modern-registered-0410.json",
+        "path": "heocr-restricted-eval/records/heocr_0417_release_read_2026-12-17/results/pmod-0417-vs-0416.json",
         "pointers": {
           "interval": [
-            "/figures/pmod/all/O/ci95/0",
-            "/figures/pmod/all/O/ci95/1"
+            "/figures/figures/pooled/O/heocr-0.4.15/plain/0",
+            "/figures/figures/pooled/O/heocr-0.4.15/plain/1"
           ],
           "scale": 100,
-          "value": "/figures/pmod/all/O/value"
+          "value": "/figures/figures/pooled/O/heocr-0.4.15/value"
         },
-        "sha256": "c59a56cf350261eb1b7e8e31d5b3dff6ba41debe966467fc197bdb7bbb3ecd36"
+        "sha256": "76b3ee07b06f7680f3729c792cf54de54a5f5dedc8795b6665c896baf67c6071"
       },
-      "value": 2.4755532681420482
+      "value": 2.51672671127123
     },
     "p-mod-open|heocr-0.4.12|P": {
-      "evaluations": 16,
+      "evaluations": 17,
       "interval": [
-        3.600034357619876,
-        13.67615360929046
+        3.6444755716379387,
+        13.797106058196851
       ],
       "source": {
-        "path": "site-0410/modern-registered-0410.json",
+        "path": "heocr-restricted-eval/records/heocr_0417_release_read_2026-12-17/results/pmod-0417-vs-0416.json",
         "pointers": {
           "interval": [
-            "/figures/pmod/all/P/ci95/0",
-            "/figures/pmod/all/P/ci95/1"
+            "/figures/figures/pooled/P/heocr-0.4.15/plain/0",
+            "/figures/figures/pooled/P/heocr-0.4.15/plain/1"
           ],
           "scale": 100,
-          "value": "/figures/pmod/all/P/value"
+          "value": "/figures/figures/pooled/P/heocr-0.4.15/value"
         },
-        "sha256": "c59a56cf350261eb1b7e8e31d5b3dff6ba41debe966467fc197bdb7bbb3ecd36"
+        "sha256": "76b3ee07b06f7680f3729c792cf54de54a5f5dedc8795b6665c896baf67c6071"
       },
-      "value": 7.147211000070877
+      "value": 7.223757885037919
     },
     "pby-h-open|heocr-0.4.12|consonantal": {
       "evaluations": 17,
