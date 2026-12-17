@@ -35,8 +35,8 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.14",
-     "he": "heocr 0.4.14"
+     "en": "heocr 0.4.16",
+     "he": "heocr 0.4.16"
     },
     "cells": [
      {
@@ -63,8 +63,8 @@
     ],
     "ours": true,
     "note": {
-     "en": "heocr 0.4.14 (the published wheel, SHA-256 7d24ea3a…) gives exactly the same text output as heocr 0.4.13 and 0.4.12 on every input of this set, so the figures are those of the 0.4.12 run. Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs). Its figures, intervals included, are those of 0.4.8.4.",
-     "he": "heocr 0.4.14 (קובץ ה־wheel שפורסם, SHA-256 7d24ea3a…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.13 ו־0.4.12 בכל הקלטים של הסט הזה, ולכן הנתונים הם מהריצה של 0.4.12. גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs). הנתונים שלה, כולל המרווחים, זהים לאלה של 0.4.8.4."
+     "en": "heocr 0.4.16 (the published wheel, SHA-256 c0bce78b…), read on all 113 works: its scores equal those of heocr 0.4.14 to four decimals on every measure except four of Word (docx): heading blocks, F1 0.9877 and recall 0.9756 (0.4.14: 0.9959 and 0.9919), and list blocks, F1 0.9122 and recall 0.8386 (0.4.14: 0.9125 and 0.8391). The character-error figures are still those of the 0.4.12 run: heocr 0.4.14 (published wheel, SHA-256 7d24ea3a…) gives exactly the same text output as heocr 0.4.13 and 0.4.12 on every input of this set. Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs). Its figures, intervals included, are those of 0.4.8.4.",
+     "he": "heocr 0.4.16 (קובץ ה־wheel שפורסם, SHA-256 c0bce78b…), נקראה על כל 113 העבודות: הציונים שלה זהים לאלה של heocr 0.4.14 עד ארבע ספרות אחרי הנקודה בכל המדדים מלבד ארבעה ב־Word ‏(docx): בגושי הכותרות ה־F1 שלה 0.9877 והכיסוי 0.9756 (ב־0.4.14: ‏0.9959 ו־0.9919), ובגושי הרשימות ה־F1 ‏0.9122 והכיסוי 0.8386 (ב־0.4.14: ‏0.9125 ו־0.8391). נתוני שגיאות התווים הם עדיין מהריצה של 0.4.12: heocr 0.4.14 (קובץ ה־wheel שפורסם, SHA-256 7d24ea3a…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.13 ו־0.4.12 בכל הקלטים של הסט הזה. גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs). הנתונים שלה, כולל המרווחים, זהים לאלה של 0.4.8.4."
     }
    },
    {

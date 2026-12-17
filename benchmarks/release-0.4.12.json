@@ -160,44 +160,44 @@
       "rows": {
         "heocr": {
           "P": {
-            "evaluations": 14,
+            "evaluations": 15,
             "interval": [
-              6.31,
-              9.89
+              6.53,
+              10.14
             ],
             "source": {
-              "path": "results-0410b/wide-scan.json",
+              "path": "heocr-restricted-eval/records/heocr_0416_release_read_2026-12-15/results/wide-scan.json",
               "pointers": {
                 "interval": [
-                  "/figures/by_document/lanes/heocr-0.4.10b/P/ci95/0",
-                  "/figures/by_document/lanes/heocr-0.4.10b/P/ci95/1"
+                  "/figures/by_document/lanes/heocr-0.4.15/P/ci95/0",
+                  "/figures/by_document/lanes/heocr-0.4.15/P/ci95/1"
                 ],
                 "scale": 100,
-                "value": "/figures/by_document/lanes/heocr-0.4.10b/P/value"
+                "value": "/figures/by_document/lanes/heocr-0.4.15/P/value"
               },
-              "sha256": "19bc46e52775fa6278cf447eb110ede9cf10e52791c6c350387a9222369a107f"
+              "sha256": "8ad25650bfa8c6aeb198290dea5352dc20db154eb054a522b7d38d8a55727cd9"
             },
-            "value": 8.0
+            "value": 8.23
           },
           "O": {
-            "evaluations": 14,
+            "evaluations": 15,
             "interval": [
-              5.56,
-              9.25
+              5.6,
+              9.27
             ],
             "source": {
-              "path": "results-0410b/wide-scan.json",
+              "path": "heocr-restricted-eval/records/heocr_0416_release_read_2026-12-15/results/wide-scan.json",
               "pointers": {
                 "interval": [
-                  "/figures/by_document/lanes/heocr-0.4.10b/O/ci95/0",
-                  "/figures/by_document/lanes/heocr-0.4.10b/O/ci95/1"
+                  "/figures/by_document/lanes/heocr-0.4.15/O/ci95/0",
+                  "/figures/by_document/lanes/heocr-0.4.15/O/ci95/1"
                 ],
                 "scale": 100,
-                "value": "/figures/by_document/lanes/heocr-0.4.10b/O/value"
+                "value": "/figures/by_document/lanes/heocr-0.4.15/O/value"
               },
-              "sha256": "19bc46e52775fa6278cf447eb110ede9cf10e52791c6c350387a9222369a107f"
+              "sha256": "8ad25650bfa8c6aeb198290dea5352dc20db154eb054a522b7d38d8a55727cd9"
             },
-            "value": 7.26
+            "value": 7.31
           }
         },
         "rivok-full": {

@@ -11,7 +11,7 @@
  },
  "sources": {},
  "results": {
-  "source_sha256": "79afa1e68a95c84084a4a7389382228b435feb3e3fdfa16ba9c1efcaabc993b5",
+  "source_sha256": "4fc7a049399755596bad259e5e7ac2f2674dfb41959811c4b1a37da8873b763f",
   "interval_places": 1,
   "columns": [
    {
@@ -32,16 +32,16 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.14",
-     "he": "heocr 0.4.14"
+     "en": "heocr 0.4.16",
+     "he": "heocr 0.4.16"
     },
     "ours": true,
     "cells": [
      {
-      "value": 81.6,
+      "value": 86.3,
       "interval": [
-       74.5,
-       89.9
+       79.8,
+       92.6
       ]
      },
      {
@@ -53,8 +53,8 @@
      }
     ],
     "note": {
-     "en": "The published wheel (SHA-256 7d24ea3a…), default settings, bundled models only.",
-     "he": "קובץ ה־wheel שפורסם (SHA-256 7d24ea3a…), בהגדרות ברירת המחדל, עם המודלים המצורפים בלבד."
+     "en": "The published wheel (SHA-256 c0bce78b…), default settings, bundled models only.",
+     "he": "קובץ ה־wheel שפורסם (SHA-256 c0bce78b…), בהגדרות ברירת המחדל, עם המודלים המצורפים בלבד."
     }
    },
    {
