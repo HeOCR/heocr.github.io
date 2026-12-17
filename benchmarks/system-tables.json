@@ -49,8 +49,8 @@
           "en": "heocr-tess-modern v1.0, a fine-tune of Rivok's Tesseract model; on scans, the line reader heocr-reader-modern v1.0 rereads the lines it can handle"
         },
         "tables": {
-          "he": "הכללים של {{heocr}}",
-          "en": "heocr's own rules"
+          "he": "הכללים של {{heocr}} מוצאים את הטבלאות; מגרסה 0.4.17 קורא הטבלאות {{heocr-reader-table v1.0}} קורא את התאים של טבלאות מודרניות עם קווים, טבלאות שורות וגיליונות מספרים צפופים",
+          "en": "heocr's own rules find the tables; since 0.4.17 the table reader heocr-reader-table v1.0 reads the cells of modern ruled tables, row tables and dense numeric sheets"
         }
       },
       "view_notes": []
