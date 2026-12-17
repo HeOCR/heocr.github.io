@@ -231,7 +231,7 @@ class FourTablesTest(unittest.TestCase):
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
 
     def test_the_current_release_row_is_0_4_17_with_the_runs_of_0_4_12(self):
-        # 12-17: eval's 0.4.17 reads (published wheel 0cd9dce2; comparator: the 0.4.16 read). Byte-identical to 0.4.16 on PH1, PS-v1,
+        # 12-17: eval's 0.4.17 reads (published wheel 7be3da77; comparator: the 0.4.16 read). Byte-identical to 0.4.16 on PH1, PS-v1,
         # the pointed pages (default route too), P-hist-open, PBY-H v1, wide photo and DictaRashi: figures stay. DocAtlas: scored content
         # = 0.4.16's. OmniParseBench and CHURRO-DS score equal: figures stay. P-mod-open: the registered pooled figures are 0.4.17's,
         # the combined ones stay at 0.4.12 with a note. Wide (scan rendering), HaZefira, GlotOCR, ivrit.ai, PDF-D T and table-scans take
@@ -245,7 +245,7 @@ class FourTablesTest(unittest.TestCase):
         for lang, html in self.pages.items():
             for key in SECTIONS:
                 note = f.runs_note(self.data, key)[lang].replace("{{", "").replace("}}", "")
-                self.assertIn("0cd9dce2", note)
+                self.assertIn("7be3da77", note)
                 self.assertNotIn("c0bce78b", note)
                 self.assertEqual(identical[lang] in note, key in ("modern", "literature"), (lang, key))   # PH1 and PS-v1; the pointed pages
                 self.assertEqual("PBY-H v1" in note, key == "literature", (lang, key))
@@ -281,7 +281,7 @@ class FourTablesTest(unittest.TestCase):
                     self.assertTrue(row["name"]["en"].startswith("heocr 0.4.17"), (card["id"], row["name"]))
                     self.assertTrue(row["name"]["he"].startswith("heocr 0.4.17"), (card["id"], row["name"]))
                     for lang in ("en", "he"):
-                        self.assertIn("0cd9dce2", row["note"][lang])
+                        self.assertIn("7be3da77", row["note"][lang])
                         self.assertNotIn("bundled models only", row["note"][lang])
                         self.assertNotIn("המודלים המצורפים בלבד", row["note"][lang])
                         self.assertEqual("c78f8e44" in row["note"][lang], card["id"] in candidate, (card["id"], lang))

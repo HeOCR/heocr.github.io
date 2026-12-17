@@ -53,8 +53,8 @@
      }
     ],
     "note": {
-     "en": "The published wheel (SHA-256 0cd9dce2…), default settings, with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
-     "he": "קובץ ה־wheel שפורסם (SHA-256 0cd9dce2…), בהגדרות ברירת המחדל, עם המודלים המצורפים ועם קורא הטבלאות (heocr_lines_table.onnx, קורא טבלאות v1.0, SHA-256 17990456…), שמורד בשימוש הראשון. קורא הטבלאות קרא את התאים ב־34 מתוך 48 העמודים."
+     "en": "The published wheel (SHA-256 7be3da77…), default settings, with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
+     "he": "קובץ ה־wheel שפורסם (SHA-256 7be3da77…), בהגדרות ברירת המחדל, עם המודלים המצורפים ועם קורא הטבלאות (heocr_lines_table.onnx, קורא טבלאות v1.0, SHA-256 17990456…), שמורד בשימוש הראשון. קורא הטבלאות קרא את התאים ב־34 מתוך 48 העמודים."
     }
    },
    {

@@ -79,8 +79,8 @@
      }
     ],
     "note": {
-     "en": "heocr 0.4.17 (the published wheel, SHA-256 0cd9dce2…), default settings, output as Markdown (--format markdown); read as Markdown, so page routes are not scored. Its text differs from that of heocr 0.4.16. No document gave an empty output or failed.",
-     "he": "heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 0cd9dce2…), בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown); נקרא כ־Markdown, ולכן מסלולי העמודים אינם נמדדים. הטקסט שלה שונה מזה של heocr 0.4.16. אף מסמך לא נתן פלט ריק או נכשל."
+     "en": "heocr 0.4.17 (the published wheel, SHA-256 7be3da77…), default settings, output as Markdown (--format markdown); read as Markdown, so page routes are not scored. Its text differs from that of heocr 0.4.16. No document gave an empty output or failed.",
+     "he": "heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 7be3da77…), בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown); נקרא כ־Markdown, ולכן מסלולי העמודים אינם נמדדים. הטקסט שלה שונה מזה של heocr 0.4.16. אף מסמך לא נתן פלט ריק או נכשל."
     },
     "ours": true
    },

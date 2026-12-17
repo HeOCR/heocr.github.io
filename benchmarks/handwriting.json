@@ -55,8 +55,8 @@
           }
         ],
         "note": {
-          "en": "heocr 0.4.17 (the published wheel, SHA-256 0cd9dce2…), default settings. Its text differs from that of heocr 0.4.16. It returned no text for 6 of the 225 lines; they count as errors.",
-          "he": "heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 0cd9dce2…), בהגדרות ברירת המחדל. הטקסט שלה שונה מזה של heocr 0.4.16. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+          "en": "heocr 0.4.17 (the published wheel, SHA-256 7be3da77…), default settings. Its text differs from that of heocr 0.4.16. It returned no text for 6 of the 225 lines; they count as errors.",
+          "he": "heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 7be3da77…), בהגדרות ברירת המחדל. הטקסט שלה שונה מזה של heocr 0.4.16. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         }
       },
       {
