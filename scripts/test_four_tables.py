@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_system_tables as tables  # noqa: E402
+import ext_summary  # noqa: E402
 import fill_modern_documents as copier  # noqa: E402
 import four_tables as f  # noqa: E402
 import main_sets as m  # noqa: E402
@@ -828,6 +829,52 @@ class RatioColumnTest(unittest.TestCase):
         html = f.external_table("en", card, "0.4.14")
         scores = re.findall(r'benchmark-score">(?:<bdi dir="ltr">)?([^<]+)<', html)
         self.assertEqual(scores, ["50.00%", "0.500"])
+
+class LeadStarTest(unittest.TestCase):
+    """Shay 12-17: first on the point estimate is "We lead"; with an asterisk unless the lead is clear."""
+
+    def card(self, ours, other, difference=None, higher=True):
+        rows = [{"name": "heocr 0.4.17", "ours": True, "cells": [ours]}, {"name": "Reader B", "cells": [other]}]
+        card = {"id": "set-x", "name": "Set X", "results": {"columns": [{"label": {"en": "F", "he": "F"}, "higher": higher}],
+                                                             "rows": rows}}
+        if difference:
+            card["lead_difference"] = difference
+        return f.external_summaries([card], "0.4.17")[0]
+
+    def test_a_lead_whose_paired_interval_crosses_zero_has_the_asterisk_and_its_interval(self):
+        diff = {"version": "0.4.17", "vs": "Reader B", "difference": 4.2, "interval": [-1.5, 9.9]}
+        summary = self.card({"value": 93.0, "interval": [88.0, 97.0]}, {"value": 88.8, "interval": [83.4, 92.8]}, diff)
+        self.assertEqual(summary["status"], "lead")
+        self.assertTrue(summary["lead_star"]["paired"])
+        html = ext_summary.card([summary], "en")
+        self.assertIn('class="xs-note star"', html.split('class="xs-bench"')[0])
+        self.assertIn("+4.2", html)
+        self.assertIn("−1.5", html)
+        self.assertIn(ext_summary.TEXT["en"]["key_lead_star"], html)
+
+    def test_a_clear_lead_stays_plain(self):
+        diff = {"version": "0.4.17", "vs": "Reader B", "difference": 6.0, "interval": [1.0, 11.0]}
+        summary = self.card({"value": 95.0, "interval": [90.0, 98.0]}, {"value": 89.0, "interval": [85.0, 93.0]}, diff)
+        self.assertEqual((summary["status"], summary["lead_star"]), ("lead", None))
+        self.assertNotIn('class="xs-note star"', ext_summary.card([summary], "en").split('class="xs-bench"')[0])
+
+    def test_without_a_paired_interval_overlap_gives_the_asterisk_and_apart_intervals_do_not(self):
+        overlapping = self.card({"value": 5.0, "interval": [3.0, 7.0]}, {"value": 6.0, "interval": [4.0, 8.0]}, higher=False)
+        self.assertEqual(overlapping["status"], "lead")
+        self.assertFalse(overlapping["lead_star"]["paired"])
+        apart = self.card({"value": 2.0, "interval": [1.0, 3.0]}, {"value": 6.0, "interval": [4.0, 8.0]}, higher=False)
+        self.assertIsNone(apart["lead_star"])
+
+    def test_a_difference_for_another_version_or_system_is_not_used(self):
+        old = {"version": "0.4.16", "vs": "Reader B", "difference": 6.0, "interval": [1.0, 11.0]}
+        summary = self.card({"value": 93.0, "interval": [88.0, 97.0]}, {"value": 88.8, "interval": [83.4, 92.8]}, old)
+        self.assertFalse(summary["lead_star"]["paired"])
+
+    def test_close_only_when_behind(self):
+        behind = self.card({"value": 88.0, "interval": [83.0, 93.0]}, {"value": 90.0, "interval": [85.0, 95.0]})
+        self.assertEqual(behind["status"], "close")
+        self.assertIsNone(behind["lead_star"])
+
 
 if __name__ == "__main__":
     unittest.main()

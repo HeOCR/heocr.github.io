@@ -8,10 +8,22 @@ that table ranks by. Handwriting, Office and PDF files are cards already and go 
 """
 from __future__ import annotations
 
+import json
 import re
 from html import unescape
+from pathlib import Path
 
 import ext_summary
+
+LEAD_DIFFERENCES = Path(__file__).resolve().parents[1] / "benchmarks" / "lead-differences.json"
+
+
+def lead_differences(kind):
+    """Eval's paired intervals of the difference, heocr minus the best other system, per card (Shay 12-17: what the
+    asterisk of "We lead*" shows). ``kind``: "glance" (keyed by our set's key) or "external" (by card id)."""
+    if not LEAD_DIFFERENCES.exists():
+        return {}
+    return json.loads(LEAD_DIFFERENCES.read_text(encoding="utf-8")).get(kind, {})
 
 TEXT = {
     "en": {"title": "At a glance", "benchmark": "Set", "to_full": "The full table: {name}"},
@@ -55,12 +67,14 @@ def card_from_table(spec, table, version):
 
 def section(lang, version, specs, rendered, summaries):
     """``summaries``: four_tables.external_summaries (the external card's own summary)."""
-    cards = []
+    cards, differences = [], lead_differences("glance")
     for spec in specs:
         if spec.get("card"):
             card = {**spec["card"], "description": spec["description"]}
         else:
             card = card_from_table(spec, rendered[(lang, spec["table"])], version)
+        if spec["key"] in differences:
+            card = {**card, "lead_difference": differences[spec["key"]]}
         cards.append((spec, card))
     rows = []
     for (spec, card), summary in zip(cards, summaries([card for _, card in cards], version)):

@@ -1012,19 +1012,42 @@ def external_metric(spec, rows, primary_index, selected, *, interval_places=1):
 
 
 def external_standing(metric, *, neutral=False):
-    """Use intersecting published intervals for Close where no lead is stated."""
+    """First on the point estimate leads (Shay 12-17: never "Close" when ahead); behind with intersecting published
+    intervals is Close; else Behind."""
     if not metric or not metric["ours"]:
         return "none"
     ours, other = metric["ours"], metric["other"]
     if not other:
         return "measured"
-    first = ours["rank"] == 1
-    if first and not neutral:
-        return "lead"
+    if ours["rank"] == 1:
+        return "measured" if neutral else "lead"
     intervals = [row["figure"].get("interval") for row in (ours, other)]
     if all(intervals) and max(bounds[0] for bounds in intervals) <= min(bounds[1] for bounds in intervals):
         return "close"
-    return "measured" if first else "behind"
+    return "behind"
+
+
+def _name_matches(name, wanted):
+    names = set(name.values()) if isinstance(name, dict) else {name}
+    return wanted in names
+
+
+def lead_uncertainty(metric, difference, version):
+    """Shay 12-17: a lead on the point estimate is "We lead*" unless it is clear. Clear means the paired interval of the
+    difference (eval's, for this heocr version against this runner-up) excludes zero; without one, that the two published
+    intervals do not meet. None for a clear lead; else what the asterisk's note says."""
+    ours, other = metric["ours"], metric["other"]
+    if (difference and difference.get("version") == version and _name_matches(other["name"], difference.get("vs"))
+            and difference.get("interval")):
+        low, high = difference["interval"]
+        if low > 0 or high < 0:
+            return None
+        return {"paired": True, "difference": difference["difference"], "interval": [low, high], "vs": other["name"],
+                "places": ours["interval_places"]}
+    intervals = [row["figure"].get("interval") for row in (ours, other)]
+    if all(intervals) and max(bounds[0] for bounds in intervals) > min(bounds[1] for bounds in intervals):
+        return None
+    return {"paired": False, "ours": intervals[0], "other": intervals[1], "vs": other["name"], "places": ours["interval_places"]}
 
 
 def chosen_ours(results, current_release):
@@ -1041,6 +1064,11 @@ def chosen_ours(results, current_release):
             if version <= current:
                 released.append((version, match[2] in (None, "defaults"), match[1], row))
     return max(released, key=lambda row: row[:2], default=None)
+
+
+def with_lead_differences(cards):
+    differences = glance.lead_differences("external")
+    return [{**card, "lead_difference": differences[card["id"]]} if card["id"] in differences else card for card in cards]
 
 
 def external_summaries(cards, current_release):
@@ -1066,6 +1094,9 @@ def external_summaries(cards, current_release):
         card_id = card["id"]
         neutral = results.get("neutral_comparison", False)
         no_row = card.get("no_row")
+        status = "excluded" if no_row else external_standing(primary, neutral=neutral)
+        lead_star = (lead_uncertainty(primary, card.get("lead_difference"), chosen[2])
+                     if status == "lead" and other["rank"] != 1 else None)
         summaries.append({
             "id": card_id,
             "name": card["name"],
@@ -1078,7 +1109,8 @@ def external_summaries(cards, current_release):
             "metric": primary,
             "metrics": metrics,
             "metric_name": EXTERNAL_METRIC_NAMES.get(card_id),
-            "status": "excluded" if no_row else external_standing(primary, neutral=neutral),
+            "status": status,
+            "lead_star": lead_star,
             "status_label": no_row["summary"] if no_row else None,
             "neutral_comparison": neutral,
             "notes": results.get("notes", ()),
@@ -1221,7 +1253,7 @@ def external_section(lang, cards, current_release):
                         f'{description}{content}<p class="note external-sources">{links}</p></article>\n')
     return ('<section id="external-benchmarks" class="wrap domain">'
             f'<h2>{e(t["title"])}</h2><p class="note">{e(t["intro"])}</p>'
-            f'{ext_summary.card(external_summaries(cards, current_release), lang)}'
+            f'{ext_summary.card(external_summaries(with_lead_differences(cards), current_release), lang)}'
             f'<details class="external-benchmarks"><summary>{ext_summary.CHEV}{e(t["full_details"])}</summary>'
             f'<div class="external-cards">{"".join(rendered)}</div></details></section>\n')
 
