@@ -15,7 +15,7 @@ TEXT = {
         "key_lead_star": "מובילים*: לפני כולם בהערכה הנקודתית, אך מרווח הסמך של ההפרש חוצה את האפס",
         "lead_star_label": "מובילים בהערכה הנקודתית",
         "lead_star_paired": "לפני כולם בהערכה הנקודתית. ההפרש, HeOCR פחות {vs}: {d} [{lo}, {hi}] (מרווח סמך 95%), והמרווח חוצה את האפס.",
-        "lead_star_overlap": "לפני כולם בהערכה הנקודתית, אך מרווחי הסמך חופפים: HeOCR {ours}, {vs} {other}.",
+        "lead_star_overlap": "לפני כולם בהערכה הנקודתית: HeOCR פחות {vs} הוא {d}. אין מרווח סמך מזווג להפרש, ומרווחי הסמך שפורסמו חופפים: HeOCR {ours}, {vs} {other}.",
         "lead_star_unknown": "לפני כולם בהערכה הנקודתית; לפחות לאחת משתי התוצאות אין מרווח סמך פומבי.",
         "key_scale": "כל פס בקנה מידה משלו", "key_rank": "הדירוג לפי המערכות המוצגות",
         "standing": "מצב", "benchmark": "בנצ'מרק", "place": "מקום",
@@ -40,7 +40,7 @@ TEXT = {
         "key_lead_star": "We lead*: ahead on the point estimate, but the interval of the difference crosses zero",
         "lead_star_label": "Ahead on the point estimate",
         "lead_star_paired": "Ahead on the point estimate. Difference, HeOCR minus {vs}: {d} [{lo}, {hi}] (95% interval), which crosses zero.",
-        "lead_star_overlap": "Ahead on the point estimate, but the confidence intervals overlap: HeOCR {ours}, {vs} {other}.",
+        "lead_star_overlap": "Ahead on the point estimate: HeOCR minus {vs} is {d}. There is no paired interval of the difference, and the published intervals overlap: HeOCR {ours}, {vs} {other}.",
         "lead_star_unknown": "Ahead on the point estimate; a published confidence interval is unavailable for one or both results.",
         "key_scale": "Each strip has its own scale", "key_rank": "Ranks cover the systems shown",
         "standing": "Standing", "benchmark": "Benchmark", "place": "Place",
@@ -147,7 +147,8 @@ def lead_star_text(star, t, lang):
         return escape(t["lead_star_paired"]).format(vs=ltr(vs), d=ltr(signed(star["difference"], places)),
                                                     lo=ltr(lo), hi=ltr(hi))
     if star["ours"] and star["other"]:
-        return escape(t["lead_star_overlap"]).format(vs=ltr(vs), ours=bounds(star["ours"], places), other=bounds(star["other"], places))
+        return escape(t["lead_star_overlap"]).format(vs=ltr(vs), d=ltr(signed(star["difference"], 2)),   # as the figures: 2 places
+                                                     ours=bounds(star["ours"], places), other=bounds(star["other"], places))
     return escape(t["lead_star_unknown"])
 
 

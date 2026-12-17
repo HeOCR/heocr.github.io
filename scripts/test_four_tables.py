@@ -862,6 +862,7 @@ class LeadStarTest(unittest.TestCase):
         overlapping = self.card({"value": 5.0, "interval": [3.0, 7.0]}, {"value": 6.0, "interval": [4.0, 8.0]}, higher=False)
         self.assertEqual(overlapping["status"], "lead")
         self.assertFalse(overlapping["lead_star"]["paired"])
+        self.assertIn("HeOCR minus <bdi dir=\"ltr\">Reader B</bdi> is <bdi dir=\"ltr\">\u22121.00</bdi>", ext_summary.card([overlapping], "en"))
         apart = self.card({"value": 2.0, "interval": [1.0, 3.0]}, {"value": 6.0, "interval": [4.0, 8.0]}, higher=False)
         self.assertIsNone(apart["lead_star"])
 

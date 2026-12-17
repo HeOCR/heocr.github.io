@@ -1047,7 +1047,9 @@ def lead_uncertainty(metric, difference, version):
     intervals = [row["figure"].get("interval") for row in (ours, other)]
     if all(intervals) and max(bounds[0] for bounds in intervals) > min(bounds[1] for bounds in intervals):
         return None
-    return {"paired": False, "ours": intervals[0], "other": intervals[1], "vs": other["name"], "places": ours["interval_places"]}
+    difference = Fraction(str(ours["figure"]["value"])) - Fraction(str(other["figure"]["value"]))
+    return {"paired": False, "difference": float(difference), "ours": intervals[0], "other": intervals[1], "vs": other["name"],
+            "places": ours["interval_places"]}
 
 
 def chosen_ours(results, current_release):
