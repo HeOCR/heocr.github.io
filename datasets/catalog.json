@@ -562,7 +562,8 @@
     },
     {
       "id": "HeOCR/hebrew-print-line-pairs",
-      "revision": "ecf72c55ccfb71ce755c1aa4f7eca526abba5782",
+      "revision": "90832bf913a3f1646c214d55c278f48bf692dcda",
+      "version": "v2-p7.3",
       "group": "real",
       "title": "Hebrew print line pairs",
       "description": {
@@ -588,11 +589,11 @@
       "counts": {
         "documents": null,
         "pages": null,
-        "images": 578674,
-        "lines": 578674,
+        "images": 575920,
+        "lines": 575920,
         "words": null,
         "characters": null,
-        "bytes": 14062967431
+        "bytes": 14045216747
       },
       "partial_pages": {
         "count": 326,
