@@ -32,16 +32,16 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.14",
-     "he": "heocr 0.4.14"
+     "en": "heocr 0.4.16",
+     "he": "heocr 0.4.16"
     },
     "ours": true,
     "cells": [
      {
-      "value": 81.6,
+      "value": 86.3,
       "interval": [
-       74.5,
-       89.9
+       79.8,
+       92.6
       ]
      },
      {
@@ -53,8 +53,8 @@
      }
     ],
     "note": {
-     "en": "The published wheel (SHA-256 7d24ea3a…), default settings, bundled models only.",
-     "he": "קובץ ה־wheel שפורסם (SHA-256 7d24ea3a…), בהגדרות ברירת המחדל, עם המודלים המצורפים בלבד."
+     "en": "The published wheel (SHA-256 c0bce78b…), default settings, bundled models only.",
+     "he": "קובץ ה־wheel שפורסם (SHA-256 c0bce78b…), בהגדרות ברירת המחדל, עם המודלים המצורפים בלבד."
     }
    },
    {

@@ -24,7 +24,7 @@ class TableScansTest(unittest.TestCase):
     def test_three_readers_in_both_languages(self):
         for lang in ("he", "en"):
             names = " ".join(self.rows(lang))
-            for reader in ("heocr 0.4.14", "Rivok Full", "Gemini 3.8 Flash"):
+            for reader in ("heocr 0.4.16", "Rivok Full", "Gemini 3.8 Flash"):
                 self.assertIn(reader, names, lang)
 
     def test_the_highest_recall_is_marked_per_column(self):
