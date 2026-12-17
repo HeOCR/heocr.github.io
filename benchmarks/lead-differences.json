@@ -1,0 +1,10 @@
+{
+  "_about": "Eval's paired 95% intervals of the difference, heocr minus the best other system, on a card's primary measure and in its units (Shay 12-17: what the asterisk of 'We lead*' shows). Used only for the heocr version and runner-up named here. glance: keyed by our set's key; external: by card id.",
+  "glance": {
+    "office-files": {"version": "0.4.17", "vs": "unstructured", "difference": -1.97, "interval": [-3.42, 1.64],
+                     "source": "restricted-eval #3516 (BEST_OTHER_INTERVALS.md): docx main CER %, the card's 7 works"},
+    "table-scans": {"version": "0.4.17", "vs": "Rivok Full", "difference": 4.2, "interval": [-1.5, 9.9],
+                    "source": "restricted-eval #3505/#3516: row B value recall, 40 pages in 20 documents, bootstrap over documents"}
+  },
+  "external": {}
+}
