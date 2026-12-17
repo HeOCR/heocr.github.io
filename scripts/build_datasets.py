@@ -97,6 +97,8 @@ LICENSES = {
                        "he": "אין רישיון אחד: כל עמוד שומר את רישיון המקור שלו (עמודים בדויים ב־CC0 1.0; עמודי רשומות בנחלת הכלל בישראל; קטעי ספרות בנחלת הכלל בישראל)."},
     "per-image": {"en": "No single licence: the photographs are CC0 1.0; each printed page keeps its source’s licence (CC0 1.0, CC BY 4.0, CC BY-SA 4.0 or public domain), given per image.",
                   "he": "אין רישיון אחד: התצלומים ב־CC0 1.0; כל עמוד מודפס שומר את רישיון המקור שלו (CC0 1.0, CC BY 4.0, CC BY-SA 4.0 או נחלת הכלל), לפי הרשום לכל תמונה."},
+    "per-config": {"en": "No single licence: each config states its own (CC0 1.0, CC BY 4.0 or CC BY-SA 4.0).",
+                   "he": "אין רישיון אחד: לכל תצורה (config) רישיון משלה (CC0 1.0, CC BY 4.0 או CC BY-SA 4.0)."},
     "mixed-benchmark": {"en": "CC0 for HeOCR captures and annotations. Source rights vary.",
                         "he": "תצלומי HeOCR והתיוגים ב־CC0. זכויות המקור משתנות לפי פריט."},
     "gazette": {"en": "CC0 annotations and metadata. Official source terms apply.",

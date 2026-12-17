@@ -534,14 +534,21 @@
     },
     {
       "id": "HeOCR/trn-phpack1-phone-captures",
-      "revision": "36e637c49340582df624be42ad2359d2543e6c1e",
+      "revision": "28694bd4656386948c2a92eff4e785504f41c1f3",
+      "version": "v3",
+      "hub_versions": [
+        {
+          "label": "v2",
+          "revision": "36e637c49340582df624be42ad2359d2543e6c1e"
+        }
+      ],
       "group": "real",
       "title": "TRN-PHPACK1",
       "description": {
-        "en": "Training crops and page views from two phones photographing the same Hebrew print pack. Version 2 flags labels that do not match their pixels; the line count is the default set, which leaves them out.",
-        "he": "תצלומי עמודים וחיתוכי שורות לאימון, משני טלפונים שצילמו את אותה ערכת דפים מודפסת בעברית. גרסה 2 מסמנת תוויות שאינן תואמות את התמונה; מניין השורות הוא של מערך ברירת המחדל, שאינו כולל אותן."
+        "en": "Training crops and page views from two phones photographing the same Hebrew print pack (CC0 1.0). Version 2 flags labels that do not match their pixels; its default set (6,714 lines) leaves them out. Version 3 adds 4,614 line crops from phone photos of other printed pages, one config per licence: v3_cc0 3,165 (CC0 1.0), v3_cc_by 1,289 (CC BY 4.0), v3_cc_by_sa 160 (CC BY-SA 4.0).",
+        "he": "תצלומי עמודים וחיתוכי שורות לאימון, משני טלפונים שצילמו את אותה ערכת דפים מודפסת בעברית (CC0 1.0). גרסה 2 מסמנת תוויות שאינן תואמות את התמונה; מערך ברירת המחדל שלה (6,714 שורות) אינו כולל אותן. גרסה 3 מוסיפה 4,614 חיתוכי שורות מתצלומי טלפון של עמודים מודפסים אחרים, בתצורה נפרדת לכל רישיון: v3_cc0‏ 3,165 (CC0 1.0), v3_cc_by‏ 1,289 (CC BY 4.0), v3_cc_by_sa‏ 160 (CC BY-SA 4.0)."
       },
-      "license": "cc0-1.0",
+      "license": "per-config",
       "access": "public",
       "dois": [
         {
@@ -551,14 +558,17 @@
       ],
       "counts": {
         "documents": null,
-        "pages": 60,
-        "images": 7911,
-        "lines": 6714,
+        "pages": null,
+        "images": 12525,
+        "lines": 11328,
         "words": null,
         "characters": null,
-        "bytes": 2817613910
+        "bytes": 2886285186
       },
-      "partial_pages": null
+      "partial_pages": {
+        "count": 60,
+        "scope": "v2"
+      }
     },
     {
       "id": "HeOCR/hebrew-print-line-pairs",
@@ -915,7 +925,7 @@
       },
       {
         "id": "HeOCR/trn-phpack1-phone-captures",
-        "license": "cc0-1.0"
+        "license": "per-config"
       }
     ],
     "text": [
