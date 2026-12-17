@@ -9,13 +9,13 @@ T = {
         "models_head": ("What", "Model", "In the package?", "Licence"),
         "models_package": "In the package", "models_download": "One-time download", "models_app": "In the app",
         "models_rows": ("Reading modern documents", "Old print, Rashi, literature and pointed", "Tesseract for modern documents", "Tesseract for old print, literature and pointed",
-                        "Flattening a curled sheet", "Finding lines in photos", "Finding tables on scans", "Reading order", "Reading for the proofreading app"),
+                        "Flattening a curled sheet", "Finding lines in photos", "Finding tables on scans", "Reading table cells", "Reading order", "Reading for the proofreading app"),
     },
     "he": {
         "models_head": ("מה", "מודל", "בחבילה?", "רישיון"),
         "models_package": "בחבילה", "models_download": "הורדה חד־פעמית", "models_app": "באפליקציה",
         "models_rows": ("קריאת מסמכים מודרניים", "דפוס ישן, רש\"י, ספרות ומנוקד", "Tesseract למסמכים מודרניים", "Tesseract לדפוס ישן, לספרות ולמנוקד",
-                        "יישור דף מקופל", "איתור שורות בצילומים", "איתור טבלאות בסריקות", "סדר קריאה", "קריאה לאפליקציית ההגהה"),
+                        "יישור דף מקופל", "איתור שורות בצילומים", "איתור טבלאות בסריקות", "קריאת תאי טבלאות", "סדר קריאה", "קריאה לאפליקציית ההגהה"),
     },
 }
 
@@ -37,6 +37,8 @@ MODEL_ROWS = (
     ((("PP-OCRv5 mobile", "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/tree/e6f4fa85f00e168c862bc462aebca69eef9b3d3d"), "PADDLE"), "package", "Apache-2.0"),
     # New in 0.4.16. SCAN_TABLES_REVISION: the model card commit, filled in when HeOCR/heocr-scan-table-detector is published.
     ((("heocr-scan-table-detector v1.3", f"{HF}/heocr-scan-table-detector/tree/{SCAN_TABLES_REVISION}"),), "package", "Apache-2.0"),
+    # New in 0.4.17: the table reader, fetched on first use at this pinned revision (heocr#633).
+    ((("heocr-reader-table v1.0", f"{HF}/heocr-reader-table/tree/05c21f4acf64d4280a173982b57d9fd8080697e1"),), "download", "Apache-2.0"),
     ((("heocr-order v1.0", "https://github.com/HeOCR/heocr/blob/v0.4.6/src/heocr/models_data/order.onnx"),), "package", "Apache-2.0"),
     ((("heocr-reader-literature v1.0", f"{HF}/heocr-reader-literature/tree/63cf8292158e39846b64795730564657df670491"),), "app", "Apache-2.0"),
 )

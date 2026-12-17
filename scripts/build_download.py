@@ -52,8 +52,8 @@ QUICK_START = (
 )
 # The engine wheel includes the modern recognizer, photo detector, modern scan line reader and handwriting line reader.
 # Named print downloads add the shared print line reader. Automatic routing is opt-in.
-PACKAGE_VERSION = "0.4.16"
-PACKAGE_WHEEL_MB = 97  # The release wheel is 96,975,986 bytes.
+PACKAGE_VERSION = "0.4.17"
+PACKAGE_WHEEL_MB = 97  # The release wheel is 97,344,261 bytes.
 PACKAGE_REPO = "https://github.com/HeOCR/heocr"
 PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
@@ -87,7 +87,7 @@ T = {
         "variants": "heocr-tess-oldprint or heocr-tess-oldprint-full?",
         "variants_text": "heocr-tess-oldprint is the version our published held-out numbers belong to. heocr-tess-oldprint-full was also trained on our public test-set pages, so it has no independent score.",
         "package_text": "The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.",
-        "package_install": f"The {PACKAGE_VERSION} wheel is about {PACKAGE_WHEEL_MB} MB. It includes the modern-print model, the Tesseract models of old, literary and pointed print, the photo detector, the flattener for curled photographed sheets, the line reader for ordinary scans, the line reader of old, literary and pointed print, the reader of handwritten lines, and the detector that finds tables on scans. Use --no-ocr-line-reader to turn the line reader off, and --no-handwriting-lines to keep handwritten-looking one-line images on the print readers.",
+        "package_install": f"The {PACKAGE_VERSION} wheel is about {PACKAGE_WHEEL_MB} MB. It includes the modern-print model, the Tesseract models of old, literary and pointed print, the photo detector, the flattener for curled photographed sheets, the line reader for ordinary scans, the line reader of old, literary and pointed print, the reader of handwritten lines, and the detector that finds tables on scans. The table reader, which reads table cells, is downloaded once on first use (16.9 MB; HF_HUB_OFFLINE=1 prevents it). Use --no-ocr-line-reader to turn the line reader off, and --no-handwriting-lines to keep handwritten-looking one-line images on the print readers.",
         "package_models": "Old, literary and pointed print need no download: their Tesseract models and line reader are in the package. To name the kind of print, use --ocr-model old-print, modern-literature or pointed. heocr --download-model pointed adds pointed print's own line reader.",
         "advanced": "Advanced: use the traineddata directly",
         "quick_start_file": f"This downloads {QUICK_START_MODEL}.traineddata, the measured model for old print.",
@@ -110,7 +110,7 @@ T = {
         "variants": "heocr-tess-oldprint או heocr-tess-oldprint-full?",
         "variants_text": "heocr-tess-oldprint היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. heocr-tess-oldprint-full אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.",
         "package_text": "חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.",
-        "package_install": f"קובץ ה־wheel של גרסה {PACKAGE_VERSION} הוא כ־{PACKAGE_WHEEL_MB} MB. הוא כולל את מודל הדפוס המודרני, את מודלי ה־Tesseract של דפוס ישן, ספרות ודפוס מנוקד, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים, את קורא השורות לסריקות רגילות, את קורא השורות של דפוס ישן, ספרות ודפוס מנוקד, את קורא השורות בכתב יד ואת הגלאי שמוצא טבלאות בסריקות. לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader, וכדי להשאיר תמונות של שורה אחת שנראית כתובה ביד אצל קוראי הדפוס השתמשו ב־--no-handwriting-lines.",
+        "package_install": f"קובץ ה־wheel של גרסה {PACKAGE_VERSION} הוא כ־{PACKAGE_WHEEL_MB} MB. הוא כולל את מודל הדפוס המודרני, את מודלי ה־Tesseract של דפוס ישן, ספרות ודפוס מנוקד, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים, את קורא השורות לסריקות רגילות, את קורא השורות של דפוס ישן, ספרות ודפוס מנוקד, את קורא השורות בכתב יד ואת הגלאי שמוצא טבלאות בסריקות. קורא הטבלאות, שקורא את תאי הטבלאות, יורד פעם אחת בשימוש הראשון (‎16.9 MB; ‏HF_HUB_OFFLINE=1 מונע זאת). לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader, וכדי להשאיר תמונות של שורה אחת שנראית כתובה ביד אצל קוראי הדפוס השתמשו ב־--no-handwriting-lines.",
         "package_models": "דפוס ישן, ספרות ודפוס מנוקד לא דורשים הורדה: מודלי ה־Tesseract שלהם וקורא השורות שלהם כבר בחבילה. כדי לבחור סוג דפוס השתמשו ב־--ocr-model עם old-print, modern-literature או pointed. הפקודה heocr --download-model pointed מוסיפה את קורא השורות של דפוס מנוקד.",
         "advanced": "מתקדם: שימוש ישיר בקובצי traineddata",
         "quick_start_file": f"הפקודה מורידה את הקובץ {QUICK_START_MODEL}.traineddata, המודל שנמדד לדפוס ישן.",
