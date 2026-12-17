@@ -4120,9 +4120,9 @@
        2.4003
       ]
      },
-     "detail_he": "heocr 0.4.16 (נקראה על 17 מתוך 113 העבודות: בגושי הכותרות ב־Word ה־F1 שלה 0.947 והכיסוי 0.900, לעומת 1.000 ו־1.000 ב־0.4.14; הנתונים עדיין מהריצות של 0.4.12, ש־0.4.14 מפיקה בדיוק את הטקסט שלהן) | שגיאות תווים בטקסט הראשי: מרווח 0.00–2.40% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 0.00–2.40% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "detail_he": "heocr 0.4.16 (נקראה על כל 113 העבודות: הציונים שלה זהים לאלה של 0.4.14, מלבד גושי הכותרות ב־Word, F1 ‏0.9877 וכיסוי 0.9756 לעומת 0.9959 ו־0.9919, וגושי הרשימות, F1 ‏0.9122 לעומת 0.9125; הנתונים עדיין מהריצות של 0.4.12, ש־0.4.14 מפיקה בדיוק את הטקסט שלהן) | שגיאות תווים בטקסט הראשי: מרווח 0.00–2.40% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 0.00–2.40% | מסלול ישיר: הקובץ עצמו נקרא.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.16 (read on 17 of 113 works: on Word heading blocks its F1 is 0.947 and its recall 0.900, against 1.000 and 1.000 for 0.4.14; the figures are still from the 0.4.12 runs, whose text 0.4.14 gives exactly) | Character errors in the main text: interval 0.00–2.40% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 0.00–2.40% | Native route: the file itself was read.",
+     "detail_en": "heocr 0.4.16 (read on all 113 works: its scores equal 0.4.14's except on Word heading blocks, F1 0.9877 and recall 0.9756 against 0.9959 and 0.9919, and list blocks, F1 0.9122 against 0.9125; the figures are still from the 0.4.12 runs, whose text 0.4.14 gives exactly) | Character errors in the main text: interval 0.00–2.40% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 0.00–2.40% | Native route: the file itself was read.",
      "notes_en": []
     },
     {
@@ -4488,9 +4488,9 @@
        3.2003
       ]
      },
-     "detail_he": "heocr 0.4.16 (נקראה על 17 מתוך 113 העבודות; הנתונים עדיין מהריצות של 0.4.12, ש־0.4.14 מפיקה בדיוק את הטקסט שלהן) | שגיאות תווים בטקסט הראשי: מרווח 0.20–3.20% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 0.20–3.20% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "detail_he": "heocr 0.4.16 (נקראה על כל 113 העבודות, בציונים זהים לאלה של 0.4.14; הנתונים עדיין מהריצות של 0.4.12, ש־0.4.14 מפיקה בדיוק את הטקסט שלהן) | שגיאות תווים בטקסט הראשי: מרווח 0.20–3.20% · F1 של התאים בטבלאות: 100.0% (מרווח 100.0–100.0%) | אותיות בלבד, בלי סדר: מרווח 0.20–3.20% | מסלול ישיר: הקובץ עצמו נקרא.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.16 (read on 17 of 113 works; the figures are still from the 0.4.12 runs, whose text 0.4.14 gives exactly) | Character errors in the main text: interval 0.20–3.20% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 0.20–3.20% | Native route: the file itself was read.",
+     "detail_en": "heocr 0.4.16 (read on all 113 works, with scores equal to 0.4.14's; the figures are still from the 0.4.12 runs, whose text 0.4.14 gives exactly) | Character errors in the main text: interval 0.20–3.20% · table-cell F1: 100.0% (interval 100.0–100.0%) | Letters only, no order: interval 0.20–3.20% | Native route: the file itself was read.",
      "notes_en": []
     },
     {
@@ -4706,9 +4706,9 @@
        9.4792
       ]
      },
-     "detail_he": "heocr 0.4.16 (נקראה על 17 מתוך 113 העבודות; הנתונים עדיין מהריצות של 0.4.12, ש־0.4.14 מפיקה בדיוק את הטקסט שלהן) | שגיאות תווים בטקסט הראשי: מרווח 0.71–9.48% · F1 של התאים בטבלאות: 83.4% (מרווח 74.3–84.1%) | אותיות בלבד, בלי סדר: מרווח 0.71–9.48% | מסלול ישיר: הקובץ עצמו נקרא.",
+     "detail_he": "heocr 0.4.16 (נקראה על כל 113 העבודות, בציונים זהים לאלה של 0.4.14; הנתונים עדיין מהריצות של 0.4.12, ש־0.4.14 מפיקה בדיוק את הטקסט שלהן) | שגיאות תווים בטקסט הראשי: מרווח 0.71–9.48% · F1 של התאים בטבלאות: 83.4% (מרווח 74.3–84.1%) | אותיות בלבד, בלי סדר: מרווח 0.71–9.48% | מסלול ישיר: הקובץ עצמו נקרא.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.16 (read on 17 of 113 works; the figures are still from the 0.4.12 runs, whose text 0.4.14 gives exactly) | Character errors in the main text: interval 0.71–9.48% · table-cell F1: 83.4% (interval 74.3–84.1%) | Letters only, no order: interval 0.71–9.48% | Native route: the file itself was read.",
+     "detail_en": "heocr 0.4.16 (read on all 113 works, with scores equal to 0.4.14's; the figures are still from the 0.4.12 runs, whose text 0.4.14 gives exactly) | Character errors in the main text: interval 0.71–9.48% · table-cell F1: 83.4% (interval 74.3–84.1%) | Letters only, no order: interval 0.71–9.48% | Native route: the file itself was read.",
      "notes_en": []
     },
     {

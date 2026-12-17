@@ -234,7 +234,7 @@ class FourTablesTest(unittest.TestCase):
         # route too), P-hist-open, PBY-H v1, METATR, CHURRO-DS, ivrit.ai, DictaRashi and PDF-D T, and to 0.4.14 on GlotOCR: figures
         # stay. DocAtlas: scored content = 0.4.15's. P-mod-open differs from 0.4.15 with no 0.4.16 figure: the 0.4.12 figures stay,
         # with a note. Wide (by document, 150) and HaZefira take 0.4.16's own figures; OmniParseBench fails the same share as 0.4.14;
-        # Office v1 is read on 17 of 113 works (heading blocks only), its character-error figures stay; table-scans takes 0.4.16's.
+        # Office v1 is read on all 113 works (equal to 0.4.14 but Word heading and list blocks), its character-error figures stay; table-scans takes 0.4.16's.
         self.assertEqual(self.current, "0.4.16")
         self.assertEqual(f.runs_version(self.data), self.release["version"])           # the 0.4.12 release check still applies
         self.assertEqual(self.release["version"], "0.4.12")
@@ -267,7 +267,7 @@ class FourTablesTest(unittest.TestCase):
             "docatlas-hebrew": "gives exactly the same scored content (blocks and unread regions) on every input of this set as heocr 0.4.15",
             "hazefira-historical-press": "Its text differs from that of heocr 0.4.15 and 0.4.14 on 2 of the 34 pages",
             "omniparsebench": "fails the same share of the tests as heocr 0.4.14 (26.67%)",
-            "office-v1": "read on 17 of 113 works",
+            "office-v1": "read on all 113 works",
             "table-scans-v1": "The published wheel (SHA-256 c0bce78b…), default settings",
         }
         candidate = {"docatlas-hebrew", "omniparsebench"}      # their chains still pass through the 0.4.14 candidate's read
@@ -286,10 +286,10 @@ class FourTablesTest(unittest.TestCase):
                         self.assertIn(identical["en"], row["note"]["en"])
                         self.assertIn(identical["he"], row["note"]["he"])
         office = next(card for card in cards if card["id"] == "office-v1")["results"]["rows"][0]["note"]
-        self.assertIn("17 מתוך 113 העבודות", office["he"])                   # lead 12-17: until the other 96 works are read
+        self.assertIn("כל 113 העבודות", office["he"])                          # eval 12-17: all 113 works read (#3495)
         # HaZefira: eval's 0.4.16 figures (word F1 95.119, reading-order WER 21.789)
         hazefira = next(card for card in cards if card["id"] == "hazefira-historical-press")["results"]
-        self.assertEqual(hazefira["source_sha256"], "a5fdffa9a279ca352936067c57aeed0b5287caff471e6d3e3b629a937b32f036")
+        self.assertEqual(hazefira["source_sha256"], "1af574253284ba4681af6dd91223c9d43940c6990f755e7b6f4de6d3e77a92b4")
         self.assertEqual([cell["value"] for cell in hazefira["rows"][0]["cells"]], [95.12, 21.79])
         # Lead 12-09: every table shows the latest version; no external summary carries the "older version" flag
         cards = [card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card.get("results")]

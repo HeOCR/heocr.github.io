@@ -161,23 +161,43 @@
         "heocr": {
           "P": {
             "evaluations": 15,
-            "interval": null,
-            "value": 8.232,
+            "interval": [
+              6.53,
+              10.14
+            ],
             "source": {
-              "record": "eval, heocr 0.4.16 release read (aggregates only)",
-              "measure": "wide-scan, by document, P",
-              "wheel_sha256": "c0bce78b2cf96c294ff3d9c23803ce3ab0364f26bb967a2ad2765a906ff981ab"
-            }
+              "path": "heocr-restricted-eval/records/heocr_0416_release_read_2026-12-15/results/wide-scan.json",
+              "pointers": {
+                "interval": [
+                  "/figures/by_document/lanes/heocr-0.4.15/P/ci95/0",
+                  "/figures/by_document/lanes/heocr-0.4.15/P/ci95/1"
+                ],
+                "scale": 100,
+                "value": "/figures/by_document/lanes/heocr-0.4.15/P/value"
+              },
+              "sha256": "8ad25650bfa8c6aeb198290dea5352dc20db154eb054a522b7d38d8a55727cd9"
+            },
+            "value": 8.23
           },
           "O": {
             "evaluations": 15,
-            "interval": null,
-            "value": 7.305,
+            "interval": [
+              5.6,
+              9.27
+            ],
             "source": {
-              "record": "eval, heocr 0.4.16 release read (aggregates only)",
-              "measure": "wide-scan, by document, O",
-              "wheel_sha256": "c0bce78b2cf96c294ff3d9c23803ce3ab0364f26bb967a2ad2765a906ff981ab"
-            }
+              "path": "heocr-restricted-eval/records/heocr_0416_release_read_2026-12-15/results/wide-scan.json",
+              "pointers": {
+                "interval": [
+                  "/figures/by_document/lanes/heocr-0.4.15/O/ci95/0",
+                  "/figures/by_document/lanes/heocr-0.4.15/O/ci95/1"
+                ],
+                "scale": 100,
+                "value": "/figures/by_document/lanes/heocr-0.4.15/O/value"
+              },
+              "sha256": "8ad25650bfa8c6aeb198290dea5352dc20db154eb054a522b7d38d8a55727cd9"
+            },
+            "value": 7.31
           }
         },
         "rivok-full": {
