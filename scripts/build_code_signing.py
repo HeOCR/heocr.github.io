@@ -47,8 +47,11 @@ T = {
                 "requests. Approver: Shay Palachy Affek.",
             ]),
             ("Privacy", [
-                "This program will not transfer any information to other networked systems unless specifically requested by "
-                "the user or the person installing or operating it. The app has no network feature at all. "
+                "Reading never touches the network, and the app sends nothing about its user or their documents. "
+                "At launch, at most once a day, the desktop app asks GitHub (api.github.com) for the latest release. The request "
+                "carries no documents, file names or user or device identifiers, and it can be turned off in the About window. "
+                "Automatic installation of signed updates is off by default, and new reading models are downloaded only after "
+                "the user agrees. The Android, iPhone and iPad apps make no network connections. "
                 f"See also the <a href=\"privacy.html\">privacy policy</a> and <a href=\"{POLICY}\">the full signing policy</a>.",
             ]),
         ],
@@ -73,8 +76,11 @@ T = {
                 "שנבדקות. מאשר חתימות: שי פלצ'י אפק.",
             ]),
             ("פרטיות", [
-                "התוכנה לא תעביר מידע למערכות אחרות ברשת, אלא אם המשתמש או מי שמתקין או מפעיל אותה ביקשו זאת במפורש. "
-                "לאפליקציה אין שום יכולת רשת. "
+                "הקריאה אף פעם לא משתמשת ברשת, והתוכנה לא שולחת שום מידע על המשתמש או על המסמכים שלו. "
+                "כשאפליקציית המחשב נפתחת, לכל היותר פעם ביום, היא שואלת את GitHub ‏(api.github.com) מהי הגרסה האחרונה. "
+                "בבקשה אין מסמכים, שמות קבצים או מזהי משתמש או מכשיר, ואפשר לכבות אותה בחלון „אודות”. "
+                "התקנה אוטומטית של עדכונים חתומים כבויה כברירת מחדל, ומודלים חדשים לקריאה יורדים רק אחרי שהמשתמש מסכים. "
+                "האפליקציות לאנדרואיד, לאייפון ולאייפד לא מתחברות לרשת בכלל. "
                 f"ראו גם את <a href=\"privacy.html\">מדיניות הפרטיות</a> ואת <a href=\"{POLICY}\">מדיניות החתימה המלאה</a>.",
             ]),
         ],
