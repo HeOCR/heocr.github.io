@@ -1,16 +1,16 @@
 {
-  "engine": "0.4.15",
-  "registry_sha256": "e48e0b50326a22f5b27a2f1046d7edb9798ae8ff505ddeb02d4f67dbf62b1552",
+  "engine": "0.4.16",
+  "registry_sha256": "6dba9dfce0f98f6298b446c1536ee81e410039572fcc8c12356c369f691062a2",
   "rules": {
-    "tables": "231030359f876aa3e534d3f213d427743fb039e63c9fe8f9250da9b38c8c7257",
+    "tables": "7fc29b5c35d375b596edd9e394862c1c6e94fe710d35e87c87a5ab3a5f2213b8",
     "forms": "29bf525cb5e47b86c46b6cdbd87e71ceeb21f02433d79571354dd58374f91267",
     "fields": "1556a22b90a7bf0cfb6bc253879f8534d6a3eb44fb4242d248f6027fa7852b20",
     "marks": "5b00e776b66e8c30b2fa32a88319e0e811544f0bd1d29962c029b5ce396a6de0",
-    "office": "6e4cef73c416ae6a3a269c75d79c02ca20e8e36c740745179729593eb431b161",
-    "pdf": "4d6e31a7f526b6cece197b2a03014972804399f9b6b7ddd9b01395526d76fca4"
+    "office": "743834f8458f373302f1356c0eb5525060b8cbb326e22d97eb3ff9367db88ecb",
+    "pdf": "e9cbec44ae4e5422ef65a8a20fb6c75190012bfbc1ba5da56116830a76422ec8"
   },
   "mobile": {
-    "android": "a05fdc69bbb2f7cc7c3461bed997ac95cd70d9174da401eac8be8722aecde8a8",
+    "android": "d74c9f64eb8e28e4bf6770cdb5aaed213874940ae71d75a0ceab814af19a868f",
     "ios": "a05fdc69bbb2f7cc7c3461bed997ac95cd70d9174da401eac8be8722aecde8a8"
   },
   "manifests": {
@@ -91,8 +91,8 @@
     },
     "reader-handwriting-mobile": {
       "repo": "HeOCR/heocr-reader-handwriting-mobile",
-      "revision": "34df66cec5b8680cd4007e9de18044e84a60ab99",
-      "sha256": "24cb8dafc1a3805eeaa441a79f717f7b5307fef30bd32e418783eb4564cb96c2",
+      "revision": "28efe008e907ca8dd2a45b312c0efe05d95042ba",
+      "sha256": "3db1e445d3ede42519446117cf5492efbb4d13e82ab1e8f3006c2af31b42df33",
       "version": "v1.0",
       "licence": "apache-2.0"
     },
