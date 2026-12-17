@@ -151,6 +151,12 @@ UNITS = {
 }
 
 
+# The Lab may stay one release behind the benchmark tables while a model card catches up with a shipped app:
+# 12-17, heocr-desktop 0.4.16's Android handwriting model (source ONNX 542959cf…) is not on its card yet, so a
+# refresh to 0.4.16 cannot verify it. Remove the entry with the refresh to 0.4.16.
+HELD = {"0.4.16": "0.4.15"}
+
+
 def benchmarks():
     """Link to the public system rows. Only the approved inventory supplies split sizes."""
     return build_system_tables.load()["heocr_version"], {
@@ -628,7 +634,7 @@ def main():
         else json.loads(lab_training.SNAPSHOT.read_text())
     )
     lab_training.apply(lock, snapshot)
-    if lock["engine"] != version:
+    if lock["engine"] != HELD.get(version, version):
         raise SystemExit("Release changed. Run scripts/build_lab_datamap.py --refresh")
     files = {
         ROOT / shell.site_path(lang, "lab") / "index.html": page(lang, lock, tests, rows)
