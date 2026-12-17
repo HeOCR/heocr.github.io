@@ -120,7 +120,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual([row.get("ours") for row in card["results"]["rows"]], [True])
         summary, = f.external_summaries([card], self.current)
         self.assertEqual(summary["status"], "measured")
-        self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.16", "en": "heocr 0.4.16"})
+        self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.17", "en": "heocr 0.4.17"})
         for lang in self.pages:
             section = self.section("external-benchmarks", lang)
             row = section.split('id="xs-glotocr">', 1)[1].split("</li>", 1)[0]
@@ -230,56 +230,60 @@ class FourTablesTest(unittest.TestCase):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
 
-    def test_the_current_release_row_is_0_4_16_with_the_runs_of_0_4_12(self):
-        # 12-17: eval's 0.4.16 reads (published wheel c0bce78b). Byte-identical to 0.4.15 on PH1, PS-v1, the pointed pages (default
-        # route too), P-hist-open, PBY-H v1, METATR, CHURRO-DS, ivrit.ai, DictaRashi and PDF-D T, and to 0.4.14 on GlotOCR: figures
-        # stay. DocAtlas: scored content = 0.4.15's. P-mod-open differs from 0.4.15 with no 0.4.16 figure: the 0.4.12 figures stay,
-        # with a note. Wide (by document, 150) and HaZefira take 0.4.16's own figures; OmniParseBench fails the same share as 0.4.14;
-        # Office v1 is read on all 113 works (equal to 0.4.14 but Word heading and list blocks), its character-error figures stay; table-scans takes 0.4.16's.
-        self.assertEqual(self.current, "0.4.16")
+    def test_the_current_release_row_is_0_4_17_with_the_runs_of_0_4_12(self):
+        # 12-17: eval's 0.4.17 reads (published wheel 0cd9dce2; comparator: the 0.4.16 read). Byte-identical to 0.4.16 on PH1, PS-v1,
+        # the pointed pages (default route too), P-hist-open, PBY-H v1, wide photo and DictaRashi: figures stay. DocAtlas: scored content
+        # = 0.4.16's. OmniParseBench and CHURRO-DS score equal: figures stay. P-mod-open: the registered pooled figures are 0.4.17's,
+        # the combined ones stay at 0.4.12 with a note. Wide (scan rendering), HaZefira, GlotOCR, ivrit.ai, PDF-D T and table-scans take
+        # 0.4.17's own figures; Office v1 equals 0.4.14 on every measure, its character-error figures stay.
+        self.assertEqual(self.current, "0.4.17")
         self.assertEqual(f.runs_version(self.data), self.release["version"])           # the 0.4.12 release check still applies
         self.assertEqual(self.release["version"], "0.4.12")
         self.assertEqual(f.HEOCR, f'heocr-{f.runs_version(self.data)}')
         self.assertEqual(set(self.data["heocr_runs"]["sections"]), {"wide", "old-books", "literature"})
-        identical = {"en": "gives exactly the same text output as heocr 0.4.15, 0.4.14, 0.4.13 and 0.4.12", "he": "מפיקה בדיוק את אותו טקסט כמו heocr 0.4.15, 0.4.14, 0.4.13 ו־0.4.12"}
+        identical = {"en": "gives exactly the same text output as heocr 0.4.16, 0.4.15, 0.4.14, 0.4.13 and 0.4.12", "he": "מפיקה בדיוק את אותו טקסט כמו heocr 0.4.16, 0.4.15, 0.4.14, 0.4.13 ו־0.4.12"}
         for lang, html in self.pages.items():
             for key in SECTIONS:
                 note = f.runs_note(self.data, key)[lang].replace("{{", "").replace("}}", "")
-                self.assertIn("c0bce78b", note)
-                self.assertNotIn("d3fca23f", note)
+                self.assertIn("0cd9dce2", note)
+                self.assertNotIn("c0bce78b", note)
                 self.assertEqual(identical[lang] in note, key in ("modern", "literature"), (lang, key))   # PH1 and PS-v1; the pointed pages
                 self.assertEqual("PBY-H v1" in note, key == "literature", (lang, key))
-                self.assertEqual("P-mod-open" in note, key == "modern", (lang, key))              # where 0.4.16's text differs from 0.4.15's
-                self.assertEqual("0.4.12" in note, key != "wide", (lang, key))                 # wide: 0.4.16's own figures
+                self.assertEqual("P-mod-open" in note, key == "modern", (lang, key))              # where 0.4.17's text differs from 0.4.16's
+                self.assertEqual("0.4.12" in note, key != "wide", (lang, key))                 # wide: 0.4.17's own figures
                 section = re.sub(r"<[^>]+>", "", self.section(key, lang))
                 ours = [r for r in self.rows(self.section(key, lang)) if "ours" in r[0]]
-                self.assertTrue(ours and all(r[1].startswith("heocr 0.4.16") for r in ours), (lang, key))
+                self.assertTrue(ours and all(r[1].startswith("heocr 0.4.17") for r in ours), (lang, key))
                 self.assertIn(f.e(note), section, (lang, key))
             external = self.section("external-benchmarks", lang)
             for card in ("dictarashi", "glotocr", "omniparsebench", "docatlas-hebrew", "hazefira-historical-press", "churro-ds"):
                 article = external.split(f'id="external-{card}">', 1)[1].split("</article>", 1)[0]
                 names = [re.sub(r"<[^>]+>", "", row.split("<details")[0]) for row in re.findall(r'<tr class="ours"[^>]*><th scope="row">(.*?)</th>', article, re.S)]
                 self.assertEqual(len(names), 1, card)
-                self.assertTrue(names[0].startswith("heocr 0.4.16"), (card, names))
-        # every card row is named 0.4.16, names its wheel and says how its output relates to the figures shown, in both languages
+                self.assertTrue(names[0].startswith("heocr 0.4.17"), (card, names))
+        # every card row is named 0.4.17, names its wheel and says how its output relates to the figures shown, in both languages
         phrases = {
-            "glotocr": "gives exactly the same text output as heocr 0.4.14, 0.4.13 and 0.4.12",          # not read for 0.4.15
-            "churro-ds": "gives exactly the same text output as heocr 0.4.15, 0.4.14 and 0.4.13 at default settings",
-            "docatlas-hebrew": "gives exactly the same scored content (blocks and unread regions) on every input of this set as heocr 0.4.15",
-            "hazefira-historical-press": "Its text differs from that of heocr 0.4.15 and 0.4.14 on 2 of the 34 pages",
-            "omniparsebench": "fails the same share of the tests as heocr 0.4.14 (26.67%)",
+            "glotocr": "default settings. Its text differs from that of heocr 0.4.16.",                  # 0.4.17's own figures
+            "churro-ds": "gives the same character error as heocr 0.4.16 on every page of this set",
+            "docatlas-hebrew": "gives exactly the same scored content (blocks and unread regions) on every input of this set as heocr 0.4.16",
+            "hazefira-historical-press": "Its text differs from that of heocr 0.4.16 on 29 of the 34 pages",
+            "omniparsebench": "fails the same share of the tests as heocr 0.4.16 and 0.4.14 (26.67%)",
             "office-v1": "read on all 113 works",
-            "table-scans-v1": "The published wheel (SHA-256 c0bce78b…), default settings",
+            "table-scans-v1": "with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
+            "ivritai-handwriting": "default settings. Its text differs from that of heocr 0.4.16.",
+            "pdf-d-t": "Its text differs from that of heocr 0.4.16.",
         }
         candidate = {"docatlas-hebrew", "omniparsebench"}      # their chains still pass through the 0.4.14 candidate's read
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.HANDWRITING, f.BORN_DIGITAL, f.BORN_DIGITAL_PDF, f.TABLE_SCANS)]
         for card in cards:
             for row in (card.get("results") or {}).get("rows", ()):
                 if row.get("ours"):
-                    self.assertTrue(row["name"]["en"].startswith("heocr 0.4.16"), (card["id"], row["name"]))
-                    self.assertTrue(row["name"]["he"].startswith("heocr 0.4.16"), (card["id"], row["name"]))
+                    self.assertTrue(row["name"]["en"].startswith("heocr 0.4.17"), (card["id"], row["name"]))
+                    self.assertTrue(row["name"]["he"].startswith("heocr 0.4.17"), (card["id"], row["name"]))
                     for lang in ("en", "he"):
-                        self.assertIn("c0bce78b", row["note"][lang])
+                        self.assertIn("0cd9dce2", row["note"][lang])
+                        self.assertNotIn("bundled models only", row["note"][lang])
+                        self.assertNotIn("המודלים המצורפים בלבד", row["note"][lang])
                         self.assertEqual("c78f8e44" in row["note"][lang], card["id"] in candidate, (card["id"], lang))
                     if card["id"] in phrases:
                         self.assertIn(phrases[card["id"]], row["note"]["en"])
@@ -288,27 +292,28 @@ class FourTablesTest(unittest.TestCase):
                         self.assertIn(identical["he"], row["note"]["he"])
         office = next(card for card in cards if card["id"] == "office-v1")["results"]["rows"][0]["note"]
         self.assertIn("כל 113 העבודות", office["he"])                          # eval 12-17: all 113 works read (#3495)
-        # HaZefira: eval's 0.4.16 figures (word F1 95.119, reading-order WER 21.789)
+        self.assertNotIn("37 of the 48", json.dumps(cards))                     # RUN.json's looser count is not the site's (34)
+        # HaZefira: eval's 0.4.17 figures (word F1 95.108, reading-order WER 21.800)
         hazefira = next(card for card in cards if card["id"] == "hazefira-historical-press")["results"]
-        self.assertEqual(hazefira["source_sha256"], "1af574253284ba4681af6dd91223c9d43940c6990f755e7b6f4de6d3e77a92b4")
-        self.assertEqual([cell["value"] for cell in hazefira["rows"][0]["cells"]], [95.12, 21.79])
+        self.assertEqual(hazefira["source_sha256"], "bbb6c5b448c45ba6e5b479cbf327581ce519d8d1d2e725dfe08ea649973a4eb7")
+        self.assertEqual([cell["value"] for cell in hazefira["rows"][0]["cells"]], [95.11, 21.8])
         # Lead 12-09: every table shows the latest version; no external summary carries the "older version" flag
         cards = [card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card.get("results")]
         for summary in f.external_summaries(cards, self.current):
             self.assertFalse(summary["flags"]["older_version"], summary)
 
-    def test_the_handwriting_section_shows_0_4_16_from_eval_s_scoring(self):
+    def test_the_handwriting_section_shows_0_4_17_from_eval_s_scoring(self):
         card = json.loads(f.HANDWRITING.read_text(encoding="utf-8"))
         self.assertEqual(card["results"]["source_sha256"], "ca6eb588ace919f5a35cd3bc876988c9ca676cdf5e08354591632d5e7555fcd1")
         for lang, html in self.pages.items():
             section = html.split('<section id="handwriting"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.16"), ours)
-            self.assertEqual(self.values(ours[0][3])[:2], ["32.14%", "80.49%"])
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.17"), ours)
+            self.assertEqual(self.values(ours[0][3])[:2], ["31.99%", "79.97%"])
             self.assertIn('href="#handwriting"', html)
 
-    def test_the_office_files_section_shows_0_4_16_from_its_scorer_file(self):
+    def test_the_office_files_section_shows_0_4_17_from_its_scorer_file(self):
         # Lead 12-09: Office v1 (eval's drawn 17 files) on the site, one heocr row, each format its own column
         card = json.loads(f.BORN_DIGITAL.read_text(encoding="utf-8"))
         self.assertEqual(card["results"]["source_sha256"], "13be04f49df052789c3ea6b9b4c86c206a99d8158c81f27c157260c9b673a93a")
@@ -316,12 +321,12 @@ class FourTablesTest(unittest.TestCase):
             section = html.split('<section id="office-files"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.16"), ours)
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.17"), ours)
             self.assertEqual(self.values(ours[0][3]), ["0.48%", "1.71%", "2.72%"])
             self.assertEqual(len(self.rows(section)), 10)
             self.assertIn('href="#office-files"', html)
 
-    def test_the_pdf_files_section_shows_0_4_16_from_its_scorer_file(self):
+    def test_the_pdf_files_section_shows_0_4_17_from_its_scorer_file(self):
         # Lead 12-09: PDF-D T small set (eval's drawn 40 documents) next to the Office files, one heocr row
         card = json.loads(f.BORN_DIGITAL_PDF.read_text(encoding="utf-8"))
         self.assertEqual(card["results"]["source_sha256"], "c412573c2e1c4beb0fb77aa168a5332cf84fdd0694e70a3ccae1e0d76ccdf41c")
@@ -329,16 +334,16 @@ class FourTablesTest(unittest.TestCase):
             section = html.split('<section id="pdf-files"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.16"), ours)
-            self.assertEqual(self.values(ours[0][3]), ["3.19%", "93.52%", "95.94%", "75.83%"])
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.17"), ours)
+            self.assertEqual(self.values(ours[0][3]), ["3.14%", "93.55%", "95.94%", "75.83%"])
             self.assertEqual(len(self.rows(section)), 10)
             self.assertIn('href="#pdf-files"', html)
 
     def test_the_office_and_pdf_files_tables_mark_every_columns_best(self):
         # Shay 12-10: the best cell of every column, as on the other tables; error lowest, found/related highest; ties all
         import re
-        expected = {"office-files": {1: "heocr 0.4.16", 2: "Docling", 3: "heocr 0.4.16"},
-                    "pdf-files": {1: "Gemini 3.8 Flash", 2: "Gemini 3.8 Flash", 3: "Azure Read", 4: "heocr 0.4.16"}}
+        expected = {"office-files": {1: "heocr 0.4.17", 2: "Docling", 3: "heocr 0.4.17"},
+                    "pdf-files": {1: "Gemini 3.8 Flash", 2: "Gemini 3.8 Flash", 3: "Azure Read", 4: "heocr 0.4.17"}}
         for lang, html in self.pages.items():
             for section_id, best in expected.items():
                 section = html.split(f'<section id="{section_id}"', 1)[1].split("</section>", 1)[0]

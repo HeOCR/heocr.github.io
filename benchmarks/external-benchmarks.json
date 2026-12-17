@@ -139,8 +139,8 @@
         },
         {
           "name": {
-            "en": "heocr 0.4.16, defaults",
-            "he": "heocr 0.4.16, ברירות מחדל"
+            "en": "heocr 0.4.17, defaults",
+            "he": "heocr 0.4.17, ברירות מחדל"
           },
           "ours": true,
           "cells": [
@@ -185,8 +185,8 @@
             "he": "ל־6 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. 3 (0.3%) מתוך 1,115 השורות השונות בסט (אחת מהן בת ארבע מילים או יותר) נמצאות בטקסט האימון של קוראי השורות של heocr; טקסט האימון של מודלי ה־Tesseract שלה לא נבדק."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.16 (the published wheel, SHA-256 c0bce78b…) gives exactly the same text output as heocr 0.4.15, 0.4.14, 0.4.13 and 0.4.12 on every input of this set, so the figures are those of the 0.4.12 run. Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), default settings. On the same lines, with the authors' scorer, heocr 0.4.12 has fewer character errors than 0.4.8.4 (difference 0.17 points, 95% interval 0.02 to 0.41). Since 0.4.8 a standalone line image is read in single-line mode.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.16 (קובץ ה־wheel שפורסם, SHA-256 c0bce78b…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.15, 0.4.14, 0.4.13 ו־0.4.12 בכל הקלטים של הסט הזה, ולכן הנתונים הם מהריצה של 0.4.12. גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), בהגדרות ברירת המחדל. על אותן שורות, במדד של המחברים, ב־heocr 0.4.12 יש פחות שגיאות תווים מאשר ב־0.4.8.4 (הפרש של 0.17 נקודות, רווח 95% מ־0.02 עד 0.41). מגרסה 0.4.8 תמונה של שורה בודדת נקראת במצב של שורה אחת."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.17 (the published wheel, SHA-256 0cd9dce2…) gives exactly the same text output as heocr 0.4.16, 0.4.15, 0.4.14, 0.4.13 and 0.4.12 on every input of this set, so the figures are those of the 0.4.12 run. Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), default settings. On the same lines, with the authors' scorer, heocr 0.4.12 has fewer character errors than 0.4.8.4 (difference 0.17 points, 95% interval 0.02 to 0.41). Since 0.4.8 a standalone line image is read in single-line mode.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 0cd9dce2…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.16, 0.4.15, 0.4.14, 0.4.13 ו־0.4.12 בכל הקלטים של הסט הזה, ולכן הנתונים הם מהריצה של 0.4.12. גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), בהגדרות ברירת המחדל. על אותן שורות, במדד של המחברים, ב־heocr 0.4.12 יש פחות שגיאות תווים מאשר ב־0.4.8.4 (הפרש של 0.17 נקודות, רווח 95% מ־0.02 עד 0.41). מגרסה 0.4.8 תמונה של שורה בודדת נקראת במצב של שורה אחת."
           },
           "source_sha256": "09e8f2ba9ecf13ed6289d3c3aa5523e4713f0807b9df59850e94c331f8641c75"
         },
@@ -364,93 +364,93 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.16",
-            "he": "heocr 0.4.16"
+            "en": "heocr 0.4.17",
+            "he": "heocr 0.4.17"
           },
           "ours": true,
           "cells": [
             {
-              "value": 19.56,
+              "value": 19.58,
               "interval": [
-                15.55,
+                15.6,
                 23.67
               ]
             },
             {
-              "value": 16.91,
+              "value": 16.92,
               "interval": [
-                12.83,
-                21.38
+                12.85,
+                21.4
               ]
             },
             {
-              "value": 11.93,
+              "value": 11.98,
               "interval": [
-                8.39,
-                15.78
+                8.41,
+                15.88
               ]
             },
             {
-              "value": 10.23,
+              "value": 10.27,
               "interval": [
-                6.56,
-                14.6
+                6.57,
+                14.63
               ]
             },
             {
               "value": 27.18,
               "interval": [
-                21.76,
+                21.75,
                 32.43
               ]
             },
             {
-              "value": 23.58,
+              "value": 23.56,
               "interval": [
-                18.15,
-                29.33
+                18.14,
+                29.32
               ]
             },
             {
-              "value": 22.01,
+              "value": 22.03,
               "interval": [
-                17.22,
-                26.77
+                17.24,
+                26.82
               ]
             },
             {
-              "value": 18.47,
+              "value": 18.49,
               "interval": [
                 13.93,
-                23.32
+                23.39
               ]
             },
             {
-              "value": 11.89,
+              "value": 11.92,
               "interval": [
-                8.17,
-                15.84
+                8.18,
+                15.89
               ]
             },
             {
-              "value": 9.84,
+              "value": 9.87,
               "interval": [
                 6.24,
-                14.18
+                14.25
               ]
             },
             {
-              "value": 32.13,
+              "value": 32.15,
               "interval": [
-                25.48,
-                38.67
+                25.47,
+                38.69
               ]
             },
             {
               "value": 27.1,
               "interval": [
                 20.75,
-                33.78
+                33.8
               ]
             }
           ],
@@ -459,16 +459,16 @@
             "he": "‏4 מתוך 100 המשפטים חולקים רצף של שש מילים בעברית עם נתוני האימון של קורא השורות של heocr; אף משפט אינו מופיע כשורה שלמה ואין תמונה זהה בית אחר בית. ארבעתם מחוץ לתצוגת 78 המשפטים. כמה ממאגרי האימון ונתוני האימון של Tesseract הסטנדרטי לא נבדקו."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.16 (the published wheel, SHA-256 c0bce78b…) gives exactly the same text output as heocr 0.4.14, 0.4.13 and 0.4.12 on every input of this set, so the figures are those of the 0.4.12 run. Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), default settings. Every one of the 200 images returned text.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.16 (קובץ ה־wheel שפורסם, SHA-256 c0bce78b…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.14, 0.4.13 ו־0.4.12 בכל הקלטים של הסט הזה, ולכן הנתונים הם מהריצה של 0.4.12. גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), בהגדרות ברירת המחדל. כל 200 התמונות החזירו טקסט."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.17 (the published wheel, SHA-256 0cd9dce2…), default settings. Its text differs from that of heocr 0.4.16.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 0cd9dce2…), בהגדרות ברירת המחדל. הטקסט שלה שונה מזה של heocr 0.4.16."
           },
-          "source_sha256": "ee0e15524bfcc4b5f28103df6ddbdff004c8d67a7474998d617a14f420f17965"
+          "source_sha256": "e5bdebad49e9b9f1e0363d023f9fd1dd6cd8d99b744944af2e151ac75b660553"
         }
       ],
       "notes": [
         {
-          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.16 with default settings. Images it returned no text for count as errors.",
-          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.16 בהגדרות ברירת המחדל. תמונות שלא הוחזר להן טקסט נספרות כשגיאות."
+          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.17 with default settings. Images it returned no text for count as errors.",
+          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.17 בהגדרות ברירת המחדל. תמונות שלא הוחזר להן טקסט נספרות כשגיאות."
         }
       ]
     }
@@ -507,13 +507,13 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.16, defaults",
-            "he": "heocr 0.4.16, ברירות מחדל"
+            "en": "heocr 0.4.17, defaults",
+            "he": "heocr 0.4.17, ברירות מחדל"
           },
           "ours": true,
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.16 (the published wheel, SHA-256 c0bce78b…) fails the same share of the tests as heocr 0.4.14 (26.67%). heocr 0.4.14 (published wheel, SHA-256 7d24ea3a…) gives exactly the same text output on every input of this set as the 0.4.14 candidate wheel we measured (SHA-256 c78f8e44…). That candidate's output differs from heocr 0.4.13's on 1 of the 9 inputs and fails the same share of the checks, so the figures are those of the 0.4.12 run. Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), default settings, run on our machine. 10 of 18 image tests, by OCR; 12 of 12 PDF tests, read from the file's text layer, not OCR; the same counts as 0.4.8.4 and 0.4.6. No overlap with our training data was found in the files checked. Not checked: the original source addresses, text outside the test excerpts, and several of our training pools.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.16 (קובץ ה־wheel שפורסם, SHA-256 c0bce78b…) נכשלת באותו שיעור של בדיקות כמו heocr 0.4.14 ‏(26.67%). heocr 0.4.14 (קובץ ה־wheel שפורסם, SHA-256 7d24ea3a…) מפיקה בדיוק את אותו טקסט כמו קובץ ה־wheel המועמד של 0.4.14 שמדדנו (SHA-256 c78f8e44…) בכל הקלטים של הסט הזה. הפלט של הגרסה המועמדת שונה מזה של heocr 0.4.13 בקלט אחד מתוך 9, ושיעור הבדיקות שנכשלו זהה, ולכן הנתונים הם מהריצה של 0.4.12. גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), בהגדרות ברירת המחדל, בהרצה במחשב שלנו. 10 מתוך 18 בדיקות התמונה, בזיהוי תווים; 12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים; אותן ספירות כמו ב־0.4.8.4 וב־0.4.6. בקבצים שנבדקו לא נמצאה חפיפה עם נתוני האימון שלנו. לא נבדקו: כתובות המקור המקוריות, טקסט שמחוץ לקטעי הבדיקה וכמה ממאגרי האימון שלנו."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.17 (the published wheel, SHA-256 0cd9dce2…) fails the same share of the tests as heocr 0.4.16 and 0.4.14 (26.67%). heocr 0.4.14 (published wheel, SHA-256 7d24ea3a…) gives exactly the same text output on every input of this set as the 0.4.14 candidate wheel we measured (SHA-256 c78f8e44…). That candidate's output differs from heocr 0.4.13's on 1 of the 9 inputs and fails the same share of the checks, so the figures are those of the 0.4.12 run. Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), default settings, run on our machine. 10 of 18 image tests, by OCR; 12 of 12 PDF tests, read from the file's text layer, not OCR; the same counts as 0.4.8.4 and 0.4.6. No overlap with our training data was found in the files checked. Not checked: the original source addresses, text outside the test excerpts, and several of our training pools.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 0cd9dce2…) נכשלת באותו שיעור של בדיקות כמו heocr 0.4.16 ו־0.4.14 ‏(26.67%). heocr 0.4.14 (קובץ ה־wheel שפורסם, SHA-256 7d24ea3a…) מפיקה בדיוק את אותו טקסט כמו קובץ ה־wheel המועמד של 0.4.14 שמדדנו (SHA-256 c78f8e44…) בכל הקלטים של הסט הזה. הפלט של הגרסה המועמדת שונה מזה של heocr 0.4.13 בקלט אחד מתוך 9, ושיעור הבדיקות שנכשלו זהה, ולכן הנתונים הם מהריצה של 0.4.12. גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), בהגדרות ברירת המחדל, בהרצה במחשב שלנו. 10 מתוך 18 בדיקות התמונה, בזיהוי תווים; 12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים; אותן ספירות כמו ב־0.4.8.4 וב־0.4.6. בקבצים שנבדקו לא נמצאה חפיפה עם נתוני האימון שלנו. לא נבדקו: כתובות המקור המקוריות, טקסט שמחוץ לקטעי הבדיקה וכמה ממאגרי האימון שלנו."
           },
           "cells": [
             {
@@ -903,8 +903,8 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.16",
-            "he": "heocr 0.4.16"
+            "en": "heocr 0.4.17",
+            "he": "heocr 0.4.17"
           },
           "ours": true,
           "cells": [
@@ -924,8 +924,8 @@
             "he": "CHURRO-DS לוקח עמודים ממאגר Pinkas בלי לשמור על החלוקה של Pinkas עצמו לאימון ולמבחן. 5 מתוך 30 העמודים שלו בעברית נמצאים בחלק האימון הרשמי של Pinkas, ש־HeOCR מתאמנת עליו. לכתב יד, סט המבחן הרשמי של Pinkas הוא המדד הנכון (ראו את Pinkas בקישור למטה)."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.16 (the published wheel, SHA-256 c0bce78b…) gives exactly the same text output as heocr 0.4.15, 0.4.14 and 0.4.13 at default settings on every input of this set, so the figures are those of the 0.4.13 run. heocr 0.4.13, the published wheel (SHA-256 64fd2dcf…), default settings, on all 30 Hebrew pages; every page returned text. Both texts are compared after NFKC, without niqqud, cantillation or direction marks, and with spaces collapsed. 95% interval over the 30 pages. CHURRO's own metric is the open leaderboard's scorer value for heocr 0.4.13 on the same 30 pages (result file SHA-256 e215be07…, 0.2767); it is not part of our sealed read.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.16 (קובץ ה־wheel שפורסם, SHA-256 c0bce78b…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.15, 0.4.14 ו־0.4.13 בהגדרות ברירת המחדל בכל הקלטים של הסט הזה, ולכן הנתונים הם מהריצה של 0.4.13. heocr 0.4.13, קובץ ה־wheel שפורסם (SHA-256 64fd2dcf…), בהגדרות ברירת המחדל, על כל 30 העמודים בעברית; כל העמודים החזירו טקסט. שני הטקסטים מושווים אחרי NFKC, בלי ניקוד, טעמים וסימני כיווניות, ועם רווחים מאוחדים. רווח 95% על פני 30 העמודים. המדד של CHURRO הוא הערך שחישב מחשב לוח התוצאות הפתוח עבור heocr 0.4.13 על אותם 30 העמודים (קובץ התוצאה SHA-256 e215be07…, 0.2767); הוא אינו חלק מהקריאה החתומה שלנו."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.17 (the published wheel, SHA-256 0cd9dce2…) gives the same character error as heocr 0.4.16 on every page of this set, though its text differs from 0.4.16's on 14 of the 30 pages. heocr 0.4.16 gives exactly the same text output as heocr 0.4.15, 0.4.14 and 0.4.13 at default settings on every input of this set, so the figures are those of the 0.4.13 run. heocr 0.4.13, the published wheel (SHA-256 64fd2dcf…), default settings, on all 30 Hebrew pages; every page returned text. Both texts are compared after NFKC, without niqqud, cantillation or direction marks, and with spaces collapsed. 95% interval over the 30 pages. CHURRO's own metric is the open leaderboard's scorer value for heocr 0.4.13 on the same 30 pages (result file SHA-256 e215be07…, 0.2767); it is not part of our sealed read.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 0cd9dce2…) נותנת בכל עמוד בסט הזה את אותו שיעור שגיאות תווים כמו heocr 0.4.16, אף שהטקסט שלה שונה מזה של 0.4.16 ב־14 מתוך 30 העמודים. heocr 0.4.16 מפיקה בדיוק את אותו טקסט כמו heocr 0.4.15, 0.4.14 ו־0.4.13 בהגדרות ברירת המחדל בכל הקלטים של הסט הזה, ולכן הנתונים הם מהריצה של 0.4.13. heocr 0.4.13, קובץ ה־wheel שפורסם (SHA-256 64fd2dcf…), בהגדרות ברירת המחדל, על כל 30 העמודים בעברית; כל העמודים החזירו טקסט. שני הטקסטים מושווים אחרי NFKC, בלי ניקוד, טעמים וסימני כיווניות, ועם רווחים מאוחדים. רווח 95% על פני 30 העמודים. המדד של CHURRO הוא הערך שחישב מחשב לוח התוצאות הפתוח עבור heocr 0.4.13 על אותם 30 העמודים (קובץ התוצאה SHA-256 e215be07…, 0.2767); הוא אינו חלק מהקריאה החתומה שלנו."
           }
         }
       ],
@@ -1000,13 +1000,13 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.16, defaults",
-            "he": "heocr 0.4.16, ברירות מחדל"
+            "en": "heocr 0.4.17, defaults",
+            "he": "heocr 0.4.17, ברירות מחדל"
           },
           "ours": true,
           "note": {
-            "en": "heocr 0.4.16 (the published wheel, SHA-256 c0bce78b…) gives exactly the same scored content (blocks and unread regions) on every input of this set as heocr 0.4.15 (published wheel, SHA-256 d3fca23f…). heocr 0.4.15 gives exactly the same text output on every input of this set as heocr 0.4.14 (published wheel, SHA-256 7d24ea3a…) and the 0.4.14 candidate wheel we measured (SHA-256 c78f8e44…). With that candidate the authors' scorer gives the same value as with heocr 0.4.13 on every page, so the figures are those of the 0.4.12 run. Measured by HeOCR on all 66 images with the published 0.4.12 wheel (8e4d4fac…), offline and at defaults. A format adapter presents the OCR words in left-to-right visual sequence within each detected Hebrew line, as the source references commonly do, and exports detected tables as HTML. The authors' scorer and references are unchanged. The Hebrew language-macro score covers 217 matched text elements, 64 reference tables and 42 scorable reading-order pages. HeOCR emitted 15 tables. The alternative page-average Overall is 39.26. The checked training rosters share exact line or block text with 9 of 66 pages, with zero eight-word matches. The screen covered the verified print roster and available handwriting additions.",
-            "he": "heocr 0.4.16 (קובץ ה־wheel שפורסם, SHA-256 c0bce78b…) מפיקה בדיוק את אותו תוכן נמדד (גושים ואזורים שלא נקראו) כמו heocr 0.4.15 (קובץ ה־wheel שפורסם, SHA-256 d3fca23f…) בכל הקלטים של הסט הזה. heocr 0.4.15 מפיקה בדיוק את אותו טקסט כמו heocr 0.4.14 (קובץ ה־wheel שפורסם, SHA-256 7d24ea3a…) וכמו קובץ ה־wheel המועמד של 0.4.14 שמדדנו (SHA-256 c78f8e44…) בכל הקלטים של הסט הזה. עם הגרסה המועמדת הזאת המדד של המחברים נותן בכל עמוד אותו ערך כמו עם heocr 0.4.13, ולכן הנתונים הם מהריצה של 0.4.12. נמדד על ידי HeOCR בכל 66 התמונות, בגרסה 0.4.12 שפורסמה (8e4d4fac…), ללא רשת ובהגדרות ברירת המחדל. מתאם הפלט מסדר את מילות הזיהוי משמאל לימין בתוך כל שורה עברית בהתאם לסדר החזותי שמופיע ברבים מנתוני הייחוס, ומייצא את הטבלאות שזוהו כ־HTML. נתוני הייחוס והניקוד של המחברים נשארו כפי שפורסמו. ממוצע השפה העברית מבוסס על 217 רכיבי טקסט מותאמים, 64 טבלאות ייחוס ו־42 עמודים שניתנו לניקוד בסדר הקריאה. HeOCR הפיק 15 טבלאות. הציון המשוקלל לפי ממוצע עמודים הוא 39.26. ב־9 מתוך 66 עמודים נמצאה התאמת שורה או גוש טקסט לנתוני האימון שנבדקו, ובאף עמוד לא נמצא רצף תואם של שמונה מילים. הסריקה כיסתה את מאגר האימון המאומת של קורא הדפוס ואת התוספות הזמינות לקורא כתב היד."
+            "en": "heocr 0.4.17 (the published wheel, SHA-256 0cd9dce2…) gives exactly the same scored content (blocks and unread regions) on every input of this set as heocr 0.4.16 (published wheel, SHA-256 c0bce78b…) and heocr 0.4.15 (published wheel, SHA-256 d3fca23f…). heocr 0.4.15 gives exactly the same text output on every input of this set as heocr 0.4.14 (published wheel, SHA-256 7d24ea3a…) and the 0.4.14 candidate wheel we measured (SHA-256 c78f8e44…). With that candidate the authors' scorer gives the same value as with heocr 0.4.13 on every page, so the figures are those of the 0.4.12 run. Measured by HeOCR on all 66 images with the published 0.4.12 wheel (8e4d4fac…), offline and at defaults. A format adapter presents the OCR words in left-to-right visual sequence within each detected Hebrew line, as the source references commonly do, and exports detected tables as HTML. The authors' scorer and references are unchanged. The Hebrew language-macro score covers 217 matched text elements, 64 reference tables and 42 scorable reading-order pages. HeOCR emitted 15 tables. The alternative page-average Overall is 39.26. The checked training rosters share exact line or block text with 9 of 66 pages, with zero eight-word matches. The screen covered the verified print roster and available handwriting additions.",
+            "he": "heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 0cd9dce2…) מפיקה בדיוק את אותו תוכן נמדד (גושים ואזורים שלא נקראו) כמו heocr 0.4.16 (קובץ ה־wheel שפורסם, SHA-256 c0bce78b…) ו־heocr 0.4.15 (קובץ ה־wheel שפורסם, SHA-256 d3fca23f…) בכל הקלטים של הסט הזה. heocr 0.4.15 מפיקה בדיוק את אותו טקסט כמו heocr 0.4.14 (קובץ ה־wheel שפורסם, SHA-256 7d24ea3a…) וכמו קובץ ה־wheel המועמד של 0.4.14 שמדדנו (SHA-256 c78f8e44…) בכל הקלטים של הסט הזה. עם הגרסה המועמדת הזאת המדד של המחברים נותן בכל עמוד אותו ערך כמו עם heocr 0.4.13, ולכן הנתונים הם מהריצה של 0.4.12. נמדד על ידי HeOCR בכל 66 התמונות, בגרסה 0.4.12 שפורסמה (8e4d4fac…), ללא רשת ובהגדרות ברירת המחדל. מתאם הפלט מסדר את מילות הזיהוי משמאל לימין בתוך כל שורה עברית בהתאם לסדר החזותי שמופיע ברבים מנתוני הייחוס, ומייצא את הטבלאות שזוהו כ־HTML. נתוני הייחוס והניקוד של המחברים נשארו כפי שפורסמו. ממוצע השפה העברית מבוסס על 217 רכיבי טקסט מותאמים, 64 טבלאות ייחוס ו־42 עמודים שניתנו לניקוד בסדר הקריאה. HeOCR הפיק 15 טבלאות. הציון המשוקלל לפי ממוצע עמודים הוא 39.26. ב־9 מתוך 66 עמודים נמצאה התאמת שורה או גוש טקסט לנתוני האימון שנבדקו, ובאף עמוד לא נמצא רצף תואם של שמונה מילים. הסריקה כיסתה את מאגר האימון המאומת של קורא הדפוס ואת התוספות הזמינות לקורא כתב היד."
           },
           "cells": [
             {
@@ -1039,7 +1039,7 @@
       "Rivok Labs' page scorer": "https://github.com/RivoksLab/tesseract-heb-rivok/blob/c95e6894cafebf3e43fd2a6444bf5d66b1c302b3/eval/hazefira.py"
     },
     "results": {
-      "source_sha256": "1af574253284ba4681af6dd91223c9d43940c6990f755e7b6f4de6d3e77a92b4",
+      "source_sha256": "bbb6c5b448c45ba6e5b479cbf327581ce519d8d1d2e725dfe08ea649973a4eb7",
       "columns": [
         {
           "label": {
@@ -1060,20 +1060,20 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.16, defaults",
-            "he": "heocr 0.4.16, ברירות מחדל"
+            "en": "heocr 0.4.17, defaults",
+            "he": "heocr 0.4.17, ברירות מחדל"
           },
           "ours": true,
           "note": {
-            "en": "heocr 0.4.16 (the published wheel, SHA-256 c0bce78b…), default settings. Its text differs from that of heocr 0.4.15 and 0.4.14 on 2 of the 34 pages. Measured by HeOCR on 34 masked page images, offline at defaults. Word F1 compares page word counts regardless of order. WER measures the word sequence against the PAGE reading order. The screen found exact line text matches on 4 of 34 pages across the checked training rosters and zero eight-word matches. Coverage is limited to the verified print roster and checked handwriting additions.",
-            "he": "heocr 0.4.16 (קובץ ה־wheel שפורסם, SHA-256 c0bce78b…), בהגדרות ברירת המחדל. הטקסט שלה שונה מזה של heocr 0.4.15 ו־0.4.14 ב־2 מתוך 34 העמודים. נמדד על ידי HeOCR ב־34 תמונות עמוד שבהן הוסתרו האזורים שלא תומללו, ללא רשת ובהגדרות ברירת המחדל. מדד F1 משווה את ספירות המילים בעמוד בלי להתחשב בסדר. שיעור השגיאות לפי סדר הקריאה משווה את רצף המילים לסדר בקובצי PAGE. נמצאו התאמות מדויקות של שורות ב־4 מתוך 34 עמודים ולא נמצאו התאמות של שמונה מילים. הסריקה כיסתה את מאגר האימון המאומת של קורא הדפוס ואת התוספות שנבדקו לקורא כתב היד."
+            "en": "heocr 0.4.17 (the published wheel, SHA-256 0cd9dce2…), default settings. Its text differs from that of heocr 0.4.16 on 29 of the 34 pages. Measured by HeOCR on 34 masked page images, offline at defaults. Word F1 compares page word counts regardless of order. WER measures the word sequence against the PAGE reading order. The screen found exact line text matches on 4 of 34 pages across the checked training rosters and zero eight-word matches. Coverage is limited to the verified print roster and checked handwriting additions.",
+            "he": "heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 0cd9dce2…), בהגדרות ברירת המחדל. הטקסט שלה שונה מזה של heocr 0.4.16 ב־29 מתוך 34 העמודים. נמדד על ידי HeOCR ב־34 תמונות עמוד שבהן הוסתרו האזורים שלא תומללו, ללא רשת ובהגדרות ברירת המחדל. מדד F1 משווה את ספירות המילים בעמוד בלי להתחשב בסדר. שיעור השגיאות לפי סדר הקריאה משווה את רצף המילים לסדר בקובצי PAGE. נמצאו התאמות מדויקות של שורות ב־4 מתוך 34 עמודים ולא נמצאו התאמות של שמונה מילים. הסריקה כיסתה את מאגר האימון המאומת של קורא הדפוס ואת התוספות שנבדקו לקורא כתב היד."
           },
           "cells": [
             {
-              "value": 95.12
+              "value": 95.11
             },
             {
-              "value": 21.79
+              "value": 21.8
             }
           ]
         }

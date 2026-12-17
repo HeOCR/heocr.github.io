@@ -44,22 +44,23 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.16",
-     "he": "heocr 0.4.16"
+     "en": "heocr 0.4.17",
+     "he": "heocr 0.4.17"
     },
+    "source_sha256": "b35942c5040f7b2be02d8d57281deb5cbc5770861fc045d9445deed029d01076",
     "cells": [
      {
-      "value": 3.19,
+      "value": 3.14,
       "interval": [
-       1.41,
-       5.52
+       1.38,
+       5.48
       ]
      },
      {
-      "value": 93.52,
+      "value": 93.55,
       "interval": [
-       82.82,
-       98.95
+       82.83,
+       98.97
       ]
      },
      {
@@ -78,8 +79,8 @@
      }
     ],
     "note": {
-     "en": "heocr 0.4.16 (the published wheel, SHA-256 c0bce78b…) gives exactly the same text output as heocr 0.4.15, 0.4.14, 0.4.13 and 0.4.12 on every input of this set, so the figures are those of the 0.4.12 run. Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), default settings, output as Markdown (--format markdown); read as Markdown, so page routes are not scored. No document gave an empty output or failed.",
-     "he": "heocr 0.4.16 (קובץ ה־wheel שפורסם, SHA-256 c0bce78b…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.15, 0.4.14, 0.4.13 ו־0.4.12 בכל הקלטים של הסט הזה, ולכן הנתונים הם מהריצה של 0.4.12. גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown); נקרא כ־Markdown, ולכן מסלולי העמודים אינם נמדדים. אף מסמך לא נתן פלט ריק או נכשל."
+     "en": "heocr 0.4.17 (the published wheel, SHA-256 0cd9dce2…), default settings, output as Markdown (--format markdown); read as Markdown, so page routes are not scored. Its text differs from that of heocr 0.4.16. No document gave an empty output or failed.",
+     "he": "heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 0cd9dce2…), בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown); נקרא כ־Markdown, ולכן מסלולי העמודים אינם נמדדים. הטקסט שלה שונה מזה של heocr 0.4.16. אף מסמך לא נתן פלט ריק או נכשל."
     },
     "ours": true
    },
