@@ -1,26 +1,26 @@
 {
-  "engine": "0.4.16",
-  "registry_sha256": "6dba9dfce0f98f6298b446c1536ee81e410039572fcc8c12356c369f691062a2",
+  "engine": "0.4.17",
+  "registry_sha256": "728d29d9e54b551f9a2047077de01d923a99fcbdda32fffdcd912f98c2039038",
   "rules": {
     "tables": "7fc29b5c35d375b596edd9e394862c1c6e94fe710d35e87c87a5ab3a5f2213b8",
     "forms": "29bf525cb5e47b86c46b6cdbd87e71ceeb21f02433d79571354dd58374f91267",
     "fields": "1556a22b90a7bf0cfb6bc253879f8534d6a3eb44fb4242d248f6027fa7852b20",
     "marks": "5b00e776b66e8c30b2fa32a88319e0e811544f0bd1d29962c029b5ce396a6de0",
-    "office": "743834f8458f373302f1356c0eb5525060b8cbb326e22d97eb3ff9367db88ecb",
-    "pdf": "e9cbec44ae4e5422ef65a8a20fb6c75190012bfbc1ba5da56116830a76422ec8"
+    "office": "9db2355c121b62f4fc261c4cceeb69dd204e5aeea7ee8ab1db268426d7e404ec",
+    "pdf": "edc150ef71d1bfd2dd8c2b5367b3efa791880f82f86a6c81515e23050f5dc7dd"
   },
   "mobile": {
-    "android": "d74c9f64eb8e28e4bf6770cdb5aaed213874940ae71d75a0ceab814af19a868f",
-    "ios": "a05fdc69bbb2f7cc7c3461bed997ac95cd70d9174da401eac8be8722aecde8a8"
+    "android": "e6555ade98ce3f89bc66cda90ea0ecc585dd573577a9a18d903116eedb3d0a02",
+    "ios": "9a08227f4513d7d6b39c56358f57c56f90d5ae971b2d8df85256eae3494235d8"
   },
   "manifests": {
     "pairs": {
-      "revision": "c4376626813153a2b61ebbec8f60b3f14236a427",
+      "revision": "cf599a26514a03d57f844448e1e17fc49b09fcfd",
       "sha256": "e5e9990aae85ef3ea1b38f4e5abfb37b685f8d1976515204abbe00a45a10e4da",
       "public_rows": 47979
     },
     "vilna": {
-      "revision": "70ebb7114c3513e162559a674485cc0a0a0a12b5",
+      "revision": "7752750de350672b34a24c45fc77adda883937e3",
       "sha256": "42b60261af258f5fdc6572ac7e55913bef4cb8a67d7be87839162172c04e4101",
       "public_rows": 119939
     }
@@ -42,9 +42,9 @@
     },
     "reader-pointed": {
       "repo": "HeOCR/heocr-reader-pointed",
-      "revision": "d3434bc477926c51e1901ecef1af48beb744ba66",
-      "sha256": "f6990812a1d9ea38f6ff63470dbd4544f797f15b968dfa2030b7ab22d21ea33d",
-      "version": "v1.0",
+      "revision": "6cf2a095ac2d5bc63f3211d823b96d5c2d7a3432",
+      "sha256": "fb5f696a708d78eba813f0ddf29abfb184df6a4d7cc56cf5b79afeb76139c985",
+      "version": "v1.1",
       "licence": "apache-2.0"
     },
     "reader-handwriting": {
@@ -82,17 +82,24 @@
       "version": "v1.0",
       "licence": "apache-2.0"
     },
+    "reader-pointed-v1.0": {
+      "repo": "HeOCR/heocr-reader-pointed",
+      "revision": "d3434bc477926c51e1901ecef1af48beb744ba66",
+      "sha256": "f6990812a1d9ea38f6ff63470dbd4544f797f15b968dfa2030b7ab22d21ea33d",
+      "version": "v1.0",
+      "licence": "apache-2.0"
+    },
     "reader-handwriting-nc": {
       "repo": "HeOCR/heocr-reader-handwriting-nc",
-      "revision": "a8439bc6a9ab392b0fd89a84385c5cc62c753aa4",
-      "sha256": "5435c828325fb84bd08b6c1ec5b090c796f6927153935ca1a1db610be5e92481",
-      "version": "v1.0",
+      "revision": "2b7e05d8982add1031f17e3fae540b100b55965d",
+      "sha256": "feebd4b4220a51671567269cb13d2169c0c14981c7174ebf5eeeb99bf7c4a201",
+      "version": "v1.1",
       "licence": "cc-by-nc-sa-4.0"
     },
     "reader-handwriting-mobile": {
       "repo": "HeOCR/heocr-reader-handwriting-mobile",
-      "revision": "28efe008e907ca8dd2a45b312c0efe05d95042ba",
-      "sha256": "3db1e445d3ede42519446117cf5492efbb4d13e82ab1e8f3006c2af31b42df33",
+      "revision": "b243ec63d45cac002bcc8af0c8f88bbb66c74b99",
+      "sha256": "aefa95dbd9bbf3bb70a6e9887eb01f571ab216eb05e39c01a29313c9447ab0ab",
       "version": "v1.0",
       "licence": "apache-2.0"
     },
@@ -242,7 +249,8 @@
       },
       "train": {
         "lines": 49214,
-        "steps": 987
+        "steps": 987,
+        "continuation": 11543
       },
       "breakdown": {
         "drawn": {
@@ -318,32 +326,17 @@
     },
     "reader-handwriting-nc": {
       "sources": {
-        "scripts": {
-          "approx": 551000
-        },
         "pinkas": {
-          "lines": 943
+          "lines": 557
         },
-        "biblia": {
-          "lines": 9276
+        "writers": {
+          "lines": 338
         },
         "diffusion": {
-          "approx": 116000,
-          "styles": 491
-        },
-        "glyphs": {
-          "approx": 25000
+          "lines": 23998
         }
       },
-      "train": {
-        "pretrain": 692000,
-        "specialize": 10219
-      },
-      "parts": {
-        "arabic": 4672,
-        "english": 6482,
-        "norwegian": 30000
-      }
+      "train": {}
     },
     "orient-v1": {
       "sources": {

@@ -46,12 +46,21 @@ def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+NC_TAG = "v1.1"
+REWRITTEN = {
+    "c4376626813153a2b61ebbec8f60b3f14236a427": "cf599a26514a03d57f844448e1e17fc49b09fcfd",  # v2-p7, the training snapshot
+    "70ebb7114c3513e162559a674485cc0a0a0a12b5": "7752750de350672b34a24c45fc77adda883937e3",  # v2-p6, same Vilna manifest bytes
+}
+
+
 def refresh(version, read=fetch):
     """Pin card revisions from the shipped registry, never a newer model with a similar name."""
     tag = "v" + version
     root = GH + tag + "/src/heocr/"
     registry = read(root + "models.py")
-    pins = dict(re.findall(r"HeOCR/heocr-(reader-[\w-]+)/resolve/([a-f0-9]{40})/", registry))
+    pins = {}
+    for key, revision in re.findall(r"HeOCR/heocr-(reader-[\w-]+)/resolve/([a-f0-9]{40})/", registry):
+        pins.setdefault(key, revision)  # the registry lists the shipped default first and any kept older version after it
     pins.update(re.findall(r'"heocr-(tess-\w+)",\s+"([a-f0-9]{40})"', registry))
     records, cards = {}, {}
 
@@ -61,7 +70,7 @@ def refresh(version, read=fetch):
         raw = read(HF + repo + "/raw/" + revision + "/README.md")
         records[key] = {"repo": repo, "revision": revision, "sha256": digest(raw)}
         if key != "upstream":
-            v = field(raw, r"^# [^\n]+? (v[\d.]+)\s*$")
+            v = field(raw, r"^# [^\n]+? (v[\d.]+)(?: \([\w ]+\))?\s*$")
             if key in pins:
                 require(registry, f'("heocr-{key}", "{v}"')
             records[key].update(version=v, licence=field(raw, r"^license: ([a-z0-9.-]+)$"))
@@ -78,12 +87,19 @@ def refresh(version, read=fetch):
         "tess-pointed",
     ):
         card(key, "HeOCR/heocr-" + key, pins[key])
-    for key in ("reader-handwriting-nc", "reader-handwriting-mobile"):
+    # v1.1 continues v1.0 by one short pass, and its card counts that pass only. The base counts come from the v1.0 card it cites.
+    base = field(
+        cards["reader-pointed"],
+        r"continues \[v1\.0\]\(https://huggingface\.co/HeOCR/heocr-reader-pointed/blob/([a-f0-9]{40})/README\.md\)",
+    )
+    card("reader-pointed-v1.0", "HeOCR/heocr-reader-pointed", base)
+    for key, ref in (("reader-handwriting-nc", NC_TAG), ("reader-handwriting-mobile", None)):
         repo = "HeOCR/heocr-" + key
-        card(key, repo, json.loads(read(HF + "api/models/" + repo))["sha"])
+        # The NC reader is read at its release tag, never at main; the engine pins no revision for it.
+        card(key, repo, json.loads(read(HF + "api/models/" + repo + ("/revision/" + ref if ref else "")))["sha"])
     nc = cards["reader-handwriting-nc"]
-    require(nc, "unchanged copy", "Mishkefet-v1")
-    card("upstream", field(nc, r"base_model: ([\w-]+/Mishkefet-v1)"), field(nc, r"revision `([a-f0-9]{40})`"))
+    require(nc, "fine-tune of", "Mishkefet-v1", "CC BY-NC-SA", "Non-commercial")
+    card("upstream", field(nc, r"base_model: ([\w-]+/Mishkefet-v1)"), field(nc, r"Mishkefet-v1/tree/([a-f0-9]{40})"))
     # The phone readers share the engine's four printed models. Verify both mobile
     # conversions against the ONNX card, independently of the desktop engine pin.
     mobile = "https://raw.githubusercontent.com/HeOCR/heocr-desktop/" + tag + "/"
@@ -115,9 +131,12 @@ def refresh(version, read=fetch):
         revisions = re.findall(r"hebrew-print-line-pairs, revision ([a-f0-9]{40})", cards["reader-print"])
         if len(revisions) != 2:
             raise ValueError("Review print source revisions")
-        revision = revisions[0 if name == "pairs" else 1]
+        cited = revisions[0 if name == "pairs" else 1]
         if name == "pairs":
-            require(cards["reader-modern"], revision)
+            require(cards["reader-modern"], cited)
+        # The 12-17 permanent LFS deletion re-hashed the dataset's history, so the cited ids no longer exist. Each is mapped to
+        # the commit with the same manifest bytes (data, 12-18); the manifest sha256 below must still match the recorded one.
+        revision = REWRITTEN.get(cited, cited)
         raw = read(HF + dataset + "raw/" + revision + "/" + path)
         rows = json.loads(raw)["rows"]
         rows = rows if name == "pairs" else rows["public"]
@@ -204,7 +223,7 @@ def training(cards):
         {"lines": lines, "samples": count(c, r"([\d,]+) samples seen")},
         parent=field(c, r"old-print (v[\d.]+), fine-tuned"),
     )
-    c = cards["reader-pointed"]
+    top, c = cards["reader-pointed"], cards["reader-pointed-v1.0"]
     require(c, "public-domain scans", "private photos", "open fonts")
     add(
         "reader-pointed",
@@ -213,7 +232,11 @@ def training(cards):
             "biblical": {"lines": count(c, r"([\d,]+) Bible lines")},
             "prayer": {"lines": count(c, r"([\d,]+) prayer-book lines")},
         },
-        {"lines": count(c, r"steps on ([\d,]+) lines"), "steps": count(c, r"([\d,]+) steps on")},
+        {
+            "lines": count(c, r"steps on ([\d,]+) lines"),
+            "steps": count(c, r"([\d,]+) steps on"),
+            "continuation": count(top, r"continuation used \*\*([\d,]+) line examples\*\*"),
+        },
         breakdown={
             "drawn": {
                 "pby": count(c, r"([\d,]+) lines of Project Ben-Yehuda"),
@@ -281,32 +304,15 @@ def training(cards):
         },
         parent=field(c, r"handwriting reader (v[\d.]+)"),
     )
-    c = cards["upstream"]
-    require(c, "specialised on Hebrew", "CC-BY-3.0", "CC-BY-NC-SA", "MIT")
+    c = cards["reader-handwriting-nc"]
     add(
         "reader-handwriting-nc",
         {
-            "scripts": {"approx": count(c, r"(\d+)k are real handwriting") * 1000},
-            "pinkas": {"lines": count(c, r"([\d,]+) lines of real Hebrew")},
-            "biblia": {"lines": count(c, r"([\d,]+) lines of real medieval")},
-            "diffusion": {
-                "approx": count(c, r"(\d+)k synthetic Hebrew") * 1000,
-                "styles": count(c, r"([\d,]+) writer styles"),
-            },
-            "glyphs": {"approx": count(c, r"(\d+)k lines composed") * 1000},
-        },
-        {
-            "pretrain": count(c, r"pretrained on (\d+)k lines") * 1000,
-            "specialize": count(c, r"is used here: ([\d,]+) of them"),
+            "pinkas": {"lines": count(c, r"([\d,]+) training lines from \[The Pinkas Dataset")},
+            "writers": {"lines": count(c, r"([\d,]+) contributed handwritten lines")},
+            "diffusion": {"lines": count(c, r"([\d,]+) screened training lines from \[cyttic")},
         },
     )
-    nc = result["reader-handwriting-nc"]
-    known = {
-        "arabic": count(c, r"([\d,]+) real Arabic handwriting lines"),
-        "english": count(c, r"([\d,]+) real English handwriting lines"),
-        "norwegian": count(c, r"([\d,]+) real Norwegian handwriting lines"),
-    }
-    nc["parts"] = known
     require(
         cards["orient-v1"],
         "from scratch",
