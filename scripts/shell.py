@@ -31,6 +31,7 @@ PAGES = {
     "datasets": "datasets.html",
     "privacy": "privacy.html",  # linked from the Download page, not in the header
     "code-signing": "code-signing.html",  # linked from the footers and the apps sections, not in the header
+    "integrations": "integrations.html",
 }
 LINKED_PAGES = PAGES | {"lab": "lab/", "record": "record.html", "methodology": "methodology.html", "leaderboard": "leaderboard.html",
                        "bench_models": "benchmarks-models.html",
@@ -59,18 +60,18 @@ def site_path(lang: str, page: str) -> str:
     return LANG_DIR[lang] + LINKED_PAGES[page]
 
 
-NAV = ("download", "bench", "datasets", "htext", "lab", "rights")  # site review 2, ARCH-01
+NAV = ("download", "integrations", "bench", "datasets", "htext", "lab", "rights")  # site review 2, ARCH-01
 
 STR = {
     "en": {
-        "nav": {"lab": "Lab", "download": "Download", "bench": "Benchmarks", "datasets": "Datasets", "htext": "Text corpora",
+        "nav": {"lab": "Lab", "download": "Download", "integrations": "Integrations", "bench": "Benchmarks", "datasets": "Datasets", "htext": "Text corpora",
                 "rights": "Rights &amp; takedown"},
         "nav_aria": "Site", "lang_aria": "Language / שפה", "theme": "Night mode",
         "skip": "Skip to content", "toc_aria": "On this page", "lang_name": "English",
         "partner": "In partnership with DataHack",
     },
     "he": {
-        "nav": {"lab": "מעבדה", "download": "הורדה", "bench": "מדדי ביצועים", "datasets": "מאגרי נתונים", "htext": "מאגרי טקסט",
+        "nav": {"lab": "מעבדה", "download": "הורדה", "integrations": "שילובים", "bench": "מדדי ביצועים", "datasets": "מאגרי נתונים", "htext": "מאגרי טקסט",
                 "rights": "זכויות והסרה"},
         "nav_aria": "ניווט באתר", "lang_aria": "שפה / Language", "theme": "מצב לילה",
         "skip": "דילוג לתוכן", "toc_aria": "בעמוד זה", "lang_name": "עברית",

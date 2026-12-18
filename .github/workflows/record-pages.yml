@@ -15,6 +15,9 @@ on:
       - 'scripts/apply_shell.py'
       - 'index.html'
       - 'en/index.html'
+      - 'integrations.html'
+      - 'en/integrations.html'
+      - 'scripts/build_integrations.py'
 permissions:
   contents: read
 jobs:
@@ -28,3 +31,4 @@ jobs:
       - run: python -B scripts/build_record.py --check
       - run: python -B scripts/apply_shell.py --check
       - run: python -B scripts/build_about.py --check
+      - run: python -B scripts/build_integrations.py --check
