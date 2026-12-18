@@ -59,20 +59,20 @@ PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.16"
+DESKTOP_VERSION = "0.4.17"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "49f6028d0744fcd617cbf32d806d11168377854342454c97e639dcae5e5eeedc"),
+     "4e3850022c7a8108f5fa8f3a94afb4587648f67c7853f256ad1f98ada0b81d1d"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "034c1af26ce31c6b37d591dfc74c39156462e366021079f3abd4c1b39cf50791"),
+     "477550090de11ef5de3201d2b71c0a0734a50c3cce99738c2251108959aa27d9"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
-ANDROID_VERSION = "0.4.16"
+ANDROID_VERSION = "0.4.17"
 ANDROID_TAG = f"android-v{ANDROID_VERSION}"
 ANDROID_APK = f"HeOCR-android-{ANDROID_VERSION}-arm64.apk"
-ANDROID_SHA256 = "53d8da8069f0b578d28e7bfbd83ddd3789247a90ba245b0ef0653862b61e0fa3"
-ANDROID_MB = "73.3"  # 73,310,211 bytes
+ANDROID_SHA256 = "9167675be55f950d355055cd51899e85d0d5404a08c5affa40069d5aa4e34959"
+ANDROID_MB = "90.7"  # 90,664,963 bytes
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
 # The Proofreader's published installers, as on its own page (scripts/build_proofreader.py --sync-release keeps this file).
 PROOFREADER = json.loads((ROOT / "assets" / "proofreader" / "releases.json").read_text(encoding="utf-8"))
@@ -127,7 +127,7 @@ T = {
 }
 
 
-DESKTOP_MB = {"mac": "187.7 MB", "win": "136.4 MB"}  # GitHub release assets: 187,727,185 and 136,364,572 bytes.
+DESKTOP_MB = {"mac": "203.8 MB", "win": "152.4 MB"}  # GitHub release assets: 203,781,131 and 152,384,088 bytes.
 NEXT_DESKTOP = None  # set to the next version only once it has a date
 SYSTEMS = ("mac", "win", "android", "ios")
 ANCHORS = {"mac": "macos", "win": "windows", "android": "android", "proof": "proofreader"}
