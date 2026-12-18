@@ -53,17 +53,17 @@ class LabMap(unittest.TestCase):
                 12317,
                 11817,
                 3200,
-                491,
                 987,
                 128,
                 29818,
                 208,
                 19219,
                 15,
-                30000,
-                4672,
-                6482,
                 69,
+                557,
+                338,
+                23998,
+                11543,
             ]:
                 self.assertIn(f">{n:,}<", html)
 
@@ -109,7 +109,7 @@ class LabMap(unittest.TestCase):
             self.assertIn(">593<", lab.inventory("pointed", rows, i)[1])
 
     def test_public_sources_only(self):
-        self.assertEqual(lab.HELD.get(self.version, self.version), self.lock["engine"])
+        self.assertEqual(self.version, self.lock["engine"])
         for name, record in self.lock["cards"].items():
             self.assertRegex(record["sha256"], r"^[0-9a-f]{64}$")
             if "repo" in record:

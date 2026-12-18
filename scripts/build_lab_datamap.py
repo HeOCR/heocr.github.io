@@ -146,14 +146,12 @@ UNITS = {
     "approx": ("שורות", "lines"),
     "pretrain": ("שורות באימון המקדים", "pretraining lines"),
     "specialize": ("שורות בעברית", "Hebrew lines"),
+    "continuation": ("שורות בהמשך האימון (v1.1)", "continuation lines (v1.1)"),
     "pages_min": ("עמודים לפחות", "pages minimum"),
     "lines_min": ("שורות לפחות", "lines minimum"),
 }
 
 
-# The Lab may stay one release behind the benchmark tables (as for 0.4.16, #368): 12-17, the benchmark tables move to 0.4.17
-# while the Lab keeps its 0.4.16 refresh until its own refresh PR. Remove the entry with the refresh to 0.4.17.
-HELD = {"0.4.17": "0.4.16"}
 
 
 def benchmarks():
@@ -207,9 +205,9 @@ def stages(key, rec, i):
         ],
         "reader-handwriting-nc": [
             t("אימון רב־לשוני", "Multilingual pretraining"),
-            t("עברית", "Hebrew"),
             "Mishkefet-v1",
-            t("עותק ללא שינוי", "Unchanged copy"),
+            t("כוונון עדין", "Fine-tuning"),
+            "NC3",
         ],
         "reader-handwriting-mobile": [
             "Handwriting " + parent,
@@ -633,7 +631,7 @@ def main():
         else json.loads(lab_training.SNAPSHOT.read_text())
     )
     lab_training.apply(lock, snapshot)
-    if lock["engine"] != HELD.get(version, version):
+    if lock["engine"] != version:
         raise SystemExit("Release changed. Run scripts/build_lab_datamap.py --refresh")
     files = {
         ROOT / shell.site_path(lang, "lab") / "index.html": page(lang, lock, tests, rows)
