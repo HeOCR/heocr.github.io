@@ -402,6 +402,8 @@ class FourTablesTest(unittest.TestCase):
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "Mishkefet v1 (third-party, non-commercial licence)",
                    "Handwriting reader (HeOCR, commercial licence)", "Handwriting reader NC v1.1 (HeOCR, NC licence)",
+                   "Handwriting system, --hw-nc, NC v1.1 reader (HeOCR, NC licence)", "Handwriting system, --hw-nc, Mishkefet v1.0 pack (HeOCR, NC licence)",
+                   "Handwriting reader, Mishkefet v1.0 pack (HeOCR, NC licence)",
                    "unstructured", "LibreOffice", "Docling", "MarkItDown", "pandoc", "Azure Read", "Azure Layout", "pdftotext", "pymupdf4llm"}
         our_tables = self.pages["en"].split('<section id="external-benchmarks"', 1)[0]
         for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
