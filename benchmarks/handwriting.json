@@ -33,8 +33,8 @@
     "rows": [
       {
         "name": {
-          "en": "heocr 0.4.17",
-          "he": "heocr 0.4.17"
+          "en": "heocr 0.4.18",
+          "he": "heocr 0.4.18"
         },
         "source_sha256": "02ff0eaaf354ec50f1ad44d1dca6c5f2c592e73c167f397a7e4cdbf726d4948f",
         "ours": true,
@@ -44,19 +44,21 @@
             "interval": [
               27.45,
               36.53
-            ]
+            ],
+            "evaluations_at_least": 4
           },
           {
             "value": 79.97,
             "interval": [
               72.33,
               87.42
-            ]
+            ],
+            "evaluations_at_least": 4
           }
         ],
         "note": {
-          "en": "heocr 0.4.17 (the published wheel, SHA-256 7be3da77…), default settings. Its text differs from that of heocr 0.4.16. It returned no text for 6 of the 225 lines; they count as errors.",
-          "he": "heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 7be3da77…), בהגדרות ברירת המחדל. הטקסט שלה שונה מזה של heocr 0.4.16. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+          "en": "heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives exactly the same text output as heocr 0.4.17 on every input of this set. heocr 0.4.17 (the published wheel, SHA-256 7be3da77…), default settings. Its text differs from that of heocr 0.4.16. It returned no text for 6 of the 225 lines; they count as errors.",
+          "he": "heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.17 בכל הקלטים של הסט הזה. heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 7be3da77…), בהגדרות ברירת המחדל. הטקסט שלה שונה מזה של heocr 0.4.16. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         }
       },
       {
@@ -82,8 +84,8 @@
           }
         ],
         "note": {
-          "en": "Reader (line) figure, HW v1.4 arm A: the handwriting reader of heocr 0.4.17 (the published wheel, SHA-256 7be3da77…) alone on the 225 line crops, not a whole-page system. It is the reader 0.4.17 uses by default, with no extra setting.",
-          "he": "נתון קורא (שורות), HW v1.4 זרוע A: קורא כתב היד של heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 7be3da77…) לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. זה הקורא ש־0.4.17 משתמשת בו כברירת מחדל, בלי הגדרה נוספת."
+          "en": "Reader (line) figure, HW v1.4 arm A: the handwriting reader of heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) alone on the 225 line crops, not a whole-page system. It is the reader 0.4.18 uses by default, with no extra setting.",
+          "he": "נתון קורא (שורות), HW v1.4 זרוע A: קורא כתב היד של heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. זה הקורא ש־0.4.18 משתמשת בו כברירת מחדל, בלי הגדרה נוספת."
         }
       },
       {
