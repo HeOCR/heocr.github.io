@@ -48,21 +48,21 @@
 <p class="lede">HeOCR&#x27;s Hebrew reading inside other tools. Everything runs on your own machine.</p>
 </div></div>
 <main id="main" class="wrap doc">
-<p>Each add-on has its source and tests in <a href="https://github.com/HeOCR/heocr/tree/main/integrations">HeOCR/heocr, under <code dir="ltr">integrations/</code></a>. The commands below follow each tool's README on main. The two plugins that are not on PyPI yet are installed from GitHub.</p>
+<p>Each add-on has its source and tests in <a href="https://github.com/HeOCR/heocr/tree/main/integrations">HeOCR/heocr, under <code dir="ltr">integrations/</code></a>. The commands below follow each tool's README on main.</p>
 <section id="ocrmypdf">
 <h2>OCRmyPDF plugin</h2>
 <p>Makes a Hebrew scan searchable with HeOCR's local readers: OCRmyPDF keeps doing the PDF work, HeOCR reads the text. The plugin does nothing unless you load it with <code dir='ltr'>--plugin</code>.</p>
-<pre><code>pip install &quot;git+https://github.com/HeOCR/heocr.git#subdirectory=integrations/ocrmypdf-heocr&quot;
+<pre><code>pip install ocrmypdf-heocr
 ocrmypdf --plugin ocrmypdf_heocr -l heb in.pdf out.pdf</code></pre>
-<p>Needs Python 3.11 or newer, OCRmyPDF's prerequisites and Tesseract with Hebrew data. Add <code dir='ltr'>--sidecar out.txt</code> for a plain-text copy. PyPI soon.</p>
+<p>Needs Python 3.11 or newer, OCRmyPDF's prerequisites and Tesseract with Hebrew data. Add <code dir='ltr'>--sidecar out.txt</code> for a plain-text copy. Package: <a href='https://pypi.org/project/ocrmypdf-heocr/'>ocrmypdf-heocr on PyPI</a>.</p>
 <p><a href="https://github.com/HeOCR/heocr/tree/main/integrations/ocrmypdf-heocr">Source and full instructions</a></p>
 </section>
 <section id="docling">
 <h2>Docling plugin</h2>
 <p>Uses HeOCR as the Hebrew OCR engine inside Docling's PDF pipeline. It runs on the CPU and returns positioned text to Docling.</p>
-<pre><code>pip install &quot;git+https://github.com/HeOCR/heocr.git#subdirectory=integrations/docling-heocr&quot;
+<pre><code>pip install docling-heocr
 docling --allow-external-plugins --ocr-engine heocr scan.pdf</code></pre>
-<p>Needs Python 3.11 or newer and Tesseract with Hebrew data. Loading external plugins runs third-party code, so use a trusted environment. PyPI soon.</p>
+<p>Needs Python 3.11 or newer and Tesseract with Hebrew data. Loading external plugins runs third-party code, so use a trusted environment. Package: <a href='https://pypi.org/project/docling-heocr/'>docling-heocr on PyPI</a>.</p>
 <p><a href="https://github.com/HeOCR/heocr/tree/main/integrations/docling-heocr">Source and full instructions</a></p>
 </section>
 <section id="paperless">

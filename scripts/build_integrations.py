@@ -4,8 +4,7 @@
     python3 scripts/build_integrations.py --check   # exit 1 if a page is out of date
 
 Every command below was checked against the code of HeOCR/heocr main (integrations/*/README.md, pyproject.toml, the
-CLIs and compose files). The two PyPI plugins are installed from GitHub until their packages exist: do not claim PyPI
-before then (it is "soon" only).
+CLIs and compose files). The two plugins are on PyPI (ocrmypdf-heocr 0.1.0, docling-heocr 0.1.0).
 """
 from __future__ import annotations
 
@@ -20,7 +19,6 @@ import shell  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/HeOCR/heocr"
 SRC = f"{REPO}/tree/main/integrations"
-GIT = f"git+{REPO}.git#subdirectory=integrations"
 e = html.escape
 
 # (id, source link, he/en heading, he/en text, snippet, he/en note)
@@ -29,16 +27,16 @@ TOOLS = (
      {"en": "OCRmyPDF plugin", "he": "תוסף ל־OCRmyPDF"},
      {"en": "Makes a Hebrew scan searchable with HeOCR's local readers: OCRmyPDF keeps doing the PDF work, HeOCR reads the text. The plugin does nothing unless you load it with <code dir='ltr'>--plugin</code>.",
       "he": "הופך סריקה בעברית לקובץ PDF שאפשר לחפש בו, בקריאה המקומית של HeOCR: OCRmyPDF ממשיך לטפל ב־PDF, ו־HeOCR קורא את הטקסט. התוסף לא עושה דבר אלא אם טוענים אותו עם <code dir='ltr'>--plugin</code>."},
-     f'pip install "{GIT}/ocrmypdf-heocr"\nocrmypdf --plugin ocrmypdf_heocr -l heb in.pdf out.pdf',
-     {"en": "Needs Python 3.11 or newer, OCRmyPDF's prerequisites and Tesseract with Hebrew data. Add <code dir='ltr'>--sidecar out.txt</code> for a plain-text copy. PyPI soon.",
-      "he": "דורש Python 3.11 ומעלה, את דרישות המערכת של OCRmyPDF ו־Tesseract עם נתוני עברית. אפשר להוסיף <code dir='ltr'>--sidecar out.txt</code> לקובץ טקסט רגיל. בקרוב ב־PyPI."}),
+     'pip install ocrmypdf-heocr\nocrmypdf --plugin ocrmypdf_heocr -l heb in.pdf out.pdf',
+     {"en": "Needs Python 3.11 or newer, OCRmyPDF's prerequisites and Tesseract with Hebrew data. Add <code dir='ltr'>--sidecar out.txt</code> for a plain-text copy. Package: <a href='https://pypi.org/project/ocrmypdf-heocr/'>ocrmypdf-heocr on PyPI</a>.",
+      "he": "דורש Python 3.11 ומעלה, את דרישות המערכת של OCRmyPDF ו־Tesseract עם נתוני עברית. אפשר להוסיף <code dir='ltr'>--sidecar out.txt</code> לקובץ טקסט רגיל. החבילה: <a href='https://pypi.org/project/ocrmypdf-heocr/'>ocrmypdf-heocr ב־PyPI</a>."}),
     ("docling", f"{SRC}/docling-heocr",
      {"en": "Docling plugin", "he": "תוסף ל־Docling"},
      {"en": "Uses HeOCR as the Hebrew OCR engine inside Docling's PDF pipeline. It runs on the CPU and returns positioned text to Docling.",
       "he": "משתמש ב־HeOCR כמנוע זיהוי הטקסט בעברית בתוך זרימת העבודה של Docling ל־PDF. הוא רץ על המעבד ומחזיר ל־Docling טקסט עם מיקומים."},
-     f'pip install "{GIT}/docling-heocr"\ndocling --allow-external-plugins --ocr-engine heocr scan.pdf',
-     {"en": "Needs Python 3.11 or newer and Tesseract with Hebrew data. Loading external plugins runs third-party code, so use a trusted environment. PyPI soon.",
-      "he": "דורש Python 3.11 ומעלה ו־Tesseract עם נתוני עברית. טעינת תוספים חיצוניים מריצה קוד של צד שלישי, ולכן כדאי לעשות זאת בסביבה מהימנה. בקרוב ב־PyPI."}),
+     'pip install docling-heocr\ndocling --allow-external-plugins --ocr-engine heocr scan.pdf',
+     {"en": "Needs Python 3.11 or newer and Tesseract with Hebrew data. Loading external plugins runs third-party code, so use a trusted environment. Package: <a href='https://pypi.org/project/docling-heocr/'>docling-heocr on PyPI</a>.",
+      "he": "דורש Python 3.11 ומעלה ו־Tesseract עם נתוני עברית. טעינת תוספים חיצוניים מריצה קוד של צד שלישי, ולכן כדאי לעשות זאת בסביבה מהימנה. החבילה: <a href='https://pypi.org/project/docling-heocr/'>docling-heocr ב־PyPI</a>."}),
     ("paperless", f"{SRC}/ocrmypdf-heocr/paperless",
      {"en": "Paperless-ngx recipe (Docker Compose)", "he": "מתכון ל־Paperless-ngx (Docker Compose)"},
      {"en": "A ready Docker Compose stack of Paperless-ngx whose OCR step uses the OCRmyPDF plugin in Hebrew. The documents, database and index stay on your machine.",
@@ -97,14 +95,14 @@ T = {
         "title": "Integrations",
         "desc": "Use HeOCR's local Hebrew reading inside OCRmyPDF, Docling, Paperless-ngx, Immich, eScriptorium and OCR-D, or export hOCR and ALTO.",
         "lede": "HeOCR's Hebrew reading inside other tools. Everything runs on your own machine.",
-        "intro": f'Each add-on has its source and tests in <a href="{SRC}">HeOCR/heocr, under <code dir="ltr">integrations/</code></a>. The commands below follow each tool\'s README on main. The two plugins that are not on PyPI yet are installed from GitHub.',
+        "intro": f'Each add-on has its source and tests in <a href="{SRC}">HeOCR/heocr, under <code dir="ltr">integrations/</code></a>. The commands below follow each tool\'s README on main.',
         "source": "Source and full instructions",
     },
     "he": {
         "title": "שילובים",
         "desc": "הקריאה המקומית של HeOCR בעברית בתוך OCRmyPDF, Docling, Paperless-ngx, Immich, eScriptorium ו־OCR-D, וייצוא ל־hOCR ול־ALTO.",
         "lede": "הקריאה של HeOCR בעברית בתוך כלים אחרים. הכול רץ על המחשב שלכם.",
-        "intro": f'לכל תוסף יש קוד מקור ובדיקות ב<a href="{SRC}">HeOCR/heocr, בתיקייה <code dir="ltr">integrations/</code></a>. הפקודות כאן לפי ה־README של כל כלי בענף הראשי. שני התוספים שעוד לא ב־PyPI מותקנים מ־GitHub.',
+        "intro": f'לכל תוסף יש קוד מקור ובדיקות ב<a href="{SRC}">HeOCR/heocr, בתיקייה <code dir="ltr">integrations/</code></a>. הפקודות כאן לפי ה־README של כל כלי בענף הראשי.',
         "source": "קוד המקור והוראות מלאות",
     },
 }
