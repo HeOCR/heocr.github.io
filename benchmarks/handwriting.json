@@ -63,6 +63,60 @@
       },
       {
         "name": {
+          "en": "Handwriting system, --hw-nc, NC v1.1 reader (HeOCR, NC licence)",
+          "he": "מערכת כתב יד, ‎--hw-nc‏, קורא NC v1.1 (HeOCR, רישיון לא מסחרי)"
+        },
+        "source_sha256": "11cb5e76455d306b773daf3ef062364d1cf436885c906e6fce432e37910a4ede",
+        "cells": [
+          {
+            "value": 33.31,
+            "interval": [
+              25.43,
+              44.78
+            ]
+          },
+          {
+            "value": 70.65,
+            "interval": [
+              61.69,
+              81.35
+            ]
+          }
+        ],
+        "note": {
+          "en": "Whole system on the same 225 lines, forced to the non-commercial handwriting reader with the flag --hw-nc (heocr 0.4.18 command line). CC BY-NC-SA. It returned no text for 5 of the 225 lines; they count as errors.",
+          "he": "מערכת שלמה על אותן 225 שורות, כשהקורא הלא־מסחרי לכתב יד נכפה בדגל ‎--hw-nc‏ (שורת הפקודה של heocr 0.4.18). CC BY-NC-SA. ל־5 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+        }
+      },
+      {
+        "name": {
+          "en": "Handwriting system, --hw-nc, Mishkefet v1.0 pack (HeOCR, NC licence)",
+          "he": "מערכת כתב יד, ‎--hw-nc‏, חבילת Mishkefet v1.0 (HeOCR, רישיון לא מסחרי)"
+        },
+        "source_sha256": "11cb5e76455d306b773daf3ef062364d1cf436885c906e6fce432e37910a4ede",
+        "cells": [
+          {
+            "value": 34.95,
+            "interval": [
+              27.23,
+              45.84
+            ]
+          },
+          {
+            "value": 74.14,
+            "interval": [
+              65.42,
+              83.88
+            ]
+          }
+        ],
+        "note": {
+          "en": "Whole system on the same 225 lines with the flag --hw-nc and the earlier Mishkefet v1.0 pack. CC BY-NC-SA. It returned no text for 6 of the 225 lines; they count as errors.",
+          "he": "מערכת שלמה על אותן 225 שורות בדגל ‎--hw-nc‏ ועם חבילת Mishkefet v1.0 הקודמת. CC BY-NC-SA. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+        }
+      },
+      {
+        "name": {
           "en": "Handwriting reader (HeOCR, commercial licence)",
           "he": "קורא כתב יד (HeOCR, רישיון מסחרי)"
         },
@@ -113,6 +167,33 @@
         "note": {
           "en": "Reader (line) figure on the same 225 lines, not a whole-page system. CC BY-NC-SA, built from Mishkefet; used with --hw-nc-line.",
           "he": "נתון קורא (שורות) על אותן 225 שורות, לא מערכת של עמוד שלם. CC BY-NC-SA, נבנה מ־Mishkefet; בשימוש עם ‎--hw-nc-line‏."
+        }
+      },
+      {
+        "name": {
+          "en": "Handwriting reader, Mishkefet v1.0 pack (HeOCR, NC licence)",
+          "he": "קורא כתב יד, חבילת Mishkefet v1.0 (HeOCR, רישיון לא מסחרי)"
+        },
+        "source_sha256": "11cb5e76455d306b773daf3ef062364d1cf436885c906e6fce432e37910a4ede",
+        "cells": [
+          {
+            "value": 21.96,
+            "interval": [
+              16.94,
+              25.75
+            ]
+          },
+          {
+            "value": 58.65,
+            "interval": [
+              49.24,
+              65.71
+            ]
+          }
+        ],
+        "note": {
+          "en": "Reader (line) figure on the same 225 lines, not a whole-page system; used with --hw-nc-line. CC BY-NC-SA. It returned no text for 2 of the 225 lines; they count as errors.",
+          "he": "נתון קורא (שורות) על אותן 225 שורות, לא מערכת של עמוד שלם; בשימוש עם ‎--hw-nc-line‏. CC BY-NC-SA. ל־2 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         }
       },
       {
