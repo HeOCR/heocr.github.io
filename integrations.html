@@ -48,21 +48,21 @@
 <p class="lede">הקריאה של HeOCR בעברית בתוך כלים אחרים. הכול רץ על המחשב שלכם.</p>
 </div></div>
 <main id="main" class="wrap doc">
-<p>לכל תוסף יש קוד מקור ובדיקות ב<a href="https://github.com/HeOCR/heocr/tree/main/integrations">HeOCR/heocr, בתיקייה <code dir="ltr">integrations/</code></a>. הפקודות כאן לפי ה־README של כל כלי בענף הראשי. שני התוספים שעוד לא ב־PyPI מותקנים מ־GitHub.</p>
+<p>לכל תוסף יש קוד מקור ובדיקות ב<a href="https://github.com/HeOCR/heocr/tree/main/integrations">HeOCR/heocr, בתיקייה <code dir="ltr">integrations/</code></a>. הפקודות כאן לפי ה־README של כל כלי בענף הראשי.</p>
 <section id="ocrmypdf">
 <h2>תוסף ל־OCRmyPDF</h2>
 <p>הופך סריקה בעברית לקובץ PDF שאפשר לחפש בו, בקריאה המקומית של HeOCR: OCRmyPDF ממשיך לטפל ב־PDF, ו־HeOCR קורא את הטקסט. התוסף לא עושה דבר אלא אם טוענים אותו עם <code dir='ltr'>--plugin</code>.</p>
-<pre><code>pip install &quot;git+https://github.com/HeOCR/heocr.git#subdirectory=integrations/ocrmypdf-heocr&quot;
+<pre><code>pip install ocrmypdf-heocr
 ocrmypdf --plugin ocrmypdf_heocr -l heb in.pdf out.pdf</code></pre>
-<p>דורש Python 3.11 ומעלה, את דרישות המערכת של OCRmyPDF ו־Tesseract עם נתוני עברית. אפשר להוסיף <code dir='ltr'>--sidecar out.txt</code> לקובץ טקסט רגיל. בקרוב ב־PyPI.</p>
+<p>דורש Python 3.11 ומעלה, את דרישות המערכת של OCRmyPDF ו־Tesseract עם נתוני עברית. אפשר להוסיף <code dir='ltr'>--sidecar out.txt</code> לקובץ טקסט רגיל. החבילה: <a href='https://pypi.org/project/ocrmypdf-heocr/'>ocrmypdf-heocr ב־PyPI</a>.</p>
 <p><a href="https://github.com/HeOCR/heocr/tree/main/integrations/ocrmypdf-heocr">קוד המקור והוראות מלאות</a></p>
 </section>
 <section id="docling">
 <h2>תוסף ל־Docling</h2>
 <p>משתמש ב־HeOCR כמנוע זיהוי הטקסט בעברית בתוך זרימת העבודה של Docling ל־PDF. הוא רץ על המעבד ומחזיר ל־Docling טקסט עם מיקומים.</p>
-<pre><code>pip install &quot;git+https://github.com/HeOCR/heocr.git#subdirectory=integrations/docling-heocr&quot;
+<pre><code>pip install docling-heocr
 docling --allow-external-plugins --ocr-engine heocr scan.pdf</code></pre>
-<p>דורש Python 3.11 ומעלה ו־Tesseract עם נתוני עברית. טעינת תוספים חיצוניים מריצה קוד של צד שלישי, ולכן כדאי לעשות זאת בסביבה מהימנה. בקרוב ב־PyPI.</p>
+<p>דורש Python 3.11 ומעלה ו־Tesseract עם נתוני עברית. טעינת תוספים חיצוניים מריצה קוד של צד שלישי, ולכן כדאי לעשות זאת בסביבה מהימנה. החבילה: <a href='https://pypi.org/project/docling-heocr/'>docling-heocr ב־PyPI</a>.</p>
 <p><a href="https://github.com/HeOCR/heocr/tree/main/integrations/docling-heocr">קוד המקור והוראות מלאות</a></p>
 </section>
 <section id="paperless">
