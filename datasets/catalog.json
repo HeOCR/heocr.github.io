@@ -572,13 +572,13 @@
     },
     {
       "id": "HeOCR/hebrew-print-line-pairs",
-      "revision": "90832bf913a3f1646c214d55c278f48bf692dcda",
-      "version": "v2-p7.3",
+      "revision": "e654c919a94884b9c30ed499c1df7bec30963b4e",
+      "version": "v2-p8",
       "group": "real",
       "title": "Hebrew print line pairs",
       "description": {
-        "en": "Scanned Hebrew print, unpointed and pointed, with aligned transcriptions from books, the Vilna Talmud and historical periodicals. Gemara text: Hebrew Wikisource contributors via Sefaria (CC BY-SA 4.0).",
-        "he": "שורות מדפוס עברי סרוק, מנוקד ולא מנוקד, לצד תעתיקים תואמים, מספרים, מתלמוד וילנה ומכתבי עת היסטוריים. טקסט הגמרא: תורמי ויקיטקסט העברית דרך ספריא (CC BY-SA 4.0)."
+        "en": "Scanned Hebrew print, unpointed and pointed, with aligned transcriptions from books, the Vilna Talmud and historical periodicals. Gemara text: Hebrew Wikisource contributors via Sefaria (CC BY-SA 4.0). Version v2-p8 adds 55,912 lines: ia_commons 33,007 and Vilna Talmud 20,148 (CC BY-SA 4.0) and lines100_c4 2,757.",
+        "he": "שורות מדפוס עברי סרוק, מנוקד ולא מנוקד, לצד תעתיקים תואמים, מספרים, מתלמוד וילנה ומכתבי עת היסטוריים. טקסט הגמרא: תורמי ויקיטקסט העברית דרך ספריא (CC BY-SA 4.0). גרסה v2-p8 מוסיפה 55,912 שורות: ia_commons‏ 33,007, תלמוד וילנה 20,148 (CC BY-SA 4.0) ו־lines100_c4‏ 2,757."
       },
       "license": "cc-by-sa-4.0",
       "access": "public",
@@ -599,16 +599,22 @@
       "counts": {
         "documents": null,
         "pages": null,
-        "images": 575920,
-        "lines": 575920,
+        "images": 631832,
+        "lines": 631832,
         "words": null,
         "characters": null,
-        "bytes": 14045216747
+        "bytes": 15108266218
       },
       "partial_pages": {
         "count": 326,
         "scope": "v2-p3"
-      }
+      },
+      "hub_versions": [
+        {
+          "label": "v2-p7.3",
+          "revision": "90832bf913a3f1646c214d55c278f48bf692dcda"
+        }
+      ]
     },
     {
       "id": "HeOCR/htext-sefaria-by-sa",
@@ -669,12 +675,12 @@
     },
     {
       "id": "HeOCR/hebrew-line-pairs-cc0",
-      "revision": "adb855a0fa3191c86a87c522220d6c7ba0e79995",
+      "revision": "70ff1e5acc04b0eb3958ccc5078dc21b03d1f1e5",
       "group": "real",
       "title": "Hebrew line pairs · CC0",
       "description": {
-        "en": "Original Hebrew line crops and literal text from historical books, periodicals and the Israeli Gazette. Source rights accompany each pair.",
-        "he": "חיתוכי שורות מקוריים ותמלול מדויק מספרים ומכתבי עת היסטוריים ומספר החוקים. זכויות המקור מתועדות בכל זוג."
+        "en": "Original Hebrew line crops and literal text from historical books, periodicals and the Israeli Gazette. Source rights accompany each pair. Version v2.0 adds 381,926 lines in six configs: Vilna 201,289, pby 133,337, c4 18,926, issuer 17,815, bialik_photos 8,345 and tanakh_photos 2,214. Only line crops are published, never whole photos.",
+        "he": "חיתוכי שורות מקוריים ותמלול מדויק מספרים ומכתבי עת היסטוריים ומספר החוקים. זכויות המקור מתועדות בכל זוג. גרסה v2.0 מוסיפה 381,926 שורות בשש תצורות: וילנה 201,289, pby‏ 133,337, c4‏ 18,926, issuer‏ 17,815, bialik_photos‏ 8,345 ו־tanakh_photos‏ 2,214. מתפרסמים חיתוכי שורות בלבד, אף פעם לא תצלומים שלמים."
       },
       "license": "cc0-1.0",
       "access": "public",
@@ -687,14 +693,21 @@
       "counts": {
         "documents": null,
         "pages": null,
-        "images": 926,
-        "lines": 926,
+        "images": 382852,
+        "lines": 382852,
         "words": null,
         "characters": null,
-        "bytes": 42006709
+        "bytes": 9009581454
       },
       "partial_pages": null,
-      "duplicates_sources": true
+      "duplicates_sources": true,
+      "hub_versions": [
+        {
+          "label": "v1.0",
+          "revision": "c5d8ae3046af7f01c839bb64b1e34b9fc409d298"
+        }
+      ],
+      "version": "v2.0"
     },
     {
       "id": "HeOCR/htext-cc0",
@@ -889,6 +902,31 @@
       },
       "partial_pages": null,
       "status": "current"
+    },
+    {
+      "id": "HeOCR/pointed-synthetic-train",
+      "revision": "24478d13763e2d2d4306519128f9e21422d11894",
+      "group": "synthetic",
+      "title": "Pointed synthetic training lines",
+      "description": {
+        "en": "Synthetic pointed (niqqud) Hebrew line images with their text, one config per licence of the source text: v2_cc0 37,935, v2_cc_by 47,574 and v2_cc_by_sa 13,962 lines. Every row carries its own attribution.",
+        "he": "שורות סינתטיות בעברית מנוקדת עם הטקסט שלהן, תצורה נפרדת לכל רישיון של טקסט המקור: v2_cc0‏ 37,935, v2_cc_by‏ 47,574 ו־v2_cc_by_sa‏ 13,962 שורות. כל שורה נושאת את הייחוס שלה."
+      },
+      "license": "per-config",
+      "access": "public",
+      "dois": [],
+      "counts": {
+        "documents": null,
+        "pages": null,
+        "images": 99471,
+        "lines": 99471,
+        "words": null,
+        "characters": null,
+        "bytes": 4890395989
+      },
+      "partial_pages": null,
+      "status": "current",
+      "version": "v1.0"
     }
   ],
   "model": {
