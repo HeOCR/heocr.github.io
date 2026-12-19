@@ -154,10 +154,6 @@ UNITS = {
 
 
 
-# The Lab may stay one release behind the benchmark tables (as for 0.4.16, #368, and 0.4.17): 12-19, the benchmark tables move
-# to 0.4.18 while the Lab keeps its 0.4.17 refresh until its own refresh PR. Remove the entry with the refresh to 0.4.18.
-HELD = {"0.4.18": "0.4.17"}
-
 
 def benchmarks():
     """Link to the public system rows. Only the approved inventory supplies split sizes."""
@@ -636,7 +632,7 @@ def main():
         else json.loads(lab_training.SNAPSHOT.read_text())
     )
     lab_training.apply(lock, snapshot)
-    if lock["engine"] != HELD.get(version, version):
+    if lock["engine"] != version:
         raise SystemExit("Release changed. Run scripts/build_lab_datamap.py --refresh")
     files = {
         ROOT / shell.site_path(lang, "lab") / "index.html": page(lang, lock, tests, rows)
