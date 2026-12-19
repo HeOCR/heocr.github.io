@@ -68,7 +68,7 @@
     },
     "literature": {
       "by_book": {
-        "evaluations": 17,
+        "evaluations": 19,
         "interval": [
           1.6284390215287148,
           8.102351552830786
@@ -99,7 +99,7 @@
         }
       },
       "pointed": {
-        "evaluations": 18,
+        "evaluations": 20,
         "interval": [
           8.921069539860623,
           13.827226531158063
@@ -130,7 +130,7 @@
         }
       },
       "unpointed": {
-        "evaluations": 17,
+        "evaluations": 19,
         "interval": [
           1.7008401049844701,
           6.5486445276144085
@@ -160,13 +160,13 @@
       "rows": {
         "heocr": {
           "P": {
-            "evaluations": 16,
+            "evaluations": 17,
             "interval": [
               6.52,
               10.13
             ],
             "source": {
-              "path": "heocr-restricted-eval/records/heocr_0417_release_read_2026-12-17/results/wide-scan-0417-vs-0416.json",
+              "path": "heocr-restricted-eval/records/heocr_0418_release_read_2026-12-19/results/wide-scan.json",
               "pointers": {
                 "interval": [
                   "/figures/by_document/lanes/heocr-0.4.15/P/ci95/0",
@@ -175,18 +175,18 @@
                 "scale": 100,
                 "value": "/figures/by_document/lanes/heocr-0.4.15/P/value"
               },
-              "sha256": "32cfafc3b194649c4cdc182d2a29fa62c8d843ba63ff9cb6eac53da4e1a0d31a"
+              "sha256": "0a8be6f0418ebd8c8098d4ec24674d8b94ab10f5fa0e63ed47e8ce2bd0f5c801"
             },
             "value": 8.23
           },
           "O": {
-            "evaluations": 16,
+            "evaluations": 17,
             "interval": [
               5.58,
               9.25
             ],
             "source": {
-              "path": "heocr-restricted-eval/records/heocr_0417_release_read_2026-12-17/results/wide-scan-0417-vs-0416.json",
+              "path": "heocr-restricted-eval/records/heocr_0418_release_read_2026-12-19/results/wide-scan.json",
               "pointers": {
                 "interval": [
                   "/figures/by_document/lanes/heocr-0.4.15/O/ci95/0",
@@ -195,7 +195,7 @@
                 "scale": 100,
                 "value": "/figures/by_document/lanes/heocr-0.4.15/O/value"
               },
-              "sha256": "32cfafc3b194649c4cdc182d2a29fa62c8d843ba63ff9cb6eac53da4e1a0d31a"
+              "sha256": "0a8be6f0418ebd8c8098d4ec24674d8b94ab10f5fa0e63ed47e8ce2bd0f5c801"
             },
             "value": 7.28
           }
@@ -619,7 +619,7 @@
       "ours": {
         "0.4.12": {
           "by_book": {
-            "evaluations": 17,
+            "evaluations": 19,
             "interval": [
               1.6284390215287148,
               8.102351552830786
@@ -639,7 +639,7 @@
             "value": 3.875021420003427
           },
           "pointed": {
-            "evaluations": 18,
+            "evaluations": 20,
             "interval": [
               8.921069539860623,
               13.827226531158063
@@ -659,7 +659,7 @@
             "value": 11.405626705857653
           },
           "unpointed": {
-            "evaluations": 17,
+            "evaluations": 19,
             "interval": [
               1.7008401049844701,
               6.5486445276144085

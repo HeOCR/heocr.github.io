@@ -32,8 +32,8 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.17",
-     "he": "heocr 0.4.17"
+     "en": "heocr 0.4.18",
+     "he": "heocr 0.4.18"
     },
     "ours": true,
     "cells": [
@@ -53,8 +53,8 @@
      }
     ],
     "note": {
-     "en": "The published wheel (SHA-256 7be3da77…), default settings, with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
-     "he": "קובץ ה־wheel שפורסם (SHA-256 7be3da77…), בהגדרות ברירת המחדל, עם המודלים המצורפים ועם קורא הטבלאות (heocr_lines_table.onnx, קורא טבלאות v1.0, SHA-256 17990456…), שמורד בשימוש הראשון. קורא הטבלאות קרא את התאים ב־34 מתוך 48 העמודים."
+     "en": "heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives the same text and status as heocr 0.4.17 on all 48 pages, so every figure is unchanged. Read with the 0.4.17 wheel (SHA-256 7be3da77…), default settings, with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
+     "he": "heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) מפיקה אותו טקסט ואותו סטטוס כמו heocr 0.4.17 בכל 48 העמודים, ולכן כל נתון נשאר ללא שינוי. נקרא עם קובץ ה־wheel של 0.4.17 (SHA-256 7be3da77…), בהגדרות ברירת המחדל, עם המודלים המצורפים ועם קורא הטבלאות (heocr_lines_table.onnx, קורא טבלאות v1.0, SHA-256 17990456…), שמורד בשימוש הראשון. קורא הטבלאות קרא את התאים ב־34 מתוך 48 העמודים."
     }
    },
    {
