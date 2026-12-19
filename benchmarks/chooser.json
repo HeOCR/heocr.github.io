@@ -3097,9 +3097,9 @@
        17.3943
       ]
      },
-     "detail_he": "heocr 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16 ו־0.4.15 בקבוצה הזאת; הטקסט של 0.4.15 שונה מזה של 0.4.14 ו־0.4.13 ב־16 מתוך 30 האזורים בתמונות של הקבוצה; הנתונים עדיין מהריצות של 0.4.12) | שגיאות תווים: הערכות על הקבוצה: 19 · מרווח 7.75–17.07% | כל השורות: הערכות על הקבוצה: 19 · מרווח 7.71–17.39% | סוג הדפוס שנבחר: ישן.",
+     "detail_he": "heocr 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16 ו־0.4.15 בקבוצה הזאת; הטקסט של 0.4.15 שונה מזה של 0.4.14 ו־0.4.13 ב־16 מתוך 30 האזורים בתמונות של הקבוצה; הנתונים עדיין מהריצות של 0.4.12) | שגיאות תווים: הערכות על הקבוצה: 20 · מרווח 7.75–17.07% | כל השורות: הערכות על הקבוצה: 20 · מרווח 7.71–17.39% | סוג הדפוס שנבחר: ישן.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.18 (exactly the same text output as 0.4.17, 0.4.16 and 0.4.15 on this set; 0.4.15's differs from that of 0.4.14 and 0.4.13 on 16 of the set's 30 image regions; the figures are still from the 0.4.12 runs) | Character errors: evaluations on this set: 19 · interval 7.75–17.07% | All lines: evaluations on this set: 19 · interval 7.71–17.39% | Print kind chosen: old print.",
+     "detail_en": "heocr 0.4.18 (exactly the same text output as 0.4.17, 0.4.16 and 0.4.15 on this set; 0.4.15's differs from that of 0.4.14 and 0.4.13 on 16 of the set's 30 image regions; the figures are still from the 0.4.12 runs) | Character errors: evaluations on this set: 20 · interval 7.75–17.07% | All lines: evaluations on this set: 20 · interval 7.71–17.39% | Print kind chosen: old print.",
      "notes_en": []
     },
     {
@@ -3464,9 +3464,9 @@
        6.5486
       ]
      },
-     "detail_he": "heocr 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16 ו־0.4.15 ב־55 העמודים האלה; הטקסט של 0.4.15 שונה מזה של 0.4.14 ב־28 מהם ומזה של 0.4.13 ב־29; הנתונים עדיין מהריצות של 0.4.12) | שגיאות תווים: הערכות על הקבוצה: 19 · מרווח 1.70–6.55% · לפי ספרים 1.63–8.10%",
+     "detail_he": "heocr 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16 ו־0.4.15 ב־55 העמודים האלה; הטקסט של 0.4.15 שונה מזה של 0.4.14 ב־28 מהם ומזה של 0.4.13 ב־29; הנתונים עדיין מהריצות של 0.4.12) | שגיאות תווים: הערכות על הקבוצה: 21 · מרווח 1.70–6.55% · לפי ספרים 1.63–8.10%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.18 (exactly the same text output as 0.4.17, 0.4.16 and 0.4.15 on these 55 pages; 0.4.15's differs from 0.4.14's on 28 of them and from 0.4.13's on 29; the figures are still from the 0.4.12 runs) | Character errors: evaluations on this set: 19 · interval 1.70–6.55% · by printed book 1.63–8.10%",
+     "detail_en": "heocr 0.4.18 (exactly the same text output as 0.4.17, 0.4.16 and 0.4.15 on these 55 pages; 0.4.15's differs from 0.4.14's on 28 of them and from 0.4.13's on 29; the figures are still from the 0.4.12 runs) | Character errors: evaluations on this set: 21 · interval 1.70–6.55% · by printed book 1.63–8.10%",
      "notes_en": []
     },
     {
@@ -3747,9 +3747,9 @@
        13.8272
       ]
      },
-     "detail_he": "heocr 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16, 0.4.15, 0.4.14, 0.4.13 ו־0.4.12 בקבוצה הזאת; הנתונים מהריצות של 0.4.12) | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 20 · מרווח 8.92–13.83%",
+     "detail_he": "heocr 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16, 0.4.15, 0.4.14, 0.4.13 ו־0.4.12 בקבוצה הזאת; הנתונים מהריצות של 0.4.12) | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 21 · מרווח 8.92–13.83%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.18 (exactly the same text output as 0.4.17, 0.4.16, 0.4.15, 0.4.14, 0.4.13 and 0.4.12 on this set; the figures are from the 0.4.12 runs) | Character errors, points included: evaluations on this set: 20 · interval 8.92–13.83%",
+     "detail_en": "heocr 0.4.18 (exactly the same text output as 0.4.17, 0.4.16, 0.4.15, 0.4.14, 0.4.13 and 0.4.12 on this set; the figures are from the 0.4.12 runs) | Character errors, points included: evaluations on this set: 21 · interval 8.92–13.83%",
      "notes_en": []
     },
     {

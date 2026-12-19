@@ -117,7 +117,7 @@ class LaunchPages(unittest.TestCase):
     def test_the_chooser_data_is_the_signed_file(self):
         import hashlib
         digest = hashlib.sha256((ROOT / "benchmarks" / "chooser.json").read_bytes()).hexdigest()
-        self.assertEqual(digest, "a099cc6ffd1382a5e94ba40702b7a27ec423f38fa6cda26246b4a19ff4cd7c6d",     # 12-19: heocr 0.4.18 rows (outputs identical to 0.4.17 on every set that carries a figure; counters per lead's 12-19 ruling); 12-17: heocr 0.4.17 rows; ivrit.ai lines take 0.4.17's own figures (31.99/79.97); P-mod-open registered figures per capture type are 0.4.17's, combined figures unchanged; Office v1 equals 0.4.14 on every measure; counts unchanged
+        self.assertEqual(digest, "e77cdf00ad51e70101fd0e27bd39ab58477c6321f416039c67782815a79abdc2",     # 12-19: heocr 0.4.18 rows (outputs identical to 0.4.17 on every set that carries a figure; counters per lead's 12-19 ruling); 12-17: heocr 0.4.17 rows; ivrit.ai lines take 0.4.17's own figures (31.99/79.97); P-mod-open registered figures per capture type are 0.4.17's, combined figures unchanged; Office v1 equals 0.4.14 on every measure; counts unchanged
                          "benchmarks/chooser.json changed: check the new data, then update this digest")
 
     def test_every_possible_sentence_has_a_case(self):

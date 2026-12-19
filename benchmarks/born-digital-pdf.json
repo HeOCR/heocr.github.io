@@ -54,28 +54,32 @@
       "interval": [
        1.38,
        5.48
-      ]
+      ],
+      "evaluations_at_least": 2
      },
      {
       "value": 93.55,
       "interval": [
        82.83,
        98.97
-      ]
+      ],
+      "evaluations_at_least": 2
      },
      {
       "value": 95.94,
       "interval": [
        92.1,
        98.61
-      ]
+      ],
+      "evaluations_at_least": 2
      },
      {
       "value": 75.83,
       "interval": [
        64.77,
        85.34
-      ]
+      ],
+      "evaluations_at_least": 2
      }
     ],
     "note": {

@@ -44,14 +44,16 @@
             "interval": [
               27.45,
               36.53
-            ]
+            ],
+            "evaluations_at_least": 4
           },
           {
             "value": 79.97,
             "interval": [
               72.33,
               87.42
-            ]
+            ],
+            "evaluations_at_least": 4
           }
         ],
         "note": {

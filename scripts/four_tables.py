@@ -1178,6 +1178,10 @@ def external_table(lang, card, current_release, *, mark=False):
                 figure["count"] = (passed, of)
             if "interval" in cell:
                 figure["extra"] = tables.detail(tables.STR[lang], cell, places=entry.get("interval_places", results.get("interval_places", 1)))
+            if entry.get("ours") and cell.get("evaluations_at_least"):    # 12-19: a lower bound from eval's merged result files, until a full count exists
+                bound = {"en": "Evaluations on this set: N ≥ {n}<br>A lower bound: earlier reads are only in narrative records.",
+                         "he": "הערכות על הקבוצה: ‎N ≥ {n}<br>גבול תחתון: קריאות קודמות מתועדות רק בתיאור."}[lang].format(n=cell["evaluations_at_least"])
+                figure["extra"] = f'<small class="benchmark-fraction">{bound}</small>' + figure.get("extra", "")
             if column in cell_overlaps:
                 figure["star"] = True
                 figure["extra"] = figure.get("extra", "") + f'<small class="benchmark-fraction">* {e(cell_overlaps[column])}</small>'

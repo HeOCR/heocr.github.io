@@ -68,7 +68,7 @@
     },
     "literature": {
       "by_book": {
-        "evaluations": 19,
+        "evaluations": 21,
         "interval": [
           1.6284390215287148,
           8.102351552830786
@@ -99,7 +99,7 @@
         }
       },
       "pointed": {
-        "evaluations": 20,
+        "evaluations": 21,
         "interval": [
           8.921069539860623,
           13.827226531158063
@@ -130,7 +130,7 @@
         }
       },
       "unpointed": {
-        "evaluations": 19,
+        "evaluations": 21,
         "interval": [
           1.7008401049844701,
           6.5486445276144085
@@ -160,7 +160,7 @@
       "rows": {
         "heocr": {
           "P": {
-            "evaluations": 17,
+            "evaluations": 19,
             "interval": [
               6.52,
               10.13
@@ -180,7 +180,7 @@
             "value": 8.23
           },
           "O": {
-            "evaluations": 17,
+            "evaluations": 19,
             "interval": [
               5.58,
               9.25
@@ -619,7 +619,7 @@
       "ours": {
         "0.4.12": {
           "by_book": {
-            "evaluations": 19,
+            "evaluations": 21,
             "interval": [
               1.6284390215287148,
               8.102351552830786
@@ -639,7 +639,7 @@
             "value": 3.875021420003427
           },
           "pointed": {
-            "evaluations": 20,
+            "evaluations": 21,
             "interval": [
               8.921069539860623,
               13.827226531158063
@@ -659,7 +659,7 @@
             "value": 11.405626705857653
           },
           "unpointed": {
-            "evaluations": 19,
+            "evaluations": 21,
             "interval": [
               1.7008401049844701,
               6.5486445276144085
