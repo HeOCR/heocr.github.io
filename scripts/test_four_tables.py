@@ -120,7 +120,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual([row.get("ours") for row in card["results"]["rows"]], [True])
         summary, = f.external_summaries([card], self.current)
         self.assertEqual(summary["status"], "measured")
-        self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.18", "en": "heocr 0.4.18"})
+        self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.19", "en": "heocr 0.4.19"})
         for lang in self.pages:
             section = self.section("external-benchmarks", lang)
             row = section.split('id="xs-glotocr">', 1)[1].split("</li>", 1)[0]
@@ -236,7 +236,7 @@ class FourTablesTest(unittest.TestCase):
         # = 0.4.16's. OmniParseBench and CHURRO-DS score equal: figures stay. P-mod-open: the registered pooled figures are 0.4.17's,
         # the combined ones stay at 0.4.12 with a note. Wide (scan rendering), HaZefira, GlotOCR, ivrit.ai, PDF-D T and table-scans take
         # 0.4.17's own figures; Office v1 equals 0.4.14 on every measure, its character-error figures stay.
-        self.assertEqual(self.current, "0.4.18")
+        self.assertEqual(self.current, "0.4.19")
         self.assertEqual(f.runs_version(self.data), self.release["version"])           # the 0.4.12 release check still applies
         self.assertEqual(self.release["version"], "0.4.12")
         self.assertEqual(f.HEOCR, f'heocr-{f.runs_version(self.data)}')
@@ -245,7 +245,7 @@ class FourTablesTest(unittest.TestCase):
         for lang, html in self.pages.items():
             for key in SECTIONS:
                 note = f.runs_note(self.data, key)[lang].replace("{{", "").replace("}}", "")
-                self.assertIn("8b778ffc", note)
+                self.assertIn("f387c08e", note)
                 self.assertNotIn("c0bce78b", note)
                 self.assertEqual(identical[lang] in note, key in ("modern", "literature"), (lang, key))   # PH1 and PS-v1; the pointed pages
                 self.assertEqual("PBY-H v1" in note, key == "literature", (lang, key))
@@ -253,14 +253,14 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual("0.4.12" in note, key != "wide", (lang, key))                 # wide: 0.4.17's own figures
                 section = re.sub(r"<[^>]+>", "", self.section(key, lang))
                 ours = [r for r in self.rows(self.section(key, lang)) if "ours" in r[0]]
-                self.assertTrue(ours and all(r[1].startswith("heocr 0.4.18") for r in ours), (lang, key))
+                self.assertTrue(ours and all(r[1].startswith("heocr 0.4.19") for r in ours), (lang, key))
                 self.assertIn(f.e(note), section, (lang, key))
             external = self.section("external-benchmarks", lang)
             for card in ("dictarashi", "glotocr", "omniparsebench", "docatlas-hebrew", "hazefira-historical-press", "churro-ds"):
                 article = external.split(f'id="external-{card}">', 1)[1].split("</article>", 1)[0]
                 names = [re.sub(r"<[^>]+>", "", row.split("<details")[0]) for row in re.findall(r'<tr class="ours"[^>]*><th scope="row">(.*?)</th>', article, re.S)]
                 self.assertEqual(len(names), 1, card)
-                self.assertTrue(names[0].startswith("heocr 0.4.18"), (card, names))
+                self.assertTrue(names[0].startswith("heocr 0.4.19"), (card, names))
         # every card row is named 0.4.17, names its wheel and says how its output relates to the figures shown, in both languages
         phrases = {
             "glotocr": "default settings. Its text differs from that of heocr 0.4.16.",                  # 0.4.17's own figures
@@ -278,8 +278,8 @@ class FourTablesTest(unittest.TestCase):
         for card in cards:
             for row in (card.get("results") or {}).get("rows", ()):
                 if row.get("ours"):
-                    self.assertTrue(row["name"]["en"].startswith("heocr 0.4.18"), (card["id"], row["name"]))
-                    self.assertTrue(row["name"]["he"].startswith("heocr 0.4.18"), (card["id"], row["name"]))
+                    self.assertTrue(row["name"]["en"].startswith("heocr 0.4.19"), (card["id"], row["name"]))
+                    self.assertTrue(row["name"]["he"].startswith("heocr 0.4.19"), (card["id"], row["name"]))
                     for lang in ("en", "he"):
                         self.assertIn("7be3da77", row["note"][lang])
                         self.assertNotIn("bundled models only", row["note"][lang])
@@ -309,7 +309,7 @@ class FourTablesTest(unittest.TestCase):
             section = html.split('<section id="handwriting"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.18"), ours)
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.19"), ours)
             self.assertEqual(self.values(ours[0][3])[:2], ["31.99%", "79.97%"])
             self.assertIn('href="#handwriting"', html)
 
@@ -321,7 +321,7 @@ class FourTablesTest(unittest.TestCase):
             section = html.split('<section id="office-files"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.18"), ours)
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.19"), ours)
             self.assertEqual(self.values(ours[0][3]), ["0.48%", "1.71%", "2.72%"])
             self.assertEqual(len(self.rows(section)), 10)
             self.assertIn('href="#office-files"', html)
@@ -334,7 +334,7 @@ class FourTablesTest(unittest.TestCase):
             section = html.split('<section id="pdf-files"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.18"), ours)
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.19"), ours)
             self.assertEqual(self.values(ours[0][3]), ["3.14%", "93.55%", "95.94%", "75.83%"])
             self.assertEqual(len(self.rows(section)), 10)
             self.assertIn('href="#pdf-files"', html)
@@ -342,8 +342,8 @@ class FourTablesTest(unittest.TestCase):
     def test_the_office_and_pdf_files_tables_mark_every_columns_best(self):
         # Shay 12-10: the best cell of every column, as on the other tables; error lowest, found/related highest; ties all
         import re
-        expected = {"office-files": {1: "heocr 0.4.18", 2: "Docling", 3: "heocr 0.4.18"},
-                    "pdf-files": {1: "Gemini 3.8 Flash", 2: "Gemini 3.8 Flash", 3: "Azure Read", 4: "heocr 0.4.18"}}
+        expected = {"office-files": {1: "heocr 0.4.19", 2: "Docling", 3: "heocr 0.4.19"},
+                    "pdf-files": {1: "Gemini 3.8 Flash", 2: "Gemini 3.8 Flash", 3: "Azure Read", 4: "heocr 0.4.19"}}
         for lang, html in self.pages.items():
             for section_id, best in expected.items():
                 section = html.split(f'<section id="{section_id}"', 1)[1].split("</section>", 1)[0]
