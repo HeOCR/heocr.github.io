@@ -68,7 +68,7 @@
     },
     "literature": {
       "by_book": {
-        "evaluations": 21,
+        "evaluations": 22,
         "interval": [
           1.6284390215287148,
           8.102351552830786
@@ -99,24 +99,24 @@
         }
       },
       "pointed": {
-        "evaluations": 21,
+        "evaluations": 22,
         "interval": [
-          8.921069539860623,
-          13.827226531158063
+          8.861760490288143,
+          13.81297426827181
         ],
         "source": {
-          "path": "site-0410/historical-0410.json",
+          "path": "heocr-restricted-eval/records/heocr_0419_release_read_2026-12-19/per-arm-intervals/read-0419-per-arm-intervals.json",
           "pointers": {
             "interval": [
-              "/sets/pointed/figures/niqqud_kept/ci95/0",
-              "/sets/pointed/figures/niqqud_kept/ci95/1"
+              "/rows/pointed_niqqud_kept_cer/0.4.19/ci95/0",
+              "/rows/pointed_niqqud_kept_cer/0.4.19/ci95/1"
             ],
             "scale": 100,
-            "value": "/sets/pointed/figures/niqqud_kept/value"
+            "value": "/rows/pointed_niqqud_kept_cer/0.4.19/value"
           },
-          "sha256": "9ad1af64dddda606c3de9a9ac986098dd9a32cfe3dd3ffcf243336bff02da956"
+          "sha256": "7c692052509e429edea251144a54536c28901cbc67e5a796828c7a103fc122cc"
         },
-        "value": 11.405626705857653
+        "value": 11.384631534747008
       },
       "pointed_pages": {
         "value": 24,
@@ -130,7 +130,7 @@
         }
       },
       "unpointed": {
-        "evaluations": 21,
+        "evaluations": 22,
         "interval": [
           1.7008401049844701,
           6.5486445276144085
@@ -160,7 +160,7 @@
       "rows": {
         "heocr": {
           "P": {
-            "evaluations": 19,
+            "evaluations": 20,
             "interval": [
               6.52,
               10.13
@@ -180,7 +180,7 @@
             "value": 8.23
           },
           "O": {
-            "evaluations": 19,
+            "evaluations": 20,
             "interval": [
               5.58,
               9.25
@@ -619,7 +619,7 @@
       "ours": {
         "0.4.12": {
           "by_book": {
-            "evaluations": 21,
+            "evaluations": 22,
             "interval": [
               1.6284390215287148,
               8.102351552830786
@@ -639,27 +639,27 @@
             "value": 3.875021420003427
           },
           "pointed": {
-            "evaluations": 21,
+            "evaluations": 22,
             "interval": [
-              8.921069539860623,
-              13.827226531158063
+              8.861760490288143,
+              13.81297426827181
             ],
             "source": {
-              "path": "site-0410/historical-0410.json",
+              "path": "heocr-restricted-eval/records/heocr_0419_release_read_2026-12-19/per-arm-intervals/read-0419-per-arm-intervals.json",
               "pointers": {
                 "interval": [
-                  "/sets/pointed/figures/niqqud_kept/ci95/0",
-                  "/sets/pointed/figures/niqqud_kept/ci95/1"
+                  "/rows/pointed_niqqud_kept_cer/0.4.19/ci95/0",
+                  "/rows/pointed_niqqud_kept_cer/0.4.19/ci95/1"
                 ],
                 "scale": 100,
-                "value": "/sets/pointed/figures/niqqud_kept/value"
+                "value": "/rows/pointed_niqqud_kept_cer/0.4.19/value"
               },
-              "sha256": "9ad1af64dddda606c3de9a9ac986098dd9a32cfe3dd3ffcf243336bff02da956"
+              "sha256": "7c692052509e429edea251144a54536c28901cbc67e5a796828c7a103fc122cc"
             },
-            "value": 11.405626705857653
+            "value": 11.384631534747008
           },
           "unpointed": {
-            "evaluations": 21,
+            "evaluations": 22,
             "interval": [
               1.7008401049844701,
               6.5486445276144085
