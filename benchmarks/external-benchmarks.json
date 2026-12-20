@@ -1022,6 +1022,84 @@
               "value": 17.92
             }
           ]
+        },
+        {
+          "name": {
+            "en": "Qwen3.5-9B, plain-text prompt",
+            "he": "Qwen3.5-9B, plain-text prompt"
+          },
+          "ours": false,
+          "source_sha256": "e1c8412df1f796ae9e3676fb8c10c8063b9c7989bbb3c3a45de6c817c9a173b4",
+          "note": {
+            "en": "DocAtlas-Bench reads are the visual variant, like the heocr row. Qwen/Qwen3.5-9B, revision c2022362; no thinking, greedy, repetition penalty 1.05, loop-stop, up to 8,192 new tokens; plain-text prompt (the page's text in natural reading order). 66 pages: 65 ok, 1 stopped by the loop guard; scored as produced. On the element-level (language-macro) text edit, Qwen3.5-9B's visual variant has the lower (better) distance than heocr; on the page average, heocr's is lower. The two metrics weigh elements and pages differently. Table TEDS is 1.38 because the prompt asks for plain text. These are third-party model reads: they were run by the benchmark team, scored by the evaluator against the published heocr scores, and are not counted in the evaluation count of heocr releases. Public benchmark set; not heocr DEV material and not a selection input. Scored once by the evaluator with pinned scorers; no re-runs and no page exclusions.",
+            "he": "הקריאות ב-DocAtlas-Bench הן הווריאנט הוויזואלי, כמו שורת heocr. Qwen/Qwen3.5-9B, גרסה c2022362; ללא חשיבה, חמדני, קנס חזרות 1.05, עצירת לולאה, עד 8,192 טוקנים חדשים; הנחיה לטקסט פשוט (טקסט העמוד בסדר קריאה טבעי). 66 עמודים: 65 תקינים, 1 נעצר בידי מגן הלולאה; נוקד כפי שהופק. בעריכת הטקסט ברמת האלמנט (ממוצע שפות) המרחק של הווריאנט הוויזואלי של Qwen3.5-9B נמוך (טוב) יותר מזה של heocr; בממוצע העמודים המרחק של heocr נמוך יותר. שני המדדים שוקלים אלמנטים ועמודים באופן שונה. דמיון הטבלאות TEDS הוא 1.38 כי ההנחיה מבקשת טקסט פשוט. אלה קריאות של מודלים של צד שלישי: הן הורצו על ידי צוות ה-benchmark, נוקדו בידי המעריך מול ציוני heocr שפורסמו, ואינן נספרות במניין ההערכות של גרסאות heocr. קבוצה ציבורית; אינה חומר DEV של heocr ואינה קלט לבחירה. נוקדה פעם אחת בידי המעריך עם סורקים מקובעים, ללא הרצות חוזרות וללא הוצאת עמודים."
+          },
+          "cells": [
+            {
+              "value": 39.62
+            },
+            {
+              "value": 22.1
+            },
+            {
+              "value": 1.38
+            },
+            {
+              "value": 13.2
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "PaddleOCR-VL-1.8, plain-text prompt",
+            "he": "PaddleOCR-VL-1.8, plain-text prompt"
+          },
+          "ours": false,
+          "source_sha256": "8c32d0e884e3700e507738288bf6e5e0557a238e20ab462e520c6e8112106237",
+          "note": {
+            "en": "DocAtlas-Bench reads are the visual variant, like the heocr row. PaddlePaddle/PaddleOCR-VL-1.8, revision 7ce6ff8e; prompt \"OCR:\"; whole-page recognizer only (no layout stage); greedy; up to 4,096 new tokens. 66 pages: 62 ok, 4 cut off at the token limit (4,096 new tokens); scored as produced. Table TEDS is 0.00 because this is a whole-page recognizer that returns plain text. These are third-party model reads: they were run by the benchmark team, scored by the evaluator against the published heocr scores, and are not counted in the evaluation count of heocr releases. Public benchmark set; not heocr DEV material and not a selection input. Scored once by the evaluator with pinned scorers; no re-runs and no page exclusions.",
+            "he": "הקריאות ב-DocAtlas-Bench הן הווריאנט הוויזואלי, כמו שורת heocr. PaddlePaddle/PaddleOCR-VL-1.8, גרסה 7ce6ff8e; הנחיה \"OCR:\"; מזהה עמוד שלם בלבד (ללא שלב פריסה); חמדני; עד 4,096 טוקנים חדשים. 66 עמודים: 62 תקינים, 4 נקטעו במגבלת הטוקנים (4,096 טוקנים חדשים); נוקדו כפי שהופקו. דמיון הטבלאות TEDS הוא 0.00 כי זה מזהה עמוד שלם שמחזיר טקסט פשוט. אלה קריאות של מודלים של צד שלישי: הן הורצו על ידי צוות ה-benchmark, נוקדו בידי המעריך מול ציוני heocr שפורסמו, ואינן נספרות במניין ההערכות של גרסאות heocr. קבוצה ציבורית; אינה חומר DEV של heocr ואינה קלט לבחירה. נוקדה פעם אחת בידי המעריך עם סורקים מקובעים, ללא הרצות חוזרות וללא הוצאת עמודים."
+          },
+          "cells": [
+            {
+              "value": 41.15
+            },
+            {
+              "value": 17.7
+            },
+            {
+              "value": 0.0
+            },
+            {
+              "value": 11.9
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "DeepSeek-OCR-2, cleaned",
+            "he": "DeepSeek-OCR-2, cleaned"
+          },
+          "ours": false,
+          "source_sha256": "39e58652ce7f850dd93b0d2d3f03079dab7d9e4938653549700e4c322ba9541f",
+          "note": {
+            "en": "DocAtlas-Bench reads are the visual variant, like the heocr row. deepseek-ai/DeepSeek-OCR-2, revision aaa02f38; prompt \"Convert the document to markdown\" with grounding; greedy; up to 8,192 new tokens; no-repeat n-gram 35. 66 pages, all ok. Scored on cleaned text: layout markers removed by a rule fixed before scoring (on the raw output the logical variant has text edit 0.893). It emits some HTML tables. These are third-party model reads: they were run by the benchmark team, scored by the evaluator against the published heocr scores, and are not counted in the evaluation count of heocr releases. Public benchmark set; not heocr DEV material and not a selection input. Scored once by the evaluator with pinned scorers; no re-runs and no page exclusions.",
+            "he": "הקריאות ב-DocAtlas-Bench הן הווריאנט הוויזואלי, כמו שורת heocr. deepseek-ai/DeepSeek-OCR-2, גרסה aaa02f38; הנחיה \"Convert the document to markdown\" עם grounding; חמדני; עד 8,192 טוקנים חדשים; ללא חזרת n-gram של 35. 66 עמודים, כולם תקינים. הניקוד על טקסט מנוקה: סימוני מבנה הוסרו לפי כלל שנקבע לפני הניקוד (בפלט הגולמי בווריאנט הלוגי עריכת הטקסט היא 0.893). הוא מפיק חלק מהטבלאות כ-HTML. אלה קריאות של מודלים של צד שלישי: הן הורצו על ידי צוות ה-benchmark, נוקדו בידי המעריך מול ציוני heocr שפורסמו, ואינן נספרות במניין ההערכות של גרסאות heocr. קבוצה ציבורית; אינה חומר DEV של heocr ואינה קלט לבחירה. נוקדה פעם אחת בידי המעריך עם סורקים מקובעים, ללא הרצות חוזרות וללא הוצאת עמודים."
+          },
+          "cells": [
+            {
+              "value": 24.05
+            },
+            {
+              "value": 58.0
+            },
+            {
+              "value": 6.1
+            },
+            {
+              "value": 22.2
+            }
+          ]
         }
       ]
     }
@@ -1074,6 +1152,66 @@
             },
             {
               "value": 21.8
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "Qwen3.5-9B, plain-text prompt",
+            "he": "Qwen3.5-9B, plain-text prompt"
+          },
+          "ours": false,
+          "source_sha256": "01c877ede196785e1800a8236f6efe629626d9f82cf55b3e46f97018ddee4958",
+          "note": {
+            "en": "Qwen/Qwen3.5-9B, revision c2022362; no thinking, greedy, repetition penalty 1.05, loop-stop, up to 8,192 new tokens; plain-text prompt (the page's text in natural reading order). Qwen3.5-9B: pages ended by loop-stop or truncation are scored as produced (HaZefira: 15 loop-stopped and 1 truncated of 34), which lowers its word count. These are third-party model reads: they were run by the benchmark team, scored by the evaluator against the published heocr scores, and are not counted in the evaluation count of heocr releases. Public benchmark set; not heocr DEV material and not a selection input. Scored once by the evaluator with pinned scorers; no re-runs and no page exclusions.",
+            "he": "Qwen/Qwen3.5-9B, גרסה c2022362; ללא חשיבה, חמדני, קנס חזרות 1.05, עצירת לולאה, עד 8,192 טוקנים חדשים; הנחיה לטקסט פשוט (טקסט העמוד בסדר קריאה טבעי). Qwen3.5-9B: עמודים שהסתיימו בעצירת לולאה או בקטיעה נוקדו כפי שהופקו (האזפירה: 15 עצירות לולאה ו-1 קטיעה מתוך 34), מה שמוריד את ספירת המילים שלו. אלה קריאות של מודלים של צד שלישי: הן הורצו על ידי צוות ה-benchmark, נוקדו בידי המעריך מול ציוני heocr שפורסמו, ואינן נספרות במניין ההערכות של גרסאות heocr. קבוצה ציבורית; אינה חומר DEV של heocr ואינה קלט לבחירה. נוקדה פעם אחת בידי המעריך עם סורקים מקובעים, ללא הרצות חוזרות וללא הוצאת עמודים."
+          },
+          "cells": [
+            {
+              "value": 33.09
+            },
+            {
+              "value": 86.07
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "PaddleOCR-VL-1.8, plain-text prompt",
+            "he": "PaddleOCR-VL-1.8, plain-text prompt"
+          },
+          "ours": false,
+          "source_sha256": "d1d2f9008158b035360e138de79d8e212999af00a39368f25bea68fa7f2f922d",
+          "note": {
+            "en": "PaddlePaddle/PaddleOCR-VL-1.8, revision 7ce6ff8e; prompt \"OCR:\"; whole-page recognizer only (no layout stage); greedy; up to 4,096 new tokens. PaddleOCR-VL-1.8, HaZefira: 34 pages; 10 outputs were cut off at the token limit (4,096 new tokens) and are scored as produced. These are third-party model reads: they were run by the benchmark team, scored by the evaluator against the published heocr scores, and are not counted in the evaluation count of heocr releases. Public benchmark set; not heocr DEV material and not a selection input. Scored once by the evaluator with pinned scorers; no re-runs and no page exclusions.",
+            "he": "PaddlePaddle/PaddleOCR-VL-1.8, גרסה 7ce6ff8e; הנחיה \"OCR:\"; מזהה עמוד שלם בלבד (ללא שלב פריסה); חמדני; עד 4,096 טוקנים חדשים. PaddleOCR-VL-1.8, האזפירה: 34 עמודים; 10 פלטים נקטעו במגבלת הטוקנים (4,096 טוקנים חדשים) ונוקדו כפי שהופקו. אלה קריאות של מודלים של צד שלישי: הן הורצו על ידי צוות ה-benchmark, נוקדו בידי המעריך מול ציוני heocr שפורסמו, ואינן נספרות במניין ההערכות של גרסאות heocr. קבוצה ציבורית; אינה חומר DEV של heocr ואינה קלט לבחירה. נוקדה פעם אחת בידי המעריך עם סורקים מקובעים, ללא הרצות חוזרות וללא הוצאת עמודים."
+          },
+          "cells": [
+            {
+              "value": 46.02
+            },
+            {
+              "value": 68.79
+            }
+          ]
+        },
+        {
+          "name": {
+            "en": "DeepSeek-OCR-2, cleaned (23 sealed + 11 unsealed pages)",
+            "he": "DeepSeek-OCR-2, cleaned (23 sealed + 11 unsealed pages)"
+          },
+          "ours": false,
+          "source_sha256": "40b1aa715cecb95debfff3d4a112f81a0df50f06f7d51259e6f693e7d7462300",
+          "note": {
+            "en": "deepseek-ai/DeepSeek-OCR-2, revision aaa02f38; prompt \"Convert the document to markdown\" with grounding; greedy; up to 8,192 new tokens; no-repeat n-gram 35. DeepSeek-OCR-2, HaZefira: 34 pages = 23 pages from a sealed read plus 11 pages from an earlier unsealed read (those 11 are pinned by the hash of their file listing; their provenance is the benchmark team's statement). Scored on cleaned text: layout markers removed by a rule fixed before scoring. The 23 sealed pages alone are fully verified and point the same way (word F1 23.75, WER 122.80). WER above 100 means more edits than reference words. These are third-party model reads: they were run by the benchmark team, scored by the evaluator against the published heocr scores, and are not counted in the evaluation count of heocr releases. Public benchmark set; not heocr DEV material and not a selection input. Scored once by the evaluator with pinned scorers; no re-runs and no page exclusions.",
+            "he": "deepseek-ai/DeepSeek-OCR-2, גרסה aaa02f38; הנחיה \"Convert the document to markdown\" עם grounding; חמדני; עד 8,192 טוקנים חדשים; ללא חזרת n-gram של 35. DeepSeek-OCR-2, האזפירה: 34 עמודים = 23 עמודים מקריאה חתומה ועוד 11 עמודים מקריאה קודמת ללא חותם (11 אלה מקובעים לפי גיבוב רשימת הקבצים שלהם; מקורם הוא הצהרת צוות ה-benchmark). הניקוד על טקסט מנוקה: סימוני מבנה הוסרו לפי כלל שנקבע לפני הניקוד. 23 העמודים החתומים לבדם מאומתים במלואם ומראים אותו כיוון (F1 למילים 23.75, WER 122.80). שיעור שגיאות מעל 100 פירושו יותר עריכות ממילות ייחוס. אלה קריאות של מודלים של צד שלישי: הן הורצו על ידי צוות ה-benchmark, נוקדו בידי המעריך מול ציוני heocr שפורסמו, ואינן נספרות במניין ההערכות של גרסאות heocr. קבוצה ציבורית; אינה חומר DEV של heocr ואינה קלט לבחירה. נוקדה פעם אחת בידי המעריך עם סורקים מקובעים, ללא הרצות חוזרות וללא הוצאת עמודים."
+          },
+          "cells": [
+            {
+              "value": 27.3
+            },
+            {
+              "value": 118.24
             }
           ]
         }
