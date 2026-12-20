@@ -1282,16 +1282,16 @@
         13.81297426827181
       ],
       "source": {
-        "path": "heocr-restricted-eval/records/heocr_0419_release_read_2026-12-19/per-arm-intervals/read-0419-per-arm-intervals.json",
+        "path": "heocr-restricted-eval/records/heocr_0419_release_read_2026-12-19/per_arm/pointed-perarm.json",
         "pointers": {
           "interval": [
-            "/rows/pointed_niqqud_kept_cer/0.4.19/ci95/0",
-            "/rows/pointed_niqqud_kept_cer/0.4.19/ci95/1"
+            "/aggregates/niqqud_kept/candidate_ci95/0",
+            "/aggregates/niqqud_kept/candidate_ci95/1"
           ],
           "scale": 100,
-          "value": "/rows/pointed_niqqud_kept_cer/0.4.19/value"
+          "value": "/aggregates/niqqud_kept/candidate"
         },
-        "sha256": "7c692052509e429edea251144a54536c28901cbc67e5a796828c7a103fc122cc"
+        "sha256": "58e171065779a48d4ad690eda7edbed38c3d631158e0ceee89ab74ba67ec23da"
       },
       "value": 11.384631534747008
     },
