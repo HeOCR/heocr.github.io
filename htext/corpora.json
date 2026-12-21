@@ -176,7 +176,7 @@
         "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.5",
         "date": "2026-12-16"
       },
-      "catalogue_works": 6,
+      "catalogue_works": 26455,
       "files": [
         {
           "name": "pby_lines_il_plain_v3.5.txt",
