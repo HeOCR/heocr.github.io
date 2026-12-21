@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-21",
   "repository": "https://github.com/HeOCR/htext",
   "corpora": [
     {
       "id": "pby",
-      "version": "v3.3",
+      "version": "v3.4",
       "name": {
         "en": "Project Ben-Yehuda public-domain lines",
         "he": "שורות בנחלת הכלל מפרויקט בן־יהודה"
@@ -21,8 +21,8 @@
         "he": "פרוזה, מאמרים, זיכרונות, מכתבים, משלים, שירה, ספרות עיון ומחזות שהקלידו מתנדבי פרויקט בן־יהודה, חתוכים לשורות, עם ניקוד ובלעדיו. נכללות רק יצירות שהן נחלת הכלל בישראל."
       },
       "rights_basis": {
-        "en": "Public domain in Israel: every author and every translator died at least 71 years before the build year (2026), with death years from Wikidata or, where Wikidata has none, from a reviewed source such as the author's PBY page. US status is recorded per work: public domain in the US when the transcribed edition appeared before 1931.",
-        "he": "נחלת הכלל בישראל: כל מחבר וכל מתרגם נפטרו 71 שנה לפחות לפני שנת הבנייה (2026), לפי שנות פטירה מוויקינתונים, ובהיעדרן ממקור שנבדק, כמו דף המחבר בפרויקט בן־יהודה. המעמד בארה\"ב מתועד לכל יצירה: נחלת הכלל בארה\"ב כשהמהדורה שהוקלדה יצאה לפני 1931."
+        "en": "Public domain in Israel. For most works, every author and every translator died at least 71 years before the build year (2026), with death years from Wikidata or, where Wikidata has none, from a reviewed source such as the author's PBY page. Anonymous works, and works with a creator whose death year is unknown, are included when Project Ben-Yehuda publishes them as public domain or they were published by 1955. US status is recorded per work: public domain in the US when the transcribed edition appeared before 1931.",
+        "he": "נחלת הכלל בישראל. ברוב היצירות כל מחבר וכל מתרגם נפטרו 71 שנה לפחות לפני שנת הבנייה (2026), לפי שנות פטירה מוויקינתונים, ובהיעדרן ממקור שנבדק, כמו דף המחבר בפרויקט בן־יהודה. יצירות אנונימיות, ויצירות שאחד היוצרים שלהן שנת פטירתו אינה ידועה, נכללות כשפרויקט בן־יהודה מפרסם אותן כנחלת הכלל או שיצאו עד 1955. המעמד בארה\"ב מתועד לכל יצירה: נחלת הכלל בארה\"ב כשהמהדורה שהוקלדה יצאה לפני 1931."
       },
       "source_licence": {
         "en": "Public domain (PBY's dump licence)",
@@ -35,44 +35,44 @@
         },
         "url": "https://benyehuda.org"
       },
-      "card_url": "https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.3/releases/pby-v3.3/CORPUS_CARD.md",
-      "sha256sums_url": "https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.3/releases/pby-v3.3/SHA256SUMS",
+      "card_url": "https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.4/releases/pby-v3.4/CORPUS_CARD.md",
+      "sha256sums_url": "https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.4/releases/pby-v3.4/SHA256SUMS",
       "release": {
-        "tag": "pby-v3.3",
-        "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.3",
-        "date": "2026-12-08"
+        "tag": "pby-v3.4",
+        "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.4",
+        "date": "2026-12-16"
       },
       "catalogue_works": 26455,
       "files": [
         {
-          "name": "pby_lines_il_plain_v3.3.txt",
-          "lines": 12358292,
-          "bytes": 562834819,
-          "sha256": "db9ead6d46341c68b0c5307def3c06daef45c67444fa7576a7074656ce6cc3ae",
+          "name": "pby_lines_il_plain_v3.4.txt",
+          "lines": 12975570,
+          "bytes": 590878564,
+          "sha256": "05ac0830ddafd50cfb991d4c335ace1d13d706e501794ba7e969897876c60427",
           "variant": "il",
           "subset": "plain",
-          "works": 16430
+          "works": 16886
         },
         {
-          "name": "pby_lines_il_niqqud_v3.3.txt",
-          "lines": 1684351,
-          "bytes": 120216373,
-          "sha256": "f85d6d7436f7f2076ba2fadc9c875b4a553b9140d351d85d9c075c939f9dac08",
+          "name": "pby_lines_il_niqqud_v3.4.txt",
+          "lines": 1771464,
+          "bytes": 126429122,
+          "sha256": "9cbc8c5eee018703bd7773f2b2e2a3e8250b8cd0a17466102a134c4b0b413840",
           "variant": "il",
           "subset": "niqqud",
-          "works": 15746
+          "works": 16155
         },
         {
-          "name": "pby_lines_il_us_plain_v3.3.txt",
-          "lines": 425430,
-          "bytes": 19804632,
-          "sha256": "5d17d2bc038359780f115355000335fcb905c22c8f4cdeb40e1df1a1b0b2f8f0",
+          "name": "pby_lines_il_us_plain_v3.4.txt",
+          "lines": 425374,
+          "bytes": 19803739,
+          "sha256": "92e96d9add557eb4e837385b8a489ef14ad38d618eceda088888c6235cf57014",
           "variant": "il_us",
           "subset": "plain",
           "works": 577
         },
         {
-          "name": "pby_lines_il_us_niqqud_v3.3.txt",
+          "name": "pby_lines_il_us_niqqud_v3.4.txt",
           "lines": 19253,
           "bytes": 1371730,
           "sha256": "089606049d5f5da07b441e274d7d460c7512634fa87eba7d85d49945eb69e567",
@@ -83,6 +83,10 @@
       ],
       "htext_release": "cc0",
       "previous": [
+        {
+          "tag": "pby-v3.3",
+          "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.3"
+        },
         {
           "tag": "pby-v3.1",
           "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.1",
@@ -122,14 +126,109 @@
       "text_quality": "transcription",
       "hf": {
         "repo": "HeOCR/htext-pby",
-        "revision": "pby-v3.3",
+        "revision": "pby-v3.4",
         "filtered": true
       },
       "zenodo": {
-        "doi": "10.5281/zenodo.24981932"
+        "doi": "10.5281/zenodo.25306795"
       },
-      "works_in_corpus": 25284,
-      "works_in_il_us": 714
+      "works_in_corpus": 25923,
+      "works_in_il_us": 714,
+      "source_group": "pby"
+    },
+    {
+      "id": "pby-v3.5",
+      "version": "v3.5",
+      "name": {
+        "en": "Project Ben-Yehuda v3.5 (additions to v3.4)",
+        "he": "פרויקט בן־יהודה v3.5 (תוספת ל־v3.4)"
+      },
+      "source": {
+        "name": {
+          "en": "Project Ben-Yehuda",
+          "he": "פרויקט בן־יהודה"
+        },
+        "url": "https://benyehuda.org"
+      },
+      "description": {
+        "en": "Adds to v3.4 and does not replace it: use both. Lines from works that v3.4 left out only because the transcribed edition is dated after 1955; a later edition’s editing or pointing is not treated as creating new rights.",
+        "he": "תוספת ל־v3.4 שאינה מחליפה אותה: יש להשתמש בשתיהן. שורות מיצירות ש־v3.4 השאירה בחוץ רק משום שהמהדורה שהוקלדה מתוארכת אחרי 1955; עריכה או ניקוד של מהדורה מאוחרת אינם נחשבים ליוצרים זכויות חדשות."
+      },
+      "rights_basis": {
+        "en": "Public domain in Israel. For most works, every author and every translator died at least 71 years before the build year (2026), with death years from Wikidata or, where Wikidata has none, from a reviewed source such as the author's PBY page. Anonymous works, and works with a creator whose death year is unknown, are included when Project Ben-Yehuda publishes them as public domain or they were published by 1955. US status is recorded per work: public domain in the US when the transcribed edition appeared before 1931.",
+        "he": "נחלת הכלל בישראל. ברוב היצירות כל מחבר וכל מתרגם נפטרו 71 שנה לפחות לפני שנת הבנייה (2026), לפי שנות פטירה מוויקינתונים, ובהיעדרן ממקור שנבדק, כמו דף המחבר בפרויקט בן־יהודה. יצירות אנונימיות, ויצירות שאחד היוצרים שלהן שנת פטירתו אינה ידועה, נכללות כשפרויקט בן־יהודה מפרסם אותן כנחלת הכלל או שיצאו עד 1955. המעמד בארה\"ב מתועד לכל יצירה: נחלת הכלל בארה\"ב כשהמהדורה שהוקלדה יצאה לפני 1931."
+      },
+      "source_licence": {
+        "en": "Public domain (PBY's dump licence)",
+        "he": "נחלת הכלל (רישיון המאגר של פרויקט בן־יהודה)"
+      },
+      "credit": {
+        "text": {
+          "en": "Project Ben-Yehuda volunteers",
+          "he": "מתנדבי פרויקט בן־יהודה"
+        },
+        "url": "https://benyehuda.org"
+      },
+      "card_url": "https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.5/releases/pby-v3.5/CORPUS_CARD.md",
+      "sha256sums_url": "https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.5/releases/pby-v3.5/SHA256SUMS",
+      "release": {
+        "tag": "pby-v3.5",
+        "url": "https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.5",
+        "date": "2026-12-16"
+      },
+      "catalogue_works": 6,
+      "files": [
+        {
+          "name": "pby_lines_il_plain_v3.5.txt",
+          "lines": 110,
+          "bytes": 6168,
+          "sha256": "516dce06dcee35bf7e3fff850469a54c3edb2b0b0b45ab319440705a5dc576de",
+          "variant": "il",
+          "subset": "plain",
+          "works": 4
+        },
+        {
+          "name": "pby_lines_il_niqqud_v3.5.txt",
+          "lines": 4361,
+          "bytes": 267854,
+          "sha256": "c804bf3ad6c7bcd5fa2b0790ce707513f1afe338fc00002c1ed4c10f0237f7c1",
+          "variant": "il",
+          "subset": "niqqud",
+          "works": 5
+        },
+        {
+          "name": "pby_lines_il_us_plain_v3.5.txt",
+          "lines": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "variant": "il_us",
+          "subset": "plain",
+          "works": 0
+        },
+        {
+          "name": "pby_lines_il_us_niqqud_v3.5.txt",
+          "lines": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "variant": "il_us",
+          "subset": "niqqud",
+          "works": 0
+        }
+      ],
+      "htext_release": "cc0",
+      "previous": [],
+      "text_quality": "transcription",
+      "hf": {
+        "repo": "HeOCR/htext-pby",
+        "revision": "pby-v3.5",
+        "filtered": true
+      },
+      "zenodo": {
+        "doi": "10.5281/zenodo.25307364"
+      },
+      "works_in_corpus": 5,
+      "works_in_il_us": 0,
+      "source_group": "pby"
     },
     {
       "id": "knesset-laws",
@@ -988,6 +1087,87 @@
       },
       "card_url": "https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b/releases/sefaria-v3.1-cc0/CORPUS_CARD.md",
       "sha256sums_url": "https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b/releases/sefaria-v3.1-cc0/SHA256SUMS",
+      "source_group": "sefaria"
+    },
+    {
+      "id": "sefaria-v3.2-cc0",
+      "version": "v3.2",
+      "name": {
+        "en": "htext · Sefaria v3.2 (additions to v3.1)",
+        "he": "htext · ספריא v3.2 (תוספת ל־v3.1)"
+      },
+      "source": {
+        "name": {
+          "en": "Sefaria",
+          "he": "ספריא"
+        },
+        "url": "https://www.sefaria.org"
+      },
+      "description": {
+        "en": "Adds to v3.1 and does not replace it: use both. Hebrew and Aramaic lines from public-domain and CC0 editions that v3.1 left out because the editor was anonymous or their death year unknown, or because a licence field disagreed.",
+        "he": "תוספת ל־v3.1 שאינה מחליפה אותה: יש להשתמש בשתיהן. שורות בעברית ובארמית ממהדורות בנחלת הכלל או ב־CC0 ש־v3.1 השאירה בחוץ משום שהעורך אנונימי או ששנת פטירתו אינה ידועה, או בגלל אי־התאמה בשדה הרישיון."
+      },
+      "rights_basis": {
+        "en": "Public domain or CC0 per edition",
+        "he": "נחלת הכלל או CC0 לפי מהדורה"
+      },
+      "source_licence": {
+        "en": "Public domain or CC0 per edition",
+        "he": "נחלת הכלל או CC0 לפי מהדורה"
+      },
+      "credit": {
+        "text": {
+          "en": "Sefaria",
+          "he": "ספריא"
+        },
+        "url": "https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/b1103266aeb5e72281d67ab5c0bfd5632eac428a/releases/sefaria-v3.2-cc0/NOTICE.md"
+      },
+      "htext_release": "cc0",
+      "files": [
+        {
+          "name": "sefaria_cc0_lines_plain_he_v3.2.txt",
+          "lines": 1545521,
+          "bytes": 73398919,
+          "sha256": "ebed4099824730ee91345d966ace438758ee11c05d9bba63777196bfee761925",
+          "subset": "plain"
+        },
+        {
+          "name": "sefaria_cc0_lines_plain_arc_v3.2.txt",
+          "lines": 7124,
+          "bytes": 332928,
+          "sha256": "6b0046c7399d048ed2558358afc26f58b44024004c30c672c2fa035acbf567dc",
+          "subset": "plain"
+        },
+        {
+          "name": "sefaria_cc0_lines_niqqud_he_v3.2.txt",
+          "lines": 29949,
+          "bytes": 2467287,
+          "sha256": "b43f0308a870e00adf2f91cc06446b43a36cfe1be7e6f709464c0f4600245cfd",
+          "subset": "niqqud"
+        },
+        {
+          "name": "sefaria_cc0_lines_niqqud_arc_v3.2.txt",
+          "lines": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "subset": "niqqud"
+        }
+      ],
+      "release": {
+        "tag": "sefaria-v3.2-cc0",
+        "url": "https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/b1103266aeb5e72281d67ab5c0bfd5632eac428a/releases/sefaria-v3.2-cc0",
+        "date": "2026-12-16"
+      },
+      "hf": {
+        "repo": "HeOCR/htext-sefaria",
+        "revision": "b1103266aeb5e72281d67ab5c0bfd5632eac428a"
+      },
+      "zenodo": {
+        "doi": "10.5281/zenodo.25307034",
+        "concept_doi": "10.5281/zenodo.24521422"
+      },
+      "card_url": "https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/b1103266aeb5e72281d67ab5c0bfd5632eac428a/releases/sefaria-v3.2-cc0/CORPUS_CARD.md",
+      "sha256sums_url": "https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/b1103266aeb5e72281d67ab5c0bfd5632eac428a/releases/sefaria-v3.2-cc0/SHA256SUMS",
       "source_group": "sefaria"
     },
     {
