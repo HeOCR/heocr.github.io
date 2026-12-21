@@ -59,7 +59,7 @@
     },
     {
       "id": "HeOCR/htext-pby",
-      "revision": "dd2b84061c50dba037ac33739385487b52e31e2e",
+      "revision": "98b1951ed1e006b16ca9754e916f478ded1ffa56",
       "group": "text",
       "title": "htext · Project Ben-Yehuda",
       "description": {
@@ -70,8 +70,12 @@
       "access": "public",
       "dois": [
         {
-          "id": "10.5281/zenodo.24981932",
-          "label": "pby-v3.3"
+          "id": "10.5281/zenodo.25306795",
+          "label": "pby-v3.4"
+        },
+        {
+          "id": "10.5281/zenodo.25307364",
+          "label": "pby-v3.5"
         }
       ],
       "counts": {
@@ -81,7 +85,7 @@
         "lines": 14042643,
         "words": null,
         "characters": null,
-        "bytes": 1271733626
+        "bytes": 1334847093
       },
       "partial_pages": null
     },
@@ -417,7 +421,7 @@
     },
     {
       "id": "HeOCR/htext-sefaria",
-      "revision": "afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b",
+      "revision": "b1103266aeb5e72281d67ab5c0bfd5632eac428a",
       "group": "text",
       "title": "htext · Sefaria",
       "description": {
@@ -438,6 +442,10 @@
         {
           "id": "10.5281/zenodo.24583313",
           "label": "v3.1-cc0"
+        },
+        {
+          "id": "10.5281/zenodo.25307034",
+          "label": "v3.2-cc0"
         }
       ],
       "counts": {
@@ -447,19 +455,19 @@
         "lines": 29058826,
         "words": null,
         "characters": null,
-        "bytes": 1457501116
+        "bytes": 1534860014
       },
       "partial_pages": null,
-      "release_path": "releases/sefaria-v3.1-cc0",
+      "release_path": "releases",
       "status": "current",
       "release_counts": {
-        "documents": 4695,
+        "documents": 5019,
         "pages": null,
         "images": null,
-        "lines": 28994342,
+        "lines": 30576936,
         "words": null,
         "characters": null,
-        "bytes": 1426701616
+        "bytes": 1504059974
       },
       "withdrawn_versions": [
         {
