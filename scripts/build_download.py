@@ -351,7 +351,7 @@ def page_footer(lang: str, apps: dict) -> str:
     pins.extend((PROOFREADER[system]["name"], PROOFREADER[system]["sha256"])
                 for system in ("macos", "windows") if PROOFREADER.get(system))
     hashes = "".join(f'<dt>{escape(file)}</dt><dd>{escape(sha)}</dd>' for file, sha in pins)
-    links = html_link(f"{DESKTOP_REPO}/releases", t["all"])
+    links = html_link("release-notes.html", t["all"])
     return (
         f'<div class="wrap"><div class="dl-foot"><p>{t["lic"]}</p><p>{links}</p>'
         f'<p class="dl-credit">{escape(CREDIT[lang], quote=False)}</p>'
