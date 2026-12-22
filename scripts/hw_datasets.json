@@ -14,17 +14,20 @@
    "kind_he": "אותיות בודדות, סרוק",
    "pages": null,
    "lines": null,
-   "letters": null,
+   "letters": 5099,
    "words": null,
    "writers": null,
    "licence_en": "Zenodo licence field: CC BY 4.0 (no licence text in the description)",
    "licence_he": "שדה הרישיון ב־Zenodo: CC BY 4.0 ‏(אין נוסח רישיון בתיאור)",
    "licence_url": "https://zenodo.org/records/6855441",
    "cat": "free",
-   "note_en": "Zenodo gives no counts; third-party Hugging Face copies state 3,965 train and 1,134 test images. The full HHD (about 1,000 forms) is not public; v0.2 corrects labels of v0.",
-   "note_he": "ב־Zenodo אין מספרים; עותקים של צד שלישי ב־Hugging Face מציינים 3,965 תמונות אימון ו־1,134 מבחן. ה־HHD המלא (כ־1,000 טפסים) אינו פומבי; v0.2 מתקן תוויות של v0.",
+   "note_en": "5,099 images (3,965 train + 1,134 test) is the figure for v0, from the authors’ ICFHR 2020 poster; the v0.2 record states no count. Licence: Zenodo field CC BY 4.0; a third-party Hugging Face copy says CC BY 3.0; the paper states none. The full HHD (about 1,000 forms) is not public.",
+   "note_he": "5,099 תמונות (3,965 אימון + 1,134 מבחן) הוא המספר של v0, מכרזת הכנס ICFHR 2020 של המחברים; ברשומת v0.2 אין מספר. רישיון: שדה Zenodo ‏CC BY 4.0; עותק צד שלישי ב־Hugging Face מציין CC BY 3.0; במאמר אין. ה־HHD המלא (כ־1,000 טפסים) אינו פומבי.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "letters": "https://beratkurar.github.io/papers/icfhr2020_poster.pdf"
+   }
   },
   {
    "id": "hhd-gender",
@@ -37,7 +40,7 @@
    "lang_he": "עברית מודרנית, המאה ה־21",
    "kind_en": "forms with gender labels, scanned",
    "kind_he": "טפסים עם תווית מגדר, סרוק",
-   "pages": null,
+   "pages": 819,
    "lines": null,
    "letters": null,
    "words": null,
@@ -46,10 +49,13 @@
    "licence_he": "„This database may be used for non-commercial research purpose only.” ‏(התווית ב־Zenodo: other-pd)",
    "licence_url": "https://zenodo.org/records/4729908",
    "cat": "nc",
-   "note_en": "819 handwritten forms (50 form variants, about 62 words each); labels, not line transcriptions. The label and the text disagree; the stricter one is used.",
-   "note_he": "819 טפסים בכתב יד (50 גרסאות טופס, כ־62 מילים בכל אחד); תוויות, לא תמלול שורות. התווית והטקסט סותרים; נבחר המחמיר.",
+   "note_en": "819 forms as the owner states (counted as one page each; the zip preview lists only 702 images). 50 form variants, about 62 words each; gender labels, not line transcriptions. Zenodo label: other-pd; owner’s text: non-commercial research only → counted non-commercial.",
+   "note_he": "819 טפסים לפי הבעלים (נספרים כעמוד לכל טופס; בתצוגה המקדימה של ה־zip רק 702 תמונות). 50 גרסאות טופס, כ־62 מילים בכל אחד; תוויות מגדר, לא תמלול שורות. תווית Zenodo: other-pd; נוסח הבעלים: למחקר לא מסחרי בלבד ← נספר כלא מסחרי.",
    "size_en": "819 forms",
-   "size_he": "819 טפסים"
+   "size_he": "819 טפסים",
+   "basis": {
+    "pages": "https://zenodo.org/records/4729908"
+   }
   },
   {
    "id": "hhd-age",
@@ -71,8 +77,8 @@
    "licence_he": "„This database may be used for non-commercial research purpose only.” ‏(התווית ב־Zenodo: CC BY 4.0)",
    "licence_url": "https://zenodo.org/records/14996257",
    "cat": "nc",
-   "note_en": "About 850 forms (approximate, as stated); writers aged 8 to late 60s. The label and the text disagree; the stricter one is used. A Kaggle copy exists.",
-   "note_he": "כ־850 טפסים (בקירוב, כך כתוב); כותבים בני 8 עד סוף שנות ה־60. התווית והטקסט סותרים; נבחר המחמיר. קיים עותק ב־Kaggle.",
+   "note_en": "“About 850” forms as the owner states (approximate, so no figure is shown; the zip preview lists 882 images). Writers aged 8 to late 60s; age labels only. Zenodo label: CC BY 4.0; owner’s text: non-commercial research only → counted non-commercial. A Kaggle copy says CC BY-NC-SA 4.0.",
+   "note_he": "„כ־850” טפסים לפי הבעלים (בקירוב, ולכן אין מספר בטבלה; בתצוגה המקדימה של ה־zip 882 תמונות). כותבים בני 8 עד סוף שנות ה־60; תוויות גיל בלבד. תווית Zenodo: CC BY 4.0; נוסח הבעלים: למחקר לא מסחרי בלבד ← נספר כלא מסחרי. עותק ב־Kaggle מציין CC BY-NC-SA 4.0.",
    "size_en": "about 850 forms",
    "size_he": "כ־850 טפסים"
   },
@@ -96,8 +102,8 @@
    "licence_he": "רישיון ivrit.ai: שימוש רק לאימון בינה מלאכותית או למחקר אקדמי; גישה בהסכמה בלחיצה",
    "licence_url": "https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark",
    "cat": "unc",
-   "note_en": "Counts from the public card (a third-party list says 235 lines). Not opened here: the click-through was not accepted.",
-   "note_he": "המספרים מהכרטיס הציבורי (רשימה של צד שלישי מציינת 235 שורות). לא נפתח כאן: לא אישרנו את תנאי הגישה.",
+   "note_en": "Counts from the public card (a third-party list says 235 lines). Photographed notes, school notebooks and forms in ballpoint. The card says “commercial use” is enabled, while the ivrit.ai licence text limits use to AI training or academic research → counted as unclear. Gated: the click-through was not accepted.",
+   "note_he": "המספרים מהכרטיס הציבורי (רשימה של צד שלישי מציינת 235 שורות). צילומי פתקים, מחברות בית ספר וטפסים בעט כדורי. בכרטיס כתוב ששימוש מסחרי מותר, ונוסח הרישיון של ivrit.ai מגביל לאימון בינה מלאכותית או למחקר אקדמי ← נספר כלא ברור. גישה בהסכמה בלחיצה: לא אישרנו.",
    "size_en": "",
    "size_he": ""
   },
@@ -113,18 +119,23 @@
    "kind_en": "pages with word, line and page ground truth, scanned",
    "kind_he": "עמודים עם אמת מידה למילים, לשורות ולעמודים, סרוק",
    "pages": 30,
-   "lines": null,
+   "lines": 1013,
    "letters": null,
-   "words": null,
+   "words": 13744,
    "writers": null,
    "licence_en": "Zenodo licence field: CC BY 4.0",
    "licence_he": "שדה הרישיון ב־Zenodo: CC BY 4.0",
    "licence_url": "https://zenodo.org/records/3569694",
    "cat": "free",
-   "note_en": "Line and word counts are not stated on the record; non-professional scribes, official train/test split. A derived Hugging Face copy (938 lines from 27 pages) is not counted.",
-   "note_he": "מספרי השורות והמילים אינם מצוינים ברשומה; סופרים לא מקצועיים, חלוקה רשמית לאימון ומבחן. עותק נגזר ב־Hugging Face ‏(938 שורות מ־27 עמודים) לא נספר.",
+   "note_en": "Lines and words from Table II of the ICDAR 2019 paper (1,013 lines, 13,744 words); pages from the Zenodo record. Non-professional scribes; official train/test split (first 24 pages train, last 6 test). Zenodo: CC BY 4.0; the CHURRO paper lists it as CC BY-NC-SA (a different Zenodo link, probably a slip) → owner’s statement used.",
+   "note_he": "שורות ומילים מטבלה II במאמר ICDAR 2019 ‏(1,013 שורות, 13,744 מילים); עמודים מרשומת Zenodo. סופרים לא מקצועיים; חלוקה רשמית (24 העמודים הראשונים אימון, 6 האחרונים מבחן). Zenodo: ‏CC BY 4.0; מאמר CHURRO מציין CC BY-NC-SA (עם קישור Zenodo אחר, כנראה טעות) ← נלקח נוסח הבעלים.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "pages": "https://zenodo.org/records/3569694",
+    "lines": "https://beratkurar.github.io/papers/icdar2019_pinkas.pdf",
+    "words": "https://beratkurar.github.io/papers/icdar2019_pinkas.pdf"
+   }
   },
   {
    "id": "tau-modern",
@@ -171,10 +182,13 @@
    "licence_he": "תווית הכרטיס: CC BY-NC-SA 4.0 ‏(אין נוסח רישיון)",
    "licence_url": "https://huggingface.co/datasets/cyttic/trocr-hebrew-matan",
    "cat": "nc",
-   "note_en": "4,740 train + 1,455 test lines (sum of the two splits on the card). The original owner and rights of the “matan” corpus are unknown.",
-   "note_he": "4,740 שורות אימון + 1,455 מבחן (סכום שתי החלוקות בכרטיס). הבעלים המקורי והזכויות בקורפוס „matan” אינם ידועים.",
+   "note_en": "4,740 train + 1,455 test lines (datasets-server size; the card agrees). The writer column has 437 distinct values in train and 109 in test, with unknown overlap, so no total. The card holds only the label CC BY-NC-SA 4.0; the original owner and rights of the “matan” corpus are unknown.",
+   "note_he": "4,740 שורות אימון + 1,455 מבחן (גודל לפי datasets-server; הכרטיס מסכים). בעמודת הכותבים 437 ערכים שונים באימון ו־109 במבחן, עם חפיפה לא ידועה, ולכן אין סך הכול. בכרטיס רק התווית CC BY-NC-SA 4.0; הבעלים המקורי והזכויות בקורפוס „matan” אינם ידועים.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "lines": "https://datasets-server.huggingface.co/size?dataset=cyttic/trocr-hebrew-matan"
+   }
   },
   {
    "id": "matan-words",
@@ -199,7 +213,11 @@
    "note_en": "22,148 word crops, 491 writers, 2,344 unique words. Cut from the same corpus as the line set above, so the two overlap.",
    "note_he": "22,148 גזירי מילים, 491 כותבים, 2,344 מילים ייחודיות. נחתכו מאותו קורפוס כמו מאגר השורות שלמעלה, ולכן חופפים.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "words": "https://huggingface.co/datasets/cyttic/matan-hebrew-handwriting-words",
+    "writers": "https://huggingface.co/datasets/cyttic/matan-hebrew-handwriting-words"
+   }
   },
   {
    "id": "vml-hp-ext",
@@ -224,7 +242,10 @@
    "note_en": "715 pages from 171 manuscripts. The page images come from libraries whose own terms are not restated on the record. The original 537-page VML-HP is no longer downloadable.",
    "note_he": "715 עמודים מ־171 כתבי יד. תמונות העמודים מספריות שתנאיהן אינם מצוינים ברשומה. VML-HP המקורי (537 עמודים) כבר אינו להורדה.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "pages": "https://zenodo.org/records/6856934"
+   }
   },
   {
    "id": "vml-mhs",
@@ -249,7 +270,10 @@
    "note_en": "2,304 manuscripts, 3,687 pages, labels only; hosted on a shared drive. Called VML-MSH in some sources.",
    "note_he": "2,304 כתבי יד, 3,687 עמודים, תוויות בלבד; מאוחסן בכונן משותף. במקורות מסוימים נקרא VML-MSH.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "pages": "https://github.com/atamnour/MTL-Hebrew-Paleography/blob/main/dataset_card/VML-MHS/README.md"
+   }
   },
   {
    "id": "torah-letters",
@@ -263,18 +287,22 @@
    "kind_en": "labelled letter boxes (no images in the download), scanned",
    "kind_he": "תיבות אותיות מתויגות (ללא תמונות בהורדה), סרוק",
    "pages": null,
-   "lines": null,
-   "letters": null,
+   "lines": 19581,
+   "letters": 455500,
    "words": null,
    "writers": null,
    "licence_en": "CC BY 4.0 (stated by KIT and Zenodo)",
    "licence_he": "CC BY 4.0 ‏(מצוין ב־KIT וב־Zenodo)",
    "licence_url": "https://publikationen.bibliothek.kit.edu/1000179799",
    "cat": "free",
-   "note_en": "Nine scrolls as CSV files with IIIF links to the crops; 23,187 is only the labelled Shin subset, so the total is not stated. Crop rights follow the holding libraries.",
-   "note_he": "תשעה ספרים בקובצי CSV עם קישורי IIIF לגזירים; 23,187 הם רק תת־קבוצת השין המתויגת, ולכן הסך הכול לא מצוין. זכויות הגזירים לפי הספריות המחזיקות.",
+   "note_en": "Nine scrolls as CSV files with IIIF links to the letter crops (no images in the download). The authors state about 455,500 character regions and 19,581 perfectly aligned lines (Table 2 of the paper); the letter figure is approximate, as they give it. Zenodo and KIT: CC BY 4.0; the paper itself is CC BY-NC-ND (the paper, not the data). Crop rights follow the holding libraries.",
+   "note_he": "תשעה ספרים בקובצי CSV עם קישורי IIIF לגזירי האותיות (אין תמונות בהורדה). המחברים מציינים כ־455,500 אזורי אותיות ו־19,581 שורות מיושרות (טבלה 2 במאמר); מספר האותיות בקירוב, כפי שהם נותנים אותו. Zenodo ו־KIT: ‏CC BY 4.0; המאמר עצמו CC BY-NC-ND (המאמר, לא הנתונים). זכויות הגזירים לפי הספריות המחזיקות.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "lines": "https://scitepress.org/PublishedPapers/2025/131738/131738.pdf",
+    "letters": "https://scitepress.org/PublishedPapers/2025/131738/131738.pdf"
+   }
   },
   {
    "id": "biblia",
@@ -288,18 +316,23 @@
    "kind_en": "pages with layout and line transcription, scanned",
    "kind_he": "עמודים עם פריסה ותמלול שורות, סרוק",
    "pages": 202,
-   "lines": null,
-   "letters": null,
+   "lines": 12461,
+   "letters": 278641,
    "words": null,
    "writers": null,
    "licence_en": "Zenodo licence field: CC BY-NC-SA 4.0",
    "licence_he": "שדה הרישיון ב־Zenodo: CC BY-NC-SA 4.0",
    "licence_url": "https://zenodo.org/records/5167263",
    "cat": "nc",
-   "note_en": "202 images (132 from BnF, 70 from the Vatican by IIIF link). The record gives no line count (the HTR-United catalogue lists 12,461 and calls it CC BY-SA, which disagrees; the owner’s page is used).",
-   "note_he": "202 תמונות (132 מ־BnF, 70 מהוותיקן בקישור IIIF). ברשומה אין מספר שורות (קטלוג HTR-United מציין 12,461 ורישיון CC BY-SA, בניגוד לרשומה; נבחר עמוד הבעלים).",
+   "note_en": "Pages from the owner’s Zenodo record (202 images: 132 BnF included, 70 Vatican by IIIF link); lines (12,461) and characters (278,641) from the HTR-United catalogue entry, since the record gives none. Zenodo: CC BY-NC-SA 4.0; HTR-United: CC BY-SA 4.0; companion models on Zenodo: CC BY-SA 4.0 → counted non-commercial.",
+   "note_he": "עמודים מרשומת Zenodo של הבעלים (202 תמונות: 132 מ־BnF כלולות, 70 מהוותיקן בקישור IIIF); שורות (12,461) ותווים (278,641) מערך הקטלוג HTR-United, כי ברשומה אין. Zenodo: ‏CC BY-NC-SA 4.0; ‏HTR-United: ‏CC BY-SA 4.0; המודלים הנלווים ב־Zenodo: ‏CC BY-SA 4.0 ← נספר כלא מסחרי.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "pages": "https://zenodo.org/records/5167263",
+    "lines": "https://raw.githubusercontent.com/HTR-United/htr-united/master/htr-united.yml",
+    "letters": "https://raw.githubusercontent.com/HTR-United/htr-united/master/htr-united.yml"
+   }
   },
   {
    "id": "vienna",
@@ -321,10 +354,13 @@
    "licence_he": "קובץ LICENSE: CC BY-SA 4.0 ‏(ה־README מציין CC BY 4.0)",
    "licence_url": "https://github.com/HTR-School-Vienna/2025-hebrew",
    "cat": "sa",
-   "note_en": "62 pages per the repository’s catalogue file. The page images belong to the British Library and the National Library of Israel under their own terms.",
-   "note_he": "62 עמודים לפי קובץ הקטלוג במאגר. תמונות העמודים שייכות לספרייה הבריטית ולספרייה הלאומית לפי תנאיהן.",
+   "note_en": "62 pages per the repository’s catalogue file (also on Zenodo 17920355, labelled CC BY 4.0). README and catalogue file: transcriptions CC BY 4.0; LICENSE file and GitHub tag: CC BY-SA 4.0 → counted share-alike. Page images belong to the British Library and the National Library of Israel under their own terms.",
+   "note_he": "62 עמודים לפי קובץ הקטלוג במאגר (גם ב־Zenodo 17920355, בתווית CC BY 4.0). README וקובץ הקטלוג: תמלולים ב־CC BY 4.0; קובץ LICENSE ותווית GitHub: ‏CC BY-SA 4.0 ← נספר כשיתוף זהה. תמונות העמודים שייכות לספרייה הבריטית ולספרייה הלאומית לפי תנאיהן.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "pages": "https://github.com/HTR-School-Vienna/2025-hebrew/blob/main/htr-winter-school-2025-hebrew-group-transcription-of-a-15th-century-copy-of-mishneh-torah-12th-century-the-british-library-or-10037.yml"
+   }
   },
   {
    "id": "asc",
@@ -337,7 +373,7 @@
    "lang_he": "עברית מימי הביניים, כתב מרובע אשכנזי",
    "kind_en": "text regions with line boxes, no transcription, scanned",
    "kind_he": "אזורי טקסט עם תיבות שורות, ללא תמלול, סרוק",
-   "pages": null,
+   "pages": 155,
    "lines": null,
    "letters": null,
    "words": null,
@@ -346,10 +382,13 @@
    "licence_he": "רישיון GitHub: MIT; ה־README לא מציין דבר על התמונות",
    "licence_url": "https://github.com/TAU-CH/midrash_ASC_dataset",
    "cat": "unc",
-   "note_en": "59 manuscripts, 1–4 pages each, so the page total is not stated.",
-   "note_he": "59 כתבי יד, 1–4 עמודים בכל אחד, ולכן סך העמודים לא מצוין.",
+   "note_en": "155 page folders (counted from the GitHub listing; they cover 44 manuscript ids, while the README says 59 manuscripts). Text-line boxes, no transcription. GitHub licence: MIT; the README says nothing about the images, which come from library holdings → unclear.",
+   "note_he": "155 תיקיות עמודים (נספרו מרשימת GitHub; הן מכסות 44 מזהי כתבי יד, וה־README מציין 59). תיבות שורות, ללא תמלול. רישיון GitHub: ‏MIT; ה־README לא אומר דבר על התמונות, שמקורן בספריות ← לא ברור.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "pages": "https://api.github.com/repos/TAU-CH/midrash_ASC_dataset/contents/cropped_text_regions"
+   }
   },
   {
    "id": "1qisaa",
@@ -362,7 +401,7 @@
    "lang_he": "עברית מקראית, מגילה ממדבר יהודה",
    "kind_en": "binarised column images for writer identification, scanned",
    "kind_he": "תמונות טורים בינאריות לזיהוי כותבים, סרוק",
-   "pages": null,
+   "pages": 54,
    "lines": null,
    "letters": null,
    "words": null,
@@ -371,10 +410,13 @@
    "licence_he": "„It is not allowed to distribute this data for commercial purposes.” ‏(התווית ב־Zenodo: CC BY 4.0)",
    "licence_url": "https://zenodo.org/records/4469996",
    "cat": "nc",
-   "note_en": "No transcription; the column count is not stated. The label and the text disagree; the stricter one is used.",
-   "note_he": "ללא תמלול; מספר הטורים לא מצוין. התווית והטקסט סותרים; נבחר המחמיר.",
+   "note_en": "54 columns of one scroll (the figure in the paper; the unit is columns, not pages), each as a binarised and a cleaned image. No transcription. Zenodo label: CC BY 4.0; owner’s text: not for commercial distribution → counted non-commercial.",
+   "note_he": "54 טורים של מגילה אחת (המספר במאמר; היחידה היא טורים ולא עמודים), כל אחד כתמונה בינארית וכתמונה מנוקה. ללא תמלול. תווית Zenodo: ‏CC BY 4.0; נוסח הבעלים: לא להפצה מסחרית ← נספר כלא מסחרי.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "pages": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8059865/"
+   }
   },
   {
    "id": "dss",
@@ -387,7 +429,7 @@
    "lang_he": "עברית וארמית, מגילות מדבר יהודה",
    "kind_en": "binarised manuscript images, no transcription, scanned",
    "kind_he": "תמונות כתבי יד בינאריות, ללא תמלול, סרוק",
-   "pages": null,
+   "pages": 423,
    "lines": null,
    "letters": null,
    "words": null,
@@ -396,10 +438,13 @@
    "licence_he": "„It is not allowed to distribute this data for commercial purposes.” ‏(התווית ב־Zenodo: CC BY 4.0)",
    "licence_url": "https://zenodo.org/records/10998958",
    "cat": "nc",
-   "note_en": "64 training images (25 dated manuscripts) and 359 test images (135 undated); the unit is images, not pages. The label and the text disagree; the stricter one is used.",
-   "note_he": "64 תמונות אימון (25 כתבי יד מתוארכים) ו־359 תמונות מבחן (135 לא מתוארכים); היחידה היא תמונות ולא עמודים. התווית והטקסט סותרים; נבחר המחמיר.",
+   "note_en": "423 images (64 training + 359 test; the unit is images of manuscripts, not pages; sum of two stated figures). Dating labels, no transcription. Zenodo label: CC BY 4.0; owner’s text: not for commercial distribution → counted non-commercial.",
+   "note_he": "423 תמונות (64 אימון + 359 מבחן; היחידה היא תמונות של כתבי יד ולא עמודים; סכום של שני מספרים מצוינים). תוויות תיארוך, ללא תמלול. תווית Zenodo: ‏CC BY 4.0; נוסח הבעלים: לא להפצה מסחרית ← נספר כלא מסחרי.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "pages": "https://zenodo.org/records/10998958"
+   }
   },
   {
    "id": "churro",
@@ -412,7 +457,7 @@
    "lang_he": "עברית בין 46 אשכולות שפה",
    "kind_en": "pages, scanned",
    "kind_he": "עמודים, סרוק",
-   "pages": null,
+   "pages": 155,
    "lines": null,
    "letters": null,
    "words": null,
@@ -421,10 +466,14 @@
    "licence_he": "„use is permitted for research purposes only”",
    "licence_url": "https://huggingface.co/datasets/stanford-oval/churro-dataset",
    "cat": "nc",
-   "note_en": "About 100,000 pages in total; no Hebrew count is stated, and the Hebrew part may repackage sets listed here.",
-   "note_he": "כ־100,000 עמודים בסך הכול; אין מספר לעברית, והחלק העברי עשוי לארוז מחדש מאגרים שמופיעים כאן.",
+   "note_en": "155 Hebrew handwriting pages (95 train, 30 dev, 30 test) per the CHURRO paper’s appendix. These repackage other sets listed here (for example Pinkas and BiblIA), so the row is not added into the totals. HF card: research use only; no licence field.",
+   "note_he": "155 עמודי כתב יד בעברית (95 אימון, 30 פיתוח, 30 מבחן) לפי נספח מאמר CHURRO. הם אורזים מחדש מאגרים אחרים ברשימה (למשל פנקס ו־BiblIA), ולכן השורה לא מתווספת לסיכומים. כרטיס HF: למחקר בלבד; אין שדה רישיון.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "dup": true,
+   "basis": {
+    "pages": "https://arxiv.org/pdf/2509.19768"
+   }
   },
   {
    "id": "vilne",
@@ -446,10 +495,124 @@
    "licence_he": "בנוסח: „free to use for non-commercial purposes under CC-BY-NC-SA 4.0” ‏(התווית ב־Zenodo: CC BY 4.0)",
    "licence_url": "https://zenodo.org/records/17602362",
    "cat": "nc",
-   "note_en": "About 45,600 words. Images come from YIVO, the National Library of Lithuania and the Lviv archives; the record states no reuse restrictions of their own.",
-   "note_he": "כ־45,600 מילים. התמונות מ־YIVO, הספרייה הלאומית של ליטא וארכיוני לבוב; ברשומה אין הגבלות שימוש שלהן.",
+   "note_en": "205 pages, 4,411 lines and about 45,600 words (as stated). Images from YIVO, the National Library of Lithuania and the Lviv archives, with no reuse restrictions stated by the owner. Zenodo label: CC BY 4.0; description: CC BY-NC-SA 4.0 → counted non-commercial.",
+   "note_he": "205 עמודים, 4,411 שורות וכ־45,600 מילים (כפי שמצוין). תמונות מ־YIVO, הספרייה הלאומית של ליטא וארכיוני לבוב, ללא הגבלות שימוש מצד הבעלים. תווית Zenodo: ‏CC BY 4.0; בתיאור: ‏CC BY-NC-SA 4.0 ← נספר כלא מסחרי.",
    "size_en": "",
-   "size_he": ""
+   "size_he": "",
+   "basis": {
+    "pages": "https://zenodo.org/records/17602362",
+    "lines": "https://zenodo.org/records/17602362",
+    "words": "https://zenodo.org/records/17602362"
+   }
+  },
+  {
+   "id": "hash",
+   "name_en": "HASH: Hebrew Archive of Scanned Handwriting (HeOCR)",
+   "name_he": "HASH: ארכיון סריקות כתב יד בעברית (HeOCR)",
+   "owner": "HeOCR project",
+   "owner_url": "https://github.com/HeOCR/hash",
+   "url": "https://github.com/HeOCR/hash",
+   "lang_en": "Hebrew and Yiddish, 18th c. onward",
+   "lang_he": "עברית ויידיש, מהמאה ה־18 ואילך",
+   "kind_en": "scanned pages, notes and letters; no line transcription",
+   "kind_he": "עמודים סרוקים, פתקים ומכתבים; ללא תמלול שורות",
+   "pages": 198,
+   "lines": null,
+   "letters": null,
+   "words": null,
+   "writers": null,
+   "licence_en": "Metadata CC0 1.0; each scan carries its own rights record (see the note)",
+   "licence_he": "מטא־דאטה CC0 1.0; לכל סריקה רשומת זכויות משלה (ראו ההערה)",
+   "licence_url": "https://github.com/HeOCR/hash/blob/main/LICENSE.md",
+   "cat": "sa",
+   "note_en": "Our own public archive. 198 scans ingested (README). The index lists 426 records; per record the rights are public domain (NLI free use 229, Israel 143, Public Domain Mark 44, Ukraine 1) or CC BY-SA 3.0 (9), and all allow commercial use and redistribution. Counted share-alike because of those 9.",
+   "note_he": "הארכיון הפומבי שלנו. 198 סריקות נקלטו (README). באינדקס 426 רשומות; לפי רשומה הזכויות הן נחלת הכלל (שימוש חופשי של הספרייה הלאומית 229, ישראל 143, Public Domain Mark ‏44, אוקראינה 1) או CC BY-SA 3.0 ‏(9), וכולן מתירות שימוש מסחרי והפצה. נספר כשיתוף זהה בגלל ה־9 האלה.",
+   "size_en": "",
+   "size_he": "",
+   "basis": {
+    "pages": "https://github.com/HeOCR/hash"
+   }
+  },
+  {
+   "id": "hletterscript",
+   "name_en": "hletterscript: cropped Hebrew handwritten letters (HeOCR)",
+   "name_he": "hletterscript: אותיות בכתב יד עברי חתוכות (HeOCR)",
+   "owner": "HeOCR project",
+   "owner_url": "https://github.com/HeOCR/hletterscript",
+   "url": "https://github.com/HeOCR/hletterscript",
+   "lang_en": "Hebrew, 20th c.",
+   "lang_he": "עברית, המאה ה־20",
+   "kind_en": "isolated letter crops by writer, scanned",
+   "kind_he": "גזירי אותיות בודדות לפי כותב, סרוק",
+   "pages": null,
+   "lines": null,
+   "letters": 48,
+   "words": null,
+   "writers": 2,
+   "licence_en": "Metadata CC0 1.0; each crop inherits the rights of its upstream scan",
+   "licence_he": "מטא־דאטה CC0 1.0; כל גזיר יורש את זכויות הסריקה שממנה נחתך",
+   "licence_url": "https://github.com/HeOCR/hletterscript",
+   "cat": "sa",
+   "note_en": "Our own public seed set: 48 crops from 2 writers covering 25 letter forms, cut from HASH scans. Rights are inherited per crop from HASH, so it is counted share-alike like HASH.",
+   "note_he": "קבוצת זרע פומבית שלנו: 48 גזירים מ־2 כותבים, 25 צורות אות, נחתכו מסריקות HASH. הזכויות עוברות בירושה לכל גזיר מ־HASH, ולכן נספר כשיתוף זהה כמו HASH.",
+   "size_en": "",
+   "size_he": "",
+   "basis": {
+    "letters": "https://github.com/HeOCR/hletterscript",
+    "writers": "https://github.com/HeOCR/hletterscript"
+   }
+  },
+  {
+   "id": "sofer-mahir",
+   "name_en": "Sofer Mahir database (Tannaitic manuscripts)",
+   "name_he": "מאגר Sofer Mahir ‏(כתבי יד תנאיים)",
+   "owner": "EPHE-PSL and University of Maryland",
+   "owner_url": "https://github.com/dstoekl/sofer_mahir",
+   "url": "https://github.com/dstoekl/sofer_mahir/tree/main/data",
+   "lang_en": "Hebrew (Mishnaic and rabbinic), medieval",
+   "lang_he": "עברית (משנאית ורבנית), ימי הביניים",
+   "kind_en": "pages with ALTO transcription, scanned",
+   "kind_he": "עמודים עם תמלול ALTO, סרוק",
+   "pages": null,
+   "lines": null,
+   "letters": null,
+   "words": null,
+   "writers": null,
+   "licence_en": "Data README: “CC-BY-SA-NC Licence 2022”; top-level README: CC BY-NC-SA 4.0",
+   "licence_he": "README של הנתונים: „CC-BY-SA-NC Licence 2022”; README ראשי: ‏CC BY-NC-SA 4.0",
+   "licence_url": "https://github.com/dstoekl/sofer_mahir",
+   "cat": "nc",
+   "note_en": "16 manuscripts of Mishnah, Tosefta, Sifra, Sifre and Mekhilta as ALTO transcriptions (16 zip files); page and line counts are not stated. Not in the HTR-United catalogue. Image availability not checked.",
+   "note_he": "16 כתבי יד של משנה, תוספתא, ספרא, ספרי ומכילתא כתמלולי ALTO ‏(16 קובצי zip); מספרי העמודים והשורות לא מצוינים. אינו בקטלוג HTR-United. זמינות התמונות לא נבדקה.",
+   "size_en": "",
+   "size_he": "",
+   "basis": {}
+  },
+  {
+   "id": "pgp",
+   "name_en": "Princeton Geniza Project transcriptions",
+   "name_he": "תמלולי פרויקט הגניזה של פרינסטון",
+   "owner": "Princeton Geniza Lab, Princeton University",
+   "owner_url": "https://geniza.princeton.edu",
+   "url": "https://github.com/princetongenizalab/pgp-text",
+   "lang_en": "Hebrew, Judaeo-Arabic in Hebrew letters, Aramaic; medieval Geniza documents",
+   "lang_he": "עברית, ערבית־יהודית באותיות עבריות, ארמית; מסמכי גניזה מימי הביניים",
+   "kind_en": "document transcriptions linked to IIIF images (images not in the data)",
+   "kind_he": "תמלולי מסמכים עם קישורי IIIF לתמונות (התמונות אינן בנתונים)",
+   "pages": null,
+   "lines": null,
+   "letters": null,
+   "words": null,
+   "writers": null,
+   "licence_en": "Text: CC BY-NC 4.0 (pgp-metadata README); the pgp-text repository carries no licence file. Images: © Cambridge University Library, all rights reserved",
+   "licence_he": "טקסט: ‏CC BY-NC 4.0 ‏(README של pgp-metadata); במאגר pgp-text אין קובץ רישיון. תמונות: © ספריית אוניברסיטת קיימברידג׳, כל הזכויות שמורות",
+   "licence_url": "https://github.com/princetongenizalab/pgp-metadata",
+   "cat": "nc",
+   "note_en": "7,760 documents have a transcription (36,585 in the catalogue, 33,704 with images; live site facet, 2026-12-22). The unit is documents, not pages or lines. The paired images stay with the holding libraries and may not be redistributed, so the pairing is not freely usable. Some text comes from published editions.",
+   "note_he": "ל־7,760 מסמכים יש תמלול (36,585 בקטלוג, 33,704 עם תמונות; לפי אתר חי, 2026-12-22). היחידה היא מסמכים, לא עמודים או שורות. התמונות נשארות בידי הספריות ואסור להפיצן, ולכן הצימוד אינו חופשי לשימוש. חלק מהטקסט מהדורות שפורסמו.",
+   "size_en": "",
+   "size_he": "",
+   "basis": {}
   }
  ],
  "other": [
@@ -494,8 +657,22 @@
    "he": "Hebrew Scripts ‏(Mendeley), מאגר המילים של sivan22, הערות toRoll",
    "why_en": "Not confirmed as Hebrew handwriting with usable counts, or annotations only.",
    "why_he": "לא אושר ככתב יד עברי עם מספרים שימושיים, או הערות בלבד."
+  },
+  {
+   "en": "Tétouan Jewish registers (two Zenodo deposits, CC0)",
+   "he": "פנקסי הקהילה היהודית בטטואן (שני מאגרים ב־Zenodo, CC0)",
+   "why_en": "Machine transcription tables only, mostly low confidence; the scans are not included.",
+   "why_he": "טבלאות תמלול מכונה בלבד, ברובן בביטחון נמוך; הסריקות לא כלולות."
+  },
+  {
+   "en": "Gated or unlabelled Hugging Face sets: NuBerea Dead Sea Scrolls and Samaritan Pentateuch (approval needed), netanel-fahima/heb-htr-data (50,831 rows, no card)",
+   "he": "מאגרי Hugging Face חסומים או ללא כרטיס: NuBerea מגילות מדבר יהודה והתורה השומרונית (נדרש אישור), ‏netanel-fahima/heb-htr-data ‏(50,831 שורות, ללא כרטיס)",
+   "why_en": "Content or licence could not be read without approval; contents unverified.",
+   "why_he": "אי אפשר לקרוא תוכן או רישיון בלי אישור; התוכן לא אומת."
   }
  ],
- "searched_en": "online pen or stylus sets, signatures, forms from administrations, children’s and dysgraphia sets, Judeo-Persian, Judeo-Tat and Karaite handwriting, Ladino line sets",
- "searched_he": "מאגרי עט מקוון או סטיילוס, חתימות, טפסי מינהל, מאגרי ילדים ודיסגרפיה, כתב יד יהודי־פרסי, יהודי־תאתי וקראי, מאגרי שורות בלדינו"
+ "searched_en": "online pen or stylus sets, signatures, administrative forms, children’s and dysgraphia sets, Judeo-Persian, Judeo-Tat and Karaite handwriting, Ladino line sets (the Solitreo-HTR images are unpublished), Kaggle Hebrew letter or digit sets other than the HHD age copy",
+ "searched_he": "מאגרי עט מקוון או סטיילוס, חתימות, טפסי מינהל, מאגרי ילדים ודיסגרפיה, כתב יד יהודי־פרסי, יהודי־תאתי וקראי, מאגרי שורות בלדינו (תמונות Solitreo-HTR לא פורסמו), מאגרי אותיות או ספרות עבריות ב־Kaggle מלבד העותק של HHD_age",
+ "unchecked_en": "Not read in this pass: Dryad, OSF, data.gov.il, Harvard Dataverse and Dataverse.nl; GitHub topic pages were only partly checked (rate limit). Open leads: whether the roughly 75,000-page ground truth of the 2023 HTR paper from EPHE-PSL was ever released; whether the 19,361-line ground truth behind the Dybbuk Yiddish model is public; Cambridge Digital Library, Fragmentarium and YIVO pages were not read directly. Tikkoun Sofrim and the MiDRASH Geniza outputs were checked: no public human ground truth.",
+ "unchecked_he": "לא נקראו בסבב הזה: Dryad, ‏OSF, ‏data.gov.il, ‏Harvard Dataverse ו־Dataverse.nl; דפי הנושאים ב־GitHub נבדקו חלקית (מגבלת קצב). קצוות פתוחים: האם אמת המידה של כ־75,000 עמודים ממאמר ה־HTR של EPHE-PSL מ־2023 פורסמה אי פעם; האם אמת המידה של 19,361 שורות מאחורי מודל היידיש Dybbuk פומבית; ספריית קיימברידג׳ הדיגיטלית, Fragmentarium ו־YIVO לא נקראו ישירות. Tikkoun Sofrim ופלטי הגניזה של MiDRASH נבדקו: אין אמת מידה אנושית פומבית."
 }

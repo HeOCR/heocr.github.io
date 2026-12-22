@@ -31,11 +31,12 @@ T = {
         "lede": "Public handwriting datasets in Hebrew letters: modern and medieval Hebrew, Yiddish and others. Counts and licences are copied from each owner’s page; a dash means the owner states no figure, and we never estimate one.",
         "checked": "Last checked 2026-12-22. Nothing was downloaded: only pages and metadata were read.",
         "h_totals": "Totals by licence category",
-        "totals_note": "Each figure adds only the counts the owners state. “n of m” is how many datasets in the category state it, so the rest are unknown, not zero. Datasets overlap in places (see the notes), so do not add the categories together.",
+        "totals_note": "Each figure adds only the counts the owners state. “n of m” is how many datasets in the category state it, so the rest are unknown, not zero. A set that only repackages others (CHURRO) is shown in the table but not added. Other overlaps are in the notes, so do not add the categories together; one unit is sometimes columns or images, not pages.",
         "h_table": "The datasets",
-        "table_note": "Click a column heading to sort. The licence column quotes the owner’s own wording; where a label and the text disagree, the stricter one is used.",
+        "table_note": "Click a column heading to sort. Each figure links to the page it was taken from. The licence column quotes the owner’s own wording; where a label and the text disagree, the stricter one is used.",
         "h_other": "Found but not counted",
         "h_missing": "Searched, nothing public found",
+        "h_unchecked": "Not yet checked and open leads",
         "cat": {"free": "Commercial use OK (CC0, CC BY, public domain)", "sa": "Share-alike (CC BY-SA)",
                 "nc": "Non-commercial or research only", "unc": "Unclear or on request"},
         "cat_short": {"free": "Commercial OK", "sa": "Share-alike", "nc": "Non-commercial", "unc": "Unclear"},
@@ -50,11 +51,12 @@ T = {
         "lede": "מאגרי כתב יד פומביים באותיות עבריות: עברית מודרנית ועברית מימי הביניים, יידיש ועוד. המספרים והרישיונות מועתקים מעמוד הבעלים של כל מאגר; מקף פירושו שהבעלים לא מציינים מספר, ואנחנו אף פעם לא מעריכים.",
         "checked": "נבדק לאחרונה: 2026-12-22. לא הורדנו דבר: רק קראנו עמודים ומטא־דאטה.",
         "h_totals": "סיכומים לפי סוג רישיון",
-        "totals_note": "כל מספר מחבר רק את הספירות שהבעלים מציינים. „n מתוך m” הוא מספר המאגרים בקטגוריה שמציינים את הנתון; השאר לא ידועים, לא אפס. יש חפיפות בין מאגרים (ראו ההערות), ולכן אין לחבר את הקטגוריות זו לזו.",
+        "totals_note": "כל מספר מחבר רק את הספירות שהבעלים מציינים. „n מתוך m” הוא מספר המאגרים בקטגוריה שמציינים את הנתון; השאר לא ידועים, לא אפס. מאגר שרק אורז מחדש אחרים (CHURRO) מוצג בטבלה ולא מתווסף. חפיפות אחרות מפורטות בהערות, ולכן אין לחבר את הקטגוריות זו לזו; לפעמים היחידה היא טורים או תמונות ולא עמודים.",
         "h_table": "המאגרים",
-        "table_note": "לחיצה על כותרת עמודה ממיינת. עמודת הרישיון מצטטת את הנוסח של הבעלים; כשהתווית והטקסט סותרים, נבחר המחמיר.",
+        "table_note": "לחיצה על כותרת עמודה ממיינת. כל מספר מקשר לעמוד שממנו נלקח. עמודת הרישיון מצטטת את הנוסח של הבעלים; כשהתווית והטקסט סותרים, נבחר המחמיר.",
         "h_other": "נמצאו אבל לא נספרו",
         "h_missing": "חיפשנו ולא מצאנו מאגר פומבי",
+        "h_unchecked": "עוד לא נבדק וקצוות פתוחים",
         "cat": {"free": "שימוש מסחרי מותר (CC0‏, CC BY‏, נחלת הכלל)", "sa": "שיתוף בתנאים זהים (CC BY-SA)",
                 "nc": "לא מסחרי או למחקר בלבד", "unc": "לא ברור או לפי בקשה"},
         "cat_short": {"free": "מסחרי מותר", "sa": "שיתוף זהה", "nc": "לא מסחרי", "unc": "לא ברור"},
@@ -73,7 +75,7 @@ def fmt(n) -> str:
 def totals() -> dict:
     out = {}
     for c in CATS:
-        rs = [r for r in DATA["rows"] if r["cat"] == c]
+        rs = [r for r in DATA["rows"] if r["cat"] == c and not r.get("dup")]   # a repackaging of other rows is shown, not added
         d = {"sets": len(rs)}
         for m in METRICS:
             known = [r[m] for r in rs if r[m] is not None]
@@ -120,7 +122,9 @@ def table_html(lang: str, t: dict) -> str:
         ]
         for m in ("pages", "lines", "letters", "words", "writers"):
             v = r[m]
-            cells.append(f'<td class="num" data-v="{-1 if v is None else v}">{fmt(v)}</td>')
+            src = r.get("basis", {}).get(m)       # where the figure comes from: the figure links to it
+            shown = f'<a href="{e(src)}">{fmt(v)}</a>' if src and v is not None else fmt(v)
+            cells.append(f'<td class="num" data-v="{-1 if v is None else v}">{shown}</td>')
         order = CATS.index(r["cat"])
         cells.append(f'<td class="txt hw-lic" data-v="{order}"><span class="hw-tag hw-{r["cat"]}">{e(t["cat_short"][r["cat"]])}</span> {licl}</td>')
         cells.append(f'<td class="txt hw-note">{e(r["note_" + lang])}</td>')
@@ -144,6 +148,7 @@ def page(lang: str) -> str:
         f'<section>\n<h2>{e(t["h_table"])}</h2>\n<p class="note">{e(t["table_note"])}</p>\n{table_html(lang, t)}</section>\n',
         f'<section>\n<h2>{e(t["h_other"])}</h2>\n<ul class="hw-other">\n{other}</ul>\n</section>\n',
         f'<section>\n<h2>{e(t["h_missing"])}</h2>\n<p>{e(DATA["searched_" + lang])}.</p>\n</section>\n',
+        f'<section>\n<h2>{e(t["h_unchecked"])}</h2>\n<p>{e(DATA["unchecked_" + lang])}</p>\n</section>\n',
         "</main>\n",
         shell.footer([f'<p><a href="{shell._rel(lang, lang, "lab")}">{e(t["back"])}</a> · {e(t["foot"])}</p>'], lang),
         f'<script src="{p}{shell._versioned("hw-datasets.js")}" defer></script>\n',
