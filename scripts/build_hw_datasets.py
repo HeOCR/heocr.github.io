@@ -34,9 +34,9 @@ T = {
         "totals_note": "Each figure adds only the counts the owners state. “n of m” is how many datasets in the category state it, so the rest are unknown, not zero. A set that only repackages others (CHURRO) is shown in the table but not added. Other overlaps are in the notes, so do not add the categories together; one unit is sometimes columns or images, not pages.",
         "h_table": "The datasets",
         "table_note": "Click a column heading to sort. Each figure links to the page it was taken from. The licence column quotes the owner’s own wording; where a label and the text disagree, the stricter one is used.",
-        "h_other": "Found but not counted",
+        "h_other": "Checked, not usable or not counted",
         "h_missing": "Searched, nothing public found",
-        "h_unchecked": "Not yet checked and open leads",
+        "h_unchecked": "Search coverage and what could not be read",
         "cat": {"free": "Commercial use OK (CC0, CC BY, public domain)", "sa": "Share-alike (CC BY-SA)",
                 "nc": "Non-commercial or research only", "unc": "Unclear or on request"},
         "cat_short": {"free": "Commercial OK", "sa": "Share-alike", "nc": "Non-commercial", "unc": "Unclear"},
@@ -54,9 +54,9 @@ T = {
         "totals_note": "כל מספר מחבר רק את הספירות שהבעלים מציינים. „n מתוך m” הוא מספר המאגרים בקטגוריה שמציינים את הנתון; השאר לא ידועים, לא אפס. מאגר שרק אורז מחדש אחרים (CHURRO) מוצג בטבלה ולא מתווסף. חפיפות אחרות מפורטות בהערות, ולכן אין לחבר את הקטגוריות זו לזו; לפעמים היחידה היא טורים או תמונות ולא עמודים.",
         "h_table": "המאגרים",
         "table_note": "לחיצה על כותרת עמודה ממיינת. כל מספר מקשר לעמוד שממנו נלקח. עמודת הרישיון מצטטת את הנוסח של הבעלים; כשהתווית והטקסט סותרים, נבחר המחמיר.",
-        "h_other": "נמצאו אבל לא נספרו",
+        "h_other": "נבדקו, לא שמישים או לא נספרו",
         "h_missing": "חיפשנו ולא מצאנו מאגר פומבי",
-        "h_unchecked": "עוד לא נבדק וקצוות פתוחים",
+        "h_unchecked": "כיסוי החיפוש ומה שלא ניתן היה לקרוא",
         "cat": {"free": "שימוש מסחרי מותר (CC0‏, CC BY‏, נחלת הכלל)", "sa": "שיתוף בתנאים זהים (CC BY-SA)",
                 "nc": "לא מסחרי או למחקר בלבד", "unc": "לא ברור או לפי בקשה"},
         "cat_short": {"free": "מסחרי מותר", "sa": "שיתוף זהה", "nc": "לא מסחרי", "unc": "לא ברור"},
@@ -137,7 +137,8 @@ def page(lang: str) -> str:
     t = T[lang]
     p = shell.prefix(lang)
     tot = totals()
-    other = "".join(f'<li><strong>{e(o[lang])}.</strong> {e(o["why_" + lang])}</li>\n' for o in DATA["other"])
+    other = "".join(f'<li><strong>{e(o[lang])}.</strong> {e(o["why_" + lang])}'
+                    + (f' <a href="{e(o["url"])}">↗</a>' if o.get("url") else "") + "</li>\n" for o in DATA["other"])
     w = [
         shell.head(lang, e(t["title"]), e(t["desc"]), "hw-datasets").replace(
             '</head>', f'<link rel="stylesheet" href="{p}{shell._versioned("hw-datasets.css")}">\n</head>'),

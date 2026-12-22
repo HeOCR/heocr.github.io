@@ -506,9 +506,9 @@
    }
   },
   {
-   "id": "hash",
-   "name_en": "HASH: Hebrew Archive of Scanned Handwriting (HeOCR)",
-   "name_he": "HASH: ארכיון סריקות כתב יד בעברית (HeOCR)",
+   "id": "hash-pd",
+   "name_en": "HASH: Hebrew Archive of Scanned Handwriting (HeOCR), public-domain scans",
+   "name_he": "HASH: ארכיון סריקות כתב יד בעברית (HeOCR), סריקות בנחלת הכלל",
    "owner": "HeOCR project",
    "owner_url": "https://github.com/HeOCR/hash",
    "url": "https://github.com/HeOCR/hash",
@@ -516,21 +516,49 @@
    "lang_he": "עברית ויידיש, מהמאה ה־18 ואילך",
    "kind_en": "scanned pages, notes and letters; no line transcription",
    "kind_he": "עמודים סרוקים, פתקים ומכתבים; ללא תמלול שורות",
-   "pages": 198,
+   "pages": 417,
    "lines": null,
    "letters": null,
    "words": null,
    "writers": null,
-   "licence_en": "Metadata CC0 1.0; each scan carries its own rights record (see the note)",
-   "licence_he": "מטא־דאטה CC0 1.0; לכל סריקה רשומת זכויות משלה (ראו ההערה)",
+   "licence_en": "Per-scan rights record: public domain (NLI free use 229, Israel 143, Public Domain Mark 44, Ukraine 1); metadata CC0 1.0",
+   "licence_he": "רשומת זכויות לכל סריקה: נחלת הכלל (שימוש חופשי של הספרייה הלאומית 229, ישראל 143, Public Domain Mark ‏44, אוקראינה 1); מטא־דאטה CC0 1.0",
    "licence_url": "https://github.com/HeOCR/hash/blob/main/LICENSE.md",
-   "cat": "sa",
-   "note_en": "Our own public archive. 198 scans ingested (README). The index lists 426 records; per record the rights are public domain (NLI free use 229, Israel 143, Public Domain Mark 44, Ukraine 1) or CC BY-SA 3.0 (9), and all allow commercial use and redistribution. Counted share-alike because of those 9.",
-   "note_he": "הארכיון הפומבי שלנו. 198 סריקות נקלטו (README). באינדקס 426 רשומות; לפי רשומה הזכויות הן נחלת הכלל (שימוש חופשי של הספרייה הלאומית 229, ישראל 143, Public Domain Mark ‏44, אוקראינה 1) או CC BY-SA 3.0 ‏(9), וכולן מתירות שימוש מסחרי והפצה. נספר כשיתוף זהה בגלל ה־9 האלה.",
+   "cat": "free",
+   "note_en": "Our own public archive: 417 of the 426 records in the scan index, all marked commercial use, derivatives and redistribution allowed. The README badge says 198 scans; the index (one record per page, note or letter) is used here. Handwritten Hebrew and Yiddish from the 18th century on; no transcription.",
+   "note_he": "הארכיון הפומבי שלנו: 417 מתוך 426 הרשומות באינדקס הסריקות, כולן מסומנות כמתירות שימוש מסחרי, נגזרות והפצה. תג ה־README מציין 198 סריקות; כאן משתמשים באינדקס (רשומה לכל עמוד, פתק או מכתב). עברית ויידיש בכתב יד מהמאה ה־18 ואילך; ללא תמלול.",
    "size_en": "",
    "size_he": "",
    "basis": {
-    "pages": "https://github.com/HeOCR/hash"
+    "pages": "https://github.com/HeOCR/hash/blob/main/data/index/entries.jsonl"
+   }
+  },
+  {
+   "id": "hash-sa",
+   "name_en": "HASH (HeOCR), CC BY-SA scans",
+   "name_he": "HASH ‏(HeOCR), סריקות CC BY-SA",
+   "owner": "HeOCR project",
+   "owner_url": "https://github.com/HeOCR/hash",
+   "url": "https://github.com/HeOCR/hash",
+   "lang_en": "Hebrew and Yiddish, 18th c. onward",
+   "lang_he": "עברית ויידיש, מהמאה ה־18 ואילך",
+   "kind_en": "scanned pages, notes and letters; no line transcription",
+   "kind_he": "עמודים סרוקים, פתקים ומכתבים; ללא תמלול שורות",
+   "pages": 9,
+   "lines": null,
+   "letters": null,
+   "words": null,
+   "writers": null,
+   "licence_en": "Per-scan rights record: CC BY-SA 3.0 (Wikimedia Commons file pages); metadata CC0 1.0",
+   "licence_he": "רשומת זכויות לכל סריקה: ‏CC BY-SA 3.0 ‏(דפי קבצים ב־Wikimedia Commons); מטא־דאטה CC0 1.0",
+   "licence_url": "https://github.com/HeOCR/hash/blob/main/LICENSE.md",
+   "cat": "sa",
+   "note_en": "The other 9 of the 426 records in the HASH scan index: Commons scans under CC BY-SA 3.0, commercial use allowed with share-alike and attribution.",
+   "note_he": "9 הרשומות הנוספות מתוך 426 באינדקס הסריקות של HASH: סריקות Commons תחת CC BY-SA 3.0, שימוש מסחרי מותר בכפוף לשיתוף זהה וייחוס.",
+   "size_en": "",
+   "size_he": "",
+   "basis": {
+    "pages": "https://github.com/HeOCR/hash/blob/main/data/index/entries.jsonl"
    }
   },
   {
@@ -549,12 +577,12 @@
    "letters": 48,
    "words": null,
    "writers": 2,
-   "licence_en": "Metadata CC0 1.0; each crop inherits the rights of its upstream scan",
-   "licence_he": "מטא־דאטה CC0 1.0; כל גזיר יורש את זכויות הסריקה שממנה נחתך",
+   "licence_en": "Metadata CC0 1.0; every crop inherits its upstream scan’s rights (public domain: Public Domain Mark 30, Israel 18)",
+   "licence_he": "מטא־דאטה CC0 1.0; כל גזיר יורש את זכויות הסריקה שלו (נחלת הכלל: Public Domain Mark ‏30, ישראל 18)",
    "licence_url": "https://github.com/HeOCR/hletterscript",
-   "cat": "sa",
-   "note_en": "Our own public seed set: 48 crops from 2 writers covering 25 letter forms, cut from HASH scans. Rights are inherited per crop from HASH, so it is counted share-alike like HASH.",
-   "note_he": "קבוצת זרע פומבית שלנו: 48 גזירים מ־2 כותבים, 25 צורות אות, נחתכו מסריקות HASH. הזכויות עוברות בירושה לכל גזיר מ־HASH, ולכן נספר כשיתוף זהה כמו HASH.",
+   "cat": "free",
+   "note_en": "Our own public seed set: 48 crops from 2 writers covering 25 letter forms, cut from HASH scans. All 48 crops come from public-domain scans (per-crop rights in the index).",
+   "note_he": "קבוצת זרע פומבית שלנו: 48 גזירים מ־2 כותבים, 25 צורות אות, נחתכו מסריקות HASH. כל 48 הגזירים מסריקות בנחלת הכלל (זכויות לכל גזיר באינדקס).",
    "size_en": "",
    "size_he": "",
    "basis": {
@@ -617,62 +645,120 @@
  ],
  "other": [
   {
-   "en": "Mirrors and copies of the sets above (HHD on Hugging Face and Kaggle; Pinkas line crops)",
-   "he": "עותקים של המאגרים שלמעלה (HHD ב־Hugging Face וב־Kaggle; גזירי שורות של פנקס)",
-   "why_en": "Same data; counted once.",
-   "why_he": "אותם נתונים; נספרים פעם אחת."
+   "en": "EPHE-PSL 2023 ground truth (about 75,000 pages, 244 manuscripts)",
+   "he": "אמת המידה של EPHE-PSL מ־2023 (כ־75,000 עמודים, 244 כתבי יד)",
+   "why_en": "A plan, not a release: the paper says the data will be reconstructed from Kennicott’s apparatus and published later. No public copy was found on Zenodo, GitHub or Hugging Face; the Kennicott repository holds the apparatus as text only.",
+   "why_he": "תוכנית ולא פרסום: המאמר אומר שהנתונים ייבנו מחדש מהמנגנון של קניקוט ויפורסמו בהמשך. לא נמצא עותק פומבי ב־Zenodo, GitHub או Hugging Face; במאגר Kennicott יש רק את המנגנון כטקסט.",
+   "url": "https://ceur-ws.org/Vol-3558/paper6310.pdf"
   },
   {
-   "en": "VML-HP, the original 537-page set",
-   "he": "VML-HP המקורי, 537 עמודים",
-   "why_en": "The download link is dead; VML-HP-ext replaces it.",
-   "why_he": "קישור ההורדה מת; VML-HP-ext מחליף אותו."
+   "en": "Dybbuk Yiddish handwriting model (19,361 lines, 652 pages)",
+   "he": "מודל כתב היד היידי Dybbuk ‏(19,361 שורות, 652 עמודים)",
+   "why_en": "The Transkribus page states the training size but links no data and no licence; the project site says an open database is “coming soon”.",
+   "why_he": "בעמוד Transkribus מצוין גודל האימון, אך אין קישור לנתונים ואין רישיון; אתר הפרויקט כותב שמאגר פתוח יגיע „בקרוב”.",
+   "url": "https://www.transkribus.org/model/the-dybbuk-for-yiddish-handwriting"
   },
   {
-   "en": "Machine-made transcripts of Geniza, Tétouan registers and MarineLives Yiddish letters",
-   "he": "תמלולי מכונה של הגניזה, פנקסי טטואן ומכתבי יידיש של MarineLives",
-   "why_en": "Text only, no images, not human ground truth.",
-   "why_he": "טקסט בלבד, ללא תמונות, לא אמת מידה אנושית."
+   "en": "Models without published training data: BiblIA models, MiDRASH Geniza 01, Rediscover Genizah, Solitreo-HTR, Vilne model repository, and the Transkribus models Pinkas Brody, IGRA, Heb Sefaradic, Mame Loshn Maven and Yiddish to Latin",
+   "he": "מודלים בלי נתוני אימון מפורסמים: מודלי BiblIA‏, ‏MiDRASH Geniza 01‏, ‏Rediscover Genizah‏, ‏Solitreo-HTR, מאגר מודל וילנה, ומודלי Transkribus ‏Pinkas Brody‏, IGRA‏, Heb Sefaradic‏, Mame Loshn Maven ו־Yiddish to Latin",
+   "why_en": "Models only; no ground truth to count (the Solitreo-HTR images are unpublished).",
+   "why_he": "מודלים בלבד; אין אמת מידה לספירה (תמונות Solitreo-HTR לא פורסמו).",
+   "url": "https://zenodo.org/records/18732245"
   },
   {
-   "en": "Princeton Geniza Project transcriptions (CC BY)",
-   "he": "תמלולי פרויקט הגניזה של פרינסטון (CC BY)",
-   "why_en": "Human transcriptions of whole documents, no page images; the unit is documents.",
-   "why_he": "תמלולים אנושיים של מסמכים שלמים, ללא תמונות עמודים; היחידה היא מסמכים."
+   "en": "MiDRASH automatic transcriptions of the Cairo Geniza (CC BY 4.0) and the two Tétouan registers (CC0)",
+   "he": "תמלולי מכונה של המידרש (MiDRASH) לגניזה הקהירית (CC BY 4.0) ושני פנקסי טטואן (CC0)",
+   "why_en": "Machine output, not human ground truth (the owners call the Geniza data preliminary and imperfect); the Tétouan scans are not included.",
+   "why_he": "פלט מכונה ולא אמת מידה אנושית (הבעלים מכנים את נתוני הגניזה ראשוניים ולא מושלמים); סריקות טטואן לא כלולות.",
+   "url": "https://zenodo.org/records/17734473"
+  },
+  {
+   "en": "MarineLives Gavin Yiddish (Hugging Face, two text files)",
+   "he": "MarineLives Gavin Yiddish ‏(Hugging Face, שני קובצי טקסט)",
+   "why_en": "Text only (98 paragraph rows and a CSV of lines), no images, no card, no licence.",
+   "why_he": "טקסט בלבד (98 שורות פסקאות וקובץ CSV של שורות), ללא תמונות, ללא כרטיס, ללא רישיון.",
+   "url": "https://huggingface.co/datasets/MarineLives/Gavin_yiddish_raw_HTR_and_groundtruth_paragraphs"
+  },
+  {
+   "en": "Library portals: YIVO, Cambridge Digital Library, Fragmentarium, Friedberg Genizah Project, NLI Ktiv",
+   "he": "פורטלי ספריות: YIVO‏, ספריית קיימברידג׳ הדיגיטלית, Fragmentarium‏, פרויקט פרידברג לגניזה, כתבי היד של הספרייה הלאומית",
+   "why_en": "Images and catalogue data, no transcription or bulk export. YIVO allows viewing and personal use only; Fragmentarium images are free for non-commercial use (metadata CC BY); the Friedberg terms forbid downloading images. The YIVO, Cambridge and National Library pages blocked automatic reading, so their terms come from search snippets.",
+   "why_he": "תמונות ונתוני קטלוג, ללא תמלול או ייצוא כמותי. YIVO מתירה צפייה ושימוש אישי בלבד; תמונות Fragmentarium חופשיות לשימוש לא מסחרי (מטא־דאטה CC BY); תנאי פרידברג אוסרים הורדת תמונות. עמודי YIVO, קיימברידג׳ והספרייה הלאומית חסמו קריאה אוטומטית, ולכן תנאיהם מתוך קטעי חיפוש.",
+   "url": "https://fragmentarium.ms/pages/terms"
   },
   {
    "en": "Samaritan-script sets on Hugging Face (labels in Hebrew letters)",
    "he": "מאגרי כתב שומרוני ב־Hugging Face ‏(תוויות באותיות עבריות)",
    "why_en": "The writing is Samaritan script, not Hebrew script; for example 1,374 pages and 40,219 lines in one set (CC BY 4.0).",
-   "why_he": "הכתב הוא שומרוני ולא עברי; למשל 1,374 עמודים ו־40,219 שורות במאגר אחד (CC BY 4.0)."
+   "why_he": "הכתב הוא שומרוני ולא עברי; למשל 1,374 עמודים ו־40,219 שורות במאגר אחד (CC BY 4.0).",
+   "url": "https://huggingface.co/datasets/samaritan-ai/samaritan_hebrew_LightOnOcr"
   },
   {
-   "en": "Models whose training data is not published (several Transkribus models for Yiddish, Ladino and Hebrew; Vilne, MiDRASH and Rediscover Genizah models; Solitreo-HTR)",
-   "he": "מודלים שנתוני האימון שלהם לא פורסמו (כמה מודלים של Transkribus ליידיש, לדינו ועברית; מודלי וילנה, MiDRASH ו־Rediscover Genizah; Solitreo-HTR)",
-   "why_en": "No ground truth to count.",
-   "why_he": "אין אמת מידה לספירה."
+   "en": "netanel-fahima/heb-htr-data (Hugging Face)",
+   "he": "netanel-fahima/heb-htr-data ‏(Hugging Face)",
+   "why_en": "One 475 MB zip, created 2026-05-10; no card, no licence, no language tag, no text labels. The viewer’s 50,831 rows are an unreliable guess (it parsed a JSON file as an image); the only hint is an inner folder called real_handwriting_v10. Not verified as handwriting; not countable.",
+   "why_he": "קובץ zip יחיד של 475 MB, נוצר ב־2026-05-10; ללא כרטיס, רישיון, תג שפה או תוויות טקסט. 50,831 השורות בצופה הן ניחוש לא אמין (הוא פירש קובץ JSON כתמונה); הרמז היחיד הוא תיקייה פנימית בשם real_handwriting_v10. לא אומת ככתב יד; לא ניתן לספירה.",
+   "url": "https://huggingface.co/datasets/netanel-fahima/heb-htr-data"
   },
   {
-   "en": "Hebrew Scripts (Mendeley), sivan22 word set, toRoll annotations",
-   "he": "Hebrew Scripts ‏(Mendeley), מאגר המילים של sivan22, הערות toRoll",
+   "en": "NuBerea Dead Sea Scrolls and Samaritan Pentateuch (Hugging Face)",
+   "he": "NuBerea: מגילות מדבר יהודה והתורה השומרונית ‏(Hugging Face)",
+   "why_en": "Gated by approval; content could not be read, and both are probably text.",
+   "why_he": "חסומים באישור; לא ניתן היה לקרוא את התוכן, וסביר ששניהם טקסט.",
+   "url": "https://huggingface.co/datasets/NuBerea/dead-sea-scrolls"
+  },
+  {
+   "en": "Printed or non-Hebrew sets: Vaybertaytsh and YidTakNL (printed Yiddish), HisFrag20 writer retrieval, Latin CLAMM sets, printed Ladino periodicals",
+   "he": "מאגרי דפוס או לא עבריים: Vaybertaytsh ו־YidTakNL ‏(יידיש מודפסת), ‏HisFrag20 לאחזור כותבים, מאגרי CLAMM הלטיניים, עיתוני לדינו מודפסים",
+   "why_en": "Not handwriting in Hebrew letters, or no Hebrew content stated.",
+   "why_he": "לא כתב יד באותיות עבריות, או שלא מצוין תוכן עברי.",
+   "url": "https://zenodo.org/records/3893807"
+  },
+  {
+   "en": "Records that are papers, notes or tables: other MiDRASH and Geniza Zenodo records, the Arad and Samaria ostraca tables (paleo-Hebrew, no images), single documents on Harvard Dataverse, Tikkoun Sofrim’s Dataverse deposit",
+   "he": "רשומות שהן מאמרים, הערות או טבלאות: רשומות Zenodo נוספות של MiDRASH והגניזה, טבלאות האוסטרקונים של ערד והשומרון (עברית קדומה, ללא תמונות), מסמכים בודדים ב־Harvard Dataverse, הפקדת Tikkoun Sofrim ב־Dataverse",
+   "why_en": "No handwriting images with transcription; Tikkoun Sofrim has no public ground truth, only abstracts and posters.",
+   "why_he": "אין תמונות כתב יד עם תמלול; ל־Tikkoun Sofrim אין אמת מידה פומבית, רק תקצירים וכרזות.",
+   "url": "https://dataverse.nl/dataset.xhtml?persistentId=doi:10.34894/THXK32"
+  },
+  {
+   "en": "Synthetic or font-made sets (DiffusionPen, yiddish_synth_v2, bsesic/HebrewManuscripts)",
+   "he": "מאגרים סינתטיים או מבוססי גופנים (DiffusionPen‏, yiddish_synth_v2‏, bsesic/HebrewManuscripts)",
+   "why_en": "Not real handwriting.",
+   "why_he": "לא כתב יד אמיתי.",
+   "url": "https://huggingface.co/datasets/bsesic/HebrewManuscripts"
+  },
+  {
+   "en": "Mirrors and copies of listed sets (HHD on Hugging Face and Kaggle, Pinkas line crops, Zenodo HTR Winter School copy)",
+   "he": "עותקים של מאגרים שברשימה (HHD ב־Hugging Face וב־Kaggle, גזירי שורות של פנקס, עותק Zenodo של בית הספר החורפי ל־HTR)",
+   "why_en": "Same data; counted once.",
+   "why_he": "אותם נתונים; נספרים פעם אחת.",
+   "url": "https://huggingface.co/datasets/sivan22/hhd"
+  },
+  {
+   "en": "VML-HP (the original 537-page set)",
+   "he": "VML-HP המקורי (537 עמודים)",
+   "why_en": "The download link is dead; VML-HP-ext replaces it.",
+   "why_he": "קישור ההורדה מת; VML-HP-ext מחליף אותו.",
+   "url": "https://link.springer.com/chapter/10.1007/978-3-030-86337-1_14"
+  },
+  {
+   "en": "Hebrew Scripts (Mendeley), the sivan22 word set, toRoll annotations",
+   "he": "Hebrew Scripts ‏(Mendeley), מאגר המילים של sivan22‏, הערות toRoll",
    "why_en": "Not confirmed as Hebrew handwriting with usable counts, or annotations only.",
-   "why_he": "לא אושר ככתב יד עברי עם מספרים שימושיים, או הערות בלבד."
+   "why_he": "לא אושר ככתב יד עברי עם מספרים שימושיים, או הערות בלבד.",
+   "url": "https://data.mendeley.com/datasets/hjbrf25mwx/1"
   },
   {
-   "en": "Tétouan Jewish registers (two Zenodo deposits, CC0)",
-   "he": "פנקסי הקהילה היהודית בטטואן (שני מאגרים ב־Zenodo, CC0)",
-   "why_en": "Machine transcription tables only, mostly low confidence; the scans are not included.",
-   "why_he": "טבלאות תמלול מכונה בלבד, ברובן בביטחון נמוך; הסריקות לא כלולות."
-  },
-  {
-   "en": "Gated or unlabelled Hugging Face sets: NuBerea Dead Sea Scrolls and Samaritan Pentateuch (approval needed), netanel-fahima/heb-htr-data (50,831 rows, no card)",
-   "he": "מאגרי Hugging Face חסומים או ללא כרטיס: NuBerea מגילות מדבר יהודה והתורה השומרונית (נדרש אישור), ‏netanel-fahima/heb-htr-data ‏(50,831 שורות, ללא כרטיס)",
-   "why_en": "Content or licence could not be read without approval; contents unverified.",
-   "why_he": "אי אפשר לקרוא תוכן או רישיון בלי אישור; התוכן לא אומת."
+   "en": "Competitions (ICFHR, ICDAR, Kaggle)",
+   "he": "תחרויות (ICFHR‏, ICDAR‏, Kaggle)",
+   "why_en": "No Hebrew handwriting competition dataset beyond HHD (listed). ICDAR 2025 FEST does not say it has Hebrew.",
+   "why_he": "אין מאגר תחרות לכתב יד עברי מלבד HHD (ברשימה). ICDAR 2025 FEST אינו מציין שיש בו עברית.",
+   "url": "https://sites.google.com/view/avml-lab-fest-icdar2025"
   }
  ],
  "searched_en": "online pen or stylus sets, signatures, administrative forms, children’s and dysgraphia sets, Judeo-Persian, Judeo-Tat and Karaite handwriting, Ladino line sets (the Solitreo-HTR images are unpublished), Kaggle Hebrew letter or digit sets other than the HHD age copy",
  "searched_he": "מאגרי עט מקוון או סטיילוס, חתימות, טפסי מינהל, מאגרי ילדים ודיסגרפיה, כתב יד יהודי־פרסי, יהודי־תאתי וקראי, מאגרי שורות בלדינו (תמונות Solitreo-HTR לא פורסמו), מאגרי אותיות או ספרות עבריות ב־Kaggle מלבד העותק של HHD_age",
- "unchecked_en": "Not read in this pass: Dryad, OSF, data.gov.il, Harvard Dataverse and Dataverse.nl; GitHub topic pages were only partly checked (rate limit). Open leads: whether the roughly 75,000-page ground truth of the 2023 HTR paper from EPHE-PSL was ever released; whether the 19,361-line ground truth behind the Dybbuk Yiddish model is public; Cambridge Digital Library, Fragmentarium and YIVO pages were not read directly. Tikkoun Sofrim and the MiDRASH Geniza outputs were checked: no public human ground truth.",
- "unchecked_he": "לא נקראו בסבב הזה: Dryad, ‏OSF, ‏data.gov.il, ‏Harvard Dataverse ו־Dataverse.nl; דפי הנושאים ב־GitHub נבדקו חלקית (מגבלת קצב). קצוות פתוחים: האם אמת המידה של כ־75,000 עמודים ממאמר ה־HTR של EPHE-PSL מ־2023 פורסמה אי פעם; האם אמת המידה של 19,361 שורות מאחורי מודל היידיש Dybbuk פומבית; ספריית קיימברידג׳ הדיגיטלית, Fragmentarium ו־YIVO לא נקראו ישירות. Tikkoun Sofrim ופלטי הגניזה של MiDRASH נבדקו: אין אמת מידה אנושית פומבית."
+ "unchecked_en": "Searched without result in this pass: Dryad (no relevant record), OSF (no relevant record), Harvard Dataverse and DataverseNL, figshare and fourteen Zenodo queries. Mendeley Data and Kaggle have no public search without login, so only known records were read. Still not readable by automatic fetch: the YIVO, Cambridge Digital Library and National Library of Israel pages (terms taken from search snippets). Vilne Yiddish is the only set found that was announced and then published.",
+ "unchecked_he": "נחפשו ללא תוצאה בסבב הזה: Dryad ‏(אין רשומה רלוונטית), ‏OSF ‏(אין רשומה רלוונטית), ‏Harvard Dataverse ו־DataverseNL, ‏figshare וארבע־עשרה שאילתות Zenodo. ל־Mendeley Data ול־Kaggle אין חיפוש פומבי בלי התחברות, ולכן נקראו רק רשומות מוכרות. עדיין לא ניתן לקרוא אוטומטית: עמודי YIVO‏, ספריית קיימברידג׳ הדיגיטלית והספרייה הלאומית (התנאים מקטעי חיפוש). וילנה־יידיש היא המאגר היחיד שנמצא שהוכרז ואז פורסם."
 }
