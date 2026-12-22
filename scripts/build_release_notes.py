@@ -30,10 +30,12 @@ GROUPS = [  # (id, repos, tag test)
     ("proofreader", "heocr-proofreader", lambda tag: True),
 ]
 
+LINKED = {"engine", "ios"}  # developers read the engine's GitHub page; an iOS entry links to the App Store. App users stay on our site.
+
 T = {
     "en": {
         "title": "Release notes", "desc": "What changed for users in each HeOCR release: the engine, the desktop and Android apps, and HeOCR Proofreader.",
-        "lede": "One line per release, newest first. The full text of each release is on GitHub.",
+        "lede": "One line per release, newest first. For developers: the full text of each engine version is on GitHub.",
         "groups": {"engine": "Engine (heocr, Python)", "desktop": "Desktop app (Windows and macOS)", "android": "Android app", "ios": "iPhone and iPad app",
                    "proofreader": "HeOCR Proofreader"},
         "pre": "pre-release", "bench": "Benchmark pages",
@@ -42,7 +44,7 @@ T = {
     },
     "he": {
         "title": "הערות גרסה", "desc": "מה השתנה למשתמשים בכל גרסה של HeOCR: המנוע, אפליקציות המחשב והאנדרואיד, ו־HeOCR Proofreader.",
-        "lede": "שורה אחת לכל גרסה, החדשה ראשונה. הטקסט המלא של כל גרסה נמצא ב־GitHub.",
+        "lede": "שורה אחת לכל גרסה, החדשה ראשונה. למפתחים: הטקסט המלא של כל גרסת מנוע נמצא ב־GitHub.",
         "groups": {"engine": "המנוע (heocr, פייתון)", "desktop": "אפליקציית המחשב (Windows ו־macOS)", "android": "אפליקציית האנדרואיד", "ios": "אפליקציית האייפון והאייפד",
                    "proofreader": "HeOCR Proofreader"},
         "pre": "גרסת ניסיון", "bench": "דפי המדדים",
@@ -71,7 +73,7 @@ def section(lang: str, gid: str, items: list[dict]) -> str:
         pre = f' <small class="muted">{e(t["pre"])}</small>' if x.get("prerelease") else ""
         bench = f'<br><small class="muted">{e(x["benchmark"][lang])}</small>' if x.get("benchmark") else ""
         name = f'<bdi dir="ltr">{e(label(x))}</bdi>'
-        name = f'<a href="{e(x["url"])}">{name}</a>' if x["url"] else name     # the App Store link is added at release
+        name = f'<a href="{e(x["url"])}">{name}</a>' if x["url"] and gid in LINKED else name
         rows.append(f'<li>{name} '
                     f'<time datetime="{x["date"]}">{x["date"]}</time>{pre} — {e(x[lang])}{bench}</li>\n')
     return f'<section id="{gid}">\n<h2>{e(t["groups"][gid])}</h2>\n<ul class="release-notes">\n{"".join(rows)}</ul>\n</section>\n'

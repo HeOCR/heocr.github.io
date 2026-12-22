@@ -29,7 +29,7 @@ T = {
   "th": ["מודל", "גרסה", "גודל", "רישיון", ""], "get": "הורדה",
   "choose_model": "איזה לבחור? בדרך כלל <code>heocr-tess-oldprint</code>: אליו שייכות התוצאות שפרסמנו. <code>heocr-tess-oldprint-full</code> אומן גם על עמודים ממערכי המבחן הפומביים, ולכן אין לו ציון בלתי תלוי.",
   "links": [("repo", "הקוד ב־GitHub", "https://github.com/HeOCR/heocr"), ("model", "המודלים ב־Hugging Face", "https://huggingface.co/HeOCR"), ("terminal", "PyPI", "https://pypi.org/project/heocr/")],
-  "lic": "קוד ומודלים ברישיון Apache-2.0 · נתונים פתוחים ב־CC0", "all": "כל הגרסאות ב־GitHub", "sums": "SHA-256", "sum_none": "בדף הגרסה",
+  "lic": "קוד ומודלים ברישיון Apache-2.0 · נתונים פתוחים ב־CC0", "all": "מה חדש בכל גרסה", "sums": "SHA-256", "sum_none": "בדף הגרסה",
  },
  "en": {
   "title": "Download HeOCR", "tag": "h1 · 0.99",
@@ -59,7 +59,7 @@ T = {
   "th": ["Model", "Version", "Size", "Licence", ""], "get": "Download",
   "choose_model": "Which one? Usually <code>heocr-tess-oldprint</code>: our published results belong to it. <code>heocr-tess-oldprint-full</code> was also trained on pages from our public test sets, so it has no independent score.",
   "links": [("repo", "Code on GitHub", "https://github.com/HeOCR/heocr"), ("model", "Models on Hugging Face", "https://huggingface.co/HeOCR"), ("terminal", "PyPI", "https://pypi.org/project/heocr/")],
-  "lic": "Code and models under Apache-2.0 · open data under CC0", "all": "All versions on GitHub", "sums": "SHA-256", "sum_none": "on the release page",
+  "lic": "Code and models under Apache-2.0 · open data under CC0", "all": "What’s new in each version", "sums": "SHA-256", "sum_none": "on the release page",
  },
 }
 
