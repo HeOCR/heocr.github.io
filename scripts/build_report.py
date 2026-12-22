@@ -44,7 +44,7 @@ T = {
 
 def page(lang: str) -> str:
     t = T[lang]
-    body = "\r\n".join(line for q in t["questions"] for line in (q, "")) + t["private"][1].split(",")[0].rstrip(".") + "."
+    body = "\r\n".join(line for q in t["questions"] for line in (q, "")) + "\r\n" + t["private"][1].split(",")[0].rstrip(".") + "."
     mail = f"mailto:{EMAIL}?subject={quote(t['subject'], safe='')}&body={quote(body, safe='')}"
     return "".join([
         shell.head(lang, e(t["title"]), e(t["desc"]), "report"), shell.header(lang, "report"),
