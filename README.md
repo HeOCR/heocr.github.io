@@ -180,6 +180,8 @@ python3 scripts/build_proofreader.py --check
 python3 scripts/build_proofreader.py --check-release
 ```
 
+`scripts/build_report.py` generates `report.html` and `en/report.html`, which the apps open from "Report a problem".
+
 `scripts/build_proofreader_guide.py` generates `proofreader-guide.html`, the
 Hebrew volunteer guide. It has no English version: its language switch leads
 to the English Proofreader page. Its screenshots (`assets/proofreader/guide/`)

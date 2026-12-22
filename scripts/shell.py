@@ -38,6 +38,7 @@ LINKED_PAGES = PAGES | {"lab": "lab/", "hw-datasets": "handwriting-datasets.html
                        "proofreader-guide": "proofreader-guide.html",  # Hebrew only, linked from the Hebrew Proofreader page
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
                        "help": "help.html", "tool": "which-tool.html",
+                       "report": "report.html",  # opened by the apps' "Report a problem"
                        "releases": "release-notes.html",  # generated from the GitHub releases
                        "about": "about.html", "how_built": "how-heocr-is-built.html"}  # About: linked first in every footer
 # Launch switch: True puts the help button in every header and on the home page, and lets search engines list the help page.
