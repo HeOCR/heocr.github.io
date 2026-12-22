@@ -128,7 +128,7 @@ class LabMap(unittest.TestCase):
             self.assertIn('href="../lab/" aria-current="page"', page)
             self.assertNotIn("eval_refs", page)
             self.assertNotIn("restricted-eval", page)
-            self.assertNotIn("foot-partner", page)
+            self.assertIn('<a href="../about.html">', page)
             self.assertEqual(page.count('role="tab"'), len(lab.TRACKS))
             bench = (lab.ROOT / lab.shell.site_path(lang, "bench")).read_text()
             for fragment in re.findall(r'benchmarks.html#([^"]+)', page):

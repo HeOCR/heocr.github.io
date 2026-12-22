@@ -43,7 +43,7 @@ T = {
         "cols": {"name": "Dataset", "owner": "Owner", "lang": "Language and period", "kind": "Type", "pages": "Pages", "lines": "Lines",
                  "letters": "Letters", "words": "Words", "writers": "Writers", "licence": "Licence as stated", "note": "Note"},
         "sets": "datasets", "of": "of", "sort": "Sort by", "none": "no figure stated",
-        "back": "Lab", "foot": "The data file is scripts/hw_datasets.json in the site repository.",
+        "foot": "The data file is scripts/hw_datasets.json in the site repository.",
     },
     "he": {
         "title": "מאגרי כתב יד באותיות עבריות",
@@ -63,7 +63,7 @@ T = {
         "cols": {"name": "מאגר", "owner": "בעלים", "lang": "שפה ותקופה", "kind": "סוג", "pages": "עמודים", "lines": "שורות",
                  "letters": "אותיות", "words": "מילים", "writers": "כותבים", "licence": "רישיון כפי שמצוין", "note": "הערה"},
         "sets": "מאגרים", "of": "מתוך", "sort": "מיון לפי", "none": "אין מספר מצוין",
-        "back": "מעבדה", "foot": "קובץ הנתונים הוא scripts/hw_datasets.json במאגר האתר.",
+        "foot": "קובץ הנתונים הוא scripts/hw_datasets.json במאגר האתר.",
     },
 }
 
@@ -146,12 +146,12 @@ def page(lang: str) -> str:
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>\n<p class="note">{e(t["checked"])}</p>'),
         '<main id="main" class="wrap doc hw">\n',
         f'<section>\n<h2>{e(t["h_totals"])}</h2>\n<p class="note">{e(t["totals_note"])}</p>\n{totals_html(t, tot)}</section>\n',
-        f'<section>\n<h2>{e(t["h_table"])}</h2>\n<p class="note">{e(t["table_note"])}</p>\n{table_html(lang, t)}</section>\n',
+        f'<section>\n<h2>{e(t["h_table"])}</h2>\n<p class="note">{e(t["table_note"])}</p>\n{table_html(lang, t)}<p class="note">{e(t["foot"])}</p>\n</section>\n',
         f'<section>\n<h2>{e(t["h_other"])}</h2>\n<ul class="hw-other">\n{other}</ul>\n</section>\n',
         f'<section>\n<h2>{e(t["h_missing"])}</h2>\n<p>{e(DATA["searched_" + lang])}.</p>\n</section>\n',
         f'<section>\n<h2>{e(t["h_unchecked"])}</h2>\n<p>{e(DATA["unchecked_" + lang])}</p>\n</section>\n',
         "</main>\n",
-        shell.footer([f'<p><a href="{shell._rel(lang, lang, "lab")}">{e(t["back"])}</a> · {e(t["foot"])}</p>'], lang),
+        shell.footer(lang),
         f'<script src="{p}{shell._versioned("hw-datasets.js")}" defer></script>\n',
         shell.tail(lang),
     ]

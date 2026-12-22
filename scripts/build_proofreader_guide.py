@@ -132,7 +132,7 @@ def page() -> str:
         '<p><a href="privacy.html#proofreader">עוד על כך בעמוד הפרטיות</a></p></section>\n'
         + '<p class="note">בצילומי המסך: עמוד מתוך „בימים ההם” מאת יהודה שטיינברג (1905), ספר בנחלת הכלל. '
         'הצילומים מגרסה <bdi>0.1.0-beta.32</bdi>.</p>\n'
-        + cta.next_help("he", "proofreader_next") + "</main>\n" + shell.footer([], "he") + shell.tail("he"))
+        + cta.next_help("he", "proofreader_next") + "</main>\n" + shell.footer("he") + shell.tail("he"))
 
 
 def main() -> None:

@@ -323,7 +323,7 @@ def page(lang: str, version: dict, samples: list[dict]) -> str:
         + disclosure(t["limits"], f'<p>{e(t["limits_text"])}</p>')
         + disclosure(t["privacy"], donations + privacy)
         + section(t, "advanced", advanced)
-        + cta.next_help(lang, "proofreader_next") + "</main>\n" + shell.footer([], lang) + shell.tail(lang)
+        + cta.next_help(lang, "proofreader_next") + "</main>\n" + shell.footer(lang) + shell.tail(lang)
     )
 
 

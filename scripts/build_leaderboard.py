@@ -316,7 +316,7 @@ def page(lang, data):
         pending,
         submission,
         "</main>",
-        shell.footer([f"<p>{links}</p>"], lang),
+        shell.footer(lang),
         shell.tail(lang),
     ))
 
