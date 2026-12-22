@@ -684,7 +684,8 @@ class FourTablesTest(unittest.TestCase):
     def test_the_combined_and_old_figures_are_0_4_19s_own(self):
         # 12-22, eval: official publications, the combined view, old books and unpointed literature show 0.4.19's own figures
         cells = self.config["cells"]
-        kept = self.release["kept"]["literature"]["ours"][f.runs_version(self.data)]
+        kept = self.release["kept"]["literature"]["ours"][self.current]
+        self.assertEqual(round(self.release["kept"]["literature"]["ours"]["0.4.12"]["unpointed"]["value"], 2), 3.88)    # its own entry stays
         self.assertEqual([round(cells[k]["value"], 2) for k in (f"p-hist-open|{f.HEOCR}|filtered", f"p-hist-open|{f.HEOCR}|all",
                                                                     f"pby-h-open|{f.HEOCR}|consonantal")], [12.65, 12.83, 4.02])
         self.assertEqual({kept[c]["value"] for c in ("unpointed", "by_book")}, {cells[f"pby-h-open|{f.HEOCR}|consonantal"]["value"]})
@@ -767,8 +768,8 @@ class FourTablesTest(unittest.TestCase):
                 self.assertNotIn("identical text" if lang == "en" else "טקסט זהה", html)
                 caveat = self.config["sets"]["pby-h-open"]["view_notes"][f'heocr-{self.release["previous_version"]}'][0][lang]
                 self.assertIn(f.e(caveat), ours[self.current][2])
-                for version, row in ours.items():                            # the figures of the runs the shown release carries
-                    self.assertEqual(self.values(row[3])[:1], [f'{kept["ours"][f.runs_version(self.data)]["unpointed"]["value"]:.2f}%'])
+                for version, row in ours.items():                            # the shown release's own figures
+                    self.assertEqual(self.values(row[3])[:1], [f'{kept["ours"][self.current]["unpointed"]["value"]:.2f}%'])
 
     def test_the_identical_text_line_needs_equal_counts(self):
         import kept_rows
