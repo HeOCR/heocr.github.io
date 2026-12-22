@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הערות גרסה</title>
+<meta name="description" content="מה השתנה למשתמשים בכל גרסה של HeOCR: המנוע, אפליקציות המחשב והאנדרואיד, ו־HeOCR Proofreader.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+Hebrew:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="heocr-cta.css?v=21988e13fd">
+<script>(function(){try{if(localStorage.getItem("heocr-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}})()</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HeOCR">
+<meta property="og:title" content="הערות גרסה">
+<meta property="og:description" content="מה השתנה למשתמשים בכל גרסה של HeOCR: המנוע, אפליקציות המחשב והאנדרואיד, ו־HeOCR Proofreader.">
+<meta property="og:url" content="https://heocr.org/release-notes.html">
+<meta property="og:image" content="https://heocr.org/og-image-he-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://heocr.org/release-notes.html">
+<link rel="alternate" hreflang="he" href="https://heocr.org/release-notes.html">
+<link rel="alternate" hreflang="en" href="https://heocr.org/en/release-notes.html">
+<link rel="alternate" hreflang="x-default" href="https://heocr.org/release-notes.html">
+</head>
+<body class="site">
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="./" aria-label="HeOCR"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+<nav class="site-nav" aria-label="ניווט באתר"><a href="download.html">הורדה</a><a href="integrations.html">שילובים</a><a href="benchmarks.html">מדדי ביצועים</a><a href="datasets.html">מאגרי נתונים</a><a href="htext.html">מאגרי טקסט</a><a href="lab/">מעבדה</a><a href="rights.html">זכויות והסרה</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>אני רוצה לעזור!</a></nav>
+<div class="tools">
+<div class="lang-toggle" role="group" aria-label="שפה / Language">
+<span aria-current="page" lang="he">עברית</span>
+        <a href="en/release-notes.html" lang="en" hreflang="en">English</a>
+</div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"><svg class="ico i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.6 5.6 0 0 1 6.4 3 5.6 5.6 0 1 0 13 9.6z"></path></svg><svg class="ico i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"></path></svg><span class="label">מצב לילה</span></button>
+</div>
+</div>
+</header>
+<div class="band gridband"><div class="wrap page-head">
+<h1><span class="bb" data-tag="h1 · 0.99">הערות גרסה</span></h1>
+<p class="lede">שורה אחת לכל גרסה, החדשה ראשונה. הטקסט המלא של כל גרסה נמצא ב־GitHub.</p>
+</div></div>
+<main id="main" class="wrap doc">
+<section id="engine">
+<h2>המנוע (heocr, פייתון)</h2>
+<ul class="release-notes">
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.22"><bdi dir="ltr">0.4.22</bdi></a> <time datetime="2026-12-21">2026-12-21</time> — בטלפון, ניסיון הקריאה השני של כתב יד בעמוד פועל כעת; אין שינוי בהתקנות למחשב ולשרת.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.21"><bdi dir="ltr">0.4.21</bdi></a> <time datetime="2026-12-20">2026-12-20</time> — שורות כתב יד מודרני בודדות מגיעות לקורא כתב היד לעתים קרובות יותר, ופרוזה מנוקדת חלקית נקראת טוב יותר.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.20"><bdi dir="ltr">0.4.20</bdi></a> <time datetime="2026-12-20">2026-12-20</time> — קוד כתב היד מתאים עכשיו לטלפון, רשימות ממוספרות ב-PDF נקראות כפריטי רשימה, ותמונת שורה קטנה מאוד כבר לא מקריסה את הקורא.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.19"><bdi dir="ltr">0.4.19</bdi></a> <time datetime="2026-12-19">2026-12-19</time> — קבצים דיגיטליים נקראים נאמנה יותר: הערות סיום ב-PDF, סוגריים סביב מזהים לטיניים, תיבות טקסט ב-PowerPoint ורשימות ב-DOCX, ודפי כתב יד עתיק נקראים במסלול כתב היד.<br><small class="muted">מפיקה בדיוק את אותו טקסט כמו 0.4.18 בקלטים של PH1, PS-v1 ו־P-mod-open, ולכן הנתונים לא השתנו.</small></li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.18"><bdi dir="ltr">0.4.18</bdi></a> <time datetime="2026-12-19">2026-12-19</time> — תיקונים נפוצים בסריקות עבריות, וטבלאות וטפסים סרוקים נשמרים טוב יותר, כולל המשך טבלה בין עמודים.<br><small class="muted">מפיקה בדיוק את אותו טקסט כמו 0.4.17 בקלטים של PH1, PS-v1 ו־P-mod-open, ולכן הנתונים לא השתנו.</small></li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.17"><bdi dir="ltr">0.4.17</bdi></a> <time datetime="2026-12-17">2026-12-17</time> — תאי טבלאות נקראים כברירת מחדל במודל ייעודי לטבלאות, פסקאות נחתכות פחות, וכותרות Word שומרות על רמתן אחרי מעבר עמוד.<br><small class="muted">בקלטים של PH1 ו־PS-v1 הטקסט זהה לזה של 0.4.12 עד 0.4.16, ולכן השורה לא זזה; ב־P-mod-open הוא שונה ב־3 מתוך 65 תמונות.</small></li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.16"><bdi dir="ltr">0.4.16</bdi></a> <time datetime="2026-12-16">2026-12-16</time> — טבלאות בסריקות יוצאות כטבלאות, טבלאות מספרים צפופות נקראות טוב יותר, והערות שוליים ותיבות צד נקראות בסדר טבעי יותר.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.15"><bdi dir="ltr">0.4.15</bdi></a> <time datetime="2026-12-14">2026-12-14</time> — דפוס ישן וספרות נקראים במודלים שאומנו מחדש על נתונים נקיים יותר, עמוד סרוק עם שכבת טקסט חלקית נקרא במלואו, וניתן לקרוא כמה קבצים בפקודה אחת.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.14"><bdi dir="ltr">0.4.14</bdi></a> <time datetime="2026-12-13">2026-12-13</time> — מודלי דפוס ישן, ספרות ודפוס מנוקד כלולים בהתקנה, אפשר לקרוא מסמכים מקלט סטנדרטי, ותוקנו טבלאות, סריקות דהויות ותאים ממוזגים ב-Markdown.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.13"><bdi dir="ltr">0.4.13</bdi></a> <time datetime="2026-12-12">2026-12-12</time> — בסריקות PDF ששכבת הטקסט שלהן מכילה רק כותרת, גוף העמוד כבר אינו הולך לאיבוד.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.12"><bdi dir="ltr">0.4.12</bdi></a> <time datetime="2026-12-12">2026-12-12</time> — דפוס מנוקד נקרא כברירת מחדל במודל המנוקד, ושורות עבריות ב-PDF עם ביטויים לטיניים וסוגריים נקראות כפי שהן מצוירות.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.11"><bdi dir="ltr">0.4.11</bdi></a> <time datetime="2026-12-11">2026-12-11</time> — קבצים דיגיטליים וסריקות מודרניות נקראים נאמנה יותר: שדות טפסי PDF, סכומים ותאריכים בטבלאות, גבולות שורות ומילים, ופסקאות מתחת לחותמת.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.10"><bdi dir="ltr">0.4.10</bdi></a> <time datetime="2026-12-11">2026-12-11</time> — קריאה טובה יותר של מספרים וטבלאות ב-PDF, של PowerPoint, של שורות בודדות, של נייר מיושן ושל כתב יד, ובלי שינוי לרעה בקריאת דפוס; גרסה 0.4.9 לא פורסמה והתיקון נכלל כאן.</li>
+</ul>
+</section>
+<section id="desktop">
+<h2>אפליקציית המחשב (Windows ו־macOS)</h2>
+<ul class="release-notes">
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.22"><bdi dir="ltr">0.4.22</bdi></a> <time datetime="2026-12-21">2026-12-21</time> — עדכון קטן: זיהוי כתב יד בעמודים שלמים פועל עכשיו בטלפון (לאט יותר מדפוס); במחשב אין שינוי.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.21"><bdi dir="ltr">0.4.21</bdi></a> <time datetime="2026-12-21">2026-12-21</time> — זיהוי כתב היד במחשב משתפר, כולל שורות בודדות על נייר מסורגל; הדפוס משתפר גם בטלפון, וכתב היד בטלפון ללא שינוי.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.19"><bdi dir="ltr">0.4.19</bdi></a> <time datetime="2026-12-19">2026-12-19</time> — גרסת תחזוקה, ללא שינוי למשתמשים.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.18"><bdi dir="ltr">0.4.18</bdi></a> <time datetime="2026-12-19">2026-12-19</time> — מתוקנות שגיאות נפוצות בסריקות עבריות, וטבלאות וטפסים סרוקים נשמרים טוב יותר, ובכתב יד סדר השורות נשמר.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.17"><bdi dir="ltr">0.4.17</bdi></a> <time datetime="2026-12-18">2026-12-18</time> — תאי טבלאות בסריקות מודרניות נקראים במודל ייעודי, פחות פסקאות נחתכות, ושדות קטנים עם מסגרת בטפסים סרוקים כבר לא נעלמים.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.16"><bdi dir="ltr">0.4.16</bdi></a> <time datetime="2026-12-16">2026-12-16</time> — הערות שוליים ותיבות צד נקראות בסדר טוב יותר וטבלאות מספרים צפופות מזוהות; בטפסים סרוקים מסוימים עלולים להיעלם שדות קטנים, והיישום בודק עכשיו עדכונים.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.15"><bdi dir="ltr">0.4.15</bdi></a> <time datetime="2026-12-14">2026-12-14</time> — מודלי דפוס ישן וספרות אומנו מחדש, עמוד PDF סרוק עם שכבת טקסט חלקית נקרא במלואו, וטבלה בת שורה אחת בסריקה נקראת כטבלה.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.14"><bdi dir="ltr">0.4.14</bdi></a> <time datetime="2026-12-13">2026-12-13</time> — טבלאות בצילום שומרות על שמות העמודות, סריקות דהויות כבר לא מדולגות כריקות, ותא מתחת לתא ממוזג נשאר בעמודה שלו ב-Markdown.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.13"><bdi dir="ltr">0.4.13</bdi></a> <time datetime="2026-12-12">2026-12-12</time> — בקובצי PDF סרוקים ששכבת הטקסט שלהם מכילה רק כותרת, גוף העמוד כבר אינו הולך לאיבוד.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.12"><bdi dir="ltr">0.4.12</bdi></a> <time datetime="2026-12-12">2026-12-12</time> — בקובצי PDF דיגיטליים, ביטויים לטיניים במירכאות, סוגריים וטווחי מספרים בשורות עבריות נשמרים בסדר שבו הם מוצגים בעמוד.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.11"><bdi dir="ltr">0.4.11</bdi></a> <time datetime="2026-12-12">2026-12-12</time> — בקובצי PDF דיגיטליים סכומים, תאריכים והפניות נשמרים בסדר הנכון, וסריקות של מסמכים עבריים מודרניים נקראות נאמנה יותר.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.10"><bdi dir="ltr">0.4.10</bdi></a> <time datetime="2026-12-11">2026-12-11</time> — קריאה טובה יותר של מספרים וטבלאות ב-PDF, של שורות בודדות ושל נייר מיושן, וקורא כתב היד המעודכן כלול.</li>
+</ul>
+</section>
+<section id="android">
+<h2>אפליקציית האנדרואיד</h2>
+<ul class="release-notes">
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.22"><bdi dir="ltr">0.4.22</bdi></a> <time datetime="2026-12-21">2026-12-21</time> <small class="muted">גרסת ניסיון</small> — אפליקציית האנדרואיד קוראת כעת עמודי כתב יד, שלוקחים יותר זמן מעמודים מודפסים.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.21"><bdi dir="ltr">0.4.21</bdi></a> <time datetime="2026-12-21">2026-12-21</time> <small class="muted">גרסת ניסיון</small> — אפליקציית האנדרואיד מקבלת את שיפורי קריאת הדפוס של המנוע החדש; כתב היד בטלפון ללא שינוי.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.19"><bdi dir="ltr">0.4.19</bdi></a> <time datetime="2026-12-19">2026-12-19</time> <small class="muted">גרסת ניסיון</small> — באנדרואיד: קבצים דיגיטליים נקראים נאמנה יותר, כולל הערות סיום ב-PDF, סוגריים סביב מזהים לטיניים ורשימות DOCX.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.18"><bdi dir="ltr">0.4.18</bdi></a> <time datetime="2026-12-19">2026-12-19</time> <small class="muted">גרסת ניסיון</small> — באנדרואיד: תיקוני עברית בסריקות, טבלאות וטפסים סרוקים נשמרים טוב יותר, וכתב יד שומר על סדר השורות.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.17"><bdi dir="ltr">0.4.17</bdi></a> <time datetime="2026-12-18">2026-12-18</time> <small class="muted">גרסת ניסיון</small> — באנדרואיד: טבלאות בעמודים סרוקים נקראות כטבלאות, וקורא כתב יד קטן מנסה לקרוא שורות שנקראו רע.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.16"><bdi dir="ltr">0.4.16</bdi></a> <time datetime="2026-12-16">2026-12-16</time> <small class="muted">גרסת ניסיון</small> — באנדרואיד: טבלאות סרוקות יוצאות כטבלאות, הערות שוליים נקראות בסדר טבעי, וקורא כתב יד קטן מנסה שורות שנקראו רע; טפסים סרוקים נקראים מעט פחות טוב.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.15"><bdi dir="ltr">0.4.15</bdi></a> <time datetime="2026-12-14">2026-12-14</time> <small class="muted">גרסת ניסיון</small> — באנדרואיד: מודלי הדפוס הישן והספרות אומנו מחדש, עמודי PDF סרוקים נקראים במלואם, והאפליקציה מדווחת כשחלק ממסמך לא נקרא.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.14"><bdi dir="ltr">0.4.14</bdi></a> <time datetime="2026-12-13">2026-12-13</time> <small class="muted">גרסת ניסיון</small> — באנדרואיד: טבלאות בצילום שומרות על שמות העמודות, וסריקות דהויות נקראות במקום להידלג כריקות.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.13"><bdi dir="ltr">0.4.13</bdi></a> <time datetime="2026-12-12">2026-12-12</time> <small class="muted">גרסת ניסיון</small> — באנדרואיד: כותרות על פסים צבעוניים ותשובות של מילה אחת בסריקות PDF נקראות, וגוף העמוד כבר אינו הולך לאיבוד.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.12"><bdi dir="ltr">0.4.12</bdi></a> <time datetime="2026-12-12">2026-12-12</time> <small class="muted">גרסת ניסיון</small> — באנדרואיד: ביטויים לטיניים במירכאות, סוגריים וטווחי מספרים בשורות עבריות ב-PDF נשמרים בסדר שבו הם מוצגים.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.11"><bdi dir="ltr">0.4.11</bdi></a> <time datetime="2026-12-12">2026-12-12</time> <small class="muted">גרסת ניסיון</small> — באנדרואיד: סכומים, תאריכים והפניות ב-PDF נשמרים בסדר הנכון, וסריקות של מסמכים עבריים מודרניים נקראות נאמנה יותר.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.10"><bdi dir="ltr">0.4.10</bdi></a> <time datetime="2026-12-11">2026-12-11</time> <small class="muted">גרסת ניסיון</small> — באנדרואיד: מספרי הערות ב-PDF נשמרים בנפרד משנים, שורות בודדות ונייר מיושן נקראים טוב יותר, ושורות שדולגו נקראות שוב.</li>
+</ul>
+</section>
+<section id="proofreader">
+<h2>HeOCR Proofreader</h2>
+<ul class="release-notes">
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.29"><bdi dir="ltr">0.1.0-beta.29</bdi></a> <time datetime="2026-12-22">2026-12-22</time> <small class="muted">גרסת ניסיון</small> — ייצוא לוורד בפורמט פב&quot;י עובד שוב, והוספו הודעות שגיאה עם פרטים, חלון ייצוא אחד, ניהול הספרייה ובחירת תיקיית הספרייה.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.28"><bdi dir="ltr">0.1.0-beta.28</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">גרסת ניסיון</small> — בייצוא בפורמט בן־יהודה נכללות גם תמונות, איורים ומפות מהעמוד, עם הכיתוב שלהם (הייצוא הזה נכשל בגרסה הזאת, ותוקן ב־beta.29).</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.27"><bdi dir="ltr">0.1.0-beta.27</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">גרסת ניסיון</small> — בייצוא בפורמט בן־יהודה, אותיות לועזיות הדומות לעבריות בתוך מילה עברית מוחלפות בעברית (הייצוא הזה נכשל בגרסה הזאת, ותוקן ב־beta.29).</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.26"><bdi dir="ltr">0.1.0-beta.26</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">גרסת ניסיון</small> — ייצוא לוורד בפורמט פרויקט בן־יהודה: פסקאות, הערות שוליים אמיתיות, שירה, מקפים ומירכאות אחידים, בהתבסס על scan2word של בוריס סגל.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.25"><bdi dir="ltr">0.1.0-beta.25</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">גרסת ניסיון</small> — תוקן אובדן מילים בעמוד נטוי או צפוף, ובייבוא תעתיק כותרת של שתי שורות לא מסומנת עוד כחשודה.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.24"><bdi dir="ltr">0.1.0-beta.24</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">גרסת ניסיון</small> — שיפורים בייבוא תעתיק: חיתוך נכון יותר לעמודים, כותרות עליונות ותחתונות לא נחשבות חשודות, ואפשר לייבא קובץ PDF אחד של כמה עמודים.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.23"><bdi dir="ltr">0.1.0-beta.23</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">גרסת ניסיון</small> — ייבוא תעתיק קיים של הספר (Word או טקסט): מסומנים רק המקומות שבהם הוא שונה מקריאת הסריקה, וההגהה עוברת עליהם.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.22"><bdi dir="ltr">0.1.0-beta.22</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">גרסת ניסיון</small> — ייצוא לוורד ולטקסט מוכן כברירת מחדל להגהה, עם אפשרות לחזור לייצוא הקודם.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.21"><bdi dir="ltr">0.1.0-beta.21</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">גרסת ניסיון</small> — סימון אותיות מודגשות, עילאיות והערות שוליים נשמר בתיקונים, בייצוא ובתרומה, ונוספו טעינת טקסט ייחוס לכל הספר ומצב תרומת עמודים.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.20"><bdi dir="ltr">0.1.0-beta.20</bdi></a> <time datetime="2026-12-19">2026-12-19</time> <small class="muted">גרסת ניסיון</small> — משתמשת ב־HeOCR 0.4.18: קריאה מדויקת יותר, ובספרי דפוס ישן או מנוקד לא נעשה עוד שימוש בקורא של דפוס מודרני.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.19"><bdi dir="ltr">0.1.0-beta.19</bdi></a> <time datetime="2026-12-18">2026-12-18</time> <small class="muted">גרסת ניסיון</small> — טקסט ייחוס אפשר לבחור גם מקובץ Word, ויש כפתור לסימון אותיות עילאיות שנשמר בטקסט, בייצוא ובתרומה.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.18"><bdi dir="ltr">0.1.0-beta.18</bdi></a> <time datetime="2026-12-17">2026-12-17</time> <small class="muted">גרסת ניסיון</small> — נוסף כפתור תרומת עמודים שמראה מה נשלח ומה ממתין, וספירת המקומות לבדיקה בעמוד ניתנת ללחיצה למעבר למקום הבא.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.17"><bdi dir="ltr">0.1.0-beta.17</bdi></a> <time datetime="2026-12-17">2026-12-17</time> <small class="muted">גרסת ניסיון</small> — אפשר לטעון קובץ טקסט להשוואה מהתפריט של הספר, ולראות בכל עמוד רק את השורות השונות, מילה מול מילה.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.16"><bdi dir="ltr">0.1.0-beta.16</bdi></a> <time datetime="2026-12-17">2026-12-17</time> <small class="muted">גרסת ניסיון</small> — בהגדרות מוצג כמה עמודים נשלחו מהמחשב הזה ומתי נשלח האחרון, אפשר לשלוח עמודים שכבר סיימתם, וסוגריים סביב מספרים מוצגים בכיוון הנכון.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.15"><bdi dir="ltr">0.1.0-beta.15</bdi></a> <time datetime="2026-12-16">2026-12-16</time> <small class="muted">גרסת ניסיון</small> — תיקון כל המופעים בעמוד, חיפוש והחלפה בעמוד או בספר, והצגת שם וקוד של מקפים וקווים, וסימון מילים לבדיקה בדפוס מנוקד.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.14"><bdi dir="ltr">0.1.0-beta.14</bdi></a> <time datetime="2026-12-16">2026-12-16</time> <small class="muted">גרסת ניסיון</small> — אפשר לפתוח קבצים ולהחליף שפה בזמן שהספרייה נטענת, ורשימת הספרים מציגה התקדמות שמורה במהירות.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.13"><bdi dir="ltr">0.1.0-beta.13</bdi></a> <time datetime="2026-12-15">2026-12-15</time> <small class="muted">גרסת ניסיון</small> — בפתיחת מילה להגהה אפשר לקבל הצעה לתיקון שכבר נשמר באותו ספר, גם כשהתחילית שונה.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.12"><bdi dir="ltr">0.1.0-beta.12</bdi></a> <time datetime="2026-12-14">2026-12-14</time> <small class="muted">גרסת ניסיון</small> — תיקון מרוכז גם כשהניקוד שונה, חיפוש והחלפה בעמוד, בחירת סוג דפוס לקריאה חוזרת, וייצוא לוורד שומר על מעברי השורה.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.9"><bdi dir="ltr">0.1.0-beta.9</bdi></a> <time datetime="2026-12-13">2026-12-13</time> <small class="muted">גרסת ניסיון</small> — המגיה משתמש ב-HeOCR 0.4.13, קורא דפוס מנוקד במודל המנוקד, ואינו מאבד את גוף העמוד ב-PDF סרוקים עם שכבת טקסט של כותרת בלבד.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.11"><bdi dir="ltr">0.1.0-beta.11</bdi></a> <time datetime="2026-12-13">2026-12-13</time> <small class="muted">גרסת ניסיון</small> — נוסח הסכמה חדש לתרומת עמודים, והמגיה משתמש ב-HeOCR 0.4.14.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.10"><bdi dir="ltr">0.1.0-beta.10</bdi></a> <time datetime="2026-12-13">2026-12-13</time> <small class="muted">גרסת ניסיון</small> — תיקון אחד לכל המופעים בעמוד, עריכת שורה שלמה, מחיקת מילה או שורה, מונה התקדמות, שמירה גלויה והודעה על גרסה חדשה.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.8"><bdi dir="ltr">0.1.0-beta.8</bdi></a> <time datetime="2026-12-12">2026-12-12</time> <small class="muted">גרסת ניסיון</small> — המגיה משתמש ב-HeOCR 0.4.11 וקורא סריקות של מסמכים עבריים מודרניים נאמנה יותר, כולל גבולות שורות, תאריכים ופסקאות מתחת לחותמת.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.7"><bdi dir="ltr">0.1.0-beta.7</bdi></a> <time datetime="2026-12-11">2026-12-11</time> <small class="muted">גרסת ניסיון</small> — המגיה משתמש ב-HeOCR 0.4.10, עם קורא כתב היד המעודכן וקורא שורות לדפוס ישן, מנוקד וספרותי.</li>
+</ul>
+</section>
+<p class="muted">למה יש גרסאות מנוע שלא הזיזו שורה בטבלאות המדדים: גרסה יכולה להשאיר את הקריאה של כל עמודי המבחן בדיוק כמו קודם, ואז השורה והנתונים בה נשארים כפי שהיו. איפה שהפלט הושווה, השורה אומרת זאת.</p>
+</main>
+<footer class="site-footer">
+<div class="wrap foot">
+<div class="foot-brand">He<b>OCR</b></div>
+<div class="foot-text">
+<p><a href="https://github.com/HeOCR">github.com/HeOCR</a> · <a href="./">HeOCR</a></p>
+<p><a href="about.html">אודות</a> · <a href="rights.html">זכויות והסרה</a> · <a href="code-signing.html">מדיניות חתימת קוד</a> · <a href="help.html">אני רוצה לעזור!</a> · <a href="https://github.com/HeOCR/heocr/blob/main/CONTRIBUTING.md">תרומת קוד</a></p><p class="foot-partner"><span>בשיתוף עמותת דאטה-האק</span><a href="https://datahack.org.il"><img class="dh-day" src="assets/datahack-logo-dark-blue.svg" alt="DataHack" width="120" height="20"><img class="dh-night" src="assets/datahack-logo-white.png" alt="DataHack" width="126" height="20"></a></p>
+</div>
+</div>
+</footer>
+<script src="theme.js"></script>
+</body>
+</html>

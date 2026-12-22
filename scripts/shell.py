@@ -37,6 +37,7 @@ LINKED_PAGES = PAGES | {"lab": "lab/", "record": "record.html", "methodology": "
                        "bench_models": "benchmarks-models.html",
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
                        "help": "help.html", "tool": "which-tool.html",
+                       "releases": "release-notes.html",  # generated from the GitHub releases
                        "about": "about.html", "how_built": "how-heocr-is-built.html"}  # About: linked first in every footer
 # Launch switch: True puts the help button in every header and on the home page, and lets search engines list the help page.
 HELP_LIVE = True
