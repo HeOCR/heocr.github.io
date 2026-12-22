@@ -158,7 +158,7 @@
       "pages": 150,
       "documents": 150,
       "earlier_pages": 474,
-      "evaluations": 8,
+      "evaluations": 30,
       "rows": {
         "heocr": {
           "P": {
@@ -179,7 +179,11 @@
               },
               "sha256": "0a8be6f0418ebd8c8098d4ec24674d8b94ab10f5fa0e63ed47e8ce2bd0f5c801"
             },
-            "value": 8.23
+            "value": 8.23,
+            "adjusted": [
+              5.83,
+              11.9
+            ]
           },
           "O": {
             "evaluations": 30,
@@ -199,7 +203,11 @@
               },
               "sha256": "0a8be6f0418ebd8c8098d4ec24674d8b94ab10f5fa0e63ed47e8ce2bd0f5c801"
             },
-            "value": 7.28
+            "value": 7.28,
+            "adjusted": [
+              4.87,
+              11.41
+            ]
           }
         },
         "rivok-full": {
@@ -210,8 +218,8 @@
               16.8439
             ],
             "adjusted": [
-              9.7389,
-              17.8196
+              9.29,
+              18.96
             ]
           },
           "O": {
@@ -221,8 +229,8 @@
               9.7387
             ],
             "adjusted": [
-              5.5932,
-              10.6589
+              5.44,
+              11.95
             ]
           }
         },
@@ -234,8 +242,8 @@
               17.6215
             ],
             "adjusted": [
-              10.6559,
-              18.6215
+              10.15,
+              19.83
             ]
           },
           "O": {
@@ -245,8 +253,8 @@
               10.8941
             ],
             "adjusted": [
-              6.6523,
-              11.6462
+              6.36,
+              13.3
             ]
           }
         },
@@ -406,10 +414,6 @@
             "interval": [
               6.3209,
               9.8962
-            ],
-            "adjusted": [
-              5.81,
-              10.7799
             ]
           },
           "O": {
@@ -417,10 +421,6 @@
             "interval": [
               5.5632,
               9.2619
-            ],
-            "adjusted": [
-              5.1481,
-              10.2247
             ]
           }
         },
@@ -436,10 +436,6 @@
             "interval": [
               6.3209,
               9.8962
-            ],
-            "adjusted": [
-              5.81,
-              10.7799
             ]
           },
           "O": {
@@ -447,10 +443,6 @@
             "interval": [
               5.5632,
               9.2619
-            ],
-            "adjusted": [
-              5.1481,
-              10.2247
             ]
           }
         }
@@ -464,7 +456,15 @@
           "en": "heocr 0.4.6, 0.4.7 and 0.4.8 give identical text on these pages.",
           "he": "heocr 0.4.6, 0.4.7 ו-0.4.8 מפיקות טקסט זהה בעמודים האלה."
         }
-      ]
+      ],
+      "adjusted_source": {
+        "note": "Adjusted intervals for N=30 (wide_modern_v1: counted 19 + pending 11), recomputed by eval 2026-12-22 (restricted-eval#3769, records/wide_scan_adjusted_n30_2026-12-22/RESULTS.md). Only these cells were redone; readers without an adjusted interval here show only the plain one.",
+        "files": {
+          "rivok_wide_scan_adjusted30.json": "c16bab9e",
+          "heocr0419_wide_scan_adjusted30.json": "7ce09f4a",
+          "raw30.json": "578e792e"
+        }
+      }
     },
     "literature": {
       "pages": 55,
