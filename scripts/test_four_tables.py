@@ -129,6 +129,19 @@ class FourTablesTest(unittest.TestCase):
             for block in (row, article):
                 self.assertIn(f.e(card["results"]["notes"][0][lang]), block)
 
+    def test_external_evaluation_counts_stand_on_our_rows_only_and_the_icon_names_them(self):
+        def card(*cells, ours=True):
+            return {"id": "x", "name": "X", "results": {"source_sha256": "0" * 64, "columns": [{"label": {"en": "A", "he": "A"}}],
+                    "rows": [{"name": "heocr 0.4.19" if ours else "Other", "ours": ours, "cells": list(cells)}]}}
+        for cell, label in (({"value": 50.0, "count": [9, 18], "evaluations": 11}, "Evaluations on this set"),
+                            ({"value": 50.0, "evaluations": 11}, "Evaluations on this set"),
+                            ({"value": 50.0, "interval": [40.0, 60.0], "evaluations": 11}, "Evaluations and interval")):
+            html = f.external_table("en", card(cell), "0.4.19")
+            self.assertEqual(html.count("Evaluations on this set: 11"), 1)
+            self.assertIn(f'aria-label="{label}"', html)
+            self.assertNotIn("Evaluations on this set: ", f.external_table("en", card(cell, ours=False), "0.4.19"))
+        self.assertNotIn("Evaluations", f.external_table("en", card({"value": 50.0, "count": [9, 18]}), "0.4.19"))
+
     def test_external_summary_keeps_card_order_and_uses_signed_primary_figures(self):
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
         summaries = f.external_summaries(cards, self.current)

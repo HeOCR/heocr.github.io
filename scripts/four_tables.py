@@ -1154,8 +1154,9 @@ def external_cell(lang, row, column):
         return '<td class="num"><span class="not-shown">—</span></td>'
     if "count" in figure:
         passed, of = figure["count"]
-        return f'<td class="num"><strong class="benchmark-score"><bdi dir="ltr">{passed} / {of}</bdi></strong></td>'
-    label = EXTERNAL_TEXT[lang]["cell_overlap"] if figure.get("star") else tables.STR[lang]["cell_more_other"]
+        extra = main_sets.icon(figure["more"], figure["extra"]) if figure.get("extra") else ""
+        return f'<td class="num"><strong class="benchmark-score"><bdi dir="ltr">{passed} / {of}</bdi></strong>{extra}</td>'
+    label = EXTERNAL_TEXT[lang]["cell_overlap"] if figure.get("star") else figure.get("more") or tables.STR[lang]["cell_more_other"]
     return reader_cell(lang, row, column, label)
 
 
@@ -1210,6 +1211,7 @@ def external_table(lang, card, current_release, *, mark=False):
             if entry.get("ours") and cell.get("evaluations") and not cell.get("evaluations_at_least"):    # 12-22: the full count from eval's counter (restricted-eval#3753): N = counted + pending
                 count = {"en": "Evaluations on this set: {n}", "he": "הערכות על הקבוצה: {n}"}[lang].format(n=cell["evaluations"])
                 figure["extra"] = f'<small class="benchmark-fraction">{count}</small>' + figure.get("extra", "")
+                figure["more"] = tables.STR[lang]["cell_more" if "interval" in cell else "evaluations"]      # the icon says what is behind it
             if column in cell_overlaps:
                 figure["star"] = True
                 figure["extra"] = figure.get("extra", "") + f'<small class="benchmark-fraction">* {e(cell_overlaps[column])}</small>'
