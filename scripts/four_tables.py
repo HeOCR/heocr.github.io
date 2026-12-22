@@ -233,6 +233,17 @@ def figure_of(docs, column, system, measure, data, config, scores, combined):
     return found or {"status": "pending"}
 
 
+COUNTS = ROOT / "benchmarks" / "test-set-counts.json"
+SET_NAMES = {"ph1": "PH1", "psv1": "PS-v1", "p-mod-open": "P-mod-open"}
+DOCS_SETS = {"office": ("ph1",), "hard": ("psv1",), "official": ("p-mod-open",), "all": ("ph1", "psv1", "p-mod-open")}
+
+
+def set_counts(docs):
+    """[(set name, N)] for the sets a combined figure covers."""
+    counts = json.loads(COUNTS.read_text(encoding="utf-8"))["counts"]
+    return [(SET_NAMES[key], counts[key]) for key in DOCS_SETS[docs]]
+
+
 def combined_detail(lang, figure):
     """Behind the icon of a combined (page-weighted, capped) figure; the set's registered figure sits here, never in the column."""
     t, s = TEXT[lang], tables.STR[lang]
@@ -240,6 +251,10 @@ def combined_detail(lang, figure):
     if figure.get("interval"):
         low, high = figure["interval"]
         lines.append(f'{e(s["interval"])}: {low:.1f}–{high:.1f}%')
+    if figure.get("sets_n"):
+        label = {"en": "Evaluations on this set", "he": "הערכות על הקבוצה"}[lang] if len(figure["sets_n"]) == 1 else \
+                {"en": "Evaluations on these sets", "he": "הערכות על הקבוצות"}[lang]
+        lines.insert(0, f'{e(label)}: ' + ", ".join(f'{n}' if len(figure["sets_n"]) == 1 else f'{name} {n}' for name, n in figure["sets_n"]))
     if figure.get("capped"):
         lines.append(e(t["capped"].format(n=figure["capped"])))
     if figure.get("registered") is not None:
@@ -360,6 +375,10 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
     for system in SYSTEMS:
         entry, row = system_label(lang, data, config, system)
         row["figures"] = {c: figure_of(docs, c, system, measure, data, config, scores, combined) for c in columns}
+        if system == HEOCR:      # 12-22: the evaluation count of each set behind our own figures (eval's counter, N = counted + pending)
+            for figure in row["figures"].values():
+                if "interval" in figure:
+                    figure["sets_n"] = set_counts(docs)
         if system in WHERE_MEASURED and not any("value" in figure for figure in row["figures"].values()):
             continue
         row["rank"] = row["figures"]["all"].get("value")
