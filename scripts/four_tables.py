@@ -1079,7 +1079,8 @@ def lead_uncertainty(metric, difference, version):
 
 def chosen_ours(results, current_release):
     """The one heocr row a card shows: the newest released version, its defaults first (what a user gets)."""
-    current = tuple(map(int, current_release.split(".")))
+    # a set measured on a newer release than the page's other tables names it itself ("release")
+    current = tuple(map(int, results.get("release", current_release).split(".")))
     released = []
     for row in results.get("rows", ()):
         if not row.get("ours") or row.get("best_model"):

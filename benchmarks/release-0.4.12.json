@@ -181,8 +181,8 @@
             },
             "value": 8.23,
             "adjusted": [
-              5.83,
-              11.9
+              5.58,
+              11.71
             ]
           },
           "O": {
@@ -205,8 +205,8 @@
             },
             "value": 7.28,
             "adjusted": [
-              4.87,
-              11.41
+              4.74,
+              10.91
             ]
           }
         },
@@ -218,8 +218,8 @@
               16.8439
             ],
             "adjusted": [
-              9.29,
-              18.96
+              9.05,
+              19.11
             ]
           },
           "O": {
@@ -229,8 +229,8 @@
               9.7387
             ],
             "adjusted": [
-              5.44,
-              11.95
+              5.21,
+              11.31
             ]
           }
         },
@@ -242,8 +242,8 @@
               17.6215
             ],
             "adjusted": [
-              10.15,
-              19.83
+              9.84,
+              19.95
             ]
           },
           "O": {
@@ -253,8 +253,8 @@
               10.8941
             ],
             "adjusted": [
-              6.36,
-              13.3
+              6.26,
+              12.47
             ]
           }
         },
@@ -458,13 +458,11 @@
         }
       ],
       "adjusted_source": {
-        "note": "Adjusted intervals for N=30 (wide_modern_v1: counted 19 + pending 11), recomputed by eval 2026-12-22 (restricted-eval#3769, records/wide_scan_adjusted_n30_2026-12-22/RESULTS.md). Only these cells were redone; readers without an adjusted interval here show only the plain one.",
+        "note": "Adjusted intervals that hold for up to 50 evaluations of wide_modern_v1 (33 now), recomputed by eval 2026-12-22 (restricted-eval#3904, records/wide_scan_adjusted_n50_2026-12-22/RESULTS.md; 20,000 draws). Only these cells were redone; readers without an adjusted interval here show only the plain one.",
         "files": {
-          "rivok_wide_scan_adjusted30.json": "c16bab9e",
-          "heocr0419_wide_scan_adjusted30.json": "7ce09f4a",
-          "raw30.json": "578e792e"
+          "raw50.json": "d88a8476"
         },
-        "evaluations": 30
+        "evaluations": 50
       }
     },
     "literature": {
