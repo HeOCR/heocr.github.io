@@ -672,7 +672,7 @@ class FourTablesTest(unittest.TestCase):
         for lang, label, cap in (("en", "not trained for Hebrew OCR by us", "Errors are capped at 100% per image"),
                                  ("he", "שלא אומן על ידינו", "השגיאה בכל תמונה מוגבלת")):
             section = self.section("modern", lang)
-            rows = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "Gemma 4 31B" in tr.split("</th>")[0]]
+            rows = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "Gemma 4 31B" in tr.split("<details")[0]]
             self.assertEqual(len(rows), 2)                                       # one view of documents, two measures
             for tr in rows:
                 self.assertEqual((tr.count(label), tr.count(cap)), (1, 1))
@@ -700,7 +700,7 @@ class FourTablesTest(unittest.TestCase):
     def test_mistral_on_the_modern_documents_views(self):
         for lang, note in (("en", "paid service; run by HeOCR"), ("he", "שירות בתשלום; הורץ על ידי HeOCR")):
             section = self.section("modern", lang)
-            rows = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "Mistral OCR 4.1" in tr.split("</th>")[0]]
+            rows = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "Mistral OCR 4.1" in tr.split("<details")[0]]
             self.assertEqual(len(rows), 8)                                       # four choices of documents, two measures
             for tr in rows:
                 self.assertEqual(tr.count(note), 1)                              # the fixed note, once on every view

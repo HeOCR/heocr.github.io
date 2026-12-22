@@ -259,8 +259,6 @@ def combined_detail(lang, figure):
         lines.append(e(t["capped"].format(n=figure["capped"])))
     if figure.get("registered") is not None:
         lines.append(f'{e(t["registered"])}: {float(100 * figure["registered"]):.1f}%')
-    if figure.get("all_lines_note"):
-        lines.append(e(figure["all_lines_note"][lang]))
     return f'<small class="benchmark-fraction">{"<br>".join(lines)}</small>' if lines else ""
 
 
@@ -383,7 +381,7 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
                     figure["sets_n"] = set_counts(docs)
             note = combined.get("views", {}).get(docs, {}).get("all_lines_note")      # 12-22: every system with all lines counted (eval)
             if note and measure == "P":
-                row["figures"]["all"]["all_lines_note"] = note
+                row["about"] = f'<small class="benchmark-fraction">{e(note[lang])}</small>' + row["about"]
         if system in WHERE_MEASURED and not any("value" in figure for figure in row["figures"].values()):
             continue
         row["rank"] = row["figures"]["all"].get("value")
