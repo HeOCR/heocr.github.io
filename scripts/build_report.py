@@ -28,6 +28,7 @@ T = {
         "how": ("איך כותבים", "הכפתור פותח מייל חדש עם השאלות שלמטה. לא נפתח? שלחו מייל מכל מקום שנוח לכם, גם מהדפדפן, אל הכתובת הזאת:"),
         "what": "מה לכתוב",
         "questions": ("מה עשיתם?", "מה קרה?", "מה ציפיתם שיקרה?", "באיזו אפליקציה ובאיזו גרסה?", "באיזה מחשב או טלפון?"),
+        "who": "את המיילים קורא צוות HeOCR, בעזרת עוזר בינה מלאכותית (Claude של Anthropic).",
         "private": ("מה לא לשלוח", "נא לא לצרף מסמכים פרטיים, ולא צילומי מסך שרואים בהם מסמך כזה. ברוב המקרים מספיק לתאר במילים."),
     },
     "en": {
@@ -37,6 +38,7 @@ T = {
         "how": ("How to write", "The button opens a new email with the questions below. If nothing opens, write from any mail you use, including in the browser, to this address:"),
         "what": "What to write",
         "questions": ("What did you do?", "What happened?", "What did you expect to happen?", "Which app, and which version?", "Which computer or phone?"),
+        "who": "The HeOCR team reads these emails, with the help of an AI assistant (Claude, by Anthropic).",
         "private": ("What not to send", "Please don't attach private documents, or screenshots that show one. A description in words is usually enough."),
     },
 }
@@ -51,7 +53,7 @@ def page(lang: str) -> str:
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>'),
         '<main id="main" class="wrap doc">\n',
         f'<p style="margin-top:28px"><a class="btn primary" href="{e(mail)}">{e(t["button"])}</a></p>\n',
-        f'<section>\n<h2>{e(t["how"][0])}</h2>\n<p>{e(t["how"][1])}</p>\n<p><strong><bdi dir="ltr">{EMAIL}</bdi></strong></p>\n</section>\n',
+        f'<section>\n<h2>{e(t["how"][0])}</h2>\n<p>{e(t["how"][1])}</p>\n<p><strong><bdi dir="ltr">{EMAIL}</bdi></strong></p>\n<p>{e(t["who"])}</p>\n</section>\n',
         f'<section>\n<h2>{e(t["what"])}</h2>\n<ul>\n' + "".join(f"<li>{e(q)}</li>\n" for q in t["questions"]) + "</ul>\n</section>\n",
         f'<section>\n<h2>{e(t["private"][0])}</h2>\n<p>{e(t["private"][1])}</p>\n</section>\n</main>\n',
         shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
