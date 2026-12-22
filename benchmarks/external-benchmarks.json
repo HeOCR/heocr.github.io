@@ -149,35 +149,40 @@
               "interval": [
                 1.11,
                 2.08
-              ]
+              ],
+              "evaluations": 13
             },
             {
               "value": 4.93,
               "interval": [
                 3.92,
                 6.28
-              ]
+              ],
+              "evaluations": 13
             },
             {
               "value": 1.91,
               "interval": [
                 1.36,
                 2.57
-              ]
+              ],
+              "evaluations": 13
             },
             {
               "value": 6.56,
               "interval": [
                 5.18,
                 8.72
-              ]
+              ],
+              "evaluations": 13
             },
             {
               "value": 63.84,
               "interval": [
                 56.46,
                 69.28
-              ]
+              ],
+              "evaluations": 13
             }
           ],
           "overlap": {
@@ -374,84 +379,96 @@
               "interval": [
                 15.6,
                 23.67
-              ]
+              ],
+              "evaluations": 12
             },
             {
               "value": 16.92,
               "interval": [
                 12.85,
                 21.4
-              ]
+              ],
+              "evaluations": 12
             },
             {
               "value": 11.98,
               "interval": [
                 8.41,
                 15.88
-              ]
+              ],
+              "evaluations": 12
             },
             {
               "value": 10.27,
               "interval": [
                 6.57,
                 14.63
-              ]
+              ],
+              "evaluations": 12
             },
             {
               "value": 27.18,
               "interval": [
                 21.75,
                 32.43
-              ]
+              ],
+              "evaluations": 12
             },
             {
               "value": 23.56,
               "interval": [
                 18.14,
                 29.32
-              ]
+              ],
+              "evaluations": 12
             },
             {
               "value": 22.03,
               "interval": [
                 17.24,
                 26.82
-              ]
+              ],
+              "evaluations": 12
             },
             {
               "value": 18.49,
               "interval": [
                 13.93,
                 23.39
-              ]
+              ],
+              "evaluations": 12
             },
             {
               "value": 11.92,
               "interval": [
                 8.18,
                 15.89
-              ]
+              ],
+              "evaluations": 12
             },
             {
               "value": 9.87,
               "interval": [
                 6.24,
                 14.25
-              ]
+              ],
+              "evaluations": 12
             },
             {
               "value": 32.15,
               "interval": [
                 25.47,
                 38.69
-              ]
+              ],
+              "evaluations": 12
             },
             {
               "value": 27.1,
               "interval": [
                 20.75,
                 33.8
-              ]
+              ],
+              "evaluations": 12
             }
           ],
           "overlap": {
@@ -521,14 +538,16 @@
               "count": [
                 10,
                 18
-              ]
+              ],
+              "evaluations": 11
             },
             {
               "value": 100.0,
               "count": [
                 12,
                 12
-              ]
+              ],
+              "evaluations": 11
             }
           ],
           "source_sha256": "a1aa9df362b03900e9e4aa825b4eb6b286eeeaae8d8fd44aff417ab3881e469f"
@@ -913,10 +932,12 @@
               "interval": [
                 74.58,
                 80.56
-              ]
+              ],
+              "evaluations": 25
             },
             {
-              "value": 0.277
+              "value": 0.277,
+              "evaluations": 25
             }
           ],
           "overlap": {
@@ -1010,16 +1031,20 @@
           },
           "cells": [
             {
-              "value": 38.2
+              "value": 38.2,
+              "evaluations": 17
             },
             {
-              "value": 29.13
+              "value": 29.13,
+              "evaluations": 17
             },
             {
-              "value": 5.54
+              "value": 5.54,
+              "evaluations": 17
             },
             {
-              "value": 17.92
+              "value": 17.92,
+              "evaluations": 17
             }
           ]
         },
@@ -1148,10 +1173,12 @@
           },
           "cells": [
             {
-              "value": 95.11
+              "value": 95.11,
+              "evaluations": 22
             },
             {
-              "value": 21.8
+              "value": 21.8,
+              "evaluations": 22
             }
           ]
         },
