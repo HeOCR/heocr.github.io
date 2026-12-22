@@ -33,32 +33,32 @@
     "rows": [
       {
         "name": {
-          "en": "heocr 0.4.19",
-          "he": "heocr 0.4.19"
+          "en": "heocr 0.4.22",
+          "he": "heocr 0.4.22"
         },
-        "source_sha256": "02ff0eaaf354ec50f1ad44d1dca6c5f2c592e73c167f397a7e4cdbf726d4948f",
+        "source_sha256": "7bd0f238ee1060d211535ee3564e16aaeb37cffc3ce8907327651dde4bd076e0",
         "ours": true,
         "cells": [
           {
-            "value": 31.99,
+            "value": 28.73,
             "interval": [
-              27.45,
-              36.53
+              22.75,
+              33.15
             ],
-            "evaluations": 36
+            "evaluations": 38
           },
           {
-            "value": 79.97,
+            "value": 75.95,
             "interval": [
-              72.33,
-              87.42
+              66.93,
+              83.1
             ],
-            "evaluations": 36
+            "evaluations": 38
           }
         ],
         "note": {
-          "en": "heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives exactly the same text output as heocr 0.4.18 on every input of this set, so every figure is unchanged. heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives exactly the same text output as heocr 0.4.17 on every input of this set. heocr 0.4.17 (the published wheel, SHA-256 7be3da77…), default settings. Its text differs from that of heocr 0.4.16. It returned no text for 6 of the 225 lines; they count as errors.",
-          "he": "heocr 0.4.19 (קובץ ה־wheel שפורסם, SHA-256 f387c08e…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.18 בכל הקלטים של הסט הזה, ולכן כל נתון נשאר ללא שינוי. heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.17 בכל הקלטים של הסט הזה. heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 7be3da77…), בהגדרות ברירת המחדל. הטקסט שלה שונה מזה של heocr 0.4.16. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+          "en": "heocr 0.4.22 (the published wheel, SHA-256 781af977…), default settings. Compared with heocr 0.4.19 on the same lines, character errors are 3.26 points lower (95% interval of the difference: 1.34 to 6.08) and word errors are 4.02 points lower (1.88 to 7.41). It returned no text for 6 of the 225 lines; they count as errors.",
+          "he": "heocr 0.4.22 (קובץ ה־wheel שפורסם, SHA-256 781af977…), בהגדרות ברירת המחדל. לעומת heocr 0.4.19 על אותן שורות, שגיאות התווים נמוכות ב־3.26 נקודות (מרווח 95% של ההפרש: 1.34 עד 6.08) ושגיאות המילים נמוכות ב־4.02 נקודות (1.88 עד 7.41). ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         }
       },
       {
@@ -281,6 +281,7 @@
         "en": "The set is under the ivrit.ai licence (CC BY 4.0, use limited to AI training or academic research; its terms must be accepted to read the data).",
         "he": "הסט ברישיון ivrit.ai (CC BY 4.0, שימוש מוגבל לאימון בינה מלאכותית או למחקר אקדמי; צריך לאשר את תנאיו כדי לקרוא את הנתונים)."
       }
-    ]
+    ],
+    "release": "0.4.22"
   }
 }

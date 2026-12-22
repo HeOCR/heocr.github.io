@@ -25,6 +25,7 @@ class FourTablesTest(unittest.TestCase):
         cls.current = cls.data["heocr_version"]                                  # the release every table names
         cls.current_reader = f'heocr {cls.current}'
         cls.previous_reader = f'heocr {cls.release["previous_version"]}'
+        cls.handwriting_reader = f'heocr {json.loads(f.HANDWRITING.read_text(encoding="utf-8"))["results"]["release"]}'     # this set names its own release (eval 12-22)
         cls.pages = {lang: tables.page(lang, cls.data, cls.config, cls.scores, cls.combined) for lang in ("he", "en")}
 
     def section(self, key, lang="en"):
@@ -228,6 +229,7 @@ class FourTablesTest(unittest.TestCase):
             for table in re.findall(r"<table>.*?</table>", wide + literature, re.S):   # one heocr row: this release (Shay 12-09)
                 self.assertEqual([r[1].split(" ")[1] for r in self.rows(table) if r[1].startswith("heocr")], [self.current])
             our_tables = our_tables.replace(wide, "").replace(literature, "")
+            handwriting = re.search(r'<section id="handwriting" .*?</section>', our_tables, re.S).group(0)
             external = html.split('<section id="external-benchmarks"', 1)[1]
             for table in re.findall(r"<table>.*?</table>", external, re.S):
                 self.assertLessEqual(len([r for r in self.rows(table) if "ours" in r[0]]), 1, lang)
@@ -237,7 +239,8 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(len(ours), 1, (lang, [r[1] for r in rows]))
                 self.assertNotIn("extra", ours[0][0])
                 self.assertEqual([r[1] for r in rows if r[1].lower().startswith("heocr") and "ours" not in r[0]], [], lang)
-                self.assertTrue(ours[0][1].startswith((self.current_reader, self.previous_reader)), ours[0][1])
+                named = (self.handwriting_reader,) if table in handwriting else (self.current_reader, self.previous_reader)
+                self.assertTrue(ours[0][1].startswith(named), ours[0][1])
                 self.assertNotIn("0.4.0", ours[0][1])
         for word in ("model alone", "off-domain", "MEASURED v1"):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
@@ -283,11 +286,10 @@ class FourTablesTest(unittest.TestCase):
             "omniparsebench": "fails the same share of the tests as heocr 0.4.16 and 0.4.14 (26.67%)",
             "office-v1": "read on all 113 works",
             "table-scans-v1": "with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
-            "ivritai-handwriting": "default settings. Its text differs from that of heocr 0.4.16.",
             "pdf-d-t": "Its text differs from that of heocr 0.4.16.",
         }
         candidate = {"docatlas-hebrew", "omniparsebench"}      # their chains still pass through the 0.4.14 candidate's read
-        cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.HANDWRITING, f.BORN_DIGITAL, f.BORN_DIGITAL_PDF, f.TABLE_SCANS)]
+        cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.BORN_DIGITAL, f.BORN_DIGITAL_PDF, f.TABLE_SCANS)]     # handwriting has its own release and test
         for card in cards:
             for row in (card.get("results") or {}).get("rows", ()):
                 if row.get("ours"):
@@ -315,15 +317,19 @@ class FourTablesTest(unittest.TestCase):
         for summary in f.external_summaries(cards, self.current):
             self.assertFalse(summary["flags"]["older_version"], summary)
 
-    def test_the_handwriting_section_shows_0_4_17_from_eval_s_scoring(self):
+    def test_the_handwriting_section_shows_0_4_22_from_eval_s_scoring(self):
         card = json.loads(f.HANDWRITING.read_text(encoding="utf-8"))
         self.assertEqual(card["results"]["source_sha256"], "ca6eb588ace919f5a35cd3bc876988c9ca676cdf5e08354591632d5e7555fcd1")
+        row = next(row for row in card["results"]["rows"] if row.get("ours"))
+        self.assertEqual(row["source_sha256"], "7bd0f238ee1060d211535ee3564e16aaeb37cffc3ce8907327651dde4bd076e0")
+        self.assertIn("781af977", row["note"]["en"])
+        self.assertIsNone(f.chosen_ours({**card["results"], "release": self.current}, self.current))     # only the set's own "release" lets a newer row in
         for lang, html in self.pages.items():
             section = html.split('<section id="handwriting"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.19"), ours)
-            self.assertEqual(self.values(ours[0][3])[:2], ["31.99%", "79.97%"])
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.22"), ours)
+            self.assertEqual(self.values(ours[0][3])[:2], ["28.73%", "75.95%"])
             self.assertIn('href="#handwriting"', html)
 
     def test_the_office_files_section_shows_0_4_17_from_its_scorer_file(self):
@@ -411,7 +417,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertNotIn("wide", self.section("modern").split("<h2>")[0].replace('id="modern" class="wrap domain"', ""))
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
-        allowed = {self.current_reader, self.previous_reader, "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
+        allowed = {self.current_reader, self.previous_reader, self.handwriting_reader, "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "Mishkefet v1 (third-party, non-commercial licence)",
                    "Handwriting reader (HeOCR, commercial licence)", "Handwriting reader NC v1.1 (HeOCR, NC licence)",
