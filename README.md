@@ -193,3 +193,5 @@ The set inventory uses a separate approved aggregate snapshot. Only numeric fiel
 For an offline rebuild omit `--refresh`. To check the committed outputs run `python3 -B scripts/build_lab_datamap.py --check`, `node --check lab.js` and `(cd scripts && python3 -B -m unittest test_lab_datamap)`.
 
 To check both languages and capture every tab, serve the site root locally on port 8000. With Playwright and headless Chromium installed, run `python3 -B scripts/smoke_lab.py --output /path/to/screenshots`. The same check accepts `--base https://heocr.org/` after deployment.
+
+The handwriting-dataset map (`handwriting-datasets.html`, `en/handwriting-datasets.html`, linked from the Lab footer) is generated from `scripts/hw_datasets.json` by `scripts/build_hw_datasets.py` (`--check` as with the others); sorting is `hw-datasets.js`, styling `hw-datasets.css`. Public datasets only, one object per dataset, counts from the owner's own page. A missing count is `null` and shows as a dash; never estimate one. Where a repository label and the owner's text disagree on the licence, use the stricter category and say so in the note. Update `checked` in the file when you re-verify.

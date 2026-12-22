@@ -601,6 +601,7 @@ def page(lang, lock, tests, rows=None):
         }</p>
 </main><footer class="wrap lab-foot"><a href="../datasets.html">{shell.STR[lang]["nav"]["datasets"]}</a>
 <a href="../benchmarks.html">{shell.STR[lang]["nav"]["bench"]}</a>
+<a href="../handwriting-datasets.html">{t("מאגרי כתב יד", "Handwriting datasets")}</a>
 <a href="https://github.com/HeOCR/heocr.github.io/blob/main/scripts/lab_release.json">{
             t("רשומות המקור", "Source records")
         }</a></footer>
