@@ -57,7 +57,7 @@ COPY = {
         "privacy": "תרומת עמודים",
         "donation": (
             "‏HeOCR Proofreader שולחת עמוד רק אם הסכמתם לתרום וסימנתם שהספר בנחלת הכלל.",
-            "נשלחים תמונת העמוד; הטקסט כפי שתיקנתם אותו, עם סוגי השורות, מספרי הפסקאות וסימני ההערות; סוג הדפוס; שם הספר כפי שהקלדתם אותו (ריק אם לא הקלדתם); גרסאות האפליקציה ונוסח ההסכמה; ומזהה עמוד אקראי. לא נשלחים שם ולא כתובת דואר אלקטרוני.",
+            "נשלחים תמונת העמוד; טיוטת ה־OCR, כלומר מה שכל קורא קרא בעמוד, עם שם הקורא וגרסתו; הטקסט כפי שתיקנתם אותו, עם סוגי השורות, מספרי הפסקאות וסימני ההערות; יומן הפעולות המלא שלכם בעמוד: כל תיקון, מחיקה וביטול, עם השעה ועם ציון אם הקלדתם אותו או בחרתם אותו מתוך קריאה; סוג הדפוס; שם הספר כפי שהקלדתם אותו (ריק אם לא הקלדתם); גרסאות האפליקציה ונוסח ההסכמה; ושלושה קודים אקראיים: אחד לעמוד, אחד שמחבר בין העמודים של אותו ספר, ואחד להתקנה שלכם, שזהה בכל העמודים שתשלחו. לא נשלחים שם ולא כתובת דואר אלקטרוני.",
             "עמודים שנתרמו משוחררים ברישיון CC0, ועמוד משוחרר רק אחרי שבדקנו שהספר שלו בנחלת הכלל.",
             "בחירה ב„לא” באפליקציה מוחקת את העמודים שממתינים לשליחה ומפסיקה את השליחה.",
             "בלי מפתח, שום דבר לא יוצא מהמחשב שלכם מלבד העמודים שהסכמתם לתרום.",
@@ -147,7 +147,7 @@ COPY = {
         "privacy": "Donating pages",
         "donation": (
             "HeOCR Proofreader sends a page only if you agreed to donate and marked the book as public domain.",
-            "It sends the page's picture; the text as you corrected it, with line types, paragraph numbers and footnote marks; the kind of print; the book's title as you typed it (empty if you typed none); the versions of the app and of the consent text; and a random page ID. No name and no email address are sent.",
+            "It sends the page's picture; the OCR draft, meaning what each reader read on the page, with the reader's name and version; the text as you corrected it, with line types, paragraph numbers and footnote marks; the full log of your actions on the page: every correction, deletion and undo, with its time and whether you typed it or chose it from a reader; the kind of print; the book's title as you typed it (empty if you typed none); the versions of the app and of the consent text; and three random codes: one for the page, one that keeps the pages of the same book together, and one for your installation of the app, the same on every page you send. No name and no email address are sent.",
             "Donated pages are released under CC0, and a page is released only after we have checked that its book is in the public domain.",
             "Choosing “No” in the app clears the pages waiting to be sent and stops further sending.",
             "Without a key, nothing leaves your computer except the pages you agreed to donate.",
