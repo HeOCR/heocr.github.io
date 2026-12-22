@@ -1156,47 +1156,47 @@
       }
     },
     "p-hist-open|heocr-0.4.12|all": {
-      "evaluations": 36,
+      "evaluations": 39,
       "interval": [
-        7.7067669172932325,
-        17.394250861241318
+        7.718157657756594,
+        17.394975241311638
       ],
       "source": {
-        "path": "site-0410/historical-0410.json",
+        "path": "site-handoff/cells-0419-20261222/cells.json",
         "pointers": {
           "interval": [
-            "/sets/phist/figures/all_eligible/cer/ci95/0",
-            "/sets/phist/figures/all_eligible/cer/ci95/1"
+            "/changes/1/new_0419_percent/1",
+            "/changes/1/new_0419_percent/2"
           ],
-          "scale": 100,
-          "value": "/sets/phist/figures/all_eligible/cer/value"
+          "scale": 1,
+          "value": "/changes/1/new_0419_percent/0"
         },
-        "sha256": "9ad1af64dddda606c3de9a9ac986098dd9a32cfe3dd3ffcf243336bff02da956"
+        "sha256": "58fea41d05adabe625dc6ba25b48c6861681dedf373c4ef5b6178ae54809f6d7"
       },
-      "value": 12.81824023398551
+      "value": 12.833750637034411
     },
     "p-hist-open|heocr-0.4.12|filtered": {
-      "evaluations": 36,
+      "evaluations": 39,
       "interval": [
-        7.747381323824381,
-        17.074571404442192
+        7.797223572624643,
+        17.084705683641584
       ],
       "source": {
-        "path": "site-0410/historical-0410.json",
+        "path": "site-handoff/cells-0419-20261222/cells.json",
         "pointers": {
           "interval": [
-            "/sets/phist/figures/common_filtered/cer/ci95/0",
-            "/sets/phist/figures/common_filtered/cer/ci95/1"
+            "/changes/0/new_0419_percent/1",
+            "/changes/0/new_0419_percent/2"
           ],
-          "scale": 100,
-          "value": "/sets/phist/figures/common_filtered/cer/value"
+          "scale": 1,
+          "value": "/changes/0/new_0419_percent/0"
         },
-        "sha256": "9ad1af64dddda606c3de9a9ac986098dd9a32cfe3dd3ffcf243336bff02da956"
+        "sha256": "58fea41d05adabe625dc6ba25b48c6861681dedf373c4ef5b6178ae54809f6d7"
       },
-      "value": 12.63153120464441
+      "value": 12.645137880986937
     },
     "p-mod-open|heocr-0.4.12|O": {
-      "evaluations": 51,
+      "evaluations": 55,
       "interval": [
         1.9075559199569552,
         3.539910955636826
@@ -1216,7 +1216,7 @@
       "value": 2.51672671127123
     },
     "p-mod-open|heocr-0.4.12|P": {
-      "evaluations": 51,
+      "evaluations": 55,
       "interval": [
         3.6444755716379387,
         13.797106058196851
@@ -1236,47 +1236,47 @@
       "value": 7.223757885037919
     },
     "pby-h-open|heocr-0.4.12|consonantal": {
-      "evaluations": 36,
+      "evaluations": 39,
       "interval": [
-        1.7008401049844701,
-        6.5486445276144085
+        1.7188341612304745,
+        6.797052154195011
       ],
       "source": {
-        "path": "site-0410/historical-0410.json",
+        "path": "site-handoff/cells-0419-20261222/cells.json",
         "pointers": {
           "interval": [
-            "/sets/pbyh/figures/consonantal/work/cer/ci95/0",
-            "/sets/pbyh/figures/consonantal/work/cer/ci95/1"
+            "/changes/2/new_0419_percent/1",
+            "/changes/2/new_0419_percent/2"
           ],
-          "scale": 100,
-          "value": "/sets/pbyh/figures/consonantal/work/cer/value"
+          "scale": 1,
+          "value": "/changes/2/new_0419_percent/0"
         },
-        "sha256": "9ad1af64dddda606c3de9a9ac986098dd9a32cfe3dd3ffcf243336bff02da956"
+        "sha256": "58fea41d05adabe625dc6ba25b48c6861681dedf373c4ef5b6178ae54809f6d7"
       },
-      "value": 3.875021420003427
+      "value": 4.015536642485863
     },
     "pby-h-open|heocr-0.4.12|consonantal_book": {
-      "evaluations": 36,
+      "evaluations": 39,
       "interval": [
-        1.6284390215287148,
-        8.102351552830786
+        1.6368724891821833,
+        8.505713232583856
       ],
       "source": {
-        "path": "site-0410/historical-0410.json",
+        "path": "site-handoff/cells-0419-20261222/cells.json",
         "pointers": {
           "interval": [
-            "/sets/pbyh/figures/consonantal/book/cer/ci95/0",
-            "/sets/pbyh/figures/consonantal/book/cer/ci95/1"
+            "/changes/3/new_0419_percent/1",
+            "/changes/3/new_0419_percent/2"
           ],
-          "scale": 100,
-          "value": "/sets/pbyh/figures/consonantal/book/cer/value"
+          "scale": 1,
+          "value": "/changes/3/new_0419_percent/0"
         },
-        "sha256": "9ad1af64dddda606c3de9a9ac986098dd9a32cfe3dd3ffcf243336bff02da956"
+        "sha256": "58fea41d05adabe625dc6ba25b48c6861681dedf373c4ef5b6178ae54809f6d7"
       },
-      "value": 3.875021420003427
+      "value": 4.015536642485863
     },
     "pby-h-pointed|heocr-0.4.12|niqqud_kept": {
-      "evaluations": 45,
+      "evaluations": 47,
       "interval": [
         8.861760490288143,
         13.81297426827181

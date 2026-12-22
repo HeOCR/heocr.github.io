@@ -379,6 +379,9 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
             for figure in row["figures"].values():
                 if "interval" in figure:
                     figure["sets_n"] = set_counts(docs)
+            note = combined.get("views", {}).get(docs, {}).get("all_lines_note")      # 12-22: every system with all lines counted (eval)
+            if note and measure == "P":
+                row["about"] = f'<small class="benchmark-fraction">{e(note[lang])}</small>' + row["about"]
         if system in WHERE_MEASURED and not any("value" in figure for figure in row["figures"].values()):
             continue
         row["rank"] = row["figures"]["all"].get("value")
@@ -899,14 +902,15 @@ def kept_literature_rows(lang, config, scores, release, data=None):
         entry["rank"] = entry["figures"]["unpointed"].get("value")
         out.append(entry)
     previous_lane = f'heocr-{release["previous_version"]}'
+    shown = data["heocr_version"] if data and data["heocr_version"] in kept["ours"] else release["version"]     # its own figures, where it has them
     for version, figures in kept["ours"].items():
-        if version != release["version"]:          # one heocr row per table: this release (Shay 12-09)
+        if version != shown:                       # one heocr row per table: this release (Shay 12-09)
             continue
         row = {"id": f"heocr-{version}", "name": short(f'heocr {data["heocr_version"] if data else version}'), "tag": t["ours_tag"], "plain": "heocr", "family": None,
                "paid": False, "ours": True, "heocr": True, "partial": False, "visible": [],
                "about_label": main_sets.TEXT[lang]["about"],
                "notes": [f'<span class="row-note">{e(note[lang])}</span>' for note in figures.get("notes", [])]}
-        if version == release["version"]:          # the caveats, as on the release row before
+        if version == shown:                       # the caveats, as on the release row before
             caveats = [t["ours_lit_kind"], *[note[lang] for note in config["sets"]["pby-h-open"]["view_notes"][previous_lane][:2]]]
             row["about"] = "".join(f'<small class="benchmark-fraction">{e(note)}</small>' for note in caveats if note) + (runs_about(lang, data, "literature") if data else "")
         else:

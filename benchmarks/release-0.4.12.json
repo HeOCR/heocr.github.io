@@ -70,24 +70,24 @@
     },
     "literature": {
       "by_book": {
-        "evaluations": 36,
+        "evaluations": 39,
         "interval": [
-          1.6284390215287148,
-          8.102351552830786
+          1.6368724891821833,
+          8.505713232583856
         ],
         "source": {
-          "path": "site-0410/historical-0410.json",
+          "path": "site-handoff/cells-0419-20261222/cells.json",
           "pointers": {
             "interval": [
-              "/sets/pbyh/figures/consonantal/book/cer/ci95/0",
-              "/sets/pbyh/figures/consonantal/book/cer/ci95/1"
+              "/changes/3/new_0419_percent/1",
+              "/changes/3/new_0419_percent/2"
             ],
-            "scale": 100,
-            "value": "/sets/pbyh/figures/consonantal/book/cer/value"
+            "scale": 1,
+            "value": "/changes/3/new_0419_percent/0"
           },
-          "sha256": "9ad1af64dddda606c3de9a9ac986098dd9a32cfe3dd3ffcf243336bff02da956"
+          "sha256": "58fea41d05adabe625dc6ba25b48c6861681dedf373c4ef5b6178ae54809f6d7"
         },
-        "value": 3.875021420003427
+        "value": 4.015536642485863
       },
       "pages": {
         "value": 55,
@@ -101,7 +101,7 @@
         }
       },
       "pointed": {
-        "evaluations": 45,
+        "evaluations": 47,
         "interval": [
           8.861760490288143,
           13.81297426827181
@@ -132,24 +132,24 @@
         }
       },
       "unpointed": {
-        "evaluations": 36,
+        "evaluations": 39,
         "interval": [
-          1.7008401049844701,
-          6.5486445276144085
+          1.7188341612304745,
+          6.797052154195011
         ],
         "source": {
-          "path": "site-0410/historical-0410.json",
+          "path": "site-handoff/cells-0419-20261222/cells.json",
           "pointers": {
             "interval": [
-              "/sets/pbyh/figures/consonantal/work/cer/ci95/0",
-              "/sets/pbyh/figures/consonantal/work/cer/ci95/1"
+              "/changes/2/new_0419_percent/1",
+              "/changes/2/new_0419_percent/2"
             ],
-            "scale": 100,
-            "value": "/sets/pbyh/figures/consonantal/work/cer/value"
+            "scale": 1,
+            "value": "/changes/2/new_0419_percent/0"
           },
-          "sha256": "9ad1af64dddda606c3de9a9ac986098dd9a32cfe3dd3ffcf243336bff02da956"
+          "sha256": "58fea41d05adabe625dc6ba25b48c6861681dedf373c4ef5b6178ae54809f6d7"
         },
-        "value": 3.875021420003427
+        "value": 4.015536642485863
       }
     }
   },
@@ -679,6 +679,68 @@
               "sha256": "9ad1af64dddda606c3de9a9ac986098dd9a32cfe3dd3ffcf243336bff02da956"
             },
             "value": 3.875021420003427
+          }
+        },
+        "0.4.19": {
+          "by_book": {
+            "evaluations": 39,
+            "interval": [
+              1.6368724891821833,
+              8.505713232583856
+            ],
+            "source": {
+              "path": "site-handoff/cells-0419-20261222/cells.json",
+              "pointers": {
+                "interval": [
+                  "/changes/3/new_0419_percent/1",
+                  "/changes/3/new_0419_percent/2"
+                ],
+                "scale": 1,
+                "value": "/changes/3/new_0419_percent/0"
+              },
+              "sha256": "58fea41d05adabe625dc6ba25b48c6861681dedf373c4ef5b6178ae54809f6d7"
+            },
+            "value": 4.015536642485863
+          },
+          "pointed": {
+            "evaluations": 47,
+            "interval": [
+              8.861760490288143,
+              13.81297426827181
+            ],
+            "source": {
+              "path": "heocr-restricted-eval/records/heocr_0419_release_read_2026-12-19/per_arm/pointed-perarm.json",
+              "pointers": {
+                "interval": [
+                  "/aggregates/niqqud_kept/candidate_ci95/0",
+                  "/aggregates/niqqud_kept/candidate_ci95/1"
+                ],
+                "scale": 100,
+                "value": "/aggregates/niqqud_kept/candidate"
+              },
+              "sha256": "58e171065779a48d4ad690eda7edbed38c3d631158e0ceee89ab74ba67ec23da"
+            },
+            "value": 11.384631534747008
+          },
+          "unpointed": {
+            "evaluations": 39,
+            "interval": [
+              1.7188341612304745,
+              6.797052154195011
+            ],
+            "source": {
+              "path": "site-handoff/cells-0419-20261222/cells.json",
+              "pointers": {
+                "interval": [
+                  "/changes/2/new_0419_percent/1",
+                  "/changes/2/new_0419_percent/2"
+                ],
+                "scale": 1,
+                "value": "/changes/2/new_0419_percent/0"
+              },
+              "sha256": "58fea41d05adabe625dc6ba25b48c6861681dedf373c4ef5b6178ae54809f6d7"
+            },
+            "value": 4.015536642485863
           }
         }
       },
