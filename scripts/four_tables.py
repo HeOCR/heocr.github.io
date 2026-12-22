@@ -1182,6 +1182,9 @@ def external_table(lang, card, current_release, *, mark=False):
                 bound = {"en": "Evaluations on this set: N ≥ {n}<br>A lower bound: earlier reads are only in narrative records.",
                          "he": "הערכות על הקבוצה: ‎N ≥ {n}<br>גבול תחתון: קריאות קודמות מתועדות רק בתיאור."}[lang].format(n=cell["evaluations_at_least"])
                 figure["extra"] = f'<small class="benchmark-fraction">{bound}</small>' + figure.get("extra", "")
+            if entry.get("ours") and cell.get("evaluations") and not cell.get("evaluations_at_least"):    # 12-22: the full count from eval's counter (restricted-eval#3753): N = counted + pending
+                count = {"en": "Evaluations on this set: {n}", "he": "הערכות על הקבוצה: {n}"}[lang].format(n=cell["evaluations"])
+                figure["extra"] = f'<small class="benchmark-fraction">{count}</small>' + figure.get("extra", "")
             if column in cell_overlaps:
                 figure["star"] = True
                 figure["extra"] = figure.get("extra", "") + f'<small class="benchmark-fraction">* {e(cell_overlaps[column])}</small>'
