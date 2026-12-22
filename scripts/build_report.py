@@ -50,7 +50,7 @@ def page(lang: str) -> str:
         shell.head(lang, e(t["title"]), e(t["desc"]), "report"), shell.header(lang, "report"),
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>'),
         '<main id="main" class="wrap doc">\n',
-        f'<p><a class="btn primary" href="{e(mail)}">{e(t["button"])}</a></p>\n',
+        f'<p style="margin-top:28px"><a class="btn primary" href="{e(mail)}">{e(t["button"])}</a></p>\n',
         f'<section>\n<h2>{e(t["how"][0])}</h2>\n<p>{e(t["how"][1])}</p>\n<p><strong><bdi dir="ltr">{EMAIL}</bdi></strong></p>\n</section>\n',
         f'<section>\n<h2>{e(t["what"])}</h2>\n<ul>\n' + "".join(f"<li>{e(q)}</li>\n" for q in t["questions"]) + "</ul>\n</section>\n",
         f'<section>\n<h2>{e(t["private"][0])}</h2>\n<p>{e(t["private"][1])}</p>\n</section>\n</main>\n',
