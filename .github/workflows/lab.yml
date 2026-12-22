@@ -12,6 +12,11 @@ on:
     branches: [main]
     paths:
       - 'benchmarks/**'
+      - 'lab/**'
+      - 'en/lab/**'
+      - 'lab.*'
+      - 'scripts/*lab*'
+      - '.github/workflows/lab.yml'
       - 'scripts/four_tables.py'
       - 'scripts/main_sets.py'
   repository_dispatch:
