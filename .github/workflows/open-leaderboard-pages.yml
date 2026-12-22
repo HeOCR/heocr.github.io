@@ -1,0 +1,27 @@
+name: Open leaderboard pages
+# The board and the submission guide are generated from open-leaderboard/rows-v1.json (a copy of the scored rows in
+# HeOCR/open-leaderboard-public). Fails if a page is out of date.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/open-leaderboard-pages.yml'
+      - 'open-leaderboard/**'
+      - 'open-leaderboard*.html'
+      - 'en/open-leaderboard*.html'
+      - 'scripts/build_open_leaderboard_v1.py'
+      - 'scripts/test_build_open_leaderboard_v1.py'
+      - 'scripts/shell.py'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -B scripts/build_open_leaderboard_v1.py --check
+      - run: python -B -m unittest test_build_open_leaderboard_v1
+        working-directory: scripts

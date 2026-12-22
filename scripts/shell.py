@@ -35,6 +35,7 @@ PAGES = {
 }
 LINKED_PAGES = PAGES | {"lab": "lab/", "record": "record.html", "methodology": "methodology.html", "leaderboard": "leaderboard.html",
                        "bench_models": "benchmarks-models.html",
+                       "olb": "open-leaderboard.html", "olb_submit": "open-leaderboard-submit.html",  # the open leaderboard v1
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
                        "help": "help.html", "tool": "which-tool.html",
                        "about": "about.html", "how_built": "how-heocr-is-built.html"}  # About: linked first in every footer
