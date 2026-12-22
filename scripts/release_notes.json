@@ -1,0 +1,554 @@
+{
+ "heocr:v0.4.22": {
+  "repo": "heocr",
+  "tag": "v0.4.22",
+  "date": "2026-12-21",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.22",
+  "he": "בטלפון, ניסיון הקריאה השני של כתב יד בעמוד פועל כעת; אין שינוי בהתקנות למחשב ולשרת.",
+  "en": "The phone apps' second handwriting attempt on a page now works; no change on desktop or server installs."
+ },
+ "heocr:v0.4.21": {
+  "repo": "heocr",
+  "tag": "v0.4.21",
+  "date": "2026-12-20",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.21",
+  "he": "שורות כתב יד מודרני בודדות מגיעות לקורא כתב היד לעתים קרובות יותר, ופרוזה מנוקדת חלקית נקראת טוב יותר.",
+  "en": "Single lines of modern handwriting are passed to the handwriting reader more often, and partly pointed prose reads better."
+ },
+ "heocr:v0.4.20": {
+  "repo": "heocr",
+  "tag": "v0.4.20",
+  "date": "2026-12-20",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.20",
+  "he": "קוד כתב היד מתאים עכשיו לטלפון, רשימות ממוספרות ב-PDF נקראות כפריטי רשימה, ותמונת שורה קטנה מאוד כבר לא מקריסה את הקורא.",
+  "en": "Handwriting code now suits phones, numbered PDF lists are read as list items, and a very small line image no longer crashes the reader."
+ },
+ "heocr:v0.4.19": {
+  "repo": "heocr",
+  "tag": "v0.4.19",
+  "date": "2026-12-19",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.19",
+  "he": "קבצים דיגיטליים נקראים נאמנה יותר: הערות סיום ב-PDF, סוגריים סביב מזהים לטיניים, תיבות טקסט ב-PowerPoint ורשימות ב-DOCX, ודפי כתב יד עתיק נקראים במסלול כתב היד.",
+  "en": "Born-digital files read more faithfully: PDF endnotes, brackets around Latin identifiers, PowerPoint text boxes and DOCX lists; manuscript pages use the handwriting route.",
+  "benchmark": {
+   "he": "מפיקה בדיוק את אותו טקסט כמו 0.4.18 בקלטים של PH1, PS-v1 ו־P-mod-open, ולכן הנתונים לא השתנו.",
+   "en": "Gives exactly the same text as 0.4.18 on PH1, PS-v1 and P-mod-open, so the figures did not move."
+  }
+ },
+ "heocr:v0.4.18": {
+  "repo": "heocr",
+  "tag": "v0.4.18",
+  "date": "2026-12-19",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.18",
+  "he": "תיקונים נפוצים בסריקות עבריות, וטבלאות וטפסים סרוקים נשמרים טוב יותר, כולל המשך טבלה בין עמודים.",
+  "en": "Common errors in Hebrew scans are repaired, and scanned tables and forms hold together better, including tables continuing across pages.",
+  "benchmark": {
+   "he": "מפיקה בדיוק את אותו טקסט כמו 0.4.17 בקלטים של PH1, PS-v1 ו־P-mod-open, ולכן הנתונים לא השתנו.",
+   "en": "Gives exactly the same text as 0.4.17 on PH1, PS-v1 and P-mod-open, so the figures did not move."
+  }
+ },
+ "heocr:v0.4.17": {
+  "repo": "heocr",
+  "tag": "v0.4.17",
+  "date": "2026-12-17",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.17",
+  "he": "תאי טבלאות נקראים כברירת מחדל במודל ייעודי לטבלאות, פסקאות נחתכות פחות, וכותרות Word שומרות על רמתן אחרי מעבר עמוד.",
+  "en": "Table cells are read by a dedicated table model by default, fewer paragraphs are cut in two, and Word headings keep their level after a page break.",
+  "benchmark": {
+   "he": "בקלטים של PH1 ו־PS-v1 הטקסט זהה לזה של 0.4.12 עד 0.4.16, ולכן השורה לא זזה; ב־P-mod-open הוא שונה ב־3 מתוך 65 תמונות.",
+   "en": "On PH1 and PS-v1 its text equals that of 0.4.12 to 0.4.16, so those rows did not move; on P-mod-open it differs on 3 of 65 images."
+  }
+ },
+ "heocr:v0.4.16": {
+  "repo": "heocr",
+  "tag": "v0.4.16",
+  "date": "2026-12-16",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.16",
+  "he": "טבלאות בסריקות יוצאות כטבלאות, טבלאות מספרים צפופות נקראות טוב יותר, והערות שוליים ותיבות צד נקראות בסדר טבעי יותר.",
+  "en": "Tables on scans come out as tables, dense number tables read better, and footnotes and sidebars are read in a more natural order."
+ },
+ "heocr:v0.4.15": {
+  "repo": "heocr",
+  "tag": "v0.4.15",
+  "date": "2026-12-14",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.15",
+  "he": "דפוס ישן וספרות נקראים במודלים שאומנו מחדש על נתונים נקיים יותר, עמוד סרוק עם שכבת טקסט חלקית נקרא במלואו, וניתן לקרוא כמה קבצים בפקודה אחת.",
+  "en": "Old-print and literature models are retrained on cleaner data, scanned pages with a partial text layer are read in full, and several files can be read in one command."
+ },
+ "heocr:v0.4.14": {
+  "repo": "heocr",
+  "tag": "v0.4.14",
+  "date": "2026-12-13",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.14",
+  "he": "מודלי דפוס ישן, ספרות ודפוס מנוקד כלולים בהתקנה, אפשר לקרוא מסמכים מקלט סטנדרטי, ותוקנו טבלאות, סריקות דהויות ותאים ממוזגים ב-Markdown.",
+  "en": "Old-print, literature and pointed models now come with the install, documents can be read from standard input, and tables, pale scans and merged Markdown cells are fixed."
+ },
+ "heocr:v0.4.13": {
+  "repo": "heocr",
+  "tag": "v0.4.13",
+  "date": "2026-12-12",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.13",
+  "he": "בסריקות PDF ששכבת הטקסט שלהן מכילה רק כותרת, גוף העמוד כבר אינו הולך לאיבוד.",
+  "en": "Scanned PDFs whose text layer holds only a header no longer lose the body of the page."
+ },
+ "heocr:v0.4.12": {
+  "repo": "heocr",
+  "tag": "v0.4.12",
+  "date": "2026-12-12",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.12",
+  "he": "דפוס מנוקד נקרא כברירת מחדל במודל המנוקד, ושורות עבריות ב-PDF עם ביטויים לטיניים וסוגריים נקראות כפי שהן מצוירות.",
+  "en": "Pointed print is read with the pointed model by default, and Hebrew PDF lines with Latin phrases and brackets are read as drawn."
+ },
+ "heocr:v0.4.11": {
+  "repo": "heocr",
+  "tag": "v0.4.11",
+  "date": "2026-12-11",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.11",
+  "he": "קבצים דיגיטליים וסריקות מודרניות נקראים נאמנה יותר: שדות טפסי PDF, סכומים ותאריכים בטבלאות, גבולות שורות ומילים, ופסקאות מתחת לחותמת.",
+  "en": "Born-digital files and modern scans read more faithfully: PDF form fields, amounts and dates in tables, line and word boundaries, and paragraphs under stamps."
+ },
+ "heocr:v0.4.10": {
+  "repo": "heocr",
+  "tag": "v0.4.10",
+  "date": "2026-12-11",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.10",
+  "he": "קריאה טובה יותר של מספרים וטבלאות ב-PDF, של PowerPoint, של שורות בודדות, של נייר מיושן ושל כתב יד, ובלי שינוי לרעה בקריאת דפוס; גרסה 0.4.9 לא פורסמה והתיקון נכלל כאן.",
+  "en": "Better reading of PDF numbers and tables, PowerPoint, single lines, aged paper and handwriting, with no loss on printed text; 0.4.9 was never published and its changes are included here."
+ },
+ "heocr-desktop:v0.4.22": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.22",
+  "date": "2026-12-21",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.22",
+  "he": "עדכון קטן: זיהוי כתב יד בעמודים שלמים פועל עכשיו בטלפון (לאט יותר מדפוס); במחשב אין שינוי.",
+  "en": "Small update: handwritten pages are now recognised on phones, and take longer than printed pages; no change on the desktop."
+ },
+ "heocr-desktop:v0.4.21": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.21",
+  "date": "2026-12-21",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.21",
+  "he": "זיהוי כתב היד במחשב משתפר, כולל שורות בודדות על נייר מסורגל; הדפוס משתפר גם בטלפון, וכתב היד בטלפון ללא שינוי.",
+  "en": "Handwriting reads better on the desktop, including single lines on ruled paper; phones get the print gains, with handwriting unchanged."
+ },
+ "heocr-desktop:android-v0.4.22": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.22",
+  "date": "2026-12-21",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.22",
+  "he": "אפליקציית האנדרואיד קוראת כעת עמודי כתב יד, שלוקחים יותר זמן מעמודים מודפסים.",
+  "en": "The Android app now recognises handwritten pages, which take longer than printed pages."
+ },
+ "heocr-desktop:android-v0.4.21": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.21",
+  "date": "2026-12-21",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.21",
+  "he": "אפליקציית האנדרואיד מקבלת את שיפורי קריאת הדפוס של המנוע החדש; כתב היד בטלפון ללא שינוי.",
+  "en": "The Android app gets the new engine's print-reading improvements; handwriting on the phone is unchanged."
+ },
+ "heocr-desktop:v0.4.19": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.19",
+  "date": "2026-12-19",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.19",
+  "he": "גרסת תחזוקה, ללא שינוי למשתמשים.",
+  "en": "Maintenance release; no change for users."
+ },
+ "heocr-desktop:v0.4.18": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.18",
+  "date": "2026-12-19",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.18",
+  "he": "מתוקנות שגיאות נפוצות בסריקות עבריות, וטבלאות וטפסים סרוקים נשמרים טוב יותר, ובכתב יד סדר השורות נשמר.",
+  "en": "Common errors in Hebrew scans are repaired, scanned tables and forms hold together better, and handwriting keeps its line order."
+ },
+ "heocr-desktop:android-v0.4.19": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.19",
+  "date": "2026-12-19",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.19",
+  "he": "באנדרואיד: קבצים דיגיטליים נקראים נאמנה יותר, כולל הערות סיום ב-PDF, סוגריים סביב מזהים לטיניים ורשימות DOCX.",
+  "en": "On Android, born-digital files read more faithfully, including PDF endnotes, brackets around Latin identifiers and DOCX lists."
+ },
+ "heocr-desktop:android-v0.4.18": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.18",
+  "date": "2026-12-19",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.18",
+  "he": "באנדרואיד: תיקוני עברית בסריקות, טבלאות וטפסים סרוקים נשמרים טוב יותר, וכתב יד שומר על סדר השורות.",
+  "en": "On Android: repairs for Hebrew scans, scanned tables and forms hold together better, and handwriting keeps its line order."
+ },
+ "heocr-desktop:v0.4.17": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.17",
+  "date": "2026-12-18",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.17",
+  "he": "תאי טבלאות בסריקות מודרניות נקראים במודל ייעודי, פחות פסקאות נחתכות, ושדות קטנים עם מסגרת בטפסים סרוקים כבר לא נעלמים.",
+  "en": "Table cells in modern scans are read by a dedicated model, fewer paragraphs are cut in two, and small framed fields in scanned forms no longer disappear."
+ },
+ "heocr-desktop:android-v0.4.17": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.17",
+  "date": "2026-12-18",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.17",
+  "he": "באנדרואיד: טבלאות בעמודים סרוקים נקראות כטבלאות, וקורא כתב יד קטן מנסה לקרוא שורות שנקראו רע.",
+  "en": "On Android: tables on scanned pages are read as tables, and a small handwriting reader retries lines that read poorly."
+ },
+ "heocr-desktop:v0.4.16": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.16",
+  "date": "2026-12-16",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.16",
+  "he": "הערות שוליים ותיבות צד נקראות בסדר טוב יותר וטבלאות מספרים צפופות מזוהות; בטפסים סרוקים מסוימים עלולים להיעלם שדות קטנים, והיישום בודק עכשיו עדכונים.",
+  "en": "Footnotes and sidebars read in a better order and dense number tables are recognised; small fields may vanish in some scanned forms, and the app now checks for updates."
+ },
+ "heocr-desktop:android-v0.4.16": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.16",
+  "date": "2026-12-16",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.16",
+  "he": "באנדרואיד: טבלאות סרוקות יוצאות כטבלאות, הערות שוליים נקראות בסדר טבעי, וקורא כתב יד קטן מנסה שורות שנקראו רע; טפסים סרוקים נקראים מעט פחות טוב.",
+  "en": "On Android: scanned tables come out as tables, footnotes read in a natural order, and a small handwriting reader retries poor lines; scanned forms read slightly worse."
+ },
+ "heocr-desktop:v0.4.15": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.15",
+  "date": "2026-12-14",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.15",
+  "he": "מודלי דפוס ישן וספרות אומנו מחדש, עמוד PDF סרוק עם שכבת טקסט חלקית נקרא במלואו, וטבלה בת שורה אחת בסריקה נקראת כטבלה.",
+  "en": "Old-print and literature models are retrained, a scanned PDF page with a partial text layer is read in full, and a one-row ruled table on a scan is read as a table."
+ },
+ "heocr-desktop:android-v0.4.15": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.15",
+  "date": "2026-12-14",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.15",
+  "he": "באנדרואיד: מודלי הדפוס הישן והספרות אומנו מחדש, עמודי PDF סרוקים נקראים במלואם, והאפליקציה מדווחת כשחלק ממסמך לא נקרא.",
+  "en": "On Android: the old-print and literature models are retrained, scanned PDF pages are read in full, and the app reports when part of a document was not read."
+ },
+ "heocr-desktop:v0.4.14": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.14",
+  "date": "2026-12-13",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.14",
+  "he": "טבלאות בצילום שומרות על שמות העמודות, סריקות דהויות כבר לא מדולגות כריקות, ותא מתחת לתא ממוזג נשאר בעמודה שלו ב-Markdown.",
+  "en": "Tables in photos keep their column names, pale scans are no longer skipped as blank, and cells under merged cells stay in their column in Markdown."
+ },
+ "heocr-desktop:android-v0.4.14": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.14",
+  "date": "2026-12-13",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.14",
+  "he": "באנדרואיד: טבלאות בצילום שומרות על שמות העמודות, וסריקות דהויות נקראות במקום להידלג כריקות.",
+  "en": "On Android: tables in photos keep their column names, and pale scans are read instead of being skipped as blank."
+ },
+ "heocr-desktop:v0.4.13": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.13",
+  "date": "2026-12-12",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.13",
+  "he": "בקובצי PDF סרוקים ששכבת הטקסט שלהם מכילה רק כותרת, גוף העמוד כבר אינו הולך לאיבוד.",
+  "en": "Scanned PDFs whose text layer holds only a header no longer lose the body of the page."
+ },
+ "heocr-desktop:v0.4.12": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.12",
+  "date": "2026-12-12",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.12",
+  "he": "בקובצי PDF דיגיטליים, ביטויים לטיניים במירכאות, סוגריים וטווחי מספרים בשורות עבריות נשמרים בסדר שבו הם מוצגים בעמוד.",
+  "en": "In digital PDFs, quoted Latin phrases, brackets and number ranges in Hebrew lines keep the order the page shows."
+ },
+ "heocr-desktop:v0.4.11": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.11",
+  "date": "2026-12-12",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.11",
+  "he": "בקובצי PDF דיגיטליים סכומים, תאריכים והפניות נשמרים בסדר הנכון, וסריקות של מסמכים עבריים מודרניים נקראות נאמנה יותר.",
+  "en": "In digital PDFs amounts, dates and references keep the right order, and scans of modern Hebrew documents read more faithfully."
+ },
+ "heocr-desktop:android-v0.4.13": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.13",
+  "date": "2026-12-12",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.13",
+  "he": "באנדרואיד: כותרות על פסים צבעוניים ותשובות של מילה אחת בסריקות PDF נקראות, וגוף העמוד כבר אינו הולך לאיבוד.",
+  "en": "On Android: headings on coloured bars and one-word answers in scanned PDFs are read, and the page body is no longer lost."
+ },
+ "heocr-desktop:android-v0.4.12": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.12",
+  "date": "2026-12-12",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.12",
+  "he": "באנדרואיד: ביטויים לטיניים במירכאות, סוגריים וטווחי מספרים בשורות עבריות ב-PDF נשמרים בסדר שבו הם מוצגים.",
+  "en": "On Android: quoted Latin phrases, brackets and number ranges in Hebrew PDF lines keep the order the page shows."
+ },
+ "heocr-desktop:android-v0.4.11": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.11",
+  "date": "2026-12-12",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.11",
+  "he": "באנדרואיד: סכומים, תאריכים והפניות ב-PDF נשמרים בסדר הנכון, וסריקות של מסמכים עבריים מודרניים נקראות נאמנה יותר.",
+  "en": "On Android: amounts, dates and references in PDFs keep the right order, and scans of modern Hebrew documents read more faithfully."
+ },
+ "heocr-desktop:v0.4.10": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.10",
+  "date": "2026-12-11",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.10",
+  "he": "קריאה טובה יותר של מספרים וטבלאות ב-PDF, של שורות בודדות ושל נייר מיושן, וקורא כתב היד המעודכן כלול.",
+  "en": "Better reading of PDF numbers and tables, single lines and aged paper, with the updated handwriting reader included."
+ },
+ "heocr-desktop:android-v0.4.10": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.10",
+  "date": "2026-12-11",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.10",
+  "he": "באנדרואיד: מספרי הערות ב-PDF נשמרים בנפרד משנים, שורות בודדות ונייר מיושן נקראים טוב יותר, ושורות שדולגו נקראות שוב.",
+  "en": "On Android: PDF note digits stay separate from years, single lines and aged paper read better, and skipped lines are retried."
+ },
+ "heocr-proofreader:v0.1.0-beta.29": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.29",
+  "date": "2026-12-22",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.29",
+  "he": "ייצוא לוורד בפורמט פב\"י עובד שוב, והוספו הודעות שגיאה עם פרטים, חלון ייצוא אחד, ניהול הספרייה ובחירת תיקיית הספרייה.",
+  "en": "Export to Word in Ben-Yehuda format works again, with clearer error messages, one export window, library management and a choice of library folder."
+ },
+ "heocr-proofreader:v0.1.0-beta.28": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.28",
+  "date": "2026-12-20",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.28",
+  "he": "בייצוא בפורמט בן־יהודה נכללות גם תמונות, איורים ומפות מהעמוד, עם הכיתוב שלהם (הייצוא הזה נכשל בגרסה הזאת, ותוקן ב־beta.29).",
+  "en": "The Ben-Yehuda export now includes pictures, illustrations and maps with their captions (this export failed in this version; fixed in beta.29)."
+ },
+ "heocr-proofreader:v0.1.0-beta.27": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.27",
+  "date": "2026-12-20",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.27",
+  "he": "בייצוא בפורמט בן־יהודה, אותיות לועזיות הדומות לעבריות בתוך מילה עברית מוחלפות בעברית (הייצוא הזה נכשל בגרסה הזאת, ותוקן ב־beta.29).",
+  "en": "In the Ben-Yehuda export, look-alike foreign letters inside Hebrew words are replaced by Hebrew letters (this export failed in this version; fixed in beta.29)."
+ },
+ "heocr-proofreader:v0.1.0-beta.26": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.26",
+  "date": "2026-12-20",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.26",
+  "he": "ייצוא לוורד בפורמט פרויקט בן־יהודה: פסקאות, הערות שוליים אמיתיות, שירה, מקפים ומירכאות אחידים, בהתבסס על scan2word של בוריס סגל.",
+  "en": "Export to Word in Project Ben-Yehuda format: paragraphs, real footnotes, poetry, uniform dashes and quotes, adapted from Boris Segal's scan2word."
+ },
+ "heocr-proofreader:v0.1.0-beta.25": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.25",
+  "date": "2026-12-20",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.25",
+  "he": "תוקן אובדן מילים בעמוד נטוי או צפוף, ובייבוא תעתיק כותרת של שתי שורות לא מסומנת עוד כחשודה.",
+  "en": "Fixed lost words on tilted or tight pages, and a two-line header is no longer flagged when importing a transcription."
+ },
+ "heocr-proofreader:v0.1.0-beta.24": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.24",
+  "date": "2026-12-20",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.24",
+  "he": "שיפורים בייבוא תעתיק: חיתוך נכון יותר לעמודים, כותרות עליונות ותחתונות לא נחשבות חשודות, ואפשר לייבא קובץ PDF אחד של כמה עמודים.",
+  "en": "Better transcription import: more accurate page boundaries, headers and footers are not flagged, and one multi-page PDF can be imported."
+ },
+ "heocr-proofreader:v0.1.0-beta.23": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.23",
+  "date": "2026-12-20",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.23",
+  "he": "ייבוא תעתיק קיים של הספר (Word או טקסט): מסומנים רק המקומות שבהם הוא שונה מקריאת הסריקה, וההגהה עוברת עליהם.",
+  "en": "Import an existing transcription of the book (Word or text): only the places where it differs from the scan reading are marked, and proofreading steps through them."
+ },
+ "heocr-proofreader:v0.1.0-beta.22": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.22",
+  "date": "2026-12-20",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.22",
+  "he": "ייצוא לוורד ולטקסט מוכן כברירת מחדל להגהה, עם אפשרות לחזור לייצוא הקודם.",
+  "en": "Word and text export now default to a proofreading-ready layout, with an option to bring back the previous export."
+ },
+ "heocr-proofreader:v0.1.0-beta.21": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.21",
+  "date": "2026-12-20",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.21",
+  "he": "סימון אותיות מודגשות, עילאיות והערות שוליים נשמר בתיקונים, בייצוא ובתרומה, ונוספו טעינת טקסט ייחוס לכל הספר ומצב תרומת עמודים.",
+  "en": "Bold, raised letters and footnotes are kept in corrections, exports and contributions, and you can load a reference text for the whole book and see contribution status."
+ },
+ "heocr-proofreader:v0.1.0-beta.20": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.20",
+  "date": "2026-12-19",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.20",
+  "he": "משתמשת ב־HeOCR 0.4.18: קריאה מדויקת יותר, ובספרי דפוס ישן או מנוקד לא נעשה עוד שימוש בקורא של דפוס מודרני.",
+  "en": "Uses HeOCR 0.4.18: more accurate reading, and old or pointed print books are no longer read with the modern print reader."
+ },
+ "heocr-proofreader:v0.1.0-beta.19": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.19",
+  "date": "2026-12-18",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.19",
+  "he": "טקסט ייחוס אפשר לבחור גם מקובץ Word, ויש כפתור לסימון אותיות עילאיות שנשמר בטקסט, בייצוא ובתרומה.",
+  "en": "A reference text can now come from a Word file, and a button marks superscript letters, kept in the text, the export and contributions."
+ },
+ "heocr-proofreader:v0.1.0-beta.18": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.18",
+  "date": "2026-12-17",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.18",
+  "he": "נוסף כפתור תרומת עמודים שמראה מה נשלח ומה ממתין, וספירת המקומות לבדיקה בעמוד ניתנת ללחיצה למעבר למקום הבא.",
+  "en": "A Contribute button shows what was sent and what waits, and the count of places to check on a page now jumps to the next one."
+ },
+ "heocr-proofreader:v0.1.0-beta.17": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.17",
+  "date": "2026-12-17",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.17",
+  "he": "אפשר לטעון קובץ טקסט להשוואה מהתפריט של הספר, ולראות בכל עמוד רק את השורות השונות, מילה מול מילה.",
+  "en": "You can load a reference text file from the book menu and see only the differing lines of each page, word by word."
+ },
+ "heocr-proofreader:v0.1.0-beta.16": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.16",
+  "date": "2026-12-17",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.16",
+  "he": "בהגדרות מוצג כמה עמודים נשלחו מהמחשב הזה ומתי נשלח האחרון, אפשר לשלוח עמודים שכבר סיימתם, וסוגריים סביב מספרים מוצגים בכיוון הנכון.",
+  "en": "Settings shows how many pages were sent and when, pages you already finished can be sent, and brackets around numbers now show the right way round."
+ },
+ "heocr-proofreader:v0.1.0-beta.15": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.15",
+  "date": "2026-12-16",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.15",
+  "he": "תיקון כל המופעים בעמוד, חיפוש והחלפה בעמוד או בספר, והצגת שם וקוד של מקפים וקווים, וסימון מילים לבדיקה בדפוס מנוקד.",
+  "en": "Fix-all on a page, find and replace across a page or book, names and codes for dashes, and better flagging of words to check in pointed print."
+ },
+ "heocr-proofreader:v0.1.0-beta.14": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.14",
+  "date": "2026-12-16",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.14",
+  "he": "אפשר לפתוח קבצים ולהחליף שפה בזמן שהספרייה נטענת, ורשימת הספרים מציגה התקדמות שמורה במהירות.",
+  "en": "You can open files and switch language while the library loads, and the book list shows saved progress quickly."
+ },
+ "heocr-proofreader:v0.1.0-beta.13": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.13",
+  "date": "2026-12-15",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.13",
+  "he": "בפתיחת מילה להגהה אפשר לקבל הצעה לתיקון שכבר נשמר באותו ספר, גם כשהתחילית שונה.",
+  "en": "When you open a word to review, the editor can offer an earlier correction from the same book, even with a different prefix."
+ },
+ "heocr-proofreader:v0.1.0-beta.12": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.12",
+  "date": "2026-12-14",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.12",
+  "he": "תיקון מרוכז גם כשהניקוד שונה, חיפוש והחלפה בעמוד, בחירת סוג דפוס לקריאה חוזרת, וייצוא לוורד שומר על מעברי השורה.",
+  "en": "Fix-all even when niqqud differs, search and replace on a page, choice of print type for rereading, and Word export keeping line breaks."
+ },
+ "heocr-proofreader:v0.1.0-beta.9": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.9",
+  "date": "2026-12-13",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.9",
+  "he": "המגיה משתמש ב-HeOCR 0.4.13, קורא דפוס מנוקד במודל המנוקד, ואינו מאבד את גוף העמוד ב-PDF סרוקים עם שכבת טקסט של כותרת בלבד.",
+  "en": "The proofreader uses HeOCR 0.4.13, reads pointed print with the pointed model, and no longer loses page bodies in scanned PDFs whose text layer is only a header."
+ },
+ "heocr-proofreader:v0.1.0-beta.11": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.11",
+  "date": "2026-12-13",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.11",
+  "he": "נוסח הסכמה חדש לתרומת עמודים, והמגיה משתמש ב-HeOCR 0.4.14.",
+  "en": "A new consent text for contributing pages, and the proofreader now uses HeOCR 0.4.14."
+ },
+ "heocr-proofreader:v0.1.0-beta.10": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.10",
+  "date": "2026-12-13",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.10",
+  "he": "תיקון אחד לכל המופעים בעמוד, עריכת שורה שלמה, מחיקת מילה או שורה, מונה התקדמות, שמירה גלויה והודעה על גרסה חדשה.",
+  "en": "Fix all occurrences in one step, edit a whole line, delete a word or line, a progress counter, visible saving and an optional new-version notice."
+ },
+ "heocr-proofreader:v0.1.0-beta.8": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.8",
+  "date": "2026-12-12",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.8",
+  "he": "המגיה משתמש ב-HeOCR 0.4.11 וקורא סריקות של מסמכים עבריים מודרניים נאמנה יותר, כולל גבולות שורות, תאריכים ופסקאות מתחת לחותמת.",
+  "en": "The proofreader uses HeOCR 0.4.11 and reads modern Hebrew scans more faithfully, including line boundaries, dates and paragraphs under stamps."
+ },
+ "heocr-proofreader:v0.1.0-beta.7": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.7",
+  "date": "2026-12-11",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.7",
+  "he": "המגיה משתמש ב-HeOCR 0.4.10, עם קורא כתב היד המעודכן וקורא שורות לדפוס ישן, מנוקד וספרותי.",
+  "en": "The proofreader uses HeOCR 0.4.10, with the updated handwriting reader and a line reader for old, pointed and literary print."
+ }
+}

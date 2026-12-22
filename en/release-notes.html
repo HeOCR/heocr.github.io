@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release notes</title>
+<meta name="description" content="What changed for users in each HeOCR release: the engine, the desktop and Android apps, and HeOCR Proofreader.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+Hebrew:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../heocr-cta.css?v=21988e13fd">
+<script>(function(){try{if(localStorage.getItem("heocr-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}})()</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HeOCR">
+<meta property="og:title" content="Release notes">
+<meta property="og:description" content="What changed for users in each HeOCR release: the engine, the desktop and Android apps, and HeOCR Proofreader.">
+<meta property="og:url" content="https://heocr.org/en/release-notes.html">
+<meta property="og:image" content="https://heocr.org/og-image-en-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://heocr.org/en/release-notes.html">
+<link rel="alternate" hreflang="he" href="https://heocr.org/release-notes.html">
+<link rel="alternate" hreflang="en" href="https://heocr.org/en/release-notes.html">
+<link rel="alternate" hreflang="x-default" href="https://heocr.org/release-notes.html">
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="./" aria-label="HeOCR"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+<nav class="site-nav" aria-label="Site"><a href="download.html">Download</a><a href="integrations.html">Integrations</a><a href="benchmarks.html">Benchmarks</a><a href="datasets.html">Datasets</a><a href="htext.html">Text corpora</a><a href="lab/">Lab</a><a href="rights.html">Rights &amp; takedown</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>I want to help!</a></nav>
+<div class="tools">
+<div class="lang-toggle" role="group" aria-label="Language / שפה">
+<span aria-current="page" lang="en">English</span>
+        <a href="../release-notes.html" lang="he" hreflang="he">עברית</a>
+</div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"><svg class="ico i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.6 5.6 0 0 1 6.4 3 5.6 5.6 0 1 0 13 9.6z"></path></svg><svg class="ico i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"></path></svg><span class="label">Night mode</span></button>
+</div>
+</div>
+</header>
+<div class="band gridband"><div class="wrap page-head">
+<h1><span class="bb" data-tag="h1 · 0.99">Release notes</span></h1>
+<p class="lede">One line per release, newest first. The full text of each release is on GitHub.</p>
+</div></div>
+<main id="main" class="wrap doc">
+<section id="engine">
+<h2>Engine (heocr, Python)</h2>
+<ul class="release-notes">
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.22"><bdi dir="ltr">0.4.22</bdi></a> <time datetime="2026-12-21">2026-12-21</time> — The phone apps&#x27; second handwriting attempt on a page now works; no change on desktop or server installs.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.21"><bdi dir="ltr">0.4.21</bdi></a> <time datetime="2026-12-20">2026-12-20</time> — Single lines of modern handwriting are passed to the handwriting reader more often, and partly pointed prose reads better.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.20"><bdi dir="ltr">0.4.20</bdi></a> <time datetime="2026-12-20">2026-12-20</time> — Handwriting code now suits phones, numbered PDF lists are read as list items, and a very small line image no longer crashes the reader.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.19"><bdi dir="ltr">0.4.19</bdi></a> <time datetime="2026-12-19">2026-12-19</time> — Born-digital files read more faithfully: PDF endnotes, brackets around Latin identifiers, PowerPoint text boxes and DOCX lists; manuscript pages use the handwriting route.<br><small class="muted">Gives exactly the same text as 0.4.18 on PH1, PS-v1 and P-mod-open, so the figures did not move.</small></li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.18"><bdi dir="ltr">0.4.18</bdi></a> <time datetime="2026-12-19">2026-12-19</time> — Common errors in Hebrew scans are repaired, and scanned tables and forms hold together better, including tables continuing across pages.<br><small class="muted">Gives exactly the same text as 0.4.17 on PH1, PS-v1 and P-mod-open, so the figures did not move.</small></li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.17"><bdi dir="ltr">0.4.17</bdi></a> <time datetime="2026-12-17">2026-12-17</time> — Table cells are read by a dedicated table model by default, fewer paragraphs are cut in two, and Word headings keep their level after a page break.<br><small class="muted">On PH1 and PS-v1 its text equals that of 0.4.12 to 0.4.16, so those rows did not move; on P-mod-open it differs on 3 of 65 images.</small></li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.16"><bdi dir="ltr">0.4.16</bdi></a> <time datetime="2026-12-16">2026-12-16</time> — Tables on scans come out as tables, dense number tables read better, and footnotes and sidebars are read in a more natural order.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.15"><bdi dir="ltr">0.4.15</bdi></a> <time datetime="2026-12-14">2026-12-14</time> — Old-print and literature models are retrained on cleaner data, scanned pages with a partial text layer are read in full, and several files can be read in one command.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.14"><bdi dir="ltr">0.4.14</bdi></a> <time datetime="2026-12-13">2026-12-13</time> — Old-print, literature and pointed models now come with the install, documents can be read from standard input, and tables, pale scans and merged Markdown cells are fixed.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.13"><bdi dir="ltr">0.4.13</bdi></a> <time datetime="2026-12-12">2026-12-12</time> — Scanned PDFs whose text layer holds only a header no longer lose the body of the page.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.12"><bdi dir="ltr">0.4.12</bdi></a> <time datetime="2026-12-12">2026-12-12</time> — Pointed print is read with the pointed model by default, and Hebrew PDF lines with Latin phrases and brackets are read as drawn.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.11"><bdi dir="ltr">0.4.11</bdi></a> <time datetime="2026-12-11">2026-12-11</time> — Born-digital files and modern scans read more faithfully: PDF form fields, amounts and dates in tables, line and word boundaries, and paragraphs under stamps.</li>
+<li><a href="https://github.com/HeOCR/heocr/releases/tag/v0.4.10"><bdi dir="ltr">0.4.10</bdi></a> <time datetime="2026-12-11">2026-12-11</time> — Better reading of PDF numbers and tables, PowerPoint, single lines, aged paper and handwriting, with no loss on printed text; 0.4.9 was never published and its changes are included here.</li>
+</ul>
+</section>
+<section id="desktop">
+<h2>Desktop app (Windows and macOS)</h2>
+<ul class="release-notes">
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.22"><bdi dir="ltr">0.4.22</bdi></a> <time datetime="2026-12-21">2026-12-21</time> — Small update: handwritten pages are now recognised on phones, and take longer than printed pages; no change on the desktop.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.21"><bdi dir="ltr">0.4.21</bdi></a> <time datetime="2026-12-21">2026-12-21</time> — Handwriting reads better on the desktop, including single lines on ruled paper; phones get the print gains, with handwriting unchanged.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.19"><bdi dir="ltr">0.4.19</bdi></a> <time datetime="2026-12-19">2026-12-19</time> — Maintenance release; no change for users.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.18"><bdi dir="ltr">0.4.18</bdi></a> <time datetime="2026-12-19">2026-12-19</time> — Common errors in Hebrew scans are repaired, scanned tables and forms hold together better, and handwriting keeps its line order.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.17"><bdi dir="ltr">0.4.17</bdi></a> <time datetime="2026-12-18">2026-12-18</time> — Table cells in modern scans are read by a dedicated model, fewer paragraphs are cut in two, and small framed fields in scanned forms no longer disappear.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.16"><bdi dir="ltr">0.4.16</bdi></a> <time datetime="2026-12-16">2026-12-16</time> — Footnotes and sidebars read in a better order and dense number tables are recognised; small fields may vanish in some scanned forms, and the app now checks for updates.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.15"><bdi dir="ltr">0.4.15</bdi></a> <time datetime="2026-12-14">2026-12-14</time> — Old-print and literature models are retrained, a scanned PDF page with a partial text layer is read in full, and a one-row ruled table on a scan is read as a table.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.14"><bdi dir="ltr">0.4.14</bdi></a> <time datetime="2026-12-13">2026-12-13</time> — Tables in photos keep their column names, pale scans are no longer skipped as blank, and cells under merged cells stay in their column in Markdown.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.13"><bdi dir="ltr">0.4.13</bdi></a> <time datetime="2026-12-12">2026-12-12</time> — Scanned PDFs whose text layer holds only a header no longer lose the body of the page.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.12"><bdi dir="ltr">0.4.12</bdi></a> <time datetime="2026-12-12">2026-12-12</time> — In digital PDFs, quoted Latin phrases, brackets and number ranges in Hebrew lines keep the order the page shows.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.11"><bdi dir="ltr">0.4.11</bdi></a> <time datetime="2026-12-12">2026-12-12</time> — In digital PDFs amounts, dates and references keep the right order, and scans of modern Hebrew documents read more faithfully.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.10"><bdi dir="ltr">0.4.10</bdi></a> <time datetime="2026-12-11">2026-12-11</time> — Better reading of PDF numbers and tables, single lines and aged paper, with the updated handwriting reader included.</li>
+</ul>
+</section>
+<section id="android">
+<h2>Android app</h2>
+<ul class="release-notes">
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.22"><bdi dir="ltr">0.4.22</bdi></a> <time datetime="2026-12-21">2026-12-21</time> <small class="muted">pre-release</small> — The Android app now recognises handwritten pages, which take longer than printed pages.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.21"><bdi dir="ltr">0.4.21</bdi></a> <time datetime="2026-12-21">2026-12-21</time> <small class="muted">pre-release</small> — The Android app gets the new engine&#x27;s print-reading improvements; handwriting on the phone is unchanged.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.19"><bdi dir="ltr">0.4.19</bdi></a> <time datetime="2026-12-19">2026-12-19</time> <small class="muted">pre-release</small> — On Android, born-digital files read more faithfully, including PDF endnotes, brackets around Latin identifiers and DOCX lists.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.18"><bdi dir="ltr">0.4.18</bdi></a> <time datetime="2026-12-19">2026-12-19</time> <small class="muted">pre-release</small> — On Android: repairs for Hebrew scans, scanned tables and forms hold together better, and handwriting keeps its line order.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.17"><bdi dir="ltr">0.4.17</bdi></a> <time datetime="2026-12-18">2026-12-18</time> <small class="muted">pre-release</small> — On Android: tables on scanned pages are read as tables, and a small handwriting reader retries lines that read poorly.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.16"><bdi dir="ltr">0.4.16</bdi></a> <time datetime="2026-12-16">2026-12-16</time> <small class="muted">pre-release</small> — On Android: scanned tables come out as tables, footnotes read in a natural order, and a small handwriting reader retries poor lines; scanned forms read slightly worse.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.15"><bdi dir="ltr">0.4.15</bdi></a> <time datetime="2026-12-14">2026-12-14</time> <small class="muted">pre-release</small> — On Android: the old-print and literature models are retrained, scanned PDF pages are read in full, and the app reports when part of a document was not read.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.14"><bdi dir="ltr">0.4.14</bdi></a> <time datetime="2026-12-13">2026-12-13</time> <small class="muted">pre-release</small> — On Android: tables in photos keep their column names, and pale scans are read instead of being skipped as blank.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.13"><bdi dir="ltr">0.4.13</bdi></a> <time datetime="2026-12-12">2026-12-12</time> <small class="muted">pre-release</small> — On Android: headings on coloured bars and one-word answers in scanned PDFs are read, and the page body is no longer lost.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.12"><bdi dir="ltr">0.4.12</bdi></a> <time datetime="2026-12-12">2026-12-12</time> <small class="muted">pre-release</small> — On Android: quoted Latin phrases, brackets and number ranges in Hebrew PDF lines keep the order the page shows.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.11"><bdi dir="ltr">0.4.11</bdi></a> <time datetime="2026-12-12">2026-12-12</time> <small class="muted">pre-release</small> — On Android: amounts, dates and references in PDFs keep the right order, and scans of modern Hebrew documents read more faithfully.</li>
+<li><a href="https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.10"><bdi dir="ltr">0.4.10</bdi></a> <time datetime="2026-12-11">2026-12-11</time> <small class="muted">pre-release</small> — On Android: PDF note digits stay separate from years, single lines and aged paper read better, and skipped lines are retried.</li>
+</ul>
+</section>
+<section id="proofreader">
+<h2>HeOCR Proofreader</h2>
+<ul class="release-notes">
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.29"><bdi dir="ltr">0.1.0-beta.29</bdi></a> <time datetime="2026-12-22">2026-12-22</time> <small class="muted">pre-release</small> — Export to Word in Ben-Yehuda format works again, with clearer error messages, one export window, library management and a choice of library folder.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.28"><bdi dir="ltr">0.1.0-beta.28</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">pre-release</small> — The Ben-Yehuda export now includes pictures, illustrations and maps with their captions (this export failed in this version; fixed in beta.29).</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.27"><bdi dir="ltr">0.1.0-beta.27</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">pre-release</small> — In the Ben-Yehuda export, look-alike foreign letters inside Hebrew words are replaced by Hebrew letters (this export failed in this version; fixed in beta.29).</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.26"><bdi dir="ltr">0.1.0-beta.26</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">pre-release</small> — Export to Word in Project Ben-Yehuda format: paragraphs, real footnotes, poetry, uniform dashes and quotes, adapted from Boris Segal&#x27;s scan2word.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.25"><bdi dir="ltr">0.1.0-beta.25</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">pre-release</small> — Fixed lost words on tilted or tight pages, and a two-line header is no longer flagged when importing a transcription.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.24"><bdi dir="ltr">0.1.0-beta.24</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">pre-release</small> — Better transcription import: more accurate page boundaries, headers and footers are not flagged, and one multi-page PDF can be imported.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.23"><bdi dir="ltr">0.1.0-beta.23</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">pre-release</small> — Import an existing transcription of the book (Word or text): only the places where it differs from the scan reading are marked, and proofreading steps through them.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.22"><bdi dir="ltr">0.1.0-beta.22</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">pre-release</small> — Word and text export now default to a proofreading-ready layout, with an option to bring back the previous export.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.21"><bdi dir="ltr">0.1.0-beta.21</bdi></a> <time datetime="2026-12-20">2026-12-20</time> <small class="muted">pre-release</small> — Bold, raised letters and footnotes are kept in corrections, exports and contributions, and you can load a reference text for the whole book and see contribution status.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.20"><bdi dir="ltr">0.1.0-beta.20</bdi></a> <time datetime="2026-12-19">2026-12-19</time> <small class="muted">pre-release</small> — Uses HeOCR 0.4.18: more accurate reading, and old or pointed print books are no longer read with the modern print reader.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.19"><bdi dir="ltr">0.1.0-beta.19</bdi></a> <time datetime="2026-12-18">2026-12-18</time> <small class="muted">pre-release</small> — A reference text can now come from a Word file, and a button marks superscript letters, kept in the text, the export and contributions.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.18"><bdi dir="ltr">0.1.0-beta.18</bdi></a> <time datetime="2026-12-17">2026-12-17</time> <small class="muted">pre-release</small> — A Contribute button shows what was sent and what waits, and the count of places to check on a page now jumps to the next one.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.17"><bdi dir="ltr">0.1.0-beta.17</bdi></a> <time datetime="2026-12-17">2026-12-17</time> <small class="muted">pre-release</small> — You can load a reference text file from the book menu and see only the differing lines of each page, word by word.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.16"><bdi dir="ltr">0.1.0-beta.16</bdi></a> <time datetime="2026-12-17">2026-12-17</time> <small class="muted">pre-release</small> — Settings shows how many pages were sent and when, pages you already finished can be sent, and brackets around numbers now show the right way round.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.15"><bdi dir="ltr">0.1.0-beta.15</bdi></a> <time datetime="2026-12-16">2026-12-16</time> <small class="muted">pre-release</small> — Fix-all on a page, find and replace across a page or book, names and codes for dashes, and better flagging of words to check in pointed print.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.14"><bdi dir="ltr">0.1.0-beta.14</bdi></a> <time datetime="2026-12-16">2026-12-16</time> <small class="muted">pre-release</small> — You can open files and switch language while the library loads, and the book list shows saved progress quickly.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.13"><bdi dir="ltr">0.1.0-beta.13</bdi></a> <time datetime="2026-12-15">2026-12-15</time> <small class="muted">pre-release</small> — When you open a word to review, the editor can offer an earlier correction from the same book, even with a different prefix.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.12"><bdi dir="ltr">0.1.0-beta.12</bdi></a> <time datetime="2026-12-14">2026-12-14</time> <small class="muted">pre-release</small> — Fix-all even when niqqud differs, search and replace on a page, choice of print type for rereading, and Word export keeping line breaks.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.9"><bdi dir="ltr">0.1.0-beta.9</bdi></a> <time datetime="2026-12-13">2026-12-13</time> <small class="muted">pre-release</small> — The proofreader uses HeOCR 0.4.13, reads pointed print with the pointed model, and no longer loses page bodies in scanned PDFs whose text layer is only a header.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.11"><bdi dir="ltr">0.1.0-beta.11</bdi></a> <time datetime="2026-12-13">2026-12-13</time> <small class="muted">pre-release</small> — A new consent text for contributing pages, and the proofreader now uses HeOCR 0.4.14.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.10"><bdi dir="ltr">0.1.0-beta.10</bdi></a> <time datetime="2026-12-13">2026-12-13</time> <small class="muted">pre-release</small> — Fix all occurrences in one step, edit a whole line, delete a word or line, a progress counter, visible saving and an optional new-version notice.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.8"><bdi dir="ltr">0.1.0-beta.8</bdi></a> <time datetime="2026-12-12">2026-12-12</time> <small class="muted">pre-release</small> — The proofreader uses HeOCR 0.4.11 and reads modern Hebrew scans more faithfully, including line boundaries, dates and paragraphs under stamps.</li>
+<li><a href="https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.7"><bdi dir="ltr">0.1.0-beta.7</bdi></a> <time datetime="2026-12-11">2026-12-11</time> <small class="muted">pre-release</small> — The proofreader uses HeOCR 0.4.10, with the updated handwriting reader and a line reader for old, pointed and literary print.</li>
+</ul>
+</section>
+<p class="muted">Why some engine versions never moved a benchmark row: a release can leave the reading of every test page unchanged, and then its row, and the figures in it, stay as they were. Where the output was compared, the line says so.</p>
+</main>
+<footer class="site-footer">
+<div class="wrap foot">
+<div class="foot-brand">He<b>OCR</b></div>
+<div class="foot-text">
+<p><a href="https://github.com/HeOCR">github.com/HeOCR</a> · <a href="./">HeOCR</a></p>
+<p><a href="about.html">About</a> · <a href="rights.html">Rights &amp; takedown</a> · <a href="code-signing.html">Code signing policy</a> · <a href="help.html">I want to help!</a> · <a href="https://github.com/HeOCR/heocr/blob/main/CONTRIBUTING.md">Contribute code</a></p><p class="foot-partner"><span>In partnership with DataHack</span><a href="https://datahack.org.il"><img class="dh-day" src="../assets/datahack-logo-dark-blue.svg" alt="DataHack" width="120" height="20"><img class="dh-night" src="../assets/datahack-logo-white.png" alt="DataHack" width="126" height="20"></a></p>
+</div>
+</div>
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

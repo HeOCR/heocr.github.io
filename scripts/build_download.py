@@ -100,6 +100,7 @@ T = {
         "desktop_staging": f"Desktop {DESKTOP_VERSION} installers are being prepared. Previous installers are on GitHub.",
         "package_notes": f"What’s new in {PACKAGE_VERSION}",
         "privacy": "Privacy policy",
+        "releases": "Release notes",
     },
     "he": {
         "models": "מודלים לזיהוי תווים",
@@ -123,6 +124,7 @@ T = {
         "desktop_staging": f"המתקינים של גרסת {DESKTOP_VERSION} בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
         "package_notes": f"מה חדש בגרסה {PACKAGE_VERSION}",
         "privacy": "מדיניות פרטיות",
+        "releases": "הערות גרסה",
     },
 }
 
@@ -375,7 +377,7 @@ def page(lang: str) -> str:
           f'<h2>{t["apps_h"]}</h2><p class="sub">{t["apps_sub"]}</p><ul class="dl-apps">{cards}</ul>'
           f'<div class="dl-more"><div class="label">{t["more_label"]}<p>{t["more_text"]}</p></div>{proof}</div></section>'
         + first_steps(lang) + "</div>\n" + developers(lang) + page_footer(lang, apps) + "</main>\n"
-        + shell.footer([f'<p>{html_link("privacy.html", more["privacy"])}</p>'], lang) + shell.tail(lang)
+        + shell.footer([f'<p>{html_link("privacy.html", more["privacy"])} · {html_link("release-notes.html", more["releases"])}</p>'], lang) + shell.tail(lang)
     )
 
 
