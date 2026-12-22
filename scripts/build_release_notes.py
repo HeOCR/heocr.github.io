@@ -26,6 +26,7 @@ GROUPS = [  # (id, repos, tag test)
     ("engine", "heocr", lambda tag: True),
     ("desktop", "heocr-desktop", lambda tag: not tag.startswith("android-")),
     ("android", "heocr-desktop", lambda tag: tag.startswith("android-")),
+    ("ios", "ios", lambda tag: True),    # not on GitHub: entered by hand, listed only once "pending" is removed (App Review passed)
     ("proofreader", "heocr-proofreader", lambda tag: True),
 ]
 
@@ -33,7 +34,7 @@ T = {
     "en": {
         "title": "Release notes", "desc": "What changed for users in each HeOCR release: the engine, the desktop and Android apps, and HeOCR Proofreader.",
         "lede": "One line per release, newest first. The full text of each release is on GitHub.",
-        "groups": {"engine": "Engine (heocr, Python)", "desktop": "Desktop app (Windows and macOS)", "android": "Android app",
+        "groups": {"engine": "Engine (heocr, Python)", "desktop": "Desktop app (Windows and macOS)", "android": "Android app", "ios": "iPhone and iPad app",
                    "proofreader": "HeOCR Proofreader"},
         "pre": "pre-release", "bench": "Benchmark pages",
         "note": "Why some engine versions never moved a benchmark row: a release can leave the reading of every test page "
@@ -42,7 +43,7 @@ T = {
     "he": {
         "title": "הערות גרסה", "desc": "מה השתנה למשתמשים בכל גרסה של HeOCR: המנוע, אפליקציות המחשב והאנדרואיד, ו־HeOCR Proofreader.",
         "lede": "שורה אחת לכל גרסה, החדשה ראשונה. הטקסט המלא של כל גרסה נמצא ב־GitHub.",
-        "groups": {"engine": "המנוע (heocr, פייתון)", "desktop": "אפליקציית המחשב (Windows ו־macOS)", "android": "אפליקציית האנדרואיד",
+        "groups": {"engine": "המנוע (heocr, פייתון)", "desktop": "אפליקציית המחשב (Windows ו־macOS)", "android": "אפליקציית האנדרואיד", "ios": "אפליקציית האייפון והאייפד",
                    "proofreader": "HeOCR Proofreader"},
         "pre": "גרסת ניסיון", "bench": "דפי המדדים",
         "note": "למה יש גרסאות מנוע שלא הזיזו שורה בטבלאות המדדים: גרסה יכולה להשאיר את הקריאה של כל עמודי המבחן בדיוק כמו קודם, "
@@ -69,7 +70,9 @@ def section(lang: str, gid: str, items: list[dict]) -> str:
     for x in sorted(items, key=version_key, reverse=True):
         pre = f' <small class="muted">{e(t["pre"])}</small>' if x.get("prerelease") else ""
         bench = f'<br><small class="muted">{e(x["benchmark"][lang])}</small>' if x.get("benchmark") else ""
-        rows.append(f'<li><a href="{e(x["url"])}"><bdi dir="ltr">{e(label(x))}</bdi></a> '
+        name = f'<bdi dir="ltr">{e(label(x))}</bdi>'
+        name = f'<a href="{e(x["url"])}">{name}</a>' if x["url"] else name     # the App Store link is added at release
+        rows.append(f'<li>{name} '
                     f'<time datetime="{x["date"]}">{x["date"]}</time>{pre} — {e(x[lang])}{bench}</li>\n')
     return f'<section id="{gid}">\n<h2>{e(t["groups"][gid])}</h2>\n<ul class="release-notes">\n{"".join(rows)}</ul>\n</section>\n'
 
@@ -79,7 +82,7 @@ def page(lang: str, data: dict) -> str:
     w = [shell.head(lang, e(t["title"]), e(t["desc"]), "releases"), shell.header(lang, "releases"),
          shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>'), '<main id="main" class="wrap doc">\n']
     for gid, repo, test in GROUPS:
-        items = [x for x in data.values() if x["repo"] == repo and test(x["tag"])]
+        items = [x for x in data.values() if x["repo"] == repo and test(x["tag"]) and not x.get("pending")]
         if items:
             w.append(section(lang, gid, items))
     w.append(f'<p class="muted">{e(t["note"])}</p>\n</main>\n')

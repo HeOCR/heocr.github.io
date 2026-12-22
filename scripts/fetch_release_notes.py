@@ -33,6 +33,7 @@ def main():
                          "url": x["html_url"], **{k: old[k] for k in ("he", "en", "benchmark") if k in old}}
             data[key].setdefault("he", "")
             data[key].setdefault("en", "")
+    # entries of repos not on GitHub (ios) are kept as they are
     DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("need a line:", [k for k, x in data.items() if not (x["he"] and x["en"])])
 
