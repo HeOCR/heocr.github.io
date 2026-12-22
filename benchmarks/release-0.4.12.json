@@ -4,7 +4,7 @@
   "sets": {
     "wide": {
       "O": {
-        "evaluations": 30,
+        "evaluations": 32,
         "interval": [
           5.56,
           9.25
@@ -24,7 +24,7 @@
         "value": 7.26
       },
       "P": {
-        "evaluations": 30,
+        "evaluations": 32,
         "interval": [
           6.31,
           9.89
@@ -53,7 +53,7 @@
             "scale": 1
           }
         },
-        "evaluations": 30
+        "evaluations": 32
       },
       "pages": {
         "value": 150,
@@ -65,7 +65,7 @@
             "scale": 1
           }
         },
-        "evaluations": 30
+        "evaluations": 32
       }
     },
     "literature": {
@@ -158,11 +158,11 @@
       "pages": 150,
       "documents": 150,
       "earlier_pages": 474,
-      "evaluations": 30,
+      "evaluations": 32,
       "rows": {
         "heocr": {
           "P": {
-            "evaluations": 30,
+            "evaluations": 32,
             "interval": [
               6.52,
               10.13
@@ -186,7 +186,7 @@
             ]
           },
           "O": {
-            "evaluations": 30,
+            "evaluations": 32,
             "interval": [
               5.58,
               9.25
@@ -463,7 +463,8 @@
           "rivok_wide_scan_adjusted30.json": "c16bab9e",
           "heocr0419_wide_scan_adjusted30.json": "7ce09f4a",
           "raw30.json": "578e792e"
-        }
+        },
+        "evaluations": 30
       }
     },
     "literature": {

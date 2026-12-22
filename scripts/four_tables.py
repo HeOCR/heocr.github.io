@@ -619,7 +619,7 @@ def wide_rows(lang, data, config, wide, measure):
                                        if system == "heocr" else f'<small class="benchmark-fraction">{e(f"heocr {version}")}</small>')   # this release's parts only
         cell = given[measure]
         detail = {"evaluations": cell.get("evaluations", wide["evaluations"]), "interval": cell["interval"],   # a row's own count, when its file gives one
-                  "adjusted_interval": cell.get("adjusted"), "adjusted_of": wide["evaluations"]}
+                  "adjusted_interval": cell.get("adjusted"), "adjusted_of": wide.get("adjusted_for") or wide["evaluations"]}
         row["figures"] = {measure: {"value": cell["value"], "detail": detail}}
         row["rank"], row["choice_rank"] = cell["value"], given["P"]["value"]      # a family's row is chosen once, on the main measure
         row["notes"] = [f'<span class="row-note">{e(note[lang])}</span>' for note in given.get("notes", [])]
@@ -643,6 +643,8 @@ def wide_section(lang, data, config, wide=None, release=None):
         rows = {system: {"notes": wide["rows"].get(system, {}).get("notes", []), **row} for system, row in kept["rows"].items()
                 if not system.startswith("heocr-")}
         wide = {**wide, "version": data["heocr_version"], "evaluations": kept["evaluations"], "rows": rows,
+                # the number the adjusted bounds were computed for: it stays when the count grows, until eval recomputes them
+                "adjusted_for": kept.get("adjusted_source", {}).get("evaluations"),
                 "under_notes": kept.get("under_notes", {}), "view_notes": kept.get("view_notes", wide.get("view_notes", []))}
     t, w, views = TEXT[lang], WIDE[lang], []
     for measure in MEASURES:
