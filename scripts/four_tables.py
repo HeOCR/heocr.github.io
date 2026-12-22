@@ -1036,9 +1036,10 @@ def external_metric(spec, rows, primary_index, selected, *, interval_places=1):
             "systems": measured, "ours": ours, "other": other}
 
 
-def external_standing(metric, *, neutral=False):
+def external_standing(metric, *, neutral=False, overlap_is_close=True):
     """First on the point estimate leads (Shay 12-17: never "Close" when ahead); behind with intersecting published
-    intervals is Close; else Behind."""
+    intervals is Close; else Behind. A set whose data says "overlap_is_close": false stays Behind (eval 12-22: a large gap
+    on the same lines, until the interval of the difference is computed)."""
     if not metric or not metric["ours"]:
         return "none"
     ours, other = metric["ours"], metric["other"]
@@ -1047,7 +1048,7 @@ def external_standing(metric, *, neutral=False):
     if ours["rank"] == 1:
         return "measured" if neutral else "lead"
     intervals = [row["figure"].get("interval") for row in (ours, other)]
-    if all(intervals) and max(bounds[0] for bounds in intervals) <= min(bounds[1] for bounds in intervals):
+    if overlap_is_close and all(intervals) and max(bounds[0] for bounds in intervals) <= min(bounds[1] for bounds in intervals):
         return "close"
     return "behind"
 
@@ -1122,7 +1123,7 @@ def external_summaries(cards, current_release):
         card_id = card["id"]
         neutral = results.get("neutral_comparison", False)
         no_row = card.get("no_row")
-        status = "excluded" if no_row else external_standing(primary, neutral=neutral)
+        status = "excluded" if no_row else external_standing(primary, neutral=neutral, overlap_is_close=results.get("overlap_is_close", True))
         lead_star = (lead_uncertainty(primary, card.get("lead_difference"), chosen[2])
                      if status == "lead" and other["rank"] != 1 else None)
         summaries.append({

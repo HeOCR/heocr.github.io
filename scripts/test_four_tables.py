@@ -323,6 +323,9 @@ class FourTablesTest(unittest.TestCase):
         row = next(row for row in card["results"]["rows"] if row.get("ours"))
         self.assertEqual(row["source_sha256"], "7bd0f238ee1060d211535ee3564e16aaeb37cffc3ce8907327651dde4bd076e0")
         self.assertIn("781af977", row["note"]["en"])
+        summarize = lambda results: f.external_summaries([{**card, "results": results}], self.current)[0]["status"]
+        self.assertEqual(summarize(card["results"]), "behind")                  # eval 12-22: overlap alone doesn't make this gap close
+        self.assertEqual(summarize({**card["results"], "overlap_is_close": True}), "close")
         self.assertIsNone(f.chosen_ours({**card["results"], "release": self.current}, self.current))     # only the set's own "release" lets a newer row in
         for lang, html in self.pages.items():
             section = html.split('<section id="handwriting"', 1)[1].split("</section>", 1)[0]
