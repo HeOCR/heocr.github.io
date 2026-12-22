@@ -57,7 +57,6 @@ STR = {
         "fine": "ההשתתפות מגיל 18. אין צורך בשם, בטלפון או בדואר אלקטרוני. התמונות שתעלו ישוחררו לציבור ברישיון CC0, אחרי שתאשרו זאת בעמוד ההעלאה.",
         "why": "למה זה עוזר? כדי לקרוא סריקות וצילומים בעברית צריך הרבה דוגמאות של דפים אמיתיים, ממדפסות, טלפונים וסורקים שונים.",
         "noscript": "העמוד בוחר חבילה בעזרת JavaScript. הפעילו אותו כדי להוריד חבילה.",
-        "footer": "HeOCR: קוד, מודלים ונתונים פתוחים לקריאת עברית.",
     },
     "en": {
         "title": "I want to help!",
@@ -87,7 +86,6 @@ STR = {
         "fine": "For ages 18 and over. No name, phone number or email needed. The images you upload are released to the public under CC0, after you agree on the upload page.",
         "why": "Why does it help? Reading Hebrew scans and photos takes many examples of real pages, from different printers, phones and scanners.",
         "noscript": "This page chooses a package with JavaScript. Turn it on to download one.",
-        "footer": "HeOCR: open code, models and data for reading Hebrew.",
     },
 }
 
@@ -315,7 +313,7 @@ def build(lang: str, data: dict) -> str:
             "new_verbs": {v: t["verb"][v] for v in active[len(VERBS):]}})
     )
     return sentence.page(
-        lang, "help", t["title"], t["desc"], main, [f'<p>{e(t["footer"])}</p>'],
+        lang, "help", t["title"], t["desc"], main,
         ["sentence.js", "help.js"], listed=shell.HELP_LIVE, styles=("heocr-help.css",), main_class="wrap help4",
     )
 

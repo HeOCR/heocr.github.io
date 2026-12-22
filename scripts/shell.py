@@ -30,7 +30,7 @@ PAGES = {
     "download": "download.html",
     "datasets": "datasets.html",
     "privacy": "privacy.html",  # linked from the Download page, not in the header
-    "code-signing": "code-signing.html",  # linked from the footers and the apps sections, not in the header
+    "code-signing": "code-signing.html",  # linked from About and the apps sections, not in the header
     "integrations": "integrations.html",
 }
 LINKED_PAGES = PAGES | {"lab": "lab/", "hw-datasets": "handwriting-datasets.html", "record": "record.html", "methodology": "methodology.html", "leaderboard": "leaderboard.html",
@@ -43,11 +43,6 @@ LINKED_PAGES = PAGES | {"lab": "lab/", "hw-datasets": "handwriting-datasets.html
                        "about": "about.html", "how_built": "how-heocr-is-built.html"}  # About: linked first in every footer
 # Launch switch: True puts the help button in every header and on the home page, and lets search engines list the help page.
 HELP_LIVE = True
-CODE_SIGNING = {"he": "מדיניות חתימת קוד", "en": "Code signing policy"}
-ABOUT = {"he": "אודות", "en": "About"}
-HELP_CTA = {"he": "אני רוצה לעזור!", "en": "I want to help!"}
-CONTRIBUTE_CODE = {"he": "תרומת קוד", "en": "Contribute code"}
-CONTRIBUTING_URL = "https://github.com/HeOCR/heocr/blob/main/CONTRIBUTING.md"
 # The tool chooser (which-tool.html) is reached from the home hero, the benchmarks page and the download page's model choice.
 TOOL_ASK = {"he": "באיזה כלי כדאי לי להשתמש?", "en": "Which tool should I use?"}
 TOOL_HINT = {"he": "בוחרים את סוג המסמך ורואים את הטבלה המתאימה.", "en": "Pick your kind of document and see its table."}
@@ -71,14 +66,12 @@ STR = {
                 "rights": "Rights &amp; takedown"},
         "nav_aria": "Site", "lang_aria": "Language / שפה", "theme": "Night mode",
         "skip": "Skip to content", "toc_aria": "On this page", "lang_name": "English",
-        "partner": "In partnership with DataHack",
     },
     "he": {
         "nav": {"lab": "מעבדה", "download": "הורדה", "integrations": "שילובים", "bench": "מדדי ביצועים", "datasets": "מאגרי נתונים", "htext": "מאגרי טקסט",
                 "rights": "זכויות והסרה"},
         "nav_aria": "ניווט באתר", "lang_aria": "שפה / Language", "theme": "מצב לילה",
         "skip": "דילוג לתוכן", "toc_aria": "בעמוד זה", "lang_name": "עברית",
-        "partner": "בשיתוף עמותת דאטה-האק",
     },
 }
 
@@ -181,27 +174,40 @@ def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_li
             '</div>\n</div>\n</header>\n')
 
 
-DATAHACK_URL = "https://datahack.org.il"
+# The home page's partners strip, in the order shown. Off unless "on" is True. This repository is public: add a partner,
+# its logo files and its site.css lines only when it is switched on. The key is the logo's class in site.css.
+PARTNERS = (
+    {"key": "datahack", "on": True, "url": "https://datahack.org.il", "he": "עמותת דאטה-האק", "en": "DataHack"},
+    {"key": "adanim", "on": True, "url": "https://adanim.org.il", "he": "אדנים", "en": "Adanim"},
+)
+PARTNERS_TITLE = {"he": "שותפים", "en": "Partners"}
 
 
-def partner(lang: str) -> str:
-    """The partnership strip, the footer's last line on every page (DataHack logo from assets/)."""
-    links = [f'<a href="about.html">{ABOUT[lang]}</a>', f'<a href="rights.html">{STR[lang]["nav"]["rights"]}</a>', f'<a href="code-signing.html">{CODE_SIGNING[lang]}</a>']
-    if HELP_LIVE:
-        links.append(f'<a href="help.html">{HELP_CTA[lang]}</a>')
-        links.append(f'<a href="{CONTRIBUTING_URL}">{CONTRIBUTE_CODE[lang]}</a>')     # the code path, next to the data path
-    link = f'<p>{" · ".join(links)}</p>'                       # Shay: the same line on every page
-    return (link + f'<p class="foot-partner"><span>{STR[lang]["partner"]}</span>'
-            f'<a href="{DATAHACK_URL}"><img class="dh-day" src="{prefix(lang)}assets/datahack-logo-dark-blue.svg" '
-            'alt="DataHack" width="120" height="20">'
-            f'<img class="dh-night" src="{prefix(lang)}assets/datahack-logo-white.png" alt="DataHack" '
-            'width="126" height="20"></a></p>')
+def partners(lang: str) -> str:
+    """The partners strip: the home page only, straight before the footer."""
+    items = "".join(f'    <li><a class="partner" href="{p["url"]}"><span class="partner-logo {p["key"]}" role="img" aria-label="{e(p[lang])}"></span></a></li>\n'
+                    for p in PARTNERS if p.get("on"))
+    if not items:
+        return ""
+    title = PARTNERS_TITLE[lang]
+    return (f'<section class="partners" aria-label="{title}">\n<div class="wrap partners-row">\n  <h2>{title}</h2>\n'
+            f'  <ul>\n{items}  </ul>\n</div>\n</section>\n')
 
 
-def footer(lines: list[str], lang: str) -> str:
-    """The footer: the brand, then the page's own lines (each a ready <p>…</p>), then the partnership strip."""
-    return ('<footer class="site-footer">\n<div class="wrap foot">\n<div class="foot-brand">He<b>OCR</b></div>\n'
-            '<div class="foot-text">\n' + "\n".join([*lines, partner(lang)]) + '\n</div>\n</div>\n</footer>\n')
+FOOT = {
+    "he": {"home": "HeOCR, לדף הבית", "aria": "קישורים בתחתית העמוד", "about": "אודות", "rights": "רישיונות וזכויות", "help": "אני רוצה לעזור", "credits": "קרדיטים"},
+    "en": {"home": "HeOCR, home page", "aria": "Footer links", "about": "About", "rights": "Licences &amp; rights", "help": "I want to help", "credits": "Credits"},
+}
+
+
+def footer(lang: str) -> str:
+    """The footer: one line, the same on every page. What a page has to say of its own goes in its body."""
+    t = FOOT[lang]
+    help_link = f'    <a href="help.html">{t["help"]}</a>\n' if HELP_LIVE else ""
+    return ('<footer class="site-footer">\n<div class="wrap foot">\n'
+            f'  <a class="lockup foot-logo" href="./" aria-label="{t["home"]}">{MARK}<span dir="ltr">He<b>OCR</b></span></a>\n'
+            f'  <nav class="foot-nav" aria-label="{t["aria"]}">\n    <a href="about.html">{t["about"]}</a>\n    <a href="rights.html">{t["rights"]}</a>\n'
+            f'{help_link}    <a href="./#sources">{t["credits"]}</a>\n  </nav>\n</div>\n</footer>\n')
 
 
 def tail(lang: str) -> str:
@@ -224,4 +230,4 @@ def toc(lang: str, links: list[tuple[str, str, str | None]]) -> str:
     return f'<nav class="wrap" aria-label="{STR[lang]["toc_aria"]}"><div class="toc">{items}</div></nav>\n'
 
 
-__all__ = ["e", "head", "head_assets", "header", "footer", "partner", "tail", "boxed", "page_head", "toc", "prefix", "STR", "PAGES"]
+__all__ = ["e", "head", "head_assets", "header", "footer", "partners", "tail", "boxed", "page_head", "toc", "prefix", "STR", "PAGES"]

@@ -36,7 +36,7 @@ T = {
                     "We work in the open. The sets we test on, how we score and the results, including where other systems do better, are all published.",
                 ]),
                 ("founder", "Who builds it", [
-                    "HeOCR was founded by Shay Palachy Affek, who leads the project.",
+                    "HeOCR was founded by <a href=\"http://www.shaypalachy.com/\">Shay Palachy Affek</a>, who leads the project.",
                     "It is built by one person directing AI coding agents. The agents write most of the code, run the experiments and prepare the "
                     "releases. A person makes the decisions on data sources, rights, evaluation and what is released.",
                 ]),
@@ -64,6 +64,7 @@ T = {
                 ]),
                 ("contact", "Contact", [
                     f'Email: <a href="mailto:{CONTACT}">{CONTACT}</a>. Code and issues: <a href="{GITHUB}">github.com/HeOCR</a>.',
+                    "<a href=\"code-signing.html\">Code signing policy</a> · <a href=\"privacy.html\">Privacy policy</a> · <a href=\"https://github.com/HeOCR/heocr/blob/main/CONTRIBUTING.md\">Contribute code</a>",
                 ]),
             ],
         },
@@ -123,7 +124,7 @@ T = {
                     "אנחנו עובדים בשקיפות. הקבוצות שעליהן אנחנו בודקים, אופן החישוב והתוצאות מתפרסמות, גם כשמערכות אחרות טובות יותר.",
                 ]),
                 ("founder", "מי בונה אותו", [
-                    "את HeOCR ייסד שי פלצ'י אפק, שמוביל את הפרויקט.",
+                    "את HeOCR ייסד <a href=\"http://www.shaypalachy.com/\">שי פלצ'י אפק</a>, שמוביל את הפרויקט.",
                     "הוא נבנה בידי אדם אחד שמכוון סוכני קוד של בינה מלאכותית. הסוכנים כותבים את רוב הקוד, מריצים את הניסויים ומכינים את הגרסאות. "
                     "את ההחלטות על מקורות הנתונים, הזכויות, ההערכה ומה מתפרסם מקבל אדם.",
                 ]),
@@ -151,6 +152,7 @@ T = {
                 ]),
                 ("contact", "יצירת קשר", [
                     f'דוא"ל: <a href="mailto:{CONTACT}"><bdi dir="ltr">{CONTACT}</bdi></a>. קוד ודיווח על תקלות: <a href="{GITHUB}"><bdi dir="ltr">github.com/HeOCR</bdi></a>.',
+                    "<a href=\"code-signing.html\">מדיניות חתימת קוד</a> · <a href=\"privacy.html\">מדיניות פרטיות</a> · <a href=\"https://github.com/HeOCR/heocr/blob/main/CONTRIBUTING.md\">תרומת קוד</a>",
                 ]),
             ],
         },
@@ -212,7 +214,7 @@ def page(lang: str, which: str) -> str:
     return "".join([shell.head(lang, e(p["title"]), e(p["desc"]), key), shell.header(lang, key),
                     shell.page_head(e(p["title"]), f'<p class="lede">{e(p["lede"])}</p>'),
                     '<main id="main" class="wrap doc">\n', sections, link, "</main>\n",
-                    shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang)])
+                    shell.footer(lang), shell.tail(lang)])
 
 
 def main() -> None:

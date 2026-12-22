@@ -56,7 +56,7 @@ def page(lang: str) -> str:
         f'<section>\n<h2>{e(t["how"][0])}</h2>\n<p>{e(t["how"][1])}</p>\n<p><strong><bdi dir="ltr">{EMAIL}</bdi></strong></p>\n<p>{e(t["who"])}</p>\n</section>\n',
         f'<section>\n<h2>{e(t["what"])}</h2>\n<ul>\n' + "".join(f"<li>{e(q)}</li>\n" for q in t["questions"]) + "</ul>\n</section>\n",
         f'<section>\n<h2>{e(t["private"][0])}</h2>\n<p>{e(t["private"][1])}</p>\n</section>\n</main>\n',
-        shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
+        shell.footer(lang), shell.tail(lang),
     ])
 
 

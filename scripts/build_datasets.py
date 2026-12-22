@@ -438,7 +438,7 @@ def page(data: dict, lang: str) -> str:
         '<main id="main" class="wrap home">\n',
         catalog(data, lang, summary=False), "\n",
         "</main>\n",
-        shell.footer(['<p><a href="./">HeOCR</a></p>'], lang),
+        shell.footer(lang),
         shell.tail(lang),
     ])
 

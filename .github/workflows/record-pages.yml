@@ -18,6 +18,11 @@ on:
       - 'integrations.html'
       - 'en/integrations.html'
       - 'scripts/build_integrations.py'
+      - 'scripts/test_shell.py'
+      - 'site.css'
+      - 'assets/partners/**'
+      - 'rights.html'
+      - 'en/rights.html'
 permissions:
   contents: read
 jobs:
@@ -32,3 +37,5 @@ jobs:
       - run: python -B scripts/apply_shell.py --check
       - run: python -B scripts/build_about.py --check
       - run: python -B scripts/build_integrations.py --check
+      - run: python -B -m unittest test_shell
+        working-directory: scripts

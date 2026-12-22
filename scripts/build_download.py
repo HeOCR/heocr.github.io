@@ -100,7 +100,6 @@ T = {
         "desktop_staging": f"Desktop {DESKTOP_VERSION} installers are being prepared. Previous installers are on GitHub.",
         "package_notes": f"What’s new in {PACKAGE_VERSION}",
         "privacy": "Privacy policy",
-        "releases": "Release notes",
     },
     "he": {
         "models": "מודלים לזיהוי תווים",
@@ -124,7 +123,6 @@ T = {
         "desktop_staging": f"המתקינים של גרסת {DESKTOP_VERSION} בהכנה. הגרסאות הקודמות זמינות ב־GitHub.",
         "package_notes": f"מה חדש בגרסה {PACKAGE_VERSION}",
         "privacy": "מדיניות פרטיות",
-        "releases": "הערות גרסה",
     },
 }
 
@@ -139,7 +137,6 @@ MODEL_DOWNLOADS = (
     ("heocr-tess-oldprint", f"{MODEL_HUB}/resolve/{models_table.OLD_PRINT_REVISION}/{QUICK_START_MODEL}.traineddata"),
     ("heocr-tess-oldprint-full", f"{FULL_MODEL_HUB}/resolve/v1.1/phist_v2.traineddata"),
 )
-CREDIT = {"he": "נוצר ומתוחזק בידי שי פלצ'י אפק", "en": "Created and maintained by Shay Palachy Affek"}
 
 
 def app_releases() -> dict:
@@ -351,10 +348,9 @@ def page_footer(lang: str, apps: dict) -> str:
     pins.extend((PROOFREADER[system]["name"], PROOFREADER[system]["sha256"])
                 for system in ("macos", "windows") if PROOFREADER.get(system))
     hashes = "".join(f'<dt>{escape(file)}</dt><dd>{escape(sha)}</dd>' for file, sha in pins)
-    links = html_link("release-notes.html", t["all"])
+    links = f'{html_link("release-notes.html", t["all"])} · {html_link("privacy.html", T[lang]["privacy"])}'
     return (
         f'<div class="wrap"><div class="dl-foot"><p>{t["lic"]}</p><p>{links}</p>'
-        f'<p class="dl-credit">{escape(CREDIT[lang], quote=False)}</p>'
         f'<details><summary>{ico("shield")}{t["sums"]}{ico("chevron-down")}</summary>'
         f'<dl class="sums">{hashes}</dl></details></div></div>\n'
     )
@@ -377,7 +373,7 @@ def page(lang: str) -> str:
           f'<h2>{t["apps_h"]}</h2><p class="sub">{t["apps_sub"]}</p><ul class="dl-apps">{cards}</ul>'
           f'<div class="dl-more"><div class="label">{t["more_label"]}<p>{t["more_text"]}</p></div>{proof}</div></section>'
         + first_steps(lang) + "</div>\n" + developers(lang) + page_footer(lang, apps) + "</main>\n"
-        + shell.footer([f'<p>{html_link("privacy.html", more["privacy"])} · {html_link("release-notes.html", more["releases"])}</p>'], lang) + shell.tail(lang)
+        + shell.footer(lang) + shell.tail(lang)
     )
 
 

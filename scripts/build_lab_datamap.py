@@ -599,13 +599,14 @@ def page(lang, lock, tests, rows=None):
                 "Select a node to inspect connections and source terms. Line width does not encode volume. A missing count is unknown.",
             )
         }</p>
-</main><footer class="wrap lab-foot"><a href="../datasets.html">{shell.STR[lang]["nav"]["datasets"]}</a>
+<p class="lab-foot"><a href="../datasets.html">{shell.STR[lang]["nav"]["datasets"]}</a>
 <a href="../benchmarks.html">{shell.STR[lang]["nav"]["bench"]}</a>
 <a href="../handwriting-datasets.html">{t("מאגרי כתב יד", "Handwriting datasets")}</a>
 <a href="https://github.com/HeOCR/heocr.github.io/blob/main/scripts/lab_release.json">{
             t("רשומות המקור", "Source records")
-        }</a></footer>
-<script src="{base}{shell._versioned("lab.js")}"></script>'''
+        }</a></p>
+</main>
+{nested(shell.footer(lang))}<script src="{base}{shell._versioned("lab.js")}"></script>'''
         + nested(shell.tail(lang))
     )
 

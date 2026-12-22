@@ -45,7 +45,7 @@ STR = {
         "none": "את הצירוף הזה עוד לא מדדנו.", "near": "הטבלה הקרובה ביותר שיש לנו:",
         "system": "מערכת", "paid": "בתשלום", "best": "הטוב בעמודה", "more": "פרטים", "preset": "ההגדרה של heocr למקרה הזה:",
         "low": "נמוך עדיף", "high": "גבוה עדיף", "main": "המדד הראשי",
-        "all": "לכל מדדי הביצועים", "footer": "HeOCR: קוד, מודלים ונתונים פתוחים לקריאת עברית.",
+        "all": "לכל מדדי הביצועים",
         "pdf_scope": "ההשוואה כוללת סוגים שונים של מסמכים בעברית עם שכבת טקסט.",
         "pdf_benchmark": "להשוואת קובצי PDF בעמוד מדדי הביצועים",
         "noscript": "העמוד מציג את הטבלה המתאימה בעזרת JavaScript. כל המדידות נמצאות גם בעמוד מדדי הביצועים.",
@@ -63,7 +63,7 @@ STR = {
         "none": "We have not measured this combination yet.", "near": "The nearest table we have:",
         "system": "System", "paid": "paid", "best": "best in the column", "more": "Details", "preset": "The heocr setting for this case:",
         "low": "lower is better", "high": "higher is better", "main": "main measure",
-        "all": "All benchmarks", "footer": "HeOCR: open code, models and data for reading Hebrew.",
+        "all": "All benchmarks",
         "pdf_scope": "The comparison pools several kinds of Hebrew documents with a text layer.",
         "pdf_benchmark": "PDF comparison on the benchmarks page",
         "noscript": "This page shows the matching table with JavaScript. Every measurement is also on the benchmarks page.",
@@ -232,7 +232,7 @@ def build(lang: str, data: dict) -> str:
         + sentence.data_block("tool-data", cases)
         + sentence.data_block("sentence-rules", rules(lang))
     )
-    return sentence.page(lang, "tool", t["title"], t["desc"], main, [f'<p>{e(t["footer"])}</p>'], ["sentence.js", "tool.js"], listed=shell.HELP_LIVE)
+    return sentence.page(lang, "tool", t["title"], t["desc"], main, ["sentence.js", "tool.js"], listed=shell.HELP_LIVE)
 
 
 def main() -> None:
