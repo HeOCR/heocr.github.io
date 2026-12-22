@@ -18,7 +18,6 @@ import shell  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/HeOCR/heocr-desktop"
-ISSUES = f"{REPO}/issues"
 EFFECTIVE = "2026-12-22"
 e = html.escape
 
@@ -56,8 +55,12 @@ T = {
             ("This website", [
                 "heocr.github.io is hosted on GitHub Pages, which may log visits under GitHub's privacy statement, and loads its fonts from Google Fonts. The site sets no cookies; your night-mode choice is kept in your browser's local storage only.",
             ]),
+            ("Reporting a problem", [
+                "If you report a problem, you write to us from your own email, and nothing is sent until you send it. Where an app has “Report a problem”, it opens a new email with a few questions, the app's version, your operating system and your processor type filled in. It adds nothing from your documents: no text, no file name and no folder name. You can change or delete anything before sending.",
+                "We receive your email address and whatever you write or attach, in our Gmail mailbox, and use them to answer you and fix the problem. Please don't attach private documents. To have your email deleted, write to <a href=\"mailto:heocrproject@gmail.com\">heocrproject@gmail.com</a>.",
+            ]),
             ("Changes and contact", [
-                f"Effective {EFFECTIVE}. Any change will be published on this page first. Questions: <a href=\"{ISSUES}\">open an issue</a> on HeOCR/heocr-desktop.",
+                f"Effective {EFFECTIVE}. Any change will be published on this page first. Questions: email <a href=\"mailto:heocrproject@gmail.com\">heocrproject@gmail.com</a>.",
             ]),
         ],
     },
@@ -94,8 +97,12 @@ T = {
             ("האתר הזה", [
                 "האתר heocr.github.io מתארח ב־GitHub Pages, שעשוי לרשום ביקורים לפי הצהרת הפרטיות של GitHub, וטוען את הגופנים שלו מ־Google Fonts. האתר אינו שומר עוגיות; הבחירה במצב לילה נשמרת רק באחסון המקומי של הדפדפן.",
             ]),
+            ("דיווח על בעיה", [
+                "כשאתם מדווחים על בעיה, אתם כותבים לנו מהמייל שלכם, ושום דבר לא נשלח עד שאתם שולחים. באפליקציה שיש בה „דיווח על בעיה”, הכפתור פותח מייל חדש עם כמה שאלות, גרסת האפליקציה, מערכת ההפעלה וסוג המעבד שלכם. לא נוסף לו דבר מהמסמכים שלכם: לא טקסט, לא שם קובץ ולא שם תיקייה. אפשר לשנות או למחוק הכול לפני השליחה.",
+                "אנחנו מקבלים את כתובת המייל שלכם ואת מה שכתבתם או צירפתם, בתיבת Gmail שלנו, ומשתמשים בהם כדי לענות לכם ולתקן את הבעיה. נא לא לצרף מסמכים פרטיים. רוצים שנמחק את המייל? כתבו ל־<a href=\"mailto:heocrproject@gmail.com\">heocrproject@gmail.com</a>.",
+            ]),
             ("שינויים ויצירת קשר", [
-                f"בתוקף מ־{EFFECTIVE}. כל שינוי יפורסם קודם בעמוד הזה. שאלות: <a href=\"{ISSUES}\">פתחו issue</a> ב־HeOCR/heocr-desktop.",
+                f"בתוקף מ־{EFFECTIVE}. כל שינוי יפורסם קודם בעמוד הזה. שאלות: כתבו ל־<a href=\"mailto:heocrproject@gmail.com\">heocrproject@gmail.com</a>.",
             ]),
         ],
     },
