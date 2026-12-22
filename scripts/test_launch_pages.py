@@ -117,7 +117,7 @@ class LaunchPages(unittest.TestCase):
     def test_the_chooser_data_is_the_signed_file(self):
         import hashlib
         digest = hashlib.sha256((ROOT / "benchmarks" / "chooser.json").read_bytes()).hexdigest()
-        self.assertEqual(digest, "6a8515dc32cbd77dc6abadbd08363d31c21d7ed057eed5b192b707a568c4bb56",     # 12-20: heocr 0.4.19 rows (text identical to 0.4.18 except PBY-H pointed, whose figure is 0.4.19's own; counters per eval's 12-20 table); 12-19: heocr 0.4.18 rows (outputs identical to 0.4.17 on every set that carries a figure; counters per lead's 12-19 ruling); 12-17: heocr 0.4.17 rows; ivrit.ai lines take 0.4.17's own figures (31.99/79.97); P-mod-open registered figures per capture type are 0.4.17's, combined figures unchanged; Office v1 equals 0.4.14 on every measure; counts unchanged
+        self.assertEqual(digest, "b3e216cfae300a13e6b7e2152e30fc5f6420e2164bc931d40bda213b9c5a2a51",     # 12-22: official publications, old print and unpointed literature take 0.4.19's own figures (eval's hand-off of 12-22); 12-20: heocr 0.4.19 rows (text identical to 0.4.18 except PBY-H pointed, whose figure is 0.4.19's own; counters per eval's 12-20 table); 12-19: heocr 0.4.18 rows (outputs identical to 0.4.17 on every set that carries a figure; counters per lead's 12-19 ruling); 12-17: heocr 0.4.17 rows; ivrit.ai lines take 0.4.17's own figures (31.99/79.97); P-mod-open registered figures per capture type are 0.4.17's, combined figures unchanged; Office v1 equals 0.4.14 on every measure; counts unchanged
                          "benchmarks/chooser.json changed: check the new data, then update this digest")
 
     def test_every_possible_sentence_has_a_case(self):

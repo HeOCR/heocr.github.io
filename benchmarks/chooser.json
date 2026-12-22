@@ -1956,22 +1956,22 @@
      "heocr": true,
      "paid": false,
      "values": {
-      "P": 12.9385,
-      "O": 3.0269
+      "P": 13.114,
+      "O": 3.0288
      },
      "intervals": {
       "P": [
-       3.8368,
-       23.6777
+       3.8885,
+       24.106
       ],
       "O": [
-       1.4468,
-       5.0104
+       1.3993,
+       5.0707
       ]
      },
-     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (הטקסט שלה ב־P-mod-open זהה לזה של 0.4.17, ששונה מזה של 0.4.16, הטקסט של 0.4.16 שונה מזה של 0.4.15, והטקסט של 0.4.15 שונה מזה של 0.4.14 ו־0.4.13 ב־3 מתוך 65 התמונות; הנתון הרשום של הקבוצה הוא של 0.4.17 עצמה, והנתונים המשולבים עדיין מהריצות של 0.4.12) | שגיאות תווים, כולל סדר קריאה: מרווח 3.84–23.68% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 10.03% | אותיות בלבד, בלי סדר: מרווח 1.45–5.01%",
+     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (הטקסט שלה ב־P-mod-open זהה לזה של 0.4.17, ששונה מזה של 0.4.16, הטקסט של 0.4.16 שונה מזה של 0.4.15, והטקסט של 0.4.15 שונה מזה של 0.4.14 ו־0.4.13 ב־3 מתוך 65 התמונות; הנתון הרשום של הקבוצה הוא של 0.4.17 עצמה, ושאר הנתונים הם של 0.4.19 עצמה) | שגיאות תווים, כולל סדר קריאה: מרווח 3.89–24.11% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 10.03% | אותיות בלבד, בלי סדר: מרווח 1.40–5.07%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (its text on P-mod-open is exactly 0.4.17's, which differs from that of 0.4.16, 0.4.16's from that of 0.4.15, and 0.4.15's from that of 0.4.14 and 0.4.13 on 3 of the 65 images; the set's registered figure is 0.4.17's own, the combined figures are still from the 0.4.12 runs) | Character errors, reading order included: interval 3.84–23.68% · the set's registered figure, pooled over all characters (errors not capped): 10.03% | Letters only, no order: interval 1.45–5.01%",
+     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (its text on P-mod-open is exactly 0.4.17's, which differs from that of 0.4.16, 0.4.16's from that of 0.4.15, and 0.4.15's from that of 0.4.14 and 0.4.13 on 3 of the 65 images; the set's registered figure is 0.4.17's own, the other figures are 0.4.19's own) | Character errors, reading order included: interval 3.89–24.11% · the set's registered figure, pooled over all characters (errors not capped): 10.03% | Letters only, no order: interval 1.40–5.07%",
      "notes_en": []
     },
     {
@@ -2350,22 +2350,22 @@
      "heocr": true,
      "paid": false,
      "values": {
-      "P": 11.1908,
-      "O": 2.6571
+      "P": 11.2721,
+      "O": 2.8075
      },
      "intervals": {
       "P": [
        2.8529,
-       25.1611
+       25.2424
       ],
       "O": [
-       2.1839,
-       3.3544
+       2.2966,
+       3.6428
       ]
      },
-     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (הטקסט שלה ב־P-mod-open זהה לזה של 0.4.17, ששונה מזה של 0.4.16, הטקסט של 0.4.16 שונה מזה של 0.4.15, והטקסט של 0.4.15 שונה מזה של 0.4.14 ו־0.4.13 ב־3 מתוך 65 התמונות; הנתון הרשום של הקבוצה הוא של 0.4.17 עצמה, והנתונים המשולבים עדיין מהריצות של 0.4.12) | שגיאות תווים, כולל סדר קריאה: מרווח 2.85–25.16% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.06% | אותיות בלבד, בלי סדר: מרווח 2.18–3.35%",
+     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (הטקסט שלה ב־P-mod-open זהה לזה של 0.4.17, ששונה מזה של 0.4.16, הטקסט של 0.4.16 שונה מזה של 0.4.15, והטקסט של 0.4.15 שונה מזה של 0.4.14 ו־0.4.13 ב־3 מתוך 65 התמונות; הנתון הרשום של הקבוצה הוא של 0.4.17 עצמה, ושאר הנתונים הם של 0.4.19 עצמה) | שגיאות תווים, כולל סדר קריאה: מרווח 2.85–25.24% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 6.06% | אותיות בלבד, בלי סדר: מרווח 2.30–3.64%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (its text on P-mod-open is exactly 0.4.17's, which differs from that of 0.4.16, 0.4.16's from that of 0.4.15, and 0.4.15's from that of 0.4.14 and 0.4.13 on 3 of the 65 images; the set's registered figure is 0.4.17's own, the combined figures are still from the 0.4.12 runs) | Character errors, reading order included: interval 2.85–25.16% · the set's registered figure, pooled over all characters (errors not capped): 6.06% | Letters only, no order: interval 2.18–3.35%",
+     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (its text on P-mod-open is exactly 0.4.17's, which differs from that of 0.4.16, 0.4.16's from that of 0.4.15, and 0.4.15's from that of 0.4.14 and 0.4.13 on 3 of the 65 images; the set's registered figure is 0.4.17's own, the other figures are 0.4.19's own) | Character errors, reading order included: interval 2.85–25.24% · the set's registered figure, pooled over all characters (errors not capped): 6.06% | Letters only, no order: interval 2.30–3.64%",
      "notes_en": []
     },
     {
@@ -2690,22 +2690,22 @@
      "heocr": true,
      "paid": false,
      "values": {
-      "P": 6.4764,
-      "O": 1.6816
+      "P": 6.4392,
+      "O": 1.6254
      },
      "intervals": {
       "P": [
-       0.5086,
+       0.4416,
        42.0263
       ],
       "O": [
-       0.7033,
+       0.6021,
        3.4642
       ]
      },
-     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (הטקסט שלה ב־P-mod-open זהה לזה של 0.4.17, ששונה מזה של 0.4.16, הטקסט של 0.4.16 שונה מזה של 0.4.15, והטקסט של 0.4.15 שונה מזה של 0.4.14 ו־0.4.13 ב־3 מתוך 65 התמונות; הנתון הרשום של הקבוצה הוא של 0.4.17 עצמה, והנתונים המשולבים עדיין מהריצות של 0.4.12) | שגיאות תווים, כולל סדר קריאה: מרווח 0.51–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.32% | אותיות בלבד, בלי סדר: מרווח 0.70–3.46%",
+     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (הטקסט שלה ב־P-mod-open זהה לזה של 0.4.17, ששונה מזה של 0.4.16, הטקסט של 0.4.16 שונה מזה של 0.4.15, והטקסט של 0.4.15 שונה מזה של 0.4.14 ו־0.4.13 ב־3 מתוך 65 התמונות; הנתון הרשום של הקבוצה הוא של 0.4.17 עצמה, ושאר הנתונים הם של 0.4.19 עצמה) | שגיאות תווים, כולל סדר קריאה: מרווח 0.44–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.32% | אותיות בלבד, בלי סדר: מרווח 0.60–3.46%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (its text on P-mod-open is exactly 0.4.17's, which differs from that of 0.4.16, 0.4.16's from that of 0.4.15, and 0.4.15's from that of 0.4.14 and 0.4.13 on 3 of the 65 images; the set's registered figure is 0.4.17's own, the combined figures are still from the 0.4.12 runs) | Character errors, reading order included: interval 0.51–42.03% · the set's registered figure, pooled over all characters (errors not capped): 5.32% | Letters only, no order: interval 0.70–3.46%",
+     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (its text on P-mod-open is exactly 0.4.17's, which differs from that of 0.4.16, 0.4.16's from that of 0.4.15, and 0.4.15's from that of 0.4.14 and 0.4.13 on 3 of the 65 images; the set's registered figure is 0.4.17's own, the other figures are 0.4.19's own) | Character errors, reading order included: interval 0.44–42.03% · the set's registered figure, pooled over all characters (errors not capped): 5.32% | Letters only, no order: interval 0.60–3.46%",
      "notes_en": []
     },
     {
@@ -3084,22 +3084,22 @@
      "heocr": true,
      "paid": false,
      "values": {
-      "filtered": 12.6315,
-      "all": 12.8182
+      "filtered": 12.6451,
+      "all": 12.8338
      },
      "intervals": {
       "filtered": [
-       7.7474,
-       17.0746
+       7.7972,
+       17.0847
       ],
       "all": [
-       7.7068,
-       17.3943
+       7.7182,
+       17.395
       ]
      },
-     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16 ו־0.4.15 בקבוצה הזאת; הטקסט של 0.4.15 שונה מזה של 0.4.14 ו־0.4.13 ב־16 מתוך 30 האזורים בתמונות של הקבוצה; הנתונים עדיין מהריצות של 0.4.12) | שגיאות תווים: הערכות על הקבוצה: 21 · מרווח 7.75–17.07% | כל השורות: הערכות על הקבוצה: 21 · מרווח 7.71–17.39% | סוג הדפוס שנבחר: ישן.",
+     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16 ו־0.4.15 בקבוצה הזאת; הטקסט של 0.4.15 שונה מזה של 0.4.14 ו־0.4.13 ב־16 מתוך 30 האזורים בתמונות של הקבוצה; הנתונים הם של 0.4.19 עצמה) | שגיאות תווים: הערכות על הקבוצה: 21 · מרווח 7.80–17.08% | כל השורות: הערכות על הקבוצה: 21 · מרווח 7.72–17.39% | סוג הדפוס שנבחר: ישן.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (exactly the same text output as 0.4.17, 0.4.16 and 0.4.15 on this set; 0.4.15's differs from that of 0.4.14 and 0.4.13 on 16 of the set's 30 image regions; the figures are still from the 0.4.12 runs) | Character errors: evaluations on this set: 21 · interval 7.75–17.07% | All lines: evaluations on this set: 21 · interval 7.71–17.39% | Print kind chosen: old print.",
+     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (exactly the same text output as 0.4.17, 0.4.16 and 0.4.15 on this set; 0.4.15's differs from that of 0.4.14 and 0.4.13 on 16 of the set's 30 image regions; the figures are 0.4.19's own) | Character errors: evaluations on this set: 21 · interval 7.80–17.08% | All lines: evaluations on this set: 21 · interval 7.72–17.39% | Print kind chosen: old print.",
      "notes_en": []
     },
     {
@@ -3456,17 +3456,17 @@
      "heocr": true,
      "paid": false,
      "values": {
-      "unpointed": 3.875
+      "unpointed": 4.0155
      },
      "intervals": {
       "unpointed": [
-       1.7008,
-       6.5486
+       1.7188,
+       6.7971
       ]
      },
-     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16 ו־0.4.15 ב־55 העמודים האלה; הטקסט של 0.4.15 שונה מזה של 0.4.14 ב־28 מהם ומזה של 0.4.13 ב־29; הנתונים עדיין מהריצות של 0.4.12) | שגיאות תווים: הערכות על הקבוצה: 22 · מרווח 1.70–6.55% · לפי ספרים 1.63–8.10%",
+     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16 ו־0.4.15 ב־55 העמודים האלה; הטקסט של 0.4.15 שונה מזה של 0.4.14 ב־28 מהם ומזה של 0.4.13 ב־29; הנתונים הם של 0.4.19 עצמה) | שגיאות תווים: הערכות על הקבוצה: 22 · מרווח 1.72–6.80% · לפי ספרים 1.64–8.51%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (exactly the same text output as 0.4.17, 0.4.16 and 0.4.15 on these 55 pages; 0.4.15's differs from 0.4.14's on 28 of them and from 0.4.13's on 29; the figures are still from the 0.4.12 runs) | Character errors: evaluations on this set: 22 · interval 1.70–6.55% · by printed book 1.63–8.10%",
+     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (exactly the same text output as 0.4.17, 0.4.16 and 0.4.15 on these 55 pages; 0.4.15's differs from 0.4.14's on 28 of them and from 0.4.13's on 29; the figures are 0.4.19's own) | Character errors: evaluations on this set: 22 · interval 1.72–6.80% · by printed book 1.64–8.51%",
      "notes_en": []
     },
     {

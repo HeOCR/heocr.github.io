@@ -426,6 +426,7 @@ class FourTablesTest(unittest.TestCase):
             combined["views"]["office"]["columns"][column]["gpt-6.1-terra"] = {"P": figure, "O": figure, "capped_captures": {"P": 0, "O": 0}}
         without = copy.deepcopy(combined)
         for view in without["views"].values():
+            view.pop("all_lines_note", None)              # a sentence that names every system
             for systems in view["columns"].values():
                 systems.pop("gpt-6.1-terra", None)
         saved = self.pages
@@ -671,7 +672,7 @@ class FourTablesTest(unittest.TestCase):
         for lang, label, cap in (("en", "not trained for Hebrew OCR by us", "Errors are capped at 100% per image"),
                                  ("he", "שלא אומן על ידינו", "השגיאה בכל תמונה מוגבלת")):
             section = self.section("modern", lang)
-            rows = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "Gemma 4 31B" in tr]
+            rows = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "Gemma 4 31B" in tr.split("</th>")[0]]
             self.assertEqual(len(rows), 2)                                       # one view of documents, two measures
             for tr in rows:
                 self.assertEqual((tr.count(label), tr.count(cap)), (1, 1))
@@ -680,10 +681,26 @@ class FourTablesTest(unittest.TestCase):
             for docs in ("all", "office", "hard"):
                 self.assertNotIn("Gemma 4 31B", self.view(docs, "P"))
 
+    def test_the_combined_and_old_figures_are_0_4_19s_own(self):
+        # 12-22, eval: official publications, the combined view, old books and unpointed literature show 0.4.19's own figures
+        cells = self.config["cells"]
+        kept = self.release["kept"]["literature"]["ours"][f.runs_version(self.data)]
+        self.assertEqual([round(cells[k]["value"], 2) for k in (f"p-hist-open|{f.HEOCR}|filtered", f"p-hist-open|{f.HEOCR}|all",
+                                                                    f"pby-h-open|{f.HEOCR}|consonantal")], [12.65, 12.83, 4.02])
+        self.assertEqual({kept[c]["value"] for c in ("unpointed", "by_book")}, {cells[f"pby-h-open|{f.HEOCR}|consonantal"]["value"]})
+        columns = self.combined["views"]
+        self.assertEqual([round(100 * columns[d]["columns"]["all"][f.HEOCR]["P"]["ratio"], 2) for d in ("official", "all")], [11.93, 6.36])
+        for lang, own in (("en", "0.4.19's own"), ("he", "של 0.4.19 עצמה")):
+            for key in ("modern", "old-books", "literature"):
+                self.assertIn(own, f.runs_note(self.data, key)[lang].replace("{{", "").replace("}}", ""), (lang, key))
+            note = f.e(columns["official"]["all_lines_note"][lang])                # every line counted: once, on the ordered measure
+            self.assertEqual(self.pages[lang].count(note), 1)
+            self.assertIn(note, self.view("official", "P", lang))
+
     def test_mistral_on_the_modern_documents_views(self):
         for lang, note in (("en", "paid service; run by HeOCR"), ("he", "שירות בתשלום; הורץ על ידי HeOCR")):
             section = self.section("modern", lang)
-            rows = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "Mistral OCR 4.1" in tr]
+            rows = [tr for tr in re.findall(r"<tr[^>]*>.*?</tr>", section, re.S) if "Mistral OCR 4.1" in tr.split("</th>")[0]]
             self.assertEqual(len(rows), 8)                                       # four choices of documents, two measures
             for tr in rows:
                 self.assertEqual(tr.count(note), 1)                              # the fixed note, once on every view
