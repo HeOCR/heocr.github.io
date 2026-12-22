@@ -50,11 +50,13 @@
 <main id="main" class="wrap doc"><section><p>HeOCR מחזיר את heocr_document.v1 באמצעות doc.to_dict(), doc.to_json() או בשורת הפקודה עם heocr -f json. הרשומה מתארת טקסט ומבנה וגם את דרכי הקריאה.</p><h2>מה ברשומה</h2><ul><li><strong><bdi>schema ו־producer</bdi></strong> — שם הסכמה, גרסת HeOCR וגרסאות או גיבובים של הכלים והמודלים שבהם נעשה שימוש.</li><li><strong><bdi>document ו־options</bdi></strong> — גיבוב הקלט, גודלו והפורמט שזוהה, לצד אפשרויות החילוץ. הרשומה אינה מכילה את שם הקובץ או את הנתיב שלו.</li><li><strong><bdi>pages</bdi></strong> — מידע על עמוד, שקופית או מסגרת תמונה, כולל מסלול הקריאה, הכיסוי ודגלים כשהם זמינים.</li><li><strong><bdi>blocks</bdi></strong> — טקסט בסדר קריאה, עם סוגים כמו כותרת, פריט רשימה וטבלה; תפקידים, מקורות ומיקומים נכללים כשהם זמינים.</li><li><strong><bdi>unread ו־flags</bdi></strong> — מה שלא ניתן היה לקרוא ואזהרות על הקריאה. גם ייצוא שהצליח עשוי לכלול רשומות unread.</li></ul><p>טבלאות מכילות שורות של תאים. בטבלה מימין לשמאל התאים בסדר לוגי, החל מימין. קואורדינטות, כשהן קיימות, משתמשות במסגרת העמוד; מסמך הייחוס מסביר סיבוב וחריגים.</p><p><a href="https://github.com/HeOCR/heocr/blob/main/docs/record.md">תיאור הרשומה המלא</a> · <a href="https://github.com/HeOCR/heocr/blob/main/src/heocr/schemas/heocr_document.v1.schema.json">סכמת JSON</a> · <a href="https://github.com/HeOCR/heocr/blob/main/docs/contract-v1.md">חוזה התאימות של גרסה 1</a></p></section></main>
 <footer class="site-footer">
 <div class="wrap foot">
-<div class="foot-brand">He<b>OCR</b></div>
-<div class="foot-text">
-<p><a href="./">HeOCR</a></p>
-<p><a href="about.html">אודות</a> · <a href="rights.html">זכויות והסרה</a> · <a href="code-signing.html">מדיניות חתימת קוד</a> · <a href="help.html">אני רוצה לעזור!</a> · <a href="https://github.com/HeOCR/heocr/blob/main/CONTRIBUTING.md">תרומת קוד</a></p><p class="foot-partner"><span>בשיתוף עמותת דאטה-האק</span><a href="https://datahack.org.il"><img class="dh-day" src="assets/datahack-logo-dark-blue.svg" alt="DataHack" width="120" height="20"><img class="dh-night" src="assets/datahack-logo-white.png" alt="DataHack" width="126" height="20"></a></p>
-</div>
+  <a class="lockup foot-logo" href="./" aria-label="HeOCR, לדף הבית"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+  <nav class="foot-nav" aria-label="קישורים בתחתית העמוד">
+    <a href="about.html">אודות</a>
+    <a href="rights.html">רישיונות וזכויות</a>
+    <a href="help.html">אני רוצה לעזור</a>
+    <a href="./#sources">קרדיטים</a>
+  </nav>
 </div>
 </footer>
 <script src="theme.js"></script>

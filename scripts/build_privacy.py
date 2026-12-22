@@ -61,6 +61,7 @@ T = {
             ]),
             ("Changes and contact", [
                 f"Effective {EFFECTIVE}. Any change will be published on this page first. Questions: email <a href=\"mailto:heocrproject@gmail.com\">heocrproject@gmail.com</a>.",
+                f"The app's code is open: <a href=\"{REPO}\">HeOCR/heocr-desktop</a>.",
             ]),
         ],
     },
@@ -103,6 +104,7 @@ T = {
             ]),
             ("שינויים ויצירת קשר", [
                 f"בתוקף מ־{EFFECTIVE}. כל שינוי יפורסם קודם בעמוד הזה. שאלות: כתבו ל־<a href=\"mailto:heocrproject@gmail.com\">heocrproject@gmail.com</a>.",
+                f"הקוד של האפליקציה פתוח: <a href=\"{REPO}\"><bdi dir=\"ltr\">HeOCR/heocr-desktop</bdi></a>.",
             ]),
         ],
     },
@@ -122,7 +124,7 @@ def page(lang: str) -> str:
         anchor = ' id="proofreader"' if heading.startswith("HeOCR Proofreader") else ""
         w.append(f"<section{anchor}>\n<h2>{e(heading)}</h2>\n" + "".join(f"<p>{p}</p>\n" for p in paragraphs) + "</section>\n")
     w.append("</main>\n")
-    w.append(shell.footer([f'<p><a href="{REPO}">HeOCR/heocr-desktop</a> · <a href="./">HeOCR</a></p>'], lang))
+    w.append(shell.footer(lang))
     w.append(shell.tail(lang))
     return "".join(w)
 

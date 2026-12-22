@@ -82,12 +82,11 @@ T = {
         "use_p": "Use the release links above to download the text files. The corpus cards and SHA-256 checksums are in the source repository. Every file is UTF-8 with one line per row, NFC normalised, with no blank lines.",
         "use_steps": "Download the files and check them against the published checksums:",
         "use_gen": "Use a file as training text for hocrsyngen, which records it as <code>external:sha256:&lt;hex&gt;</code>:",
-        "use_build": "Or rebuild a corpus from its source: each corpus has a build guide in the repository, for example <a href=\"{doc}\">the PBY guide</a>.",
+        "use_build": "Or rebuild a corpus from its source: each corpus has a build guide in <a href=\"https://github.com/HeOCR/htext\">the repository</a>, for example <a href=\"{doc}\">the PBY guide</a>.",
         "credit_h": "Credit",
         "credit_p": "Follow the attribution terms for CC BY and CC BY-SA material. For CC0 material, HeOCR also asks that you carry these acknowledgements into dataset or model cards. Each source is listed once; the NOTICE and edition files of every version are linked after its credit line.",
         "licence_h": "Licence",
         "licence_p": "Each release carries its own licence, listed under <a href=\"#releases\">Releases</a>; the CC BY and CC BY-SA terms bind the source text. HeOCR's own processing and metadata, meaning the rights and line indexes, exclusion lists, cards and checksums, are dedicated to the public domain under <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a> in every release, as far as they can be separated from the text. The builder code is under the <a href=\"https://github.com/HeOCR/htext/blob/main/LICENSE\">MIT licence</a>.",
-        "footer": "Created and maintained by <a href=\"http://www.shaypalachy.com/\">Shay Palachy Affek</a>.",
         "mb": "{x} MB",
     },
     "he": {
@@ -142,12 +141,11 @@ T = {
         "use_p": "להורדת קובצי הטקסט השתמשו בקישורי הגרסאות למעלה. כרטיסי המאגרים וסיכומי SHA-256 נמצאים במאגר הקוד. כל קובץ הוא UTF-8, שורה אחת לכל רשומה, מנורמל ל־NFC וללא שורות ריקות.",
         "use_steps": "הורידו את הקבצים ובדקו אותם מול סיכומי הביקורת שפורסמו:",
         "use_gen": "השתמשו בקובץ כטקסט אימון ל־hocrsyngen, שמתעד אותו כ־<code>external:sha256:&lt;hex&gt;</code>:",
-        "use_build": "או בנו מאגר מחדש מהמקור: לכל מאגר יש מדריך בנייה במאגר הקוד, למשל <a href=\"{doc}\">המדריך של פרויקט בן־יהודה</a>.",
+        "use_build": "או בנו מאגר מחדש מהמקור: לכל מאגר יש מדריך בנייה ב<a href=\"https://github.com/HeOCR/htext\">מאגר הקוד</a>, למשל <a href=\"{doc}\">המדריך של פרויקט בן־יהודה</a>.",
         "credit_h": "קרדיט",
         "credit_p": "יש לפעול לפי תנאי הייחוס של רישיונות CC BY ו־CC BY-SA. גם בשימוש בחומר ברישיון CC0, ‏HeOCR מבקש לציין את הקרדיט בכרטיס מאגר הנתונים או המודל. כל מקור מופיע פעם אחת; קובצי ה־NOTICE והמהדורות של כל גרסה מקושרים אחרי שורת הקרדיט שלה.",
         "licence_h": "רישיון",
         "licence_p": "לכל גרסה יש רישיון משלה, כמפורט תחת <a href=\"#releases\">גרסאות</a>; תנאי CC BY ו־CC BY-SA חלים על טקסט המקור. העיבוד והמטא־דאטה של HeOCR, כלומר אינדקסי הזכויות והשורות, רשימות ההחרגה, הכרטיסים וסיכומי הביקורת, מוקדשים לנחלת הכלל ברישיון <a href=\"https://creativecommons.org/publicdomain/zero/1.0/deed.he\">CC0 1.0</a> בכל הגרסאות, ככל שאפשר להפריד אותם מהטקסט. קוד הבנייה ברישיון <a href=\"https://github.com/HeOCR/htext/blob/main/LICENSE\">MIT</a>.",
-        "footer": "נוצר ומתוחזק בידי <a href=\"http://www.shaypalachy.com/\">שי פלצ'י אפק</a>.",
         "mb": "{x} MB",
     },
 }
@@ -460,8 +458,7 @@ def page(lang: str, R: dict, catalog: dict) -> str:
     # --- 6. Licence
     w(f'<section id="licence">\n<h2>{e(t["licence_h"])}</h2>\n<p>{t["licence_p"]}</p>\n</section>\n')
     w("</main>\n")
-    w(shell.footer([f"<p>{t['footer']}</p>",
-                    f'<p><a href="{R["repository"]}">HeOCR/htext</a> · <a href="{json_href}">corpora.json</a> · <a href="./">HeOCR</a></p>'], lang))
+    w(shell.footer(lang))
     w(shell.tail(lang))
     return "".join(out)
 

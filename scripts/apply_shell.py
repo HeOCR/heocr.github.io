@@ -7,7 +7,7 @@ The hand-written pages carry four marked blocks, which this script owns:
 
     <!-- shell:head -->    … fonts, site.css, theme script, icons, link previews …   <!-- /shell:head -->
     <!-- shell:header -->  … skip link and site header …                              <!-- /shell:header -->
-    <!-- shell:partner -->  … the footer's partnership strip …                       <!-- /shell:partner -->
+    <!-- shell:footer -->  … the partners strip (home page only) and the footer …     <!-- /shell:footer -->
     <!-- shell:tail -->    … theme.js …                                               <!-- /shell:tail -->
 
 The home pages also take their release status and introduction from this builder.
@@ -166,7 +166,7 @@ def home_status(lang: str, text: str) -> str:
         count=1,
     )
     # The code-signing policy has its own page (site review 2, ARCH-04 / COPY-10); home keeps a short
-    # apps section in its place, and the footer links to the policy.
+    # apps section in its place.
     text = re.sub(
         r'^  <section id="(?:code-signing|apps)">.*?^  </section>',
         lambda _: (
@@ -288,7 +288,7 @@ def render(page: str, lang: str, text: str) -> str:
     parts = {
         "head": shell.head_assets(lang, title, desc, page),
         "header": shell.header(lang, page),
-        "partner": shell.partner(lang),
+        "footer": (shell.partners(lang) if page == "home" else "") + shell.footer(lang),
         "tail": f'<script src="{shell.prefix(lang)}theme.js"></script>',
     }
     for name, body in parts.items():

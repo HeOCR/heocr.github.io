@@ -88,7 +88,7 @@ def page(lang: str, data: dict) -> str:
         if items:
             w.append(section(lang, gid, items))
     w.append(f'<p class="muted">{e(t["note"])}</p>\n</main>\n')
-    w.append(shell.footer(['<p><a href="https://github.com/HeOCR">github.com/HeOCR</a> · <a href="./">HeOCR</a></p>'], lang))
+    w.append(shell.footer(lang))
     w.append(shell.tail(lang))
     return "".join(w)
 

@@ -209,7 +209,6 @@
 .dl-dev .download-extra summary { cursor: pointer; }
 .dl-dev .download-extra > :last-child { margin-block-end: 12px; }
 .dl-dev .download-extra .tablewrap { white-space: normal; }
-.dl-foot .dl-credit { flex-basis: 100%; }
 .dl-foot details { max-width: 100%; }
 .dl .dl-anchor { display: block; height: 0; scroll-margin-block-start: 100px; }
 .app-card .dl-anchor { position: absolute; inset-block-start: 0; }
