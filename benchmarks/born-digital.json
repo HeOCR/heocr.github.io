@@ -45,7 +45,7 @@
        0.0,
        2.4
       ],
-      "evaluations_at_least": 4
+      "evaluations": 14
      },
      {
       "value": 1.71,
@@ -53,7 +53,7 @@
        0.2,
        3.2
       ],
-      "evaluations_at_least": 4
+      "evaluations": 14
      },
      {
       "value": 2.72,
@@ -61,7 +61,7 @@
        0.71,
        9.48
       ],
-      "evaluations_at_least": 4
+      "evaluations": 14
      }
     ],
     "ours": true,

@@ -55,7 +55,7 @@
        1.38,
        5.48
       ],
-      "evaluations_at_least": 2
+      "evaluations": 15
      },
      {
       "value": 93.55,
@@ -63,7 +63,7 @@
        82.83,
        98.97
       ],
-      "evaluations_at_least": 2
+      "evaluations": 15
      },
      {
       "value": 95.94,
@@ -71,7 +71,7 @@
        92.1,
        98.61
       ],
-      "evaluations_at_least": 2
+      "evaluations": 15
      },
      {
       "value": 75.83,
@@ -79,7 +79,7 @@
        64.77,
        85.34
       ],
-      "evaluations_at_least": 2
+      "evaluations": 15
      }
     ],
     "note": {
