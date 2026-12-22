@@ -8,6 +8,9 @@ on:
       - "proofreader.html"
       - "en/proofreader.html"
       - "proofreader-guide.html"
+      - "report.html"
+      - "en/report.html"
+      - "scripts/build_report.py"
       - "assets/proofreader/**"
       - "scripts/build_download.py"
       - "scripts/download_design.py"
@@ -34,5 +37,6 @@ jobs:
       - run: python -B scripts/build_download.py --check
       - run: python -B scripts/build_proofreader.py --check
       - run: python -B scripts/build_proofreader_guide.py --check
+      - run: python -B scripts/build_report.py --check
       - run: python -B -m unittest test_build_proofreader
         working-directory: scripts
