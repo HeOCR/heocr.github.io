@@ -3097,9 +3097,9 @@
        17.395
       ]
      },
-     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16 ו־0.4.15 בקבוצה הזאת; הטקסט של 0.4.15 שונה מזה של 0.4.14 ו־0.4.13 ב־16 מתוך 30 האזורים בתמונות של הקבוצה; הנתונים הם של 0.4.19 עצמה) | שגיאות תווים: הערכות על הקבוצה: 39 · מרווח 7.80–17.08% | כל השורות: הערכות על הקבוצה: 39 · מרווח 7.72–17.39% | סוג הדפוס שנבחר: ישן.",
+     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16 ו־0.4.15 בקבוצה הזאת; הטקסט של 0.4.15 שונה מזה של 0.4.14 ו־0.4.13 ב־16 מתוך 30 האזורים בתמונות של הקבוצה; הנתונים הם של 0.4.19 עצמה) | שגיאות תווים: הערכות על הקבוצה: 40 · מרווח 7.80–17.08% | כל השורות: הערכות על הקבוצה: 40 · מרווח 7.72–17.39% | סוג הדפוס שנבחר: ישן.",
      "notes_he": [],
-     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (exactly the same text output as 0.4.17, 0.4.16 and 0.4.15 on this set; 0.4.15's differs from that of 0.4.14 and 0.4.13 on 16 of the set's 30 image regions; the figures are 0.4.19's own) | Character errors: evaluations on this set: 39 · interval 7.80–17.08% | All lines: evaluations on this set: 39 · interval 7.72–17.39% | Print kind chosen: old print.",
+     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (exactly the same text output as 0.4.17, 0.4.16 and 0.4.15 on this set; 0.4.15's differs from that of 0.4.14 and 0.4.13 on 16 of the set's 30 image regions; the figures are 0.4.19's own) | Character errors: evaluations on this set: 40 · interval 7.80–17.08% | All lines: evaluations on this set: 40 · interval 7.72–17.39% | Print kind chosen: old print.",
      "notes_en": []
     },
     {
@@ -3464,9 +3464,9 @@
        6.7971
       ]
      },
-     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16 ו־0.4.15 ב־55 העמודים האלה; הטקסט של 0.4.15 שונה מזה של 0.4.14 ב־28 מהם ומזה של 0.4.13 ב־29; הנתונים הם של 0.4.19 עצמה) | שגיאות תווים: הערכות על הקבוצה: 39 · מרווח 1.72–6.80% · לפי ספרים 1.64–8.51%",
+     "detail_he": "heocr 0.4.19, שמפיקה אותו טקסט כמו 0.4.18 (בדיוק אותו טקסט כמו 0.4.17, 0.4.16 ו־0.4.15 ב־55 העמודים האלה; הטקסט של 0.4.15 שונה מזה של 0.4.14 ב־28 מהם ומזה של 0.4.13 ב־29; הנתונים הם של 0.4.19 עצמה) | שגיאות תווים: הערכות על הקבוצה: 40 · מרווח 1.72–6.80% · לפי ספרים 1.64–8.51%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (exactly the same text output as 0.4.17, 0.4.16 and 0.4.15 on these 55 pages; 0.4.15's differs from 0.4.14's on 28 of them and from 0.4.13's on 29; the figures are 0.4.19's own) | Character errors: evaluations on this set: 39 · interval 1.72–6.80% · by printed book 1.64–8.51%",
+     "detail_en": "heocr 0.4.19, which gives the same text output as 0.4.18 (exactly the same text output as 0.4.17, 0.4.16 and 0.4.15 on these 55 pages; 0.4.15's differs from 0.4.14's on 28 of them and from 0.4.13's on 29; the figures are 0.4.19's own) | Character errors: evaluations on this set: 40 · interval 1.72–6.80% · by printed book 1.64–8.51%",
      "notes_en": []
     },
     {
@@ -3747,9 +3747,9 @@
        13.813
       ]
      },
-     "detail_he": "heocr 0.4.19 (הטקסט שלה שונה מזה של 0.4.18 ב־20 מתוך 24 העמודים; הנתון הוא של 0.4.19 עצמה, מהקריאה של 0.4.19; ל־0.4.18 היה 11.41%) | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 47 · מרווח 8.86–13.81%",
+     "detail_he": "heocr 0.4.19 (הטקסט שלה שונה מזה של 0.4.18 ב־20 מתוך 24 העמודים; הנתון הוא של 0.4.19 עצמה, מהקריאה של 0.4.19; ל־0.4.18 היה 11.41%) | שגיאות תווים כולל ניקוד: הערכות על הקבוצה: 48 · מרווח 8.86–13.81%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.19 (its text differs from 0.4.18's on 20 of the 24 pages; the figure is 0.4.19's own, from the 0.4.19 read; 0.4.18 had 11.41%) | Character errors, points included: evaluations on this set: 47 · interval 8.86–13.81%",
+     "detail_en": "heocr 0.4.19 (its text differs from 0.4.18's on 20 of the 24 pages; the figure is 0.4.19's own, from the 0.4.19 read; 0.4.18 had 11.41%) | Character errors, points included: evaluations on this set: 48 · interval 8.86–13.81%",
      "notes_en": []
     },
     {

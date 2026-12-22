@@ -1,11 +1,11 @@
 {
   "schema": "heocr.test_set_counts.v1",
-  "source": "restricted-eval#3753, eval's aggregate list of 2026-12-22 (records/test_set_model_counter); N = counted + pending, per lead; brought up to date from eval's counter later on 2026-12-22",
+  "source": "restricted-eval#3753, eval's aggregate list of 2026-12-22 (records/test_set_model_counter); N = counted + pending, per lead; brought up to date from eval's counter late on 2026-12-22 (restricted-eval#3898)",
   "counts": {
-    "ph1": 30,
-    "psv1": 34,
-    "p-mod-open": 55,
-    "p-hist-open": 39,
-    "table-scans": 13
+    "ph1": 31,
+    "psv1": 35,
+    "p-mod-open": 56,
+    "p-hist-open": 40,
+    "table-scans": 14
   }
 }

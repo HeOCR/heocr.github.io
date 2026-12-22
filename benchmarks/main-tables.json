@@ -1156,7 +1156,7 @@
       }
     },
     "p-hist-open|heocr-0.4.12|all": {
-      "evaluations": 39,
+      "evaluations": 40,
       "interval": [
         7.718157657756594,
         17.394975241311638
@@ -1176,7 +1176,7 @@
       "value": 12.833750637034411
     },
     "p-hist-open|heocr-0.4.12|filtered": {
-      "evaluations": 39,
+      "evaluations": 40,
       "interval": [
         7.797223572624643,
         17.084705683641584
@@ -1196,7 +1196,7 @@
       "value": 12.645137880986937
     },
     "p-mod-open|heocr-0.4.12|O": {
-      "evaluations": 55,
+      "evaluations": 56,
       "interval": [
         1.9075559199569552,
         3.539910955636826
@@ -1216,7 +1216,7 @@
       "value": 2.51672671127123
     },
     "p-mod-open|heocr-0.4.12|P": {
-      "evaluations": 55,
+      "evaluations": 56,
       "interval": [
         3.6444755716379387,
         13.797106058196851
@@ -1236,7 +1236,7 @@
       "value": 7.223757885037919
     },
     "pby-h-open|heocr-0.4.12|consonantal": {
-      "evaluations": 39,
+      "evaluations": 40,
       "interval": [
         1.7188341612304745,
         6.797052154195011
@@ -1256,7 +1256,7 @@
       "value": 4.015536642485863
     },
     "pby-h-open|heocr-0.4.12|consonantal_book": {
-      "evaluations": 39,
+      "evaluations": 40,
       "interval": [
         1.6368724891821833,
         8.505713232583856
@@ -1276,7 +1276,7 @@
       "value": 4.015536642485863
     },
     "pby-h-pointed|heocr-0.4.12|niqqud_kept": {
-      "evaluations": 47,
+      "evaluations": 48,
       "interval": [
         8.861760490288143,
         13.81297426827181
