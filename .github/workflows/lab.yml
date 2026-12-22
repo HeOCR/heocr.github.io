@@ -42,6 +42,7 @@ jobs:
     concurrency: lab-refresh
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v7.1.0
@@ -66,3 +67,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'chore(lab): rebuild public release data map'
           git push origin "$branch"
+          gh pr create --head "$branch" --base main --title 'chore(lab): rebuild public release data map' \
+            --body 'Rebuilt by the Lab data map workflow from the public release records.' || echo "Open the PR from the link above"
+        env:
+          GH_TOKEN: ${{ github.token }}

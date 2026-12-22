@@ -15,9 +15,9 @@ import lab_sources
 import shell
 
 ROOT = Path(__file__).resolve().parents[1]
-# The Lab may stay one release behind the benchmark tables (as for 0.4.16, 0.4.17 and 0.4.18): 12-20, the benchmark tables move
-# to 0.4.19 while the Lab keeps its 0.4.18 refresh until its own refresh PR. Remove the entry with the refresh to 0.4.19.
-HELD = {"0.4.19": "0.4.18"}
+# The Lab may stay one release behind the benchmark tables: an entry {benchmark version: Lab version} holds it there until its
+# own refresh PR, which removes the entry (empty since the refresh to 0.4.19, 12-22). --refresh never checks this: it adopts the release.
+HELD: dict[str, str] = {}
 
 LOCK = ROOT / "scripts/lab_release.json"
 
@@ -636,7 +636,7 @@ def main():
         else json.loads(lab_training.SNAPSHOT.read_text())
     )
     lab_training.apply(lock, snapshot)
-    if lock["engine"] != HELD.get(version, version):
+    if not args.refresh and lock["engine"] != HELD.get(version, version):
         raise SystemExit("Release changed. Run scripts/build_lab_datamap.py --refresh")
     files = {
         ROOT / shell.site_path(lang, "lab") / "index.html": page(lang, lock, tests, rows)
