@@ -742,7 +742,6 @@ pre code { background: none; padding: 0; white-space: pre; }
 .partners { --k: 1; }
 .partner-logo.datahack  { width: calc(150px * var(--k)); height: calc(25px * var(--k)); background-image: var(--logo-datahack); }
 .partner-logo.adanim    { width: calc(137px * var(--k)); height: calc(24px * var(--k)); background-image: var(--logo-adanim); }
-[data-theme="dark"] [data-theme="dark"] 
 :root {
   --logo-datahack: url(assets/datahack-logo-dark-blue.svg);
   --logo-adanim: url(assets/partners/adanim-light.svg);

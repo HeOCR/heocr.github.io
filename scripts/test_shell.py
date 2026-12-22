@@ -53,6 +53,10 @@ class Shell(unittest.TestCase):
             self.assertIn(re.split(r"[-.]", file.name)[0], on)
         css = (ROOT / "site.css").read_text(encoding="utf-8")
         self.assertEqual(set(re.findall(r"\.partner-logo\.(\w+)", css)), set(on))
+        for start in ("\n:root {\n  --logo", '\n[data-theme="dark"] {\n  --logo'):     # one block per theme, on a line of its own
+            self.assertRegex(css, re.escape(start))
+        for block in re.findall(r"\n([^\n]*)\{\n  --logo", css):
+            self.assertIn(block.strip(), (":root", '[data-theme="dark"]'))
         for url in re.findall(r"--logo-\w+: url\(([^)]+)\)", css):
             self.assertTrue((ROOT / url).is_file(), url)
 
