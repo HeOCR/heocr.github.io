@@ -35,6 +35,7 @@ PAGES = {
 }
 LINKED_PAGES = PAGES | {"lab": "lab/", "hw-datasets": "handwriting-datasets.html", "record": "record.html", "methodology": "methodology.html", "leaderboard": "leaderboard.html",
                        "bench_models": "benchmarks-models.html",
+                       "proofreader-guide": "proofreader-guide.html",  # Hebrew only, linked from the Hebrew Proofreader page
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
                        "help": "help.html", "tool": "which-tool.html",
                        "releases": "release-notes.html",  # generated from the GitHub releases

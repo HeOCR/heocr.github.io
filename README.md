@@ -180,6 +180,12 @@ python3 scripts/build_proofreader.py --check
 python3 scripts/build_proofreader.py --check-release
 ```
 
+`scripts/build_proofreader_guide.py` generates `proofreader-guide.html`, the
+Hebrew volunteer guide. It has no English version: its language switch leads
+to the English Proofreader page. Its screenshots (`assets/proofreader/guide/`)
+are of the beta.32 interface with a public-domain excerpt from `samples/`;
+take them again when the screens they show change.
+
 ## Lab data map
 
 The two Lab pages are generated. Run `python3 -B scripts/build_lab_datamap.py --refresh` with the release's benchmark update, then commit `scripts/lab_release.json`, `lab/index.html` and `en/lab/index.html` together. A push of benchmark inputs to main, a `heocr-release` repository dispatch or a daily check also runs the refresh. When the result changes, the job pushes a review branch and puts the PR creation link in its summary. The release owner opens the PR with the enhancement label. The job never updates main.

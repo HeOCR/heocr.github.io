@@ -35,6 +35,7 @@ COPY = {
         "checksum": "בדיקת SHA-256",
         "corrections": "לחצו על Ctrl+F או על Cmd+F כדי לחפש ולהחליף מילה, ביטוי בשורה אחת או סימן בכל העמודים שכבר נקראו. חלון העריכה מבדיל בין מקף עברי (־), קו מפריד קצר (–) ומקף מקלדת (-).",
         "steps": "הגהה של עמוד אחד",
+        "guide": "המדריך המלא, צעד אחר צעד: מסריקה לקובץ Word",
         "actions": (
             "פתחו את HeOCR Proofreader. לחצו על „פתיחת ספר” ובחרו את קובץ הניסיון מתוך „הורדות”.",
             "אם מופיע חלון „פרטי הספר”, אפשר להשאיר את הבחירות כפי שהן. לחצו על „המשך לעמוד”.",
@@ -315,7 +316,8 @@ def page(lang: str, version: dict, samples: list[dict]) -> str:
         + '<main class="wrap doc proofreader" id="main">\n'
         + section(t, "download", downloads(lang, version))
         + section(t, "samples", f'<p>{e(t["pick"])}</p>\n' + sample_cards(lang, regular))
-        + section(t, "steps", f'<p>{e(t["setup"])}</p><ol>\n{items(t["actions"])}\n</ol>'
+        + section(t, "steps", (f'<p><a class="btn" href="proofreader-guide.html">{e(t["guide"])}</a></p>\n' if "guide" in t else "")
+                  + f'<p>{e(t["setup"])}</p><ol>\n{items(t["actions"])}\n</ol>'
                   f'<p>{e(t["corrections"])}</p><p>{e(t["export_note"])}</p><div class="figures">{pictures}</div>')
         + section(t, "feedback", f'<p>{e(t["reply"])}</p><ol>\n{items(t["questions"])}\n</ol>{sheet}')
         + disclosure(t["limits"], f'<p>{e(t["limits_text"])}</p>')
