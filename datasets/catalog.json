@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-23",
   "datasets": [
     {
       "id": "HeOCR/htext-knesset-laws",
@@ -421,7 +421,9 @@
     },
     {
       "id": "HeOCR/htext-sefaria",
-      "revision": "b1103266aeb5e72281d67ab5c0bfd5632eac428a",
+      "revision": "e453cbadbff587ea1c44539e562f4b92483d1c2f",
+      "tag": "sefaria-v3.3-cc0",
+      "version": "v3.3-cc0",
       "group": "text",
       "title": "htext · Sefaria",
       "description": {
@@ -452,24 +454,38 @@
         "documents": null,
         "pages": null,
         "images": null,
-        "lines": 29058826,
+        "lines": 28489837,
         "words": null,
         "characters": null,
-        "bytes": 1534860014
+        "bytes": 1417371056
       },
       "partial_pages": null,
       "release_path": "releases",
       "status": "current",
       "release_counts": {
-        "documents": 5019,
+        "documents": 4498,
         "pages": null,
         "images": null,
-        "lines": 30576936,
+        "lines": 28425353,
         "words": null,
         "characters": null,
-        "bytes": 1504059974
+        "bytes": 1386570327
       },
       "withdrawn_versions": [
+        {
+          "label": "v3.2-cc0",
+          "reason": {
+            "en": "The replacement removes lines that are not clearly CC0 or public domain.",
+            "he": "בגרסה המחליפה הוסרו שורות שאינן בבירור CC0 או בנחלת הכלל."
+          }
+        },
+        {
+          "label": "v3.1-cc0",
+          "reason": {
+            "en": "The replacement removes lines that are not clearly CC0 or public domain.",
+            "he": "בגרסה המחליפה הוסרו שורות שאינן בבירור CC0 או בנחלת הכלל."
+          }
+        },
         {
           "label": "v3-cc0",
           "reason": {
@@ -719,7 +735,9 @@
     },
     {
       "id": "HeOCR/htext-cc0",
-      "revision": "e7aee62785f66f86a03113f3e537f141885c2fe6",
+      "revision": "c75af2a34f83fbc40c8bd15cfbe8b53a1b51ab17",
+      "tag": "v1.3",
+      "version": "v1.3",
       "group": "text",
       "title": "htext-cc0",
       "description": {
@@ -742,13 +760,22 @@
         "documents": null,
         "pages": null,
         "images": null,
-        "lines": 74308202,
+        "lines": 72159261,
         "words": null,
         "characters": null,
-        "bytes": 1253197556
+        "bytes": 1216608302
       },
       "partial_pages": null,
-      "duplicates_sources": true
+      "duplicates_sources": true,
+      "withdrawn_versions": [
+        {
+          "label": "v1.2",
+          "reason": {
+            "en": "The replacement removes lines that are not clearly CC0 or public domain.",
+            "he": "בגרסה המחליפה הוסרו שורות שאינן בבירור CC0 או בנחלת הכלל."
+          }
+        }
+      ]
     },
     {
       "id": "HeOCR/htext-by",
@@ -913,12 +940,14 @@
     },
     {
       "id": "HeOCR/pointed-synthetic-train",
-      "revision": "24478d13763e2d2d4306519128f9e21422d11894",
+      "revision": "8eb09393fdb0cf76ac4afaa3b6da8ea4c6cc3553",
+      "tag": "v1.1",
+      "version": "v1.1",
       "group": "synthetic",
       "title": "Pointed synthetic training lines",
       "description": {
-        "en": "Synthetic pointed (niqqud) Hebrew line images with their text, one config per licence of the source text: v2_cc0 37,935, v2_cc_by 47,574 and v2_cc_by_sa 13,962 lines. Every row carries its own attribution.",
-        "he": "שורות סינתטיות בעברית מנוקדת עם הטקסט שלהן, תצורה נפרדת לכל רישיון של טקסט המקור: v2_cc0‏ 37,935, v2_cc_by‏ 47,574 ו־v2_cc_by_sa‏ 13,962 שורות. כל שורה נושאת את הייחוס שלה."
+        "en": "Synthetic pointed (niqqud) Hebrew line images with their text, one config per licence of the source text: v2_cc0 31,431, v2_cc_by 47,574 and v2_cc_by_sa 13,962 lines. Every row carries its own attribution.",
+        "he": "שורות סינתטיות בעברית מנוקדת עם הטקסט שלהן, תצורה נפרדת לכל רישיון של טקסט המקור: v2_cc0‏ 31,431, v2_cc_by‏ 47,574 ו־v2_cc_by_sa‏ 13,962 שורות. כל שורה נושאת את הייחוס שלה."
       },
       "license": "per-config",
       "access": "public",
@@ -926,15 +955,23 @@
       "counts": {
         "documents": null,
         "pages": null,
-        "images": 99471,
-        "lines": 99471,
+        "images": 92967,
+        "lines": 92967,
         "words": null,
         "characters": null,
-        "bytes": 4890395989
+        "bytes": 4571770041
       },
       "partial_pages": null,
       "status": "current",
-      "version": "v1.0"
+      "withdrawn_versions": [
+        {
+          "label": "v1.0",
+          "reason": {
+            "en": "The replacement removes lines that are not clearly CC0 or public domain.",
+            "he": "בגרסה המחליפה הוסרו שורות שאינן בבירור CC0 או בנחלת הכלל."
+          }
+        }
+      ]
     }
   ],
   "model": {
