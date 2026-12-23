@@ -1058,6 +1058,31 @@
       },
       "partial_pages": null,
       "status": "current"
+    },
+    {
+      "id": "HeOCR/hebrew-problems-synthetic",
+      "revision": "2c3828874b45fc1b606755076a793ff2f25bbb17",
+      "version": "v0.1.1",
+      "group": "tests",
+      "title": "Hebrew problems suite",
+      "description": {
+        "en": "1,000 invented Hebrew PDF, Word, PowerPoint and Excel files with known problems, such as mixed writing direction and faulty PDF text layers. Use them to check that a change to a program that reads such files broke nothing; they do not show how well a program reads real documents.",
+        "he": "1,000 קובצי PDF, וורד, פאוורפוינט ואקסל בעברית, כולם מומצאים, עם בעיות ידועות כמו כיווני כתיבה מעורבים ושכבת טקסט פגומה ב־PDF. הם נועדו לבדוק ששינוי בתוכנה שקוראת קבצים כאלה לא קלקל דבר, ולא מראים כמה טוב היא קוראת מסמכים אמיתיים."
+      },
+      "license": "cc0-1.0",
+      "access": "public",
+      "dois": [],
+      "counts": {
+        "documents": 1000,
+        "pages": null,
+        "images": null,
+        "lines": null,
+        "words": null,
+        "characters": null,
+        "bytes": 12309235
+      },
+      "partial_pages": null,
+      "status": "current"
     }
   ],
   "model": {

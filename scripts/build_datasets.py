@@ -32,6 +32,7 @@ GROUPS = {
     "text": {"en": "Text corpora", "he": "מאגרי טקסט"},
     "synthetic": {"en": "Synthetic and mixed training data", "he": "נתוני אימון סינתטיים ומשולבים"},
     "benchmarks": {"en": "Benchmarks", "he": "מאגרי הערכה"},
+    "tests": {"en": "Test files for developers", "he": "קובצי בדיקה למפתחים"},
     "contributors": {"en": "For contributors", "he": "למתנדבים"},
 }
 COPY = {
