@@ -35,7 +35,7 @@ HOME = {
     "en": {
         "intro": "HeOCR is an open project for getting Hebrew text out of any document: PDF and Office files, web pages, scans and photos. The code, the models and the data are open, and the tools run on your own computer or phone.",
         "apps": "Desktop app",
-        "apps_text": f"HeOCR {DESKTOP_VERSION} is available for macOS and Windows, and there is an Android app too. The Windows installer is not yet code-signed." if DESKTOP_READY else DOWNLOAD["en"]["desktop_staging"],
+        "apps_text": f"HeOCR {DESKTOP_VERSION} is available for macOS and Windows, and there is an Android app too. Both desktop installers are signed." if DESKTOP_READY else DOWNLOAD["en"]["desktop_staging"],
         "apps_releases": "Download the app",
         "code_signing": "Code signing policy",
         "privacy": "Privacy policy",
@@ -56,7 +56,7 @@ HOME = {
         "flow": ("Open scans &amp; text", "Generators", "Datasets", "Trained models", "Tools &amp; apps"),
         "start": "How to use HeOCR",
         "start_cards": (
-            ("No code: the desktop app", "An offline app for macOS and Windows that reads Hebrew documents on your own computer, without uploading them. The Windows installer is not yet code-signed.", "download.html#apps", "Download the app"),
+            ("No code: the desktop app", "An offline app for macOS and Windows that reads Hebrew documents on your own computer, without uploading them. Both installers are signed.", "download.html#apps", "Download the app"),
             ("For developers and researchers", "Install heocr from PyPI (pip install heocr), and read PDFs, Word files, scans and photos. The default model is in the package. Or use the models directly in Tesseract 5.", "download.html#quick-start", "Quick start"),
         ),
         "code": "Code",
@@ -88,7 +88,7 @@ HOME = {
     "he": {
         "intro": "HeOCR הוא פרויקט קוד פתוח שמחלץ טקסט בעברית מכל סוג של מסמך — קובצי PDF ו-Office, דפי אינטרנט, סריקות וצילומים. הקוד, המודלים והנתונים זמינים לכולם, והכול רץ מקומית על המחשב או הטלפון שלכם.",
         "apps": "אפליקציה למחשב",
-        "apps_text": f"גרסה {DESKTOP_VERSION} זמינה להורדה ל-macOS ול-Windows, ויש גם אפליקציה ל-Android (שימו לב שקובץ ההתקנה ל-Windows עדיין ללא חתימה דיגיטלית)." if DESKTOP_READY else DOWNLOAD["he"]["desktop_staging"],
+        "apps_text": f"גרסה {DESKTOP_VERSION} זמינה להורדה ל-macOS ול-Windows, ויש גם אפליקציה ל-Android. קובצי ההתקנה למחשב חתומים דיגיטלית." if DESKTOP_READY else DOWNLOAD["he"]["desktop_staging"],
         "apps_releases": "הורדת האפליקציה",
         "code_signing": "מדיניות חתימת קוד",
         "privacy": "מדיניות פרטיות",
@@ -109,7 +109,7 @@ HOME = {
         "flow": ("סריקות וטקסטים פתוחים", "מחוללים", "מאגרי נתונים", "מודלים מאומנים", "כלים ויישומים"),
         "start": "איך משתמשים ב־HeOCR",
         "start_cards": (
-            ("בלי קוד: אפליקציה למחשב", "אפליקציה ל-macOS ול-Windows שממירה מסמכים בעברית לטקסט ישירות על המחשב שלכם — לגמרי אופליין, בלי להעלות קבצים לשום שרת. שימו לב: קובץ ההתקנה ל-Windows עדיין ללא חתימה דיגיטלית.", "download.html#apps", "הורדת האפליקציה"),
+            ("בלי קוד: אפליקציה למחשב", "אפליקציה ל-macOS ול-Windows שממירה מסמכים בעברית לטקסט ישירות על המחשב שלכם — לגמרי אופליין, בלי להעלות קבצים לשום שרת. קובצי ההתקנה חתומים דיגיטלית.", "download.html#apps", "הורדת האפליקציה"),
             ("למפתחים ולחוקרים", "התקינו את החבילה מ-PyPI‏ (pip install heocr), ותוכלו לחלץ טקסט מקובצי PDF, מסמכי Word, סריקות וצילומים. מודל ברירת המחדל כבר נמצא בחבילה. אפשר גם להריץ את המודלים ישירות מתוך Tesseract 5.", "download.html#quick-start", "התחלה מהירה"),
         ),
         "code": "קוד",
