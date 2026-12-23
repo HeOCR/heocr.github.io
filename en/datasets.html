@@ -51,7 +51,7 @@
 <main id="main" class="wrap home">
   <section id="datasets">
     <p class="sub">Catalog as of <bdi dir="ltr">2026-12-23</bdi>; totals as of <bdi dir="ltr">2026-12-23</bdi>. Rights and permitted uses are stated with each release.</p>
-    <p class="catalog-totals"><strong><bdi dir="ltr">31</bdi> datasets · <bdi dir="ltr">1,182,709</bdi> images · <bdi dir="ltr">78,030,765</bdi> text lines · <bdi dir="ltr">5,348</bdi> source pages (at least)</strong></p>
+    <p class="catalog-totals"><strong><bdi dir="ltr">32</bdi> datasets · <bdi dir="ltr">1,260,493</bdi> images · <bdi dir="ltr">78,030,765</bdi> text lines · <bdi dir="ltr">5,348</bdi> source pages (at least)</strong></p>
     <p class="sub">The dataset count includes superseded releases and collections. Images count every published release once: line-image pairs (real and synthetic) and page images; merged unions and copies are not counted again. Text lines are the three htext releases’ own totals, as on the htext page. Source pages are a floor: only some datasets state them. Not yet verified: the 9,880 images of nonlegislative-phone-heavy-v1 (taken from the catalog) and the 95 pages of phone photos (in the source-page floor).</p>
     <h3 id="real">Real image data</h3>
     <div class="grid">
@@ -221,7 +221,7 @@
       </div>
     </details>
     <h3 id="synthetic">Synthetic and mixed training data <span class="status">EXPERIMENTAL</span></h3>
-    <p class="sub">We generate Hebrew lines and pages in print and handwriting and release them under CC0 1.0 for training and development only, while reserving benchmark evaluation for held-out examples from real documents.</p>
+    <p class="sub">We generate Hebrew lines and pages in print and handwriting and release them under open licences (CC0 1.0 or Creative Commons, stated with each release) for training and development only, while reserving benchmark evaluation for held-out examples from real documents.</p>
     <p class="sub">In handwriting, synthetic data already improves results on a real test set held out from training: the handwriting reader in heocr 0.4.19, heocr-reader-handwriting v1.2, was trained mainly on lines made by our handwriting generators (64,000, then 24,000 more), plus 557 real lines from Pinkas and 261 other real modern lines. On the ivrit.ai set, heocr 0.4.19 has 32.0% character errors, against 61.2% for heocr 0.4.8.4. In print, our best results still come from training on images of real lines and their transcriptions.</p>
     <div class="grid">
       <article class="card catalog-card">
@@ -268,6 +268,14 @@
         <div class="meta catalog-counts"><span><bdi dir="ltr">92,967</bdi> images</span><span><bdi dir="ltr">92,967</bdi> lines</span><span><bdi dir="ltr" title="4,571,770,041 bytes">4.57 GB</bdi></span></div>
         <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/pointed-synthetic-train/tree/v1.1">Hugging Face</a></div>
         <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v1.0</bdi> · Withdrawn.</li></ul></details>
+      </article>
+      <article class="card catalog-card">
+        <h4><bdi dir="ltr">Synthetic handwriting lines</bdi></h4>
+        <p>Computer-generated lines in Hebrew handwriting styles, each with its text; no person wrote these lines. Three parts: 41,444 lines joined from the real letters of 15 writers, 26,340 written in handwriting fonts, and 10,000 drawn by a model that learned from handwriting fonts. For training only, not for measuring how well a reader does on real handwriting.</p>
+        <div class="catalog-licence">CC BY 4.0 · Current release · <bdi dir="ltr">v1</bdi></div>
+        <div class="catalog-licence">Credits:<ul><li><a href="https://doi.org/10.6084/m9.figshare.11423352.v1">Letters: Arie Shaus (Tel Aviv University), Modern Hebrew dataset, CC BY 4.0; cut out, cleaned, resized and joined into new lines</a></li><li><a href="https://www.ot-hayim.co.il/en/">119 fonts: Ot.Hayim Project, fonts from the handwriting of people killed on 7 October 2023 and in the war that followed</a></li><li>Open fonts: Gveret Levin (AlefAlefAlef), Playpen Sans Hebrew (TypeTogether), Miri (Elad Mizrahi and Miri Kosov), Solitreo (the Solitreo Project Authors) and seven Culmus fonts (Maxim Iorsh)</li><li><a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1/blob/c0758f8d289ec873c9dfb879258c808b6d7b2297/FONT-CREDITS.tsv">Credit for each font</a></li></ul></div>
+        <div class="meta catalog-counts"><span><bdi dir="ltr">77,784</bdi> images</span><span><bdi dir="ltr">77,784</bdi> lines</span><span><bdi dir="ltr" title="1,720,602,158 bytes">1.72 GB</bdi></span></div>
+        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1/tree/c0758f8d289ec873c9dfb879258c808b6d7b2297">Hugging Face</a></div>
       </article>
     </div>
     <h3 id="benchmarks">Benchmarks</h3>

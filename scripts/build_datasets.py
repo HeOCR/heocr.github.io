@@ -44,6 +44,7 @@ COPY = {
         "stats": {"datasets": "datasets", "documents": "documents or works", "pages": "source pages",
                   "images": "images", "lines": "lines", "text_lines": "text lines", "pages_min": "source pages (at least)", "words": "words", "characters": "characters", "bytes": "bytes"},
         "one_document": "document or work",
+        "credits": "Credits",
         "approval": "Access requires approval",
         "current": "Current release",
         "superseded": "Superseded (kept for reproducibility)",
@@ -51,7 +52,7 @@ COPY = {
         "pending": "Publication pending",
         "versions": "Versions",
         "experimental": "EXPERIMENTAL",
-        "synthetic_policy": "We generate Hebrew lines and pages in print and handwriting and release them under CC0 1.0 for training and development only, while reserving benchmark evaluation for held-out examples from real documents.",
+        "synthetic_policy": "We generate Hebrew lines and pages in print and handwriting and release them under open licences (CC0 1.0 or Creative Commons, stated with each release) for training and development only, while reserving benchmark evaluation for held-out examples from real documents.",
         "synthetic_note": "In handwriting, synthetic data already improves results on a real test set held out from training: the handwriting reader in heocr 0.4.19, heocr-reader-handwriting v1.2, was trained mainly on lines made by our handwriting generators (64,000, then 24,000 more), plus 557 real lines from Pinkas and 261 other real modern lines. On the ivrit.ai set, heocr 0.4.19 has 32.0% character errors, against 61.2% for heocr 0.4.8.4. In print, our best results still come from training on images of real lines and their transcriptions.",
         "by_source": {"real": "Real image datasets by source", "text": "Text corpora by source"},
         "legacy": "Also on GitHub",
@@ -70,6 +71,7 @@ COPY = {
         "stats": {"datasets": "מאגרים", "documents": "מסמכים או יצירות", "pages": "עמודי מקור",
                   "images": "תמונות", "lines": "שורות", "text_lines": "שורות טקסט", "pages_min": "עמודי מקור (לפחות)", "words": "מילים", "characters": "תווים", "bytes": "בתים"},
         "one_document": "מסמך או יצירה",
+        "credits": "קרדיטים",
         "approval": "הגישה דורשת אישור",
         "current": "הגרסה העדכנית",
         "superseded": "גרסה שהוחלפה (נשמרת לצורך שחזור)",
@@ -77,7 +79,7 @@ COPY = {
         "pending": "טרם פורסם",
         "versions": "גרסאות",
         "experimental": "ניסיוני",
-        "synthetic_policy": "אנחנו מייצרים שורות ועמודים בעברית בדפוס ובכתב יד ומפרסמים אותם בתנאי CC0 1.0 לאימון ולפיתוח בלבד, ובמדדי הביצועים משתמשים רק בדוגמאות ממסמכים אמיתיים שנשמרו בנפרד מנתוני האימון.",
+        "synthetic_policy": "אנחנו מייצרים שורות ועמודים בעברית בדפוס ובכתב יד ומפרסמים אותם ברישיונות פתוחים (CC0 1.0 או Creative Commons, כמצוין בכל גרסה) לאימון ולפיתוח בלבד, ובמדדי הביצועים משתמשים רק בדוגמאות ממסמכים אמיתיים שנשמרו בנפרד מנתוני האימון.",
         "synthetic_note": "בכתב יד, נתונים סינתטיים כבר משפרים את התוצאות על סט מבחן אמיתי שהופרד מהאימון: קורא כתב היד של heocr 0.4.19, heocr-reader-handwriting v1.2, אומן בעיקר על שורות שיצרו מחוללי כתב היד שלנו (64,000, ואחריהן עוד 24,000), ועוד 557 שורות אמיתיות מ-Pinkas ו-261 שורות אמיתיות מודרניות אחרות. על סט ivrit.ai שיעור שגיאות התווים של heocr 0.4.19 הוא 32.0%, לעומת 61.2% ב-heocr 0.4.8.4. בדפוס, התוצאות הטובות ביותר שלנו עדיין מגיעות מאימון על תמונות של שורות אמיתיות ותמלולן.",
         "by_source": {"real": "מאגרי תמונות לפי מקור", "text": "מאגרי טקסט לפי מקור"},
         "legacy": "מאגרים נוספים ב־GitHub",
@@ -140,6 +142,11 @@ def load_catalog() -> dict:
             raise ValueError(f"Invalid tag for {row['id']}")
         if row.get("status") not in (None, "current", "superseded"):
             raise ValueError(f"Unexpected release status for {row['id']}")
+        if credits := row.get("credits"):
+            if set(credits) != {"en", "he"} or len(credits["en"]) != len(credits["he"]):
+                raise ValueError(f"Credits must match in both languages for {row['id']}")
+            if any(not c["text"] or not c.get("url", "https://").startswith("https://") for lang in credits for c in credits[lang]):
+                raise ValueError(f"Invalid credit for {row['id']}")
         if type(row.get("duplicates_sources", False)) is not bool:
             raise ValueError(f"Expected a boolean duplicates_sources for {row['id']}")
         if (path := row.get("release_path")) and not re.fullmatch(r"[a-z0-9.-]+(?:/[a-z0-9.-]+)*", path):
@@ -276,6 +283,16 @@ def earlier_links(row: dict) -> list[str]:
     ]
 
 
+def credits_html(row: dict, lang: str) -> str:
+    """The people and projects a release's licence or thanks require us to name, shown on its card."""
+    if not (credits := row.get("credits")):
+        return ""
+    items = "".join(
+        "<li>" + (f'<a href="{escape(c["url"], quote=True)}">{escape(c["text"])}</a>' if c.get("url") else escape(c["text"])) + "</li>"
+        for c in credits[lang])
+    return f'        <div class="catalog-licence">{escape(COPY[lang]["credits"])}:<ul>{items}</ul></div>\n'
+
+
 def card(row: dict, lang: str, relatives: list[dict] | None = None) -> str:
     stats = []
     for key, value in {**row["counts"], **row.get("release_counts", {})}.items():
@@ -298,7 +315,7 @@ def card(row: dict, lang: str, relatives: list[dict] | None = None) -> str:
         f'        <h4><bdi dir="ltr">{escape(row["title"])}</bdi></h4>',
         f'        <p>{escape(row["description"][lang])}</p>',
         f'        <div class="catalog-licence">{escape(" · ".join(details))}{edition_html}</div>',
-        stats_html
+        credits_html(row, lang) + stats_html
         + f'        <div class="row" dir="ltr">{release_links(row, latest_only=True)}</div>',
         version_history(row, relatives or [], lang) + '      </article>',
     ])
