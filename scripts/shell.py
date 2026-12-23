@@ -183,6 +183,21 @@ PARTNERS = (
 PARTNERS_TITLE = {"he": "שותפים", "en": "Partners"}
 
 
+# Thanks: projects whose work we build on. They are not partners. Name and link only: Ot.Hayim asks that its logo not be
+# used without its approval, and that credit be written as "מיזם אות.חיים" (https://www.ot-hayim.co.il/terms/, read 2026-12-23).
+THANKS = {
+    "he": ("תודות", "https://www.ot-hayim.co.il/", "מיזם אות.חיים", "גופני כתב היד שלו הם משאב מרכזי בעבודה שלנו על כתב יד."),
+    "en": ("Thanks", "https://www.ot-hayim.co.il/en/", "Ot.Hayim Project", "Its handwriting fonts are a key resource for our handwriting work."),
+}
+
+
+def thanks(lang: str) -> str:
+    """The thanks strip: the home page only, between the partners strip and the footer."""
+    title, url, name, why = THANKS[lang]
+    return (f'<section class="thanks" aria-label="{title}">\n<div class="wrap thanks-row">\n  <h2>{title}</h2>\n'
+            f'  <p><a href="{url}">{e(name)}</a><span>{e(why)}</span></p>\n</div>\n</section>\n')
+
+
 def partners(lang: str) -> str:
     """The partners strip: the home page only, straight before the footer."""
     items = "".join(f'    <li><a class="partner" href="{p["url"]}"><span class="partner-logo {p["key"]}" role="img" aria-label="{e(p[lang])}"></span></a></li>\n'
@@ -230,4 +245,4 @@ def toc(lang: str, links: list[tuple[str, str, str | None]]) -> str:
     return f'<nav class="wrap" aria-label="{STR[lang]["toc_aria"]}"><div class="toc">{items}</div></nav>\n'
 
 
-__all__ = ["e", "head", "head_assets", "header", "footer", "partners", "tail", "boxed", "page_head", "toc", "prefix", "STR", "PAGES"]
+__all__ = ["e", "head", "head_assets", "header", "footer", "partners", "thanks", "tail", "boxed", "page_head", "toc", "prefix", "STR", "PAGES"]
