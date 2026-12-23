@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.36": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.36",
+  "date": "2026-12-23",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.36",
+  "he": "המגיה משתמש ב־HeOCR 0.4.24. ספרים שנדפסו בטורים נקראים טור אחר טור, רואים כמה שורות מהעמוד כבר נקראו, ותיקון לא מוחלף עוד בטיוטה כשקובץ של עמוד עדיין מגיע ממחשב אחר.",
+  "en": "The proofreader uses HeOCR 0.4.24. Books printed in columns are read column by column, you can see how many of a page’s lines have been read, and a draft no longer replaces a correction while a page’s file is still arriving from another computer."
+ },
  "heocr:v0.4.22": {
   "repo": "heocr",
   "tag": "v0.4.22",
