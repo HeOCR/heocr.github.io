@@ -561,6 +561,15 @@
   "he": "הגרסה הראשונה של HeOCR לאייפון ולאייפד: קוראת מסמכים בעברית על המכשיר עצמו, בלי חיבור לרשת, כולל עמודים בכתב יד (לאט יותר מדפוס).",
   "en": "The first HeOCR release for iPhone and iPad: reads Hebrew documents on the device with no network connection, including handwritten pages (slower than print)."
  },
+ "heocr-proofreader:v0.1.0-beta.34": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.34",
+  "date": "2026-12-23",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.34",
+  "he": "„הקובץ המוקלד, מתוקן” יוצא נכון גם אחרי תיקונים שמוסיפים מילה, תיקונים נשמרים גם כשעמוד נקרא שוב, והכפתורים ממשיכים להגיב בזמן ששומרים או מחליפים בספר ארוך.",
+  "en": "“The typed file, corrected” comes out right also after corrections that add a word, corrections stay when a page is read again, and the buttons keep responding while a long book is saved or a word is replaced in all of it."
+ },
  "heocr-proofreader:v0.1.0-beta.33": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.33",

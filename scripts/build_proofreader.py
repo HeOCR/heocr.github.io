@@ -28,6 +28,8 @@ COPY = {
         "intro": "‏HeOCR Proofreader עוזרת לכם להגיה ספרים סרוקים בעברית. פתחו קובץ PDF או תמונות כדי לקבל טיוטת טקסט. השוו אותה לסריקה ותקנו לפי הדפוס. בסוף תוכלו לשמור את הטקסט בקובץ Word.",
         "download": "הורדה והתקנה",
         "news": "גרסה {version} כוללת את מנוע HeOCR 0.4.18. אפשר להתקין אותה מעל גרסת הבטא הקודמת ולשמור את הספרים, ההגדרות והתיקונים המקומיים.",
+        "again": ("שמרתם „הקובץ המוקלד, מתוקן” בגרסה beta.31,‏ beta.32 או beta.33? שמרו אותו שוב מאותו ספר בגרסה הזאת.",
+                  "בקובץ הישן ייתכן שאות עברה למילה הסמוכה, במקום שבו תיקנתם מילה והוספתם אחריה מילה נוספת. ייתכן גם שבחירה שחזרה על עצמה בעמודים אחרים חסרה בו. התיקונים שלכם שמורים בספר. שינויים שעשיתם ביד בקובץ הישן לא יעברו לקובץ החדש."),
         "download_win": "הורדה ל־Windows",
         "download_mac": "הורדה ל־Mac",
         "availability": "כפתורי ההורדה יופיעו כשההתקנה תהיה זמינה. אם חסר כפתור למחשב שלכם, פנו לשי.",
@@ -119,6 +121,8 @@ COPY = {
         "intro": "HeOCR Proofreader helps you proofread scanned Hebrew books. Open a PDF or images to get a draft. Compare the draft with the scan and correct it to match the print. Save the text as a Word file when you finish.",
         "download": "Download and install",
         "news": "Version {version} includes the HeOCR 0.4.18 engine. Install it over the previous beta to keep your local books, settings, and corrections.",
+        "again": ("Did you save “The typed file, corrected” with beta.31, beta.32 or beta.33? Save it again from the same book with this version.",
+                  "In the old file, a letter may have moved into the next word where you corrected a word and added another after it. A choice repeated on other pages may also be missing. Your corrections are safe in the book. Changes you made by hand in the old file will not carry over to the new one."),
         "download_win": "Download for Windows",
         "download_mac": "Download for Mac",
         "availability": "Download buttons will appear when the installers are ready. If there’s no button for your computer, contact Shay.",
@@ -236,7 +240,10 @@ def downloads(lang: str, version: dict) -> str:
     if not all(version[system] for system in ("windows", "macos")):
         blocks.append(f'<p class="note">{e(t["availability"])}</p>')
     else:
-        blocks.append(f'<p>{e(t["news"].format(version=version["tag"].removeprefix("v")))}</p>')
+        news = e(t["news"]).format(version=f'<bdi dir="ltr">{e(version["tag"].removeprefix("v"))}</bdi>')
+        blocks.append(f'<p>{news}</p>')
+        ask, why = t["again"]
+        blocks.append(f'<p class="note"><strong>{e(ask)}</strong> {e(why)}</p>')
     for system, title, platform, drawing in zip(("win", "mac"), ("Windows", "Mac"),
                                                 ("windows", "macos"), DRAWINGS, strict=True):
         asset = version[platform]
