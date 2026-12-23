@@ -136,6 +136,8 @@ def load_catalog() -> dict:
     for row in entries:
         if row["group"] not in GROUPS or row["license"] not in LICENSES:
             raise ValueError(f"Unknown catalog group or licence for {row['id']}")
+        if (tag := row.get("tag")) and not re.fullmatch(r"[a-z0-9.-]+", tag):
+            raise ValueError(f"Invalid tag for {row['id']}")
         if row.get("status") not in (None, "current", "superseded"):
             raise ValueError(f"Unexpected release status for {row['id']}")
         if type(row.get("duplicates_sources", False)) is not bool:
@@ -213,14 +215,16 @@ def sum_reported(entries: list[dict], key: str) -> int | None:
 def release_links(row: dict, *, model: bool = False, latest_only: bool = False) -> str:
     kind = "" if model else "datasets/"
     root = f"https://huggingface.co/{kind}{escape(row['id'], quote=True)}"
-    revision = row["version"] if model else row["revision"]
+    revision = row["version"] if model else row.get("tag") or row["revision"]
     url = root if row.get("access") == "manual" else f"{root}/tree/{revision}"
     if row.get("release_path") and row.get("access") != "manual":
         url += f'/{escape(row["release_path"], quote=True)}'
     links = [f'<a href="{url}">Hugging Face</a>']
+    withdrawn = {previous["label"] for previous in row.get("withdrawn_versions", [])}
     dois = row["dois"][-1:] if latest_only else row["dois"]
     for ref in dois:
-        label = "Zenodo" if len(dois) == 1 else f"Zenodo {ref['label']}"
+        # A record of a withdrawn version says which version it is, so it does not pass for the current one.
+        label = "Zenodo" if len(dois) == 1 and ref["label"] not in withdrawn else f"Zenodo {ref['label']}"
         links.append(f'<a href="https://doi.org/{ref["id"]}">{escape(label)}</a>')
     return " ".join(links)
 

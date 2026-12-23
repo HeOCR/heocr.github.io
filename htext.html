@@ -47,8 +47,8 @@
 <h1><span class="bb" data-tag="h1 · 0.99">htext</span></h1>
 <p class="lede"><b>טקסט עברי פתוח לאימון מנועי זיהוי תווים (OCR).</b></p>
 <p class="note">מחפשים לחלץ טקסט מקובץ או מתמונה? עברו ל<a href="download.html">עמוד ההורדה</a>. העמוד הזה מיועד למי שבונה או מאמן מודלים.</p>
-<p class="lede">htext מרכז 80,179,706 שורות טקסט עברי, עם ניקוד ובלעדיו. לכל יצירה או מסמך יש רישום זכויות משלו: מעמדו בישראל ובארה&quot;ב, הרישיון שלו ושורת הקרדיט שלו. htext מתפרסם בשלוש גרסאות, אחת לכל רישיון (CC0,‏ CC BY,‏ CC BY-SA), כדי שתוכלו לבחור את התנאים שמתאימים לכם; גרסת הליבה, htext-cc0, ניתנת לשימוש בלי תנאים.</p>
-<p class="note">עודכן ב־2026-12-21. המספרים לקוחים מכרטיס כל מאגר ונבנים מחדש מתוך <a href="htext/corpora.json">corpora.json</a>.</p>
+<p class="lede">htext מרכז 78,030,765 שורות טקסט עברי, עם ניקוד ובלעדיו. לכל יצירה או מסמך יש רישום זכויות משלו: מעמדו בישראל ובארה&quot;ב, הרישיון שלו ושורת הקרדיט שלו. htext מתפרסם בשלוש גרסאות, אחת לכל רישיון (CC0,‏ CC BY,‏ CC BY-SA), כדי שתוכלו לבחור את התנאים שמתאימים לכם; גרסת הליבה, htext-cc0, ניתנת לשימוש בלי תנאים.</p>
+<p class="note">עודכן ב־2026-12-23. המספרים לקוחים מכרטיס כל מאגר ונבנים מחדש מתוך <a href="htext/corpora.json">corpora.json</a>.</p>
 </div></div>
 <nav class="wrap" aria-label="בעמוד זה"><div class="toc"><a href="#releases">גרסאות</a><a href="#what">מה זה htext</a><a href="#corpora">מאגרים</a><a href="#rights">זכויות</a><a href="#use">הורדה ושימוש</a><a href="#credit">קרדיט</a><a href="#licence">רישיון</a></div></nav>
 <main id="main" class="wrap doc ht">
@@ -58,10 +58,10 @@
 <div class="grid">
 <article class="card catalog-card"><h3><bdi dir="ltr">htext-cc0</bdi></h3>
 <p>טקסט בנחלת הכלל, טקסט ב־CC0, וטקסטים רשמיים שאינם מוגנים בזכות יוצרים (חוקים, תקנות ודברי הכנסת, לפי סעיף 6 לחוק זכות יוצרים).</p>
-<div class="catalog-licence"><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · <bdi dir="ltr">v1.2</bdi></div>
-<div class="meta"><span><bdi dir="ltr">74,308,202</bdi> שורות</span></div>
-<div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-cc0/tree/e7aee62785f66f86a03113f3e537f141885c2fe6">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24888533">Zenodo</a></div>
-        <details class="versions"><summary>גרסאות</summary><ul><li><bdi dir="ltr">v1.1</bdi> · <a href="https://doi.org/10.5281/zenodo.24770908">Zenodo</a></li></ul></details>
+<div class="catalog-licence"><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · <bdi dir="ltr">v1.3</bdi></div>
+<div class="meta"><span><bdi dir="ltr">72,159,261</bdi> שורות</span></div>
+<div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-cc0/tree/v1.3">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24888533">Zenodo v1.2</a></div>
+        <details class="versions"><summary>גרסאות</summary><ul><li><bdi dir="ltr">v1.2</bdi> · הוסרה.</li><li><bdi dir="ltr">v1.1</bdi> · <a href="https://doi.org/10.5281/zenodo.24770908">Zenodo</a></li></ul></details>
 </article>
 <article class="card catalog-card"><h3><bdi dir="ltr">htext-by</bdi></h3>
 <p>טקסט שרישיון המקור שלו דורש ייחוס בלבד (CC BY או מקביל).</p>
@@ -82,8 +82,8 @@
 <h2>מה זה htext</h2>
 <p>htext אוסף טקסט עברי שזכויותיו ברורות דיין לפרסום פתוח, והופך אותו לשורות אימון עבור <a href="https://github.com/HeOCR/hocrsyngen">hocrsyngen</a>, מחולל העמודים הסינתטיים של HeOCR. המחולל מצייר כל שורה על עמודים סינתטיים, כך שמנועי הזיהוי לומדים אוצר מילים, כתיב ופיסוק עבריים אמיתיים, ולא רק טקסט מומצא.</p>
 <p>לכל מקור יש בונה משלו, מאגר משלו וכרטיס משלו. בנייה קוראת עותק נעוץ של המקור, מחשבת זכויות לכל פריט, מנקה וחותכת את הטקסט, ובודקת ששום שורה אינה חופפת לטקסט ההערכה של HeOCR. רק הקבצים שהכרטיס מונה מתפרסמים.</p>
-<div class="stats"><div class="stat"><b>80,179,706</b><span>שורות</span></div><div class="stat"><b><span dir="ltr">4,007.2 MB</span></b><span>טקסט</span></div><div class="stat"><b>19</b><span>גרסאות מאגר</span></div></div>
-<p class="note">הסכום מחבר את מספרי השורות של שלוש הגרסאות שפורסמו (htext-cc0 v1.2, htext-by, htext-by-sa); אלה בניות ללא כפילויות מגרסאות רכיבים שנבדלות מעט ממאגרי המקור של היום, ולכן סכום המספרים לפי מקור שונה ממנו מעט.</p>
+<div class="stats"><div class="stat"><b>78,030,765</b><span>שורות</span></div><div class="stat"><b><span dir="ltr">3,889.8 MB</span></b><span>טקסט</span></div><div class="stat"><b>19</b><span>גרסאות מאגר</span></div></div>
+<p class="note">הסכום מחבר את מספרי השורות של שלוש הגרסאות שפורסמו (htext-cc0 v1.3, htext-by, htext-by-sa); אלה בניות ללא כפילויות מגרסאות רכיבים שנבדלות מעט ממאגרי המקור של היום, ולכן סכום המספרים לפי מקור שונה ממנו מעט.</p>
 </section>
 <section id="corpora">
 <h2>מקורות הטקסט</h2>
@@ -309,18 +309,37 @@
 </div>
 </details></article>
 <article class="card source-card"><h3>ספריא</h3>
-<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-sefaria"><bdi dir="ltr">htext-sefaria</bdi></a> · CC0 1.0 · 30,641,420 שורות (29,604,207 ללא ניקוד + 1,037,213 מנוקדות) · 4 גרסאות, אחרונה: sefaria-v3.2-cc0</p>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-sefaria"><bdi dir="ltr">htext-sefaria</bdi></a> · CC0 1.0 · 28,489,837 שורות (27,946,941 ללא ניקוד + 542,896 מנוקדות) · 4 גרסאות, אחרונה: sefaria-v3.3-cc0</p>
 <p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by"><bdi dir="ltr">htext-sefaria-by</bdi></a> · CC BY 4.0 (per source) · 1,409,213 שורות (1,205,667 ללא ניקוד + 203,546 מנוקדות) · 2 גרסאות, אחרונה: sefaria-v3-by</p>
 <p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by-sa"><bdi dir="ltr">htext-sefaria-by-sa</bdi></a> · CC BY-SA 4.0 · 591,087 שורות (554,281 ללא ניקוד + 36,806 מנוקדות)</p>
 <details class="versions"><summary>גרסאות</summary>
 <div class="source-version">
-<h4 id="sefaria-v3.2-cc0">htext · ספריא v3.2 (תוספת ל־v3.1)</h4>
-<span class="status">sefaria-v3.2-cc0</span><span class="status">htext-cc0</span>
-<p>תוספת ל־v3.1 שאינה מחליפה אותה: יש להשתמש בשתיהן. שורות בעברית ובארמית ממהדורות בנחלת הכלל או ב־CC0 ש־v3.1 השאירה בחוץ משום שהעורך אנונימי או ששנת פטירתו אינה ידועה, או בגלל אי־התאמה בשדה הרישיון.</p>
+<h4 id="sefaria-v3.3-cc0">htext · ספריא v3.3 (נחלת הכלל ו־CC0)</h4>
+<span class="status">sefaria-v3.3-cc0</span><span class="status">htext-cc0</span>
+<p>טקסט לאימון בעברית ובארמית מספריא, בנחלת הכלל או בתנאי CC0.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>קובץ</th><th>סוג</th><th>שורות</th><th>גודל</th></tr></thead>
 <tbody>
-<tr><td><code>sefaria_cc0_lines_plain_he_v3.2.txt</code></td><td>ללא ניקוד</td><td class="num">1,545,521</td><td class="num"><span dir="ltr">73.4 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_plain_he_v3.txt</code></td><td>ללא ניקוד</td><td class="num">26,351,134</td><td class="num"><span dir="ltr">1,250.1 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_plain_arc_v3.txt</code></td><td>ללא ניקוד</td><td class="num">24,388</td><td class="num"><span dir="ltr">1.1 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_niqqud_he_v3.txt</code></td><td>מנוקד</td><td class="num">469,879</td><td class="num"><span dir="ltr">36.8 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_niqqud_arc_v3.txt</code></td><td>מנוקד</td><td class="num">0</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>גרסת htext: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>מקור: <a href="https://www.sefaria.org">ספריא</a> (נחלת הכלל או CC0 לפי מהדורה)</li>
+<li>גרסה: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/sefaria-v3.3-cc0/releases/sefaria-v3.3-cc0">sefaria-v3.3-cc0</a>, 2026-12-23</li>
+<li>כרטיס המאגר: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/sefaria-v3.3-cc0/releases/sefaria-v3.3-cc0/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+</ul>
+</div>
+<div class="source-version">
+<h4 id="sefaria-v3.2.1-cc0">htext · ספריא v3.2.1 (תוספת ל־v3.3)</h4>
+<span class="status">sefaria-v3.2.1-cc0</span><span class="status">htext-cc0</span>
+<p>תוספת ל־v3.3 שאינה מחליפה אותה: יש להשתמש בשתיהן. שורות בעברית ובארמית ממהדורות בנחלת הכלל או ב־CC0 ש־v3.3 השאירה בחוץ משום שהעורך אנונימי או ששנת פטירתו אינה ידועה, או בגלל אי־התאמה בשדה הרישיון.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>קובץ</th><th>סוג</th><th>שורות</th><th>גודל</th></tr></thead>
+<tbody>
+<tr><td><code>sefaria_cc0_lines_plain_he_v3.2.txt</code></td><td>ללא ניקוד</td><td class="num">1,542,879</td><td class="num"><span dir="ltr">73.3 MB</span></td></tr>
 <tr><td><code>sefaria_cc0_lines_plain_arc_v3.2.txt</code></td><td>ללא ניקוד</td><td class="num">7,124</td><td class="num"><span dir="ltr">0.3 MB</span></td></tr>
 <tr><td><code>sefaria_cc0_lines_niqqud_he_v3.2.txt</code></td><td>מנוקד</td><td class="num">29,949</td><td class="num"><span dir="ltr">2.5 MB</span></td></tr>
 <tr><td><code>sefaria_cc0_lines_niqqud_arc_v3.2.txt</code></td><td>מנוקד</td><td class="num">0</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
@@ -328,30 +347,17 @@
 <ul class="facts">
 <li>גרסת htext: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
 <li>מקור: <a href="https://www.sefaria.org">ספריא</a> (נחלת הכלל או CC0 לפי מהדורה)</li>
-<li>גרסה: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/b1103266aeb5e72281d67ab5c0bfd5632eac428a/releases/sefaria-v3.2-cc0">sefaria-v3.2-cc0</a>, 2026-12-16</li>
-<li>כרטיס המאגר: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/b1103266aeb5e72281d67ab5c0bfd5632eac428a/releases/sefaria-v3.2-cc0/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
-<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.25307034"><span dir="ltr">10.5281/zenodo.25307034</span></a> (כל הגרסאות: <a href="https://doi.org/10.5281/zenodo.24521422"><span dir="ltr">10.5281/zenodo.24521422</span></a>)</li>
+<li>גרסה: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/sefaria-v3.2.1-cc0/releases/sefaria-v3.2.1-cc0">sefaria-v3.2.1-cc0</a>, 2026-12-23</li>
+<li>כרטיס המאגר: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/sefaria-v3.2.1-cc0/releases/sefaria-v3.2.1-cc0/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
 </ul>
 </div>
 <div class="source-version">
+<h4 id="sefaria-v3.2-cc0">htext · ספריא v3.2 (תוספת ל־v3.1)</h4>
+<span class="status">הוסר</span>
+</div>
+<div class="source-version">
 <h4 id="sefaria-v3.1-cc0">htext · ספריא v3.1 (נחלת הכלל ו־CC0)</h4>
-<span class="status">sefaria-v3.1-cc0</span><span class="status">htext-cc0</span>
-<p>טקסט לאימון בעברית ובארמית מספריא, בנחלת הכלל או בתנאי CC0.</p>
-<div class="tablewrap"><table>
-<thead><tr><th>קובץ</th><th>סוג</th><th>שורות</th><th>גודל</th></tr></thead>
-<tbody>
-<tr><td><code>sefaria_cc0_lines_plain_he_v3.txt</code></td><td>ללא ניקוד</td><td class="num">28,003,015</td><td class="num"><span dir="ltr">1,327.9 MB</span></td></tr>
-<tr><td><code>sefaria_cc0_lines_plain_arc_v3.txt</code></td><td>ללא ניקוד</td><td class="num">27,131</td><td class="num"><span dir="ltr">1.3 MB</span></td></tr>
-<tr><td><code>sefaria_cc0_lines_niqqud_he_v3.txt</code></td><td>מנוקד</td><td class="num">922,973</td><td class="num"><span dir="ltr">73.0 MB</span></td></tr>
-<tr><td><code>sefaria_cc0_lines_niqqud_arc_v3.txt</code></td><td>מנוקד</td><td class="num">41,223</td><td class="num"><span dir="ltr">3.2 MB</span></td></tr>
-</tbody></table></div>
-<ul class="facts">
-<li>גרסת htext: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
-<li>מקור: <a href="https://www.sefaria.org">ספריא</a> (נחלת הכלל או CC0 לפי מהדורה)</li>
-<li>גרסה: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b/releases/sefaria-v3.1-cc0">sefaria-v3.1-cc0</a>, 2026-11-27</li>
-<li>כרטיס המאגר: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b/releases/sefaria-v3.1-cc0/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
-<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24583313"><span dir="ltr">10.5281/zenodo.24583313</span></a> (כל הגרסאות: <a href="https://doi.org/10.5281/zenodo.24521422"><span dir="ltr">10.5281/zenodo.24521422</span></a>)</li>
-</ul>
+<span class="status">הוסר</span>
 </div>
 <div class="source-version">
 <h4 id="sefaria-v3-cc0">htext · ספריא v3 (נחלת הכלל ו־CC0)</h4>
@@ -410,10 +416,10 @@
 <ul class="facts">
 <li>גרסת htext: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
 <li>מקור: <a href="https://www.sefaria.org">ספריא</a> (נחלת הכלל או CC0 לפי מהדורה)</li>
-<li>גרסה: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/a92766c9fb4955b1f9fcb3766430cd5522af7614/releases/sefaria-v2-cc0">sefaria-v2-cc0</a>, 2026-11-25</li>
-<li>כרטיס המאגר: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/a92766c9fb4955b1f9fcb3766430cd5522af7614/releases/sefaria-v2-cc0/README.md">README.md</a></li>
+<li>גרסה: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/main/releases/sefaria-v2-cc0">sefaria-v2-cc0</a>, 2026-11-25</li>
+<li>כרטיס המאגר: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/releases/sefaria-v2-cc0/README.md">README.md</a></li>
 <li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24521423"><span dir="ltr">10.5281/zenodo.24521423</span></a> (כל הגרסאות: <a href="https://doi.org/10.5281/zenodo.24521422"><span dir="ltr">10.5281/zenodo.24521422</span></a>)</li>
-<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/a92766c9fb4955b1f9fcb3766430cd5522af7614/releases/sefaria-v2-cc0">HeOCR/htext-sefaria</a> (אותם קבצים כמו בגרסה ב־GitHub)</li>
+<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/main/releases/sefaria-v2-cc0">HeOCR/htext-sefaria</a> (אותם קבצים כמו בגרסה ב־GitHub)</li>
 </ul>
 </div>
 <div class="source-version">
@@ -448,8 +454,8 @@
 <ul class="facts">
 <li>גרסת htext: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
 <li>מקור: <a href="https://www.sefaria.org">ספריא</a> (נחלת הכלל)</li>
-<li>גרסה: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/2572e399c910cbfe6410830cc93360b192c14728">sefaria-v1</a>, 2026-11-25</li>
-<li>כרטיס המאגר: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/2572e399c910cbfe6410830cc93360b192c14728/README.md">README.md</a></li>
+<li>גרסה: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/main">sefaria-v1</a>, 2026-11-25</li>
+<li>כרטיס המאגר: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/README.md">README.md</a></li>
 <li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24516961"><span dir="ltr">10.5281/zenodo.24516961</span></a> (כל הגרסאות: <a href="https://doi.org/10.5281/zenodo.24516960"><span dir="ltr">10.5281/zenodo.24516960</span></a>)</li>
 </ul>
 </div>
@@ -520,7 +526,7 @@
 </ul></li>
 <li><b>ספריא</b>
 <ul>
-<li><bdi dir="ltr">sefaria-v3.2-cc0, sefaria-v3.1-cc0</bdi>: נחלת הכלל או CC0 לפי מהדורה</li>
+<li><bdi dir="ltr">sefaria-v3.3-cc0, sefaria-v3.2.1-cc0</bdi>: נחלת הכלל או CC0 לפי מהדורה</li>
 <li><bdi dir="ltr">sefaria-v3-by</bdi>: CC BY 4.0</li>
 <li><bdi dir="ltr">sefaria-v3-by-sa</bdi>: CC BY-SA 4.0</li>
 <li><bdi dir="ltr">sefaria-v2-cc0</bdi>: ספריא מסמנת כל גרסה עברית מדויקת כנחלת הכלל או כ־CC0. הבסיס לכל גרסה מפורט ברשומת המהדורות.</li>
@@ -564,10 +570,10 @@ grep -E &#x27;_v2\.txt$&#x27; SHA256SUMS | sha256sum -c</code></pre>
 <p class="credit">Credit: Hebrew Wikisource contributors · קרדיט: תורמי ויקיטקסט העברית (<a href="https://github.com/HeOCR/htext/blob/main/data/wikisource/v1/NOTICE.md"><bdi dir="ltr">wikisource-v1</bdi></a>)</p>
 </div>
 <div class="credit-source"><h3>ספריא</h3>
-<p class="credit">Credit: Sefaria · קרדיט: ספריא (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/b1103266aeb5e72281d67ab5c0bfd5632eac428a/releases/sefaria-v3.2-cc0/NOTICE.md"><bdi dir="ltr">sefaria-v3.2-cc0</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b/releases/sefaria-v3.1-cc0/NOTICE.md"><bdi dir="ltr">sefaria-v3.1-cc0</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/blob/c55b5dcbc79b360b87031a1fa7aca029b62d25f0/releases/sefaria-v3-by/NOTICE.md"><bdi dir="ltr">sefaria-v3-by</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by-sa/blob/1d24204f8bd53d3abc214619a2b73cd731552b5e/NOTICE.md"><bdi dir="ltr">sefaria-v3-by-sa</bdi></a>)</p>
-<p class="credit">Credit: Sefaria and the credited editions · קרדיט: ספריא והמהדורות המפורטות ברשומת הייחוס (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/a92766c9fb4955b1f9fcb3766430cd5522af7614/releases/sefaria-v2-cc0/source_editions.json"><bdi dir="ltr">sefaria-v2-cc0</bdi></a>)</p>
+<p class="credit">Credit: Sefaria · קרדיט: ספריא (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/sefaria-v3.3-cc0/releases/sefaria-v3.3-cc0/NOTICE.md"><bdi dir="ltr">sefaria-v3.3-cc0</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/sefaria-v3.2.1-cc0/releases/sefaria-v3.2.1-cc0/NOTICE.md"><bdi dir="ltr">sefaria-v3.2.1-cc0</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/blob/c55b5dcbc79b360b87031a1fa7aca029b62d25f0/releases/sefaria-v3-by/NOTICE.md"><bdi dir="ltr">sefaria-v3-by</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by-sa/blob/1d24204f8bd53d3abc214619a2b73cd731552b5e/NOTICE.md"><bdi dir="ltr">sefaria-v3-by-sa</bdi></a>)</p>
+<p class="credit">Credit: Sefaria and the credited editions · קרדיט: ספריא והמהדורות המפורטות ברשומת הייחוס (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/releases/sefaria-v2-cc0/source_editions.json"><bdi dir="ltr">sefaria-v2-cc0</bdi></a>)</p>
 <p class="credit">Credit: Joseph Albo, Isaac Husik, JPS and Sefaria · קרדיט: יוסף אלבו, יצחק הוזיק, האגודה היהודית להוצאה לאור וספריא (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/blob/e28fae17d635f72ad6c9a628734252c1ea219e24/source_editions.json"><bdi dir="ltr">sefaria-v2-by</bdi></a>)</p>
-<p class="credit">Credit: Sefaria, exact historical Hebrew editions · קרדיט: ספריא, מהדורות עבריות היסטוריות (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/2572e399c910cbfe6410830cc93360b192c14728/source_editions.json"><bdi dir="ltr">sefaria-v1</bdi></a>)</p>
+<p class="credit">Credit: Sefaria, exact historical Hebrew editions · קרדיט: ספריא, מהדורות עבריות היסטוריות (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/source_editions.json"><bdi dir="ltr">sefaria-v1</bdi></a>)</p>
 </div>
 <div class="credit-source"><h3>פרויקט גוטנברג</h3>
 <p class="credit">Credit: Project Gutenberg · קרדיט: פרויקט גוטנברג (<a href="https://huggingface.co/datasets/HeOCR/htext-gutenberg/blob/1f7432ee0240c0a23b44347cb1612c454fe78eed/NOTICE.md"><bdi dir="ltr">gutenberg-v1</bdi></a>)</p>

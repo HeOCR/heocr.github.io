@@ -47,8 +47,8 @@
 <h1><span class="bb" data-tag="h1 · 0.99">htext</span></h1>
 <p class="lede"><b>Open Hebrew text for training OCR recognizers.</b></p>
 <p class="note">Looking to extract text from a file or an image? Go to the <a href="download.html">download page</a>. This page is for people who build or train models.</p>
-<p class="lede">htext holds 80,179,706 lines of Hebrew text, plain and with niqqud. Every work or document carries its own rights record: its status in Israel and in the US, its licence and its credit line. htext is published as three releases, one per licence (CC0, CC BY, CC BY-SA), so you can pick the terms you need; the core release, htext-cc0, can be used without conditions.</p>
-<p class="note">Updated 2026-12-21. Figures come from each corpus card and are rebuilt from <a href="../htext/corpora.json">corpora.json</a>.</p>
+<p class="lede">htext holds 78,030,765 lines of Hebrew text, plain and with niqqud. Every work or document carries its own rights record: its status in Israel and in the US, its licence and its credit line. htext is published as three releases, one per licence (CC0, CC BY, CC BY-SA), so you can pick the terms you need; the core release, htext-cc0, can be used without conditions.</p>
+<p class="note">Updated 2026-12-23. Figures come from each corpus card and are rebuilt from <a href="../htext/corpora.json">corpora.json</a>.</p>
 </div></div>
 <nav class="wrap" aria-label="On this page"><div class="toc"><a href="#releases">Releases</a><a href="#what">What htext is</a><a href="#corpora">Corpora</a><a href="#rights">Rights</a><a href="#use">Download and use</a><a href="#credit">Credit</a><a href="#licence">Licence</a></div></nav>
 <main id="main" class="wrap doc ht">
@@ -58,10 +58,10 @@
 <div class="grid">
 <article class="card catalog-card"><h3><bdi dir="ltr">htext-cc0</bdi></h3>
 <p>Public-domain text, CC0 text, and official texts that are not protected by copyright (laws, regulations, Knesset records, under section 6 of the Israeli Copyright Act).</p>
-<div class="catalog-licence"><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · <bdi dir="ltr">v1.2</bdi></div>
-<div class="meta"><span><bdi dir="ltr">74,308,202</bdi> lines</span></div>
-<div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-cc0/tree/e7aee62785f66f86a03113f3e537f141885c2fe6">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24888533">Zenodo</a></div>
-        <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v1.1</bdi> · <a href="https://doi.org/10.5281/zenodo.24770908">Zenodo</a></li></ul></details>
+<div class="catalog-licence"><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · <bdi dir="ltr">v1.3</bdi></div>
+<div class="meta"><span><bdi dir="ltr">72,159,261</bdi> lines</span></div>
+<div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-cc0/tree/v1.3">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24888533">Zenodo v1.2</a></div>
+        <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v1.2</bdi> · Withdrawn.</li><li><bdi dir="ltr">v1.1</bdi> · <a href="https://doi.org/10.5281/zenodo.24770908">Zenodo</a></li></ul></details>
 </article>
 <article class="card catalog-card"><h3><bdi dir="ltr">htext-by</bdi></h3>
 <p>Text whose source licence asks only for attribution (CC BY or equivalent).</p>
@@ -82,8 +82,8 @@
 <h2>What htext is</h2>
 <p>htext collects Hebrew text whose rights are clear enough to publish openly, and turns it into training lines for <a href="https://github.com/HeOCR/hocrsyngen">hocrsyngen</a>, HeOCR's synthetic page generator. The generator renders each line onto synthetic pages, so the recognizers learn real Hebrew vocabulary, spelling and punctuation, not only made-up text.</p>
 <p>Each source has its own builder, its own corpus and its own card. A build reads a pinned copy of the source, computes rights per entry, cleans and cuts the text, and checks that no line overlaps HeOCR's evaluation text. Only the files a card lists are published.</p>
-<div class="stats"><div class="stat"><b>80,179,706</b><span>lines</span></div><div class="stat"><b><span dir="ltr">4,007.2 MB</span></b><span>of text</span></div><div class="stat"><b>19</b><span>corpus versions</span></div></div>
-<p class="note">The total adds the line counts of the three published releases (htext-cc0 v1.2, htext-by, htext-by-sa); they are de-duplicated builds from component versions that differ slightly from today’s source repositories, so the per-source counts differ from it slightly.</p>
+<div class="stats"><div class="stat"><b>78,030,765</b><span>lines</span></div><div class="stat"><b><span dir="ltr">3,889.8 MB</span></b><span>of text</span></div><div class="stat"><b>19</b><span>corpus versions</span></div></div>
+<p class="note">The total adds the line counts of the three published releases (htext-cc0 v1.3, htext-by, htext-by-sa); they are de-duplicated builds from component versions that differ slightly from today’s source repositories, so the per-source counts differ from it slightly.</p>
 </section>
 <section id="corpora">
 <h2>Text sources</h2>
@@ -309,18 +309,37 @@
 </div>
 </details></article>
 <article class="card source-card"><h3>Sefaria</h3>
-<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-sefaria"><bdi dir="ltr">htext-sefaria</bdi></a> · CC0 1.0 · 30,641,420 lines (29,604,207 unpointed + 1,037,213 pointed) · 4 versions, latest sefaria-v3.2-cc0</p>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-sefaria"><bdi dir="ltr">htext-sefaria</bdi></a> · CC0 1.0 · 28,489,837 lines (27,946,941 unpointed + 542,896 pointed) · 4 versions, latest sefaria-v3.3-cc0</p>
 <p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by"><bdi dir="ltr">htext-sefaria-by</bdi></a> · CC BY 4.0 (per source) · 1,409,213 lines (1,205,667 unpointed + 203,546 pointed) · 2 versions, latest sefaria-v3-by</p>
 <p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by-sa"><bdi dir="ltr">htext-sefaria-by-sa</bdi></a> · CC BY-SA 4.0 · 591,087 lines (554,281 unpointed + 36,806 pointed)</p>
 <details class="versions"><summary>Versions</summary>
 <div class="source-version">
-<h4 id="sefaria-v3.2-cc0">htext · Sefaria v3.2 (additions to v3.1)</h4>
-<span class="status">sefaria-v3.2-cc0</span><span class="status">htext-cc0</span>
-<p>Adds to v3.1 and does not replace it: use both. Hebrew and Aramaic lines from public-domain and CC0 editions that v3.1 left out because the editor was anonymous or their death year unknown, or because a licence field disagreed.</p>
+<h4 id="sefaria-v3.3-cc0">htext · Sefaria v3.3 (public domain and CC0)</h4>
+<span class="status">sefaria-v3.3-cc0</span><span class="status">htext-cc0</span>
+<p>Hebrew and Aramaic training text from Sefaria under public-domain or CC0 source terms.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
 <tbody>
-<tr><td><code>sefaria_cc0_lines_plain_he_v3.2.txt</code></td><td>plain</td><td class="num">1,545,521</td><td class="num"><span dir="ltr">73.4 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_plain_he_v3.txt</code></td><td>plain</td><td class="num">26,351,134</td><td class="num"><span dir="ltr">1,250.1 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_plain_arc_v3.txt</code></td><td>plain</td><td class="num">24,388</td><td class="num"><span dir="ltr">1.1 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_niqqud_he_v3.txt</code></td><td>niqqud</td><td class="num">469,879</td><td class="num"><span dir="ltr">36.8 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_niqqud_arc_v3.txt</code></td><td>niqqud</td><td class="num">0</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>Source: <a href="https://www.sefaria.org">Sefaria</a> (Public domain or CC0 per edition)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/sefaria-v3.3-cc0/releases/sefaria-v3.3-cc0">sefaria-v3.3-cc0</a>, 2026-12-23</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/sefaria-v3.3-cc0/releases/sefaria-v3.3-cc0/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+</ul>
+</div>
+<div class="source-version">
+<h4 id="sefaria-v3.2.1-cc0">htext · Sefaria v3.2.1 (additions to v3.3)</h4>
+<span class="status">sefaria-v3.2.1-cc0</span><span class="status">htext-cc0</span>
+<p>Adds to v3.3 and does not replace it: use both. Hebrew and Aramaic lines from public-domain and CC0 editions that v3.3 left out because the editor was anonymous or their death year unknown, or because a licence field disagreed.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>sefaria_cc0_lines_plain_he_v3.2.txt</code></td><td>plain</td><td class="num">1,542,879</td><td class="num"><span dir="ltr">73.3 MB</span></td></tr>
 <tr><td><code>sefaria_cc0_lines_plain_arc_v3.2.txt</code></td><td>plain</td><td class="num">7,124</td><td class="num"><span dir="ltr">0.3 MB</span></td></tr>
 <tr><td><code>sefaria_cc0_lines_niqqud_he_v3.2.txt</code></td><td>niqqud</td><td class="num">29,949</td><td class="num"><span dir="ltr">2.5 MB</span></td></tr>
 <tr><td><code>sefaria_cc0_lines_niqqud_arc_v3.2.txt</code></td><td>niqqud</td><td class="num">0</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
@@ -328,30 +347,17 @@
 <ul class="facts">
 <li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
 <li>Source: <a href="https://www.sefaria.org">Sefaria</a> (Public domain or CC0 per edition)</li>
-<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/b1103266aeb5e72281d67ab5c0bfd5632eac428a/releases/sefaria-v3.2-cc0">sefaria-v3.2-cc0</a>, 2026-12-16</li>
-<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/b1103266aeb5e72281d67ab5c0bfd5632eac428a/releases/sefaria-v3.2-cc0/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
-<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.25307034"><span dir="ltr">10.5281/zenodo.25307034</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24521422"><span dir="ltr">10.5281/zenodo.24521422</span></a>)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/sefaria-v3.2.1-cc0/releases/sefaria-v3.2.1-cc0">sefaria-v3.2.1-cc0</a>, 2026-12-23</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/sefaria-v3.2.1-cc0/releases/sefaria-v3.2.1-cc0/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
 </ul>
 </div>
 <div class="source-version">
+<h4 id="sefaria-v3.2-cc0">htext · Sefaria v3.2 (additions to v3.1)</h4>
+<span class="status">withdrawn</span>
+</div>
+<div class="source-version">
 <h4 id="sefaria-v3.1-cc0">htext · Sefaria v3.1 (public domain and CC0)</h4>
-<span class="status">sefaria-v3.1-cc0</span><span class="status">htext-cc0</span>
-<p>Hebrew and Aramaic training text from Sefaria under public-domain or CC0 source terms.</p>
-<div class="tablewrap"><table>
-<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
-<tbody>
-<tr><td><code>sefaria_cc0_lines_plain_he_v3.txt</code></td><td>plain</td><td class="num">28,003,015</td><td class="num"><span dir="ltr">1,327.9 MB</span></td></tr>
-<tr><td><code>sefaria_cc0_lines_plain_arc_v3.txt</code></td><td>plain</td><td class="num">27,131</td><td class="num"><span dir="ltr">1.3 MB</span></td></tr>
-<tr><td><code>sefaria_cc0_lines_niqqud_he_v3.txt</code></td><td>niqqud</td><td class="num">922,973</td><td class="num"><span dir="ltr">73.0 MB</span></td></tr>
-<tr><td><code>sefaria_cc0_lines_niqqud_arc_v3.txt</code></td><td>niqqud</td><td class="num">41,223</td><td class="num"><span dir="ltr">3.2 MB</span></td></tr>
-</tbody></table></div>
-<ul class="facts">
-<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
-<li>Source: <a href="https://www.sefaria.org">Sefaria</a> (Public domain or CC0 per edition)</li>
-<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b/releases/sefaria-v3.1-cc0">sefaria-v3.1-cc0</a>, 2026-11-27</li>
-<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b/releases/sefaria-v3.1-cc0/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
-<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24583313"><span dir="ltr">10.5281/zenodo.24583313</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24521422"><span dir="ltr">10.5281/zenodo.24521422</span></a>)</li>
-</ul>
+<span class="status">withdrawn</span>
 </div>
 <div class="source-version">
 <h4 id="sefaria-v3-cc0">htext · Sefaria v3 (public domain and CC0)</h4>
@@ -410,10 +416,10 @@
 <ul class="facts">
 <li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
 <li>Source: <a href="https://www.sefaria.org">Sefaria</a> (Public Domain or CC0 per edition)</li>
-<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/a92766c9fb4955b1f9fcb3766430cd5522af7614/releases/sefaria-v2-cc0">sefaria-v2-cc0</a>, 2026-11-25</li>
-<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/a92766c9fb4955b1f9fcb3766430cd5522af7614/releases/sefaria-v2-cc0/README.md">README.md</a></li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/main/releases/sefaria-v2-cc0">sefaria-v2-cc0</a>, 2026-11-25</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/releases/sefaria-v2-cc0/README.md">README.md</a></li>
 <li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24521423"><span dir="ltr">10.5281/zenodo.24521423</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24521422"><span dir="ltr">10.5281/zenodo.24521422</span></a>)</li>
-<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/a92766c9fb4955b1f9fcb3766430cd5522af7614/releases/sefaria-v2-cc0">HeOCR/htext-sefaria</a> (the same files as the GitHub release)</li>
+<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/main/releases/sefaria-v2-cc0">HeOCR/htext-sefaria</a> (the same files as the GitHub release)</li>
 </ul>
 </div>
 <div class="source-version">
@@ -448,8 +454,8 @@
 <ul class="facts">
 <li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
 <li>Source: <a href="https://www.sefaria.org">Sefaria</a> (Public Domain)</li>
-<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/2572e399c910cbfe6410830cc93360b192c14728">sefaria-v1</a>, 2026-11-25</li>
-<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/2572e399c910cbfe6410830cc93360b192c14728/README.md">README.md</a></li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/main">sefaria-v1</a>, 2026-11-25</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/README.md">README.md</a></li>
 <li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24516961"><span dir="ltr">10.5281/zenodo.24516961</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24516960"><span dir="ltr">10.5281/zenodo.24516960</span></a>)</li>
 </ul>
 </div>
@@ -520,7 +526,7 @@
 </ul></li>
 <li><b>Sefaria</b>
 <ul>
-<li><bdi dir="ltr">sefaria-v3.2-cc0, sefaria-v3.1-cc0</bdi>: Public domain or CC0 per edition</li>
+<li><bdi dir="ltr">sefaria-v3.3-cc0, sefaria-v3.2.1-cc0</bdi>: Public domain or CC0 per edition</li>
 <li><bdi dir="ltr">sefaria-v3-by</bdi>: CC BY 4.0</li>
 <li><bdi dir="ltr">sefaria-v3-by-sa</bdi>: CC BY-SA 4.0</li>
 <li><bdi dir="ltr">sefaria-v2-cc0</bdi>: Sefaria marks each exact Hebrew version Public Domain or CC0. See the edition record for the basis per version.</li>
@@ -564,10 +570,10 @@ grep -E &#x27;_v2\.txt$&#x27; SHA256SUMS | sha256sum -c</code></pre>
 <p class="credit">Credit: Hebrew Wikisource contributors (<a href="https://github.com/HeOCR/htext/blob/main/data/wikisource/v1/NOTICE.md"><bdi dir="ltr">wikisource-v1</bdi></a>)</p>
 </div>
 <div class="credit-source"><h3>Sefaria</h3>
-<p class="credit">Credit: Sefaria (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/b1103266aeb5e72281d67ab5c0bfd5632eac428a/releases/sefaria-v3.2-cc0/NOTICE.md"><bdi dir="ltr">sefaria-v3.2-cc0</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/afcf93c24cda1ccbc80f3fe8fa49599b0ea5708b/releases/sefaria-v3.1-cc0/NOTICE.md"><bdi dir="ltr">sefaria-v3.1-cc0</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/blob/c55b5dcbc79b360b87031a1fa7aca029b62d25f0/releases/sefaria-v3-by/NOTICE.md"><bdi dir="ltr">sefaria-v3-by</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by-sa/blob/1d24204f8bd53d3abc214619a2b73cd731552b5e/NOTICE.md"><bdi dir="ltr">sefaria-v3-by-sa</bdi></a>)</p>
-<p class="credit">Credit: Sefaria and the credited editions (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/a92766c9fb4955b1f9fcb3766430cd5522af7614/releases/sefaria-v2-cc0/source_editions.json"><bdi dir="ltr">sefaria-v2-cc0</bdi></a>)</p>
+<p class="credit">Credit: Sefaria (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/sefaria-v3.3-cc0/releases/sefaria-v3.3-cc0/NOTICE.md"><bdi dir="ltr">sefaria-v3.3-cc0</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/sefaria-v3.2.1-cc0/releases/sefaria-v3.2.1-cc0/NOTICE.md"><bdi dir="ltr">sefaria-v3.2.1-cc0</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/blob/c55b5dcbc79b360b87031a1fa7aca029b62d25f0/releases/sefaria-v3-by/NOTICE.md"><bdi dir="ltr">sefaria-v3-by</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by-sa/blob/1d24204f8bd53d3abc214619a2b73cd731552b5e/NOTICE.md"><bdi dir="ltr">sefaria-v3-by-sa</bdi></a>)</p>
+<p class="credit">Credit: Sefaria and the credited editions (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/releases/sefaria-v2-cc0/source_editions.json"><bdi dir="ltr">sefaria-v2-cc0</bdi></a>)</p>
 <p class="credit">Credit: Joseph Albo, Isaac Husik, JPS and Sefaria (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/blob/e28fae17d635f72ad6c9a628734252c1ea219e24/source_editions.json"><bdi dir="ltr">sefaria-v2-by</bdi></a>)</p>
-<p class="credit">Credit: Sefaria, exact historical Hebrew editions (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/2572e399c910cbfe6410830cc93360b192c14728/source_editions.json"><bdi dir="ltr">sefaria-v1</bdi></a>)</p>
+<p class="credit">Credit: Sefaria, exact historical Hebrew editions (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/source_editions.json"><bdi dir="ltr">sefaria-v1</bdi></a>)</p>
 </div>
 <div class="credit-source"><h3>Project Gutenberg</h3>
 <p class="credit">Credit: Project Gutenberg (<a href="https://huggingface.co/datasets/HeOCR/htext-gutenberg/blob/1f7432ee0240c0a23b44347cb1612c454fe78eed/NOTICE.md"><bdi dir="ltr">gutenberg-v1</bdi></a>)</p>
