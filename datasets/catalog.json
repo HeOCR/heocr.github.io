@@ -1033,6 +1033,31 @@
       },
       "partial_pages": null,
       "status": "current"
+    },
+    {
+      "id": "HeOCR/hebrew-handwriting-lines-v1",
+      "revision": "c5a3e39b730f5702b7612dc3283c855451762b9a",
+      "version": "v1",
+      "group": "real",
+      "title": "Hebrew handwriting lines",
+      "description": {
+        "en": "Real handwritten lines with their text: 11 people, adults and children, copied sentences we prepared, and the pages were photographed or scanned. 724 pictures of 550 written lines. HeOCR’s own readers were trained on some of them, so read the dataset’s notes before using it as a test.",
+        "he": "שורות אמיתיות בכתב יד עם הטקסט שלהן: 11 אנשים, מבוגרים וילדים, העתיקו משפטים שהכנו, והעמודים צולמו או נסרקו. 724 תמונות של 550 שורות כתובות. חלק מהשורות שימשו לאימון הקוראים של HeOCR, ולכן כדאי לקרוא את ההערות במאגר לפני שמשתמשים בו כסט מבחן."
+      },
+      "license": "cc0-1.0",
+      "access": "public",
+      "dois": [],
+      "counts": {
+        "documents": null,
+        "pages": 35,
+        "images": 724,
+        "lines": 724,
+        "words": null,
+        "characters": null,
+        "bytes": 52059460
+      },
+      "partial_pages": null,
+      "status": "current"
     }
   ],
   "model": {
@@ -1059,6 +1084,10 @@
   },
   "collections": {
     "real": [
+      {
+        "id": "HeOCR/hebrew-handwriting-lines-v1",
+        "license": "cc0-1.0"
+      },
       {
         "id": "HeOCR/hebrew-line-pairs-cc0",
         "license": "cc0-1.0"
