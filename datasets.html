@@ -51,7 +51,7 @@
 <main id="main" class="wrap home">
   <section id="datasets">
     <p class="sub">הקטלוג מעודכן ל-<bdi dir="ltr">23.12.2026</bdi>; הסכומים מעודכנים ל-<bdi dir="ltr">23.12.2026</bdi>. תנאי השימוש וזכויות היוצרים מפורטים לצד כל גרסה.</p>
-    <p class="catalog-totals"><strong><bdi dir="ltr">31</bdi> מאגרים · <bdi dir="ltr">1,182,709</bdi> תמונות · <bdi dir="ltr">78,030,765</bdi> שורות טקסט · <bdi dir="ltr">5,348</bdi> עמודי מקור (לפחות)</strong></p>
+    <p class="catalog-totals"><strong><bdi dir="ltr">32</bdi> מאגרים · <bdi dir="ltr">1,260,493</bdi> תמונות · <bdi dir="ltr">78,030,765</bdi> שורות טקסט · <bdi dir="ltr">5,348</bdi> עמודי מקור (לפחות)</strong></p>
     <p class="sub">מספר המאגרים כולל גם גרסאות שהוחלפו ואוספים מאוחדים. התמונות סופרות כל גרסה שפורסמה פעם אחת: זוגות שורה־ותמונה (אמיתיים וסינתטיים) ותמונות עמודים; איחודים והעתקים אינם נספרים שוב. שורות הטקסט הן סכומי שלוש גרסאות htext עצמן, כמו בעמוד htext. עמודי המקור הם רף תחתון: רק חלק מהמאגרים מציינים אותם. טרם אומתו: 9,880 התמונות של nonlegislative-phone-heavy-v1 (נלקחו מהקטלוג) ו־95 עמודי צילומי הטלפון (שנכללים ברף התחתון של עמודי המקור).</p>
     <h3 id="real">תמונות ממסמכים אמיתיים</h3>
     <div class="grid">
@@ -221,7 +221,7 @@
       </div>
     </details>
     <h3 id="synthetic">נתוני אימון סינתטיים ומשולבים <span class="status">ניסיוני</span></h3>
-    <p class="sub">אנחנו מייצרים שורות ועמודים בעברית בדפוס ובכתב יד ומפרסמים אותם בתנאי CC0 1.0 לאימון ולפיתוח בלבד, ובמדדי הביצועים משתמשים רק בדוגמאות ממסמכים אמיתיים שנשמרו בנפרד מנתוני האימון.</p>
+    <p class="sub">אנחנו מייצרים שורות ועמודים בעברית בדפוס ובכתב יד ומפרסמים אותם ברישיונות פתוחים (CC0 1.0 או Creative Commons, כמצוין בכל גרסה) לאימון ולפיתוח בלבד, ובמדדי הביצועים משתמשים רק בדוגמאות ממסמכים אמיתיים שנשמרו בנפרד מנתוני האימון.</p>
     <p class="sub">בכתב יד, נתונים סינתטיים כבר משפרים את התוצאות על סט מבחן אמיתי שהופרד מהאימון: קורא כתב היד של heocr 0.4.19, heocr-reader-handwriting v1.2, אומן בעיקר על שורות שיצרו מחוללי כתב היד שלנו (64,000, ואחריהן עוד 24,000), ועוד 557 שורות אמיתיות מ-Pinkas ו-261 שורות אמיתיות מודרניות אחרות. על סט ivrit.ai שיעור שגיאות התווים של heocr 0.4.19 הוא 32.0%, לעומת 61.2% ב-heocr 0.4.8.4. בדפוס, התוצאות הטובות ביותר שלנו עדיין מגיעות מאימון על תמונות של שורות אמיתיות ותמלולן.</p>
     <div class="grid">
       <article class="card catalog-card">
@@ -268,6 +268,14 @@
         <div class="meta catalog-counts"><span><bdi dir="ltr">92,967</bdi> תמונות</span><span><bdi dir="ltr">92,967</bdi> שורות</span><span><bdi dir="ltr" title="4,571,770,041 בתים">4.57 GB</bdi></span></div>
         <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/pointed-synthetic-train/tree/v1.1">Hugging Face</a></div>
         <details class="versions"><summary>גרסאות</summary><ul><li><bdi dir="ltr">v1.0</bdi> · הוסרה.</li></ul></details>
+      </article>
+      <article class="card catalog-card">
+        <h4><bdi dir="ltr">Synthetic handwriting lines</bdi></h4>
+        <p>שורות בסגנונות של כתב יד עברי שנוצרו במחשב, כל אחת עם הטקסט שלה; אף אדם לא כתב את השורות האלה. שלושה חלקים: 41,444 שורות שחוברו מאותיות אמיתיות של 15 כותבים, 26,340 שורות בגופני כתב יד ו־10,000 שורות שצייר מודל שלמד מגופני כתב יד. לאימון בלבד, לא למדידת הדיוק על כתב יד אמיתי.</p>
+        <div class="catalog-licence">CC BY 4.0 · הגרסה העדכנית · <bdi dir="ltr">v1</bdi></div>
+        <div class="catalog-licence">קרדיטים:<ul><li><a href="https://doi.org/10.6084/m9.figshare.11423352.v1">האותיות: Arie Shaus (אוניברסיטת תל אביב), Modern Hebrew dataset, CC BY 4.0; נחתכו, נוקו, שונו בגודלן וחוברו לשורות חדשות</a></li><li><a href="https://www.ot-hayim.co.il/">119 גופנים: מיזם אות.חיים, גופנים מכתב ידם של הנרצחים והנופלים ב־7 באוקטובר 2023 ובמלחמה שאחריו</a></li><li>גופנים פתוחים: גברת לוין (AlefAlefAlef), Playpen Sans Hebrew ‏(TypeTogether), Miri ‏(Elad Mizrahi ו־Miri Kosov), Solitreo ‏(the Solitreo Project Authors) ושבעה גופנים של Culmus ‏(Maxim Iorsh)</li><li><a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1/blob/c0758f8d289ec873c9dfb879258c808b6d7b2297/FONT-CREDITS.tsv">הקרדיט לכל גופן</a></li></ul></div>
+        <div class="meta catalog-counts"><span><bdi dir="ltr">77,784</bdi> תמונות</span><span><bdi dir="ltr">77,784</bdi> שורות</span><span><bdi dir="ltr" title="1,720,602,158 בתים">1.72 GB</bdi></span></div>
+        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1/tree/c0758f8d289ec873c9dfb879258c808b6d7b2297">Hugging Face</a></div>
       </article>
     </div>
     <h3 id="benchmarks">מאגרי הערכה</h3>
