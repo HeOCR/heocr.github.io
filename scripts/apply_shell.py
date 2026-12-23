@@ -7,7 +7,7 @@ The hand-written pages carry four marked blocks, which this script owns:
 
     <!-- shell:head -->    … fonts, site.css, theme script, icons, link previews …   <!-- /shell:head -->
     <!-- shell:header -->  … skip link and site header …                              <!-- /shell:header -->
-    <!-- shell:footer -->  … the partners strip (home page only) and the footer …     <!-- /shell:footer -->
+    <!-- shell:footer -->  … the partners and thanks strips (home page only) and the footer …     <!-- /shell:footer -->
     <!-- shell:tail -->    … theme.js …                                               <!-- /shell:tail -->
 
 The home pages also take their release status and introduction from this builder.
@@ -288,7 +288,7 @@ def render(page: str, lang: str, text: str) -> str:
     parts = {
         "head": shell.head_assets(lang, title, desc, page),
         "header": shell.header(lang, page),
-        "footer": (shell.partners(lang) if page == "home" else "") + shell.footer(lang),
+        "footer": (shell.partners(lang) + shell.thanks(lang) if page == "home" else "") + shell.footer(lang),
         "tail": f'<script src="{shell.prefix(lang)}theme.js"></script>',
     }
     for name, body in parts.items():

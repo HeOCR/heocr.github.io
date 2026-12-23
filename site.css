@@ -729,7 +729,7 @@ pre code { background: none; padding: 0; white-space: pre; }
 
 /* ---------- Partners strip: home page, right above the footer ---------- */
 .partners { margin-top: 56px; border-top: 1px solid var(--line); }
-.partners + .site-footer { margin-top: 0; }
+.partners + .thanks, .partners + .site-footer, .thanks + .site-footer { margin-top: 0; }
 .partners-row { display: flex; align-items: center; justify-content: space-between; column-gap: 40px; padding-block: 24px; }
 .partners h2 { flex: none; font-size: var(--fs-small); color: var(--muted); }
 .partners ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 36px; margin: 0; padding: 0; list-style: none; }
@@ -751,8 +751,16 @@ pre code { background: none; padding: 0; white-space: pre; }
   --logo-adanim: url(assets/partners/adanim-dark.svg);
 }
 
+/* Thanks strip: below the partners, smaller, text only. */
+.thanks { margin-top: 56px; border-top: 1px solid var(--line); }
+.thanks-row { display: flex; align-items: baseline; justify-content: space-between; column-gap: 40px; padding-block: 14px; font-size: var(--fs-small); }
+.thanks h2 { flex: none; margin: 0; font-size: var(--fs-small); color: var(--muted); }
+.thanks p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 0; color: var(--muted); }
+.thanks a { font-weight: 600; padding-block: 8px; }
+
 /* ---------- Tablet and phone ---------- */
 @container site (max-width: 1040px) {
+  .thanks-row { display: block; padding-block: 12px; }
   .partners-row { display: block; padding-block: 16px; }
   .partners ul { justify-content: flex-start; margin-top: 4px; }
 }

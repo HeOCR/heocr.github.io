@@ -33,9 +33,11 @@ class Shell(unittest.TestCase):
         for name, text in self.pages.items():
             lang = "en" if name.startswith("en/") else "he"
             if name in ("index.html", "en/index.html"):
-                self.assertIn(shell.partners(lang) + shell.footer(lang).strip(), text)
+                self.assertIn(shell.partners(lang) + shell.thanks(lang) + shell.footer(lang).strip(), text)
+                self.assertNotIn("<img", shell.thanks(lang))  # the name in text, never the logo
             else:
                 self.assertNotIn('class="partners"', text, name)
+                self.assertNotIn('class="thanks"', text, name)
 
     def test_a_partner_is_off_until_switched_on(self):
         saved = shell.PARTNERS
