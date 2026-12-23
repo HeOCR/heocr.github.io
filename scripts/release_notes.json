@@ -630,8 +630,8 @@
   "date": "2026-12-23",
   "prerelease": false,
   "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.24",
-  "he": "טבלאות סרוקות יוצאות מסודרות יותר, עמודי עיתון נקראים מהר יותר, ונקרא גם טקסט שבתוך צורות ותרשימים ב-Excel ו-SmartArt ב-PowerPoint.",
-  "en": "Scanned tables come out in better shape, newspaper pages are read faster, and text in Excel shapes and charts and in PowerPoint SmartArt is read."
+  "he": "טבלאות סרוקות יוצאות מסודרות יותר, עמודי עיתון נקראים מהר יותר, ונקרא גם טקסט שבתוך צורות ותרשימים ב-Excel ו-SmartArt ב-PowerPoint. לקריאת טבלאות בלי אינטרנט או עם מגבלת זמן, הריצו קודם פעם אחת: heocr --download-model heocr-reader-table-v1.2",
+  "en": "Scanned tables come out in better shape, newspaper pages are read faster, and text in Excel shapes and charts and in PowerPoint SmartArt is read. To read tables offline or with a time limit, first run this once: heocr --download-model heocr-reader-table-v1.2"
  },
  "heocr-desktop:v0.4.24": {
   "repo": "heocr-desktop",
