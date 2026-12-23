@@ -52,20 +52,20 @@ QUICK_START = (
 )
 # The engine wheel includes the modern recognizer, photo detector, modern scan line reader and handwriting line reader.
 # Named print downloads add the shared print line reader. Automatic routing is opt-in.
-PACKAGE_VERSION = "0.4.23"
-PACKAGE_WHEEL_MB = 97  # The release wheel is 97,635,247 bytes.
+PACKAGE_VERSION = "0.4.24"
+PACKAGE_WHEEL_MB = 97  # The release wheel is 97,696,775 bytes.
 PACKAGE_REPO = "https://github.com/HeOCR/heocr"
 PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.23"
+DESKTOP_VERSION = "0.4.24"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "0e925bcfe6240031b2dc3bba0ac67624b09755eca9c8c999cb230e46475c6540"),
+     "d7a4d42bb8800e1a6853cadf8442db79d04fd469a97879fde8ee8b7e0697e1ee"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "40b77d7bd2f3b2577cae0c91ced3962f84f2a5d8cfef8bd221b7ee3a17f6aed1"),
+     "3f2ba37234990193392dbaf732f1257dedcbcd95041b3230af39761e11368773"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
 ANDROID_VERSION = "0.4.22"
@@ -127,7 +127,7 @@ T = {
 }
 
 
-DESKTOP_MB = {"mac": "294.8 MB", "win": "201.3 MB"}  # GitHub release assets: 294,759,550 and 201,316,190 bytes.
+DESKTOP_MB = {"mac": "294.8 MB", "win": "201.4 MB"}  # GitHub release assets: 294,768,171 and 201,392,128 bytes.
 NEXT_DESKTOP = None  # set to the next version only once it has a date
 SYSTEMS = ("mac", "win", "android", "ios")
 ANCHORS = {"mac": "macos", "win": "windows", "android": "android", "proof": "proofreader"}

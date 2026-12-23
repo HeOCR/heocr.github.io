@@ -614,5 +614,23 @@
   "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.23",
   "he": "שני טורים של שירה ותוכן עניינים סרוק נקראים נכון יותר, תרשימים ב-PowerPoint נקראים, והודעה על גרסה חדשה מובילה לעמוד ההורדה שלנו.",
   "en": "Two columns of verse and scanned tables of contents are read better, PowerPoint charts are read, and an update notice now leads to our download page."
+ },
+ "heocr:v0.4.24": {
+  "repo": "heocr",
+  "tag": "v0.4.24",
+  "date": "2026-12-23",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.24",
+  "he": "טבלאות סרוקות יוצאות מסודרות יותר, עמודי עיתון נקראים מהר יותר, ונקרא גם טקסט שבתוך צורות ותרשימים ב-Excel ו-SmartArt ב-PowerPoint.",
+  "en": "Scanned tables come out in better shape, newspaper pages are read faster, and text in Excel shapes and charts and in PowerPoint SmartArt is read."
+ },
+ "heocr-desktop:v0.4.24": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.24",
+  "date": "2026-12-23",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.24",
+  "he": "רואים איך הקריאה מתקדמת גם בתוך העמוד, טבלאות סרוקות נקראות טוב יותר, עמודי עיתון נקראים מהר יותר, והמתקין ל-Windows חתום בפעם הראשונה.",
+  "en": "You can see how the reading is going inside a page too, scanned tables are read better and newspaper pages faster, and the Windows installer is signed for the first time."
  }
 }
