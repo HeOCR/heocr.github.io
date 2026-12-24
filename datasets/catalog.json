@@ -1019,7 +1019,7 @@
             "text": "סימני הפיסוק ב־1,143 שורות: Playpen Sans Hebrew ‏(TypeTogether), ברישיון SIL Open Font License 1.1"
           },
           {
-            "text": "הטקסטים: פרוטוקולים של מליאת הכנסת (הכנסת) ויצירות בנחלת הכלל מפרויקט בן־יהודה ומתנדביו",
+            "text": "הטקסטים: פרוטוקולים של מליאת הכנסת ויצירות בנחלת הכלל מפרויקט בן־יהודה ומתנדביו",
             "url": "https://benyehuda.org/"
           },
           {
@@ -1111,8 +1111,8 @@
       "group": "real",
       "title": "Hebrew handwriting lines",
       "description": {
-        "en": "Real handwritten lines with their text: 11 people, adults and children, copied sentences we prepared, and the pages were photographed or scanned. 724 pictures of 550 written lines. HeOCR’s own readers were trained on some of them, so read the dataset’s notes before using it as a test.",
-        "he": "שורות אמיתיות בכתב יד עם הטקסט שלהן: 11 אנשים, מבוגרים וילדים, העתיקו משפטים שהכנו, והעמודים צולמו או נסרקו. 724 תמונות של 550 שורות כתובות. חלק מהשורות שימשו לאימון הקוראים של HeOCR, ולכן כדאי לקרוא את ההערות במאגר לפני שמשתמשים בו כסט מבחן."
+        "en": "Real handwritten lines with their text: 11 people, adults and children, copied sentences we prepared, and the pages were photographed or scanned. 724 pictures of 519 written lines. HeOCR’s own readers were trained on some of them, so read the dataset’s notes before using it as a test.",
+        "he": "שורות אמיתיות בכתב יד עם הטקסט שלהן: 11 אנשים, מבוגרים וילדים, העתיקו משפטים שהכנו, והעמודים צולמו או נסרקו. 724 תמונות של 519 שורות כתובות. חלק מהשורות שימשו לאימון הקוראים של HeOCR, ולכן כדאי לקרוא את ההערות במאגר לפני שמשתמשים בו כסט מבחן."
       },
       "license": "cc0-1.0",
       "access": "public",

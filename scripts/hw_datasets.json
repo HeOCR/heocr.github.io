@@ -610,8 +610,8 @@
    "licence_he": "CC0 1.0",
    "licence_url": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1",
    "cat": "free",
-   "note_en": "Our own public set. 724 line pictures of 550 written lines: some lines were captured more than once. Adults and children copied prepared sentences.",
-   "note_he": "מאגר פומבי שלנו. 724 תמונות של 550 שורות כתובות: חלק מהשורות צולמו או נסרקו יותר מפעם אחת. מבוגרים וילדים העתיקו משפטים מוכנים.",
+   "note_en": "Our own public set. 724 line pictures of 519 written lines: some lines were captured more than once. Adults and children copied prepared sentences.",
+   "note_he": "מאגר פומבי שלנו. 724 תמונות של 519 שורות כתובות: חלק מהשורות צולמו או נסרקו יותר מפעם אחת. מבוגרים וילדים העתיקו משפטים מוכנים.",
    "size_en": "",
    "size_he": "",
    "basis": {
