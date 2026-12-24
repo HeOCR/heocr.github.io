@@ -225,13 +225,25 @@ def old_capture(scores, reader, column):
     return _from_counts(edits, chars)
 
 
+def registered_of(docs, column, system, measure, data, config, scores, combined):
+    """A single set's registered (pooled) figure. Ours is the measured release's own where the combined file names one: a figure
+    it doesn't have is left out, never an earlier release's."""
+    if docs == "all":
+        return None
+    release = combined.get("heocr_release")
+    if system == HEOCR and release:
+        value = release["registered"].get(docs, {}).get(column, {}).get(measure)
+        return None if value is None else {"value": Fraction(str(value))}
+    return published(docs, column, system, measure, data, config, scores)
+
+
 def figure_of(docs, column, system, measure, data, config, scores, combined):
     """scorer's combined file first; for a single set it doesn't cover, the published figure; else its status."""
     entry = combined.get("views", {}).get(docs, {}).get("columns", {}).get(column, {}).get(system, {})
     given = entry.get(measure)
     if given:
         if "ratio" in given:
-            registered = published(docs, column, system, measure, data, config, scores) if docs != "all" else None
+            registered = registered_of(docs, column, system, measure, data, config, scores, combined)
             return {"value": Fraction(str(given["ratio"])), "interval": [100 * x for x in given["ci95"]] if "ci95" in given else None,
                     "capped": entry.get("capped_captures", {}).get(measure) if column == "all" else None,
                     "registered": registered and registered["value"]}
@@ -297,16 +309,23 @@ def behind_icon(full, about=""):
     return f'<small class="benchmark-fraction">{full}</small>{about}'
 
 
-def system_label(lang, data, config, system):
+def system_label(lang, data, config, system, release=None):
+    """``release``: the heocr release a section was measured on, when it isn't the page's (its version, line reader and note)."""
     sys_id, _ = SYSTEMS[system]
     entry = {s["id"]: s for s in data["systems"]}[sys_id]
     ours = system == HEOCR
+    version, note = data["heocr_version"], runs_note(data)
+    if ours and release:
+        old_reader, reader = release["reader"]
+        entry = {**entry, "name": {k: v.replace(version, release["version"]) for k, v in entry["name"].items()},
+                 "parts": {**entry["parts"], "recognizer": {k: v.replace(old_reader, reader) for k, v in entry["parts"]["recognizer"].items()}}}
+        version, note = release["version"], release["note"]
     full = tables.rich(entry["name"][lang])
     if entry.get("about"):                                                    # a service: model and request settings
         about = behind_icon(full, f'<small class="benchmark-fraction">{tables.rich(entry["about"][lang])}</small>')
     else:
-        about = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, entry["parts"], entry.get("note") or (runs_note(data) if ours else None)))
-    name = short(f'heocr {data["heocr_version"]}' if ours else NAMES[system])
+        about = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, entry["parts"], entry.get("note") or (note if ours else None)))
+    name = short(f'heocr {version}' if ours else NAMES[system])
     return entry, {"id": system, "name": name, "ours": ours, "family": entry.get("family"), "paid": bool(entry.get("paid")),
                    "partial": False, "about": about, "about_label": main_sets.TEXT[lang]["about"]}
 
@@ -382,7 +401,7 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
     columns = COLUMNS[docs]
     rows = []
     for system in SYSTEMS:
-        entry, row = system_label(lang, data, config, system)
+        entry, row = system_label(lang, data, config, system, combined.get("heocr_release"))
         row["figures"] = {c: figure_of(docs, c, system, measure, data, config, scores, combined) for c in columns}
         if system == HEOCR:      # 12-22: the evaluation count of each set behind our own figures (eval's counter, N = counted + pending)
             for figure in row["figures"].values():
@@ -554,6 +573,11 @@ def anchors(section):
     return "".join(f'<span class="legacy-anchor" id="{old}"></span>' for old, (target, _) in LEGACY.items() if target == section)
 
 
+def modern_version(data, combined):
+    """The heocr release the modern documents were measured on."""
+    return combined.get("heocr_release", {}).get("version", data["heocr_version"])
+
+
 def modern_section(lang, data, config, scores, combined):
     t, shared, rt = TEXT[lang], main_sets.TEXT[lang], main_sets.rel.T[lang]
     number = counts(data, scores, combined)
@@ -570,10 +594,10 @@ def modern_section(lang, data, config, scores, combined):
             above += "</p>"
             above += f'<p class="view-title">{e(t["choice_" + docs])} · {e(t["measure_" + measure])}</p>'
             if docs != "all" and measure == "P":
-                registered = published(docs, "all", HEOCR, measure, data, config, scores)
+                registered = registered_of(docs, "all", HEOCR, measure, data, config, scores, combined)
                 if registered:
                     figure = f'{float(100 * registered["value"]):.2f}%'
-                    above += f'<p class="note">{e(t["release_registered"].format(version=data["heocr_version"], figure=figure))}</p>'
+                    above += f'<p class="note">{e(t["release_registered"].format(version=modern_version(data, combined), figure=figure))}</p>'
             table = render(lang, f"modern-{docs}-{measure}", f'{t["choice_" + docs]} · {t["measure_" + measure]}', columns,
                            [e(t["col_" + c]) for c in columns], rows, lambda row, c: cell_html(lang, row, c), config["families"])
             views.append(f'<div class="view" data-docs="{docs}" data-measure="{measure}">{above}{table}</div>')
@@ -1447,7 +1471,7 @@ def page(lang, data, config, scores, combined):
         card_section(lang, table_scans, data["heocr_version"], "table-scans", mark=True),
         external_section(lang, external, data["heocr_version"]),
     ]
-    at_a_glance = glance.section(lang, data["heocr_version"], glance_specs(lang, config, handwriting, born_digital, born_digital_pdf, table_scans),
+    at_a_glance = glance.section(lang, data["heocr_version"], glance_specs(lang, config, handwriting, born_digital, born_digital_pdf, table_scans, modern=modern_version(data, combined)),
                                  RENDERED, external_summaries)
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
@@ -1458,12 +1482,12 @@ def page(lang, data, config, scores, combined):
     ])
 
 
-def glance_specs(lang, config, *cards):
+def glance_specs(lang, config, *cards, modern):
     """Our held-out sets, one row each: the table on this page that holds the set and the column it ranks by."""
     t, codes = TEXT[lang], config["sets"]["p-hist-open"]["code"]
     character = t["col_filtered"]
     specs = [
-        {"key": "modern", "anchor": "modern", "table": "modern-all-P", "column": "all", "title": t["modern"], "metric": character,
+        {"key": "modern", "anchor": "modern", "table": "modern-all-P", "column": "all", "title": t["modern"], "metric": character, "release": modern,
          "description": f'{t["choice_all"]} · {t["measure_P"]} · PH1 · PS-v1 · P-mod-open v0.1', "scale": 100},
         {"key": "wide", "anchor": "wide", "table": "wide-P", "column": "P", "title": WIDE[lang]["title"], "metric": character,
          "description": f'{t["measure_P"]} · wide-modern v1', "scale": 1},

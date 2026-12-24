@@ -62,7 +62,8 @@ def card_from_table(spec, table, version):
         rows.append(entry)
     label = {"he": spec["metric"], "en": spec["metric"]}
     return {"id": spec["anchor"], "name": spec["title"], "description": spec["description"],
-            "results": {"columns": [{"label": label, "higher": table["higher"]}], "rows": rows, "interval_places": 1}}
+            "results": {"columns": [{"label": label, "higher": table["higher"]}], "rows": rows, "interval_places": 1,
+                        **({"release": version} if "release" in spec else {})}}
 
 
 def section(lang, version, specs, rendered, summaries):
@@ -72,7 +73,7 @@ def section(lang, version, specs, rendered, summaries):
         if spec.get("card"):
             card = {**spec["card"], "description": spec["description"]}
         else:
-            card = card_from_table(spec, rendered[(lang, spec["table"])], version)
+            card = card_from_table(spec, rendered[(lang, spec["table"])], spec.get("release", version))
         if spec["key"] in differences:
             card = {**card, "lead_difference": differences[spec["key"]]}
         cards.append((spec, card))
