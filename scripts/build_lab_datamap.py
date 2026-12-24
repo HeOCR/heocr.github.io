@@ -8,6 +8,7 @@ import re
 from html import escape
 from pathlib import Path
 
+import build_hw_synthetic
 import build_system_tables
 import lab_training
 import lab_counts
@@ -518,6 +519,33 @@ def panel(track, key, lock, tests, i, rows):
 <div class="readout" role="status"></div>{breakdown}</article>'''
 
 
+def posts(lang, title, subtitle):
+    """The list at the top of the Lab, newest first: (ISO date, date as shown, link, title, one line). A new post is added here."""
+    i = shell.LANGS.index(lang)
+    hw = build_hw_synthetic.T[lang]
+    items = [
+        (
+            "2026-12-24",
+            hw["date"],
+            "../synthetic-handwriting.html",
+            hw["title"],
+            (
+                "אימנו קורא על שורות שנוצרו במחשב, ואז הוספנו מעט שורות אמיתיות. ניסיוני.",
+                "We trained a reader on computer-generated lines, then added a few real ones. Experimental.",
+            )[i],
+        ),
+        ("2026-12-15", ("15 בדצמבר 2026", "15 December 2026")[i], "#data-map", title, subtitle),
+    ]
+    rows = "".join(
+        f'<li><time datetime="{iso}">{shown}</time><a href="{href}">{escape(name)}</a><p>{line}</p></li>\n'
+        for iso, shown, href, name, line in sorted(items, reverse=True)
+    )
+    return (
+        f'<nav class="posts" aria-labelledby="posts-title"><h2 id="posts-title">{("פוסטים מהמעבדה", "Lab posts")[i]}</h2>\n'
+        f"<ul>\n{rows}</ul></nav>\n"
+    )
+
+
 def page(lang, lock, tests, rows=None):
     if rows is None:
         rows = json.loads(lab_counts.SNAPSHOT.read_text())
@@ -585,7 +613,7 @@ def page(lang, lock, tests, rows=None):
         head
         + nested(shell.header(lang, "lab"))
         + f'''<main id="main" class="lab wrap">
-<div class="intro"><div><span class="eyebrow">{t("מעבדה", "Lab")} / <bdi>HeOCR {lock["engine"]}</bdi></span>
+{posts(lang, title, subtitle)}<div class="intro" id="data-map"><div><span class="eyebrow">{t("מעבדה", "Lab")} / <bdi>HeOCR {lock["engine"]}</bdi></span>
 <h1>{title}</h1><p>{subtitle}</p></div>
 <button type="button" id="motion" data-pause="{t("עצירת תנועה", "Pause motion")}" data-play="{
             t("הפעלת תנועה", "Play motion")
