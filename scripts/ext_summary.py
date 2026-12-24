@@ -78,6 +78,8 @@ def figure_text(cell):
         return DASH
     if "count" in cell:
         return " / ".join(map(str, cell["count"]))
+    if cell.get("ratio"):
+        return f'{Decimal(str(cell["value"])):.3f}'
     return f'{Decimal(str(cell["value"])):.2f}%'
 
 

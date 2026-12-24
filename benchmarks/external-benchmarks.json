@@ -901,22 +901,36 @@
       "Pinkas (official train/test split)": "https://zenodo.org/records/3569694"
     },
     "description": {
-      "en": "Historical handwritten pages: the 30 Hebrew pages of CHURRO-DS's test split, a set made by others. Not our held-out set. Character errors over all 30 pages. Every system tested on this set scores between 55% and 108% CER (board data). The set is dense historical manuscripts (medieval Bible manuscripts and community ledgers); most systems, HeOCR included, miss many of the lines.",
-      "he": "עמודים היסטוריים בכתב יד: 30 העמודים בעברית בחלק המבחן של CHURRO-DS, סט שיצרו אחרים. זה אינו סט בחינה שמור שלנו. שגיאות תווים על פני כל 30 העמודים. כל המערכות שנבדקו על הסט הזה מקבלות בין 55% ל־108% שגיאות תווים (נתוני לוח התוצאות). הסט הוא כתבי יד היסטוריים צפופים (כתבי יד של המקרא מימי הביניים ופנקסי קהילות); רוב המערכות, ובהן HeOCR, מחמיצות שורות רבות."
+      "en": "Historical handwritten pages: the 30 Hebrew pages of CHURRO-DS's test split, a set made by others. Not our held-out set. Each measure is given over all 30 pages, and over the 21 pages with no overlap with our training data. Every system tested on this set scores between 55% and 108% CER (board data). The set is dense historical manuscripts (medieval Bible manuscripts and community ledgers); most systems, HeOCR included, miss many of the lines.",
+      "he": "עמודים היסטוריים בכתב יד: 30 העמודים בעברית בחלק המבחן של CHURRO-DS, סט שיצרו אחרים. זה אינו סט בחינה שמור שלנו. כל מדד ניתן על פני כל 30 העמודים, ועל פני 21 העמודים שאין להם חפיפה עם נתוני האימון שלנו. כל המערכות שנבדקו על הסט הזה מקבלות בין 55% ל־108% שגיאות תווים (נתוני לוח התוצאות). הסט הוא כתבי יד היסטוריים צפופים (כתבי יד של המקרא מימי הביניים ופנקסי קהילות); רוב המערכות, ובהן HeOCR, מחמיצות שורות רבות."
     },
     "results": {
-      "source_sha256": "a573ad00395e4ed342ef00e1d340670779106f746401fbed31e9c5f17f43bed6",
+      "source_sha256": "3c66c248164158d7b99cff246c536f6d35f4419197c1bb1403ab8ed397fefccb",
       "columns": [
         {
           "label": {
-            "en": "Character errors",
-            "he": "שגיאות תווים"
+            "en": "Character errors, all 30 pages",
+            "he": "שגיאות תווים, כל 30 העמודים"
           }
         },
         {
           "label": {
-            "en": "CHURRO's own metric (board scorer): mean normalized Levenshtein similarity, higher is better",
-            "he": "המדד של CHURRO (מחשב לוח התוצאות): דמיון לוונשטיין מנורמל ממוצע, גבוה יותר עדיף"
+            "en": "Character errors, the 21 pages with no overlap",
+            "he": "שגיאות תווים, 21 העמודים ללא חפיפה"
+          }
+        },
+        {
+          "label": {
+            "en": "CHURRO's own measure, all 30 pages: mean normalized Levenshtein similarity, higher is better",
+            "he": "המדד של CHURRO, כל 30 העמודים: דמיון לוונשטיין מנורמל ממוצע, גבוה יותר עדיף"
+          },
+          "format": "ratio",
+          "higher": true
+        },
+        {
+          "label": {
+            "en": "CHURRO's own measure, the 21 pages with no overlap",
+            "he": "המדד של CHURRO, 21 העמודים ללא חפיפה"
           },
           "format": "ratio",
           "higher": true
@@ -925,35 +939,57 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.19",
-            "he": "heocr 0.4.19"
+            "en": "heocr 0.4.25, defaults",
+            "he": "heocr 0.4.25, ברירות מחדל"
           },
           "ours": true,
           "cells": [
             {
-              "value": 77.77,
+              "value": 64.41,
               "interval": [
-                74.58,
-                80.56
+                56.78,
+                72.26
               ],
-              "evaluations": 36
+              "evaluations": 37
             },
             {
-              "value": 0.277,
-              "evaluations": 36
+              "value": 76.67,
+              "interval": [
+                70.8,
+                82.18
+              ],
+              "evaluations": 37
+            },
+            {
+              "value": 0.513,
+              "interval": [
+                0.407,
+                0.622
+              ],
+              "evaluations": 37
+            },
+            {
+              "value": 0.353,
+              "interval": [
+                0.272,
+                0.444
+              ],
+              "evaluations": 37
             }
           ],
           "overlap": {
-            "en": "CHURRO-DS draws pages from the Pinkas dataset without keeping Pinkas's own train/test split. 5 of its 30 Hebrew pages are in Pinkas's official TRAIN split, which HeOCR trains on. For handwriting, the Pinkas official test set is the right measure (see Pinkas, linked below).",
-            "he": "CHURRO-DS לוקח עמודים ממאגר Pinkas בלי לשמור על החלוקה של Pinkas עצמו לאימון ולמבחן. 5 מתוך 30 העמודים שלו בעברית נמצאים בחלק האימון הרשמי של Pinkas, ש־HeOCR מתאמנת עליו. לכתב יד, סט המבחן הרשמי של Pinkas הוא המדד הנכון (ראו את Pinkas בקישור למטה)."
+            "en": "CHURRO-DS draws pages from the Pinkas dataset without keeping Pinkas's own train/test split. 9 of its 30 Hebrew pages overlap Pinkas's official TRAIN split, which HeOCR trains on: 5 are identical to pages there and 4 nearly identical. For handwriting, the Pinkas official test set is the right measure (see Pinkas, linked below).",
+            "he": "CHURRO-DS לוקח עמודים ממאגר Pinkas בלי לשמור על החלוקה של Pinkas עצמו לאימון ולמבחן. 9 מתוך 30 העמודים שלו בעברית חופפים לחלק האימון הרשמי של Pinkas, ש־HeOCR מתאמנת עליו: 5 זהים לעמודים שם ו־4 כמעט זהים. לכתב יד, סט המבחן הרשמי של Pinkas הוא המדד הנכון (ראו את Pinkas בקישור למטה)."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. 7 of the 36 evaluations scored 22 of its 30 pages. heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) differs from heocr 0.4.18 on this set: mean page character error 77.83% to 77.81% (paired by page, difference -0.018 points, 95% interval -0.040 to 0.000), pooled 77.78% to 77.77%. CHURRO's own metric below is still the value for heocr 0.4.13; it was not re-scored. heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives exactly the same text output as heocr 0.4.17 on every input of this set. heocr 0.4.17 (the published wheel, SHA-256 7be3da77…) gives the same character error as heocr 0.4.16 on every page of this set, though its text differs from 0.4.16's on 14 of the 30 pages. heocr 0.4.16 gives exactly the same text output as heocr 0.4.15, 0.4.14 and 0.4.13 at default settings on every input of this set, so the figures are those of the 0.4.13 run. heocr 0.4.13, the published wheel (SHA-256 64fd2dcf…), default settings, on all 30 Hebrew pages; every page returned text. Both texts are compared after NFKC, without niqqud, cantillation or direction marks, and with spaces collapsed. 95% interval over the 30 pages. CHURRO's own metric is the open leaderboard's scorer value for heocr 0.4.13 on the same 30 pages (result file SHA-256 e215be07…, 0.2767); it is not part of our sealed read.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. ב־7 מתוך 36 ההערכות נוקדו 22 מתוך 30 העמודים. heocr 0.4.19 (קובץ ה־wheel שפורסם, SHA-256 f387c08e…) שונה מ־heocr 0.4.18 בסט הזה: שגיאת תווים ממוצעת בעמוד 77.83% ל־77.81% (מזווגת לפי עמוד, הפרש -0.018 נקודות, מרווח 95% מ־-0.040 עד 0.000), מצטברת 77.78% ל־77.77%. מדד CHURRO עצמו שלמטה הוא עדיין הערך של heocr 0.4.13; הוא לא חושב מחדש. heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.17 בכל הקלטים של הסט הזה. heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 7be3da77…) נותנת בכל עמוד בסט הזה את אותו שיעור שגיאות תווים כמו heocr 0.4.16, אף שהטקסט שלה שונה מזה של 0.4.16 ב־14 מתוך 30 העמודים. heocr 0.4.16 מפיקה בדיוק את אותו טקסט כמו heocr 0.4.15, 0.4.14 ו־0.4.13 בהגדרות ברירת המחדל בכל הקלטים של הסט הזה, ולכן הנתונים הם מהריצה של 0.4.13. heocr 0.4.13, קובץ ה־wheel שפורסם (SHA-256 64fd2dcf…), בהגדרות ברירת המחדל, על כל 30 העמודים בעברית; כל העמודים החזירו טקסט. שני הטקסטים מושווים אחרי NFKC, בלי ניקוד, טעמים וסימני כיווניות, ועם רווחים מאוחדים. רווח 95% על פני 30 העמודים. המדד של CHURRO הוא הערך שחישב מחשב לוח התוצאות הפתוח עבור heocr 0.4.13 על אותם 30 העמודים (קובץ התוצאה SHA-256 e215be07…, 0.2767); הוא אינו חלק מהקריאה החתומה שלנו."
+            "en": "External set, made by others. Not our held-out set. 7 of the 37 evaluations scored 22 of its 30 pages. heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…), default settings. Both texts are compared after NFKC, without niqqud, cantillation or direction marks, and with spaces collapsed. 95% intervals over the pages.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. ב־7 מתוך 37 ההערכות נוקדו 22 מתוך 30 העמודים. heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…), בהגדרות ברירת המחדל. שני הטקסטים מושווים אחרי NFKC, בלי ניקוד, טעמים וסימני כיווניות, ועם רווחים מאוחדים. רווחי 95% על פני העמודים."
           }
         }
       ],
-      "together": true
+      "together": true,
+      "release": "0.4.25",
+      "interval_places": 2
     }
   },
   {
