@@ -99,6 +99,7 @@ T = {
             f"<strong>“Real lines only” is not what real data is worth.</strong> That reader had fewer training steps and very few lines. It shows only what these {D['real_lines']} lines give alone.",
             "<strong>We don’t claim that some share of real lines is enough,</strong> and we don’t call any point of the curve the best.",
             "<strong>Some generated lines are faulty.</strong> By a rough estimate that we haven’t measured, about 10 in 100 of the newest lines may still have a misread letter: a letter that looks like a different one from the letter in the text. Some of the older lines are faulty too.",
+            "<strong>More than half of the generated lines are older and visibly weaker.</strong> They come from our earlier generators and from plain renders of handwriting fonts, and they look less like real handwriting than the newest lines. So there is clear room to improve. We haven’t measured how much.",
         ],
         "h_how": "How we did it",
         "how": [
@@ -108,7 +109,7 @@ T = {
             "<strong>Rules set in advance:</strong> each comparison was written down before we read the new readers’ figures. The development sets were used to look at the curve, not to choose a winner.",
             "<strong>Reading:</strong> all readers use a letter model and a word list to choose between likely readings. On ivrit.ai all three used the same, older letter model, which also learned from the texts of the public CHURRO dataset. The benchmark’s own correct texts may be public too.",
         ],
-        "samples": "Three generated lines from our public set. No person wrote these lines.",
+        "samples": "Three lines from our newest generator. No person wrote them.",
         "alt": "Generated line of Hebrew handwriting: ",
         "h_credit": "Whose letters these are",
         "credit": [
@@ -123,7 +124,7 @@ T = {
             '<strong>Benchmark:</strong> <a href="https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark">ivrit.ai hebrew-handwriting-ocr-benchmark</a>.',
         ],
         "influence": "An earlier reader of ours, which did learn from real lines, helped choose which letters to use. And our line finder, which learned from real pages, cut out the newest lines. So this reader never saw a real handwritten line in training, but it isn’t free of their influence.",
-        "more": 'A set of <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">generated lines like these</a> is public, for training only. The released readers are on the <a href="benchmarks.html">benchmarks page</a>.',
+        "more": 'A set of our <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">older generated lines</a> is public, for training only. The newest lines aren’t in it. The released readers are on the <a href="benchmarks.html">benchmarks page</a>.',
         "date": "24 December 2026",
     },
     "he": {
@@ -171,6 +172,7 @@ T = {
             f"<strong>„רק שורות אמיתיות” לא מודד כמה שווים נתונים אמיתיים.</strong> הקורא הזה קיבל פחות צעדי אימון ומעט מאוד שורות. הוא מראה רק מה נותנות {D['real_lines']} השורות האלה לבדן.",
             "<strong>איננו טוענים ששיעור מסוים של שורות אמיתיות מספיק,</strong> ואיננו מכריזים על אף נקודה בעקומה כטובה ביותר.",
             "<strong>חלק מהשורות שנוצרו במחשב פגומות.</strong> לפי הערכה גסה שלא מדדנו, בכ־10 מכל 100 מהשורות החדשות ביותר עדיין יכולה להיות אות שנקראת לא נכון: אות שנראית כמו אות אחרת מזו שבטקסט. גם חלק מהשורות הישנות יותר פגומות.",
+            "<strong>יותר ממחצית השורות שנוצרו במחשב ישנות יותר וחלשות יותר, ורואים את זה.</strong> הן באות מהמחוללים הקודמים שלנו ומהדפסה פשוטה בגופני כתב יד, והן דומות פחות לכתב יד אמיתי מהשורות החדשות ביותר. לכן יש כאן מקום ברור לשיפור. לא מדדנו כמה.",
         ],
         "h_how": "איך עשינו את זה",
         "how": [
@@ -180,7 +182,7 @@ T = {
             "<strong>כללים שנקבעו מראש:</strong> כל השוואה נכתבה לפני שקראנו את המספרים של הקוראים החדשים. קבוצות הפיתוח שימשו להסתכל על העקומה, לא לבחור מנצח.",
             "<strong>הקריאה:</strong> כל הקוראים משתמשים במודל אותיות וברשימת מילים כדי לבחור בין קריאות אפשריות. במבחן של ivrit.ai שלושתם השתמשו באותו מודל אותיות ישן יותר, שלמד גם מהטקסטים של המאגר הפומבי CHURRO. ייתכן שגם הטקסטים הנכונים של המבחן עצמו פומביים.",
         ],
-        "samples": "שלוש שורות שנוצרו במחשב, מהמאגר הפומבי שלנו. אף אדם לא כתב את השורות האלה.",
+        "samples": "שלוש שורות מהמחולל החדש ביותר שלנו. אף אדם לא כתב אותן.",
         "alt": "שורה בכתב יד עברי שנוצרה במחשב: ",
         "h_credit": "של מי האותיות",
         "credit": [
@@ -195,11 +197,11 @@ T = {
             '<strong>המבחן הפומבי:</strong> <a href="https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark">ivrit.ai hebrew-handwriting-ocr-benchmark</a>.',
         ],
         "influence": "קורא קודם שלנו, שכן התאמן על שורות אמיתיות, עזר לבחור באילו אותיות להשתמש. וכלי איתור השורות שלנו, שהתאמן על עמודים אמיתיים, חתך את השורות החדשות ביותר. לכן הקורא הזה לא ראה באימון אף שורה אמיתית בכתב יד, אבל הוא לא חף מהשפעתן.",
-        "more": 'מאגר של <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">שורות דומות שנוצרו במחשב</a> פתוח לציבור, לאימון בלבד. הקוראים ששחררנו מופיעים ב<a href="benchmarks.html">עמוד מדדי הביצועים</a>.',
+        "more": 'מאגר של <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">שורות ישנות יותר שנוצרו במחשב</a> פתוח לציבור, לאימון בלבד. השורות החדשות ביותר לא נמצאות בו. הקוראים ששחררנו מופיעים ב<a href="benchmarks.html">עמוד מדדי הביצועים</a>.',
         "date": "24 בדצמבר 2026",
     },
 }
-SAMPLES = (("generated-line-1.png", "בפני עצמו, מקבל צורה", 500, 66), ("generated-line-2.png", "דורשים ושואלים אם יש ביד הגונים, לא", 1266, 106), ("generated-line-3.png", "בו משום הויה של הזון.", 665, 77))
+SAMPLES = (("generated-line-1.png", "הוא מכלכלם, מלמד את בניהם, מרפא את חוליה.", 939, 108), ("generated-line-2.png", "לדבר הזה יש מדדים מאוד ברורים.", 554, 86), ("generated-line-3.png", "ואתה צודק גם שהיו ניסיונות לנצל את המצב, אם זה בפירות ואם זה בירקות.", 1280, 77))
 
 
 def ivrit_table(t: dict) -> str:

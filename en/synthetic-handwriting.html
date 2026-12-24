@@ -27,7 +27,7 @@
 <link rel="alternate" hreflang="he" href="https://heocr.org/synthetic-handwriting.html">
 <link rel="alternate" hreflang="en" href="https://heocr.org/en/synthetic-handwriting.html">
 <link rel="alternate" hreflang="x-default" href="https://heocr.org/synthetic-handwriting.html">
-<link rel="stylesheet" href="../hw-synthetic.css?v=ab1bf53822">
+<link rel="stylesheet" href="../hw-synthetic.css?v=021ae6876d">
 </head>
 <body class="site">
 <a class="skip" href="#main">Skip to content</a>
@@ -117,16 +117,17 @@
 <li><strong>“Real lines only” is not what real data is worth.</strong> That reader had fewer training steps and very few lines. It shows only what these 971 lines give alone.</li>
 <li><strong>We don’t claim that some share of real lines is enough,</strong> and we don’t call any point of the curve the best.</li>
 <li><strong>Some generated lines are faulty.</strong> By a rough estimate that we haven’t measured, about 10 in 100 of the newest lines may still have a misread letter: a letter that looks like a different one from the letter in the text. Some of the older lines are faulty too.</li>
+<li><strong>More than half of the generated lines are older and visibly weaker.</strong> They come from our earlier generators and from plain renders of handwriting fonts, and they look less like real handwriting than the newest lines. So there is clear room to improve. We haven’t measured how much.</li>
 </ul>
 </section>
 <section>
 <h2>How we did it</h2>
 <div class="hs-samples">
-<img src="../assets/lab/generated-line-1.png" alt="Generated line of Hebrew handwriting: בפני עצמו, מקבל צורה" width="500" height="66" loading="lazy">
-<img src="../assets/lab/generated-line-2.png" alt="Generated line of Hebrew handwriting: דורשים ושואלים אם יש ביד הגונים, לא" width="1266" height="106" loading="lazy">
-<img src="../assets/lab/generated-line-3.png" alt="Generated line of Hebrew handwriting: בו משום הויה של הזון." width="665" height="77" loading="lazy">
+<img src="../assets/lab/generated-line-1.png" alt="Generated line of Hebrew handwriting: הוא מכלכלם, מלמד את בניהם, מרפא את חוליה." width="939" height="108" loading="lazy">
+<img src="../assets/lab/generated-line-2.png" alt="Generated line of Hebrew handwriting: לדבר הזה יש מדדים מאוד ברורים." width="554" height="86" loading="lazy">
+<img src="../assets/lab/generated-line-3.png" alt="Generated line of Hebrew handwriting: ואתה צודק גם שהיו ניסיונות לנצל את המצב, אם זה בפירות ואם זה בירקות." width="1280" height="77" loading="lazy">
 </div>
-<p class="note">Three generated lines from our public set. No person wrote these lines.</p>
+<p class="note">Three lines from our newest generator. No person wrote them.</p>
 <ul>
 <li><strong>Generated lines: <bdi dir="ltr">219,851</bdi>.</strong> <bdi dir="ltr">84,841</bdi> came from our two earlier generators, <bdi dir="ltr">43,588</bdi> were written in open handwriting fonts, and <bdi dir="ltr">91,422</bdi> came from our newest generator, which uses handwriting fonts and blends of two fonts.</li>
 <li><strong>Training:</strong> <bdi dir="ltr">60,000</bdi> steps from random weights, with no earlier model as a start.</li>
@@ -147,7 +148,7 @@
 <li><strong>Benchmark:</strong> <a href="https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark">ivrit.ai hebrew-handwriting-ocr-benchmark</a>.</li>
 </ul>
 <p>An earlier reader of ours, which did learn from real lines, helped choose which letters to use. And our line finder, which learned from real pages, cut out the newest lines. So this reader never saw a real handwritten line in training, but it isn’t free of their influence.</p>
-<p>A set of <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">generated lines like these</a> is public, for training only. The released readers are on the <a href="benchmarks.html">benchmarks page</a>.</p>
+<p>A set of our <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">older generated lines</a> is public, for training only. The newest lines aren’t in it. The released readers are on the <a href="benchmarks.html">benchmarks page</a>.</p>
 </section>
 </main>
 <footer class="site-footer">
