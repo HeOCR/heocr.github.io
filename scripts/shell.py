@@ -182,19 +182,28 @@ PARTNERS = (
 PARTNERS_TITLE = {"he": "שותפים", "en": "Partners"}
 
 
-# Thanks: projects whose work we build on. They are not partners. Name and link only: Ot.Hayim asks that its logo not be
-# used without its approval, and that credit be written as "מיזם אות.חיים" (https://www.ot-hayim.co.il/terms/, read 2026-12-23).
-THANKS = {
-    "he": ("תודות", "https://www.ot-hayim.co.il/", "מיזם אות.חיים", "גופני כתב היד שלו הם משאב מרכזי בעבודה שלנו על כתב יד."),
-    "en": ("Thanks", "https://www.ot-hayim.co.il/en/", "Ot.Hayim Project", "Its handwriting fonts are a key resource for our handwriting work."),
-}
+# Thanks: projects whose work we build on. They are not partners. The logos are the projects' own, unchanged:
+# Ot.Hayim approved the use of its logo by email on 2026-12-24 (a Hebrew and an English version); its credit is written "מיזם אות.חיים".
+# Project Ben-Yehuda's logo is from its public repository, projectbenyehuda/bybe, app/assets/images/BYP_logo_scroll.svg and
+# BYP_logo_scroll_white.svg (2026-12-24); swap it if the project prefers another. The key is the logo's class in site.css.
+THANKS_TITLE = {"he": "תודות", "en": "Thanks"}
+THANKS = (
+    {"key": "othayim",
+     "he": ("https://www.ot-hayim.co.il/", "מיזם אות.חיים", "גופני כתב היד שלו הם משאב מרכזי בעבודה שלנו על כתב יד."),
+     "en": ("https://www.ot-hayim.co.il/en/", "Ot.Hayim Project", "Its handwriting fonts are a key resource for our handwriting work.")},
+    {"key": "benyehuda",
+     "he": ("https://benyehuda.org/", "פרויקט בן־יהודה", "הטקסטים שמתנדביו מקלידים ומגיהים הם מקור מרכזי למאגרי הטקסט והשורות שלנו."),
+     "en": ("https://benyehuda.org/", "Project Ben-Yehuda", "The texts its volunteers type and proofread are a key source for our text and line datasets.")},
+)
 
 
 def thanks(lang: str) -> str:
     """The thanks strip: the home page only, between the partners strip and the footer."""
-    title, url, name, why = THANKS[lang]
+    title = THANKS_TITLE[lang]
+    items = "".join(f'    <li><a href="{p[lang][0]}"><span class="thanks-logo {p["key"]}" role="img" aria-label="{e(p[lang][1])}"></span></a>'
+                    f'<p>{e(p[lang][2])}</p></li>\n' for p in THANKS)
     return (f'<section class="thanks" aria-label="{title}">\n<div class="wrap thanks-row">\n  <h2>{title}</h2>\n'
-            f'  <p><a href="{url}">{e(name)}</a><span>{e(why)}</span></p>\n</div>\n</section>\n')
+            f'  <ul>\n{items}  </ul>\n</div>\n</section>\n')
 
 
 def partners(lang: str) -> str:

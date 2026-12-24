@@ -747,22 +747,34 @@ pre code { background: none; padding: 0; white-space: pre; }
 :root {
   --logo-datahack: url(assets/datahack-logo-dark-blue.svg);
   --logo-adanim: url(assets/partners/adanim-light.svg);
+  --logo-benyehuda: url(assets/thanks/benyehuda-light.svg);
 }
 [data-theme="dark"] {
   --logo-datahack: url(assets/datahack-logo-white.png);
   --logo-adanim: url(assets/partners/adanim-dark.svg);
+  --logo-benyehuda: url(assets/thanks/benyehuda-dark.svg);
 }
 
-/* Thanks strip: below the partners, smaller, text only. */
+/* Thanks strip: below the partners. The logos are shown as their owners made them. Ot.Hayim's has dark blue lettering,
+   so in night mode it stands on a white plate; Project Ben-Yehuda has a white version of its own. */
 .thanks { margin-top: 56px; border-top: 1px solid var(--line); }
-.thanks-row { display: flex; align-items: baseline; justify-content: space-between; column-gap: 40px; padding-block: 14px; font-size: var(--fs-small); }
+.thanks-row { display: flex; align-items: flex-start; justify-content: space-between; column-gap: 40px; padding-block: 24px; }
 .thanks h2 { flex: none; margin: 0; font-size: var(--fs-small); color: var(--muted); }
-.thanks p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 0; color: var(--muted); }
-.thanks a { font-weight: 600; padding-block: 8px; }
+.thanks ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 20px 48px; margin: 0; padding: 0; list-style: none; }
+.thanks li { width: 300px; max-width: 100%; }
+.thanks a { display: flex; align-items: center; width: fit-content; height: 68px; }
+.thanks p { margin: 6px 0 0; font-size: var(--fs-small); color: var(--muted); }
+.thanks-logo { display: block; background: center / contain no-repeat; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.thanks-logo.othayim { width: 180px; height: 52px; background-image: url(assets/thanks/othayim-he.png); }
+[lang="en"] .thanks-logo.othayim { width: 184px; height: 66px; background-image: url(assets/thanks/othayim-en.png); }
+.thanks-logo.benyehuda { width: 175px; height: 30px; background-image: var(--logo-benyehuda); }
+[data-theme="dark"] .thanks a { height: 80px; }
+[data-theme="dark"] .thanks-logo.othayim { box-sizing: content-box; padding: 6px 12px; border-radius: var(--radius); background-color: #fff; background-origin: content-box; }
 
 /* ---------- Tablet and phone ---------- */
 @container site (max-width: 1040px) {
-  .thanks-row { display: block; padding-block: 12px; }
+  .thanks-row { display: block; padding-block: 16px; }
+  .thanks ul { justify-content: flex-start; margin-top: 8px; }
   .partners-row { display: block; padding-block: 16px; }
   .partners ul { justify-content: flex-start; margin-top: 4px; }
 }

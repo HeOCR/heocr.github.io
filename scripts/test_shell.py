@@ -34,7 +34,9 @@ class Shell(unittest.TestCase):
             lang = "en" if name.startswith("en/") else "he"
             if name in ("index.html", "en/index.html"):
                 self.assertIn(shell.partners(lang) + shell.thanks(lang) + shell.footer(lang).strip(), text)
-                self.assertNotIn("<img", shell.thanks(lang))  # the name in text, never the logo
+                for project in shell.THANKS:                     # each logo is a link with its project's name
+                    url, name_, _ = project[lang]
+                    self.assertIn(f'<a href="{url}"><span class="thanks-logo {project["key"]}" role="img" aria-label="{name_}">', text)
             else:
                 self.assertNotIn('class="partners"', text, name)
                 self.assertNotIn('class="thanks"', text, name)
