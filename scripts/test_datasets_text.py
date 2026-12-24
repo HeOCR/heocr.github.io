@@ -44,7 +44,7 @@ class TextSection(unittest.TestCase):
         totals = json.loads((ROOT / "datasets" / "site-totals.json").read_text(encoding="utf-8"))
         self.assertEqual(totals["images"], sum(totals["images_parts"].values()))
         rows = {row["id"]: row for row in self.data["datasets"]}
-        for name, parts in (("hebrew-line-pairs-cc0", (926, 201289, 133337, 18926, 17815, 8854, 2214, 1528)),
+        for name, parts in (("hebrew-line-pairs-cc0", (926, 201289, 133337, 18926, 17815, 8854, 3027, 2214, 1528)),
                             ("hebrew-handwriting-synthetic-lines-v2", (79935, 32543)),
                             ("hebrew-print-pack-captures", (5655, 2641)),
                             ("pointed-synthetic-train", (31408, 47574, 13962))):
