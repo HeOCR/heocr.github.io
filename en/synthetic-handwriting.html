@@ -117,17 +117,17 @@
 <li><strong>“Real lines only” is not what real data is worth.</strong> That reader had fewer training steps and very few lines. It shows only what these 971 lines give alone.</li>
 <li><strong>We don’t claim that some share of real lines is enough,</strong> and we don’t call any point of the curve the best.</li>
 <li><strong>Some generated lines are faulty.</strong> By a rough estimate that we haven’t measured, about 10 in 100 of the newest lines may still have a misread letter: a letter that looks like a different one from the letter in the text. Some of the older lines are faulty too.</li>
-<li><strong>More than half of the generated lines are older and visibly weaker.</strong> They come from our earlier generators and from plain renders of handwriting fonts, and they look less like real handwriting than the newest lines. So there is clear room to improve. We haven’t measured how much.</li>
+<li><strong>More than half of the generated lines are older, and to our eyes weaker.</strong> They come from our earlier generators and from plain renders of handwriting fonts, and to us they look less like real handwriting than the newest lines. Replacing them may give a better reader. We haven’t tested that.</li>
 </ul>
 </section>
 <section>
 <h2>How we did it</h2>
 <div class="hs-samples">
 <img src="../assets/lab/generated-line-1.png" alt="Generated line of Hebrew handwriting: הוא מכלכלם, מלמד את בניהם, מרפא את חוליה." width="939" height="108" loading="lazy">
-<img src="../assets/lab/generated-line-2.png" alt="Generated line of Hebrew handwriting: לדבר הזה יש מדדים מאוד ברורים." width="554" height="86" loading="lazy">
+<img src="../assets/lab/generated-line-2.png" alt="Generated line of Hebrew handwriting: רעידת האדמה לא תבחר רק בגוש דן, אלא היא יכולה לפגוע בכל האזרחים." width="1280" height="98" loading="lazy">
 <img src="../assets/lab/generated-line-3.png" alt="Generated line of Hebrew handwriting: ואתה צודק גם שהיו ניסיונות לנצל את המצב, אם זה בפירות ואם זה בירקות." width="1280" height="77" loading="lazy">
 </div>
-<p class="note">Three lines from our newest generator. No person wrote them.</p>
+<p class="note">Three lines from a test version of our newest generator, made a few hours before the version used in this experiment. No person wrote them, and this reader didn’t train on these three.</p>
 <ul>
 <li><strong>Generated lines: <bdi dir="ltr">219,851</bdi>.</strong> <bdi dir="ltr">84,841</bdi> came from our two earlier generators, <bdi dir="ltr">43,588</bdi> were written in open handwriting fonts, and <bdi dir="ltr">91,422</bdi> came from our newest generator, which uses handwriting fonts and blends of two fonts.</li>
 <li><strong>Training:</strong> <bdi dir="ltr">60,000</bdi> steps from random weights, with no earlier model as a start.</li>
