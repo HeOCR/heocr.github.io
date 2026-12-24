@@ -117,6 +117,38 @@
           "evaluations": 38
         }
       }
+    },
+    "external-hazefira-historical-press-table": {
+      "model": "heocr-reader-print",
+      "version": "1.1",
+      "source_sha256": "e6fed3042126bfec9743972723d000be2d9a5296aafb8956f2071308ba2789a2",
+      "interval_places": 2,
+      "name": {
+        "en": "heocr 0.4.25, old print chosen",
+        "he": "heocr 0.4.25, נבחר דפוס ישן"
+      },
+      "settings": {
+        "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…). In the app: choose \"Old print\" in the model menu. Command line: heocr FILE --ocr-model old-print. Six-word sequences shared with the training text: 6 of 33,602 for the line reader and 3 of 33,305 for the Tesseract model, each on 3 of the 34 pages.",
+        "he": "heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…). באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr FILE --ocr-model old-print. רצפים של שש מילים שמופיעים גם בטקסט האימון: 6 מתוך 33,602 אצל קורא השורות ו־3 מתוך 33,305 אצל מודל Tesseract, בכל אחד מהם ב־3 מתוך 34 העמודים."
+      },
+      "figures": {
+        "1": {
+          "value": 95.76,
+          "interval": [
+            94.96,
+            96.54
+          ],
+          "evaluations": 30
+        },
+        "2": {
+          "value": 19.39,
+          "interval": [
+            12.46,
+            27.15
+          ],
+          "evaluations": 30
+        }
+      }
     }
   }
 }

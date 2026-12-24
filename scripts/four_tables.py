@@ -1211,8 +1211,14 @@ def external_summaries(cards, current_release):
         neutral = results.get("neutral_comparison", False)
         no_row = card.get("no_row")
         status = "excluded" if no_row else external_standing(primary, neutral=neutral, overlap_is_close=results.get("overlap_is_close", True))
-        lead_star = (lead_uncertainty(primary, card.get("lead_difference") if selected is system else None, chosen[2])   # eval's difference is the system's
-                     if status == "lead" and other["rank"] != 1 else None)
+        lead_star = None
+        if status == "lead" and other["rank"] != 1:
+            # Eval's paired difference is the system's: when that lead is clear, so is the lead of our better row.
+            difference = card.get("lead_difference")
+            own = primary if selected is system else external_metric(results["columns"][0], [row for row in rows if row is system or not is_heocr(row)],
+                                                                      0, system, interval_places=interval_places)
+            clear = bool(difference and own["ours"] and own["ours"]["rank"] == 1 and own["other"] and lead_uncertainty(own, difference, chosen[2]) is None)
+            lead_star = None if clear else lead_uncertainty(primary, difference if selected is system else None, chosen[2])
         summaries.append({
             "id": card_id,
             "name": card["name"],

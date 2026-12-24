@@ -142,6 +142,18 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn("21.01%", row.split('class="xs-defaults"', 1)[1].split("</span>", 1)[0])
             self.assertTrue(all('class="star"' in r[2] for r in ours))           # one reader, one overlap note
 
+    def test_hazefira_shows_the_defaults_and_old_print_chosen(self):
+        # 12-24, eval (restricted-eval FIGURES-11.json, and its training-overlap check of both old-print models)
+        card = next(card for card in f.with_lead_differences(json.loads(f.EXTERNAL.read_text(encoding="utf-8"))) if card["id"] == "hazefira-historical-press")
+        summary, = f.external_summaries([card], self.current)
+        self.assertEqual((summary["ours"]["name"]["en"], summary["ours"]["figure"]["value"], summary["defaults"]["value"]), ("heocr 0.4.25, old print chosen", 95.76, 95.3))
+        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["lead_star"]), ("lead", 1, 4, None))    # the defaults' own lead is clear
+        for lang in self.pages:
+            article = self.section("external-benchmarks", lang).split('id="external-hazefira-historical-press">', 1)[1].split("</article>", 1)[0]
+            ours = [r for r in self.rows(article) if "ours" in r[0]]
+            self.assertEqual([self.values(r[3]) for r in ours], [["95.76%", "19.39%"], ["95.30%", "22.22%"]])
+            self.assertIn("--ocr-model old-print", ours[0][2])
+
     def test_external_evaluation_counts_stand_on_our_rows_only_and_the_icon_names_them(self):
         def card(*cells, ours=True):
             return {"id": "x", "name": "X", "results": {"source_sha256": "0" * 64, "columns": [{"label": {"en": "A", "he": "A"}}],

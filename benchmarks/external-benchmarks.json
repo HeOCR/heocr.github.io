@@ -1249,7 +1249,13 @@
           ]
         }
       ],
-      "release": "0.4.25"
+      "release": "0.4.25",
+      "notes": [
+        {
+          "en": "Training overlap of heocr 0.4.25 with old print chosen. Line reader (heocr-reader-print v1.1): word sequences were checked on 534,711 of its 537,004 training lines; an earlier check of all of them found 4 lines or blocks of this set that match a training line exactly, and no shared run of eight words. Tesseract model (v1.2): checked on the 36,203 training lines of its direct predecessor, v1.1; the training data of the Rivok model it was fine-tuned from was not checked. No newspaper is among the source books that are listed by name; most of the Tesseract model's scans are listed only by a file code.",
+          "he": "חפיפה עם נתוני האימון של heocr 0.4.25 כשנבחר דפוס ישן. קורא השורות (heocr-reader-print v1.1): רצפי המילים נבדקו ב־534,711 מתוך 537,004 שורות האימון שלו; בבדיקה קודמת של כל השורות נמצאו 4 שורות או קטעים מהסט הזה שזהים לשורת אימון, ולא נמצא אף רצף משותף של שמונה מילים. מודל Tesseract (v1.2): נבדקו 36,203 שורות האימון של קודמו הישיר, v1.1; נתוני האימון של מודל Rivok שממנו הוא כוונן לא נבדקו. בין ספרי המקור שרשומים בשמם אין עיתון; רוב הסריקות של מודל Tesseract רשומות רק בקוד קובץ."
+        }
+      ]
     }
   }
 ]
