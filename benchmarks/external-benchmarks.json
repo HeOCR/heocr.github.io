@@ -150,7 +150,7 @@
                 1.28,
                 2.22
               ],
-              "evaluations": 30
+              "evaluations": 34
             },
             {
               "value": 5.29,
@@ -158,7 +158,7 @@
                 4.27,
                 6.69
               ],
-              "evaluations": 30
+              "evaluations": 34
             },
             {
               "value": 2.07,
@@ -166,7 +166,7 @@
                 1.52,
                 2.75
               ],
-              "evaluations": 30
+              "evaluations": 34
             },
             {
               "value": 7.0,
@@ -174,7 +174,7 @@
                 5.6,
                 9.34
               ],
-              "evaluations": 30
+              "evaluations": 34
             },
             {
               "value": 63.21,
@@ -182,7 +182,7 @@
                 56.09,
                 68.35
               ],
-              "evaluations": 30
+              "evaluations": 34
             }
           ],
           "overlap": {
@@ -255,15 +255,20 @@
           "he": "כל שורה נקראה לבדה, לפי תיבות השורה הקבועות של הסט. המדד של המחברים הוא התוכנית שפורסמה עם הסט: הוא מתעלם מפיסוק ומניקוד. המדד שלנו שומר אותם. המרווחים הם ברמת ביטחון של 95%, מדגימה חוזרת של 14 העמודים. שירותים בתשלום עדיין אינם בטבלה."
         },
         {
+          "en": "heocr with literature chosen, minus DictaRashi's model, in points of character error: 0.36 [0.05, 0.70] with the authors' scorer, and −0.07 [−0.44, 0.36] with our measure, an interval that crosses zero. No interval of the difference was computed for word errors or exact lines.",
+          "he": "heocr כשנבחרה ספרות, פחות המודל של DictaRashi, בנקודות של שגיאות תווים: 0.36 [0.05, 0.70] במדד של המחברים, ו־‎−0.07 [−0.44, 0.36]‏ במדד שלנו, מרווח שחוצה את האפס. לשגיאות מילים ולשורות מדויקות לא חושב מרווח של ההפרש."
+        },
+        {
           "en": "Published by the authors, not our measurement. The repository's README, after the authors re-checked the test set's transcriptions (change of 26 November 2026): DictaRashi 0.62% character and 2.57% word errors; heb_rashi7 2.99% and 12.00%; Claude Fable 5.2, the best of the eight large language models they ran, 2.70% and 7.79%. Their paper (arXiv 2611.29760, version 2) still gives the figures from before that change: 0.86% and 3.38%; 2.98% and 11.86%; 2.90% and 8.46%. We scored against the transcriptions as they stand after the change; our run of their scorer gives 0.63% and 2.61% for DictaRashi.",
           "he": "פורסם בידי המחברים, לא מדידה שלנו. ב־README של המאגר, אחרי שהמחברים בדקו מחדש את תמלולי סט הבדיקה (שינוי מ־26 בנובמבר 2026): DictaRashi: ‏0.62% שגיאות תווים ו־2.57% שגיאות מילים; heb_rashi7: ‏2.99% ו־12.00%; Claude Fable 5.2, הטוב מבין שמונת מודלי השפה הגדולים שהם הריצו: 2.70% ו־7.79%. המאמר שלהם (arXiv 2611.29760, גרסה 2) עדיין נותן את הנתונים שלפני השינוי: 0.86% ו־3.38%; ‏2.98% ו־11.86%; ‏2.90% ו־8.46%. מדדנו מול התמלולים שאחרי השינוי; בהרצה שלנו של המדד שלהם התקבלו ל־DictaRashi ‏0.63% ו־2.61%."
         },
         {
-          "en": "Overlap with our training text (text only, no comparison of images): none of the set's lines appears whole in the text heocr's modern line reader was last trained on, and 2 of 5,136 six-word sequences do. The training text of the other readers used here wasn't part of this count. Of the set's 1,115 distinct lines, our public line-pair labels hold 9 (0.8%; 1 with four or more words), and the htext collection they draw on holds 22 (2.0%; 3 with four or more words). Not checked: the training text of heocr's modern, old-print, literature and pointed Tesseract models, the training data of heb_rashi7 and stock Tesseract, and Rivok's synthetic text files.",
-          "he": "חפיפה עם טקסט האימון שלנו (השוואת טקסט בלבד, בלי השוואת תמונות): אף שורה של הסט אינה מופיעה בשלמותה בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr, ו־2 מתוך 5,136 רצפים של שש מילים מופיעים בו. טקסט האימון של הקוראים האחרים שפועלים כאן לא נכלל בספירה הזאת. מתוך 1,115 השורות השונות בסט, בתיוגי זוגות השורות הפומביים שלנו יש 9 (0.8%; אחת בת ארבע מילים או יותר), ובאוסף htext שהם נשענים עליו 22 (2.0%; 3 בנות ארבע מילים או יותר). לא נבדקו: טקסט האימון של מודלי ה־Tesseract של heocr לדפוס מודרני, לדפוס ישן, לספרות ולטקסט מנוקד, נתוני האימון של heb_rashi7 ושל Tesseract הרגיל, וקובצי הטקסט הסינתטי של Rivok."
+          "en": "Overlap with our training text (text only, no comparison of images): none of the set's lines appears whole in the text heocr's modern line reader was last trained on, and 2 of 5,136 six-word sequences do. For heocr with literature chosen: 9 of 5,136 six-word sequences and 1 of 1,086 lines of four or more words are in the training text of its line reader, heocr-reader-print v1.1 (534,711 lines, a cleaned list), and 8 of 5,801 sequences and no such line in that of its Tesseract model, heocr-tess-literature v1.1 (36,192 lines, listed for its predecessor v1.0). The training text of the other readers wasn't part of this count. Of the set's 1,115 distinct lines, our public line-pair labels hold 9 (0.8%; 1 with four or more words), and the htext collection they draw on holds 22 (2.0%; 3 with four or more words). Not checked: the training text of heocr's modern, old-print and pointed Tesseract models, the training data of heb_rashi7 and stock Tesseract, and Rivok's synthetic text files.",
+          "he": "חפיפה עם טקסט האימון שלנו (השוואת טקסט בלבד, בלי השוואת תמונות): אף שורה של הסט אינה מופיעה בשלמותה בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr, ו־2 מתוך 5,136 רצפים של שש מילים מופיעים בו. כשנבחרה ספרות ב־heocr: ‏9 מתוך 5,136 רצפים של שש מילים ואחת מתוך 1,086 השורות בנות ארבע מילים או יותר מופיעים בטקסט האימון של קורא השורות, heocr-reader-print v1.1 ‏(534,711 שורות, רשימה מנוקה), ו־8 מתוך 5,801 רצפים ואף שורה כזאת בטקסט האימון של מודל ה־Tesseract, ‏heocr-tess-literature v1.1 ‏(36,192 שורות, לפי הרשימה של קודמו v1.0). טקסט האימון של הקוראים האחרים לא נכלל בספירה הזאת. מתוך 1,115 השורות השונות בסט, בתיוגי זוגות השורות הפומביים שלנו יש 9 (0.8%; אחת בת ארבע מילים או יותר), ובאוסף htext שהם נשענים עליו 22 (2.0%; 3 בנות ארבע מילים או יותר). לא נבדקו: טקסט האימון של מודלי ה־Tesseract של heocr לדפוס מודרני, לדפוס ישן ולטקסט מנוקד, נתוני האימון של heb_rashi7 ושל Tesseract הרגיל, וקובצי הטקסט הסינתטי של Rivok."
         }
       ],
-      "release": "0.4.25"
+      "release": "0.4.25",
+      "overlap_is_close": false
     }
   },
   {

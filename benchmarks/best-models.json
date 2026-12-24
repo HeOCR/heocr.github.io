@@ -149,6 +149,66 @@
           "evaluations": 30
         }
       }
+    },
+    "external-dictarashi-table": {
+      "model": "heocr-reader-print",
+      "version": "1.1",
+      "source_sha256": "ff02e02eaf67bbad3e1b2329c3f2999dd9bdb58323b652c607fc8e42eb0cbba0",
+      "interval_places": 2,
+      "name": {
+        "en": "heocr 0.4.25, literature chosen",
+        "he": "heocr 0.4.25, נבחרה ספרות"
+      },
+      "settings": {
+        "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…). In the app: choose \"Literature\" in the model menu. Command line: heocr FILE --ocr-model modern-literature",
+        "he": "heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…). באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr FILE --ocr-model modern-literature"
+      },
+      "overlap": {
+        "en": "One whole line of four or more words, of 1,086, is also in the training text of its line reader, and so are 9 of 5,136 six-word sequences. In each read, 4 to 9 of the 1,120 lines returned no text; they count as errors.",
+        "he": "שורה שלמה אחת בת ארבע מילים או יותר, מתוך 1,086, מופיעה גם בטקסט האימון של קורא השורות, וכך גם 9 מתוך 5,136 רצפים של שש מילים. בכל קריאה, ל־4 עד 9 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+      },
+      "figures": {
+        "1": {
+          "value": 0.99,
+          "interval": [
+            0.67,
+            1.38
+          ],
+          "evaluations": 34
+        },
+        "2": {
+          "value": 3.14,
+          "interval": [
+            2.45,
+            4.12
+          ],
+          "evaluations": 34
+        },
+        "3": {
+          "value": 1.37,
+          "interval": [
+            0.93,
+            1.96
+          ],
+          "evaluations": 34
+        },
+        "4": {
+          "value": 4.61,
+          "interval": [
+            3.48,
+            6.53
+          ],
+          "evaluations": 34
+        },
+        "5": {
+          "value": 73.39,
+          "interval": [
+            66.45,
+            77.55
+          ],
+          "evaluations": 34
+        }
+      }
     }
   }
 }

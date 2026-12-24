@@ -154,6 +154,18 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual([self.values(r[3]) for r in ours], [["95.76%", "19.39%"], ["95.30%", "22.22%"]])
             self.assertIn("--ocr-model old-print", ours[0][2])
 
+    def test_dictarashi_shows_the_defaults_and_literature_chosen(self):
+        # 12-24, eval (restricted-eval #4156, FIGURES-12.json): behind DictaRashi's own model by a measurable gap, so never "Close"
+        card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "dictarashi")
+        summary, = f.external_summaries([card], self.current)
+        self.assertEqual((summary["ours"]["name"]["en"], summary["ours"]["figure"]["value"], summary["defaults"]["value"]), ("heocr 0.4.25, literature chosen", 0.99, 1.7))
+        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["best_other"]["name"]), ("behind", 2, 4, "DictaRashi"))
+        for lang in self.pages:
+            article = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
+            ours = [r for r in self.rows(article) if "ours" in r[0]]
+            self.assertEqual([self.values(r[3]) for r in ours], [["0.99%", "3.14%", "1.37%", "4.61%", "73.39%"], ["1.70%", "5.29%", "2.07%", "7.00%", "63.21%"]])
+            self.assertIn("--ocr-model modern-literature", ours[0][2])
+
     def test_external_evaluation_counts_stand_on_our_rows_only_and_the_icon_names_them(self):
         def card(*cells, ours=True):
             return {"id": "x", "name": "X", "results": {"source_sha256": "0" * 64, "columns": [{"label": {"en": "A", "he": "A"}}],
@@ -371,7 +383,7 @@ class FourTablesTest(unittest.TestCase):
         first, glot = "b766923c19ec772ca0bf6a64afeb68c8d57281b96791a9563a23431a85d4fdd3", "b08b1bfccdb99acc84072396a3c6e108419874a3ee909cf55355b10827601ba6"
         for key, evaluations, source in (("omniparsebench", 22, first), ("office-v1", 16, first), ("pdf-d-t", 17, first), ("glotocr", 38, glot),
                                          ("hazefira-historical-press", 30, "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363"),
-                                         ("dictarashi", 30, "425d9791a539b8add82b7c733bfea4adf46c2cb486c11e39221f34f6432f1855"), ("docatlas-hebrew", 24, "425d9791a539b8add82b7c733bfea4adf46c2cb486c11e39221f34f6432f1855")):
+                                         ("dictarashi", 34, "425d9791a539b8add82b7c733bfea4adf46c2cb486c11e39221f34f6432f1855"), ("docatlas-hebrew", 24, "425d9791a539b8add82b7c733bfea4adf46c2cb486c11e39221f34f6432f1855")):
             row, = (row for row in cards[key]["rows"] if row.get("ours"))
             self.assertEqual(row["source_sha256"], source)
             self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {evaluations})
