@@ -659,5 +659,14 @@
   "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.25",
   "he": "תמונה מקורית מהטלפון נקראת פעם אחת, בלי טקסט כפול או עמוד ריק נוסף, וטקסט באפור בהיר בקובצי Word כבר לא נשמט.",
   "en": "An original phone photo is read once, with no doubled text or extra empty page, and light grey text in Word files is no longer dropped."
+ },
+ "heocr-desktop:v0.4.25": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.25",
+  "date": "2026-12-24",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.25",
+  "he": "הטקסט של תמונות מקוריות מאייפון כבר לא מופיע לפעמים פעמיים, עמודים ישרים בכתב יד נקראים מהר יותר, וטבלאות מספרים בסריקות וב-PDF יוצאות מסודרות יותר.",
+  "en": "The text of original iPhone photos no longer sometimes appears twice, upright handwritten pages are read faster, and number tables in scans and PDFs come out in better shape."
  }
 }
