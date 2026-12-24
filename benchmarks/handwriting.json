@@ -117,33 +117,6 @@
       },
       {
         "name": {
-          "en": "Handwriting reader (HeOCR, commercial licence)",
-          "he": "קורא כתב יד (HeOCR, רישיון מסחרי)"
-        },
-        "source_sha256": "8730e15a52ae693de226436c05bb4ed839743310ebedd418e508ce455b783058",
-        "cells": [
-          {
-            "value": 24.94,
-            "interval": [
-              20.13,
-              30.14
-            ]
-          },
-          {
-            "value": 69.66,
-            "interval": [
-              61.56,
-              77.02
-            ]
-          }
-        ],
-        "note": {
-          "en": "Reader (line) figure, HW v1.4 arm A: the handwriting reader of heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) alone on the 225 line crops, not a whole-page system. It is the reader 0.4.18 uses by default, with no extra setting.",
-          "he": "נתון קורא (שורות), HW v1.4 זרוע A: קורא כתב היד של heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. זה הקורא ש־0.4.18 משתמשת בו כברירת מחדל, בלי הגדרה נוספת."
-        }
-      },
-      {
-        "name": {
           "en": "Handwriting reader NC v1.1 (HeOCR, NC licence)",
           "he": "קורא כתב יד NC v1.1 (HeOCR, רישיון לא מסחרי)"
         },
