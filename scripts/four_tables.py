@@ -613,7 +613,7 @@ def modern_section(lang, data, config, scores, combined):
 
 # eval's wording, word for word; anything not written there needs eval's sign
 WIDE = {
-    "en": {"reader": "{{heocr-tess-modern v1.0}}, a fine-tune of Rivok's Tesseract model; on scans, the line reader {{heocr-reader-modern v1.0}} rereads the lines it can handle",
+    "en": {"reader": "{{heocr-tess-modern v1.0}}, a fine-tune of Rivok's Tesseract model; on scans, the line reader {{heocr-reader-modern v1.1}} rereads the lines it can handle",
            "title": "Real documents, simulated scan", "lower": "Character errors, lower is better.",
            "set": "474 pages from 325 documents by 236 publishers.",
            "notes": ("These are real published documents (PDF or Word). Each page was turned into an image and processed to look like a scan; no paper was scanned.",
@@ -621,7 +621,7 @@ WIDE = {
                      "The reference text is taken from the file's text layer. Text inside pictures and logos is not part of it, for every system alike.",
                      "This set is shown on its own and does not enter the combined modern-documents figure.",
                      "Intervals are 95%, from resampling documents.")},
-    "he": {"reader": "{{heocr-tess-modern v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr-reader-modern v1.0}} קורא שוב את השורות שהוא יכול לקרוא",
+    "he": {"reader": "{{heocr-tess-modern v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr-reader-modern v1.1}} קורא שוב את השורות שהוא יכול לקרוא",
            "title": "מסמכים אמיתיים, סריקה מדומה", "lower": "שגיאות תווים, נמוך עדיף.",
            "set": "474 עמודים מ־325 מסמכים של 236 מפרסמים.",
            "notes": ("אלה מסמכים אמיתיים שפורסמו (PDF או Word). כל עמוד הומר לתמונה ועובד כך שייראה כמו סריקה; לא נסרק נייר.",
@@ -676,7 +676,7 @@ def wide_section(lang, data, config, wide=None, release=None):
         # a reader's own notes stay true on any pages; one heocr row, this release (Shay 12-09: older versions off every table)
         rows = {system: {"notes": wide["rows"].get(system, {}).get("notes", []), **row} for system, row in kept["rows"].items()
                 if not system.startswith("heocr-")}
-        wide = {**wide, "version": data["heocr_version"], "evaluations": kept["evaluations"], "rows": rows,
+        wide = {**wide, "version": kept.get("release", data["heocr_version"]), "evaluations": kept["evaluations"], "rows": rows,
                 # the number the adjusted bounds were computed for: it stays when the count grows, until eval recomputes them
                 "adjusted_for": kept.get("adjusted_source", {}).get("evaluations"),
                 "under_notes": kept.get("under_notes", {}), "view_notes": kept.get("view_notes", wide.get("view_notes", []))}
@@ -1499,7 +1499,8 @@ def page(lang, data, config, scores, combined):
         card_section(lang, table_scans, data["heocr_version"], "table-scans", mark=True),
         external_section(lang, external, data["heocr_version"]),
     ]
-    at_a_glance = glance.section(lang, data["heocr_version"], glance_specs(lang, config, handwriting, born_digital, born_digital_pdf, table_scans, modern=modern_version(data, combined)),
+    at_a_glance = glance.section(lang, data["heocr_version"], glance_specs(lang, config, handwriting, born_digital, born_digital_pdf, table_scans, modern=modern_version(data, combined),
+                                                                                 wide=(release or {}).get("kept", {}).get("wide", {}).get("release")),
                                  RENDERED, external_summaries)
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
@@ -1510,7 +1511,7 @@ def page(lang, data, config, scores, combined):
     ])
 
 
-def glance_specs(lang, config, *cards, modern):
+def glance_specs(lang, config, *cards, modern, wide=None):
     """Our held-out sets, one row each: the table on this page that holds the set and the column it ranks by."""
     t, codes = TEXT[lang], config["sets"]["p-hist-open"]["code"]
     character = t["col_filtered"]
@@ -1519,7 +1520,7 @@ def glance_specs(lang, config, *cards, modern):
         {"key": "modern", "anchor": "modern", "table": "modern-all-P", "column": "all", "title": t["modern"], "metric": character, "release": modern,
          "description": f'{t["choice_all"]} · {t["measure_P"]} · PH1 · PS-v1 · P-mod-open v0.1', "scale": 100},
         {"key": "wide", "anchor": "wide", "table": "wide-P", "column": "P", "title": WIDE[lang]["title"], "metric": character,
-         "description": f'{t["measure_P"]} · wide-modern v1', "scale": 1},
+         "description": f'{t["measure_P"]} · wide-modern v1', "scale": 1, **({"release": wide} if wide else {})},
         {"key": "old-books", "anchor": "old-books", "table": "p-hist-open-table", "column": "filtered", "title": t["old"],
          "metric": character, "description": f'{codes} · {t["old_chosen"]}' if chosen else codes, "scale": 100, "release": own},
     ]
