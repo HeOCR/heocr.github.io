@@ -369,125 +369,126 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.19",
-            "he": "heocr 0.4.19"
+            "en": "heocr 0.4.25",
+            "he": "heocr 0.4.25"
           },
           "ours": true,
           "cells": [
             {
-              "value": 19.58,
+              "value": 21.01,
               "interval": [
-                15.6,
-                23.67
+                16.8,
+                25.49
               ],
-              "evaluations": 32
+              "evaluations": 34
             },
             {
-              "value": 16.92,
+              "value": 18.64,
               "interval": [
-                12.85,
-                21.4
+                14.31,
+                23.42
               ],
-              "evaluations": 32
+              "evaluations": 34
             },
             {
-              "value": 11.98,
+              "value": 11.49,
               "interval": [
-                8.41,
-                15.88
+                7.88,
+                15.33
               ],
-              "evaluations": 32
+              "evaluations": 34
             },
             {
-              "value": 10.27,
+              "value": 9.76,
               "interval": [
-                6.57,
-                14.63
+                6.13,
+                14.16
               ],
-              "evaluations": 32
+              "evaluations": 34
             },
             {
-              "value": 27.18,
+              "value": 30.52,
               "interval": [
-                21.75,
-                32.43
+                24.61,
+                36.8
               ],
-              "evaluations": 32
+              "evaluations": 34
             },
             {
-              "value": 23.56,
+              "value": 27.52,
               "interval": [
-                18.14,
-                29.32
+                21.58,
+                33.79
               ],
-              "evaluations": 32
+              "evaluations": 34
             },
             {
-              "value": 22.03,
+              "value": 23.14,
               "interval": [
-                17.24,
-                26.82
+                18.13,
+                28.2
               ],
-              "evaluations": 32
+              "evaluations": 34
             },
             {
-              "value": 18.49,
+              "value": 20.08,
               "interval": [
-                13.93,
-                23.39
+                15.25,
+                25.24
               ],
-              "evaluations": 32
+              "evaluations": 34
             },
             {
-              "value": 11.92,
+              "value": 11.48,
               "interval": [
-                8.18,
-                15.89
+                7.68,
+                15.49
               ],
-              "evaluations": 32
+              "evaluations": 34
             },
             {
-              "value": 9.87,
+              "value": 9.44,
               "interval": [
-                6.24,
-                14.25
+                5.91,
+                13.73
               ],
-              "evaluations": 32
+              "evaluations": 34
             },
             {
-              "value": 32.15,
+              "value": 34.8,
               "interval": [
-                25.47,
-                38.69
+                27.71,
+                42.16
               ],
-              "evaluations": 32
+              "evaluations": 34
             },
             {
-              "value": 27.1,
+              "value": 30.71,
               "interval": [
-                20.75,
-                33.8
+                23.64,
+                37.97
               ],
-              "evaluations": 32
+              "evaluations": 34
             }
           ],
           "overlap": {
-            "en": "4 of the 100 sentences share a run of six Hebrew words with the training data of heocr's line reader; none matches as a whole line and no image is byte-identical. All four are outside the 78-sentence view. Several training pools and the stock Tesseract's training data were not checked.",
-            "he": "‏4 מתוך 100 המשפטים חולקים רצף של שש מילים בעברית עם נתוני האימון של קורא השורות של heocr; אף משפט אינו מופיע כשורה שלמה ואין תמונה זהה בית אחר בית. ארבעתם מחוץ לתצוגת 78 המשפטים. כמה ממאגרי האימון ונתוני האימון של Tesseract הסטנדרטי לא נבדקו."
+            "en": "3 of the 100 sentences share a run of six Hebrew words with the training data of heocr's line reader; none matches as a whole line. Several training pools and the stock Tesseract's training data were not checked.",
+            "he": "‏3 מתוך 100 המשפטים חולקים רצף של שש מילים בעברית עם נתוני האימון של קורא השורות של heocr; אף משפט אינו מופיע כשורה שלמה. כמה ממאגרי האימון ונתוני האימון של Tesseract הסטנדרטי לא נבדקו."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives exactly the same text output as heocr 0.4.18 on every input of this set, so every figure is unchanged. heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives exactly the same text output as heocr 0.4.17 on every input of this set. heocr 0.4.17 (the published wheel, SHA-256 7be3da77…), default settings. Its text differs from that of heocr 0.4.16.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.19 (קובץ ה־wheel שפורסם, SHA-256 f387c08e…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.18 בכל הקלטים של הסט הזה, ולכן כל נתון נשאר ללא שינוי. heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.17 בכל הקלטים של הסט הזה. heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 7be3da77…), בהגדרות ברירת המחדל. הטקסט שלה שונה מזה של heocr 0.4.16."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…), default settings.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…), בהגדרות ברירת המחדל."
           },
-          "source_sha256": "e5bdebad49e9b9f1e0363d023f9fd1dd6cd8d99b744944af2e151ac75b660553"
+          "source_sha256": "b08b1bfccdb99acc84072396a3c6e108419874a3ee909cf55355b10827601ba6"
         }
       ],
       "notes": [
         {
-          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.18 with default settings. Images it returned no text for count as errors.",
-          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.18 בהגדרות ברירת המחדל. תמונות שלא הוחזר להן טקסט נספרות כשגיאות."
+          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.25 with default settings. Images it returned no text for count as errors.",
+          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.25 בהגדרות ברירת המחדל. תמונות שלא הוחזר להן טקסט נספרות כשגיאות."
         }
-      ]
+      ],
+      "release": "0.4.25"
     }
   },
   {
