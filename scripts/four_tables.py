@@ -93,7 +93,7 @@ TEXT = {
         "lit_favours": "Both heocr rows measure the full system: one with the print kind selected, one with default settings. Other families are represented by the reader with the lowest error on the unpointed pages.",
         "notes": "Notes ({n})",
         "c1_v01_order": "P-mod-open v0.1 uses corrected reference line order and line breaks for every reader in the ordered figures. One person made the correction after seeing earlier pooled results, without seeing model output or page-level results. There was no second check. The order-free figures use the original reference lines.",
-        "ours_tag": "print kind chosen", "defaults_tag": "defaults", "old_chosen": "old print chosen", "lit_chosen": "literature chosen", "ours_old_kind": "Print kind chosen: old print.", "ours_lit_kind": "Print kind chosen: literature; pointed column: pointed.",
+        "ours_tag": "print kind chosen", "defaults_tag": "defaults", "ours_old_kind": "Print kind chosen: old print.", "ours_lit_kind": "Print kind chosen: literature; pointed column: pointed.",
         "ours_old_about": "heocr as a system, with old print named by the user. Its figures on this set are in preparation.",
         "ours_lit_about": "heocr as a system, with literature named by the user: unpointed for one column, pointed for the other. Its figures on these sets are in preparation.",
         "defaults": "{name}, defaults", "best": "Lowest measured error or highest measured recall in this column",
@@ -138,7 +138,7 @@ TEXT = {
         "lit_favours": "שתי השורות של heocr מתייחסות למערכת המלאה: אחת עם בחירה של סוג הדפוס, ואחת בהגדרות ברירת המחדל. בכל משפחה אחרת מוצג המנוע עם שיעור השגיאות הנמוך ביותר בעמודים ללא ניקוד.",
         "notes": "הערות ({n})",
         "c1_v01_order": "במדדים הכוללים סדר של P-mod-open v0.1, סדר השורות ומעברי השורה בתמלילי הייחוס תוקנו עבור כל המנועים. אדם אחד ערך את התיקון לאחר שראה תוצאות מצטברות קודמות, בלי לראות פלט של מודל או תוצאות לפי עמוד. לא נערכה בדיקה נוספת. המדדים ללא סדר משתמשים בשורות הייחוס המקוריות.",
-        "ours_tag": "סוג הדפוס נבחר", "defaults_tag": "ברירות מחדל", "old_chosen": "נבחר דפוס ישן", "lit_chosen": "נבחרה ספרות", "ours_old_kind": "סוג הדפוס שנבחר: ישן.", "ours_lit_kind": "סוג הדפוס שנבחר: ספרות; בעמודה המנוקדת: מנוקד.",
+        "ours_tag": "סוג הדפוס נבחר", "defaults_tag": "ברירות מחדל", "ours_old_kind": "סוג הדפוס שנבחר: ישן.", "ours_lit_kind": "סוג הדפוס שנבחר: ספרות; בעמודה המנוקדת: מנוקד.",
         "ours_old_about": "heocr כמערכת, כשהמשתמש מציין שזה דפוס ישן. הנתונים שלו על הקבוצה הזו בהכנה.",
         "ours_lit_about": "heocr כמערכת, כשהמשתמש מציין שזו ספרות: ללא ניקוד לעמודה אחת, ומנוקדת לאחרת. הנתונים שלו על הקבוצות האלה בהכנה.",
         "defaults": "{name}, ברירות מחדל", "best": "שיעור השגיאות הנמוך ביותר או שיעור השדות הנכון הגבוה ביותר שנמדדו בעמודה",
@@ -285,7 +285,7 @@ def combined_detail(lang, figure):
 
 
 def short(name):
-    return f'<bdi dir="ltr">{e(name)}</bdi>'
+    return f'<bdi dir="{ext_summary.direction(name)}">{e(name)}</bdi>'
 
 
 def runs_version(data):
@@ -831,13 +831,6 @@ def defaults_row(lang, section, ours, figures, rank):
             "about": print_note(lang, section, "defaults")}
 
 
-def summary_choice(pair):
-    """[chosen, defaults]: the at-a-glance card counts one heocr row, the one the data file names."""
-    counted = {"chosen": 0, "defaults": 1}[print_release()["summary_row"]]
-    pair[1 - counted]["in_summary"] = False
-    return pair
-
-
 def cell_figure(lang, cell):
     return {**_from_cell(cell), "interval": cell["interval"], "extra": tables.detail(tables.STR[lang], cell, ours=True, places=2)}
 
@@ -861,7 +854,7 @@ def old_books_section(lang, data, config, scores, version):
     figure["extra"] += (f'<small class="benchmark-fraction">{e(t["col_all_lines"])}: '
                         f'{main_sets.rel.percentage(_from_cell(given["all"])["value"])}</small>')
     defaults = defaults_row(lang, "old-books", ours, {"filtered": figure}, figure["value"])
-    rows = old_books_rows(lang, config, scores) + summary_choice([ours, defaults])
+    rows = old_books_rows(lang, config, scores) + [ours, defaults]
     mark_best(rows, columns, config["families"])
     table = render(lang, "p-hist-open-table", t["old"], columns, [e(t["col_filtered"])], rows,
                    lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
@@ -984,7 +977,7 @@ def kept_literature_rows(lang, config, scores, release, data=None):
     row["figures"] = own(figures)
     row["rank"] = row["figures"]["unpointed"]["value"]
     given = own(print_release()["sections"]["literature"]["defaults"])
-    return out + summary_choice([row, defaults_row(lang, "literature", row, given, given["unpointed"]["value"])])
+    return out + [row, defaults_row(lang, "literature", row, given, given["unpointed"]["value"])]
 
 
 def literature_section(lang, config, scores, version, release=None, data=None):
@@ -1071,6 +1064,11 @@ EXTERNAL_PART_COUNTS = {"rivok": 3, "omniparsebench": 2, "cc-ocr-mtvqa-rrc-mlt":
 EXTERNAL_METRIC_NAMES = {"rivok": {"he": "שגיאות תווים", "en": "Character errors"}}
 
 
+def is_heocr(row):
+    """The full system ("ours"), or one of our released models or modes ("heocr_model")."""
+    return bool(row.get("ours") or row.get("heocr_model"))
+
+
 def external_metric(spec, rows, primary_index, selected, *, interval_places=1):
     """Rank the visible figures for one metric, with at most one HeOCR row."""
     higher = spec.get("higher", False)
@@ -1080,10 +1078,11 @@ def external_metric(spec, rows, primary_index, selected, *, interval_places=1):
         if not cell.get("not_shown") and cell.get("value") is not None:
             summary_overlap = next((block.get("summary") for block in row.get("cell_overlaps", ())
                                     if primary_index + 1 in block["columns"]), None)
-            measured.append({"name": row["name"], "figure": cell, "ours": row is selected,
+            measured.append({"name": row["name"], "figure": cell, "ours": row is selected, "heocr": is_heocr(row),
                              "overlap": row.get("overlap"), "note": row.get("note"),
                              "summary_overlap": summary_overlap, "interval_places": row.get("interval_places", interval_places)})
     measured.sort(key=lambda row: Fraction(str(row["figure"]["value"])), reverse=higher)
+    listed, measured = measured, [row for row in measured if row["ours"] or not row["heocr"]]
     previous = None
     for index, row in enumerate(measured, 1):
         value = row["figure"]["value"]
@@ -1094,7 +1093,7 @@ def external_metric(spec, rows, primary_index, selected, *, interval_places=1):
     ours = next((row for row in measured if row["ours"]), None)
     other = next((row for row in measured if not row["ours"]), None)
     return {"label": spec["label"], "direction": "higher" if higher else "lower",
-            "systems": measured, "ours": ours, "other": other}
+            "systems": measured, "listed": listed, "ours": ours, "other": other}
 
 
 def external_standing(metric, *, neutral=False, overlap_is_close=True):
@@ -1156,6 +1155,28 @@ def chosen_ours(results, current_release):
     return max(released, key=lambda row: row[:2], default=None)
 
 
+def best_model_entry(card):
+    """The set's best-model row (best-models.json) in the card's own row format, or nothing."""
+    entry = best_models().get(f'external-{card["id"]}-table')
+    if not entry:
+        return []
+    model = f'{entry["model"]} v{entry["version"]}'
+    return [{"name": entry.get("name") or {lang: BEST_MODEL_LABEL[lang].format(model=model) for lang in ("he", "en")},
+             "heocr_model": True, "cells": [entry["figures"].get(str(column)) for column in range(1, len(card["results"]["columns"]) + 1)],
+             **({"interval_places": entry["interval_places"]} if "interval_places" in entry else {}),
+             **{key: entry[source] for key, source in (("overlap", "overlap"), ("note", "settings")) if entry.get(source)}}]
+
+
+def best_heocr(results, rows, system):
+    """Shay 12-24: a card stands on HeOCR's best row on its main figure: the system, or one of our released models or
+    modes. The system's row keeps a tie."""
+    spec = (results.get("columns") or [{}])[0]
+    measured = [row for row in rows if (row is system or (is_heocr(row) and (row.get("heocr_model") or row.get("best_model"))))
+                and row["cells"] and (row["cells"][0] or {}).get("value") is not None and not row["cells"][0].get("not_shown")]
+    sign = -1 if spec.get("higher", False) else 1
+    return min(measured, key=lambda row: (sign * Fraction(str(row["cells"][0]["value"])), row is not system), default=system)
+
+
 def with_lead_differences(cards):
     differences = glance.lead_differences("external")
     return [{**card, "lead_difference": differences[card["id"]]} if card["id"] in differences else card for card in cards]
@@ -1165,7 +1186,7 @@ def external_summaries(cards, current_release):
     """Summarize the signed card data using the same primary column as the table.
 
     The rank and denominator cover rows shown with a figure in that column.
-    Count HeOCR once, preferring defaults at the newest released version.
+    Count HeOCR once, by its best row; the newest release's defaults are given beside it when they are another row.
     Equal figures share a rank. Cell values and displayed counts are copied as-is.
     """
     current = tuple(map(int, current_release.split(".")))
@@ -1173,8 +1194,10 @@ def external_summaries(cards, current_release):
     for card in cards:
         results = card.get("results") or {}
         chosen = chosen_ours(results, current_release)
-        selected = chosen[3] if chosen else None
-        rows = [row for row in results.get("rows", ()) if row is selected or not row.get("ours")]
+        system = chosen[3] if chosen else None
+        rows = [row for row in results.get("rows", ()) if row is system or not row.get("ours") or row.get("best_model")]
+        rows += best_model_entry(card) if results else []
+        selected = best_heocr(results, rows, system) if chosen else None
         interval_places = results.get("interval_places", 1)
         metrics = [external_metric(spec, rows, index, selected, interval_places=interval_places)
                    for index, spec in enumerate(results.get("columns", ()))]
@@ -1185,7 +1208,7 @@ def external_summaries(cards, current_release):
         neutral = results.get("neutral_comparison", False)
         no_row = card.get("no_row")
         status = "excluded" if no_row else external_standing(primary, neutral=neutral, overlap_is_close=results.get("overlap_is_close", True))
-        lead_star = (lead_uncertainty(primary, card.get("lead_difference"), chosen[2])
+        lead_star = (lead_uncertainty(primary, card.get("lead_difference") if selected is system else None, chosen[2])   # eval's difference is the system's
                      if status == "lead" and other["rank"] != 1 else None)
         summaries.append({
             "id": card_id,
@@ -1193,6 +1216,7 @@ def external_summaries(cards, current_release):
             "description": EXTERNAL_SHORT_DESCRIPTIONS.get(card_id, card.get("description")),
             "detail_id": f"external-{card_id}",
             "ours": {"name": selected["name"], "version": chosen[2], "figure": ours["figure"] if ours else None} if chosen else None,
+            "defaults": system["cells"][0] if chosen and selected is not system and (system["cells"][0] or {}).get("value") is not None else None,
             "rank": ours["rank"] if ours else None,
             "systems_measured": len(primary["systems"]) if primary else 0,
             "best_other": {"name": other["name"], "figure": other["figure"]} if other else None,
@@ -1282,7 +1306,7 @@ def external_table(lang, card, current_release, *, mark=False):
         overlap, note = entry.get("overlap"), entry.get("note")        # a note carries no asterisk
         disclosure = f'<small class="benchmark-fraction">* {e(overlap[lang])}</small>' if overlap else ""
         disclosure += f'<small class="benchmark-fraction">{e(note[lang])}</small>' if note else ""
-        rows.append({"id": i, "family": str(i), "name": short(entry["name"][lang]) if isinstance(entry["name"], dict) else short(entry["name"]), "ours": entry.get("ours", False),
+        rows.append({"id": i, "family": str(i), "name": short(entry["name"][lang]) if isinstance(entry["name"], dict) else short(entry["name"]), "ours": is_heocr(entry),
                      "paid": entry.get("paid", False), "about": disclosure, "about_label": main_sets.TEXT[lang]["about"],
                      "star": bool(overlap), "visible": [],
                      "rank": figures[1].get("value"), "figures": figures,
@@ -1515,19 +1539,19 @@ def glance_specs(lang, config, *cards, modern, wide=None):
     """Our held-out sets, one row each: the table on this page that holds the set and the column it ranks by."""
     t, codes = TEXT[lang], config["sets"]["p-hist-open"]["code"]
     character = t["col_filtered"]
-    own, chosen = print_release()["version"], print_release()["summary_row"] == "chosen"      # the card says when its row is a chosen print kind
+    own = print_release()["version"]
     specs = [
         {"key": "modern", "anchor": "modern", "table": "modern-all-P", "column": "all", "title": t["modern"], "metric": character, "release": modern,
          "description": f'{t["choice_all"]} · {t["measure_P"]} · PH1 · PS-v1 · P-mod-open v0.1', "scale": 100},
         {"key": "wide", "anchor": "wide", "table": "wide-P", "column": "P", "title": WIDE[lang]["title"], "metric": character,
          "description": f'{t["measure_P"]} · wide-modern v1', "scale": 1, **({"release": wide} if wide else {})},
         {"key": "old-books", "anchor": "old-books", "table": "p-hist-open-table", "column": "filtered", "title": t["old"],
-         "metric": character, "description": f'{codes} · {t["old_chosen"]}' if chosen else codes, "scale": 100, "release": own},
+         "metric": character, "description": codes, "scale": 100, "release": own},
     ]
     for column in ("unpointed", "pointed"):
         specs.append({"key": f"literature-{column}", "anchor": "literature", "table": "literature-table", "column": column,
                       "title": f'{t["literature"]} · {t[column]}', "metric": character,
-                      "description": "PBY-H v1 · PBY-H v0.1" + (f' · {t["lit_chosen"]}' if chosen and column == "unpointed" else ""),
+                      "description": "PBY-H v1 · PBY-H v0.1",
                       "scale": 100, "release": own})
     for card, anchor in zip(cards, ("handwriting", "office-files", "pdf-files", "table-scans")):
         specs.append({"key": anchor, "anchor": anchor, "card": card, "title": card["title"][lang], "description": card["name"]})
