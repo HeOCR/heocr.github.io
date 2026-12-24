@@ -25,7 +25,9 @@ class FourTablesTest(unittest.TestCase):
         cls.current = cls.data["heocr_version"]                                  # the release every table names
         cls.current_reader = f'heocr {cls.current}'
         cls.previous_reader = f'heocr {cls.release["previous_version"]}'
-        cls.handwriting_reader = f'heocr {json.loads(f.HANDWRITING.read_text(encoding="utf-8"))["results"]["release"]}'     # this set names its own release (eval 12-22)
+# sets that name their own release (eval 12-22, 12-24), by page section
+        cls.own_readers = {key: f'heocr {results["release"]}' for key, path in (("handwriting", f.HANDWRITING), ("office-files", f.BORN_DIGITAL), ("pdf-files", f.BORN_DIGITAL_PDF), ("table-scans", f.TABLE_SCANS))
+                           if (results := json.loads(path.read_text(encoding="utf-8"))["results"]).get("release")}
         cls.pages = {lang: tables.page(lang, cls.data, cls.config, cls.scores, cls.combined) for lang in ("he", "en")}
 
     def section(self, key, lang="en"):
@@ -229,7 +231,7 @@ class FourTablesTest(unittest.TestCase):
             for table in re.findall(r"<table>.*?</table>", wide + literature, re.S):   # one heocr row: this release (Shay 12-09)
                 self.assertEqual([r[1].split(" ")[1] for r in self.rows(table) if r[1].startswith("heocr")], [self.current])
             our_tables = our_tables.replace(wide, "").replace(literature, "")
-            handwriting = re.search(r'<section id="handwriting" .*?</section>', our_tables, re.S).group(0)
+            own = {key: re.search(rf'<section id="{key}" .*?</section>', our_tables, re.S).group(0) for key in self.own_readers}
             external = html.split('<section id="external-benchmarks"', 1)[1]
             for table in re.findall(r"<table>.*?</table>", external, re.S):
                 self.assertLessEqual(len([r for r in self.rows(table) if "ours" in r[0]]), 1, lang)
@@ -239,7 +241,7 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(len(ours), 1, (lang, [r[1] for r in rows]))
                 self.assertNotIn("extra", ours[0][0])
                 self.assertEqual([r[1] for r in rows if r[1].lower().startswith("heocr") and "ours" not in r[0]], [], lang)
-                named = (self.handwriting_reader,) if table in handwriting else (self.current_reader, self.previous_reader)
+                named = tuple(self.own_readers[key] for key in own if table in own[key]) or (self.current_reader, self.previous_reader)
                 self.assertTrue(ours[0][1].startswith(named), ours[0][1])
                 self.assertNotIn("0.4.0", ours[0][1])
         for word in ("model alone", "off-domain", "MEASURED v1"):
@@ -272,7 +274,7 @@ class FourTablesTest(unittest.TestCase):
                 self.assertTrue(ours and all(r[1].startswith("heocr 0.4.19") for r in ours), (lang, key))
                 self.assertIn(f.e(note), section, (lang, key))
             external = self.section("external-benchmarks", lang)
-            for card in ("dictarashi", "glotocr", "omniparsebench", "docatlas-hebrew", "hazefira-historical-press", "churro-ds"):
+            for card in ("dictarashi", "glotocr", "docatlas-hebrew", "hazefira-historical-press", "churro-ds"):
                 article = external.split(f'id="external-{card}">', 1)[1].split("</article>", 1)[0]
                 names = [re.sub(r"<[^>]+>", "", row.split("<details")[0]) for row in re.findall(r'<tr class="ours"[^>]*><th scope="row">(.*?)</th>', article, re.S)]
                 self.assertEqual(len(names), 1, card)
@@ -283,16 +285,14 @@ class FourTablesTest(unittest.TestCase):
             "churro-ds": "gives the same character error as heocr 0.4.16 on every page of this set",
             "docatlas-hebrew": "gives exactly the same scored content (blocks and unread regions) on every input of this set as heocr 0.4.16",
             "hazefira-historical-press": "Its text differs from that of heocr 0.4.16 on 29 of the 34 pages",
-            "omniparsebench": "fails the same share of the tests as heocr 0.4.16 and 0.4.14 (26.67%)",
             "office-v1": "read on all 113 works",
             "table-scans-v1": "with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
-            "pdf-d-t": "Its text differs from that of heocr 0.4.16.",
         }
-        candidate = {"docatlas-hebrew", "omniparsebench"}      # their chains still pass through the 0.4.14 candidate's read
+        candidate = {"docatlas-hebrew"}      # its chain still passes through the 0.4.14 candidate's read
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.BORN_DIGITAL, f.BORN_DIGITAL_PDF, f.TABLE_SCANS)]     # handwriting has its own release and test
         for card in cards:
             for row in (card.get("results") or {}).get("rows", ()):
-                if row.get("ours"):
+                if row.get("ours") and "release" not in card["results"]:           # a set with its own release has its own test
                     self.assertTrue(row["name"]["en"].startswith("heocr 0.4.19"), (card["id"], row["name"]))
                     self.assertTrue(row["name"]["he"].startswith("heocr 0.4.19"), (card["id"], row["name"]))
                     for lang in ("en", "he"):
@@ -335,6 +335,19 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual(self.values(ours[0][3])[:2], ["28.73%", "75.95%"])
             self.assertIn('href="#handwriting"', html)
 
+    def test_sets_read_on_0_4_25_name_its_wheel_and_eval_s_file(self):
+        # eval 12-24, FIGURES-1.json (restricted-eval #4123); the other sets follow as they are read
+        cards = {card["id"]: card["results"] for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(f.BORN_DIGITAL_PDF.read_text(encoding="utf-8"))] if card.get("results")}
+        self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.25"}, {"omniparsebench", "pdf-d-t"})
+        for key, evaluations in (("omniparsebench", 22), ("pdf-d-t", 17)):
+            row, = (row for row in cards[key]["rows"] if row.get("ours"))
+            self.assertEqual(row["source_sha256"], "b766923c19ec772ca0bf6a64afeb68c8d57281b96791a9563a23431a85d4fdd3")
+            self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {evaluations})
+            for lang in ("en", "he"):
+                self.assertTrue(row["name"][lang].startswith("heocr 0.4.25"))
+                self.assertIn("c9ffeb80", row["note"][lang])
+        self.assertEqual([cell["count"] for cell in cards["omniparsebench"]["rows"][0]["cells"]], [[10, 18], [12, 12]])
+
     def test_the_office_files_section_shows_0_4_17_from_its_scorer_file(self):
         # Lead 12-09: Office v1 (eval's drawn 17 files) on the site, one heocr row, each format its own column
         card = json.loads(f.BORN_DIGITAL.read_text(encoding="utf-8"))
@@ -348,7 +361,7 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual(len(self.rows(section)), 10)
             self.assertIn('href="#office-files"', html)
 
-    def test_the_pdf_files_section_shows_0_4_17_from_its_scorer_file(self):
+    def test_the_pdf_files_section_shows_0_4_25_from_its_scorer_file(self):
         # Lead 12-09: PDF-D T small set (eval's drawn 40 documents) next to the Office files, one heocr row
         card = json.loads(f.BORN_DIGITAL_PDF.read_text(encoding="utf-8"))
         self.assertEqual(card["results"]["source_sha256"], "c412573c2e1c4beb0fb77aa168a5332cf84fdd0694e70a3ccae1e0d76ccdf41c")
@@ -356,8 +369,8 @@ class FourTablesTest(unittest.TestCase):
             section = html.split('<section id="pdf-files"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.19"), ours)
-            self.assertEqual(self.values(ours[0][3]), ["3.14%", "93.55%", "95.94%", "75.83%"])
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.25"), ours)
+            self.assertEqual(self.values(ours[0][3]), ["3.08%", "93.59%", "95.97%", "75.96%"])
             self.assertEqual(len(self.rows(section)), 10)
             self.assertIn('href="#pdf-files"', html)
 
@@ -365,7 +378,7 @@ class FourTablesTest(unittest.TestCase):
         # Shay 12-10: the best cell of every column, as on the other tables; error lowest, found/related highest; ties all
         import re
         expected = {"office-files": {1: "heocr 0.4.19", 2: "Docling", 3: "heocr 0.4.19"},
-                    "pdf-files": {1: "Gemini 3.8 Flash", 2: "Gemini 3.8 Flash", 3: "Azure Read", 4: "heocr 0.4.19"}}
+                    "pdf-files": {1: "Gemini 3.8 Flash", 2: "Gemini 3.8 Flash", 3: "Azure Read", 4: "heocr 0.4.25"}}
         for lang, html in self.pages.items():
             for section_id, best in expected.items():
                 section = html.split(f'<section id="{section_id}"', 1)[1].split("</section>", 1)[0]
@@ -420,7 +433,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertNotIn("wide", self.section("modern").split("<h2>")[0].replace('id="modern" class="wrap domain"', ""))
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
-        allowed = {self.current_reader, self.previous_reader, self.handwriting_reader, "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
+        allowed = {self.current_reader, self.previous_reader, *self.own_readers.values(), "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "Mishkefet v1 (third-party, non-commercial licence)",
                    "Handwriting reader (HeOCR, commercial licence)", "Handwriting reader NC v1.1 (HeOCR, NC licence)",

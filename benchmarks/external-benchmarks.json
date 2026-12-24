@@ -524,13 +524,13 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.19, defaults",
-            "he": "heocr 0.4.19, ברירות מחדל"
+            "en": "heocr 0.4.25, defaults",
+            "he": "heocr 0.4.25, ברירות מחדל"
           },
           "ours": true,
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives the same result as heocr 0.4.18 on all 9 views (difference 0.0 points, interval 0 to 0), so every figure is unchanged. heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) fails the same share of the tests as heocr 0.4.17 (26.67%), though its output files differ from 0.4.17's in 9 of 9. heocr 0.4.17 (the published wheel, SHA-256 7be3da77…) fails the same share of the tests as heocr 0.4.16 and 0.4.14 (26.67%). heocr 0.4.14 (published wheel, SHA-256 7d24ea3a…) gives exactly the same text output on every input of this set as the 0.4.14 candidate wheel we measured (SHA-256 c78f8e44…). That candidate's output differs from heocr 0.4.13's on 1 of the 9 inputs and fails the same share of the checks, so the figures are those of the 0.4.12 run. Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), default settings, run on our machine. 10 of 18 image tests, by OCR; 12 of 12 PDF tests, read from the file's text layer, not OCR; the same counts as 0.4.8.4 and 0.4.6. No overlap with our training data was found in the files checked. Not checked: the original source addresses, text outside the test excerpts, and several of our training pools.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.19 (קובץ ה־wheel שפורסם, SHA-256 f387c08e…) מניבה אותה תוצאה כמו heocr 0.4.18 בכל 9 התצוגות (הפרש 0.0 נקודות, מרווח 0 עד 0), ולכן כל נתון נשאר ללא שינוי. heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) נכשלת באותו שיעור של בדיקות כמו heocr 0.4.17 ‏(26.67%), אף שקובצי הפלט שלה שונים מאלה של 0.4.17 ב־9 מתוך 9. heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 7be3da77…) נכשלת באותו שיעור של בדיקות כמו heocr 0.4.16 ו־0.4.14 ‏(26.67%). heocr 0.4.14 (קובץ ה־wheel שפורסם, SHA-256 7d24ea3a…) מפיקה בדיוק את אותו טקסט כמו קובץ ה־wheel המועמד של 0.4.14 שמדדנו (SHA-256 c78f8e44…) בכל הקלטים של הסט הזה. הפלט של הגרסה המועמדת שונה מזה של heocr 0.4.13 בקלט אחד מתוך 9, ושיעור הבדיקות שנכשלו זהה, ולכן הנתונים הם מהריצה של 0.4.12. גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), בהגדרות ברירת המחדל, בהרצה במחשב שלנו. 10 מתוך 18 בדיקות התמונה, בזיהוי תווים; 12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים; אותן ספירות כמו ב־0.4.8.4 וב־0.4.6. בקבצים שנבדקו לא נמצאה חפיפה עם נתוני האימון שלנו. לא נבדקו: כתובות המקור המקוריות, טקסט שמחוץ לקטעי הבדיקה וכמה ממאגרי האימון שלנו."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…) passed the same number of tests as heocr 0.4.19: 10 of 18 image tests, by OCR, and 12 of 12 PDF tests, read from the file's text layer, not OCR. The check for overlap with our training data was made on earlier versions.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…) עברה אותו מספר בדיקות כמו heocr 0.4.19: 10 מתוך 18 בדיקות התמונה, בזיהוי תווים, ו־12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים. בדיקת החפיפה עם נתוני האימון שלנו נעשתה בגרסאות קודמות."
           },
           "cells": [
             {
@@ -539,7 +539,7 @@
                 10,
                 18
               ],
-              "evaluations": 21
+              "evaluations": 22
             },
             {
               "value": 100.0,
@@ -547,10 +547,10 @@
                 12,
                 12
               ],
-              "evaluations": 21
+              "evaluations": 22
             }
           ],
-          "source_sha256": "a1aa9df362b03900e9e4aa825b4eb6b286eeeaae8d8fd44aff417ab3881e469f"
+          "source_sha256": "b766923c19ec772ca0bf6a64afeb68c8d57281b96791a9563a23431a85d4fdd3"
         },
         {
           "name": "Indra OCR",
@@ -859,8 +859,8 @@
           "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. יש רק 30 בדיקות מ־5 מסמכים, ולכן הפרש של בדיקות ספורות אומר מעט."
         },
         {
-          "en": "10 of the 30 tests are in Yiddish and 8 are on synthetic copies. Without the Yiddish tests heocr passed 6 of 13 image tests and 7 of 7 PDF tests (text layer).",
-          "he": "10 מתוך 30 הבדיקות ביידיש ו־8 על עותקים סינתטיים. בלי בדיקות היידיש עבר heocr‏ 6 מתוך 13 בדיקות תמונה ו־7 מתוך 7 בדיקות PDF (משכבת הטקסט)."
+          "en": "10 of the 30 tests are in Yiddish and 8 are on synthetic copies. Without the Yiddish tests heocr 0.4.19 passed 6 of 13 image tests and 7 of 7 PDF tests (text layer).",
+          "he": "10 מתוך 30 הבדיקות ביידיש ו־8 על עותקים סינתטיים. בלי בדיקות היידיש עברה heocr 0.4.19‏ 6 מתוך 13 בדיקות תמונה ו־7 מתוך 7 בדיקות PDF (משכבת הטקסט)."
         },
         {
           "en": "A test passes or fails, for example on whether a given excerpt appears or whether two excerpts come in the right order. There is no character error rate. We graded heocr with the owner's own program (omni-parse-bench 1.7.0). The owner does not release the systems' outputs, so we could not grade the published results again.",
@@ -870,7 +870,8 @@
           "en": "Tests: Datalab, OmniParseBench (CC BY 4.0), with pages from FinePDFs (ODC-BY); the original documents keep their owners' rights. We publish scores and counts only.",
           "he": "הבדיקות: Datalab,‏ OmniParseBench (CC BY 4.0), עם עמודים מ־FinePDFs (ODC-BY); הזכויות במסמכים המקוריים נשארות של בעליהן. אנחנו מפרסמים ציונים ומספרים בלבד."
         }
-      ]
+      ],
+      "release": "0.4.25"
     }
   },
   {
