@@ -1,0 +1,122 @@
+{
+  "schema": "heocr.best_models.v1",
+  "about": "heocr's second row on a table: the print kind that reads the set best, chosen by name (Shay 12-13, 12-17). Figures from eval, keyed by the table's column number.",
+  "tables": {
+    "external-glotocr-table": {
+      "model": "heocr-reader-modern",
+      "version": "1.1",
+      "source_sha256": "e6fed3042126bfec9743972723d000be2d9a5296aafb8956f2071308ba2789a2",
+      "interval_places": 2,
+      "name": {
+        "en": "heocr 0.4.25, modern documents chosen",
+        "he": "heocr 0.4.25, נבחרו מסמכים מודרניים"
+      },
+      "settings": {
+        "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…). From the command line only: heocr FILE --ocr-model modern-documents. In the app, \"Modern documents\" reads with the default settings, as in the other heocr row.",
+        "he": "heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…). רק בשורת הפקודה: heocr FILE --ocr-model modern-documents. באפליקציה, הבחירה „מסמכים מודרניים” קוראת בהגדרות ברירת המחדל, כמו בשורה האחרת של heocr."
+      },
+      "overlap": {
+        "en": "3 of the 100 sentences share a run of six Hebrew words with the training data of heocr's line reader; none matches as a whole line. Several training pools and the stock Tesseract's training data were not checked.",
+        "he": "‏3 מתוך 100 המשפטים חולקים רצף של שש מילים בעברית עם נתוני האימון של קורא השורות של heocr; אף משפט אינו מופיע כשורה שלמה. כמה ממאגרי האימון ונתוני האימון של Tesseract הסטנדרטי לא נבדקו."
+      },
+      "figures": {
+        "1": {
+          "value": 19.12,
+          "interval": [
+            15.24,
+            23.14
+          ],
+          "evaluations": 38
+        },
+        "2": {
+          "value": 16.07,
+          "interval": [
+            12.09,
+            20.35
+          ],
+          "evaluations": 38
+        },
+        "3": {
+          "value": 10.79,
+          "interval": [
+            7.29,
+            14.51
+          ],
+          "evaluations": 38
+        },
+        "4": {
+          "value": 8.6,
+          "interval": [
+            5.36,
+            12.43
+          ],
+          "evaluations": 38
+        },
+        "5": {
+          "value": 27.45,
+          "interval": [
+            22.0,
+            32.88
+          ],
+          "evaluations": 38
+        },
+        "6": {
+          "value": 23.54,
+          "interval": [
+            18.12,
+            29.24
+          ],
+          "evaluations": 38
+        },
+        "7": {
+          "value": 21.95,
+          "interval": [
+            17.07,
+            26.94
+          ],
+          "evaluations": 38
+        },
+        "8": {
+          "value": 18.06,
+          "interval": [
+            13.43,
+            22.98
+          ],
+          "evaluations": 38
+        },
+        "9": {
+          "value": 11.3,
+          "interval": [
+            7.37,
+            15.35
+          ],
+          "evaluations": 38
+        },
+        "10": {
+          "value": 8.93,
+          "interval": [
+            5.34,
+            13.38
+          ],
+          "evaluations": 38
+        },
+        "11": {
+          "value": 32.61,
+          "interval": [
+            25.78,
+            39.36
+          ],
+          "evaluations": 38
+        },
+        "12": {
+          "value": 27.19,
+          "interval": [
+            20.82,
+            34.01
+          ],
+          "evaluations": 38
+        }
+      }
+    }
+  }
+}

@@ -126,7 +126,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual([row.get("ours") for row in card["results"]["rows"]], [True])
         summary, = f.external_summaries([card], self.current)
         self.assertEqual(summary["status"], "measured")
-        self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.25", "en": "heocr 0.4.25"})
+        self.assertEqual((summary["ours"]["name"]["en"], summary["defaults"]["value"]), ("heocr 0.4.25, modern documents chosen", 21.01))
         for lang in self.pages:
             section = self.section("external-benchmarks", lang)
             row = section.split('id="xs-glotocr">', 1)[1].split("</li>", 1)[0]
@@ -134,6 +134,13 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn('<span class="xs-status measured">', row)
             for block in (row, article):
                 self.assertIn(f.e(card["results"]["notes"][0][lang]), block)
+            # 12-24, eval (restricted-eval FIGURES-11.json): the second heocr row, one print kind chosen, names its setting
+            ours = [r for r in self.rows(article) if "ours" in r[0]]
+            self.assertEqual([self.values(r[3])[0] for r in sorted(ours, key=lambda r: "chosen" in r[1] or "נבחרו" in r[1])], ["21.01%", "19.12%"])
+            self.assertEqual(article.count("--ocr-model modern-documents"), 1)
+            self.assertIn("19.12", row.split('class="xs-row-name"', 1)[0])                       # Shay 12-24: the card shows our best row, the defaults beside it
+            self.assertIn("21.01%", row.split('class="xs-defaults"', 1)[1].split("</span>", 1)[0])
+            self.assertTrue(all('class="star"' in r[2] for r in ours))           # one reader, one overlap note
 
     def test_external_evaluation_counts_stand_on_our_rows_only_and_the_icon_names_them(self):
         def card(*cells, ours=True):
@@ -162,7 +169,7 @@ class FourTablesTest(unittest.TestCase):
                 for key, our_row in (("ours", True), ("best_other", False)):
                     if summary[key] and summary[key]["figure"] is not None:
                         self.assertTrue(any(summary[key]["name"] == row["name"] and summary[key]["figure"] == row["cells"][0]
-                                            for row in results["rows"] if row.get("ours", False) == our_row))
+                                            for row in results["rows"] + f.best_model_entry(card) if f.is_heocr(row) == our_row))
             else:
                 self.assertTrue(summary["flags"]["not_measured"])
                 self.assertIsNone(summary["rank"])
@@ -239,7 +246,10 @@ class FourTablesTest(unittest.TestCase):
             own = {key: re.search(rf'<section id="{key}" .*?</section>', our_tables, re.S).group(0) for key in self.own_readers}
             external = html.split('<section id="external-benchmarks"', 1)[1]
             for table in re.findall(r"<table>.*?</table>", external, re.S):
-                self.assertLessEqual(len([r for r in self.rows(table) if "ours" in r[0]]), 1, lang)
+                chosen = [entry["name"][lang] for entry in f.best_models().values()]      # the second row, one print kind chosen
+                ours = [r[1] for r in self.rows(table) if "ours" in r[0]]
+                self.assertLessEqual(len([name for name in ours if not any(name.startswith(c) for c in chosen)]), 1, lang)
+                self.assertLessEqual(len(ours), 2, lang)
             for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
                 rows = self.rows(table)
                 ours = [r for r in rows if "ours" in r[0]]
@@ -347,8 +357,8 @@ class FourTablesTest(unittest.TestCase):
         cards = {card["id"]: card["results"] for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.BORN_DIGITAL, f.BORN_DIGITAL_PDF)] if card.get("results")}
         self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.25"}, {"dictarashi", "docatlas-hebrew", "glotocr", "hazefira-historical-press", "omniparsebench", "office-v1", "pdf-d-t"})
         first, glot = "b766923c19ec772ca0bf6a64afeb68c8d57281b96791a9563a23431a85d4fdd3", "b08b1bfccdb99acc84072396a3c6e108419874a3ee909cf55355b10827601ba6"
-        for key, evaluations, source in (("omniparsebench", 22, first), ("office-v1", 16, first), ("pdf-d-t", 17, first), ("glotocr", 34, glot),
-                                         ("hazefira-historical-press", 26, "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363"),
+        for key, evaluations, source in (("omniparsebench", 22, first), ("office-v1", 16, first), ("pdf-d-t", 17, first), ("glotocr", 38, glot),
+                                         ("hazefira-historical-press", 30, "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363"),
                                          ("dictarashi", 30, "425d9791a539b8add82b7c733bfea4adf46c2cb486c11e39221f34f6432f1855"), ("docatlas-hebrew", 24, "425d9791a539b8add82b7c733bfea4adf46c2cb486c11e39221f34f6432f1855")):
             row, = (row for row in cards[key]["rows"] if row.get("ours"))
             self.assertEqual(row["source_sha256"], source)

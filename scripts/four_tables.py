@@ -498,10 +498,13 @@ def best_model_row(lang, table_id, columns, entry):
     if entry.get("settings"):
         about.append(f'<small class="benchmark-fraction">{e(entry["settings"][lang])}</small>')
     first = next((figures[c]["value"] for c in columns if "value" in figures[c]), None)
+    if entry.get("overlap"):                  # possible overlap with training data: behind the asterisk, as on every row
+        about.insert(0, f'<small class="benchmark-fraction">* {e(entry["overlap"][lang])}</small>')
+    label = entry["name"][lang] if "name" in entry else BEST_MODEL_LABEL[lang].format(model=model)      # the release and the chosen print kind
     # The Hebrew label starts with "heocr", so its direction is set, not guessed: it reads from the right like the page.
-    name = f'<bdi dir="{"rtl" if lang == "he" else "ltr"}">{e(BEST_MODEL_LABEL[lang].format(model=model))}</bdi>'
+    name = f'<bdi dir="{"rtl" if lang == "he" else "ltr"}">{e(label)}</bdi>'
     return {"id": "heocr-best-model", "name": name, "ours": True, "best_model": True,
-            "family": None, "paid": False, "partial": False, "plain": "heocr", "visible": [], "notes": [],
+            "family": None, "paid": False, "partial": False, "plain": "heocr", "visible": [], "notes": [], "star": bool(entry.get("overlap")),
             "about": "".join(about), "about_label": main_sets.TEXT[lang]["about"], "figures": figures,
             "rank": first, "choice_rank": first}
 
