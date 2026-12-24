@@ -99,7 +99,7 @@ T = {
             f"<strong>“Real lines only” is not what real data is worth.</strong> That reader had fewer training steps and very few lines. It shows only what these {D['real_lines']} lines give alone.",
             "<strong>We don’t claim that some share of real lines is enough,</strong> and we don’t call any point of the curve the best.",
             "<strong>Some generated lines are faulty.</strong> By a rough estimate that we haven’t measured, about 10 in 100 of the newest lines may still have a misread letter: a letter that looks like a different one from the letter in the text. Some of the older lines are faulty too.",
-            "<strong>More than half of the generated lines are older and visibly weaker.</strong> They come from our earlier generators and from plain renders of handwriting fonts, and they look less like real handwriting than the newest lines. So there is clear room to improve. We haven’t measured how much.",
+            "<strong>More than half of the generated lines are older, and to our eyes weaker.</strong> They come from our earlier generators and from plain renders of handwriting fonts, and to us they look less like real handwriting than the newest lines. Replacing them may give a better reader. We haven’t tested that.",
         ],
         "h_how": "How we did it",
         "how": [
@@ -109,7 +109,7 @@ T = {
             "<strong>Rules set in advance:</strong> each comparison was written down before we read the new readers’ figures. The development sets were used to look at the curve, not to choose a winner.",
             "<strong>Reading:</strong> all readers use a letter model and a word list to choose between likely readings. On ivrit.ai all three used the same, older letter model, which also learned from the texts of the public CHURRO dataset. The benchmark’s own correct texts may be public too.",
         ],
-        "samples": "Three lines from our newest generator. No person wrote them.",
+        "samples": "Three lines from a test version of our newest generator, made a few hours before the version used in this experiment. No person wrote them, and this reader didn’t train on these three.",
         "alt": "Generated line of Hebrew handwriting: ",
         "h_credit": "Whose letters these are",
         "credit": [
@@ -172,7 +172,7 @@ T = {
             f"<strong>„רק שורות אמיתיות” לא מודד כמה שווים נתונים אמיתיים.</strong> הקורא הזה קיבל פחות צעדי אימון ומעט מאוד שורות. הוא מראה רק מה נותנות {D['real_lines']} השורות האלה לבדן.",
             "<strong>איננו טוענים ששיעור מסוים של שורות אמיתיות מספיק,</strong> ואיננו מכריזים על אף נקודה בעקומה כטובה ביותר.",
             "<strong>חלק מהשורות שנוצרו במחשב פגומות.</strong> לפי הערכה גסה שלא מדדנו, בכ־10 מכל 100 מהשורות החדשות ביותר עדיין יכולה להיות אות שנקראת לא נכון: אות שנראית כמו אות אחרת מזו שבטקסט. גם חלק מהשורות הישנות יותר פגומות.",
-            "<strong>יותר ממחצית השורות שנוצרו במחשב ישנות יותר וחלשות יותר, ורואים את זה.</strong> הן באות מהמחוללים הקודמים שלנו ומהדפסה פשוטה בגופני כתב יד, והן דומות פחות לכתב יד אמיתי מהשורות החדשות ביותר. לכן יש כאן מקום ברור לשיפור. לא מדדנו כמה.",
+            "<strong>יותר ממחצית השורות שנוצרו במחשב ישנות יותר, ולעינינו גם חלשות יותר.</strong> הן באות מהמחוללים הקודמים שלנו ומהדפסה פשוטה בגופני כתב יד, והן נראות לנו פחות דומות לכתב יד אמיתי מהשורות החדשות ביותר. ייתכן שהחלפתן תיתן קורא טוב יותר. לא בדקנו זאת.",
         ],
         "h_how": "איך עשינו את זה",
         "how": [
@@ -182,7 +182,7 @@ T = {
             "<strong>כללים שנקבעו מראש:</strong> כל השוואה נכתבה לפני שקראנו את המספרים של הקוראים החדשים. קבוצות הפיתוח שימשו להסתכל על העקומה, לא לבחור מנצח.",
             "<strong>הקריאה:</strong> כל הקוראים משתמשים במודל אותיות וברשימת מילים כדי לבחור בין קריאות אפשריות. במבחן של ivrit.ai שלושתם השתמשו באותו מודל אותיות ישן יותר, שלמד גם מהטקסטים של המאגר הפומבי CHURRO. ייתכן שגם הטקסטים הנכונים של המבחן עצמו פומביים.",
         ],
-        "samples": "שלוש שורות מהמחולל החדש ביותר שלנו. אף אדם לא כתב אותן.",
+        "samples": "שלוש שורות מגרסת ניסיון של המחולל החדש ביותר שלנו, שנוצרו כמה שעות לפני הגרסה ששימשה בניסוי הזה. אף אדם לא כתב אותן, והקורא הזה לא התאמן על שלוש השורות האלה.",
         "alt": "שורה בכתב יד עברי שנוצרה במחשב: ",
         "h_credit": "של מי האותיות",
         "credit": [
@@ -201,7 +201,7 @@ T = {
         "date": "24 בדצמבר 2026",
     },
 }
-SAMPLES = (("generated-line-1.png", "הוא מכלכלם, מלמד את בניהם, מרפא את חוליה.", 939, 108), ("generated-line-2.png", "לדבר הזה יש מדדים מאוד ברורים.", 554, 86), ("generated-line-3.png", "ואתה צודק גם שהיו ניסיונות לנצל את המצב, אם זה בפירות ואם זה בירקות.", 1280, 77))
+SAMPLES = (("generated-line-1.png", "הוא מכלכלם, מלמד את בניהם, מרפא את חוליה.", 939, 108), ("generated-line-2.png", "רעידת האדמה לא תבחר רק בגוש דן, אלא היא יכולה לפגוע בכל האזרחים.", 1280, 98), ("generated-line-3.png", "ואתה צודק גם שהיו ניסיונות לנצל את המצב, אם זה בפירות ואם זה בירקות.", 1280, 77))
 
 
 def ivrit_table(t: dict) -> str:
