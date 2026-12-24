@@ -39,7 +39,8 @@ class BestModelRowTest(unittest.TestCase):
         data, config, scores = tables.load(), m.load_config(), m.load_scores()
         cls.version = data["heocr_version"]
         # the handwriting set names its own release
-        cls.versions = {"external-ivritai-handwriting-table": json.loads(f.HANDWRITING.read_text(encoding="utf-8"))["results"]["release"],
+        cls.versions = {"wide-P": json.loads(f.RELEASE_CHECK.read_text(encoding="utf-8"))["kept"]["wide"]["release"],
+                        "external-ivritai-handwriting-table": json.loads(f.HANDWRITING.read_text(encoding="utf-8"))["results"]["release"],
                         "p-hist-open-table": f.print_release()["version"]}
         cls.pages = {lang: tables.page(lang, data, config, scores, f.load_combined()) for lang in ("he", "en")}
         f.BEST_MODEL_DATA = {}

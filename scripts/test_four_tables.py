@@ -232,7 +232,7 @@ class FourTablesTest(unittest.TestCase):
             wide = re.search(r'<section id="wide" .*?</section>', our_tables, re.S).group(0)
             literature = re.search(r'<section id="literature" .*?</section>', our_tables, re.S).group(0)
             for table in re.findall(r"<table>.*?</table>", wide, re.S):   # one heocr row: this release (Shay 12-09)
-                self.assertEqual([r[1].split(" ")[1] for r in self.rows(table) if r[1].startswith("heocr")], [self.current])
+                self.assertEqual([r[1].split(" ")[1] for r in self.rows(table) if r[1].startswith("heocr")], [self.release["kept"]["wide"]["release"]])
             for table in re.findall(r"<table>.*?</table>", literature, re.S):   # the print kind chosen, and the defaults (Shay 12-13, 12-17)
                 self.assertEqual([r[1].split(" ")[1] for r in self.rows(table) if r[1].startswith("heocr")], [self.print_release["version"]] * 2)
             our_tables = our_tables.replace(wide, "").replace(literature, "")
@@ -268,15 +268,15 @@ class FourTablesTest(unittest.TestCase):
         for lang, html in self.pages.items():
             for key in SECTIONS:
                 note = f.runs_note(self.data, key)[lang].replace("{{", "").replace("}}", "")
-                self.assertIn("f387c08e", note)
+                self.assertIn("c9ffeb80" if key == "wide" else "f387c08e", note)
                 self.assertNotIn("c0bce78b", note)
                 self.assertEqual(identical[lang] in note, key in ("modern", "literature"), (lang, key))   # PH1 and PS-v1; the pointed pages
                 self.assertEqual("PBY-H v1" in note, key == "literature", (lang, key))
                 self.assertEqual("P-mod-open" in note, key == "modern", (lang, key))              # where 0.4.17's text differs from 0.4.16's
-                self.assertEqual("0.4.12" in note, key != "wide", (lang, key))                 # wide: 0.4.17's own figures
+                self.assertEqual("0.4.12" in note, key != "wide", (lang, key))                 # wide: 0.4.25's own figures
                 section = re.sub(r"<[^>]+>", "", self.section(key, lang))
                 ours = [r for r in self.rows(self.section(key, lang)) if "ours" in r[0]]
-                self.assertTrue(ours and all(r[1].startswith({"modern": self.modern_reader, "wide": "heocr 0.4.19"}.get(key, self.print_reader)) for r in ours), (lang, key))
+                self.assertTrue(ours and all(r[1].startswith({"modern": self.modern_reader, "wide": "heocr 0.4.25"}.get(key, self.print_reader)) for r in ours), (lang, key))
                 self.assertEqual(f.e(note) in section, key == "wide", (lang, key))            # the others have their own release's note
             external = self.section("external-benchmarks", lang)
             for card in ("churro-ds",):
@@ -431,11 +431,15 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(len(found), len([s for s in kept["rows"] if not s.startswith("heocr-")]))
                 for version in ("0.4.7", "0.4.6"):                           # older releases are off every table
                     self.assertFalse(any(r[1].startswith(f"heocr {version}") for r in found), version)
-                ours = next(r for r in found if r[1].startswith(self.current_reader))
+                ours = next(r for r in found if r[1].startswith(f'heocr {kept["release"]}'))
                 self.assertEqual(self.values(ours[3])[0].rstrip("%"), f'{kept["rows"]["heocr"][measure]["value"]:.1f}')
                 self.assertEqual(part.count(unpaired), 0)                    # pair sentences of the earlier pages are gone
             self.assertEqual(section.count(sent), 12)                       # six paid readers, in each of the two views
-            self.assertNotIn("0.4.2", section)
+            self.assertNotIn("0.4.19", section)
+            self.assertEqual(re.findall(r"heocr-reader-modern v[\d.]+\d", re.sub(r"<[^>]+>", "", section)), ["heocr-reader-modern v1.1"] * 2)     # the reader this release carries
+        # 12-24, eval (restricted-eval FIGURES-9.json): 0.4.25's own, with ranges that hold for up to 50 evaluations
+        self.assertEqual({m: (c["value"], c["interval"], c["adjusted"], c["evaluations"]) for m, c in kept["rows"]["heocr"].items()},
+                         {"P": (8.23, [6.52, 10.13], [5.58, 11.73], 34), "O": (7.26, [5.55, 9.24], [4.71, 10.94], 34)})
         self.assertNotIn("wide", self.section("modern").split("<h2>")[0].replace('id="modern" class="wrap domain"', ""))
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
