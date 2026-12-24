@@ -27,7 +27,7 @@
 <link rel="alternate" hreflang="he" href="https://heocr.org/synthetic-handwriting.html">
 <link rel="alternate" hreflang="en" href="https://heocr.org/en/synthetic-handwriting.html">
 <link rel="alternate" hreflang="x-default" href="https://heocr.org/synthetic-handwriting.html">
-<link rel="stylesheet" href="hw-synthetic.css?v=ab1bf53822">
+<link rel="stylesheet" href="hw-synthetic.css?v=021ae6876d">
 </head>
 <body class="site">
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -117,16 +117,17 @@
 <li><strong>„רק שורות אמיתיות” לא מודד כמה שווים נתונים אמיתיים.</strong> הקורא הזה קיבל פחות צעדי אימון ומעט מאוד שורות. הוא מראה רק מה נותנות 971 השורות האלה לבדן.</li>
 <li><strong>איננו טוענים ששיעור מסוים של שורות אמיתיות מספיק,</strong> ואיננו מכריזים על אף נקודה בעקומה כטובה ביותר.</li>
 <li><strong>חלק מהשורות שנוצרו במחשב פגומות.</strong> לפי הערכה גסה שלא מדדנו, בכ־10 מכל 100 מהשורות החדשות ביותר עדיין יכולה להיות אות שנקראת לא נכון: אות שנראית כמו אות אחרת מזו שבטקסט. גם חלק מהשורות הישנות יותר פגומות.</li>
+<li><strong>יותר ממחצית השורות שנוצרו במחשב ישנות יותר וחלשות יותר, ורואים את זה.</strong> הן באות מהמחוללים הקודמים שלנו ומהדפסה פשוטה בגופני כתב יד, והן דומות פחות לכתב יד אמיתי מהשורות החדשות ביותר. לכן יש כאן מקום ברור לשיפור. לא מדדנו כמה.</li>
 </ul>
 </section>
 <section>
 <h2>איך עשינו את זה</h2>
 <div class="hs-samples">
-<img src="assets/lab/generated-line-1.png" alt="שורה בכתב יד עברי שנוצרה במחשב: בפני עצמו, מקבל צורה" width="500" height="66" loading="lazy">
-<img src="assets/lab/generated-line-2.png" alt="שורה בכתב יד עברי שנוצרה במחשב: דורשים ושואלים אם יש ביד הגונים, לא" width="1266" height="106" loading="lazy">
-<img src="assets/lab/generated-line-3.png" alt="שורה בכתב יד עברי שנוצרה במחשב: בו משום הויה של הזון." width="665" height="77" loading="lazy">
+<img src="assets/lab/generated-line-1.png" alt="שורה בכתב יד עברי שנוצרה במחשב: הוא מכלכלם, מלמד את בניהם, מרפא את חוליה." width="939" height="108" loading="lazy">
+<img src="assets/lab/generated-line-2.png" alt="שורה בכתב יד עברי שנוצרה במחשב: לדבר הזה יש מדדים מאוד ברורים." width="554" height="86" loading="lazy">
+<img src="assets/lab/generated-line-3.png" alt="שורה בכתב יד עברי שנוצרה במחשב: ואתה צודק גם שהיו ניסיונות לנצל את המצב, אם זה בפירות ואם זה בירקות." width="1280" height="77" loading="lazy">
 </div>
-<p class="note">שלוש שורות שנוצרו במחשב, מהמאגר הפומבי שלנו. אף אדם לא כתב את השורות האלה.</p>
+<p class="note">שלוש שורות מהמחולל החדש ביותר שלנו. אף אדם לא כתב אותן.</p>
 <ul>
 <li><strong>שורות שנוצרו במחשב: <bdi dir="ltr">219,851</bdi>.</strong> <bdi dir="ltr">84,841</bdi> משני המחוללים הקודמים שלנו, <bdi dir="ltr">43,588</bdi> בגופני כתב יד פתוחים, ו־<bdi dir="ltr">91,422</bdi> מהמחולל החדש ביותר שלנו, שמשתמש בגופני כתב יד ובמיזוג של שני גופנים.</li>
 <li><strong>האימון:</strong> <bdi dir="ltr">60,000</bdi> צעדים ממשקלים אקראיים, בלי מודל קודם כנקודת פתיחה.</li>
@@ -147,7 +148,7 @@
 <li><strong>המבחן הפומבי:</strong> <a href="https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark">ivrit.ai hebrew-handwriting-ocr-benchmark</a>.</li>
 </ul>
 <p>קורא קודם שלנו, שכן התאמן על שורות אמיתיות, עזר לבחור באילו אותיות להשתמש. וכלי איתור השורות שלנו, שהתאמן על עמודים אמיתיים, חתך את השורות החדשות ביותר. לכן הקורא הזה לא ראה באימון אף שורה אמיתית בכתב יד, אבל הוא לא חף מהשפעתן.</p>
-<p>מאגר של <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">שורות דומות שנוצרו במחשב</a> פתוח לציבור, לאימון בלבד. הקוראים ששחררנו מופיעים ב<a href="benchmarks.html">עמוד מדדי הביצועים</a>.</p>
+<p>מאגר של <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">שורות ישנות יותר שנוצרו במחשב</a> פתוח לציבור, לאימון בלבד. השורות החדשות ביותר לא נמצאות בו. הקוראים ששחררנו מופיעים ב<a href="benchmarks.html">עמוד מדדי הביצועים</a>.</p>
 </section>
 </main>
 <footer class="site-footer">

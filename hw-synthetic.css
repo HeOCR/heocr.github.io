@@ -13,7 +13,7 @@
 .hs-point { position: absolute; top: 6px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--hs-tuned); box-shadow: 0 0 0 2px var(--bg); }
 .hs-v14a .hs-range, .hs-v14a .hs-point { background: var(--hs-ref); }
 .hs-scale { display: flex; justify-content: space-between; font: 500 .7rem/1 var(--font-mono); color: var(--muted); }
-.hs-samples { display: grid; gap: 8px; margin: 14px 0 6px; max-width: 480px; }
+.hs-samples { display: grid; gap: 8px; margin: 14px 0 6px; max-width: 680px; }
 .hs-samples img { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
 .hs-figure { margin: 18px 0 8px; }
 .hs-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px 28px; }
