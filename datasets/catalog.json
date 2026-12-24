@@ -699,13 +699,13 @@
     },
     {
       "id": "HeOCR/hebrew-line-pairs-cc0",
-      "revision": "9c755c32665092ceb25106e58bbb24933c745a79",
-      "version": "v2.0 · 2026-12-24",
+      "revision": "80c0e57ea480d9a9731667a3ef37107a43f8580e",
+      "version": "v2.0 · 2026-12-25",
       "group": "real",
       "title": "Hebrew line pairs · CC0",
       "description": {
-        "en": "Original Hebrew line crops and literal text from historical books, periodicals and the Israeli Gazette, 926 lines in the first version. Source rights accompany each pair. Seven more configs: Vilna 201,289, pby 133,337, c4 18,926, issuer 17,815, bialik_photos 8,854, tanakh_photos 2,214 and steinberg_photos 1,528. Only line crops are published, never whole photos. The Bialik, Steinberg and pby labels are texts of Project Ben-Yehuda.",
-        "he": "חיתוכי שורות מקוריים ותמלול מדויק מספרים ומכתבי עת היסטוריים ומספר החוקים, 926 שורות בגרסה הראשונה. זכויות המקור מתועדות בכל זוג. ועוד שבע תצורות: וילנה 201,289, pby‏ 133,337, c4‏ 18,926, issuer‏ 17,815, bialik_photos‏ 8,854, tanakh_photos‏ 2,214 ו־steinberg_photos‏ 1,528. מתפרסמים חיתוכי שורות בלבד, אף פעם לא תצלומים שלמים. התוויות של ביאליק, שטיינברג ו־pby הן טקסטים של פרויקט בן־יהודה."
+        "en": "Original Hebrew line crops and literal text from historical books, periodicals and the Israeli Gazette, 926 lines in the first version. Source rights accompany each pair. Eight more configs: Vilna 201,289, pby 133,337, c4 18,926, issuer 17,815, bialik_photos 8,854, steinberg_prose 3,027, tanakh_photos 2,214 and steinberg_photos 1,528. Only line crops are published, never whole photos. The Bialik, Steinberg and pby labels are texts of Project Ben-Yehuda.",
+        "he": "חיתוכי שורות מקוריים ותמלול מדויק מספרים ומכתבי עת היסטוריים ומספר החוקים, 926 שורות בגרסה הראשונה. זכויות המקור מתועדות בכל זוג. ועוד שמונה תצורות: וילנה 201,289, pby‏ 133,337, c4‏ 18,926, issuer‏ 17,815, bialik_photos‏ 8,854, steinberg_prose‏ 3,027, tanakh_photos‏ 2,214 ו־steinberg_photos‏ 1,528. מתפרסמים חיתוכי שורות בלבד, אף פעם לא תצלומים שלמים. התוויות של ביאליק, שטיינברג ו־pby הן טקסטים של פרויקט בן־יהודה."
       },
       "license": "cc0-1.0",
       "access": "public",
@@ -718,11 +718,11 @@
       "counts": {
         "documents": null,
         "pages": null,
-        "images": 384889,
-        "lines": 384889,
+        "images": 387916,
+        "lines": 387916,
         "words": null,
         "characters": null,
-        "bytes": 9141101286
+        "bytes": 9477932951
       },
       "partial_pages": null,
       "duplicates_sources": true,
