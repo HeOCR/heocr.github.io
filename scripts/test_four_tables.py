@@ -314,16 +314,8 @@ class FourTablesTest(unittest.TestCase):
                 ours = [r for r in self.rows(self.section(key, lang)) if "ours" in r[0]]
                 self.assertTrue(ours and all(r[1].startswith({"modern": self.modern_reader, "wide": "heocr 0.4.25"}.get(key, self.print_reader)) for r in ours), (lang, key))
                 self.assertEqual(f.e(note) in section, key == "wide", (lang, key))            # the others have their own release's note
-            external = self.section("external-benchmarks", lang)
-            for card in ("churro-ds",):
-                article = external.split(f'id="external-{card}">', 1)[1].split("</article>", 1)[0]
-                names = [re.sub(r"<[^>]+>", "", row.split("<details")[0]) for row in re.findall(r'<tr class="ours"[^>]*><th scope="row">(.*?)</th>', article, re.S)]
-                self.assertEqual(len(names), 1, card)
-                self.assertTrue(names[0].startswith("heocr 0.4.19"), (card, names))
         # every card row is named 0.4.17, names its wheel and says how its output relates to the figures shown, in both languages
-        phrases = {
-            "churro-ds": "gives the same character error as heocr 0.4.16 on every page of this set",
-        }
+        phrases = {}
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.BORN_DIGITAL, f.BORN_DIGITAL_PDF, f.TABLE_SCANS)]     # handwriting has its own release and test
         for card in cards:
             for row in (card.get("results") or {}).get("rows", ()):
@@ -376,10 +368,32 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual(self.values(system[3])[:2], ["28.72%", "76.00%"])
             self.assertIn('href="#handwriting"', html)
 
+    def test_churro_ds_shows_the_pages_with_no_overlap_beside_all_pages(self):
+        # 12-24, eval (restricted-eval #4165, FIGURES-13.json): the rule filed for this set since 0.4.9. No claim of a gain.
+        card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "churro-ds")
+        self.assertEqual(card["results"]["source_sha256"], "3c66c248164158d7b99cff246c536f6d35f4419197c1bb1403ab8ed397fefccb")
+        row, = card["results"]["rows"]
+        self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {37})
+        # Lead 12-24: the pages with no overlap lead, in the table and on the card; the figure over all pages says what it includes
+        self.assertEqual([cell["value"] for cell in row["cells"]], [76.67, 64.41, 0.353, 0.513])
+        summary, = f.external_summaries([card], self.current)
+        self.assertEqual((summary["ours"]["figure"]["value"], summary["beside"]["figure"]["value"], summary["flags"]["overlap"]), (76.67, 64.41, False))
+        self.assertIn("c9ffeb80", row["note"]["en"])
+        for lang, words in (("en", ("the 21 pages with no overlap", "9 of its 30")), ("he", ("21 העמודים ללא חפיפה", "9 מתוך 30"))):
+            article = self.section("external-benchmarks", lang).split('id="external-churro-ds">', 1)[1].split("</article>", 1)[0]
+            for text in words + ("64.41%", "76.67%", "0.513", "0.353", "56.78–72.26%", "70.80–82.18%", "0.407–0.622<", "0.272–0.444<"):
+                self.assertIn(text, article)
+            self.assertIsNone(re.search(r"improv|better than heocr|השתפר|שיפור", article))
+            closed = self.pages[lang].split('id="xs-churro-ds">', 1)[1].split("</summary>", 1)[0]
+            self.assertLess(closed.index("76.67%"), closed.index("64.41%"))
+            self.assertIn({"en": "including 9 the same as, or close to, pages we trained on", "he": "כולל 9 זהים או כמעט זהים לעמודים שאימנו עליהם"}[lang], closed)
+        plain = {"value": 5.0, "interval": [4.0, 6.0]}
+        self.assertIn("4.0–6.0%", f.tables.detail(f.tables.STR["en"], plain))    # a percentage keeps its sign
+
     def test_sets_read_on_0_4_25_name_its_wheel_and_eval_s_file(self):
         # eval 12-24, FIGURES-1.json (restricted-eval #4123); the other sets follow as they are read
         cards = {card["id"]: card["results"] for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.BORN_DIGITAL, f.BORN_DIGITAL_PDF)] if card.get("results")}
-        self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.25"}, {"dictarashi", "docatlas-hebrew", "glotocr", "hazefira-historical-press", "omniparsebench", "office-v1", "pdf-d-t"})
+        self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.25"}, {"churro-ds", "dictarashi", "docatlas-hebrew", "glotocr", "hazefira-historical-press", "omniparsebench", "office-v1", "pdf-d-t"})
         first, glot = "b766923c19ec772ca0bf6a64afeb68c8d57281b96791a9563a23431a85d4fdd3", "b08b1bfccdb99acc84072396a3c6e108419874a3ee909cf55355b10827601ba6"
         for key, evaluations, source in (("omniparsebench", 22, first), ("office-v1", 16, first), ("pdf-d-t", 17, first), ("glotocr", 38, glot),
                                          ("hazefira-historical-press", 30, "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363"),

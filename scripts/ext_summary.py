@@ -83,6 +83,8 @@ def figure_text(cell):
         return DASH
     if "count" in cell:
         return " / ".join(map(str, cell["count"]))
+    if cell.get("ratio"):
+        return f'{Decimal(str(cell["value"])):.3f}'
     return f'{Decimal(str(cell["value"])):.2f}%'
 
 
@@ -265,6 +267,9 @@ def row_html(row, t, lang, prefix="xs"):
         if row["defaults"]:                        # the figure is a released model's or mode's: name it, and keep the defaults in sight
             best_row = (f'<span class="xs-row-name">{ltr(localized(row["ours"]["name"], lang))}</span>'
                         f'<span class="xs-defaults">{t["defaults"].format(figure=ltr(figure_text(row["defaults"])))}</span>')
+        if row.get("beside"):
+            beside = localized(row["beside"]["label"], lang).format(figure=ltr(figure_text(row["beside"]["figure"])))
+            best_row += f'<span class="xs-defaults">{beside}</span>'
         ours = (f'<span class="xs-ours"><span class="xs-figure"><span class="xs-primary" aria-label="{t["primary"]}">✦</span>'
                 f'{ltr(figure_text(row["ours"]["figure"]))}'
                 f'{note_marker(t["overlap"] if row["flags"]["overlap"] else t["note"], figure_note, star=row["flags"]["overlap"])}'

@@ -164,10 +164,10 @@ LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open":
 
 # The page's date and the newest published engine. Each row still names the version it was measured on.
 NEWEST_VERSION = {
-    "he": '<p class="note">עודכן ב־<bdi dir="ltr">24.12.2026</bdi>. בכל שורה כתובה הגרסה שנמדדה. <bdi dir="ltr">heocr 0.4.25</bdi> '
-          "יצאה ב־24 בדצמבר 2026, והמדידה שלה על הקבוצות שבדף עוד לא הושלמה.</p>",
-    "en": '<p class="note">Updated 24 December 2026. Each row names the version that was measured. heocr 0.4.25 came out on '
-          "24 December 2026, and its measurement on the sets on this page isn't finished yet.</p>",
+    "he": '<p class="note">עודכן ב־<bdi dir="ltr">24.12.2026</bdi>. בכל שורה כתובה הגרסה שנמדדה. '
+          'הגרסה החדשה ביותר היא <bdi dir="ltr">heocr 0.4.25</bdi>.</p>',
+    "en": '<p class="note">Updated 24 December 2026. Each row names the version that was measured. The newest version '
+          'is heocr 0.4.25.</p>',
 }
 
 
@@ -1078,6 +1078,8 @@ def external_metric(spec, rows, primary_index, selected, *, interval_places=1):
     measured = []
     for row in rows:
         cell = row["cells"][primary_index] or {}
+        if spec.get("format") == "ratio":
+            cell = {**cell, "ratio": True}
         if not cell.get("not_shown") and cell.get("value") is not None:
             summary_overlap = next((block.get("summary") for block in row.get("cell_overlaps", ())
                                     if primary_index + 1 in block["columns"]), None)
@@ -1226,6 +1228,8 @@ def external_summaries(cards, current_release):
             "detail_id": f"external-{card_id}",
             "ours": {"name": selected["name"], "version": chosen[2], "figure": ours["figure"] if ours else None} if chosen else None,
             "defaults": system["cells"][0] if chosen and selected is not system and (system["cells"][0] or {}).get("value") is not None else None,
+            # "beside": a second figure of our row that the set's own rule keeps in sight on the closed card, with its label
+            "beside": {"label": results["beside"]["label"], "figure": metrics[results["beside"]["column"] - 1]["ours"]["figure"]} if chosen and "beside" in results else None,
             "rank": ours["rank"] if ours else None,
             "systems_measured": len(primary["systems"]) if primary else 0,
             "best_other": {"name": other["name"], "figure": other["figure"]} if other else None,
@@ -1299,7 +1303,7 @@ def external_table(lang, card, current_release, *, mark=False):
                     raise tables.DataError(f'{name}: a count that does not match its value for {entry["name"]}')
                 figure["count"] = (passed, of)
             if "interval" in cell:
-                figure["extra"] = tables.detail(tables.STR[lang], cell, places=entry.get("interval_places", results.get("interval_places", 1)))
+                figure["extra"] = tables.detail(tables.STR[lang], {**cell, "ratio": ratio}, places=entry.get("interval_places", results.get("interval_places", 1)))
             if entry.get("ours") and cell.get("evaluations_at_least"):    # 12-19: a lower bound from eval's merged result files, until a full count exists
                 bound = {"en": "Evaluations on this set: N ≥ {n}<br>A lower bound: earlier reads are only in narrative records.",
                          "he": "הערכות על הקבוצה: ‎N ≥ {n}<br>גבול תחתון: קריאות קודמות מתועדות רק בתיאור."}[lang].format(n=cell["evaluations_at_least"])
