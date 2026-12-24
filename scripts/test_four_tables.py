@@ -274,7 +274,7 @@ class FourTablesTest(unittest.TestCase):
                 self.assertTrue(ours and all(r[1].startswith("heocr 0.4.19") for r in ours), (lang, key))
                 self.assertIn(f.e(note), section, (lang, key))
             external = self.section("external-benchmarks", lang)
-            for card in ("dictarashi", "docatlas-hebrew", "hazefira-historical-press", "churro-ds"):
+            for card in ("dictarashi", "docatlas-hebrew", "churro-ds"):
                 article = external.split(f'id="external-{card}">', 1)[1].split("</article>", 1)[0]
                 names = [re.sub(r"<[^>]+>", "", row.split("<details")[0]) for row in re.findall(r'<tr class="ours"[^>]*><th scope="row">(.*?)</th>', article, re.S)]
                 self.assertEqual(len(names), 1, card)
@@ -283,7 +283,6 @@ class FourTablesTest(unittest.TestCase):
         phrases = {
             "churro-ds": "gives the same character error as heocr 0.4.16 on every page of this set",
             "docatlas-hebrew": "gives exactly the same scored content (blocks and unread regions) on every input of this set as heocr 0.4.16",
-            "hazefira-historical-press": "Its text differs from that of heocr 0.4.16 on 29 of the 34 pages",
             "table-scans-v1": "with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
         }
         candidate = {"docatlas-hebrew"}      # its chain still passes through the 0.4.14 candidate's read
@@ -304,10 +303,6 @@ class FourTablesTest(unittest.TestCase):
                         self.assertIn(identical["en"], row["note"]["en"])
                         self.assertIn(identical["he"], row["note"]["he"])
         self.assertNotIn("37 of the 48", json.dumps(cards))                     # RUN.json's looser count is not the site's (34)
-        # HaZefira: eval's 0.4.17 figures (word F1 95.108, reading-order WER 21.800)
-        hazefira = next(card for card in cards if card["id"] == "hazefira-historical-press")["results"]
-        self.assertEqual(hazefira["source_sha256"], "bbb6c5b448c45ba6e5b479cbf327581ce519d8d1d2e725dfe08ea649973a4eb7")
-        self.assertEqual([cell["value"] for cell in hazefira["rows"][0]["cells"]], [95.11, 21.8])
         # Lead 12-09: every table shows the latest version; no external summary carries the "older version" flag
         cards = [card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card.get("results")]
         for summary in f.external_summaries(cards, self.current):
@@ -325,7 +320,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual(summarize(card["results"]), "behind")                  # eval 12-22: overlap alone doesn't make this gap close
         self.assertEqual(summarize({**card["results"], "overlap_is_close": True}), "behind")     # 0.4.25: from 22.75; NC v1.2: up to 22.58
         wider = json.loads(json.dumps(card["results"]))                         # the rule itself: intervals that do overlap, where a set asks for it
-        next(r for r in wider["rows"] if "NC v1.2" in r["name"]["en"])["cells"][0]["interval"][1] = 23.0
+        next(r for r in wider["rows"] if r["name"]["en"].startswith("Handwriting reader NC v1.2"))["cells"][0]["interval"][1] = 23.0
         self.assertEqual(summarize(wider), "behind")
         self.assertEqual(summarize({**wider, "overlap_is_close": True}), "close")
         self.assertIsNone(f.chosen_ours({**card["results"], "release": self.current}, self.current))     # only the set's own "release" lets a newer row in
@@ -340,9 +335,10 @@ class FourTablesTest(unittest.TestCase):
     def test_sets_read_on_0_4_25_name_its_wheel_and_eval_s_file(self):
         # eval 12-24, FIGURES-1.json (restricted-eval #4123); the other sets follow as they are read
         cards = {card["id"]: card["results"] for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.BORN_DIGITAL, f.BORN_DIGITAL_PDF)] if card.get("results")}
-        self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.25"}, {"glotocr", "omniparsebench", "office-v1", "pdf-d-t"})
+        self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.25"}, {"glotocr", "hazefira-historical-press", "omniparsebench", "office-v1", "pdf-d-t"})
         first, glot = "b766923c19ec772ca0bf6a64afeb68c8d57281b96791a9563a23431a85d4fdd3", "b08b1bfccdb99acc84072396a3c6e108419874a3ee909cf55355b10827601ba6"
-        for key, evaluations, source in (("omniparsebench", 22, first), ("office-v1", 16, first), ("pdf-d-t", 17, first), ("glotocr", 34, glot)):
+        for key, evaluations, source in (("omniparsebench", 22, first), ("office-v1", 16, first), ("pdf-d-t", 17, first), ("glotocr", 34, glot),
+                                         ("hazefira-historical-press", 26, "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363")):
             row, = (row for row in cards[key]["rows"] if row.get("ours"))
             self.assertEqual(row["source_sha256"], source)
             self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {evaluations})
@@ -350,6 +346,7 @@ class FourTablesTest(unittest.TestCase):
                 self.assertTrue(row["name"][lang].startswith("heocr 0.4.25"))
                 self.assertIn("c9ffeb80", row["note"][lang])
         self.assertEqual([cell["count"] for cell in cards["omniparsebench"]["rows"][0]["cells"]], [[10, 18], [12, 12]])
+        self.assertEqual([cell["value"] for cell in cards["hazefira-historical-press"]["rows"][0]["cells"]], [95.3, 22.22])
         self.assertEqual([cell["value"] for cell in cards["glotocr"]["rows"][0]["cells"]], [21.01, 18.64, 11.49, 9.76, 30.52, 27.52, 23.14, 20.08, 11.48, 9.44, 34.8, 30.71])
 
     def test_the_office_files_section_shows_0_4_25_from_its_scorer_file(self):
@@ -441,7 +438,7 @@ class FourTablesTest(unittest.TestCase):
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "Mishkefet v1 (third-party, non-commercial licence)",
                    "Handwriting reader v1.2 (HeOCR, commercial licence)", "Handwriting reader NC v1.2 (HeOCR, NC licence)",
-                   "Handwriting system, --hw-nc, NC v1.1 reader (HeOCR, NC licence)", "Handwriting system, --hw-nc, Mishkefet v1.0 pack (HeOCR, NC licence)",
+                   "Handwriting system, --hw-nc, NC v1.2 reader (HeOCR, NC licence)", "Handwriting system, --hw-nc, Mishkefet v1.0 pack (HeOCR, NC licence)",
                    "Handwriting reader, Mishkefet v1.0 pack (HeOCR, NC licence)",
                    "unstructured", "LibreOffice", "Docling", "MarkItDown", "pandoc", "Azure Read", "Azure Layout", "pdftotext", "pymupdf4llm"}
         our_tables = self.pages["en"].split('<section id="external-benchmarks"', 1)[0]

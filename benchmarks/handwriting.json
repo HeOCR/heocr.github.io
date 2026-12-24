@@ -45,7 +45,7 @@
               22.75,
               33.15
             ],
-            "evaluations": 41
+            "evaluations": 42
           },
           {
             "value": 76.0,
@@ -53,7 +53,7 @@
               67.0,
               83.18
             ],
-            "evaluations": 41
+            "evaluations": 42
           }
         ],
         "note": {
@@ -63,29 +63,29 @@
       },
       {
         "name": {
-          "en": "Handwriting system, --hw-nc, NC v1.1 reader (HeOCR, NC licence)",
-          "he": "מערכת כתב יד, ‎--hw-nc‏, קורא NC v1.1 (HeOCR, רישיון לא מסחרי)"
+          "en": "Handwriting system, --hw-nc, NC v1.2 reader (HeOCR, NC licence)",
+          "he": "מערכת כתב יד, ‎--hw-nc‏, קורא NC v1.2 (HeOCR, רישיון לא מסחרי)"
         },
-        "source_sha256": "11cb5e76455d306b773daf3ef062364d1cf436885c906e6fce432e37910a4ede",
+        "source_sha256": "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363",
         "cells": [
           {
-            "value": 33.31,
+            "value": 19.41,
             "interval": [
-              25.43,
-              44.78
+              14.46,
+              23.07
             ]
           },
           {
-            "value": 70.65,
+            "value": 53.99,
             "interval": [
-              61.69,
-              81.35
+              43.8,
+              61.33
             ]
           }
         ],
         "note": {
-          "en": "Whole system on the same 225 lines, forced to the non-commercial handwriting reader with the flag --hw-nc (heocr 0.4.18 command line). CC BY-NC-SA. It returned no text for 5 of the 225 lines; they count as errors.",
-          "he": "מערכת שלמה על אותן 225 שורות, כשהקורא הלא־מסחרי לכתב יד נכפה בדגל ‎--hw-nc‏ (שורת הפקודה של heocr 0.4.18). CC BY-NC-SA. ל־5 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+          "en": "Whole system on the same 225 lines: heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…) with the non-commercial handwriting reader NC v1.2, switched on with the flag --hw-nc, and everything else at default settings. CC BY-NC-SA. It returned no text for 5 of the 225 lines; they count as errors.",
+          "he": "מערכת שלמה על אותן 225 שורות: heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…) עם הקורא הלא־מסחרי לכתב יד NC v1.2, שמופעל בדגל ‎--hw-nc‏, וכל השאר בהגדרות ברירת המחדל. CC BY-NC-SA. ל־5 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         }
       },
       {
