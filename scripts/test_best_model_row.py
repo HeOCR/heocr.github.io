@@ -1,5 +1,6 @@
 """Shay 12-13: every benchmark table shows two heocr rows, the system (newest release, defaults) and our best single model
 read directly on that set, drawn from benchmarks/best-models.json. These tests use fixture figures, never eval's."""
+import json
 import re
 import sys
 import unittest
@@ -37,6 +38,8 @@ class BestModelRowTest(unittest.TestCase):
         f.RENDERED.clear()
         data, config, scores = tables.load(), m.load_config(), m.load_scores()
         cls.version = data["heocr_version"]
+        # the handwriting set names its own release
+        cls.versions = {"external-ivritai-handwriting-table": json.loads(f.HANDWRITING.read_text(encoding="utf-8"))["results"]["release"]}
         cls.pages = {lang: tables.page(lang, data, config, scores, f.load_combined()) for lang in ("he", "en")}
         f.BEST_MODEL_DATA = {}
         f.RENDERED.clear()
@@ -49,7 +52,7 @@ class BestModelRowTest(unittest.TestCase):
             self.assertEqual(len(rows), 2, table_id)
             labels = [label for label, _ in rows]
             self.assertTrue(any(f'heocr best model: {entry["model"]} v{entry["version"]}' in label for label in labels), table_id)
-            self.assertTrue(any(f"heocr {self.version}" in label for label in labels), table_id)
+            self.assertTrue(any(f"heocr {self.versions.get(table_id, self.version)}" in label for label in labels), table_id)
             self.assertEqual(len(ours_rows(table(self.plain, table_id))), 1, table_id)
 
     def test_hebrew_label(self):
