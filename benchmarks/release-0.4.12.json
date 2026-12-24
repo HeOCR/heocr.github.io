@@ -70,24 +70,24 @@
     },
     "literature": {
       "by_book": {
-        "evaluations": 40,
+        "evaluations": 42,
         "interval": [
-          1.6368724891821833,
-          8.505713232583856
+          1.64,
+          8.51
         ],
         "source": {
-          "path": "site-handoff/cells-0419-20261222/cells.json",
+          "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
           "pointers": {
             "interval": [
-              "/changes/3/new_0419_percent/1",
-              "/changes/3/new_0419_percent/2"
+              "/pby_h_unpointed_55/chosen_literature/ci95_by_book/0",
+              "/pby_h_unpointed_55/chosen_literature/ci95_by_book/1"
             ],
             "scale": 1,
-            "value": "/changes/3/new_0419_percent/0"
+            "value": "/pby_h_unpointed_55/chosen_literature/cer"
           },
-          "sha256": "58fea41d05adabe625dc6ba25b48c6861681dedf373c4ef5b6178ae54809f6d7"
+          "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
         },
-        "value": 4.015536642485863
+        "value": 4.02
       },
       "pages": {
         "value": 55,
@@ -101,24 +101,24 @@
         }
       },
       "pointed": {
-        "evaluations": 48,
+        "evaluations": 50,
         "interval": [
-          8.861760490288143,
-          13.81297426827181
+          8.02,
+          15.17
         ],
         "source": {
-          "path": "heocr-restricted-eval/records/heocr_0419_release_read_2026-12-19/per_arm/pointed-perarm.json",
+          "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
           "pointers": {
             "interval": [
-              "/aggregates/niqqud_kept/candidate_ci95/0",
-              "/aggregates/niqqud_kept/candidate_ci95/1"
+              "/pby_h_pointed_24/ci95/0",
+              "/pby_h_pointed_24/ci95/1"
             ],
-            "scale": 100,
-            "value": "/aggregates/niqqud_kept/candidate"
+            "scale": 1,
+            "value": "/pby_h_pointed_24/cer_points_kept"
           },
-          "sha256": "58e171065779a48d4ad690eda7edbed38c3d631158e0ceee89ab74ba67ec23da"
+          "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
         },
-        "value": 11.384631534747008
+        "value": 11.76
       },
       "pointed_pages": {
         "value": 24,
@@ -132,24 +132,24 @@
         }
       },
       "unpointed": {
-        "evaluations": 40,
+        "evaluations": 42,
         "interval": [
-          1.7188341612304745,
-          6.797052154195011
+          1.72,
+          6.8
         ],
         "source": {
-          "path": "site-handoff/cells-0419-20261222/cells.json",
+          "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
           "pointers": {
             "interval": [
-              "/changes/2/new_0419_percent/1",
-              "/changes/2/new_0419_percent/2"
+              "/pby_h_unpointed_55/chosen_literature/ci95_by_work/0",
+              "/pby_h_unpointed_55/chosen_literature/ci95_by_work/1"
             ],
             "scale": 1,
-            "value": "/changes/2/new_0419_percent/0"
+            "value": "/pby_h_unpointed_55/chosen_literature/cer"
           },
-          "sha256": "58fea41d05adabe625dc6ba25b48c6861681dedf373c4ef5b6178ae54809f6d7"
+          "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
         },
-        "value": 4.015536642485863
+        "value": 4.02
       }
     }
   },
@@ -740,6 +740,68 @@
               "sha256": "58fea41d05adabe625dc6ba25b48c6861681dedf373c4ef5b6178ae54809f6d7"
             },
             "value": 4.015536642485863
+          }
+        },
+        "0.4.25": {
+          "unpointed": {
+            "evaluations": 42,
+            "interval": [
+              1.72,
+              6.8
+            ],
+            "source": {
+              "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
+              "pointers": {
+                "interval": [
+                  "/pby_h_unpointed_55/chosen_literature/ci95_by_work/0",
+                  "/pby_h_unpointed_55/chosen_literature/ci95_by_work/1"
+                ],
+                "scale": 1,
+                "value": "/pby_h_unpointed_55/chosen_literature/cer"
+              },
+              "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
+            },
+            "value": 4.02
+          },
+          "by_book": {
+            "evaluations": 42,
+            "interval": [
+              1.64,
+              8.51
+            ],
+            "source": {
+              "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
+              "pointers": {
+                "interval": [
+                  "/pby_h_unpointed_55/chosen_literature/ci95_by_book/0",
+                  "/pby_h_unpointed_55/chosen_literature/ci95_by_book/1"
+                ],
+                "scale": 1,
+                "value": "/pby_h_unpointed_55/chosen_literature/cer"
+              },
+              "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
+            },
+            "value": 4.02
+          },
+          "pointed": {
+            "evaluations": 50,
+            "interval": [
+              8.02,
+              15.17
+            ],
+            "source": {
+              "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
+              "pointers": {
+                "interval": [
+                  "/pby_h_pointed_24/ci95/0",
+                  "/pby_h_pointed_24/ci95/1"
+                ],
+                "scale": 1,
+                "value": "/pby_h_pointed_24/cer_points_kept"
+              },
+              "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
+            },
+            "value": 11.76
           }
         }
       },

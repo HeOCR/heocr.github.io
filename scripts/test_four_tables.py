@@ -28,6 +28,8 @@ class FourTablesTest(unittest.TestCase):
 # sets that name their own release (eval 12-22, 12-24), by page section
         cls.own_readers = {key: f'heocr {results["release"]}' for key, path in (("handwriting", f.HANDWRITING), ("office-files", f.BORN_DIGITAL), ("pdf-files", f.BORN_DIGITAL_PDF), ("table-scans", f.TABLE_SCANS))
                            if (results := json.loads(path.read_text(encoding="utf-8"))["results"]).get("release")}
+        cls.print_release = f.print_release()                                     # old books and literature: a chosen-kind row and a defaults row
+        cls.own_readers["old-books"] = cls.print_reader = f'heocr {cls.print_release["version"]}'
         cls.own_readers["modern"] = cls.modern_reader = f'heocr {cls.combined["heocr_release"]["version"]}'      # its own data file
         cls.pages = {lang: tables.page(lang, cls.data, cls.config, cls.scores, cls.combined) for lang in ("he", "en")}
 
@@ -229,8 +231,10 @@ class FourTablesTest(unittest.TestCase):
             our_tables = html.split('<section id="external-benchmarks"', 1)[0]
             wide = re.search(r'<section id="wide" .*?</section>', our_tables, re.S).group(0)
             literature = re.search(r'<section id="literature" .*?</section>', our_tables, re.S).group(0)
-            for table in re.findall(r"<table>.*?</table>", wide + literature, re.S):   # one heocr row: this release (Shay 12-09)
+            for table in re.findall(r"<table>.*?</table>", wide, re.S):   # one heocr row: this release (Shay 12-09)
                 self.assertEqual([r[1].split(" ")[1] for r in self.rows(table) if r[1].startswith("heocr")], [self.current])
+            for table in re.findall(r"<table>.*?</table>", literature, re.S):   # the print kind chosen, and the defaults (Shay 12-13, 12-17)
+                self.assertEqual([r[1].split(" ")[1] for r in self.rows(table) if r[1].startswith("heocr")], [self.print_release["version"]] * 2)
             our_tables = our_tables.replace(wide, "").replace(literature, "")
             own = {key: re.search(rf'<section id="{key}" .*?</section>', our_tables, re.S).group(0) for key in self.own_readers}
             external = html.split('<section id="external-benchmarks"', 1)[1]
@@ -239,8 +243,8 @@ class FourTablesTest(unittest.TestCase):
             for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
                 rows = self.rows(table)
                 ours = [r for r in rows if "ours" in r[0]]
-                self.assertEqual(len(ours), 1, (lang, [r[1] for r in rows]))
-                self.assertNotIn("extra", ours[0][0])
+                self.assertEqual(len(ours), 2 if table in own["old-books"] else 1, (lang, [r[1] for r in rows]))
+                self.assertFalse(any("extra" in r[0] for r in ours))
                 self.assertEqual([r[1] for r in rows if r[1].lower().startswith("heocr") and "ours" not in r[0]], [], lang)
                 named = tuple(self.own_readers[key] for key in own if table in own[key]) or (self.current_reader, self.previous_reader)
                 self.assertTrue(ours[0][1].startswith(named), ours[0][1])
@@ -272,8 +276,8 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual("0.4.12" in note, key != "wide", (lang, key))                 # wide: 0.4.17's own figures
                 section = re.sub(r"<[^>]+>", "", self.section(key, lang))
                 ours = [r for r in self.rows(self.section(key, lang)) if "ours" in r[0]]
-                self.assertTrue(ours and all(r[1].startswith(self.modern_reader if key == "modern" else "heocr 0.4.19") for r in ours), (lang, key))
-                self.assertEqual(f.e(note) in section, key != "modern", (lang, key))            # that section has its own release's note
+                self.assertTrue(ours and all(r[1].startswith({"modern": self.modern_reader, "wide": "heocr 0.4.19"}.get(key, self.print_reader)) for r in ours), (lang, key))
+                self.assertEqual(f.e(note) in section, key == "wide", (lang, key))            # the others have their own release's note
             external = self.section("external-benchmarks", lang)
             for card in ("churro-ds",):
                 article = external.split(f'id="external-{card}">', 1)[1].split("</article>", 1)[0]
@@ -283,7 +287,6 @@ class FourTablesTest(unittest.TestCase):
         # every card row is named 0.4.17, names its wheel and says how its output relates to the figures shown, in both languages
         phrases = {
             "churro-ds": "gives the same character error as heocr 0.4.16 on every page of this set",
-            "table-scans-v1": "with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
         }
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.BORN_DIGITAL, f.BORN_DIGITAL_PDF, f.TABLE_SCANS)]     # handwriting has its own release and test
         for card in cards:
@@ -719,18 +722,24 @@ class FourTablesTest(unittest.TestCase):
             for docs in ("all", "office", "hard"):
                 self.assertNotIn("Gemma 4 31B", self.view(docs, "P"))
 
-    def test_the_combined_and_old_figures_are_0_4_19s_own(self):
-        # 12-22, eval: official publications, the combined view, old books and unpointed literature show 0.4.19's own figures
-        cells = self.config["cells"]
-        kept = self.release["kept"]["literature"]["ours"][self.current]
+    def test_old_books_and_literature_are_0_4_25s_own_with_the_kind_chosen_and_with_defaults(self):
+        # 12-24, eval (restricted-eval FIGURES-8.json)
+        self.assertEqual(self.print_release["version"], "0.4.25")
+        cells, columns = self.config["cells"], self.combined["views"]
+        kept = self.release["kept"]["literature"]["ours"][self.print_release["version"]]
         self.assertEqual(round(self.release["kept"]["literature"]["ours"]["0.4.12"]["unpointed"]["value"], 2), 3.88)    # its own entry stays
-        self.assertEqual([round(cells[k]["value"], 2) for k in (f"p-hist-open|{f.HEOCR}|filtered", f"p-hist-open|{f.HEOCR}|all",
-                                                                    f"pby-h-open|{f.HEOCR}|consonantal")], [12.65, 12.83, 4.02])
         self.assertEqual({kept[c]["value"] for c in ("unpointed", "by_book")}, {cells[f"pby-h-open|{f.HEOCR}|consonantal"]["value"]})
-        columns = self.combined["views"]
-        for lang, own in (("en", "0.4.19's own"), ("he", "של 0.4.19 עצמה")):
-            for key in ("old-books", "literature"):
-                self.assertIn(own, f.runs_note(self.data, key)[lang].replace("{{", "").replace("}}", ""), (lang, key))
+        for lang, tags in (("en", ("print kind chosen", "defaults")), ("he", ("סוג הדפוס נבחר", "ברירות מחדל"))):
+            for section, wanted in (("old-books", (["12.64%"], ["15.02%"])), ("literature", (["4.02%", "11.76%"], ["5.34%", "11.76%"]))):
+                ours = [r for r in self.rows(self.section(section, lang)) if "ours" in r[0]]
+                self.assertEqual([self.values(r[3]) for r in ours], [list(w) for w in wanted], (lang, section))
+                for row, tag in zip(ours, tags):
+                    self.assertIn(tag, row[1] + row[2])
+            for flag in ("--ocr-model old-print", "--ocr-model modern-literature", "--ocr-model pointed"):      # each chosen row names its setting
+                self.assertIn(flag, self.section("old-books", lang) + self.section("literature", lang))
+            glance = re.search(r'<section id="at-a-glance".*?</section>', self.pages[lang], re.S).group(0)      # the card says its row is a chosen kind
+            self.assertEqual([glance.count(f.TEXT[lang][k]) for k in ("old_chosen", "lit_chosen")], [1, 1])
+        for lang in ("en", "he"):
             note = f.e(columns["official"]["all_lines_note"][lang])                # every line counted: once, on the ordered measure
             self.assertEqual(self.pages[lang].count(note), 1)
             self.assertIn(note, self.view("official", "P", lang))
@@ -821,13 +830,13 @@ class FourTablesTest(unittest.TestCase):
                 self.assertNotIn("historical-benchmark", html)
                 self.assertEqual(html.count("<table"), 1)
                 self.assertIn(str(kept["earlier_pages"]), html)
-                ours = {r[1].split(" ")[1]: r for r in self.rows(html) if "ours" in r[0]}
-                self.assertEqual(sorted(ours), [self.current])
+                ours = {r[1].split(" ")[1]: r for r in reversed(self.rows(html)) if "ours" in r[0]}      # the row with the print kind chosen
+                self.assertEqual(sorted(ours), [self.print_release["version"]])
                 self.assertNotIn("identical text" if lang == "en" else "טקסט זהה", html)
                 caveat = self.config["sets"]["pby-h-open"]["view_notes"][f'heocr-{self.release["previous_version"]}'][0][lang]
-                self.assertIn(f.e(caveat), ours[self.current][2])
+                self.assertIn(f.e(caveat), ours[self.print_release["version"]][2])
                 for version, row in ours.items():                            # the shown release's own figures
-                    self.assertEqual(self.values(row[3])[:1], [f'{kept["ours"][self.current]["unpointed"]["value"]:.2f}%'])
+                    self.assertEqual(self.values(row[3])[:1], [f'{kept["ours"][self.print_release["version"]]["unpointed"]["value"]:.2f}%'])
 
     def test_the_identical_text_line_needs_equal_counts(self):
         import kept_rows

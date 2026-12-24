@@ -39,7 +39,8 @@ class BestModelRowTest(unittest.TestCase):
         data, config, scores = tables.load(), m.load_config(), m.load_scores()
         cls.version = data["heocr_version"]
         # the handwriting set names its own release
-        cls.versions = {"external-ivritai-handwriting-table": json.loads(f.HANDWRITING.read_text(encoding="utf-8"))["results"]["release"]}
+        cls.versions = {"external-ivritai-handwriting-table": json.loads(f.HANDWRITING.read_text(encoding="utf-8"))["results"]["release"],
+                        "p-hist-open-table": f.print_release()["version"]}
         cls.pages = {lang: tables.page(lang, data, config, scores, f.load_combined()) for lang in ("he", "en")}
         f.BEST_MODEL_DATA = {}
         f.RENDERED.clear()
@@ -49,11 +50,12 @@ class BestModelRowTest(unittest.TestCase):
     def test_two_heocr_rows_where_the_data_has_a_best_model(self):
         for table_id, entry in FIXTURE.items():
             rows = ours_rows(table(self.pages["en"], table_id))
-            self.assertEqual(len(rows), 2, table_id)
+            extra = 1 if table_id == "p-hist-open-table" else 0      # that table also has our row with default settings
+            self.assertEqual(len(rows), 2 + extra, table_id)
             labels = [label for label, _ in rows]
             self.assertTrue(any(f'heocr best model: {entry["model"]} v{entry["version"]}' in label for label in labels), table_id)
             self.assertTrue(any(f"heocr {self.versions.get(table_id, self.version)}" in label for label in labels), table_id)
-            self.assertEqual(len(ours_rows(table(self.plain, table_id))), 1, table_id)
+            self.assertEqual(len(ours_rows(table(self.plain, table_id))), 1 + extra, table_id)
 
     def test_hebrew_label(self):
         html = table(self.pages["he"], "p-hist-open-table")

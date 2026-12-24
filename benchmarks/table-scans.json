@@ -32,32 +32,33 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.19",
-     "he": "heocr 0.4.19"
+     "en": "heocr 0.4.25",
+     "he": "heocr 0.4.25"
     },
     "ours": true,
     "cells": [
      {
-      "value": 93.0,
+      "value": 93.32,
       "interval": [
-       88.1,
-       96.1
+       88.84,
+       96.26
       ],
-      "evaluations": 14
+      "evaluations": 15
      },
      {
-      "value": 98.1,
+      "value": 98.07,
       "interval": [
-       90.7,
+       90.65,
        98.7
       ],
-      "evaluations": 14
+      "evaluations": 15
      }
     ],
     "note": {
-     "en": "heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives the same text and status as heocr 0.4.18 on all 48 pages, so every figure is unchanged. heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives the same text and status as heocr 0.4.17 on all 48 pages, so every figure is unchanged. Read with the 0.4.17 wheel (SHA-256 7be3da77…), default settings, with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
-     "he": "heocr 0.4.19 (קובץ ה־wheel שפורסם, SHA-256 f387c08e…) מפיקה אותו טקסט ואותו סטטוס כמו heocr 0.4.18 בכל 48 העמודים, ולכן כל נתון נשאר ללא שינוי. heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) מפיקה אותו טקסט ואותו סטטוס כמו heocr 0.4.17 בכל 48 העמודים, ולכן כל נתון נשאר ללא שינוי. נקרא עם קובץ ה־wheel של 0.4.17 (SHA-256 7be3da77…), בהגדרות ברירת המחדל, עם המודלים המצורפים ועם קורא הטבלאות (heocr_lines_table.onnx, קורא טבלאות v1.0, SHA-256 17990456…), שמורד בשימוש הראשון. קורא הטבלאות קרא את התאים ב־34 מתוך 48 העמודים."
-    }
+     "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…), default settings.",
+     "he": "heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…), בהגדרות ברירת המחדל."
+    },
+    "source_sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
    },
    {
     "name": {
@@ -114,6 +115,7 @@
      "he": "שירות ענן בתשלום, קריאה אחת לכל עמוד."
     }
    }
-  ]
+  ],
+  "release": "0.4.25"
  }
 }

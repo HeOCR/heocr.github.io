@@ -45,7 +45,7 @@ def card_from_table(spec, table, version):
     """A card in external-benchmarks.json's shape from the rows a table on this page drew (values in percent)."""
     column, rows = spec["column"], []
     for row in table["rows"]:
-        if row.get("best_model"):             # the summary counts heocr once: the system row
+        if row.get("best_model") or row.get("in_summary") is False:             # the summary counts heocr once
             continue
         figure = row["figures"].get(column, {})
         if "value" not in figure:
