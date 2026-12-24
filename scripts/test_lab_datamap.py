@@ -143,6 +143,18 @@ class LabMap(unittest.TestCase):
                         self.assertIn(target, ids)
                         self.assertEqual(source == "counts", target in ("dev", "test"))
 
+    def test_posts_list(self):
+        for lang in lab.shell.LANGS:
+            page = lab.page(lang, self.lock, self.tests)
+            block = re.search(r'<nav class="posts".*?</nav>', page, re.S)[0]
+            self.assertLess(page.index(block), page.index("<h1>"))
+            dates = re.findall(r'datetime="([^"]+)"', block)
+            self.assertEqual(dates, sorted(dates, reverse=True))
+            self.assertEqual(re.findall(r'href="([^"]+)"', block), ["../synthetic-handwriting.html", "#data-map"])
+            self.assertIn(' id="data-map"', page)
+            post = (lab.ROOT / lab.shell.site_path(lang, "hw-synthetic")).read_text()
+            self.assertIn('<a href="lab/" aria-current="page">', post)
+
     def test_stages_and_units(self):
         training = self.lock["training"]
         self.assertIn("samples", training["reader-modern"]["train"])

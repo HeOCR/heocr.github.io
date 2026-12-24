@@ -6,6 +6,7 @@ on:
       - 'en/lab/**'
       - 'lab.*'
       - 'scripts/*lab*'
+      - 'scripts/build_hw_synthetic.py'
       - 'scripts/shell.py'
       - '.github/workflows/lab.yml'
   push:
@@ -16,6 +17,7 @@ on:
       - 'en/lab/**'
       - 'lab.*'
       - 'scripts/*lab*'
+      - 'scripts/build_hw_synthetic.py'
       - '.github/workflows/lab.yml'
       - 'scripts/four_tables.py'
       - 'scripts/main_sets.py'

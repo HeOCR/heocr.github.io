@@ -156,7 +156,7 @@ def head(lang: str, title: str, desc: str | None, page: str) -> str:
 def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_link: tuple[str, str] | None = None) -> str:
     t = STR[lang]
     other = "he" if lang == "en" else "en"
-    current = "bench" if page == "bench_models" else page        # the per-model tables sit under the Benchmarks entry
+    current = {"bench_models": "bench", "hw-synthetic": "lab"}.get(page, page)   # per-model tables sit under Benchmarks, Lab posts under Lab
     nav = "".join(f'<a href="{_rel(lang, lang, k)}"{" aria-current=\"page\"" if k == current else ""}>{t["nav"][k]}</a>' for k in nav_items)
     if section_link:
         href, label = section_link

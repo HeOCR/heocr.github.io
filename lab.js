@@ -148,7 +148,7 @@
     };
   });
   switchTo(location.hash);
-  addEventListener("hashchange", () => { if (location.hash !== "#main") switchTo(location.hash); });
+  addEventListener("hashchange", () => { if (!["#main", "#data-map"].includes(location.hash)) switchTo(location.hash); });
   new MutationObserver(draw).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
   document.fonts.ready.then(draw);
 })();
