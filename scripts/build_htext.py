@@ -1,16 +1,18 @@
-"""Build htext.html (Hebrew, root) and en/htext.html from htext/corpora.json.
+"""The text corpora section of the datasets page (datasets.html#text, en/datasets.html#text), from htext/corpora.json.
 
-    python3 scripts/build_htext.py                       # write both pages
-    python3 scripts/build_htext.py --check               # exit 1 if a committed page is out of date
+It was a page of its own, htext.html, until December 2026; build_redirects.py keeps the old addresses working, and the
+section keeps the old page's anchors.
+
+    python3 scripts/build_htext.py                       # write htext/line_counts.json and the datasets pages
+    python3 scripts/build_htext.py --check               # exit 1 if one of them is out of date
     python3 scripts/build_htext.py --import-card pby PATH/corpus_card.json
                                                          # refresh one corpus's counts from its htext card, then build
 
-Standard library only. The markup follows the "Bounding Box" design (design/brand-handover/site/htext.html): styles are
-site.css and the shell is scripts/shell.py, as on every page.
+Standard library only. Styles are in site.css.
 When htext publishes a corpus or a new version, add or update its entry in corpora.json (counts come from the
 corpus card in HeOCR/htext, data/<corpus>/<version>/corpus_card.json), then rebuild.
 
-Line counts follow one rule, shared with index.html and datasets (FIX-03, site review 2): a repository's lines are
+Line counts follow one rule, shared with the home page (FIX-03, site review 2): a repository's lines are
 the sum over its live releases (not withdrawn, not superseded by a later release's `previous`) of every published
 file, pointed and unpointed counted separately, leaving out the Israel + US variant (a subset of the Israel files).
 The builder writes the result to htext/line_counts.json (`repositories[<HF repo id>]`: lines, unpointed, pointed,
@@ -22,8 +24,7 @@ import argparse, html, json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_datasets import load_catalog, release_links, statistic, version_history, version_name
-import shell  # noqa: E402  (head, header, footer: one source for every page)
+import shell  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "htext" / "corpora.json"
@@ -31,15 +32,11 @@ COUNTS = ROOT / "htext" / "line_counts.json"
 
 T = {
     "en": {
-        "title": "htext",
-        "desc": "htext: openly licensed Hebrew text for training Hebrew OCR, in three releases (CC0, CC BY, CC BY-SA), with a rights record for every entry.",
         "lede_strong": "Open Hebrew text for training OCR recognizers.",
-        "lede_pointer": "Looking to extract text from a file or an image? Go to the <a href=\"download.html\">download page</a>. This page is for people who build or train models.",
         "lede": "htext holds {lines} lines of Hebrew text, plain and with niqqud. Every work or document carries its own rights record: its status in Israel and in the US, its licence and its credit line. htext is published as three releases, one per licence (CC0, CC BY, CC BY-SA), so you can pick the terms you need; the core release, htext-cc0, can be used without conditions.",
         "total_note": "The total adds the line counts of the three published releases (htext-cc0 v1.3, htext-by, htext-by-sa); they are de-duplicated builds from component versions that differ slightly from today’s source repositories, so the per-source counts differ from it slightly.",
         "updated": "Updated {d}. Figures come from each corpus card and are rebuilt from <a href=\"{json}\">corpora.json</a>.",
-        "toc": [("releases", "Releases"), ("what", "What htext is"), ("corpora", "Corpora"), ("rights", "Rights"), ("use", "Download and use"),
-                ("credit", "Credit"), ("licence", "Licence")],
+        "what_h": "What htext is",
         "what_p": [
             "htext collects Hebrew text whose rights are clear enough to publish openly, and turns it into training lines for "
             "<a href=\"https://github.com/HeOCR/hocrsyngen\">hocrsyngen</a>, HeOCR's synthetic page generator. The generator "
@@ -52,9 +49,6 @@ T = {
         "stat_lines": "lines", "stat_works": "works", "stat_works_laws": "works and laws", "stat_works_laws_books": "works, laws and books", "stat_corpora": "corpus versions", "stat_corpus": "corpus version", "stat_bytes": "of text",
         "corpora_h": "Text sources",
         "versions": "Versions",
-        "releases_h": "Releases",
-        "releases_p": "Choose a collection by licence. Each source keeps its own release history and rights record.",
-        "tier_pending": "Publication pending",
         "c_in": "Release",
         "planned_h": "Planned sources",
         "planned_p": "Sources being prepared. Each is published only after its rights are checked entry by entry.",
@@ -90,15 +84,11 @@ T = {
         "mb": "{x} MB",
     },
     "he": {
-        "title": "htext",
-        "desc": "htext: טקסט עברי ברישיונות פתוחים לאימון OCR עברי, בשלוש גרסאות (CC0,‏ CC BY,‏ CC BY-SA), עם רישום זכויות לכל פריט.",
         "lede_strong": "טקסט עברי פתוח לאימון מנועי זיהוי תווים (OCR).",
-        "lede_pointer": "מחפשים לחלץ טקסט מקובץ או מתמונה? עברו ל<a href=\"download.html\">עמוד ההורדה</a>. העמוד הזה מיועד למי שבונה או מאמן מודלים.",
         "lede": "htext מרכז {lines} שורות טקסט עברי, עם ניקוד ובלעדיו. לכל יצירה או מסמך יש רישום זכויות משלו: מעמדו בישראל ובארה\"ב, הרישיון שלו ושורת הקרדיט שלו. htext מתפרסם בשלוש גרסאות, אחת לכל רישיון (CC0,‏ CC BY,‏ CC BY-SA), כדי שתוכלו לבחור את התנאים שמתאימים לכם; גרסת הליבה, htext-cc0, ניתנת לשימוש בלי תנאים.",
         "total_note": "הסכום מחבר את מספרי השורות של שלוש הגרסאות שפורסמו (htext-cc0 v1.3, htext-by, htext-by-sa); אלה בניות ללא כפילויות מגרסאות רכיבים שנבדלות מעט ממאגרי המקור של היום, ולכן סכום המספרים לפי מקור שונה ממנו מעט.",
         "updated": "עודכן ב־{d}. המספרים לקוחים מכרטיס כל מאגר ונבנים מחדש מתוך <a href=\"{json}\">corpora.json</a>.",
-        "toc": [("releases", "גרסאות"), ("what", "מה זה htext"), ("corpora", "מאגרים"), ("rights", "זכויות"), ("use", "הורדה ושימוש"),
-                ("credit", "קרדיט"), ("licence", "רישיון")],
+        "what_h": "מה זה htext",
         "what_p": [
             "htext אוסף טקסט עברי שזכויותיו ברורות דיין לפרסום פתוח, והופך אותו לשורות אימון עבור "
             "<a href=\"https://github.com/HeOCR/hocrsyngen\">hocrsyngen</a>, מחולל העמודים הסינתטיים של HeOCR. המחולל "
@@ -111,9 +101,6 @@ T = {
         "stat_lines": "שורות", "stat_works": "יצירות", "stat_works_laws": "יצירות וחוקים", "stat_works_laws_books": "יצירות, חוקים וספרים", "stat_corpora": "גרסאות מאגר", "stat_corpus": "גרסת מאגר", "stat_bytes": "טקסט",
         "corpora_h": "מקורות הטקסט",
         "versions": "גרסאות",
-        "releases_h": "גרסאות",
-        "releases_p": "בחרו אוסף לפי רישיון. לכל מקור נשמרים היסטוריית הגרסאות ורישום הזכויות שלו.",
-        "tier_pending": "טרם פורסם",
         "c_in": "גרסת htext",
         "planned_h": "מקורות מתוכננים",
         "planned_p": "מקורות בהכנה. כל אחד מתפרסם רק אחרי שזכויותיו נבדקו פריט אחר פריט.",
@@ -186,7 +173,7 @@ def corpus_version(c: dict, rel: dict, lang: str) -> str:
     t = T[lang]
     out = []
     w = out.append
-    w(f'<h4 id="{e(c["id"])}">{e(c["name"][lang])}</h4>\n')
+    w(f'<h5 id="{e(c["id"])}">{e(c["name"][lang])}</h5>\n')
     if c.get("withdrawn"):
         w(f'<span class="status">{e(t["c_status_withdrawn"])}</span>\n')
         pass                                                  # the withdrawal reason sentence is not shown (Shay, 2026-12-06)
@@ -271,7 +258,7 @@ def source_card(versions: list[dict], rel: dict, lang: str, counts: dict) -> str
             latest.setdefault(repo_of(c), c)
 
     versions_label = e(t["versions"])
-    out = [f'<article class="card source-card"><h3>{e(title)}</h3>\n']
+    out = [f'<article class="card source-card"><h4>{e(title)}</h4>\n']
     for repo, c in latest.items():
         r = counts["repositories"][repo]
         label = e(rel[c["htext_release"]]["licence"]["name"])
@@ -331,64 +318,43 @@ def line_counts(R: dict) -> dict:
             "total": total, "repositories": dict(sorted(repos.items()))}
 
 
-def tier_cards(releases: list[dict], catalog: dict, lang: str) -> str:
+def intro(lang: str, catalog: dict) -> str:
+    """What htext is in a few lines, above the cards of its three releases."""
     t = T[lang]
+    R = json.loads(DATA.read_text(encoding="utf-8"))
+    return (f'<p class="text-intro"><b>{e(t["lede_strong"])}</b> {e(t["lede"].format(lines=n(total_lines(R, catalog))))}</p>\n'
+            f'<p class="sub" id="releases">{t["updated"].format(d=e(R["updated"]), json=shell.prefix(lang) + "htext/corpora.json")}</p>')
+
+
+def total_lines(R: dict, catalog: dict) -> int:
+    """The headline: the three published releases' own totals."""
     by_id = {row["id"]: row for row in catalog["datasets"]}
-    out = [f'<section id="releases">\n<h2>{e(t["releases_h"])}</h2>\n'
-           f'<p>{e(t["releases_p"])}</p>\n<div class="grid">\n']
-    for release in releases:
-        name = release["name"]
-        licence = release["licence"]
-        row = by_id.get(f"HeOCR/{name}")
-        version = version_name(row) if row else ""
-        edition = f' · <bdi dir="ltr">{e(version)}</bdi>' if version else ""
-        out.append(f'<article class="card catalog-card"><h3><bdi dir="ltr">{e(name)}</bdi></h3>\n'
-                   f'<p>{e(release["contents"][lang])}</p>\n'
-                   f'<div class="catalog-licence"><a href="{e(licence["url"])}">'
-                   f'{e(licence["name"])}</a>{edition}</div>\n')
-        if row:
-            if row["counts"]["lines"] is not None:
-                out.append(f'<div class="meta"><span>{statistic("lines", row["counts"]["lines"], lang)}</span></div>\n')
-            out.append(f'<div class="row" dir="ltr">{release_links(row, latest_only=True)}</div>\n')
-            out.append(version_history(row, [], lang))
-        else:
-            out.append(f'<div class="catalog-licence">{e(t["tier_pending"])}</div>\n')
-        out.append('</article>\n')
-    out.append('</div>\n</section>\n')
-    return "".join(out)
+    return sum(by_id[f"HeOCR/{r['name']}"]["counts"]["lines"] for r in R["releases"])
 
 
-def page(lang: str, R: dict, catalog: dict) -> str:
+def section(lang: str, catalog: dict) -> str:
+    """Everything below the release cards, each part closed until it is opened."""
     t = T[lang]
-    pre = shell.prefix(lang)
-    json_href = f"{pre}htext/corpora.json"
+    R = json.loads(DATA.read_text(encoding="utf-8"))
     C = R["corpora"]
     live = [c for c in C if not c.get("withdrawn")]
     counts = line_counts(R)
-    by_id = {row["id"]: row for row in catalog["datasets"]}
-    published = [by_id.get(f"HeOCR/{r['name']}") for r in R["releases"]]
-    if all(row and row["counts"]["lines"] is not None for row in published):       # the headline is the three published releases' own totals
-        counts = {**counts, "total": {**counts["total"], "lines": sum(row["counts"]["lines"] for row in published)}}
     out = []
     w = out.append
-    w(shell.head(lang, e(t["title"]), e(t["desc"]), "htext"))
-    w(shell.header(lang, "htext"))
-    w(shell.page_head(e(t["title"]), f'<p class="lede"><b>{e(t["lede_strong"])}</b></p>\n'
-                                      f'<p class="note">{t["lede_pointer"]}</p>\n'
-                                      f'<p class="lede">{e(t["lede"].format(lines=n(counts["total"]["lines"])))}</p>\n'
-                                      f'<p class="note">{t["updated"].format(d=e(R["updated"]), json=json_href)}</p>'))
-    w(shell.toc(lang, [(i, e(h), None) for i, h in t["toc"]]))
-    w('<main id="main" class="wrap doc ht">\n')
+
+    def part(key: str, title: str) -> None:
+        w(f'<details class="catalog-sources" id="{key}">\n<summary>{e(title)}</summary>\n')
+
+    w('<div class="text-corpora">\n')
     files = full_files(live)
-    lines = counts["total"]["lines"]
+    lines = total_lines(R, catalog)
     bytes_ = sum(f["bytes"] for f in files)
     works = sum(c.get("works_in_corpus", 0) for c in live)
     all_works_known = all("works_in_corpus" in c for c in live)
     units = {c.get("unit", "works") for c in live}
     works_label = t["stat_works_laws_books"] if "books" in units else t["stat_works_laws"] if "laws" in units else t["stat_works"]
-    w(tier_cards(R["releases"], catalog, lang))
     # --- 1. What
-    w(f'<section id="what">\n<h2>{e(dict(t["toc"])["what"])}</h2>\n')
+    part("what", t["what_h"])
     for p in t["what_p"]:
         w(f"<p>{p}</p>\n")
     w('<div class="stats">'
@@ -397,10 +363,10 @@ def page(lang: str, R: dict, catalog: dict) -> str:
       + f'<div class="stat"><b>{mb(lang, bytes_)}</b><span>{t["stat_bytes"]}</span></div>'
       f'<div class="stat"><b>{len(live)}</b><span>{t["stat_corpus"] if len(live) == 1 else t["stat_corpora"]}</span></div>'
       "</div>\n")
-    w(f'<p class="note">{e(t["total_note"])}</p>\n</section>\n')
+    w(f'<p class="note">{e(t["total_note"])}</p>\n</details>\n')
     rel = {r["id"]: r for r in R["releases"]}
     # --- 2. Corpora
-    w(f'<section id="corpora">\n<h2>{e(t["corpora_h"])}</h2>\n')
+    part("corpora", t["corpora_h"])
     sources = {}
     for c in C:
         sources.setdefault(c.get("source_group", c["id"]), []).append(c)
@@ -410,13 +376,13 @@ def page(lang: str, R: dict, catalog: dict) -> str:
     w('</div>\n')
     w(f'<p class="note">{e(t["count_rule"])}</p>\n')
     if R.get("planned"):
-        w(f'<h3 id="planned">{e(t["planned_h"])}</h3>\n<p>{e(t["planned_p"])}</p>\n<ul class="facts">\n')
+        w(f'<h4 id="planned">{e(t["planned_h"])}</h4>\n<p>{e(t["planned_p"])}</p>\n<ul class="facts">\n')
         for p in R["planned"]:
             w(f'<li><b>{e(p["name"][lang])}</b>: {e(p["note"][lang])}</li>\n')
         w("</ul>\n")
-    w("</section>\n")
+    w("</details>\n")
     # --- 3. Rights
-    w(f'<section id="rights">\n<h2>{e(t["rights_h"])}</h2>\n')
+    part("rights", t["rights_h"])
     for p in t["rights_p"]:
         w(f"<p>{p}</p>\n")
     w('<ul class="facts">\n')
@@ -430,36 +396,37 @@ def page(lang: str, R: dict, catalog: dict) -> str:
         else:
             w(f'<li><b>{name}</b>\n<ul>\n' + "".join(
                 f'<li><bdi dir="ltr">{e(", ".join(tags))}</bdi>: {e(text)}</li>\n' for text, tags in bases.items()) + "</ul></li>\n")
-    w("</ul>\n</section>\n")
+    w("</ul>\n</details>\n")
     # --- 4. Use
     first = next((c for c in live if c["release"]["url"].startswith("https://github.com/")), live[0])
     sums = first["sha256sums_url"].replace("github.com", "raw.githubusercontent.com").replace("/blob/", "/")
-    w(f'<section id="use">\n<h2>{e(t["use_h"])}</h2>\n<p>{t["use_p"]}</p>\n<p>{t["use_steps"]}</p>\n')
+    part("use", t["use_h"])
+    w(f'<p>{t["use_p"]}</p>\n<p>{t["use_steps"]}</p>\n')
     w("<pre><code>" + e(f"gh release download {first['release']['tag']} -R HeOCR/htext\n"
                          f"curl -LO {sums}\n"
                          f"grep -E '_{first['version']}\\.txt$' SHA256SUMS | sha256sum -c") + "</code></pre>\n")
     w(f'<p>{t["use_gen"]}</p>\n')
     w("<pre><code>" + e(f"hocrsyngen ... --text-corpus {first['files'][0]['name']}") + "</code></pre>\n")
-    w(f'<p>{t["use_build"].format(doc="https://github.com/HeOCR/htext/blob/main/docs/pby_corpus.md")}</p>\n</section>\n')
+    w(f'<p>{t["use_build"].format(doc="https://github.com/HeOCR/htext/blob/main/docs/pby_corpus.md")}</p>\n</details>\n')
     # --- 5. Credit
-    w(f'<section id="credit">\n<h2>{e(t["credit_h"])}</h2>\n<p>{e(t["credit_p"])}</p>\n')
+    part("credit", t["credit_h"])
+    w(f'<p>{e(t["credit_p"])}</p>\n')
     for group in grouped([c for c in live if c.get("credit")]):
         texts: dict[tuple, list[tuple]] = {}
         for c in group:
             texts.setdefault((c["credit"]["text"]["en"], c["credit"]["text"]["he"]), []).append((c["release"]["tag"], c["credit"]["url"]))
-        w(f'<div class="credit-source"><h3>{e(group[0]["source"]["name"][lang])}</h3>\n')
+        w(f'<div class="credit-source"><h4>{e(group[0]["source"]["name"][lang])}</h4>\n')
         for (en_text, he_text), links in texts.items():
             notices = " · ".join(f'<a href="{e(u)}"><bdi dir="ltr">{e(tag)}</bdi></a>' for tag, u in links)
             w(f'<p class="credit">Credit: {e(en_text)}'
               + (f' · קרדיט: {e(he_text)}' if lang == "he" else "")
               + f' ({notices})</p>\n')
         w('</div>\n')
-    w("</section>\n")
+    w("</details>\n")
     # --- 6. Licence
-    w(f'<section id="licence">\n<h2>{e(t["licence_h"])}</h2>\n<p>{t["licence_p"]}</p>\n</section>\n')
-    w("</main>\n")
-    w(shell.footer(lang))
-    w(shell.tail(lang))
+    part("licence", t["licence_h"])
+    w(f'<p>{t["licence_p"]}</p>\n</details>\n')
+    w("</div>")
     return "".join(out)
 
 
@@ -508,17 +475,11 @@ def main():
             stale.append(str(COUNTS.relative_to(ROOT)))
     else:
         COUNTS.write_text(counts_text, encoding="utf-8")
-    catalog = load_catalog()
-    for lang, path in (("he", ROOT / "htext.html"), ("en", ROOT / "en" / "htext.html")):
-        s = page(lang, R, catalog)
-        if a.check:
-            if not path.exists() or path.read_text(encoding="utf-8") != s:
-                stale.append(str(path.relative_to(ROOT)))
-        else:
-            path.write_text(s, encoding="utf-8")
     if stale:
         print("out of date:", ", ".join(stale), "— run python3 scripts/build_htext.py", file=sys.stderr)
         sys.exit(1)
+    import build_datasets                # it imports this module for the section
+    build_datasets.write(a.check)
 
 
 if __name__ == "__main__":

@@ -943,3 +943,15 @@ details.demo-more > summary:focus-visible { outline: 2px solid var(--accent); ou
   #demo.demo-wide .grid { grid-template-columns: 1fr; }
   #demo.demo-wide .read { contain: none; max-height: 20em; min-height: 0; }
 }
+
+/* The text corpora part of the datasets page (it was htext.html). */
+.text-intro, .text-corpora p, .text-corpora li { max-width: 48em; overflow-wrap: anywhere; }
+.text-corpora .facts { padding: 4px 0; padding-inline-start: 20px; font-size: 0.9rem; }
+.text-corpora .status { margin: 0 0 10px; margin-inline-end: 6px; }
+.text-corpora h4 { font-size: 1.05rem; margin: 0 0 6px; }
+.text-corpora h5 { font-size: 1rem; margin: 0 0 8px; }
+.text-corpora .credit-source { margin-block-start: 14px; }
+.text-corpora li code { white-space: normal; }
+.text-corpora td { vertical-align: top; }
+.text-corpora td code { white-space: normal; overflow-wrap: anywhere; }
+.catalog-card p, .catalog-card li { overflow-wrap: anywhere; }

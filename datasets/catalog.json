@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "datasets": [
     {
       "id": "HeOCR/htext-knesset-laws",
@@ -596,7 +596,7 @@
     },
     {
       "id": "HeOCR/hebrew-print-line-pairs",
-      "revision": "e654c919a94884b9c30ed499c1df7bec30963b4e",
+      "revision": "e3ffbe140b918547edc18fd355a4363830aad7b7",
       "version": "v2-p8",
       "group": "real",
       "title": "Hebrew print line pairs",
@@ -627,7 +627,7 @@
         "lines": 631832,
         "words": null,
         "characters": null,
-        "bytes": 15108266218
+        "bytes": 15108633429
       },
       "partial_pages": {
         "count": 326,
@@ -699,12 +699,13 @@
     },
     {
       "id": "HeOCR/hebrew-line-pairs-cc0",
-      "revision": "70ff1e5acc04b0eb3958ccc5078dc21b03d1f1e5",
+      "revision": "9c755c32665092ceb25106e58bbb24933c745a79",
+      "version": "v2.0 · 2026-12-24",
       "group": "real",
       "title": "Hebrew line pairs · CC0",
       "description": {
-        "en": "Original Hebrew line crops and literal text from historical books, periodicals and the Israeli Gazette. Source rights accompany each pair. Version v2.0 adds 381,926 lines in six configs: Vilna 201,289, pby 133,337, c4 18,926, issuer 17,815, bialik_photos 8,345 and tanakh_photos 2,214. Only line crops are published, never whole photos.",
-        "he": "חיתוכי שורות מקוריים ותמלול מדויק מספרים ומכתבי עת היסטוריים ומספר החוקים. זכויות המקור מתועדות בכל זוג. גרסה v2.0 מוסיפה 381,926 שורות בשש תצורות: וילנה 201,289, pby‏ 133,337, c4‏ 18,926, issuer‏ 17,815, bialik_photos‏ 8,345 ו־tanakh_photos‏ 2,214. מתפרסמים חיתוכי שורות בלבד, אף פעם לא תצלומים שלמים."
+        "en": "Original Hebrew line crops and literal text from historical books, periodicals and the Israeli Gazette, 926 lines in the first version. Source rights accompany each pair. Seven more configs: Vilna 201,289, pby 133,337, c4 18,926, issuer 17,815, bialik_photos 8,854, tanakh_photos 2,214 and steinberg_photos 1,528. Only line crops are published, never whole photos. The Bialik, Steinberg and pby labels are texts of Project Ben-Yehuda.",
+        "he": "חיתוכי שורות מקוריים ותמלול מדויק מספרים ומכתבי עת היסטוריים ומספר החוקים, 926 שורות בגרסה הראשונה. זכויות המקור מתועדות בכל זוג. ועוד שבע תצורות: וילנה 201,289, pby‏ 133,337, c4‏ 18,926, issuer‏ 17,815, bialik_photos‏ 8,854, tanakh_photos‏ 2,214 ו־steinberg_photos‏ 1,528. מתפרסמים חיתוכי שורות בלבד, אף פעם לא תצלומים שלמים. התוויות של ביאליק, שטיינברג ו־pby הן טקסטים של פרויקט בן־יהודה."
       },
       "license": "cc0-1.0",
       "access": "public",
@@ -717,21 +718,24 @@
       "counts": {
         "documents": null,
         "pages": null,
-        "images": 382852,
-        "lines": 382852,
+        "images": 384889,
+        "lines": 384889,
         "words": null,
         "characters": null,
-        "bytes": 9009581454
+        "bytes": 9141101286
       },
       "partial_pages": null,
       "duplicates_sources": true,
       "hub_versions": [
         {
+          "label": "v2.0",
+          "revision": "70ff1e5acc04b0eb3958ccc5078dc21b03d1f1e5"
+        },
+        {
           "label": "v1.0",
           "revision": "c5d8ae3046af7f01c839bb64b1e34b9fc409d298"
         }
-      ],
-      "version": "v2.0"
+      ]
     },
     {
       "id": "HeOCR/htext-cc0",
@@ -940,14 +944,13 @@
     },
     {
       "id": "HeOCR/pointed-synthetic-train",
-      "revision": "8eb09393fdb0cf76ac4afaa3b6da8ea4c6cc3553",
-      "tag": "v1.1",
-      "version": "v1.1",
+      "revision": "5a977c3ea37ca6742df1776976e0b537cad30737",
+      "version": "v1.2",
       "group": "synthetic",
       "title": "Pointed synthetic training lines",
       "description": {
-        "en": "Synthetic pointed (niqqud) Hebrew line images with their text, one config per licence of the source text: v2_cc0 31,431, v2_cc_by 47,574 and v2_cc_by_sa 13,962 lines. Every row carries its own attribution.",
-        "he": "שורות סינתטיות בעברית מנוקדת עם הטקסט שלהן, תצורה נפרדת לכל רישיון של טקסט המקור: v2_cc0‏ 31,431, v2_cc_by‏ 47,574 ו־v2_cc_by_sa‏ 13,962 שורות. כל שורה נושאת את הייחוס שלה."
+        "en": "Synthetic pointed (niqqud) Hebrew line images with their text, one config per licence of the source text: v2_cc0 31,408, v2_cc_by 47,574 and v2_cc_by_sa 13,962 lines. Every row carries its own attribution. Version 1.2 redraws 6,915 pictures whose points were shifted or hidden by the font, and takes out 23 lines; if you trained on an earlier version, use this one instead.",
+        "he": "שורות סינתטיות בעברית מנוקדת עם הטקסט שלהן, תצורה נפרדת לכל רישיון של טקסט המקור: v2_cc0‏ 31,408, v2_cc_by‏ 47,574 ו־v2_cc_by_sa‏ 13,962 שורות. כל שורה נושאת את הייחוס שלה. בגרסה 1.2 צוירו מחדש 6,915 תמונות שבהן הגופן הזיז או הסתיר סימני ניקוד, והוסרו 23 שורות; אם אימנתם על גרסה קודמת, עברו לגרסה הזאת."
       },
       "license": "per-config",
       "access": "public",
@@ -955,11 +958,11 @@
       "counts": {
         "documents": null,
         "pages": null,
-        "images": 92967,
-        "lines": 92967,
+        "images": 92944,
+        "lines": 92944,
         "words": null,
         "characters": null,
-        "bytes": 4571770041
+        "bytes": 4587365722
       },
       "partial_pages": null,
       "status": "current",
@@ -971,7 +974,74 @@
             "he": "בגרסה המחליפה הוסרו שורות שאינן בבירור CC0 או בנחלת הכלל."
           }
         }
+      ],
+      "hub_versions": [
+        {
+          "label": "v1.1",
+          "revision": "8eb09393fdb0cf76ac4afaa3b6da8ea4c6cc3553"
+        }
       ]
+    },
+    {
+      "id": "HeOCR/hebrew-handwriting-synthetic-lines-v2",
+      "revision": "c6198aa4b6423caf0b18e002e10ac0c24bc86cfb",
+      "version": "v2",
+      "group": "synthetic",
+      "title": "Synthetic handwriting lines v2",
+      "description": {
+        "en": "Computer-generated lines in Hebrew handwriting styles, each with its text; no person wrote these lines. A newer generator than v1: it writes whole pages in pen or pencil, adds the look of a phone photo or a scan, and cuts out the lines. Two parts: 79,935 lines whose letters blend two handwriting fonts, and 32,543 in one handwriting font. No picture of v1 is in v2, so both can be used. For training only, not for measuring how well a reader does on real handwriting; whether these lines help a reader learn hasn’t been tested yet.",
+        "he": "שורות בסגנונות של כתב יד עברי שנוצרו במחשב, כל אחת עם הטקסט שלה; אף אדם לא כתב את השורות האלה. המחולל חדש מזה של v1: הוא כותב עמודים שלמים בעט או בעיפרון, מוסיף מראה של צילום בטלפון או של סריקה, וחותך את השורות. שני חלקים: 79,935 שורות שאותיותיהן משלבות שני גופני כתב יד, ו־32,543 שורות בגופן כתב יד אחד. אף תמונה מ־v1 לא נמצאת ב־v2, ולכן אפשר להשתמש בשניהם. לאימון בלבד, לא למדידת הדיוק על כתב יד אמיתי; עוד לא בדקנו אם השורות האלה עוזרות לקורא ללמוד."
+      },
+      "credits": {
+        "en": [
+          {
+            "text": "118 of the 119 fonts: Ot.Hayim Project, fonts from the handwriting of people killed on 7 October 2023 and in the war that followed",
+            "url": "https://www.ot-hayim.co.il/en/"
+          },
+          {
+            "text": "Punctuation of 1,143 lines: Playpen Sans Hebrew (TypeTogether), SIL Open Font License 1.1"
+          },
+          {
+            "text": "Texts: Knesset plenary records (the Knesset of Israel) and public-domain works from Project Ben-Yehuda and its volunteers",
+            "url": "https://benyehuda.org/"
+          },
+          {
+            "text": "Credit for each font",
+            "url": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v2/blob/c6198aa4b6423caf0b18e002e10ac0c24bc86cfb/FONT-CREDITS.tsv"
+          }
+        ],
+        "he": [
+          {
+            "text": "118 מתוך 119 הגופנים: מיזם אות.חיים, גופנים מכתב ידם של הנרצחים והנופלים ב־7 באוקטובר 2023 ובמלחמה שאחריו",
+            "url": "https://www.ot-hayim.co.il/"
+          },
+          {
+            "text": "סימני הפיסוק ב־1,143 שורות: Playpen Sans Hebrew ‏(TypeTogether), ברישיון SIL Open Font License 1.1"
+          },
+          {
+            "text": "הטקסטים: פרוטוקולים של מליאת הכנסת (הכנסת) ויצירות בנחלת הכלל מפרויקט בן־יהודה ומתנדביו",
+            "url": "https://benyehuda.org/"
+          },
+          {
+            "text": "הקרדיט לכל גופן",
+            "url": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v2/blob/c6198aa4b6423caf0b18e002e10ac0c24bc86cfb/FONT-CREDITS.tsv"
+          }
+        ]
+      },
+      "license": "cc-by-4.0",
+      "access": "public",
+      "dois": [],
+      "counts": {
+        "documents": null,
+        "pages": null,
+        "images": 112478,
+        "lines": 112478,
+        "words": null,
+        "characters": null,
+        "bytes": 2760619792
+      },
+      "partial_pages": null,
+      "status": "current"
     },
     {
       "id": "HeOCR/hebrew-handwriting-synthetic-lines-v1",
@@ -1032,11 +1102,11 @@
         "bytes": 1720602158
       },
       "partial_pages": null,
-      "status": "current"
+      "status": "older"
     },
     {
       "id": "HeOCR/hebrew-handwriting-lines-v1",
-      "revision": "c5a3e39b730f5702b7612dc3283c855451762b9a",
+      "revision": "ebccc491b854cad0c2e09cce020446f200f9c2b7",
       "version": "v1",
       "group": "real",
       "title": "Hebrew handwriting lines",
@@ -1054,7 +1124,7 @@
         "lines": 724,
         "words": null,
         "characters": null,
-        "bytes": 52059460
+        "bytes": 52109431
       },
       "partial_pages": null,
       "status": "current"
@@ -1080,6 +1150,44 @@
         "words": null,
         "characters": null,
         "bytes": 12309235
+      },
+      "partial_pages": null,
+      "status": "current"
+    },
+    {
+      "id": "HeOCR/hebrew-print-pack-captures",
+      "revision": "5255b3d1690585589cd0a6e624e1fb0daeb69bec",
+      "group": "real",
+      "title": "Print packs, scanned and photographed",
+      "description": {
+        "en": "Line pictures of Hebrew pages that HeOCR laid out, printed on paper, and then scanned or photographed, each with its text. Two configs: print_pack_2, 5,655 lines from 50 pages of pointed literature, invented forms, letters, tables and notices; and invented_forms, 2,641 lines from 60 pages of blank forms of an invented state. The same printed line appears more than once, from different scanners and photos. For training only.",
+        "he": "תמונות של שורות מעמודים בעברית ש־HeOCR עימד, הדפיס על נייר ואז סרק או צילם, כל אחת עם הטקסט שלה. שתי תצורות. ב־print_pack_2 יש 5,655 שורות מ־50 עמודים של ספרות מנוקדת, טפסים מומצאים, מכתבים, טבלאות והודעות. ב־invented_forms יש 2,641 שורות מ־60 עמודים של טפסים ריקים של מדינה מומצאת. אותה שורה מודפסת מופיעה יותר מפעם אחת, מסורקים ומצילומים שונים. לאימון בלבד."
+      },
+      "credits": {
+        "en": [
+          {
+            "text": "The text of 2,601 lines: 85 public-domain works from Project Ben-Yehuda, typed and proofread by its volunteers",
+            "url": "https://benyehuda.org/"
+          }
+        ],
+        "he": [
+          {
+            "text": "הטקסט של 2,601 שורות: 85 יצירות בנחלת הכלל מפרויקט בן־יהודה, שהקלידו והגיהו מתנדביו",
+            "url": "https://benyehuda.org/"
+          }
+        ]
+      },
+      "license": "cc0-1.0",
+      "access": "public",
+      "dois": [],
+      "counts": {
+        "documents": null,
+        "pages": 110,
+        "images": 8296,
+        "lines": 8296,
+        "words": null,
+        "characters": null,
+        "bytes": 311543078
       },
       "partial_pages": null,
       "status": "current"
@@ -1124,6 +1232,10 @@
       {
         "id": "HeOCR/trn-phpack1-phone-captures",
         "license": "per-config"
+      },
+      {
+        "id": "HeOCR/hebrew-print-pack-captures",
+        "license": "cc0-1.0"
       }
     ],
     "text": [
