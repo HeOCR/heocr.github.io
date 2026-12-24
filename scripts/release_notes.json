@@ -641,5 +641,14 @@
   "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.24",
   "he": "רואים איך הקריאה מתקדמת גם בתוך העמוד, טבלאות סרוקות נקראות טוב יותר, עמודי עיתון נקראים מהר יותר, והמתקין ל-Windows חתום בפעם הראשונה.",
   "en": "You can see how the reading is going inside a page too, scanned tables are read better and newspaper pages faster, and the Windows installer is signed for the first time."
+ },
+ "heocr:v0.4.25": {
+  "repo": "heocr",
+  "tag": "v0.4.25",
+  "date": "2026-12-24",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.25",
+  "he": "תמונה מקורית מהאייפון נקראת פעם אחת, במקום שהטקסט שלה יופיע לפעמים פעמיים. עמודים ישרים בכתב יד נקראים מהר יותר, טבלאות מספרים סרוקות בעברית מתחילות בשמות השורות, ובטבלאות סטטיסטיות ב-PDF כל מספר נשאר בתא שלו.",
+  "en": "An original iPhone photo is read once, instead of its text sometimes coming out twice. Upright handwritten pages are read faster, scanned number tables in Hebrew start at the row names, and in statistics tables in PDFs each number stays in its own cell."
  }
 }
