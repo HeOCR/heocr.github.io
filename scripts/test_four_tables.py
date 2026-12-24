@@ -126,7 +126,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual([row.get("ours") for row in card["results"]["rows"]], [True])
         summary, = f.external_summaries([card], self.current)
         self.assertEqual(summary["status"], "measured")
-        self.assertEqual(summary["ours"]["name"], {"he": "heocr 0.4.25", "en": "heocr 0.4.25"})
+        self.assertEqual((summary["ours"]["name"]["en"], summary["defaults"]["value"]), ("heocr 0.4.25, modern documents chosen", 21.01))
         for lang in self.pages:
             section = self.section("external-benchmarks", lang)
             row = section.split('id="xs-glotocr">', 1)[1].split("</li>", 1)[0]
@@ -134,6 +134,37 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn('<span class="xs-status measured">', row)
             for block in (row, article):
                 self.assertIn(f.e(card["results"]["notes"][0][lang]), block)
+            # 12-24, eval (restricted-eval FIGURES-11.json): the second heocr row, one print kind chosen, names its setting
+            ours = [r for r in self.rows(article) if "ours" in r[0]]
+            self.assertEqual([self.values(r[3])[0] for r in sorted(ours, key=lambda r: "chosen" in r[1] or "נבחרו" in r[1])], ["21.01%", "19.12%"])
+            self.assertEqual(article.count("--ocr-model modern-documents"), 1)
+            self.assertIn("19.12", row.split('class="xs-row-name"', 1)[0])                       # Shay 12-24: the card shows our best row, the defaults beside it
+            self.assertIn("21.01%", row.split('class="xs-defaults"', 1)[1].split("</span>", 1)[0])
+            self.assertTrue(all('class="star"' in r[2] for r in ours))           # one reader, one overlap note
+
+    def test_hazefira_shows_the_defaults_and_old_print_chosen(self):
+        # 12-24, eval (restricted-eval FIGURES-11.json, and its training-overlap check of both old-print models)
+        card = next(card for card in f.with_lead_differences(json.loads(f.EXTERNAL.read_text(encoding="utf-8"))) if card["id"] == "hazefira-historical-press")
+        summary, = f.external_summaries([card], self.current)
+        self.assertEqual((summary["ours"]["name"]["en"], summary["ours"]["figure"]["value"], summary["defaults"]["value"]), ("heocr 0.4.25, old print chosen", 95.76, 95.3))
+        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["lead_star"]), ("lead", 1, 4, None))    # the defaults' own lead is clear
+        for lang in self.pages:
+            article = self.section("external-benchmarks", lang).split('id="external-hazefira-historical-press">', 1)[1].split("</article>", 1)[0]
+            ours = [r for r in self.rows(article) if "ours" in r[0]]
+            self.assertEqual([self.values(r[3]) for r in ours], [["95.76%", "19.39%"], ["95.30%", "22.22%"]])
+            self.assertIn("--ocr-model old-print", ours[0][2])
+
+    def test_dictarashi_shows_the_defaults_and_literature_chosen(self):
+        # 12-24, eval (restricted-eval #4156, FIGURES-12.json): behind DictaRashi's own model by a measurable gap, so never "Close"
+        card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "dictarashi")
+        summary, = f.external_summaries([card], self.current)
+        self.assertEqual((summary["ours"]["name"]["en"], summary["ours"]["figure"]["value"], summary["defaults"]["value"]), ("heocr 0.4.25, literature chosen", 0.99, 1.7))
+        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["best_other"]["name"]), ("behind", 2, 4, "DictaRashi"))
+        for lang in self.pages:
+            article = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
+            ours = [r for r in self.rows(article) if "ours" in r[0]]
+            self.assertEqual([self.values(r[3]) for r in ours], [["0.99%", "3.14%", "1.37%", "4.61%", "73.39%"], ["1.70%", "5.29%", "2.07%", "7.00%", "63.21%"]])
+            self.assertIn("--ocr-model modern-literature", ours[0][2])
 
     def test_external_evaluation_counts_stand_on_our_rows_only_and_the_icon_names_them(self):
         def card(*cells, ours=True):
@@ -162,7 +193,7 @@ class FourTablesTest(unittest.TestCase):
                 for key, our_row in (("ours", True), ("best_other", False)):
                     if summary[key] and summary[key]["figure"] is not None:
                         self.assertTrue(any(summary[key]["name"] == row["name"] and summary[key]["figure"] == row["cells"][0]
-                                            for row in results["rows"] if row.get("ours", False) == our_row))
+                                            for row in results["rows"] + f.best_model_entry(card) if f.is_heocr(row) == our_row))
             else:
                 self.assertTrue(summary["flags"]["not_measured"])
                 self.assertIsNone(summary["rank"])
@@ -239,10 +270,15 @@ class FourTablesTest(unittest.TestCase):
             own = {key: re.search(rf'<section id="{key}" .*?</section>', our_tables, re.S).group(0) for key in self.own_readers}
             external = html.split('<section id="external-benchmarks"', 1)[1]
             for table in re.findall(r"<table>.*?</table>", external, re.S):
-                self.assertLessEqual(len([r for r in self.rows(table) if "ours" in r[0]]), 1, lang)
+                chosen = [entry["name"][lang] for entry in f.best_models().values()]      # the second row, one print kind chosen
+                ours = [r[1] for r in self.rows(table) if "ours" in r[0]]
+                self.assertLessEqual(len([name for name in ours if not any(name.startswith(c) for c in chosen)]), 1, lang)
+                self.assertLessEqual(len(ours), 2, lang)
             for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
                 rows = self.rows(table)
                 ours = [r for r in rows if "ours" in r[0]]
+                if table in our_tables.split('<section id="handwriting"', 1)[1].split("</section>", 1)[0]:      # our released handwriting models are ours too
+                    ours = [r for r in ours if "(HeOCR" not in r[1]]
                 self.assertEqual(len(ours), 2 if table in own["old-books"] else 1, (lang, [r[1] for r in rows]))
                 self.assertFalse(any("extra" in r[0] for r in ours))
                 self.assertEqual([r[1] for r in rows if r[1].lower().startswith("heocr") and "ours" not in r[0]], [], lang)
@@ -311,19 +347,25 @@ class FourTablesTest(unittest.TestCase):
         # 12-24, eval (restricted-eval #4125): 24.94% was an experimental reader that never shipped, not heocr 0.4.18's
         self.assertNotIn("8730e15a52ae693de226436c05bb4ed839743310ebedd418e508ce455b783058", json.dumps(card))
         summarize = lambda results: f.external_summaries([{**card, "results": results}], self.current)[0]["status"]
-        self.assertEqual(summarize(card["results"]), "behind")                  # eval 12-22: overlap alone doesn't make this gap close
-        self.assertEqual(summarize({**card["results"], "overlap_is_close": True}), "behind")     # 0.4.25: from 22.75; NC v1.2: up to 22.58
-        wider = json.loads(json.dumps(card["results"]))                         # the rule itself: intervals that do overlap, where a set asks for it
-        next(r for r in wider["rows"] if r["name"]["en"].startswith("Handwriting reader NC v1.2"))["cells"][0]["interval"][1] = 23.0
-        self.assertEqual(summarize(wider), "behind")
-        self.assertEqual(summarize({**wider, "overlap_is_close": True}), "close")
+        # Shay 12-24: the card stands on our best row, NC v1.2; "best other" is never one of our models; the defaults stay beside it
+        summary, = f.external_summaries([card], self.current)
+        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"]), ("lead", 1, 4))
+        self.assertEqual(summary["ours"]["name"]["en"], "Handwriting reader NC v1.2 (HeOCR, NC licence)")
+        self.assertEqual((summary["ours"]["figure"]["value"], summary["defaults"]["value"]), (19.1, 28.72))
+        self.assertTrue(summary["best_other"]["name"]["en"].startswith("Mishkefet v1 (third-party"))
+        self.assertFalse(summary["lead_star"]["paired"])                        # the two intervals overlap, so the lead has its asterisk
+        system = {**card["results"], "rows": [r for r in card["results"]["rows"] if not r.get("heocr_model")]}
+        self.assertEqual(summarize(system), "behind")                           # eval 12-22: overlap alone doesn't make this gap close
+        self.assertEqual(summarize({**system, "overlap_is_close": True}), "close")
         self.assertIsNone(f.chosen_ours({**card["results"], "release": self.current}, self.current))     # only the set's own "release" lets a newer row in
         for lang, html in self.pages.items():
             section = html.split('<section id="handwriting"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
-            self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.25"), ours)
-            self.assertEqual(self.values(ours[0][3])[:2], ["28.72%", "76.00%"])
+            self.assertEqual(len(ours), 6)                                      # Shay 12-24: every row of ours is blue, and the table says so
+            self.assertEqual([r[1] for r in self.rows(section) if "HeOCR" in r[1] and "ours" not in r[0]], [])
+            self.assertEqual(section.count("ours-legend"), 1)
+            system, = (r for r in ours if r[1].startswith("heocr 0.4.25"))
+            self.assertEqual(self.values(system[3])[:2], ["28.72%", "76.00%"])
             self.assertIn('href="#handwriting"', html)
 
     def test_churro_ds_shows_the_pages_with_no_overlap_beside_all_pages(self):
@@ -346,9 +388,9 @@ class FourTablesTest(unittest.TestCase):
         cards = {card["id"]: card["results"] for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.BORN_DIGITAL, f.BORN_DIGITAL_PDF)] if card.get("results")}
         self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.25"}, {"churro-ds", "dictarashi", "docatlas-hebrew", "glotocr", "hazefira-historical-press", "omniparsebench", "office-v1", "pdf-d-t"})
         first, glot = "b766923c19ec772ca0bf6a64afeb68c8d57281b96791a9563a23431a85d4fdd3", "b08b1bfccdb99acc84072396a3c6e108419874a3ee909cf55355b10827601ba6"
-        for key, evaluations, source in (("omniparsebench", 22, first), ("office-v1", 16, first), ("pdf-d-t", 17, first), ("glotocr", 34, glot),
-                                         ("hazefira-historical-press", 26, "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363"),
-                                         ("dictarashi", 30, "425d9791a539b8add82b7c733bfea4adf46c2cb486c11e39221f34f6432f1855"), ("docatlas-hebrew", 24, "425d9791a539b8add82b7c733bfea4adf46c2cb486c11e39221f34f6432f1855")):
+        for key, evaluations, source in (("omniparsebench", 22, first), ("office-v1", 16, first), ("pdf-d-t", 17, first), ("glotocr", 38, glot),
+                                         ("hazefira-historical-press", 30, "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363"),
+                                         ("dictarashi", 34, "425d9791a539b8add82b7c733bfea4adf46c2cb486c11e39221f34f6432f1855"), ("docatlas-hebrew", 24, "425d9791a539b8add82b7c733bfea4adf46c2cb486c11e39221f34f6432f1855")):
             row, = (row for row in cards[key]["rows"] if row.get("ours"))
             self.assertEqual(row["source_sha256"], source)
             self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {evaluations})
@@ -562,12 +604,14 @@ class FourTablesTest(unittest.TestCase):
                 anchor = re.search(r'<a class="xs-tofull" href="#([^"]+)"', body).group(1)
                 section = re.search(rf'<section id="{anchor}" .*?</section>', html, re.S).group(0)
                 mine = [r for r in self.rows(section) if "ours" in r[0]]
-                ours = next((r for r in mine if f.TEXT[lang]["defaults_tag"] in r[1] + r[2]), mine[0])      # the system row, not a chosen print kind
-                shown = re.findall(r"\d+\.\d+", re.sub(r"<[^>]+>", "", ours[3]))
+                shown = [x for r in mine for x in re.findall(r"\d+\.\d+", re.sub(r"<[^>]+>", "", r[3]))]           # Shay 12-24: our best row's
                 self.assertTrue(any(abs(float(x) - float(figure)) < 0.051 for x in shown), (key, figure, shown))   # the full table's own figure
+                self.assertNotIn("HeOCR", re.sub(r"<[^>]+>", "", summary.split('class="xs-other"', 1)[1]), key)      # never one of our own models
+                listed = body.split("</summary>", 1)[1]
+                self.assertEqual("ours-legend" in listed, listed.count('<tr class="ours">') > 1, key)
         standing = {key: re.search(r'xs-status (\w+)', body).group(1) for key, body in re.findall(
             r'<li class="xs-item" id="xso-([^"]+)"><details name="xso">(.*?)</details></li>', self.pages["en"], re.S)}
-        self.assertEqual(standing["old-books"], "close")                    # with default settings: 4th, the intervals overlap
+        self.assertEqual((standing["old-books"], standing["handwriting"]), ("lead", "lead"))      # our best rows: old print chosen; NC v1.2
 
     def test_one_notes_box_per_section_and_the_page_opens_with_one_sentence(self):
         for key in SECTIONS:
@@ -749,11 +793,13 @@ class FourTablesTest(unittest.TestCase):
                     self.assertIn(tag, row[1] + row[2])
             for flag in ("--ocr-model old-print", "--ocr-model modern-literature", "--ocr-model pointed"):      # each chosen row names its setting
                 self.assertIn(flag, self.section("old-books", lang) + self.section("literature", lang))
-            glance = re.search(r'<section id="at-a-glance".*?</section>', self.pages[lang], re.S).group(0)      # it counts what a user gets
-            self.assertEqual([glance.count(f.TEXT[lang][k]) for k in ("old_chosen", "lit_chosen")], [0, 0])
-            for value, chosen in (("15.02%", "12.64%"), ("5.34%", "4.02%")):
-                self.assertIn(value, glance)
-                self.assertNotIn(chosen, glance)
+            glance = re.search(r'<section id="at-a-glance".*?</section>', self.pages[lang], re.S).group(0)      # Shay 12-24: our best row, and the defaults beside it
+            for key, value, chosen in (("old-books", "15.02%", "12.64%"), ("literature-unpointed", "5.34%", "4.02%")):
+                row = glance.split(f'id="xso-{key}">', 1)[1].split("</summary>", 1)[0]
+                self.assertIn(chosen, row.split('class="xs-row-name"', 1)[0])
+                self.assertIn(value, row.split('class="xs-defaults"', 1)[1].split("</span>", 1)[0])
+            row = glance.split('id="xso-literature-pointed">', 1)[1].split("</summary>", 1)[0]                  # both rows give the same figure
+            self.assertNotIn("xs-defaults", row)
         for lang in ("en", "he"):
             note = f.e(columns["official"]["all_lines_note"][lang])                # every line counted: once, on the ordered measure
             self.assertEqual(self.pages[lang].count(note), 1)

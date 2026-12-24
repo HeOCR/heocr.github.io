@@ -86,7 +86,8 @@
         "note": {
           "en": "Whole system on the same 225 lines: heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…) with the non-commercial handwriting reader NC v1.2, switched on with the flag --hw-nc, and everything else at default settings. CC BY-NC-SA. It returned no text for 5 of the 225 lines; they count as errors.",
           "he": "מערכת שלמה על אותן 225 שורות: heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…) עם הקורא הלא־מסחרי לכתב יד NC v1.2, שמופעל בדגל ‎--hw-nc‏, וכל השאר בהגדרות ברירת המחדל. CC BY-NC-SA. ל־5 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
-        }
+        },
+        "heocr_model": true
       },
       {
         "name": {
@@ -113,7 +114,8 @@
         "note": {
           "en": "Whole system on the same 225 lines with the flag --hw-nc and the earlier Mishkefet v1.0 pack. CC BY-NC-SA. It returned no text for 6 of the 225 lines; they count as errors.",
           "he": "מערכת שלמה על אותן 225 שורות בדגל ‎--hw-nc‏ ועם חבילת Mishkefet v1.0 הקודמת. CC BY-NC-SA. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
-        }
+        },
+        "heocr_model": true
       },
       {
         "name": {
@@ -140,7 +142,8 @@
         "note": {
           "en": "Reader (line) figure: heocr-reader-handwriting v1.2, the handwriting reader inside heocr 0.4.25, alone on the 225 line crops, not a whole-page system. It returned no text for 2 of the 225 lines; they count as errors.",
           "he": "נתון קורא (שורות): heocr-reader-handwriting v1.2, קורא כתב היד שבתוך heocr 0.4.25, לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. ל־2 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
-        }
+        },
+        "heocr_model": true
       },
       {
         "name": {
@@ -167,7 +170,8 @@
         "note": {
           "en": "Reader (line) figure on the same 225 lines, not a whole-page system. CC BY-NC-SA, built from Mishkefet; used with --hw-nc-line. It returned no text for 3 of the 225 lines; they count as errors.",
           "he": "נתון קורא (שורות) על אותן 225 שורות, לא מערכת של עמוד שלם. CC BY-NC-SA, נבנה מ־Mishkefet; בשימוש עם ‎--hw-nc-line‏. ל־3 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
-        }
+        },
+        "heocr_model": true
       },
       {
         "name": {
@@ -194,7 +198,8 @@
         "note": {
           "en": "Reader (line) figure on the same 225 lines, not a whole-page system; used with --hw-nc-line. CC BY-NC-SA. It returned no text for 2 of the 225 lines; they count as errors.",
           "he": "נתון קורא (שורות) על אותן 225 שורות, לא מערכת של עמוד שלם; בשימוש עם ‎--hw-nc-line‏. CC BY-NC-SA. ל־2 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
-        }
+        },
+        "heocr_model": true
       },
       {
         "name": {

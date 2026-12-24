@@ -51,7 +51,8 @@ class BestModelRowTest(unittest.TestCase):
     def test_two_heocr_rows_where_the_data_has_a_best_model(self):
         for table_id, entry in FIXTURE.items():
             rows = ours_rows(table(self.pages["en"], table_id))
-            extra = 1 if table_id == "p-hist-open-table" else 0      # that table also has our row with default settings
+            # old books also has our row with default settings; handwriting, our five released handwriting readers and systems
+            extra = {"p-hist-open-table": 1, "external-ivritai-handwriting-table": 5}.get(table_id, 0)
             self.assertEqual(len(rows), 2 + extra, table_id)
             labels = [label for label, _ in rows]
             self.assertTrue(any(f'heocr best model: {entry["model"]} v{entry["version"]}' in label for label in labels), table_id)
@@ -91,8 +92,12 @@ class BestModelRowTest(unittest.TestCase):
             {"name": "heocr best model: m v1.0", "ours": True, "best_model": True, "cells": [{"value": 1.0}]},
             {"name": "Other", "cells": [{"value": 3.0}]}]}}
         summary = f.external_summaries([card], self.version)[0]
-        self.assertEqual(summary["ours"]["name"], f"heocr {self.version}")
-        self.assertEqual(summary["systems_measured"], 2)
+        self.assertEqual(summary["ours"]["name"], "heocr best model: m v1.0")                    # Shay 12-24: the card stands on our best row
+        self.assertEqual((summary["rank"], summary["systems_measured"], summary["best_other"]["name"]), (1, 2, "Other"))
+        self.assertEqual(summary["defaults"], {"value": 5.0})
+        card["results"]["rows"][1]["cells"] = [{"value": 5.0}]                                   # a tie stays the system's
+        summary = f.external_summaries([card], self.version)[0]
+        self.assertEqual((summary["ours"]["name"], summary["defaults"], summary["rank"]), (f"heocr {self.version}", None, 2))
 
     def test_a_best_model_entry_needs_the_signed_file(self):
         f.BEST_MODEL_DATA = {"p-hist-open-table": {**FIXTURE["p-hist-open-table"], "source_sha256": "x"}}

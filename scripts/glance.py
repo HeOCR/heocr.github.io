@@ -44,9 +44,8 @@ def interval_of(figure):
 def card_from_table(spec, table, version):
     """A card in external-benchmarks.json's shape from the rows a table on this page drew (values in percent)."""
     column, rows = spec["column"], []
+    has_defaults = any(row["id"] == "heocr-defaults" for row in table["rows"])       # beside it stands a row with a print kind chosen
     for row in table["rows"]:
-        if row.get("best_model") or row.get("in_summary") is False:             # the summary counts heocr once
-            continue
         figure = row["figures"].get(column, {})
         if "value" not in figure:
             continue
@@ -54,8 +53,9 @@ def card_from_table(spec, table, version):
         interval = interval_of(figure)
         if interval:
             cell["interval"] = interval
-        entry = {"name": f"heocr {version}" if row.get("ours") else plain(row["name"]), "ours": bool(row.get("ours")),
-                 "cells": [cell]}
+        mode = bool(row.get("ours")) and (row.get("best_model") or (has_defaults and row["id"] != "heocr-defaults"))
+        entry = {"name": f"heocr {version}" if row.get("ours") and not mode else plain(row["name"]) + (f', {row["tag"]}' if mode and row.get("tag") else ""),
+                 "ours": bool(row.get("ours")) and not mode, "heocr_model": mode, "cells": [cell]}
         note = plain(" ".join(row.get("notes") or []))
         if note:
             entry["note"] = note
