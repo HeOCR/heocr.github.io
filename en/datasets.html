@@ -33,7 +33,7 @@
 <header class="site-header">
 <div class="wrap bar">
 <a class="brand" href="./" aria-label="HeOCR"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
-<nav class="site-nav" aria-label="Site"><a href="download.html">Download</a><a href="integrations.html">Integrations</a><a href="benchmarks.html">Benchmarks</a><a href="datasets.html" aria-current="page">Datasets</a><a href="htext.html">Text corpora</a><a href="lab/">Lab</a><a href="rights.html">Rights &amp; takedown</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>I want to help!</a></nav>
+<nav class="site-nav" aria-label="Site"><a href="download.html">Download</a><a href="integrations.html">Integrations</a><a href="benchmarks.html">Benchmarks</a><a href="datasets.html" aria-current="page">Datasets</a><a href="lab/">Lab</a><a href="rights.html">Rights &amp; takedown</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>I want to help!</a></nav>
 <div class="tools">
 <div class="lang-toggle" role="group" aria-label="Language / שפה">
 <span aria-current="page" lang="en">English</span>
@@ -48,34 +48,35 @@
 <p class="lede">HeOCR&#x27;s open datasets for Hebrew OCR: real document images, text corpora, synthetic training data and benchmarks, each with its rights.</p><p class="cta-lead"><span>These datasets grow from people’s work. Want to add pages?</span><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>I want to help!</a></p>
 
 </div></div>
+<nav class="wrap" aria-label="On this page"><div class="toc"><a href="#real">Real image data</a><a href="#text">Text corpora</a><a href="#synthetic">Synthetic and mixed training data</a><a href="#benchmarks">Benchmarks</a><a href="#tests">Test files for developers</a><a href="#contributors">For contributors</a></div></nav>
 <main id="main" class="wrap home">
   <section id="datasets">
-    <p class="sub">Catalog as of <bdi dir="ltr">2026-12-23</bdi>; totals as of <bdi dir="ltr">2026-12-23</bdi>. Rights and permitted uses are stated with each release.</p>
-    <p class="catalog-totals"><strong><bdi dir="ltr">34</bdi> datasets · <bdi dir="ltr">1,261,217</bdi> images · <bdi dir="ltr">78,030,765</bdi> text lines · <bdi dir="ltr">5,383</bdi> source pages (at least)</strong></p>
-    <p class="sub">The dataset count includes superseded releases and collections. Images count every published release once: line-image pairs (real and synthetic) and page images; merged unions and copies are not counted again. Text lines are the three htext releases’ own totals, as on the htext page. Source pages are a floor: only some datasets state them. Not yet verified: the 9,880 images of nonlegislative-phone-heavy-v1 (taken from the catalog) and the 95 pages of phone photos (in the source-page floor).</p>
+    <p class="sub">Catalog as of <bdi dir="ltr">2026-12-24</bdi>; totals as of <bdi dir="ltr">2026-12-24</bdi>. Rights and permitted uses are stated with each release.</p>
+    <p class="catalog-totals"><strong><bdi dir="ltr">36</bdi> datasets · <bdi dir="ltr">1,384,005</bdi> images · <bdi dir="ltr">78,030,765</bdi> text lines · <bdi dir="ltr">5,493</bdi> source pages (at least)</strong></p>
+    <p class="sub">The dataset count includes superseded releases and collections. Images count every published release once: line-image pairs (real and synthetic) and page images; merged unions and copies are not counted again. Text lines are the three htext releases’ own totals, as in the text corpora section. Source pages are a floor: only some datasets state them. Not yet verified: the 9,880 images of nonlegislative-phone-heavy-v1 (taken from the catalog) and the 95 pages of phone photos (in the source-page floor).</p>
     <h3 id="real">Real image data</h3>
     <div class="grid">
       <article class="card catalog-card">
         <h4><bdi dir="ltr">Hebrew handwriting lines</bdi></h4>
         <p>Real handwritten lines with their text: 11 people, adults and children, copied sentences we prepared, and the pages were photographed or scanned. 724 pictures of 550 written lines. HeOCR’s own readers were trained on some of them, so read the dataset’s notes before using it as a test.</p>
         <div class="catalog-licence">CC0 1.0 · Current release · <bdi dir="ltr">v1</bdi></div>
-        <div class="meta catalog-counts"><span><bdi dir="ltr">35</bdi> source pages</span><span><bdi dir="ltr">724</bdi> images</span><span><bdi dir="ltr">724</bdi> lines</span><span><bdi dir="ltr" title="52,059,460 bytes">52.06 MB</bdi></span></div>
-        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1/tree/c5a3e39b730f5702b7612dc3283c855451762b9a">Hugging Face</a></div>
+        <div class="meta catalog-counts"><span><bdi dir="ltr">35</bdi> source pages</span><span><bdi dir="ltr">724</bdi> images</span><span><bdi dir="ltr">724</bdi> lines</span><span><bdi dir="ltr" title="52,109,431 bytes">52.11 MB</bdi></span></div>
+        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1/tree/ebccc491b854cad0c2e09cce020446f200f9c2b7">Hugging Face</a></div>
       </article>
       <article class="card catalog-card">
         <h4><bdi dir="ltr">Hebrew line pairs · CC0</bdi></h4>
-        <p>Original Hebrew line crops and literal text from historical books, periodicals and the Israeli Gazette. Source rights accompany each pair. Version v2.0 adds 381,926 lines in six configs: Vilna 201,289, pby 133,337, c4 18,926, issuer 17,815, bialik_photos 8,345 and tanakh_photos 2,214. Only line crops are published, never whole photos.</p>
-        <div class="catalog-licence">CC0 1.0 · <bdi dir="ltr">v2.0</bdi></div>
-        <div class="meta catalog-counts"><span><bdi dir="ltr">382,852</bdi> images</span><span><bdi dir="ltr">382,852</bdi> lines</span><span><bdi dir="ltr" title="9,009,581,454 bytes">9.01 GB</bdi></span></div>
-        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/hebrew-line-pairs-cc0/tree/70ff1e5acc04b0eb3958ccc5078dc21b03d1f1e5">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24582387">Zenodo</a></div>
-        <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v1.0</bdi> · <a href="https://huggingface.co/datasets/HeOCR/hebrew-line-pairs-cc0/tree/c5d8ae3046af7f01c839bb64b1e34b9fc409d298">Hugging Face</a></li></ul></details>
+        <p>Original Hebrew line crops and literal text from historical books, periodicals and the Israeli Gazette, 926 lines in the first version. Source rights accompany each pair. Seven more configs: Vilna 201,289, pby 133,337, c4 18,926, issuer 17,815, bialik_photos 8,854, tanakh_photos 2,214 and steinberg_photos 1,528. Only line crops are published, never whole photos. The Bialik, Steinberg and pby labels are texts of Project Ben-Yehuda.</p>
+        <div class="catalog-licence">CC0 1.0 · <bdi dir="ltr">v2.0 · 2026-12-24</bdi></div>
+        <div class="meta catalog-counts"><span><bdi dir="ltr">384,889</bdi> images</span><span><bdi dir="ltr">384,889</bdi> lines</span><span><bdi dir="ltr" title="9,141,101,286 bytes">9.14 GB</bdi></span></div>
+        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/hebrew-line-pairs-cc0/tree/9c755c32665092ceb25106e58bbb24933c745a79">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24582387">Zenodo</a></div>
+        <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v2.0</bdi> · <a href="https://huggingface.co/datasets/HeOCR/hebrew-line-pairs-cc0/tree/70ff1e5acc04b0eb3958ccc5078dc21b03d1f1e5">Hugging Face</a></li><li><bdi dir="ltr">v1.0</bdi> · <a href="https://huggingface.co/datasets/HeOCR/hebrew-line-pairs-cc0/tree/c5d8ae3046af7f01c839bb64b1e34b9fc409d298">Hugging Face</a></li></ul></details>
       </article>
       <article class="card catalog-card">
         <h4><bdi dir="ltr">Hebrew print line pairs</bdi></h4>
         <p>Scanned Hebrew print, unpointed and pointed, with aligned transcriptions from books, the Vilna Talmud and historical periodicals. Gemara text: Hebrew Wikisource contributors via Sefaria (CC BY-SA 4.0). Version v2-p8 adds 55,912 lines: ia_commons 33,007 and Vilna Talmud 20,148 (CC BY-SA 4.0) and lines100_c4 2,757.</p>
         <div class="catalog-licence">CC BY-SA 4.0 · <bdi dir="ltr">v2-p8</bdi></div>
-        <div class="meta catalog-counts"><span><bdi dir="ltr">326</bdi> source pages (part <bdi dir="ltr">v2-p3</bdi> only)</span><span><bdi dir="ltr">631,832</bdi> images</span><span><bdi dir="ltr">631,832</bdi> lines</span><span><bdi dir="ltr" title="15,108,266,218 bytes">15.11 GB</bdi></span></div>
-        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/tree/e654c919a94884b9c30ed499c1df7bec30963b4e">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24981992">Zenodo</a></div>
+        <div class="meta catalog-counts"><span><bdi dir="ltr">326</bdi> source pages (part <bdi dir="ltr">v2-p3</bdi> only)</span><span><bdi dir="ltr">631,832</bdi> images</span><span><bdi dir="ltr">631,832</bdi> lines</span><span><bdi dir="ltr" title="15,108,633,429 bytes">15.11 GB</bdi></span></div>
+        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/tree/e3ffbe140b918547edc18fd355a4363830aad7b7">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24981992">Zenodo</a></div>
         <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v2-p7.3</bdi> · <a href="https://huggingface.co/datasets/HeOCR/hebrew-print-line-pairs/tree/90832bf913a3f1646c214d55c278f48bf692dcda">Hugging Face</a></li><li><bdi dir="ltr">v1.1</bdi> · <a href="https://doi.org/10.5281/zenodo.24572438">Zenodo</a></li><li><bdi dir="ltr">v1</bdi> · <a href="https://doi.org/10.5281/zenodo.24571580">Zenodo</a></li></ul></details>
       </article>
       <article class="card catalog-card">
@@ -85,6 +86,14 @@
         <div class="meta catalog-counts"><span><bdi dir="ltr">60</bdi> source pages (part <bdi dir="ltr">v2</bdi> only)</span><span><bdi dir="ltr">12,525</bdi> images</span><span><bdi dir="ltr">11,328</bdi> lines</span><span><bdi dir="ltr" title="2,886,285,186 bytes">2.89 GB</bdi></span></div>
         <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/trn-phpack1-phone-captures/tree/28694bd4656386948c2a92eff4e785504f41c1f3">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24633582">Zenodo</a></div>
         <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v2</bdi> · <a href="https://huggingface.co/datasets/HeOCR/trn-phpack1-phone-captures/tree/36e637c49340582df624be42ad2359d2543e6c1e">Hugging Face</a></li></ul></details>
+      </article>
+      <article class="card catalog-card">
+        <h4><bdi dir="ltr">Print packs, scanned and photographed</bdi></h4>
+        <p>Line pictures of Hebrew pages that HeOCR laid out, printed on paper, and then scanned or photographed, each with its text. Two configs: print_pack_2, 5,655 lines from 50 pages of pointed literature, invented forms, letters, tables and notices; and invented_forms, 2,641 lines from 60 pages of blank forms of an invented state. The same printed line appears more than once, from different scanners and photos. For training only.</p>
+        <div class="catalog-licence">CC0 1.0 · Current release</div>
+        <div class="catalog-licence">Credits:<ul><li><a href="https://benyehuda.org/">The text of 2,601 lines: 85 public-domain works from Project Ben-Yehuda, typed and proofread by its volunteers</a></li></ul></div>
+        <div class="meta catalog-counts"><span><bdi dir="ltr">110</bdi> source pages</span><span><bdi dir="ltr">8,296</bdi> images</span><span><bdi dir="ltr">8,296</bdi> lines</span><span><bdi dir="ltr" title="311,543,078 bytes">311.54 MB</bdi></span></div>
+        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/hebrew-print-pack-captures/tree/5255b3d1690585589cd0a6e624e1fb0daeb69bec">Hugging Face</a></div>
       </article>
     </div>
     <details class="catalog-sources">
@@ -138,6 +147,8 @@
       </ul>
     </details>
     <h3 id="text">Text corpora</h3>
+<p class="text-intro"><b>Open Hebrew text for training OCR recognizers.</b> htext holds 78,030,765 lines of Hebrew text, plain and with niqqud. Every work or document carries its own rights record: its status in Israel and in the US, its licence and its credit line. htext is published as three releases, one per licence (CC0, CC BY, CC BY-SA), so you can pick the terms you need; the core release, htext-cc0, can be used without conditions.</p>
+<p class="sub" id="releases">Updated 2026-12-23. Figures come from each corpus card and are rebuilt from <a href="../htext/corpora.json">corpora.json</a>.</p>
     <div class="grid">
       <article class="card catalog-card">
         <h4><bdi dir="ltr">htext-cc0</bdi></h4>
@@ -163,73 +174,517 @@
         <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v1</bdi> · <a href="https://huggingface.co/datasets/HeOCR/htext-by-sa/tree/169531494d3cc085938a7b58e4ddd5bd76f59769">Hugging Face</a> · <a href="https://doi.org/10.5281/zenodo.24583234">Zenodo</a></li></ul></details>
       </article>
     </div>
-    <details class="catalog-sources">
-      <summary>Text corpora by source</summary>
-      <div class="grid">
-      <article class="card catalog-card">
-        <h4><bdi dir="ltr">htext · Knesset laws</bdi></h4>
-        <p>OCR text from enacted laws of the first eight Knessets.</p>
-        <div class="catalog-licence">CC0 1.0 · <bdi dir="ltr">knesset-laws-v2</bdi></div>
-        <div class="meta catalog-counts"><span><bdi dir="ltr">1,972</bdi> documents or works</span><span><bdi dir="ltr">223,617</bdi> lines</span><span><bdi dir="ltr" title="19,645,459 bytes">19.65 MB</bdi></span></div>
-        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-knesset-laws/tree/a1f89b906577cf1ca9f8ac5762d170013f771c5f">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24384730">Zenodo</a></div>
-      </article>
-      <article class="card catalog-card">
-        <h4><bdi dir="ltr">htext · Tanakh</bdi></h4>
-        <p>Westminster Leningrad Codex Hebrew text, plain and with niqqud.</p>
-        <div class="catalog-licence">CC0 1.0 · <bdi dir="ltr">tanakh-v1.1</bdi></div>
-        <div class="meta catalog-counts"><span><bdi dir="ltr">39</bdi> documents or works</span><span><bdi dir="ltr">115,320</bdi> lines</span><span><bdi dir="ltr" title="12,250,295 bytes">12.25 MB</bdi></span></div>
-        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-tanakh/tree/082a6bc4640922cce77d640aaa4613b43a76e664">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24398530">Zenodo</a></div>
-      </article>
-      <article class="card catalog-card">
-        <h4><bdi dir="ltr">htext · Project Ben-Yehuda</bdi></h4>
-        <p>Public-domain Hebrew literature in separate plain and pointed files.</p>
-        <div class="catalog-licence">CC0 1.0 · <bdi dir="ltr">pby-v3.5</bdi></div>
-        <div class="meta catalog-counts"><span><bdi dir="ltr">14,751,505</bdi> lines</span><span><bdi dir="ltr" title="1,334,847,093 bytes">1.33 GB</bdi></span></div>
-        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-pby/tree/98b1951ed1e006b16ca9754e916f478ded1ffa56">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.25307364">Zenodo</a></div>
-        <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">pby-v3.4</bdi> · <a href="https://doi.org/10.5281/zenodo.25306795">Zenodo</a></li></ul></details>
-      </article>
-      <article class="card catalog-card">
-        <h4><bdi dir="ltr">htext · Hebrew Wikisource</bdi></h4>
-        <p>Hebrew Wikisource training text with attribution by source revision.</p>
-        <div class="catalog-licence">CC BY-SA 4.0 · <bdi dir="ltr">v5</bdi></div>
-        <div class="meta catalog-counts"><span><bdi dir="ltr">130</bdi> documents or works</span><span><bdi dir="ltr">3,703,412</bdi> lines</span><span><bdi dir="ltr" title="342,722,263 bytes">342.72 MB</bdi></span></div>
-        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/tree/ea93b039a4d57234466d4c649ff83311069394a4/releases/wikisource-v5">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24584329">Zenodo</a></div>
-        <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v4</bdi> · <a href="https://doi.org/10.5281/zenodo.24580528">Zenodo</a></li><li><bdi dir="ltr">v3</bdi> · <a href="https://doi.org/10.5281/zenodo.24521419">Zenodo</a></li><li><bdi dir="ltr">v2</bdi> · <a href="https://doi.org/10.5281/zenodo.24516892">Zenodo</a></li><li><bdi dir="ltr">v1</bdi> · <a href="https://doi.org/10.5281/zenodo.24415189">Zenodo</a></li></ul></details>
-      </article>
-      <article class="card catalog-card">
-        <h4><bdi dir="ltr">htext · Knesset plenary</bdi></h4>
-        <p>OCR and transcribed lines from published plenary proceedings.</p>
-        <div class="catalog-licence">CC0 1.0 · <bdi dir="ltr">knesset-plenary-v1</bdi></div>
-        <div class="meta catalog-counts"><span><bdi dir="ltr">6,844</bdi> documents or works</span><span><bdi dir="ltr">31,318,214</bdi> lines</span><span><bdi dir="ltr" title="2,827,044,181 bytes">2.83 GB</bdi></span></div>
-        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-knesset-plenary/tree/daf44afc2737942acd57f77ea3299a6bc1b5e2e1">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24415187">Zenodo</a></div>
-      </article>
-      <article class="card catalog-card">
-        <h4><bdi dir="ltr">htext · Sefaria</bdi></h4>
-        <p>Hebrew and Aramaic training text from Sefaria.</p>
-        <div class="catalog-licence">Public domain or CC0 by edition. · Current release · <bdi dir="ltr">v3.3-cc0</bdi></div>
-        <div class="meta catalog-counts"><span><bdi dir="ltr">4,498</bdi> documents or works</span><span><bdi dir="ltr">28,425,353</bdi> lines</span><span><bdi dir="ltr" title="1,386,570,327 bytes">1.39 GB</bdi></span></div>
-        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/sefaria-v3.3-cc0/releases">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.25307034">Zenodo v3.2-cc0</a></div>
-        <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v3-by</bdi> · CC BY 4.0 · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/tree/c55b5dcbc79b360b87031a1fa7aca029b62d25f0">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24581347">Zenodo</a><div class="catalog-licence"><bdi dir="ltr">1,409,213</bdi> lines · <bdi dir="ltr" title="85,930,670 bytes">85.93 MB</bdi></div></li><li><bdi dir="ltr">v3-by-sa</bdi> · CC BY-SA 4.0 · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by-sa/tree/1d24204f8bd53d3abc214619a2b73cd731552b5e">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24581351">Zenodo</a><div class="catalog-licence"><bdi dir="ltr">84</bdi> documents or works · <bdi dir="ltr">591,087</bdi> lines · <bdi dir="ltr" title="29,342,856 bytes">29.34 MB</bdi></div></li><li><bdi dir="ltr">v3.2-cc0</bdi> · Withdrawn.</li><li><bdi dir="ltr">v3.1-cc0</bdi> · Withdrawn.</li><li><bdi dir="ltr">v3-cc0</bdi> · Withdrawn.</li><li><bdi dir="ltr">v2 CC BY</bdi> · <a href="https://doi.org/10.5281/zenodo.24521430">Zenodo</a></li><li><bdi dir="ltr">v3.1-cc0</bdi> · <a href="https://doi.org/10.5281/zenodo.24583313">Zenodo</a></li><li><bdi dir="ltr">v2 CC0</bdi> · <a href="https://doi.org/10.5281/zenodo.24521423">Zenodo</a></li><li><bdi dir="ltr">v1</bdi> · <a href="https://doi.org/10.5281/zenodo.24516961">Zenodo</a></li></ul></details>
-      </article>
-      <article class="card catalog-card">
-        <h4><bdi dir="ltr">htext · Tsel HaOlam</bdi></h4>
-        <p>Hebrew training lines from the 1733 Amsterdam edition of Tsel HaOlam.</p>
-        <div class="catalog-licence">CC0 1.0 · <bdi dir="ltr">v1</bdi></div>
-        <div class="meta catalog-counts"><span><bdi dir="ltr">1</bdi> document or work</span><span><bdi dir="ltr">2,408</bdi> lines</span><span><bdi dir="ltr" title="1,016,368 bytes">1.02 MB</bdi></span></div>
-        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-tsel-haolam/tree/c95c9a349a1f9a9d1972489c1b1d25b23fc24dbb">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24521432">Zenodo</a></div>
-      </article>
-      <article class="card catalog-card">
-        <h4><bdi dir="ltr">htext · Project Gutenberg</bdi></h4>
-        <p>Hebrew OCR training lines from two public-domain Project Gutenberg ebooks.</p>
-        <div class="catalog-licence">CC0 1.0 · <bdi dir="ltr">gutenberg-v1</bdi></div>
-        <div class="meta catalog-counts"><span><bdi dir="ltr">2</bdi> documents or works</span><span><bdi dir="ltr">5,316</bdi> lines</span><span><bdi dir="ltr" title="488,669 bytes">488.67 kB</bdi></span></div>
-        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/htext-gutenberg/tree/1f7432ee0240c0a23b44347cb1612c454fe78eed">Hugging Face</a> <a href="https://doi.org/10.5281/zenodo.24581353">Zenodo</a></div>
-      </article>
-      </div>
-    </details>
+<div class="text-corpora">
+<details class="catalog-sources" id="what">
+<summary>What htext is</summary>
+<p>htext collects Hebrew text whose rights are clear enough to publish openly, and turns it into training lines for <a href="https://github.com/HeOCR/hocrsyngen">hocrsyngen</a>, HeOCR's synthetic page generator. The generator renders each line onto synthetic pages, so the recognizers learn real Hebrew vocabulary, spelling and punctuation, not only made-up text.</p>
+<p>Each source has its own builder, its own corpus and its own card. A build reads a pinned copy of the source, computes rights per entry, cleans and cuts the text, and checks that no line overlaps HeOCR's evaluation text. Only the files a card lists are published.</p>
+<div class="stats"><div class="stat"><b>78,030,765</b><span>lines</span></div><div class="stat"><b><span dir="ltr">3,889.8 MB</span></b><span>of text</span></div><div class="stat"><b>19</b><span>corpus versions</span></div></div>
+<p class="note">The total adds the line counts of the three published releases (htext-cc0 v1.3, htext-by, htext-by-sa); they are de-duplicated builds from component versions that differ slightly from today’s source repositories, so the per-source counts differ from it slightly.</p>
+</details>
+<details class="catalog-sources" id="corpora">
+<summary>Text sources</summary>
+<div class="source-list">
+<article class="card source-card"><h4>Project Ben-Yehuda</h4>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-pby"><bdi dir="ltr">htext-pby</bdi></a> · CC0 1.0 · 14,751,505 lines (12,975,680 unpointed + 1,775,825 pointed) · 2 versions, latest pby-v3.5</p>
+<details class="versions"><summary>Versions</summary>
+<div class="source-version">
+<h5 id="pby-v3.5">Project Ben-Yehuda v3.5 (additions to v3.4)</h5>
+<span class="status">pby-v3.5</span><span class="status">htext-cc0</span>
+<p>Adds to v3.4 and does not replace it: use both. Lines from works that v3.4 left out only because the transcribed edition is dated after 1955; a later edition’s editing or pointing is not treated as creating new rights.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Variant</th><th>Subset</th><th>Lines</th><th>Works</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>pby_lines_il_plain_v3.5.txt</code></td><td>Israel</td><td>plain</td><td class="num">110</td><td class="num">4</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+<tr><td><code>pby_lines_il_niqqud_v3.5.txt</code></td><td>Israel</td><td>niqqud</td><td class="num">4,361</td><td class="num">5</td><td class="num"><span dir="ltr">0.3 MB</span></td></tr>
+<tr><td><code>pby_lines_il_us_plain_v3.5.txt</code></td><td>Israel + US</td><td>plain</td><td class="num">0</td><td class="num">0</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+<tr><td><code>pby_lines_il_us_niqqud_v3.5.txt</code></td><td>Israel + US</td><td>niqqud</td><td class="num">0</td><td class="num">0</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+</tbody></table></div>
+<p class="note"><b>Israel</b>: every line comes from a work that is public domain in Israel. <b>Israel + US</b>: the subset that is also public domain in the US. <b>niqqud</b> lines are pointed; <b>plain</b> lines carry no points.</p>
+<ul class="facts">
+<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>Source: <a href="https://benyehuda.org">Project Ben-Yehuda</a> (Public domain (PBY&#x27;s dump licence))</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.5">pby-v3.5</a>, 2026-12-16</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.5/releases/pby-v3.5/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.25307364"><span dir="ltr">10.5281/zenodo.25307364</span></a></li>
+<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.5">HeOCR/htext-pby</a></li>
+<li>Text: transcribed by people.</li>
+<li>5 of 26,455 catalogue works have lines in this corpus; 0 also in the Israel + US variant.</li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="pby">Project Ben-Yehuda public-domain lines</h5>
+<span class="status">pby-v3.4</span><span class="status">htext-cc0</span>
+<p>Prose, articles, memoirs, letters, fables, poetry, reference works and drama transcribed by Project Ben-Yehuda volunteers, cut into lines, plain and with niqqud. Only works in the public domain in Israel are included.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Variant</th><th>Subset</th><th>Lines</th><th>Works</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>pby_lines_il_plain_v3.4.txt</code></td><td>Israel</td><td>plain</td><td class="num">12,975,570</td><td class="num">16,886</td><td class="num"><span dir="ltr">590.9 MB</span></td></tr>
+<tr><td><code>pby_lines_il_niqqud_v3.4.txt</code></td><td>Israel</td><td>niqqud</td><td class="num">1,771,464</td><td class="num">16,155</td><td class="num"><span dir="ltr">126.4 MB</span></td></tr>
+<tr><td><code>pby_lines_il_us_plain_v3.4.txt</code></td><td>Israel + US</td><td>plain</td><td class="num">425,374</td><td class="num">577</td><td class="num"><span dir="ltr">19.8 MB</span></td></tr>
+<tr><td><code>pby_lines_il_us_niqqud_v3.4.txt</code></td><td>Israel + US</td><td>niqqud</td><td class="num">19,253</td><td class="num">333</td><td class="num"><span dir="ltr">1.4 MB</span></td></tr>
+</tbody></table></div>
+<p class="note"><b>Israel</b>: every line comes from a work that is public domain in Israel. <b>Israel + US</b>: the subset that is also public domain in the US. <b>niqqud</b> lines are pointed; <b>plain</b> lines carry no points.</p>
+<ul class="facts">
+<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>Source: <a href="https://benyehuda.org">Project Ben-Yehuda</a> (Public domain (PBY&#x27;s dump licence))</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.4">pby-v3.4</a>, 2026-12-16</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/blob/pby-v3.4/releases/pby-v3.4/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+<li>Earlier version: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.3">pby-v3.3</a></li>
+<li>Earlier version: pby-v3.1, withdrawn 2026-12-03: replaced after a rights re-check of some works</li>
+<li>Earlier version: pby-v2.1, withdrawn 2026-12-03: replaced after a rights re-check of some works</li>
+<li>Earlier version: pby-v1.1, withdrawn 2026-12-03: replaced after a rights re-check of some works</li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.25306795"><span dir="ltr">10.5281/zenodo.25306795</span></a></li>
+<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-pby/tree/pby-v3.4">HeOCR/htext-pby</a></li>
+<li>Text: transcribed by people.</li>
+<li>25,923 of 26,455 catalogue works have lines in this corpus; 714 also in the Israel + US variant.</li>
+</ul>
+</div>
+</details></article>
+<article class="card source-card"><h4>The Knesset of Israel</h4>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-knesset-plenary"><bdi dir="ltr">htext-knesset-plenary</bdi></a> · CC0 1.0 · 31,318,214 lines</p>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-knesset-laws"><bdi dir="ltr">htext-knesset-laws</bdi></a> · CC0 1.0 · 223,617 lines</p>
+<details class="versions"><summary>Versions</summary>
+<div class="source-version">
+<h5 id="knesset-plenary">Knesset plenary proceedings</h5>
+<span class="status">knesset-plenary-v1</span><span class="status">htext-cc0</span>
+<p>Text from the OCR layer of printed plenary proceedings for Knessets 1–8 through 1975, and born-digital transcriptions for Knessets 13–25.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Sittings</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>knesset_plenary_lines_ocr_v1.txt</code></td><td>OCR layer</td><td class="num">10,521,382</td><td class="num">3,513</td><td class="num"><span dir="ltr">494.4 MB</span></td></tr>
+<tr><td><code>knesset_plenary_lines_transcription_v1.txt</code></td><td>transcription</td><td class="num">20,796,832</td><td class="num">3,331</td><td class="num"><span dir="ltr">992.2 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>Source: <a href="https://main.knesset.gov.il">The Knesset of Israel</a> (Official texts (Israel Copyright Act, section 6))</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-knesset-plenary/tree/knesset-plenary-v1">knesset-plenary-v1</a>, 2026-11-21</li>
+<li>Corpus card: <a href="https://github.com/HeOCR/htext/blob/main/data/knesset_plenary/v1/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24415187"><span dir="ltr">10.5281/zenodo.24415187</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24415186"><span dir="ltr">10.5281/zenodo.24415186</span></a>)</li>
+<li>The private-name filter removed 848,303 lines before publication.</li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="knesset-laws">Knesset laws as published</h5>
+<span class="status">knesset-laws-v2</span><span class="status">htext-cc0</span>
+<p>The enacted laws of the first eight Knessets (1949–1977), as printed in Reshumot (Sefer HaChukim), cut into lines, with margin notes as lines of their own.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Variant</th><th>Subset</th><th>Lines</th><th>Laws</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>knesset_laws_lines_plain_v2.txt</code></td><td>Israel</td><td>plain</td><td class="num">223,617</td><td class="num">1,972</td><td class="num"><span dir="ltr">9.9 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>Source: <a href="https://main.knesset.gov.il">The Knesset of Israel</a> (Not protected: Israel Copyright Act 2007, section 6)</li>
+<li>Release: <a href="https://github.com/HeOCR/htext/releases/tag/knesset-laws-v2">knesset-laws-v2</a>, 2026-11-20</li>
+<li>Corpus card: <a href="https://github.com/HeOCR/htext/blob/main/data/knesset_laws/v2/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24384730"><span dir="ltr">10.5281/zenodo.24384730</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24384729"><span dir="ltr">10.5281/zenodo.24384729</span></a>)</li>
+<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-knesset-laws">HeOCR/htext-knesset-laws</a> (the same files as the GitHub release)</li>
+<li>Text: the OCR layer of the scans, filtered against a lexicon. An eye check of 94 random lines against the scans found an error in 9 (10%) and 9 wrong words of 428 (2.1%).</li>
+<li>1,972 of 2,146 laws in the catalogue have lines in this corpus.</li>
+</ul>
+</div>
+</details></article>
+<article class="card source-card"><h4>Westminster Leningrad Codex, via the Open Scriptures Hebrew Bible</h4>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-tanakh"><bdi dir="ltr">htext-tanakh</bdi></a> · CC0 1.0 · 115,320 lines (57,637 unpointed + 57,683 pointed)</p>
+<details class="versions"><summary>Versions</summary>
+<div class="source-version">
+<h5 id="tanakh">Tanakh: the Westminster Leningrad Codex</h5>
+<span class="status">tanakh-v1.1</span><span class="status">htext-cc0</span>
+<p>Filtered lines of the Westminster Leningrad Codex (WLC 4.20), plain and with niqqud (without cantillation).</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Variant</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>tanakh_lines_plain_v1.txt</code></td><td>Israel</td><td>plain</td><td class="num">57,637</td><td class="num"><span dir="ltr">2.7 MB</span></td></tr>
+<tr><td><code>tanakh_lines_niqqud_v1.txt</code></td><td>Israel</td><td>niqqud</td><td class="num">57,683</td><td class="num"><span dir="ltr">4.6 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>Source: <a href="https://github.com/openscriptures/morphhb">Westminster Leningrad Codex, via the Open Scriptures Hebrew Bible</a> (Public domain)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-tanakh/tree/tanakh-v1.1">tanakh-v1.1</a>, 2026-11-20</li>
+<li>Corpus card: <a href="https://github.com/HeOCR/htext/blob/main/data/tanakh/v1.1/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24398530"><span dir="ltr">10.5281/zenodo.24398530</span></a></li>
+<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-tanakh/tree/tanakh-v1.1">HeOCR/htext-tanakh</a></li>
+<li>Text: transcribed by people.</li>
+</ul>
+</div>
+</details></article>
+<article class="card source-card"><h4>Hebrew Wikisource</h4>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-wikisource"><bdi dir="ltr">htext-wikisource</bdi></a> · CC BY-SA 4.0 · 3,872,101 lines (3,417,709 unpointed + 454,392 pointed) · 5 versions, latest wikisource-v5</p>
+<details class="versions"><summary>Versions</summary>
+<div class="source-version">
+<h5 id="wikisource-v5">Hebrew Wikisource B v5</h5>
+<span class="status">wikisource-v5</span><span class="status">htext-by-sa</span>
+<p>Pointed and unpointed Hebrew training lines from 130 Wikisource works.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>wikisource_plain_v5.txt</code></td><td>plain</td><td class="num">3,292,731</td><td class="num"><span dir="ltr">158.4 MB</span></td></tr>
+<tr><td><code>wikisource_niqqud_v5.txt</code></td><td>niqqud</td><td class="num">410,681</td><td class="num"><span dir="ltr">34.5 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-by-sa (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+<li>Source: <a href="https://he.wikisource.org">Hebrew Wikisource</a> (CC BY-SA 4.0)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/tree/ea93b039a4d57234466d4c649ff83311069394a4/releases/wikisource-v5">wikisource-v5</a>, 2026-11-27</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/blob/ea93b039a4d57234466d4c649ff83311069394a4/releases/wikisource-v5/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24584329"><span dir="ltr">10.5281/zenodo.24584329</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24521418"><span dir="ltr">10.5281/zenodo.24521418</span></a>)</li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="wikisource-v4">Hebrew Wikisource B v4</h5>
+<span class="status">wikisource-v4</span><span class="status">htext-by-sa</span>
+<p>4,088 Hebrew training lines from five Wikisource works, with source revision attribution.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>wikisource_plain_v4.txt</code></td><td>plain</td><td class="num">4,088</td><td class="num"><span dir="ltr">0.2 MB</span></td></tr>
+<tr><td><code>wikisource_niqqud_v4.txt</code></td><td>niqqud</td><td class="num">0</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-by-sa (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+<li>Source: <a href="https://he.wikisource.org">Hebrew Wikisource</a> (CC BY-SA 4.0)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/tree/a5ee2ac15051447d571e027c87c9512317cce919/releases/wikisource-v4">wikisource-v4</a>, 2026-11-27</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/blob/a5ee2ac15051447d571e027c87c9512317cce919/releases/wikisource-v4/README.md">README.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24580528"><span dir="ltr">10.5281/zenodo.24580528</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24521418"><span dir="ltr">10.5281/zenodo.24521418</span></a>)</li>
+<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/tree/a5ee2ac15051447d571e027c87c9512317cce919/releases/wikisource-v4">HeOCR/htext-wikisource</a> (the same files as the GitHub release)</li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="wikisource-v3">Hebrew Wikisource B v3</h5>
+<span class="status">wikisource-v3</span><span class="status">htext-by-sa</span>
+<p>79,429 Hebrew training lines from four historical works and 137 pinned Wikisource revisions.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>wikisource_niqqud_v3.txt</code></td><td>niqqud</td><td class="num">42,944</td><td class="num"><span dir="ltr">3.4 MB</span></td></tr>
+<tr><td><code>wikisource_plain_v3.txt</code></td><td>plain</td><td class="num">36,485</td><td class="num"><span dir="ltr">1.7 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-by-sa (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+<li>Source: <a href="https://he.wikisource.org">Hebrew Wikisource</a> (CC BY-SA 4.0)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/tree/b7766502d9d297176925da620b01e357ad0f4ec6/releases/wikisource-v3">wikisource-v3</a>, 2026-11-25</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/blob/b7766502d9d297176925da620b01e357ad0f4ec6/releases/wikisource-v3/README.md">README.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24521419"><span dir="ltr">10.5281/zenodo.24521419</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24521418"><span dir="ltr">10.5281/zenodo.24521418</span></a>)</li>
+<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/tree/b7766502d9d297176925da620b01e357ad0f4ec6/releases/wikisource-v3">HeOCR/htext-wikisource</a> (the same files as the GitHub release)</li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="wikisource-v2">Hebrew Wikisource B v2</h5>
+<span class="status">wikisource-v2</span><span class="status">htext-by-sa</span>
+<p>12,953 unpointed training lines from 39 pinned revisions of Orchot Tzadikim, Sefer HaYirah and Tomer Devorah. This increment adds to v1.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Articles</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>wikisource_plain_v2.txt</code></td><td>plain</td><td class="num">12,953</td><td class="num">39</td><td class="num"><span dir="ltr">0.6 MB</span></td></tr>
+<tr><td><code>wikisource_niqqud_v2.txt</code></td><td>niqqud</td><td class="num">0</td><td class="num">0</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-by-sa (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+<li>Source: <a href="https://he.wikisource.org">Hebrew Wikisource</a> (CC BY-SA 4.0)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/tree/efcf3e55bedd7a17e6eef7db02afd4c5f6447144/releases/wikisource-v2">wikisource-v2</a>, 2026-11-25</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/blob/efcf3e55bedd7a17e6eef7db02afd4c5f6447144/releases/wikisource-v2/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24516892"><span dir="ltr">10.5281/zenodo.24516892</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24516891"><span dir="ltr">10.5281/zenodo.24516891</span></a>)</li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="wikisource">Hebrew Wikisource historical lines</h5>
+<span class="status">wikisource-v1</span><span class="status">htext-by-sa</span>
+<p>Unproofread transcriptions of Mesillat Yesharim, Reshit Chokhmah and Sefer HaChinukh from pinned Wikisource revisions, cut into plain and pointed lines. The print editions were not collated.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Articles</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>wikisource_plain_v1.txt</code></td><td>plain</td><td class="num">71,452</td><td class="num">685</td><td class="num"><span dir="ltr">3.3 MB</span></td></tr>
+<tr><td><code>wikisource_niqqud_v1.txt</code></td><td>niqqud</td><td class="num">767</td><td class="num">1</td><td class="num"><span dir="ltr">0.1 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-by-sa (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+<li>Source: <a href="https://he.wikisource.org">Hebrew Wikisource</a> (CC BY-SA 4.0)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/tree/wikisource-v1">wikisource-v1</a>, 2026-11-21</li>
+<li>Corpus card: <a href="https://github.com/HeOCR/htext/blob/main/data/wikisource/v1/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24415189"><span dir="ltr">10.5281/zenodo.24415189</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24415188"><span dir="ltr">10.5281/zenodo.24415188</span></a>)</li>
+</ul>
+</div>
+</details></article>
+<article class="card source-card"><h4>Sefaria</h4>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-sefaria"><bdi dir="ltr">htext-sefaria</bdi></a> · CC0 1.0 · 28,489,837 lines (27,946,941 unpointed + 542,896 pointed) · 4 versions, latest sefaria-v3.3-cc0</p>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by"><bdi dir="ltr">htext-sefaria-by</bdi></a> · CC BY 4.0 (per source) · 1,409,213 lines (1,205,667 unpointed + 203,546 pointed) · 2 versions, latest sefaria-v3-by</p>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by-sa"><bdi dir="ltr">htext-sefaria-by-sa</bdi></a> · CC BY-SA 4.0 · 591,087 lines (554,281 unpointed + 36,806 pointed)</p>
+<details class="versions"><summary>Versions</summary>
+<div class="source-version">
+<h5 id="sefaria-v3.3-cc0">htext · Sefaria v3.3 (public domain and CC0)</h5>
+<span class="status">sefaria-v3.3-cc0</span><span class="status">htext-cc0</span>
+<p>Hebrew and Aramaic training text from Sefaria under public-domain or CC0 source terms.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>sefaria_cc0_lines_plain_he_v3.txt</code></td><td>plain</td><td class="num">26,351,134</td><td class="num"><span dir="ltr">1,250.1 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_plain_arc_v3.txt</code></td><td>plain</td><td class="num">24,388</td><td class="num"><span dir="ltr">1.1 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_niqqud_he_v3.txt</code></td><td>niqqud</td><td class="num">469,879</td><td class="num"><span dir="ltr">36.8 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_niqqud_arc_v3.txt</code></td><td>niqqud</td><td class="num">0</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>Source: <a href="https://www.sefaria.org">Sefaria</a> (Public domain or CC0 per edition)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/sefaria-v3.3-cc0/releases/sefaria-v3.3-cc0">sefaria-v3.3-cc0</a>, 2026-12-23</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/sefaria-v3.3-cc0/releases/sefaria-v3.3-cc0/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="sefaria-v3.2.1-cc0">htext · Sefaria v3.2.1 (additions to v3.3)</h5>
+<span class="status">sefaria-v3.2.1-cc0</span><span class="status">htext-cc0</span>
+<p>Adds to v3.3 and does not replace it: use both. Hebrew and Aramaic lines from public-domain and CC0 editions that v3.3 left out because the editor was anonymous or their death year unknown, or because a licence field disagreed.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>sefaria_cc0_lines_plain_he_v3.2.txt</code></td><td>plain</td><td class="num">1,542,879</td><td class="num"><span dir="ltr">73.3 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_plain_arc_v3.2.txt</code></td><td>plain</td><td class="num">7,124</td><td class="num"><span dir="ltr">0.3 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_niqqud_he_v3.2.txt</code></td><td>niqqud</td><td class="num">29,949</td><td class="num"><span dir="ltr">2.5 MB</span></td></tr>
+<tr><td><code>sefaria_cc0_lines_niqqud_arc_v3.2.txt</code></td><td>niqqud</td><td class="num">0</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>Source: <a href="https://www.sefaria.org">Sefaria</a> (Public domain or CC0 per edition)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/sefaria-v3.2.1-cc0/releases/sefaria-v3.2.1-cc0">sefaria-v3.2.1-cc0</a>, 2026-12-23</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/sefaria-v3.2.1-cc0/releases/sefaria-v3.2.1-cc0/CORPUS_CARD.md">CORPUS_CARD.md</a></li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="sefaria-v3.2-cc0">htext · Sefaria v3.2 (additions to v3.1)</h5>
+<span class="status">withdrawn</span>
+</div>
+<div class="source-version">
+<h5 id="sefaria-v3.1-cc0">htext · Sefaria v3.1 (public domain and CC0)</h5>
+<span class="status">withdrawn</span>
+</div>
+<div class="source-version">
+<h5 id="sefaria-v3-cc0">htext · Sefaria v3 (public domain and CC0)</h5>
+<span class="status">withdrawn</span>
+</div>
+<div class="source-version">
+<h5 id="sefaria-v3-by">htext · Sefaria v3 (CC BY)</h5>
+<span class="status">sefaria-v3-by</span><span class="status">htext-by</span>
+<p>Hebrew and Aramaic training text from Sefaria with attribution.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>sefaria_by_lines_plain_he_v3.txt</code></td><td>plain</td><td class="num">1,170,055</td><td class="num"><span dir="ltr">53.9 MB</span></td></tr>
+<tr><td><code>sefaria_by_lines_plain_arc_v3.txt</code></td><td>plain</td><td class="num">3,316</td><td class="num"><span dir="ltr">0.1 MB</span></td></tr>
+<tr><td><code>sefaria_by_lines_niqqud_he_v3.txt</code></td><td>niqqud</td><td class="num">52,344</td><td class="num"><span dir="ltr">3.8 MB</span></td></tr>
+<tr><td><code>sefaria_by_lines_niqqud_arc_v3.txt</code></td><td>niqqud</td><td class="num">151,202</td><td class="num"><span dir="ltr">11.8 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-by (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 (per source)</a>)</li>
+<li>Source: <a href="https://www.sefaria.org">Sefaria</a> (CC BY 4.0)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/tree/c55b5dcbc79b360b87031a1fa7aca029b62d25f0/releases/sefaria-v3-by">sefaria-v3-by</a>, 2026-11-27</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/blob/c55b5dcbc79b360b87031a1fa7aca029b62d25f0/releases/sefaria-v3-by/README.md">README.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24581347"><span dir="ltr">10.5281/zenodo.24581347</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24521429"><span dir="ltr">10.5281/zenodo.24521429</span></a>)</li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="sefaria-v3-by-sa">htext · Sefaria v3 (CC BY-SA)</h5>
+<span class="status">sefaria-v3-by-sa</span><span class="status">htext-by-sa</span>
+<p>Hebrew and Aramaic training text from Sefaria with attribution and share-alike terms.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>sefaria_by-sa_lines_plain_he_v3.txt</code></td><td>plain</td><td class="num">210,770</td><td class="num"><span dir="ltr">9.9 MB</span></td></tr>
+<tr><td><code>sefaria_by-sa_lines_plain_arc_v3.txt</code></td><td>plain</td><td class="num">343,511</td><td class="num"><span dir="ltr">16.0 MB</span></td></tr>
+<tr><td><code>sefaria_by-sa_lines_niqqud_he_v3.txt</code></td><td>niqqud</td><td class="num">36,804</td><td class="num"><span dir="ltr">2.9 MB</span></td></tr>
+<tr><td><code>sefaria_by-sa_lines_niqqud_arc_v3.txt</code></td><td>niqqud</td><td class="num">2</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-by-sa (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+<li>Source: <a href="https://www.sefaria.org">Sefaria</a> (CC BY-SA 4.0)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by-sa/tree/1d24204f8bd53d3abc214619a2b73cd731552b5e">sefaria-v3-by-sa</a>, 2026-11-27</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by-sa/blob/1d24204f8bd53d3abc214619a2b73cd731552b5e/README.md">README.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24581351"><span dir="ltr">10.5281/zenodo.24581351</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24581350"><span dir="ltr">10.5281/zenodo.24581350</span></a>)</li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="sefaria-v2-cc0">Sefaria v2 PD/CC0</h5>
+<span class="status">sefaria-v2-cc0</span><span class="status">htext-cc0</span>
+<p>58,143 Hebrew training lines from historical editions digitized by Sefaria.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>niqqud.txt</code></td><td>niqqud</td><td class="num">43,067</td><td class="num"><span dir="ltr">3.6 MB</span></td></tr>
+<tr><td><code>plain.txt</code></td><td>plain</td><td class="num">15,076</td><td class="num"><span dir="ltr">0.7 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>Source: <a href="https://www.sefaria.org">Sefaria</a> (Public Domain or CC0 per edition)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/main/releases/sefaria-v2-cc0">sefaria-v2-cc0</a>, 2026-11-25</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/releases/sefaria-v2-cc0/README.md">README.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24521423"><span dir="ltr">10.5281/zenodo.24521423</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24521422"><span dir="ltr">10.5281/zenodo.24521422</span></a>)</li>
+<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/main/releases/sefaria-v2-cc0">HeOCR/htext-sefaria</a> (the same files as the GitHub release)</li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="sefaria-v2-by">Sefaria v2 CC BY</h5>
+<span class="status">sefaria-v2-by</span><span class="status">htext-by</span>
+<p>32,296 unpointed training lines from the Sefaria Hebrew edition of Sefer HaIkkarim.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>niqqud.txt</code></td><td>niqqud</td><td class="num">0</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+<tr><td><code>plain.txt</code></td><td>plain</td><td class="num">32,296</td><td class="num"><span dir="ltr">1.5 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-by (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 (per source)</a>)</li>
+<li>Source: <a href="https://www.sefaria.org">Sefaria</a> (CC BY 4.0)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/tree/e28fae17d635f72ad6c9a628734252c1ea219e24">sefaria-v2-by</a>, 2026-11-25</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/blob/e28fae17d635f72ad6c9a628734252c1ea219e24/README.md">README.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24521430"><span dir="ltr">10.5281/zenodo.24521430</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24521429"><span dir="ltr">10.5281/zenodo.24521429</span></a>)</li>
+<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/tree/e28fae17d635f72ad6c9a628734252c1ea219e24">HeOCR/htext-sefaria-by</a> (the same files as the GitHub release)</li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="sefaria-v1">Sefaria historical texts v1</h5>
+<span class="status">sefaria-v1</span><span class="status">htext-cc0</span>
+<p>6,340 unpointed lines and one pointed line from 47 chapters of two historical Hebrew editions.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>plain.txt</code></td><td>plain</td><td class="num">6,340</td><td class="num"><span dir="ltr">0.3 MB</span></td></tr>
+<tr><td><code>niqqud.txt</code></td><td>niqqud</td><td class="num">1</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>Source: <a href="https://www.sefaria.org">Sefaria</a> (Public Domain)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/tree/main">sefaria-v1</a>, 2026-11-25</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/README.md">README.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24516961"><span dir="ltr">10.5281/zenodo.24516961</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24516960"><span dir="ltr">10.5281/zenodo.24516960</span></a>)</li>
+</ul>
+</div>
+</details></article>
+<article class="card source-card"><h4>Project Gutenberg</h4>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-gutenberg"><bdi dir="ltr">htext-gutenberg</bdi></a> · CC0 1.0 · 5,316 lines (5,315 unpointed + 1 pointed)</p>
+<p class="source-release"><a href="https://huggingface.co/datasets/HeOCR/htext-tsel-haolam"><bdi dir="ltr">htext-tsel-haolam</bdi></a> · CC0 1.0 · 2,408 lines</p>
+<details class="versions"><summary>Versions</summary>
+<div class="source-version">
+<h5 id="gutenberg-v1">htext · Project Gutenberg</h5>
+<span class="status">gutenberg-v1</span><span class="status">htext-cc0</span>
+<p>Hebrew OCR training lines from two public-domain Project Gutenberg ebooks.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>gutenberg_lines_plain_v1.txt</code></td><td>plain</td><td class="num">5,315</td><td class="num"><span dir="ltr">0.3 MB</span></td></tr>
+<tr><td><code>gutenberg_lines_niqqud_v1.txt</code></td><td>niqqud</td><td class="num">1</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>Source: <a href="https://www.gutenberg.org">Project Gutenberg</a> (Public domain)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-gutenberg/tree/1f7432ee0240c0a23b44347cb1612c454fe78eed">gutenberg-v1</a>, 2026-11-27</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-gutenberg/blob/1f7432ee0240c0a23b44347cb1612c454fe78eed/README.md">README.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24581353"><span dir="ltr">10.5281/zenodo.24581353</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24581352"><span dir="ltr">10.5281/zenodo.24581352</span></a>)</li>
+</ul>
+</div>
+<div class="source-version">
+<h5 id="tsel-haolam-v1">Tsel HaOlam v1</h5>
+<span class="status">tsel-haolam-v1</span><span class="status">htext-cc0</span>
+<p>2,408 unpointed training lines from the historical Hebrew body of Tsel HaOlam, Amsterdam 1733.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>File</th><th>Subset</th><th>Lines</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td><code>niqqud.txt</code></td><td>niqqud</td><td class="num">0</td><td class="num"><span dir="ltr">0.0 MB</span></td></tr>
+<tr><td><code>plain.txt</code></td><td>plain</td><td class="num">2,408</td><td class="num"><span dir="ltr">0.1 MB</span></td></tr>
+</tbody></table></div>
+<ul class="facts">
+<li>Release: htext-cc0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+<li>Source: <a href="https://www.gutenberg.org/ebooks/61024">Project Gutenberg</a> (Public Domain)</li>
+<li>Release: <a href="https://huggingface.co/datasets/HeOCR/htext-tsel-haolam/tree/c95c9a349a1f9a9d1972489c1b1d25b23fc24dbb">tsel-haolam-v1</a>, 2026-11-25</li>
+<li>Corpus card: <a href="https://huggingface.co/datasets/HeOCR/htext-tsel-haolam/blob/c95c9a349a1f9a9d1972489c1b1d25b23fc24dbb/README.md">README.md</a></li>
+<li>Zenodo (DOI): <a href="https://doi.org/10.5281/zenodo.24521432"><span dir="ltr">10.5281/zenodo.24521432</span></a> (all versions: <a href="https://doi.org/10.5281/zenodo.24521431"><span dir="ltr">10.5281/zenodo.24521431</span></a>)</li>
+<li>Hugging Face: <a href="https://huggingface.co/datasets/HeOCR/htext-tsel-haolam/tree/c95c9a349a1f9a9d1972489c1b1d25b23fc24dbb">HeOCR/htext-tsel-haolam</a> (the same files as the GitHub release)</li>
+</ul>
+</div>
+</details></article>
+</div>
+<p class="note">Per-corpus line counts add up every live version of a repository as built, pointed and unpointed lines counted separately; the Israel + US variant is a subset and is not added.</p>
+</details>
+<details class="catalog-sources" id="rights">
+<summary>Rights</summary>
+<p>Every entry has a rights record with two fields, <code>pd_israel</code> and <code>pd_us</code>, each with the basis it was computed from and the year it holds for. A corpus variant includes an entry only if its record passes that variant's rule. The records are published with each corpus.</p>
+<p>A translation counts as public domain only if both its author and its translator are. Every entry also records its source licence and credit line, so each release can be rebuilt and filtered. No release takes text under a non-commercial (NC) or no-derivatives (ND) licence, and text never crosses releases: a CC0 build never contains a CC BY or CC BY-SA line.</p>
+<p>The rights fields are the project's reading of the law, not legal advice.</p>
+<ul class="facts">
+<li><b>Project Ben-Yehuda</b>: Public domain in Israel. For most works, every author and every translator died at least 71 years before the build year (2026), with death years from Wikidata or, where Wikidata has none, from a reviewed source such as the author&#x27;s PBY page. Anonymous works, and works with a creator whose death year is unknown, are included when Project Ben-Yehuda publishes them as public domain or they were published by 1955. US status is recorded per work: public domain in the US when the transcribed edition appeared before 1931.</li>
+<li><b>The Knesset of Israel</b>
+<ul>
+<li><bdi dir="ltr">knesset-plenary-v1</bdi>: Official texts under section 6 of the Israeli Copyright Act. US status was not assessed.</li>
+<li><bdi dir="ltr">knesset-laws-v2</bdi>: Laws are not protected by copyright in Israel (section 6 of the Copyright Act 2007). US status is not assessed.</li>
+</ul></li>
+<li><b>Westminster Leningrad Codex, via the Open Scriptures Hebrew Bible</b>: The Leningrad Codex is about a thousand years old, and the WLC text is in the public domain (&quot;The text of the WLC remains in the Public Domain&quot;, OSHB). Public domain in Israel and in the US. Only the words are used; OSHB&#x27;s CC BY lemma and morphology layers are not. The edition is WLC, not UXLC.</li>
+<li><b>Hebrew Wikisource</b>
+<ul>
+<li><bdi dir="ltr">wikisource-v5, wikisource-v4, wikisource-v3</bdi>: CC BY-SA 4.0. Cite the Hebrew Wikisource contributors by source revision as listed in the rights index and NOTICE.</li>
+<li><bdi dir="ltr">wikisource-v2</bdi>: CC BY-SA 4.0 with attribution by source revision in the NOTICE and rights index.</li>
+<li><bdi dir="ltr">wikisource-v1</bdi>: Distributed under CC BY-SA 4.0. See the NOTICE and rights index for attribution by revision.</li>
+</ul></li>
+<li><b>Sefaria</b>
+<ul>
+<li><bdi dir="ltr">sefaria-v3.3-cc0, sefaria-v3.2.1-cc0</bdi>: Public domain or CC0 per edition</li>
+<li><bdi dir="ltr">sefaria-v3-by</bdi>: CC BY 4.0</li>
+<li><bdi dir="ltr">sefaria-v3-by-sa</bdi>: CC BY-SA 4.0</li>
+<li><bdi dir="ltr">sefaria-v2-cc0</bdi>: Sefaria marks each exact Hebrew version Public Domain or CC0. See the edition record for the basis per version.</li>
+<li><bdi dir="ltr">sefaria-v2-by</bdi>: CC BY 4.0. Credit Joseph Albo, editor Isaac Husik, the Jewish Publication Society of America and Hebrew digitization by Sefaria.</li>
+<li><bdi dir="ltr">sefaria-v1</bdi>: Sefaria labels two exact editions Public Domain: Avot DeRabbi Natan, Schechter Recension A (Vienna, 1887), and Sefer Yetzirah (Warsaw, 1884).</li>
+</ul></li>
+<li><b>Project Gutenberg</b>
+<ul>
+<li><bdi dir="ltr">gutenberg-v1</bdi>: Public domain</li>
+<li><bdi dir="ltr">tsel-haolam-v1</bdi>: The Amsterdam 1733 historical Hebrew text is in the public domain. See NOTICE for the edition basis and Project Gutenberg transcription credit.</li>
+</ul></li>
+</ul>
+</details>
+<details class="catalog-sources" id="use">
+<summary>Download and use</summary>
+<p>Use the release links above to download the text files. The corpus cards and SHA-256 checksums are in the source repository. Every file is UTF-8 with one line per row, NFC normalised, with no blank lines.</p>
+<p>Download the files and check them against the published checksums:</p>
+<pre><code>gh release download knesset-laws-v2 -R HeOCR/htext
+curl -LO https://raw.githubusercontent.com/HeOCR/htext/main/data/knesset_laws/v2/SHA256SUMS
+grep -E &#x27;_v2\.txt$&#x27; SHA256SUMS | sha256sum -c</code></pre>
+<p>Use a file as training text for hocrsyngen, which records it as <code>external:sha256:&lt;hex&gt;</code>:</p>
+<pre><code>hocrsyngen ... --text-corpus knesset_laws_lines_plain_v2.txt</code></pre>
+<p>Or rebuild a corpus from its source: each corpus has a build guide in <a href="https://github.com/HeOCR/htext">the repository</a>, for example <a href="https://github.com/HeOCR/htext/blob/main/docs/pby_corpus.md">the PBY guide</a>.</p>
+</details>
+<details class="catalog-sources" id="credit">
+<summary>Credit</summary>
+<p>Follow the attribution terms for CC BY and CC BY-SA material. For CC0 material, HeOCR also asks that you carry these acknowledgements into dataset or model cards. Each source is listed once; the NOTICE and edition files of every version are linked after its credit line.</p>
+<div class="credit-source"><h4>Project Ben-Yehuda</h4>
+<p class="credit">Credit: Project Ben-Yehuda volunteers (<a href="https://benyehuda.org"><bdi dir="ltr">pby-v3.5</bdi></a> · <a href="https://benyehuda.org"><bdi dir="ltr">pby-v3.4</bdi></a>)</p>
+</div>
+<div class="credit-source"><h4>The Knesset of Israel</h4>
+<p class="credit">Credit: The Knesset of Israel (Knesset database, plenary records, Divrei ha-Knesset) (<a href="https://main.knesset.gov.il"><bdi dir="ltr">knesset-plenary-v1</bdi></a>)</p>
+<p class="credit">Credit: The Knesset of Israel (Knesset database, laws as published in Reshumot) (<a href="https://main.knesset.gov.il"><bdi dir="ltr">knesset-laws-v2</bdi></a>)</p>
+</div>
+<div class="credit-source"><h4>Westminster Leningrad Codex, via the Open Scriptures Hebrew Bible</h4>
+<p class="credit">Credit: Westminster Leningrad Codex (public domain), via the Open Scriptures Hebrew Bible (<a href="https://github.com/openscriptures/morphhb"><bdi dir="ltr">tanakh-v1.1</bdi></a>)</p>
+</div>
+<div class="credit-source"><h4>Hebrew Wikisource</h4>
+<p class="credit">Credit: Hebrew Wikisource contributors by revision (<a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/blob/ea93b039a4d57234466d4c649ff83311069394a4/releases/wikisource-v5/NOTICE.md"><bdi dir="ltr">wikisource-v5</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/blob/a5ee2ac15051447d571e027c87c9512317cce919/releases/wikisource-v4/NOTICE.md"><bdi dir="ltr">wikisource-v4</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/blob/b7766502d9d297176925da620b01e357ad0f4ec6/releases/wikisource-v3/NOTICE.md"><bdi dir="ltr">wikisource-v3</bdi></a>)</p>
+<p class="credit">Credit: Hebrew Wikisource contributors (B v2) (<a href="https://huggingface.co/datasets/HeOCR/htext-wikisource/blob/efcf3e55bedd7a17e6eef7db02afd4c5f6447144/releases/wikisource-v2/NOTICE.md"><bdi dir="ltr">wikisource-v2</bdi></a>)</p>
+<p class="credit">Credit: Hebrew Wikisource contributors (<a href="https://github.com/HeOCR/htext/blob/main/data/wikisource/v1/NOTICE.md"><bdi dir="ltr">wikisource-v1</bdi></a>)</p>
+</div>
+<div class="credit-source"><h4>Sefaria</h4>
+<p class="credit">Credit: Sefaria (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/sefaria-v3.3-cc0/releases/sefaria-v3.3-cc0/NOTICE.md"><bdi dir="ltr">sefaria-v3.3-cc0</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/sefaria-v3.2.1-cc0/releases/sefaria-v3.2.1-cc0/NOTICE.md"><bdi dir="ltr">sefaria-v3.2.1-cc0</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/blob/c55b5dcbc79b360b87031a1fa7aca029b62d25f0/releases/sefaria-v3-by/NOTICE.md"><bdi dir="ltr">sefaria-v3-by</bdi></a> · <a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by-sa/blob/1d24204f8bd53d3abc214619a2b73cd731552b5e/NOTICE.md"><bdi dir="ltr">sefaria-v3-by-sa</bdi></a>)</p>
+<p class="credit">Credit: Sefaria and the credited editions (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/releases/sefaria-v2-cc0/source_editions.json"><bdi dir="ltr">sefaria-v2-cc0</bdi></a>)</p>
+<p class="credit">Credit: Joseph Albo, Isaac Husik, JPS and Sefaria (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria-by/blob/e28fae17d635f72ad6c9a628734252c1ea219e24/source_editions.json"><bdi dir="ltr">sefaria-v2-by</bdi></a>)</p>
+<p class="credit">Credit: Sefaria, exact historical Hebrew editions (<a href="https://huggingface.co/datasets/HeOCR/htext-sefaria/blob/main/source_editions.json"><bdi dir="ltr">sefaria-v1</bdi></a>)</p>
+</div>
+<div class="credit-source"><h4>Project Gutenberg</h4>
+<p class="credit">Credit: Project Gutenberg (<a href="https://huggingface.co/datasets/HeOCR/htext-gutenberg/blob/1f7432ee0240c0a23b44347cb1612c454fe78eed/NOTICE.md"><bdi dir="ltr">gutenberg-v1</bdi></a>)</p>
+<p class="credit">Credit: Project Gutenberg transcription team (<a href="https://huggingface.co/datasets/HeOCR/htext-tsel-haolam/blob/c95c9a349a1f9a9d1972489c1b1d25b23fc24dbb/NOTICE.md"><bdi dir="ltr">tsel-haolam-v1</bdi></a>)</p>
+</div>
+</details>
+<details class="catalog-sources" id="licence">
+<summary>Licence</summary>
+<p>Each release carries its own licence, listed under <a href="#releases">Releases</a>; the CC BY and CC BY-SA terms bind the source text. HeOCR's own processing and metadata, meaning the rights and line indexes, exclusion lists, cards and checksums, are dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> in every release, as far as they can be separated from the text. The builder code is under the <a href="https://github.com/HeOCR/htext/blob/main/LICENSE">MIT licence</a>.</p>
+</details>
+</div>
     <h3 id="synthetic">Synthetic and mixed training data <span class="status">EXPERIMENTAL</span></h3>
     <p class="sub">We generate Hebrew lines and pages in print and handwriting and release them under open licences (CC0 1.0 or Creative Commons, stated with each release) for training and development only, while reserving benchmark evaluation for held-out examples from real documents.</p>
-    <p class="sub">In handwriting, synthetic data already improves results on a real test set held out from training: the handwriting reader in heocr 0.4.19, heocr-reader-handwriting v1.2, was trained mainly on lines made by our handwriting generators (64,000, then 24,000 more), plus 557 real lines from Pinkas and 261 other real modern lines. On the ivrit.ai set, heocr 0.4.19 has 32.0% character errors, against 61.2% for heocr 0.4.8.4. In print, our best results still come from training on images of real lines and their transcriptions.</p>
+    <p class="sub">In handwriting, synthetic data already improves results on a real test set held out from training: the handwriting reader in heocr 0.4.25, heocr-reader-handwriting v1.2, was trained mainly on lines made by our handwriting generators (64,000, then 24,000 more), plus 557 real lines from Pinkas and 261 other real modern lines. On the ivrit.ai set, heocr 0.4.25 with default settings has 28.7% character errors, against 61.2% for heocr 0.4.8.4. In print, our best results still come from training on images of real lines and their transcriptions.</p>
     <div class="grid">
       <article class="card catalog-card">
         <h4><bdi dir="ltr">Non-legislative diversity</bdi></h4>
@@ -270,16 +725,24 @@
       </article>
       <article class="card catalog-card">
         <h4><bdi dir="ltr">Pointed synthetic training lines</bdi></h4>
-        <p>Synthetic pointed (niqqud) Hebrew line images with their text, one config per licence of the source text: v2_cc0 31,431, v2_cc_by 47,574 and v2_cc_by_sa 13,962 lines. Every row carries its own attribution.</p>
-        <div class="catalog-licence">No single licence: each config states its own (CC0 1.0, CC BY 4.0 or CC BY-SA 4.0). · Current release · <bdi dir="ltr">v1.1</bdi></div>
-        <div class="meta catalog-counts"><span><bdi dir="ltr">92,967</bdi> images</span><span><bdi dir="ltr">92,967</bdi> lines</span><span><bdi dir="ltr" title="4,571,770,041 bytes">4.57 GB</bdi></span></div>
-        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/pointed-synthetic-train/tree/v1.1">Hugging Face</a></div>
-        <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v1.0</bdi> · Withdrawn.</li></ul></details>
+        <p>Synthetic pointed (niqqud) Hebrew line images with their text, one config per licence of the source text: v2_cc0 31,408, v2_cc_by 47,574 and v2_cc_by_sa 13,962 lines. Every row carries its own attribution. Version 1.2 redraws 6,915 pictures whose points were shifted or hidden by the font, and takes out 23 lines; if you trained on an earlier version, use this one instead.</p>
+        <div class="catalog-licence">No single licence: each config states its own (CC0 1.0, CC BY 4.0 or CC BY-SA 4.0). · Current release · <bdi dir="ltr">v1.2</bdi></div>
+        <div class="meta catalog-counts"><span><bdi dir="ltr">92,944</bdi> images</span><span><bdi dir="ltr">92,944</bdi> lines</span><span><bdi dir="ltr" title="4,587,365,722 bytes">4.59 GB</bdi></span></div>
+        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/pointed-synthetic-train/tree/5a977c3ea37ca6742df1776976e0b537cad30737">Hugging Face</a></div>
+        <details class="versions"><summary>Versions</summary><ul><li><bdi dir="ltr">v1.0</bdi> · Withdrawn.</li><li><bdi dir="ltr">v1.1</bdi> · <a href="https://huggingface.co/datasets/HeOCR/pointed-synthetic-train/tree/8eb09393fdb0cf76ac4afaa3b6da8ea4c6cc3553">Hugging Face</a></li></ul></details>
+      </article>
+      <article class="card catalog-card">
+        <h4><bdi dir="ltr">Synthetic handwriting lines v2</bdi></h4>
+        <p>Computer-generated lines in Hebrew handwriting styles, each with its text; no person wrote these lines. A newer generator than v1: it writes whole pages in pen or pencil, adds the look of a phone photo or a scan, and cuts out the lines. Two parts: 79,935 lines whose letters blend two handwriting fonts, and 32,543 in one handwriting font. No picture of v1 is in v2, so both can be used. For training only, not for measuring how well a reader does on real handwriting; whether these lines help a reader learn hasn’t been tested yet.</p>
+        <div class="catalog-licence">CC BY 4.0 · Current release · <bdi dir="ltr">v2</bdi></div>
+        <div class="catalog-licence">Credits:<ul><li><a href="https://www.ot-hayim.co.il/en/">118 of the 119 fonts: Ot.Hayim Project, fonts from the handwriting of people killed on 7 October 2023 and in the war that followed</a></li><li>Punctuation of 1,143 lines: Playpen Sans Hebrew (TypeTogether), SIL Open Font License 1.1</li><li><a href="https://benyehuda.org/">Texts: Knesset plenary records (the Knesset of Israel) and public-domain works from Project Ben-Yehuda and its volunteers</a></li><li><a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v2/blob/c6198aa4b6423caf0b18e002e10ac0c24bc86cfb/FONT-CREDITS.tsv">Credit for each font</a></li></ul></div>
+        <div class="meta catalog-counts"><span><bdi dir="ltr">112,478</bdi> images</span><span><bdi dir="ltr">112,478</bdi> lines</span><span><bdi dir="ltr" title="2,760,619,792 bytes">2.76 GB</bdi></span></div>
+        <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v2/tree/c6198aa4b6423caf0b18e002e10ac0c24bc86cfb">Hugging Face</a></div>
       </article>
       <article class="card catalog-card">
         <h4><bdi dir="ltr">Synthetic handwriting lines</bdi></h4>
         <p>Computer-generated lines in Hebrew handwriting styles, each with its text; no person wrote these lines. Three parts: 41,444 lines joined from the real letters of 15 writers, 26,340 written in handwriting fonts, and 10,000 drawn by a model that learned from handwriting fonts. For training only, not for measuring how well a reader does on real handwriting.</p>
-        <div class="catalog-licence">CC BY 4.0 · Current release · <bdi dir="ltr">v1</bdi></div>
+        <div class="catalog-licence">CC BY 4.0 · Older version · <bdi dir="ltr">v1</bdi></div>
         <div class="catalog-licence">Credits:<ul><li><a href="https://doi.org/10.6084/m9.figshare.11423352.v1">Letters: Arie Shaus (Tel Aviv University), Modern Hebrew dataset, CC BY 4.0; cut out, cleaned, resized and joined into new lines</a></li><li><a href="https://www.ot-hayim.co.il/en/">119 fonts: Ot.Hayim Project, fonts from the handwriting of people killed on 7 October 2023 and in the war that followed</a></li><li>Open fonts: Gveret Levin (AlefAlefAlef), Playpen Sans Hebrew (TypeTogether), Miri (Elad Mizrahi and Miri Kosov), Solitreo (the Solitreo Project Authors) and seven Culmus fonts (Maxim Iorsh)</li><li><a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1/blob/c0758f8d289ec873c9dfb879258c808b6d7b2297/FONT-CREDITS.tsv">Credit for each font</a></li></ul></div>
         <div class="meta catalog-counts"><span><bdi dir="ltr">77,784</bdi> images</span><span><bdi dir="ltr">77,784</bdi> lines</span><span><bdi dir="ltr" title="1,720,602,158 bytes">1.72 GB</bdi></span></div>
         <div class="row" dir="ltr"><a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1/tree/c0758f8d289ec873c9dfb879258c808b6d7b2297">Hugging Face</a></div>
@@ -333,6 +796,7 @@
   </nav>
 </div>
 </footer>
+<script>(function(){function show(){var t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!t)return;var hidden=false;for(var d=t;d;d=d.parentElement)if(d.tagName==="DETAILS"&&!d.open){d.open=true;hidden=true}if(hidden)t.scrollIntoView()}addEventListener("hashchange",show);show()})()</script>
 <script src="../theme.js"></script>
 </body>
 </html>

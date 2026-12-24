@@ -1,7 +1,7 @@
 """The site shell, one source for every page: head, header, footer, page head, page index.
 
 The "Bounding Box" brand (design/brand-handover/). Styles are site.css and theme.js at the site root,
-used as delivered; nothing here writes CSS. The generated pages (benchmarks, htext) call these
+used as delivered; nothing here writes CSS. The generated pages (benchmarks, datasets) call these
 functions; the hand-written pages (index, rights) carry the same blocks, kept in sync by
 scripts/apply_shell.py between ``<!-- shell:… -->`` markers.
 
@@ -25,7 +25,6 @@ FONTS = ("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;7
 PAGES = {
     "home": "index.html",
     "bench": "benchmarks.html",
-    "htext": "htext.html",
     "rights": "rights.html",
     "download": "download.html",
     "datasets": "datasets.html",
@@ -54,21 +53,21 @@ LANGS = ("he", "en")
 
 
 def site_path(lang: str, page: str) -> str:
-    """Path of ``page`` in ``lang`` relative to the site root, e.g. ``en/htext.html``."""
+    """Path of ``page`` in ``lang`` relative to the site root, e.g. ``en/datasets.html``."""
     return LANG_DIR[lang] + LINKED_PAGES[page]
 
 
-NAV = ("download", "integrations", "bench", "datasets", "htext", "lab", "rights")  # site review 2, ARCH-01
+NAV = ("download", "integrations", "bench", "datasets", "lab", "rights")  # site review 2, ARCH-01
 
 STR = {
     "en": {
-        "nav": {"lab": "Lab", "download": "Download", "integrations": "Integrations", "bench": "Benchmarks", "datasets": "Datasets", "htext": "Text corpora",
+        "nav": {"lab": "Lab", "download": "Download", "integrations": "Integrations", "bench": "Benchmarks", "datasets": "Datasets",
                 "rights": "Rights &amp; takedown"},
         "nav_aria": "Site", "lang_aria": "Language / שפה", "theme": "Night mode",
         "skip": "Skip to content", "toc_aria": "On this page", "lang_name": "English",
     },
     "he": {
-        "nav": {"lab": "מעבדה", "download": "הורדה", "integrations": "שילובים", "bench": "מדדי ביצועים", "datasets": "מאגרי נתונים", "htext": "מאגרי טקסט",
+        "nav": {"lab": "מעבדה", "download": "הורדה", "integrations": "שילובים", "bench": "מדדי ביצועים", "datasets": "מאגרי נתונים",
                 "rights": "זכויות והסרה"},
         "nav_aria": "ניווט באתר", "lang_aria": "שפה / Language", "theme": "מצב לילה",
         "skip": "דילוג לתוכן", "toc_aria": "בעמוד זה", "lang_name": "עברית",
