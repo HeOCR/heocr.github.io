@@ -163,10 +163,10 @@ LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open":
 
 # The page's date and the newest published engine. Each row still names the version it was measured on.
 NEWEST_VERSION = {
-    "he": '<p class="note">עודכן ב־<bdi dir="ltr">24.12.2026</bdi>. הגרסה החדשה ביותר: <bdi dir="ltr">heocr 0.4.25</bdi>. '
-          "ליד כל תוצאה מצוינת הגרסה שנמדדה.</p>",
-    "en": '<p class="note">Updated 24 December 2026. Newest version: heocr 0.4.25. '
-          "Each result names the version it was measured on.</p>",
+    "he": '<p class="note">עודכן ב־<bdi dir="ltr">24.12.2026</bdi>. בכל שורה כתובה הגרסה שנמדדה. <bdi dir="ltr">heocr 0.4.25</bdi> '
+          "יצאה ב־24 בדצמבר 2026, והמדידה שלה על הקבוצות שבדף עוד לא הושלמה.</p>",
+    "en": '<p class="note">Updated 24 December 2026. Each row names the version that was measured. heocr 0.4.25 came out on '
+          "24 December 2026, and its measurement on the sets on this page isn't finished yet.</p>",
 }
 
 
