@@ -33,7 +33,7 @@ PAGES = {
     "code-signing": "code-signing.html",  # linked from About and the apps sections, not in the header
     "integrations": "integrations.html",
 }
-LINKED_PAGES = PAGES | {"lab": "lab/", "hw-datasets": "handwriting-datasets.html", "record": "record.html", "methodology": "methodology.html", "leaderboard": "leaderboard.html",
+LINKED_PAGES = PAGES | {"lab": "lab/", "hw-datasets": "handwriting-datasets.html", "hw-synthetic": "synthetic-handwriting.html", "record": "record.html", "methodology": "methodology.html", "leaderboard": "leaderboard.html",
                        "bench_models": "benchmarks-models.html",
                        "proofreader-guide": "proofreader-guide.html",  # Hebrew only, linked from the Hebrew Proofreader page
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
