@@ -381,7 +381,7 @@
                 16.8,
                 25.49
               ],
-              "evaluations": 34
+              "evaluations": 38
             },
             {
               "value": 18.64,
@@ -389,7 +389,7 @@
                 14.31,
                 23.42
               ],
-              "evaluations": 34
+              "evaluations": 38
             },
             {
               "value": 11.49,
@@ -397,7 +397,7 @@
                 7.88,
                 15.33
               ],
-              "evaluations": 34
+              "evaluations": 38
             },
             {
               "value": 9.76,
@@ -405,7 +405,7 @@
                 6.13,
                 14.16
               ],
-              "evaluations": 34
+              "evaluations": 38
             },
             {
               "value": 30.52,
@@ -413,7 +413,7 @@
                 24.61,
                 36.8
               ],
-              "evaluations": 34
+              "evaluations": 38
             },
             {
               "value": 27.52,
@@ -421,7 +421,7 @@
                 21.58,
                 33.79
               ],
-              "evaluations": 34
+              "evaluations": 38
             },
             {
               "value": 23.14,
@@ -429,7 +429,7 @@
                 18.13,
                 28.2
               ],
-              "evaluations": 34
+              "evaluations": 38
             },
             {
               "value": 20.08,
@@ -437,7 +437,7 @@
                 15.25,
                 25.24
               ],
-              "evaluations": 34
+              "evaluations": 38
             },
             {
               "value": 11.48,
@@ -445,7 +445,7 @@
                 7.68,
                 15.49
               ],
-              "evaluations": 34
+              "evaluations": 38
             },
             {
               "value": 9.44,
@@ -453,7 +453,7 @@
                 5.91,
                 13.73
               ],
-              "evaluations": 34
+              "evaluations": 38
             },
             {
               "value": 34.8,
@@ -461,7 +461,7 @@
                 27.71,
                 42.16
               ],
-              "evaluations": 34
+              "evaluations": 38
             },
             {
               "value": 30.71,
@@ -469,7 +469,7 @@
                 23.64,
                 37.97
               ],
-              "evaluations": 34
+              "evaluations": 38
             }
           ],
           "overlap": {
@@ -485,8 +485,8 @@
       ],
       "notes": [
         {
-          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.25 with default settings. Images it returned no text for count as errors.",
-          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.25 בהגדרות ברירת המחדל. תמונות שלא הוחזר להן טקסט נספרות כשגיאות."
+          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.25 with default settings, and in a second row with a print kind chosen. Images it returned no text for count as errors.",
+          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.25 בהגדרות ברירת המחדל, ובשורה נוספת עם סוג דפוס שנבחר. תמונות שלא הוחזר להן טקסט נספרות כשגיאות."
         }
       ],
       "release": "0.4.25"
@@ -1179,11 +1179,11 @@
           "cells": [
             {
               "value": 95.3,
-              "evaluations": 26
+              "evaluations": 30
             },
             {
               "value": 22.22,
-              "evaluations": 26
+              "evaluations": 30
             }
           ],
           "source_sha256": "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363"
