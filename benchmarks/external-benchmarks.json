@@ -1165,24 +1165,25 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.19, defaults",
-            "he": "heocr 0.4.19, ברירות מחדל"
+            "en": "heocr 0.4.25, defaults",
+            "he": "heocr 0.4.25, ברירות מחדל"
           },
           "ours": true,
           "note": {
-            "en": "heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives exactly the same text output as heocr 0.4.18 on every input of this set, so every figure is unchanged. heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives exactly the same text output as heocr 0.4.17 on every input of this set. heocr 0.4.17 (the published wheel, SHA-256 7be3da77…), default settings. Its text differs from that of heocr 0.4.16 on 29 of the 34 pages. Measured by HeOCR on 34 masked page images, offline at defaults. Word F1 compares page word counts regardless of order. WER measures the word sequence against the PAGE reading order. The screen found exact line text matches on 4 of 34 pages across the checked training rosters and zero eight-word matches. Coverage is limited to the verified print roster and checked handwriting additions.",
-            "he": "heocr 0.4.19 (קובץ ה־wheel שפורסם, SHA-256 f387c08e…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.18 בכל הקלטים של הסט הזה, ולכן כל נתון נשאר ללא שינוי. heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.17 בכל הקלטים של הסט הזה. heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 7be3da77…), בהגדרות ברירת המחדל. הטקסט שלה שונה מזה של heocr 0.4.16 ב־29 מתוך 34 העמודים. נמדד על ידי HeOCR ב־34 תמונות עמוד שבהן הוסתרו האזורים שלא תומללו, ללא רשת ובהגדרות ברירת המחדל. מדד F1 משווה את ספירות המילים בעמוד בלי להתחשב בסדר. שיעור השגיאות לפי סדר הקריאה משווה את רצף המילים לסדר בקובצי PAGE. נמצאו התאמות מדויקות של שורות ב־4 מתוך 34 עמודים ולא נמצאו התאמות של שמונה מילים. הסריקה כיסתה את מאגר האימון המאומת של קורא הדפוס ואת התוספות שנבדקו לקורא כתב היד."
+            "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…), default settings. Measured by HeOCR on 34 masked page images, offline at defaults. Word F1 compares page word counts regardless of order. WER measures the word sequence against the PAGE reading order. No line of four or more words appears whole in the training text of heocr's line reader; 6 of 33,602 six-word sequences do, on 3 of the 34 pages.",
+            "he": "heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…), בהגדרות ברירת המחדל. נמדד על ידי HeOCR ב־34 תמונות עמוד שבהן הוסתרו האזורים שלא תומללו, ללא רשת ובהגדרות ברירת המחדל. מדד F1 משווה את ספירות המילים בעמוד בלי להתחשב בסדר. שיעור השגיאות לפי סדר הקריאה משווה את רצף המילים לסדר בקובצי PAGE. אף שורה של ארבע מילים או יותר אינה מופיעה בשלמותה בטקסט האימון של קורא השורות של heocr; 6 מתוך 33,602 רצפים של שש מילים מופיעים בו, ב־3 מתוך 34 העמודים."
           },
           "cells": [
             {
-              "value": 95.11,
-              "evaluations": 25
+              "value": 95.3,
+              "evaluations": 26
             },
             {
-              "value": 21.8,
-              "evaluations": 25
+              "value": 22.22,
+              "evaluations": 26
             }
-          ]
+          ],
+          "source_sha256": "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363"
         },
         {
           "name": {
@@ -1244,7 +1245,8 @@
             }
           ]
         }
-      ]
+      ],
+      "release": "0.4.25"
     }
   }
 ]
