@@ -602,6 +602,8 @@ pre code { background: none; padding: 0; white-space: pre; }
 }
 .benchmark-table .ours > th { border-inline-start: 3px solid var(--accent); }
 .benchmark-table .ours a { text-decoration: underline; text-underline-offset: 2px; }
+.ours-legend { display: flex; align-items: center; gap: 6px; margin-block: 8px 0; font-size: var(--fs-micro); }
+.ours-legend i { flex: none; width: 14px; height: 12px; background: var(--accent-soft); border: 1px solid var(--accent); border-inline-start-width: 3px; }
 .benchmark-primary, .benchmark-reader-note {
   display: block;
   font-size: var(--fs-micro);
@@ -876,6 +878,8 @@ details.show-all[open] .when-open { display: inline; }
 @media (min-width: 700px) { .benchmark-page .set-block .tablewrap tbody th[scope="row"] { white-space: nowrap; }
   .benchmark-page .set-block .tablewrap tbody th[scope="row"] :is(.benchmark-fraction, .benchmark-flag-tag, .shown-mark, details.cell-more[open]) { white-space: normal; } }
 @media (max-width: 699px) { .set-block .benchmark-table th:first-child { width: auto; } }
+/* The handwriting rows have long names: on a phone they wrap, so the figures stay in view. */
+@media (max-width: 699px) { #handwriting .set-block .benchmark-table tbody th, #handwriting .set-block .benchmark-table tbody th > bdi { white-space: normal; } }
 .set-block .benchmark-table .reader-access.row-tag { border-color: var(--accent); color: var(--accent); }
 /* A note that belongs to one choice of documents shows in the notes only while that choice is picked. */
 #modern .docs-note { display: none; }
