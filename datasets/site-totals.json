@@ -2,9 +2,9 @@
  "schema": "heocr.site_dataset_totals.v1",
  "as_of": "2026-12-24",
  "source": "current Hugging Face releases (catalog.json counts), each published release counted once; page images as in ops's table of 2026-12-06 (no page dataset changed since)",
- "images": 1384005,
+ "images": 1387032,
  "images_parts": {
-  "real_line_image_pairs": 1038400,
+  "real_line_image_pairs": 1041427,
   "synthetic_line_image_pairs": 343373,
   "page_images": 2232
  },
