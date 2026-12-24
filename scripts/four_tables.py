@@ -28,6 +28,7 @@ RELEASE_CHECK = ROOT / "benchmarks" / "release-0.4.12.json"
 EXTERNAL = ROOT / "benchmarks" / "external-benchmarks.json"
 HANDWRITING = ROOT / "benchmarks" / "handwriting.json"     # one set made by others: modern handwritten lines
 TABLE_SCANS = ROOT / "benchmarks" / "table-scans.json"   # tables printed and scanned (our held-out table-scans v1)
+PRINT_RELEASE = ROOT / "benchmarks" / "print-release.json"   # our release on old books and literature, and its row with defaults
 BORN_DIGITAL = ROOT / "benchmarks" / "born-digital.json"   # Office files read as files (Office v1 small set)
 BORN_DIGITAL_PDF = ROOT / "benchmarks" / "born-digital-pdf.json"  # PDF files with their text inside (PDF-D T small set)
 e = tables.e
@@ -89,10 +90,10 @@ TEXT = {
         "unpointed": "Unpointed", "pointed": "Pointed", "lit_show": "Show", "lit_both": "Both",
         "pbyh_intro": "Pages from public-domain Hebrew works in Project Ben-Yehuda, from printed books imaged from Internet Archive or Wikimedia Commons scans of the exact editions. The text has no vowel marks, and vowel marks and cantillation are removed from both sides before scoring.",
         "pbyh_intervals": "Intervals are 95%, from resampling works (28) and, separately, printed books (12). Pooled page CER, vowel marks and cantillation removed from both sides.",
-        "lit_favours": "Both heocr figures measure the full system, with the print kind selected. Other families are represented by the reader with the lowest error on the unpointed pages.",
+        "lit_favours": "Both heocr rows measure the full system: one with the print kind selected, one with default settings. Other families are represented by the reader with the lowest error on the unpointed pages.",
         "notes": "Notes ({n})",
         "c1_v01_order": "P-mod-open v0.1 uses corrected reference line order and line breaks for every reader in the ordered figures. One person made the correction after seeing earlier pooled results, without seeing model output or page-level results. There was no second check. The order-free figures use the original reference lines.",
-        "ours_tag": "print kind chosen", "ours_old_kind": "Print kind chosen: old print.", "ours_lit_kind": "Print kind chosen: literature; pointed column: pointed.",
+        "ours_tag": "print kind chosen", "defaults_tag": "defaults", "old_chosen": "old print chosen", "lit_chosen": "literature chosen", "ours_old_kind": "Print kind chosen: old print.", "ours_lit_kind": "Print kind chosen: literature; pointed column: pointed.",
         "ours_old_about": "heocr as a system, with old print named by the user. Its figures on this set are in preparation.",
         "ours_lit_about": "heocr as a system, with literature named by the user: unpointed for one column, pointed for the other. Its figures on these sets are in preparation.",
         "defaults": "{name}, defaults", "best": "Lowest measured error or highest measured recall in this column",
@@ -134,10 +135,10 @@ TEXT = {
         "unpointed": "ללא ניקוד", "pointed": "מנוקד", "lit_show": "הצגה", "lit_both": "שניהם",
         "pbyh_intro": "עמודים מיצירות ספרות עבריות (ללא ניקוד) מפרויקט בן-יהודה, שמקורם בסריקות של המהדורות המקוריות ב-Internet Archive וב-Wikimedia Commons. לפני חישוב הציונים הוסרו סימני ניקוד וטעמים הן מטקסט המקור והן מפלט המנועים.",
         "pbyh_intervals": "רווחי הסמך הם ברמת ביטחון של 95%, וחושבו בשתי דרכים: לפי יצירות (28 יצירות) ובנפרד לפי ספרים (12 ספרים). שיעור השגיאות (CER) מחושב במצטבר לפי עמוד, לאחר הסרת סימני ניקוד וטעמים משני הצדדים.",
-        "lit_favours": "שני הנתונים של heocr מתייחסים למערכת המלאה, עם בחירה של סוג הדפוס. בכל משפחה אחרת מוצג המנוע עם שיעור השגיאות הנמוך ביותר בעמודים ללא ניקוד.",
+        "lit_favours": "שתי השורות של heocr מתייחסות למערכת המלאה: אחת עם בחירה של סוג הדפוס, ואחת בהגדרות ברירת המחדל. בכל משפחה אחרת מוצג המנוע עם שיעור השגיאות הנמוך ביותר בעמודים ללא ניקוד.",
         "notes": "הערות ({n})",
         "c1_v01_order": "במדדים הכוללים סדר של P-mod-open v0.1, סדר השורות ומעברי השורה בתמלילי הייחוס תוקנו עבור כל המנועים. אדם אחד ערך את התיקון לאחר שראה תוצאות מצטברות קודמות, בלי לראות פלט של מודל או תוצאות לפי עמוד. לא נערכה בדיקה נוספת. המדדים ללא סדר משתמשים בשורות הייחוס המקוריות.",
-        "ours_tag": "סוג הדפוס נבחר", "ours_old_kind": "סוג הדפוס שנבחר: ישן.", "ours_lit_kind": "סוג הדפוס שנבחר: ספרות; בעמודה המנוקדת: מנוקד.",
+        "ours_tag": "סוג הדפוס נבחר", "defaults_tag": "ברירות מחדל", "old_chosen": "נבחר דפוס ישן", "lit_chosen": "נבחרה ספרות", "ours_old_kind": "סוג הדפוס שנבחר: ישן.", "ours_lit_kind": "סוג הדפוס שנבחר: ספרות; בעמודה המנוקדת: מנוקד.",
         "ours_old_about": "heocr כמערכת, כשהמשתמש מציין שזה דפוס ישן. הנתונים שלו על הקבוצה הזו בהכנה.",
         "ours_lit_about": "heocr כמערכת, כשהמשתמש מציין שזו ספרות: ללא ניקוד לעמודה אחת, ומנוקדת לאחרת. הנתונים שלו על הקבוצות האלה בהכנה.",
         "defaults": "{name}, ברירות מחדל", "best": "שיעור השגיאות הנמוך ביותר או שיעור השדות הנכון הגבוה ביותר שנמדדו בעמודה",
@@ -816,11 +817,37 @@ def old_books_rows(lang, config, scores):
     return rows
 
 
+def print_release():
+    return json.loads(PRINT_RELEASE.read_text(encoding="utf-8"))
+
+
+def print_note(lang, section, kind):
+    return f'<small class="benchmark-fraction">{tables.rich(print_release()["sections"][section][kind + "_note"][lang])}</small>'
+
+
+def defaults_row(lang, section, ours, figures, rank):
+    """heocr with default settings, beside the row with the print kind chosen (Shay 12-13, 12-17: the system, and each chosen mode)."""
+    return {**ours, "id": "heocr-defaults", "tag": TEXT[lang]["defaults_tag"], "figures": figures, "rank": rank, "best": {},
+            "about": print_note(lang, section, "defaults")}
+
+
+def summary_choice(pair):
+    """[chosen, defaults]: the at-a-glance card counts one heocr row, the one the data file names."""
+    counted = {"chosen": 0, "defaults": 1}[print_release()["summary_row"]]
+    pair[1 - counted]["in_summary"] = False
+    return pair
+
+
+def cell_figure(lang, cell):
+    return {**_from_cell(cell), "interval": cell["interval"], "extra": tables.detail(tables.STR[lang], cell, ours=True, places=2)}
+
+
 def old_books_section(lang, data, config, scores, version):
     """``version``: the heocr version whose lane holds our figures; the row is named after the version shown (data)."""
     t, rt, set_config = TEXT[lang], main_sets.rel.T[lang], config["sets"]["p-hist-open"]
     columns = ("filtered",)
-    ours = pending_row(lang, "ours_old", columns, data["heocr_version"])
+    release = print_release()
+    ours = pending_row(lang, "ours_old", columns, release["version"])
     lane = system_lane(set_config, version)
     if lane:
         ours["figures"]["filtered"], ours["notes"] = system_figure(lang, config, "p-hist-open", lane, "filtered")
@@ -828,8 +855,13 @@ def old_books_section(lang, data, config, scores, version):
         ours["figures"]["filtered"]["extra"] += (f'<small class="benchmark-fraction">{e(t["col_all_lines"])}: '
                                                  f'{main_sets.rel.percentage(over_all["value"])}</small>')
         ours["rank"] = ours["figures"]["filtered"]["value"]
-        ours["about"] = f'<small class="benchmark-fraction">{e(t["ours_old_kind"])}</small>{runs_about(lang, data, "old-books")}'
-    rows = old_books_rows(lang, config, scores) + [ours]
+        ours["about"] = f'<small class="benchmark-fraction">{e(t["ours_old_kind"])}</small>{print_note(lang, "old-books", "chosen")}'
+    given = release["sections"]["old-books"]["defaults"]
+    figure = cell_figure(lang, given["filtered"])
+    figure["extra"] += (f'<small class="benchmark-fraction">{e(t["col_all_lines"])}: '
+                        f'{main_sets.rel.percentage(_from_cell(given["all"])["value"])}</small>')
+    defaults = defaults_row(lang, "old-books", ours, {"filtered": figure}, figure["value"])
+    rows = old_books_rows(lang, config, scores) + summary_choice([ours, defaults])
     mark_best(rows, columns, config["families"])
     table = render(lang, "p-hist-open-table", t["old"], columns, [e(t["col_filtered"])], rows,
                    lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
@@ -937,26 +969,22 @@ def kept_literature_rows(lang, config, scores, release, data=None):
         entry["rank"] = entry["figures"]["unpointed"].get("value")
         out.append(entry)
     previous_lane = f'heocr-{release["previous_version"]}'
-    shown = data["heocr_version"] if data and data["heocr_version"] in kept["ours"] else release["version"]     # its own figures, where it has them
-    for version, figures in kept["ours"].items():
-        if version != shown:                       # one heocr row per table: this release (Shay 12-09)
-            continue
-        row = {"id": f"heocr-{version}", "name": short(f'heocr {data["heocr_version"] if data else version}'), "tag": t["ours_tag"], "plain": "heocr", "family": None,
-               "paid": False, "ours": True, "heocr": True, "partial": False, "visible": [],
-               "about_label": main_sets.TEXT[lang]["about"],
-               "notes": [f'<span class="row-note">{e(note[lang])}</span>' for note in figures.get("notes", [])]}
-        if version == shown:                       # the caveats, as on the release row before
-            caveats = [t["ours_lit_kind"], *[note[lang] for note in config["sets"]["pby-h-open"]["view_notes"][previous_lane][:2]]]
-            row["about"] = "".join(f'<small class="benchmark-fraction">{e(note)}</small>' for note in caveats if note) + (runs_about(lang, data, "literature") if data else "")
-        else:
-            row["about"] = f'<small class="benchmark-fraction">{e(t["ours_lit_kind"])}</small>'
-        row["figures"] = {column: {**_from_cell(figures[column]), "extra": tables.detail(s, figures[column], ours=True, places=2)}
-                          for column in ("unpointed", "pointed")}
-        row["figures"]["unpointed"]["extra"] += (f'<small class="benchmark-fraction">{e(rt["interval_book"])}</small>'
-                                                 f'{tables.detail(s, figures["by_book"], places=2)}')
-        row["rank"] = row["figures"]["unpointed"]["value"]
-        out.append(row)
-    return out
+    shown, figures = print_release()["version"], kept["ours"][print_release()["version"]]
+    caveats = [t["ours_lit_kind"], *[note[lang] for note in config["sets"]["pby-h-open"]["view_notes"][previous_lane][:2]]]
+    row = {"id": f"heocr-{shown}", "name": short(f"heocr {shown}"), "tag": t["ours_tag"], "plain": "heocr", "family": None,
+           "paid": False, "ours": True, "heocr": True, "partial": False, "visible": [], "notes": [], "about_label": main_sets.TEXT[lang]["about"],
+           "about": "".join(f'<small class="benchmark-fraction">{e(note)}</small>' for note in caveats if note) + print_note(lang, "literature", "chosen")}
+
+    def own(cells):
+        result = {column: cell_figure(lang, cells[column]) for column in ("unpointed", "pointed")}
+        result["unpointed"]["extra"] += (f'<small class="benchmark-fraction">{e(rt["interval_book"])}</small>'
+                                         f'{tables.detail(s, cells["by_book"], places=2)}')
+        return result
+
+    row["figures"] = own(figures)
+    row["rank"] = row["figures"]["unpointed"]["value"]
+    given = own(print_release()["sections"]["literature"]["defaults"])
+    return out + summary_choice([row, defaults_row(lang, "literature", row, given, given["unpointed"]["value"])])
 
 
 def literature_section(lang, config, scores, version, release=None, data=None):
@@ -1486,18 +1514,20 @@ def glance_specs(lang, config, *cards, modern):
     """Our held-out sets, one row each: the table on this page that holds the set and the column it ranks by."""
     t, codes = TEXT[lang], config["sets"]["p-hist-open"]["code"]
     character = t["col_filtered"]
+    own, chosen = print_release()["version"], print_release()["summary_row"] == "chosen"      # the card says when its row is a chosen print kind
     specs = [
         {"key": "modern", "anchor": "modern", "table": "modern-all-P", "column": "all", "title": t["modern"], "metric": character, "release": modern,
          "description": f'{t["choice_all"]} · {t["measure_P"]} · PH1 · PS-v1 · P-mod-open v0.1', "scale": 100},
         {"key": "wide", "anchor": "wide", "table": "wide-P", "column": "P", "title": WIDE[lang]["title"], "metric": character,
          "description": f'{t["measure_P"]} · wide-modern v1', "scale": 1},
         {"key": "old-books", "anchor": "old-books", "table": "p-hist-open-table", "column": "filtered", "title": t["old"],
-         "metric": character, "description": codes, "scale": 100},
+         "metric": character, "description": f'{codes} · {t["old_chosen"]}' if chosen else codes, "scale": 100, "release": own},
     ]
     for column in ("unpointed", "pointed"):
         specs.append({"key": f"literature-{column}", "anchor": "literature", "table": "literature-table", "column": column,
-                      "title": f'{t["literature"]} · {t[column]}', "metric": character, "description": "PBY-H v1 · PBY-H v0.1",
-                      "scale": 100})
+                      "title": f'{t["literature"]} · {t[column]}', "metric": character,
+                      "description": "PBY-H v1 · PBY-H v0.1" + (f' · {t["lit_chosen"]}' if chosen and column == "unpointed" else ""),
+                      "scale": 100, "release": own})
     for card, anchor in zip(cards, ("handwriting", "office-files", "pdf-files", "table-scans")):
         specs.append({"key": anchor, "anchor": anchor, "card": card, "title": card["title"][lang], "description": card["name"]})
     return specs

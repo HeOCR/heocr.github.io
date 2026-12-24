@@ -1,0 +1,136 @@
+{
+  "schema": "heocr.print_release.v1",
+  "version": "0.4.25",
+  "source": {
+    "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
+    "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
+  },
+  "about": "heocr's own release and its row with default settings on old books (P-hist-open) and literature (PBY-H). The rows with the print kind chosen are in main-tables.json and release-0.4.12.json (kept). summary_row: which of the two the at-a-glance card counts.",
+  "summary_row": "chosen",
+  "sections": {
+    "old-books": {
+      "chosen_note": {
+        "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…). In the app: choose \"Old print\" in the model menu. Command line: heocr --download-model old-print ; heocr FILE --ocr-model old-print",
+        "he": "{{heocr 0.4.25}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 c9ffeb80…}}). באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: {{heocr --download-model old-print ; heocr FILE --ocr-model old-print}}"
+      },
+      "defaults_note": {
+        "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…). Default settings, no print kind chosen.",
+        "he": "{{heocr 0.4.25}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 c9ffeb80…}}). הגדרות ברירת המחדל, בלי לבחור את סוג הדפוס."
+      },
+      "defaults": {
+        "filtered": {
+          "evaluations": 42,
+          "interval": [
+            9.72,
+            19.97
+          ],
+          "source": {
+            "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
+            "pointers": {
+              "interval": [
+                "/p_hist_open/defaults/filtered_ci95/0",
+                "/p_hist_open/defaults/filtered_ci95/1"
+              ],
+              "scale": 1,
+              "value": "/p_hist_open/defaults/filtered"
+            },
+            "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
+          },
+          "value": 15.02
+        },
+        "all": {
+          "evaluations": 42,
+          "interval": [
+            9.66,
+            20.18
+          ],
+          "source": {
+            "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
+            "pointers": {
+              "interval": [
+                "/p_hist_open/defaults/all_ci95/0",
+                "/p_hist_open/defaults/all_ci95/1"
+              ],
+              "scale": 1,
+              "value": "/p_hist_open/defaults/all"
+            },
+            "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
+          },
+          "value": 15.18
+        }
+      }
+    },
+    "literature": {
+      "chosen_note": {
+        "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…). Unpointed: In the app: choose \"Literature\" in the model menu. Command line: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature. Pointed: In the app: choose \"Pointed\" in the model menu. Command line: heocr --download-model pointed ; heocr FILE --ocr-model pointed. On the pointed pages the text is the same as with default settings.",
+        "he": "{{heocr 0.4.25}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 c9ffeb80…}}). ללא ניקוד: באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: {{heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature}}. מנוקד: באפליקציה: בתפריט „קריאה עם” לבחור „דפוס מנוקד”. בשורת הפקודה: {{heocr --download-model pointed ; heocr FILE --ocr-model pointed}}. בעמודים המנוקדים הגדרות ברירת המחדל מפיקות את אותו הטקסט."
+      },
+      "defaults_note": {
+        "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…). Default settings, no print kind chosen.",
+        "he": "{{heocr 0.4.25}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 c9ffeb80…}}). הגדרות ברירת המחדל, בלי לבחור את סוג הדפוס."
+      },
+      "defaults": {
+        "unpointed": {
+          "evaluations": 42,
+          "interval": [
+            2.71,
+            8.31
+          ],
+          "source": {
+            "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
+            "pointers": {
+              "interval": [
+                "/pby_h_unpointed_55/defaults/ci95_by_work/0",
+                "/pby_h_unpointed_55/defaults/ci95_by_work/1"
+              ],
+              "scale": 1,
+              "value": "/pby_h_unpointed_55/defaults/cer"
+            },
+            "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
+          },
+          "value": 5.34
+        },
+        "by_book": {
+          "evaluations": 42,
+          "interval": [
+            2.47,
+            10.76
+          ],
+          "source": {
+            "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
+            "pointers": {
+              "interval": [
+                "/pby_h_unpointed_55/defaults/ci95_by_book/0",
+                "/pby_h_unpointed_55/defaults/ci95_by_book/1"
+              ],
+              "scale": 1,
+              "value": "/pby_h_unpointed_55/defaults/cer"
+            },
+            "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
+          },
+          "value": 5.34
+        },
+        "pointed": {
+          "evaluations": 50,
+          "interval": [
+            8.02,
+            15.17
+          ],
+          "source": {
+            "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
+            "pointers": {
+              "interval": [
+                "/pby_h_pointed_24/ci95/0",
+                "/pby_h_pointed_24/ci95/1"
+              ],
+              "scale": 1,
+              "value": "/pby_h_pointed_24/cer_points_kept"
+            },
+            "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
+          },
+          "value": 11.76
+        }
+      }
+    }
+  }
+}
