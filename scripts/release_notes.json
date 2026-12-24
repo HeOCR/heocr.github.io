@@ -650,5 +650,14 @@
   "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.25",
   "he": "תמונה מקורית מהאייפון נקראת פעם אחת, במקום שהטקסט שלה יופיע לפעמים פעמיים. עמודים ישרים בכתב יד נקראים מהר יותר, טבלאות מספרים סרוקות בעברית מתחילות בשמות השורות, ובטבלאות סטטיסטיות ב-PDF כל מספר נשאר בתא שלו.",
   "en": "An original iPhone photo is read once, instead of its text sometimes coming out twice. Upright handwritten pages are read faster, scanned number tables in Hebrew start at the row names, and in statistics tables in PDFs each number stays in its own cell."
+ },
+ "heocr-desktop:android-v0.4.25": {
+  "repo": "heocr-desktop",
+  "tag": "android-v0.4.25",
+  "date": "2026-12-24",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/android-v0.4.25",
+  "he": "תמונה מקורית מהטלפון נקראת פעם אחת, בלי טקסט כפול או עמוד ריק נוסף, וטקסט באפור בהיר בקובצי Word כבר לא נשמט.",
+  "en": "An original phone photo is read once, with no doubled text or extra empty page, and light grey text in Word files is no longer dropped."
  }
 }
