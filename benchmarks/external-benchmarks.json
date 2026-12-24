@@ -529,8 +529,8 @@
           },
           "ours": true,
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…) passed the same number of tests as heocr 0.4.19: 10 of 18 image tests, by OCR, and 12 of 12 PDF tests, read from the file's text layer, not OCR. The check for overlap with our training data was made on earlier versions.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…) עברה אותו מספר בדיקות כמו heocr 0.4.19: 10 מתוך 18 בדיקות התמונה, בזיהוי תווים, ו־12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים. בדיקת החפיפה עם נתוני האימון שלנו נעשתה בגרסאות קודמות."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…) passed the same number of tests as heocr 0.4.19: 10 of 18 image tests, by OCR, and 12 of 12 PDF tests, read from the file's text layer, not OCR.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…) עברה אותו מספר בדיקות כמו heocr 0.4.19: 10 מתוך 18 בדיקות התמונה, בזיהוי תווים, ו־12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים."
           },
           "cells": [
             {

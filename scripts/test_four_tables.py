@@ -314,24 +314,28 @@ class FourTablesTest(unittest.TestCase):
         for summary in f.external_summaries(cards, self.current):
             self.assertFalse(summary["flags"]["older_version"], summary)
 
-    def test_the_handwriting_section_shows_0_4_22_from_eval_s_scoring(self):
+    def test_the_handwriting_section_shows_0_4_25_from_eval_s_scoring(self):
         card = json.loads(f.HANDWRITING.read_text(encoding="utf-8"))
         self.assertEqual(card["results"]["source_sha256"], "ca6eb588ace919f5a35cd3bc876988c9ca676cdf5e08354591632d5e7555fcd1")
         row = next(row for row in card["results"]["rows"] if row.get("ours"))
-        self.assertEqual(row["source_sha256"], "7bd0f238ee1060d211535ee3564e16aaeb37cffc3ce8907327651dde4bd076e0")
-        self.assertIn("781af977", row["note"]["en"])
+        self.assertEqual(row["source_sha256"], "7d6eaae88f98ba3294ff64c7bb6f2157265047f88113d97deb584e94a4718ea0")
+        self.assertIn("c9ffeb80", row["note"]["en"])
         # 12-24, eval (restricted-eval #4125): 24.94% was an experimental reader that never shipped, not heocr 0.4.18's
         self.assertNotIn("8730e15a52ae693de226436c05bb4ed839743310ebedd418e508ce455b783058", json.dumps(card))
         summarize = lambda results: f.external_summaries([{**card, "results": results}], self.current)[0]["status"]
         self.assertEqual(summarize(card["results"]), "behind")                  # eval 12-22: overlap alone doesn't make this gap close
-        self.assertEqual(summarize({**card["results"], "overlap_is_close": True}), "close")
+        self.assertEqual(summarize({**card["results"], "overlap_is_close": True}), "behind")     # 0.4.25: from 22.75; NC v1.2: up to 22.58
+        wider = json.loads(json.dumps(card["results"]))                         # the rule itself: intervals that do overlap, where a set asks for it
+        next(r for r in wider["rows"] if "NC v1.2" in r["name"]["en"])["cells"][0]["interval"][1] = 23.0
+        self.assertEqual(summarize(wider), "behind")
+        self.assertEqual(summarize({**wider, "overlap_is_close": True}), "close")
         self.assertIsNone(f.chosen_ours({**card["results"], "release": self.current}, self.current))     # only the set's own "release" lets a newer row in
         for lang, html in self.pages.items():
             section = html.split('<section id="handwriting"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.22"), ours)
-            self.assertEqual(self.values(ours[0][3])[:2], ["28.73%", "75.95%"])
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.25"), ours)
+            self.assertEqual(self.values(ours[0][3])[:2], ["28.72%", "76.00%"])
             self.assertIn('href="#handwriting"', html)
 
     def test_sets_read_on_0_4_25_name_its_wheel_and_eval_s_file(self):
@@ -435,7 +439,7 @@ class FourTablesTest(unittest.TestCase):
         allowed = {self.current_reader, self.previous_reader, *self.own_readers.values(), "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "Mishkefet v1 (third-party, non-commercial licence)",
-                   "Handwriting reader (HeOCR, commercial licence)", "Handwriting reader NC v1.1 (HeOCR, NC licence)",
+                   "Handwriting reader v1.2 (HeOCR, commercial licence)", "Handwriting reader NC v1.2 (HeOCR, NC licence)",
                    "Handwriting system, --hw-nc, NC v1.1 reader (HeOCR, NC licence)", "Handwriting system, --hw-nc, Mishkefet v1.0 pack (HeOCR, NC licence)",
                    "Handwriting reader, Mishkefet v1.0 pack (HeOCR, NC licence)",
                    "unstructured", "LibreOffice", "Docling", "MarkItDown", "pandoc", "Azure Read", "Azure Layout", "pdftotext", "pymupdf4llm"}
