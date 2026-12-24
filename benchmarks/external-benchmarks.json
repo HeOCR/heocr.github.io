@@ -859,8 +859,8 @@
           "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. יש רק 30 בדיקות מ־5 מסמכים, ולכן הפרש של בדיקות ספורות אומר מעט."
         },
         {
-          "en": "10 of the 30 tests are in Yiddish and 8 are on synthetic copies. Without the Yiddish tests heocr 0.4.19 passed 6 of 13 image tests and 7 of 7 PDF tests (text layer).",
-          "he": "10 מתוך 30 הבדיקות ביידיש ו־8 על עותקים סינתטיים. בלי בדיקות היידיש עברה heocr 0.4.19‏ 6 מתוך 13 בדיקות תמונה ו־7 מתוך 7 בדיקות PDF (משכבת הטקסט)."
+          "en": "10 of the 30 tests are in Yiddish and 8 are on synthetic copies. Without the Yiddish tests heocr 0.4.25 passed 6 of 13 image tests and 7 of 7 PDF tests (text layer).",
+          "he": "10 מתוך 30 הבדיקות ביידיש ו־8 על עותקים סינתטיים. בלי בדיקות היידיש עברה heocr 0.4.25‏ 6 מתוך 13 בדיקות תמונה ו־7 מתוך 7 בדיקות PDF (משכבת הטקסט)."
         },
         {
           "en": "A test passes or fails, for example on whether a given excerpt appears or whether two excerpts come in the right order. There is no character error rate. We graded heocr with the owner's own program (omni-parse-bench 1.7.0). The owner does not release the systems' outputs, so we could not grade the published results again.",

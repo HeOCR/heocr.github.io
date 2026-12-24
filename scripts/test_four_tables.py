@@ -285,7 +285,6 @@ class FourTablesTest(unittest.TestCase):
             "churro-ds": "gives the same character error as heocr 0.4.16 on every page of this set",
             "docatlas-hebrew": "gives exactly the same scored content (blocks and unread regions) on every input of this set as heocr 0.4.16",
             "hazefira-historical-press": "Its text differs from that of heocr 0.4.16 on 29 of the 34 pages",
-            "office-v1": "read on all 113 works",
             "table-scans-v1": "with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
         }
         candidate = {"docatlas-hebrew"}      # its chain still passes through the 0.4.14 candidate's read
@@ -305,8 +304,6 @@ class FourTablesTest(unittest.TestCase):
                     else:
                         self.assertIn(identical["en"], row["note"]["en"])
                         self.assertIn(identical["he"], row["note"]["he"])
-        office = next(card for card in cards if card["id"] == "office-v1")["results"]["rows"][0]["note"]
-        self.assertIn("כל 113 העבודות", office["he"])                          # eval 12-17: all 113 works read (#3495)
         self.assertNotIn("37 of the 48", json.dumps(cards))                     # RUN.json's looser count is not the site's (34)
         # HaZefira: eval's 0.4.17 figures (word F1 95.108, reading-order WER 21.800)
         hazefira = next(card for card in cards if card["id"] == "hazefira-historical-press")["results"]
@@ -337,9 +334,9 @@ class FourTablesTest(unittest.TestCase):
 
     def test_sets_read_on_0_4_25_name_its_wheel_and_eval_s_file(self):
         # eval 12-24, FIGURES-1.json (restricted-eval #4123); the other sets follow as they are read
-        cards = {card["id"]: card["results"] for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(f.BORN_DIGITAL_PDF.read_text(encoding="utf-8"))] if card.get("results")}
-        self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.25"}, {"omniparsebench", "pdf-d-t"})
-        for key, evaluations in (("omniparsebench", 22), ("pdf-d-t", 17)):
+        cards = {card["id"]: card["results"] for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.BORN_DIGITAL, f.BORN_DIGITAL_PDF)] if card.get("results")}
+        self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.25"}, {"omniparsebench", "office-v1", "pdf-d-t"})
+        for key, evaluations in (("omniparsebench", 22), ("office-v1", 16), ("pdf-d-t", 17)):
             row, = (row for row in cards[key]["rows"] if row.get("ours"))
             self.assertEqual(row["source_sha256"], "b766923c19ec772ca0bf6a64afeb68c8d57281b96791a9563a23431a85d4fdd3")
             self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {evaluations})
@@ -348,7 +345,7 @@ class FourTablesTest(unittest.TestCase):
                 self.assertIn("c9ffeb80", row["note"][lang])
         self.assertEqual([cell["count"] for cell in cards["omniparsebench"]["rows"][0]["cells"]], [[10, 18], [12, 12]])
 
-    def test_the_office_files_section_shows_0_4_17_from_its_scorer_file(self):
+    def test_the_office_files_section_shows_0_4_25_from_its_scorer_file(self):
         # Lead 12-09: Office v1 (eval's drawn 17 files) on the site, one heocr row, each format its own column
         card = json.loads(f.BORN_DIGITAL.read_text(encoding="utf-8"))
         self.assertEqual(card["results"]["source_sha256"], "13be04f49df052789c3ea6b9b4c86c206a99d8158c81f27c157260c9b673a93a")
@@ -356,8 +353,8 @@ class FourTablesTest(unittest.TestCase):
             section = html.split('<section id="office-files"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.19"), ours)
-            self.assertEqual(self.values(ours[0][3]), ["0.48%", "1.71%", "2.72%"])
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.25"), ours)
+            self.assertEqual(self.values(ours[0][3]), ["0.48%", "1.71%", "3.08%"])
             self.assertEqual(len(self.rows(section)), 10)
             self.assertIn('href="#office-files"', html)
 
@@ -377,7 +374,7 @@ class FourTablesTest(unittest.TestCase):
     def test_the_office_and_pdf_files_tables_mark_every_columns_best(self):
         # Shay 12-10: the best cell of every column, as on the other tables; error lowest, found/related highest; ties all
         import re
-        expected = {"office-files": {1: "heocr 0.4.19", 2: "Docling", 3: "heocr 0.4.19"},
+        expected = {"office-files": {1: "heocr 0.4.25", 2: "Docling", 3: "heocr 0.4.25"},
                     "pdf-files": {1: "Gemini 3.8 Flash", 2: "Gemini 3.8 Flash", 3: "Azure Read", 4: "heocr 0.4.25"}}
         for lang, html in self.pages.items():
             for section_id, best in expected.items():
