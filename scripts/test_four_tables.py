@@ -274,7 +274,7 @@ class FourTablesTest(unittest.TestCase):
                 self.assertTrue(ours and all(r[1].startswith("heocr 0.4.19") for r in ours), (lang, key))
                 self.assertIn(f.e(note), section, (lang, key))
             external = self.section("external-benchmarks", lang)
-            for card in ("dictarashi", "docatlas-hebrew", "churro-ds"):
+            for card in ("churro-ds",):
                 article = external.split(f'id="external-{card}">', 1)[1].split("</article>", 1)[0]
                 names = [re.sub(r"<[^>]+>", "", row.split("<details")[0]) for row in re.findall(r'<tr class="ours"[^>]*><th scope="row">(.*?)</th>', article, re.S)]
                 self.assertEqual(len(names), 1, card)
@@ -282,10 +282,8 @@ class FourTablesTest(unittest.TestCase):
         # every card row is named 0.4.17, names its wheel and says how its output relates to the figures shown, in both languages
         phrases = {
             "churro-ds": "gives the same character error as heocr 0.4.16 on every page of this set",
-            "docatlas-hebrew": "gives exactly the same scored content (blocks and unread regions) on every input of this set as heocr 0.4.16",
             "table-scans-v1": "with its bundled models plus the table reader (heocr_lines_table.onnx, table reader v1.0, SHA-256 17990456…), fetched on first use. The table reader read the cells of 34 of the 48 pages.",
         }
-        candidate = {"docatlas-hebrew"}      # its chain still passes through the 0.4.14 candidate's read
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.BORN_DIGITAL, f.BORN_DIGITAL_PDF, f.TABLE_SCANS)]     # handwriting has its own release and test
         for card in cards:
             for row in (card.get("results") or {}).get("rows", ()):
@@ -296,7 +294,7 @@ class FourTablesTest(unittest.TestCase):
                         self.assertIn("7be3da77", row["note"][lang])
                         self.assertNotIn("bundled models only", row["note"][lang])
                         self.assertNotIn("המודלים המצורפים בלבד", row["note"][lang])
-                        self.assertEqual("c78f8e44" in row["note"][lang], card["id"] in candidate, (card["id"], lang))
+                        self.assertNotIn("c78f8e44", row["note"][lang])
                     if card["id"] in phrases:
                         self.assertIn(phrases[card["id"]], row["note"]["en"])
                     else:
@@ -335,10 +333,11 @@ class FourTablesTest(unittest.TestCase):
     def test_sets_read_on_0_4_25_name_its_wheel_and_eval_s_file(self):
         # eval 12-24, FIGURES-1.json (restricted-eval #4123); the other sets follow as they are read
         cards = {card["id"]: card["results"] for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.BORN_DIGITAL, f.BORN_DIGITAL_PDF)] if card.get("results")}
-        self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.25"}, {"glotocr", "hazefira-historical-press", "omniparsebench", "office-v1", "pdf-d-t"})
+        self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.25"}, {"dictarashi", "docatlas-hebrew", "glotocr", "hazefira-historical-press", "omniparsebench", "office-v1", "pdf-d-t"})
         first, glot = "b766923c19ec772ca0bf6a64afeb68c8d57281b96791a9563a23431a85d4fdd3", "b08b1bfccdb99acc84072396a3c6e108419874a3ee909cf55355b10827601ba6"
         for key, evaluations, source in (("omniparsebench", 22, first), ("office-v1", 16, first), ("pdf-d-t", 17, first), ("glotocr", 34, glot),
-                                         ("hazefira-historical-press", 26, "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363")):
+                                         ("hazefira-historical-press", 26, "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363"),
+                                         ("dictarashi", 30, "425d9791a539b8add82b7c733bfea4adf46c2cb486c11e39221f34f6432f1855"), ("docatlas-hebrew", 24, "425d9791a539b8add82b7c733bfea4adf46c2cb486c11e39221f34f6432f1855")):
             row, = (row for row in cards[key]["rows"] if row.get("ours"))
             self.assertEqual(row["source_sha256"], source)
             self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {evaluations})
@@ -347,6 +346,8 @@ class FourTablesTest(unittest.TestCase):
                 self.assertIn("c9ffeb80", row["note"][lang])
         self.assertEqual([cell["count"] for cell in cards["omniparsebench"]["rows"][0]["cells"]], [[10, 18], [12, 12]])
         self.assertEqual([cell["value"] for cell in cards["hazefira-historical-press"]["rows"][0]["cells"]], [95.3, 22.22])
+        for key, values in (("dictarashi", [1.7, 5.29, 2.07, 7.0, 63.21]), ("docatlas-hebrew", [39.43, 26.67, 5.54, 18.2])):
+            self.assertEqual([cell["value"] for row in cards[key]["rows"] if row.get("ours") for cell in row["cells"]], values)
         self.assertEqual([cell["value"] for cell in cards["glotocr"]["rows"][0]["cells"]], [21.01, 18.64, 11.49, 9.76, 30.52, 27.52, 23.14, 20.08, 11.48, 9.44, 34.8, 30.71])
 
     def test_the_office_files_section_shows_0_4_25_from_its_scorer_file(self):
