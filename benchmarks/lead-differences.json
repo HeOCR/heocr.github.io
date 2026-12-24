@@ -7,7 +7,7 @@
                     "source": "restricted-eval #3505/#3516: row B value recall, 40 pages in 20 documents, bootstrap over documents"}
   },
   "external": {
-    "hazefira-historical-press": {"version": "0.4.19", "vs": "PaddleOCR-VL-1.8, plain-text prompt", "difference": 49.1, "interval": [40.0, 58.3],
-                                  "source": "restricted-eval #3587/#3588/#3606/#3607: HaZefira word F1, 34 pages, heocr 0.4.18 sealed read (0.4.19 gives the same text output) minus PaddleOCR-VL-1.8, paired page bootstrap over pages"}
+    "hazefira-historical-press": {"version": "0.4.25", "vs": "PaddleOCR-VL-1.8, plain-text prompt", "difference": 49.3, "interval": [40.2, 58.5],
+                                  "source": "eval 12-24, result sha256 56b858a415e158b4c4130ee1f6ef796c5b497a0933389834c74ff09d8b6eb064 (filed in restricted-eval with the next batch): HaZefira word F1, 34 pages, heocr 0.4.25 minus PaddleOCR-VL-1.8, paired bootstrap over pages, 2,000 draws"}
   }
 }
