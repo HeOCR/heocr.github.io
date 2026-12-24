@@ -161,6 +161,15 @@ LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open":
           "pby-h-open-table": ("literature", None), "pby-h-pointed-table": ("literature", None)}
 
 
+# The page's date and the newest published engine. Each row still names the version it was measured on.
+NEWEST_VERSION = {
+    "he": '<p class="note">עודכן ב־<bdi dir="ltr">24.12.2026</bdi>. הגרסה החדשה ביותר: <bdi dir="ltr">heocr 0.4.25</bdi>. '
+          "ליד כל תוצאה מצוינת הגרסה שנמדדה.</p>",
+    "en": '<p class="note">Updated 24 December 2026. Newest version: heocr 0.4.25. '
+          "Each result names the version it was measured on.</p>",
+}
+
+
 def load_combined(path: Path = COMBINED) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("schema") != "heocr.benchmark.modern_documents.v1":
@@ -1443,7 +1452,7 @@ def page(lang, data, config, scores, combined):
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
-        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>' + cta.bench_lead(lang)),
+        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>{NEWEST_VERSION[lang]}' + cta.bench_lead(lang)),
         at_a_glance, shell.toc(lang, toc), *sections,
         f'<div class="wrap">{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(lang), shell.tail(lang),
     ])
