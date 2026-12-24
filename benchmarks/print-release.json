@@ -6,7 +6,7 @@
     "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
   },
   "about": "heocr's own release and its row with default settings on old books (P-hist-open) and literature (PBY-H). The rows with the print kind chosen are in main-tables.json and release-0.4.12.json (kept). summary_row: which of the two the at-a-glance card counts.",
-  "summary_row": "chosen",
+  "summary_row": "defaults",
   "sections": {
     "old-books": {
       "chosen_note": {

@@ -550,12 +550,13 @@ class FourTablesTest(unittest.TestCase):
                 figure = re.search(r'<span class="xs-primary"[^>]*>✦</span><bdi dir="ltr">([\d.]+)%</bdi>', summary).group(1)
                 anchor = re.search(r'<a class="xs-tofull" href="#([^"]+)"', body).group(1)
                 section = re.search(rf'<section id="{anchor}" .*?</section>', html, re.S).group(0)
-                ours = next(r for r in self.rows(section) if "ours" in r[0])
+                mine = [r for r in self.rows(section) if "ours" in r[0]]
+                ours = next((r for r in mine if f.TEXT[lang]["defaults_tag"] in r[1] + r[2]), mine[0])      # the system row, not a chosen print kind
                 shown = re.findall(r"\d+\.\d+", re.sub(r"<[^>]+>", "", ours[3]))
                 self.assertTrue(any(abs(float(x) - float(figure)) < 0.051 for x in shown), (key, figure, shown))   # the full table's own figure
         standing = {key: re.search(r'xs-status (\w+)', body).group(1) for key, body in re.findall(
             r'<li class="xs-item" id="xso-([^"]+)"><details name="xso">(.*?)</details></li>', self.pages["en"], re.S)}
-        self.assertEqual(standing["old-books"], "lead")                     # first: leads, as on the external card
+        self.assertEqual(standing["old-books"], "close")                    # with default settings: 4th, the intervals overlap
 
     def test_one_notes_box_per_section_and_the_page_opens_with_one_sentence(self):
         for key in SECTIONS:
@@ -737,8 +738,11 @@ class FourTablesTest(unittest.TestCase):
                     self.assertIn(tag, row[1] + row[2])
             for flag in ("--ocr-model old-print", "--ocr-model modern-literature", "--ocr-model pointed"):      # each chosen row names its setting
                 self.assertIn(flag, self.section("old-books", lang) + self.section("literature", lang))
-            glance = re.search(r'<section id="at-a-glance".*?</section>', self.pages[lang], re.S).group(0)      # the card says its row is a chosen kind
-            self.assertEqual([glance.count(f.TEXT[lang][k]) for k in ("old_chosen", "lit_chosen")], [1, 1])
+            glance = re.search(r'<section id="at-a-glance".*?</section>', self.pages[lang], re.S).group(0)      # it counts what a user gets
+            self.assertEqual([glance.count(f.TEXT[lang][k]) for k in ("old_chosen", "lit_chosen")], [0, 0])
+            for value, chosen in (("15.02%", "12.64%"), ("5.34%", "4.02%")):
+                self.assertIn(value, glance)
+                self.assertNotIn(chosen, glance)
         for lang in ("en", "he"):
             note = f.e(columns["official"]["all_lines_note"][lang])                # every line counted: once, on the ordered measure
             self.assertEqual(self.pages[lang].count(note), 1)
