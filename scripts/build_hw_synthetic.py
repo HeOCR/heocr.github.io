@@ -124,7 +124,7 @@ T = {
             '<strong>Benchmark:</strong> <a href="https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark">ivrit.ai hebrew-handwriting-ocr-benchmark</a>.',
         ],
         "influence": "An earlier reader of ours, which did learn from real lines, helped choose which letters to use. And our line finder, which learned from real pages, cut out the newest lines. So this reader never saw a real handwritten line in training, but it isn’t free of their influence.",
-        "more": 'A set of our <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">older generated lines</a> is public, for training only. The newest lines aren’t in it. The released readers are on the <a href="benchmarks.html">benchmarks page</a>.',
+        "more": 'Two sets of our generated lines are public, for training only: <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">older lines</a> and <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v2">newer lines</a>. The newer lines come from a later version of the generator than the one used here, and this reader didn’t learn from them. The released readers are on the <a href="benchmarks.html">benchmarks page</a>.',
         "date": "24 December 2026",
     },
     "he": {
@@ -197,7 +197,7 @@ T = {
             '<strong>המבחן הפומבי:</strong> <a href="https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark">ivrit.ai hebrew-handwriting-ocr-benchmark</a>.',
         ],
         "influence": "קורא קודם שלנו, שכן התאמן על שורות אמיתיות, עזר לבחור באילו אותיות להשתמש. וכלי איתור השורות שלנו, שהתאמן על עמודים אמיתיים, חתך את השורות החדשות ביותר. לכן הקורא הזה לא ראה באימון אף שורה אמיתית בכתב יד, אבל הוא לא חף מהשפעתן.",
-        "more": 'מאגר של <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">שורות ישנות יותר שנוצרו במחשב</a> פתוח לציבור, לאימון בלבד. השורות החדשות ביותר לא נמצאות בו. הקוראים ששחררנו מופיעים ב<a href="benchmarks.html">עמוד מדדי הביצועים</a>.',
+        "more": 'שני מאגרים של שורות שיצרנו במחשב פתוחים לציבור, לאימון בלבד: <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">שורות ישנות יותר</a> ו<a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v2">שורות חדשות יותר</a>. השורות החדשות נוצרו בגרסה מאוחרת יותר של המחולל מזו ששימשה כאן, והקורא הזה לא למד מהן. הקוראים ששחררנו מופיעים ב<a href="benchmarks.html">עמוד מדדי הביצועים</a>.',
         "date": "24 בדצמבר 2026",
     },
 }
