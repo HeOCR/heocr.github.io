@@ -906,18 +906,12 @@
       "Pinkas (official train/test split)": "https://zenodo.org/records/3569694"
     },
     "description": {
-      "en": "Historical handwritten pages: the 30 Hebrew pages of CHURRO-DS's test split, a set made by others. Not our held-out set. Each measure is given over all 30 pages, and over the 21 pages with no overlap with our training data. Every system tested on this set scores between 55% and 108% CER (board data). The set is dense historical manuscripts (medieval Bible manuscripts and community ledgers); most systems, HeOCR included, miss many of the lines.",
-      "he": "עמודים היסטוריים בכתב יד: 30 העמודים בעברית בחלק המבחן של CHURRO-DS, סט שיצרו אחרים. זה אינו סט בחינה שמור שלנו. כל מדד ניתן על פני כל 30 העמודים, ועל פני 21 העמודים שאין להם חפיפה עם נתוני האימון שלנו. כל המערכות שנבדקו על הסט הזה מקבלות בין 55% ל־108% שגיאות תווים (נתוני לוח התוצאות). הסט הוא כתבי יד היסטוריים צפופים (כתבי יד של המקרא מימי הביניים ופנקסי קהילות); רוב המערכות, ובהן HeOCR, מחמיצות שורות רבות."
+      "en": "Historical handwritten pages: the 30 Hebrew pages of CHURRO-DS's test split, a set made by others. Not our held-out set. Each measure is given first over the 21 pages with no overlap with our training data, and then over all 30. Over all 30 pages, every system tested on this set scores between 55% and 108% CER (board data). The set is dense historical manuscripts (medieval Bible manuscripts and community ledgers); most systems, HeOCR included, miss many of the lines.",
+      "he": "עמודים היסטוריים בכתב יד: 30 העמודים בעברית בחלק המבחן של CHURRO-DS, סט שיצרו אחרים. זה אינו סט בחינה שמור שלנו. כל מדד ניתן קודם על פני 21 העמודים שאין להם חפיפה עם נתוני האימון שלנו, ואחר כך על פני כל 30 העמודים. על פני כל 30 העמודים, כל המערכות שנבדקו על הסט הזה מקבלות בין 55% ל־108% שגיאות תווים (נתוני לוח התוצאות). הסט הוא כתבי יד היסטוריים צפופים (כתבי יד של המקרא מימי הביניים ופנקסי קהילות); רוב המערכות, ובהן HeOCR, מחמיצות שורות רבות."
     },
     "results": {
       "source_sha256": "3c66c248164158d7b99cff246c536f6d35f4419197c1bb1403ab8ed397fefccb",
       "columns": [
-        {
-          "label": {
-            "en": "Character errors, all 30 pages",
-            "he": "שגיאות תווים, כל 30 העמודים"
-          }
-        },
         {
           "label": {
             "en": "Character errors, the 21 pages with no overlap",
@@ -926,16 +920,22 @@
         },
         {
           "label": {
-            "en": "CHURRO's own measure, all 30 pages: mean normalized Levenshtein similarity, higher is better",
-            "he": "המדד של CHURRO, כל 30 העמודים: דמיון לוונשטיין מנורמל ממוצע, גבוה יותר עדיף"
+            "en": "Character errors, all 30 pages, including 9 the same as, or close to, pages we trained on",
+            "he": "שגיאות תווים, כל 30 העמודים, כולל 9 זהים או כמעט זהים לעמודים שאימנו עליהם"
+          }
+        },
+        {
+          "label": {
+            "en": "CHURRO's own measure, the 21 pages with no overlap: mean normalized Levenshtein similarity, higher is better",
+            "he": "המדד של CHURRO, 21 העמודים ללא חפיפה: דמיון לוונשטיין מנורמל ממוצע, גבוה יותר עדיף"
           },
           "format": "ratio",
           "higher": true
         },
         {
           "label": {
-            "en": "CHURRO's own measure, the 21 pages with no overlap",
-            "he": "המדד של CHURRO, 21 העמודים ללא חפיפה"
+            "en": "CHURRO's own measure, all 30 pages, including 9 the same as, or close to, pages we trained on",
+            "he": "המדד של CHURRO, כל 30 העמודים, כולל 9 זהים או כמעט זהים לעמודים שאימנו עליהם"
           },
           "format": "ratio",
           "higher": true
@@ -950,14 +950,6 @@
           "ours": true,
           "cells": [
             {
-              "value": 64.41,
-              "interval": [
-                56.78,
-                72.26
-              ],
-              "evaluations": 37
-            },
-            {
               "value": 76.67,
               "interval": [
                 70.8,
@@ -966,10 +958,10 @@
               "evaluations": 37
             },
             {
-              "value": 0.513,
+              "value": 64.41,
               "interval": [
-                0.407,
-                0.622
+                56.78,
+                72.26
               ],
               "evaluations": 37
             },
@@ -980,21 +972,48 @@
                 0.444
               ],
               "evaluations": 37
+            },
+            {
+              "value": 0.513,
+              "interval": [
+                0.407,
+                0.622
+              ],
+              "evaluations": 37
             }
           ],
-          "overlap": {
-            "en": "CHURRO-DS draws pages from the Pinkas dataset without keeping Pinkas's own train/test split. 9 of its 30 Hebrew pages overlap Pinkas's official TRAIN split, which HeOCR trains on: 5 are identical to pages there and 4 nearly identical. For handwriting, the Pinkas official test set is the right measure (see Pinkas, linked below).",
-            "he": "CHURRO-DS לוקח עמודים ממאגר Pinkas בלי לשמור על החלוקה של Pinkas עצמו לאימון ולמבחן. 9 מתוך 30 העמודים שלו בעברית חופפים לחלק האימון הרשמי של Pinkas, ש־HeOCR מתאמנת עליו: 5 זהים לעמודים שם ו־4 כמעט זהים. לכתב יד, סט המבחן הרשמי של Pinkas הוא המדד הנכון (ראו את Pinkas בקישור למטה)."
-          },
           "note": {
             "en": "External set, made by others. Not our held-out set. 7 of the 37 evaluations scored 22 of its 30 pages. heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…), default settings. Both texts are compared after NFKC, without niqqud, cantillation or direction marks, and with spaces collapsed. 95% intervals over the pages.",
             "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. ב־7 מתוך 37 ההערכות נוקדו 22 מתוך 30 העמודים. heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…), בהגדרות ברירת המחדל. שני הטקסטים מושווים אחרי NFKC, בלי ניקוד, טעמים וסימני כיווניות, ועם רווחים מאוחדים. רווחי 95% על פני העמודים."
-          }
+          },
+          "cell_overlaps": [
+            {
+              "columns": [
+                2,
+                4
+              ],
+              "en": "CHURRO-DS draws pages from the Pinkas dataset without keeping Pinkas's own train/test split. 9 of its 30 Hebrew pages overlap Pinkas's official TRAIN split, which HeOCR trains on: 5 are identical to pages there and 4 nearly identical. For handwriting, the Pinkas official test set is the right measure (see Pinkas, linked below).",
+              "he": "CHURRO-DS לוקח עמודים ממאגר Pinkas בלי לשמור על החלוקה של Pinkas עצמו לאימון ולמבחן. 9 מתוך 30 העמודים שלו בעברית חופפים לחלק האימון הרשמי של Pinkas, ש־HeOCR מתאמנת עליו: 5 זהים לעמודים שם ו־4 כמעט זהים. לכתב יד, סט המבחן הרשמי של Pinkas הוא המדד הנכון (ראו את Pinkas בקישור למטה)."
+            }
+          ]
         }
       ],
       "together": true,
       "release": "0.4.25",
-      "interval_places": 2
+      "interval_places": 2,
+      "notes": [
+        {
+          "en": "CHURRO-DS draws pages from the Pinkas dataset without keeping Pinkas's own train/test split. 9 of its 30 Hebrew pages overlap Pinkas's official TRAIN split, which HeOCR trains on: 5 are identical to pages there and 4 nearly identical. For handwriting, the Pinkas official test set is the right measure (see Pinkas, linked below). The figures over all 30 pages don't show how heocr reads handwriting it hasn't seen; the 21 pages with no overlap do.",
+          "he": "CHURRO-DS לוקח עמודים ממאגר Pinkas בלי לשמור על החלוקה של Pinkas עצמו לאימון ולמבחן. 9 מתוך 30 העמודים שלו בעברית חופפים לחלק האימון הרשמי של Pinkas, ש־HeOCR מתאמנת עליו: 5 זהים לעמודים שם ו־4 כמעט זהים. לכתב יד, סט המבחן הרשמי של Pinkas הוא המדד הנכון (ראו את Pinkas בקישור למטה). הנתונים על פני כל 30 העמודים אינם מראים איך heocr קוראת כתב יד שלא ראתה; 21 העמודים ללא חפיפה מראים זאת."
+        }
+      ],
+      "beside": {
+        "column": 2,
+        "label": {
+          "en": "on the 21 pages with no overlap. All 30 pages, including 9 the same as, or close to, pages we trained on: {figure}",
+          "he": "על 21 העמודים ללא חפיפה. כל 30 העמודים, כולל 9 זהים או כמעט זהים לעמודים שאימנו עליהם: {figure}"
+        }
+      }
     }
   },
   {

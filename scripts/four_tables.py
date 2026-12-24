@@ -1228,6 +1228,8 @@ def external_summaries(cards, current_release):
             "detail_id": f"external-{card_id}",
             "ours": {"name": selected["name"], "version": chosen[2], "figure": ours["figure"] if ours else None} if chosen else None,
             "defaults": system["cells"][0] if chosen and selected is not system and (system["cells"][0] or {}).get("value") is not None else None,
+            # "beside": a second figure of our row that the set's own rule keeps in sight on the closed card, with its label
+            "beside": {"label": results["beside"]["label"], "figure": metrics[results["beside"]["column"] - 1]["ours"]["figure"]} if chosen and "beside" in results else None,
             "rank": ours["rank"] if ours else None,
             "systems_measured": len(primary["systems"]) if primary else 0,
             "best_other": {"name": other["name"], "figure": other["figure"]} if other else None,

@@ -374,12 +374,19 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual(card["results"]["source_sha256"], "3c66c248164158d7b99cff246c536f6d35f4419197c1bb1403ab8ed397fefccb")
         row, = card["results"]["rows"]
         self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {37})
+        # Lead 12-24: the pages with no overlap lead, in the table and on the card; the figure over all pages says what it includes
+        self.assertEqual([cell["value"] for cell in row["cells"]], [76.67, 64.41, 0.353, 0.513])
+        summary, = f.external_summaries([card], self.current)
+        self.assertEqual((summary["ours"]["figure"]["value"], summary["beside"]["figure"]["value"], summary["flags"]["overlap"]), (76.67, 64.41, False))
         self.assertIn("c9ffeb80", row["note"]["en"])
         for lang, words in (("en", ("the 21 pages with no overlap", "9 of its 30")), ("he", ("21 העמודים ללא חפיפה", "9 מתוך 30"))):
             article = self.section("external-benchmarks", lang).split('id="external-churro-ds">', 1)[1].split("</article>", 1)[0]
             for text in words + ("64.41%", "76.67%", "0.513", "0.353", "56.78–72.26%", "70.80–82.18%", "0.407–0.622<", "0.272–0.444<"):
                 self.assertIn(text, article)
             self.assertIsNone(re.search(r"improv|better than heocr|השתפר|שיפור", article))
+            closed = self.pages[lang].split('id="xs-churro-ds">', 1)[1].split("</summary>", 1)[0]
+            self.assertLess(closed.index("76.67%"), closed.index("64.41%"))
+            self.assertIn({"en": "including 9 the same as, or close to, pages we trained on", "he": "כולל 9 זהים או כמעט זהים לעמודים שאימנו עליהם"}[lang], closed)
         plain = {"value": 5.0, "interval": [4.0, 6.0]}
         self.assertIn("4.0–6.0%", f.tables.detail(f.tables.STR["en"], plain))    # a percentage keeps its sign
 
