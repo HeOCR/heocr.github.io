@@ -32,7 +32,7 @@ PAGES = {
     "code-signing": "code-signing.html",  # linked from About and the apps sections, not in the header
     "integrations": "integrations.html",
 }
-LINKED_PAGES = PAGES | {"lab": "lab/", "hw-datasets": "handwriting-datasets.html", "hw-synthetic": "synthetic-handwriting.html", "record": "record.html", "methodology": "methodology.html", "leaderboard": "leaderboard.html",
+LINKED_PAGES = PAGES | {"lab": "lab/", "hw-datasets": "handwriting-datasets.html", "hw-synthetic": "synthetic-handwriting.html", "print-synthetic": "synthetic-print.html", "record": "record.html", "methodology": "methodology.html", "leaderboard": "leaderboard.html",
                        "bench_models": "benchmarks-models.html",
                        "proofreader-guide": "proofreader-guide.html",  # Hebrew only, linked from the Hebrew Proofreader page
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
@@ -155,7 +155,7 @@ def head(lang: str, title: str, desc: str | None, page: str) -> str:
 def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_link: tuple[str, str] | None = None) -> str:
     t = STR[lang]
     other = "he" if lang == "en" else "en"
-    current = {"bench_models": "bench", "hw-synthetic": "lab"}.get(page, page)   # per-model tables sit under Benchmarks, Lab posts under Lab
+    current = {"bench_models": "bench", "hw-synthetic": "lab", "print-synthetic": "lab"}.get(page, page)   # per-model tables sit under Benchmarks, Lab posts under Lab
     nav = "".join(f'<a href="{_rel(lang, lang, k)}"{" aria-current=\"page\"" if k == current else ""}>{t["nav"][k]}</a>' for k in nav_items)
     if section_link:
         href, label = section_link

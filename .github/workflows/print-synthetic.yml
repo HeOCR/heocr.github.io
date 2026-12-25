@@ -1,0 +1,21 @@
+name: Print experiment post
+on:
+  pull_request:
+    paths:
+      - 'synthetic-print.html'
+      - 'en/synthetic-print.html'
+      - 'print-synthetic.*'
+      - 'scripts/*print_synthetic*'
+      - 'scripts/shell.py'
+      - '.github/workflows/print-synthetic.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -B scripts/build_print_synthetic.py --check
