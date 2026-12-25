@@ -1,0 +1,29 @@
+/* Lab post on generated lines for print: the tables and the chart of differences. */
+.ps { --ps-real: #2447f9; --ps-again: var(--series-tess); }
+[data-theme="dark"] .ps { --ps-real: #6f86f5; }
+.site main.ps section { margin-block: 20px; max-width: none; }
+.ps .tablewrap, .ps-figure { max-width: 860px; margin: 14px 0; }
+.site main.ps td, .site main.ps th { vertical-align: middle; }
+.ps td.num, .ps th.num { text-align: end; font-variant-numeric: tabular-nums; }
+.ps th[scope="row"] { white-space: normal; }
+.site main.ps th { text-transform: none; }
+.ps td.num span { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; white-space: nowrap; }
+.ps-figure figcaption { margin-bottom: 8px; }
+.ps-chart { width: 100%; }
+.ps-chart th[scope="row"] { width: 30%; font-weight: 500; }
+.ps-chart .ps-set { text-align: start; padding-top: 16px; }
+.site main.ps .ps-plot, .site main.ps .ps-chart thead th:nth-child(2) { width: 46%; padding-inline: 14px; }
+.ps-scale { position: relative; height: 1em; font: 500 .7rem/1 var(--font-mono); color: var(--muted); }
+.ps-scale span { position: absolute; transform: translateX(-50%); }
+.ps-track { position: relative; height: 24px; background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 20% 100%; border-right: 1px solid var(--line); }
+.ps-zero { position: absolute; inset-block: -4px; width: 1px; background: var(--text); }
+.ps-range { position: absolute; top: 11px; height: 2px; background: var(--ps-real); }
+.ps-point { position: absolute; top: 7px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ps-real); box-shadow: 0 0 0 2px var(--bg); }
+.ps-again .ps-range, .ps-again .ps-point { background: var(--ps-again); }
+@media (max-width: 560px) {
+  .site main.ps td, .site main.ps th { padding-inline: 6px; }
+  .ps th.num { white-space: normal; }
+  .ps-scale span:nth-child(odd) { display: none; }
+  .site main.ps .ps-plot, .site main.ps .ps-chart thead th:nth-child(2) { width: 40%; }
+}
+.ps p bdi, .ps li bdi { white-space: nowrap; }

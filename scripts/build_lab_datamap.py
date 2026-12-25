@@ -9,6 +9,7 @@ from html import escape
 from pathlib import Path
 
 import build_hw_synthetic
+import build_print_synthetic
 import build_system_tables
 import lab_training
 import lab_counts
@@ -523,7 +524,9 @@ def posts(lang, title, subtitle):
     """The list at the top of the Lab, newest first: (ISO date, date as shown, link, title, one line). A new post is added here."""
     i = shell.LANGS.index(lang)
     hw = build_hw_synthetic.T[lang]
+    pr = build_print_synthetic.T[lang]
     items = [
+        ("2026-12-25", pr["date"], "../synthetic-print.html", build_print_synthetic.read(lang)["title"], pr["line"]),
         (
             "2026-12-24",
             hw["date"],
@@ -631,6 +634,7 @@ def page(lang, lock, tests, rows=None):
 <a href="../benchmarks.html">{shell.STR[lang]["nav"]["bench"]}</a>
 <a href="../handwriting-datasets.html">{t("מאגרי כתב יד", "Handwriting datasets")}</a>
 <a href="../synthetic-handwriting.html">{t("ניסוי: כתב יד שנוצר במחשב", "Experiment: generated handwriting")}</a>
+<a href="../synthetic-print.html">{t("ניסוי: דפוס שנוצר במחשב", "Experiment: generated print")}</a>
 <a href="https://github.com/HeOCR/heocr.github.io/blob/main/scripts/lab_release.json">{
             t("רשומות המקור", "Source records")
         }</a></p>
