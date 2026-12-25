@@ -114,6 +114,33 @@
      "en": "Paid cloud service, one read per page.",
      "he": "שירות ענן בתשלום, קריאה אחת לכל עמוד."
     }
+   },
+   {
+    "name": {
+     "en": "Rivok Paddle",
+     "he": "Rivok Paddle"
+    },
+    "source_sha256": "7cdf9349b39d50076c3fa359cb6afc93a0661ac2b737438dc324f342e9c86f84",
+    "cells": [
+     {
+      "value": 22.85,
+      "interval": [
+       10.27,
+       41.19
+      ]
+     },
+     {
+      "value": 62.7,
+      "interval": [
+       52.51,
+       98.33
+      ]
+     }
+    ],
+    "note": {
+     "en": "paddleocr-hebrew 0.1.2, models at revision 7643e390, default settings. This is our own run, offline, not a result Rivok published. It outputs plain text with no table structure. Rivok hasn't published this model's training data, so overlap with this set can't be ruled out. In the training data Rivok published for its Tesseract models we found no matching image, and no page that shares a tenth of its text.",
+     "he": "paddleocr-hebrew 0.1.2, מודלים בגרסה 7643e390, בהגדרות ברירת המחדל. זו הרצה שלנו, ללא רשת, ולא תוצאה ש־Rivok פרסמה. הוא מפיק טקסט רגיל בלי מבנה טבלה. נתוני האימון של המודל הזה לא פורסמו, ולכן אי אפשר לשלול חפיפה עם הסט. בנתוני האימון ש־Rivok פרסמה למודלי Tesseract שלה לא מצאנו אף תמונה זהה, ואף עמוד שעשירית מהטקסט שלו מופיעה בהם."
+    }
    }
   ],
   "release": "0.4.25"

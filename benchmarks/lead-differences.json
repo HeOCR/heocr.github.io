@@ -25,13 +25,23 @@
   "external": {
     "hazefira-historical-press": {
       "version": "0.4.25",
-      "vs": "PaddleOCR-VL-1.8, plain-text prompt",
-      "difference": 49.3,
+      "vs": "Rivok Paddle",
+      "difference": 13.99,
       "interval": [
-        40.2,
-        58.5
+        10.3,
+        18.08
       ],
-      "source": "eval 12-24, result sha256 56b858a415e158b4c4130ee1f6ef796c5b497a0933389834c74ff09d8b6eb064 (filed in restricted-eval with the next batch): HaZefira word F1, 34 pages, heocr 0.4.25 minus PaddleOCR-VL-1.8, paired bootstrap over pages, 2,000 draws"
+      "source": "restricted-eval #4224, 7cdf9349b39d50076c3fa359cb6afc93a0661ac2b737438dc324f342e9c86f84: paired bootstrap, heocr 0.4.25 minus Rivok Paddle"
+    },
+    "churro-ds": {
+      "version": "0.4.25",
+      "vs": "Rivok Paddle",
+      "difference": -4.24,
+      "interval": [
+        -10.59,
+        1.67
+      ],
+      "source": "restricted-eval #4224, 7cdf9349b39d50076c3fa359cb6afc93a0661ac2b737438dc324f342e9c86f84: paired bootstrap, heocr 0.4.25 minus Rivok Paddle"
     }
   }
 }

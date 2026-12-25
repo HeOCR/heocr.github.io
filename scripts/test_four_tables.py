@@ -111,19 +111,32 @@ class FourTablesTest(unittest.TestCase):
             card = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
             self.assertIn('<details class="benchmark-notes benchmark-notes-table"><summary>', card.split("</table>", 1)[1])
 
-    def test_the_rivok_labs_set_and_rows_from_its_results_are_withdrawn(self):
-        cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))   # Shay 2026-12-13: taken down
+    def test_the_rivok_labs_set_is_withdrawn_and_its_open_model_shows_only_our_own_runs(self):
+        cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))   # Shay 2026-12-13: Rivok Labs' own set and its results, taken down
         self.assertNotIn("rivok", [card["id"] for card in cards])
+        # Shay 2026-12-25: the open model is back on these cards, as our own runs at a pinned revision. OmniParseBench waits.
+        shown = {}
         for card in cards:
             for row in (card.get("results") or {}).get("rows", ()):
-                self.assertNotIn("rivok", json.dumps(row["name"]).lower(), card["id"])
+                if "rivok" in json.dumps(row["name"]).lower():
+                    shown[card["id"]] = row
+        self.assertEqual(set(shown), {"dictarashi", "glotocr", "churro-ds", "docatlas-hebrew", "hazefira-historical-press"})
+        # Text overlap with the training data Rivok published (for its Tesseract models) is marked; HaZefira has none (eval 12-25)
+        self.assertEqual({card for card, row in shown.items() if row.get("overlap")}, set(shown) - {"hazefira-historical-press"})
+        self.assertIn("26 of the 100 lines", shown["glotocr"]["overlap"]["en"])
+        for card, row in shown.items():
+            self.assertEqual(row["name"]["en"], "Rivok Paddle", card)
+            for lang, words in (("en", ("7643e390", "our own run", "not a result Rivok published", "hasn't published this model's training data")),
+                                ("he", ("7643e390", "זו הרצה שלנו", "ולא תוצאה ש־Rivok פרסמה", "נתוני האימון של המודל הזה לא פורסמו"))):
+                for text in words:
+                    self.assertIn(text, row["note"][lang], card)
         for lang, html in self.pages.items():
             self.assertNotIn("external-rivok", html, lang)
             self.assertNotIn("rivoklabs.com", html, lang)
 
-    def test_glotocr_shows_only_our_row(self):
+    def test_glotocr_shows_our_row_and_rivok_paddle(self):
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "glotocr")
-        self.assertEqual([row.get("ours") for row in card["results"]["rows"]], [True])
+        self.assertEqual([row.get("ours") for row in card["results"]["rows"]], [True, False])
         summary, = f.external_summaries([card], self.current)
         self.assertEqual(summary["status"], "measured")
         self.assertEqual((summary["ours"]["name"]["en"], summary["defaults"]["value"]), ("heocr 0.4.25, modern documents chosen", 21.01))
@@ -147,7 +160,7 @@ class FourTablesTest(unittest.TestCase):
         card = next(card for card in f.with_lead_differences(json.loads(f.EXTERNAL.read_text(encoding="utf-8"))) if card["id"] == "hazefira-historical-press")
         summary, = f.external_summaries([card], self.current)
         self.assertEqual((summary["ours"]["name"]["en"], summary["ours"]["figure"]["value"], summary["defaults"]["value"]), ("heocr 0.4.25, old print chosen", 95.76, 95.3))
-        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["lead_star"]), ("lead", 1, 4, None))    # the defaults' own lead is clear
+        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["lead_star"]), ("lead", 1, 5, None))    # the defaults' own lead is clear
         for lang in self.pages:
             article = self.section("external-benchmarks", lang).split('id="external-hazefira-historical-press">', 1)[1].split("</article>", 1)[0]
             ours = [r for r in self.rows(article) if "ours" in r[0]]
@@ -159,7 +172,7 @@ class FourTablesTest(unittest.TestCase):
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "dictarashi")
         summary, = f.external_summaries([card], self.current)
         self.assertEqual((summary["ours"]["name"]["en"], summary["ours"]["figure"]["value"], summary["defaults"]["value"]), ("heocr 0.4.25, literature chosen", 0.99, 1.7))
-        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["best_other"]["name"]), ("behind", 2, 4, "DictaRashi"))
+        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["best_other"]["name"]), ("behind", 2, 5, "DictaRashi"))
         for lang in self.pages:
             article = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
             ours = [r for r in self.rows(article) if "ours" in r[0]]
@@ -372,7 +385,7 @@ class FourTablesTest(unittest.TestCase):
         # 12-24, eval (restricted-eval #4165, FIGURES-13.json): the rule filed for this set since 0.4.9. No claim of a gain.
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "churro-ds")
         self.assertEqual(card["results"]["source_sha256"], "3c66c248164158d7b99cff246c536f6d35f4419197c1bb1403ab8ed397fefccb")
-        row, = card["results"]["rows"]
+        row, = (row for row in card["results"]["rows"] if row.get("ours"))
         self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {37})
         # Lead 12-24: the pages with no overlap lead, in the table and on the card; the figure over all pages says what it includes
         self.assertEqual([cell["value"] for cell in row["cells"]], [76.67, 64.41, 0.353, 0.513])

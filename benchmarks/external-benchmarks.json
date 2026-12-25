@@ -239,6 +239,59 @@
             "en": "Its training data was not checked.",
             "he": "נתוני האימון שלו לא נבדקו."
           }
+        },
+        {
+          "name": {
+            "en": "Rivok Paddle",
+            "he": "Rivok Paddle"
+          },
+          "ours": false,
+          "source_sha256": "7cdf9349b39d50076c3fa359cb6afc93a0661ac2b737438dc324f342e9c86f84",
+          "cells": [
+            {
+              "value": 32.94,
+              "interval": [
+                30.06,
+                35.57
+              ]
+            },
+            {
+              "value": 78.7,
+              "interval": [
+                75.96,
+                81.14
+              ]
+            },
+            {
+              "value": 32.56,
+              "interval": [
+                29.86,
+                35.05
+              ]
+            },
+            {
+              "value": 83.02,
+              "interval": [
+                81.1,
+                84.74
+              ]
+            },
+            {
+              "value": 1.34,
+              "interval": [
+                0.66,
+                2.11
+              ]
+            }
+          ],
+          "note": {
+            "en": "paddleocr-hebrew 0.1.2, models at revision 7643e390, default settings. This is our own run, offline, not a result Rivok published. Each line was read without its page detector. Rivok hasn't published this model's training data, so overlap with this set can't be ruled out.",
+            "he": "paddleocr-hebrew 0.1.2, מודלים בגרסה 7643e390, בהגדרות ברירת המחדל. זו הרצה שלנו, ללא רשת, ולא תוצאה ש־Rivok פרסמה. כל שורה נקראה בלי גלאי העמודים שלו. נתוני האימון של המודל הזה לא פורסמו, ולכן אי אפשר לשלול חפיפה עם הסט."
+          },
+          "overlap": {
+            "en": "Text overlap with training data that Rivok published for its Tesseract models: 20 of the 1,120 lines share at least a tenth of their text with it, and 3 of these at least nine tenths. No image matches.",
+            "he": "חפיפת טקסט עם נתוני אימון ש־Rivok פרסמה למודלי Tesseract שלה: לפחות עשירית מהטקסט של 20 מתוך 1,120 השורות מופיעה גם בנתונים האלה, ושל 3 מהן לפחות תשע עשיריות. אף תמונה לא זהה."
+          }
         }
       ],
       "notes": [
@@ -486,6 +539,108 @@
             "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…), בהגדרות ברירת המחדל."
           },
           "source_sha256": "b08b1bfccdb99acc84072396a3c6e108419874a3ee909cf55355b10827601ba6"
+        },
+        {
+          "name": {
+            "en": "Rivok Paddle",
+            "he": "Rivok Paddle"
+          },
+          "ours": false,
+          "source_sha256": "7cdf9349b39d50076c3fa359cb6afc93a0661ac2b737438dc324f342e9c86f84",
+          "cells": [
+            {
+              "value": 40.65,
+              "interval": [
+                34.93,
+                46.51
+              ]
+            },
+            {
+              "value": 38.96,
+              "interval": [
+                32.13,
+                45.93
+              ]
+            },
+            {
+              "value": 40.75,
+              "interval": [
+                34.21,
+                47.45
+              ]
+            },
+            {
+              "value": 39.65,
+              "interval": [
+                31.83,
+                47.75
+              ]
+            },
+            {
+              "value": 40.56,
+              "interval": [
+                35.13,
+                46.25
+              ]
+            },
+            {
+              "value": 38.28,
+              "interval": [
+                32.31,
+                44.73
+              ]
+            },
+            {
+              "value": 50.93,
+              "interval": [
+                41.68,
+                62.02
+              ]
+            },
+            {
+              "value": 51.56,
+              "interval": [
+                39.36,
+                66.27
+              ]
+            },
+            {
+              "value": 55.74,
+              "interval": [
+                42.11,
+                72.34
+              ]
+            },
+            {
+              "value": 58.84,
+              "interval": [
+                41.54,
+                81.01
+              ]
+            },
+            {
+              "value": 46.11,
+              "interval": [
+                39.53,
+                53.05
+              ]
+            },
+            {
+              "value": 44.28,
+              "interval": [
+                36.35,
+                52.53
+              ]
+            }
+          ],
+          "note": {
+            "en": "paddleocr-hebrew 0.1.2, models at revision 7643e390, default settings. This is our own run, offline, not a result Rivok published. This is its word mode. Rivok's own published figure for its line mode is better, about 35%. Rivok hasn't published this model's training data, so overlap with this set can't be ruled out.",
+            "he": "paddleocr-hebrew 0.1.2, מודלים בגרסה 7643e390, בהגדרות ברירת המחדל. זו הרצה שלנו, ללא רשת, ולא תוצאה ש־Rivok פרסמה. זהו מצב המילים שלו. הנתון ש־Rivok פרסמה למצב השורות טוב יותר, כ־35%. נתוני האימון של המודל הזה לא פורסמו, ולכן אי אפשר לשלול חפיפה עם הסט."
+          },
+          "overlap": {
+            "en": "Text overlap with training data that Rivok published for its Tesseract models: 26 of the 100 lines share at least a tenth of their text with it, and 22 of these at least nine tenths. Most are Bible verses. No image matches. 4 of the 26 are among the 78 sentences shown apart, all 4 at nine tenths or more.",
+            "he": "חפיפת טקסט עם נתוני אימון ש־Rivok פרסמה למודלי Tesseract שלה: לפחות עשירית מהטקסט של 26 מתוך 100 השורות מופיעה גם בנתונים האלה, ושל 22 מהן לפחות תשע עשיריות. רובן פסוקים מהתנ״ך. אף תמונה לא זהה. 4 מתוך ה־26 נמצאים בין 78 המשפטים שמוצגים בנפרד, וכולם חופפים בתשע עשיריות לפחות."
+          }
         }
       ],
       "notes": [
@@ -996,6 +1151,52 @@
               "he": "CHURRO-DS לוקח עמודים ממאגר Pinkas בלי לשמור על החלוקה של Pinkas עצמו לאימון ולמבחן. 9 מתוך 30 העמודים שלו בעברית חופפים לחלק האימון הרשמי של Pinkas, ש־HeOCR מתאמנת עליו: 5 זהים לעמודים שם ו־4 כמעט זהים. לכתב יד, סט המבחן הרשמי של Pinkas הוא המדד הנכון (ראו את Pinkas בקישור למטה)."
             }
           ]
+        },
+        {
+          "name": {
+            "en": "Rivok Paddle",
+            "he": "Rivok Paddle"
+          },
+          "ours": false,
+          "source_sha256": "7cdf9349b39d50076c3fa359cb6afc93a0661ac2b737438dc324f342e9c86f84",
+          "cells": [
+            {
+              "value": 80.91,
+              "interval": [
+                80.07,
+                81.84
+              ]
+            },
+            {
+              "value": 81.63,
+              "interval": [
+                80.85,
+                82.42
+              ]
+            },
+            {
+              "value": 0.279,
+              "interval": [
+                0.26,
+                0.304
+              ]
+            },
+            {
+              "value": 0.259,
+              "interval": [
+                0.241,
+                0.28
+              ]
+            }
+          ],
+          "note": {
+            "en": "paddleocr-hebrew 0.1.2, models at revision 7643e390, default settings. This is our own run, offline, not a result Rivok published. Rivok hasn't published this model's training data, so overlap with this set can't be ruled out.",
+            "he": "paddleocr-hebrew 0.1.2, מודלים בגרסה 7643e390, בהגדרות ברירת המחדל. זו הרצה שלנו, ללא רשת, ולא תוצאה ש־Rivok פרסמה. נתוני האימון של המודל הזה לא פורסמו, ולכן אי אפשר לשלול חפיפה עם הסט."
+          },
+          "overlap": {
+            "en": "Text overlap with training data that Rivok published for its Tesseract models: 3 of the 30 pages share 11–12% of their text with it, all from the Bible. No image matches. All 3 are among the 21 pages in the \"no overlap\" columns; that title refers to heocr's training data.",
+            "he": "חפיפת טקסט עם נתוני אימון ש־Rivok פרסמה למודלי Tesseract שלה: 11%–12% מהטקסט של 3 מתוך 30 העמודים מופיעים גם בנתונים האלה, כולם מהתנ״ך. אף תמונה לא זהה. כל ה־3 נמצאים בין 21 העמודים שבעמודות ״ללא חפיפה״; הכותרת הזאת מתייחסת לנתוני האימון של heocr."
+          }
         }
       ],
       "together": true,
@@ -1095,11 +1296,19 @@
           "cells": [
             {
               "value": 39.43,
-              "evaluations": 24
+              "evaluations": 24,
+              "interval": [
+                35.29,
+                48.69
+              ]
             },
             {
               "value": 26.67,
-              "evaluations": 24
+              "evaluations": 24,
+              "interval": [
+                20.69,
+                33.34
+              ]
             },
             {
               "value": 5.54,
@@ -1189,6 +1398,44 @@
               "value": 22.2
             }
           ]
+        },
+        {
+          "name": {
+            "en": "Rivok Paddle",
+            "he": "Rivok Paddle"
+          },
+          "ours": false,
+          "source_sha256": "7cdf9349b39d50076c3fa359cb6afc93a0661ac2b737438dc324f342e9c86f84",
+          "cells": [
+            {
+              "value": 41.74,
+              "interval": [
+                38.44,
+                44.07
+              ]
+            },
+            {
+              "value": 16.53,
+              "interval": [
+                11.85,
+                23.12
+              ]
+            },
+            {
+              "value": 0.0
+            },
+            {
+              "value": 5.96
+            }
+          ],
+          "note": {
+            "en": "paddleocr-hebrew 0.1.2, models at revision 7643e390, default settings. This is our own run, offline, not a result Rivok published. Rivok hasn't published this model's training data, so overlap with this set can't be ruled out.",
+            "he": "paddleocr-hebrew 0.1.2, מודלים בגרסה 7643e390, בהגדרות ברירת המחדל. זו הרצה שלנו, ללא רשת, ולא תוצאה ש־Rivok פרסמה. נתוני האימון של המודל הזה לא פורסמו, ולכן אי אפשר לשלול חפיפה עם הסט."
+          },
+          "overlap": {
+            "en": "Text overlap with training data that Rivok published for its Tesseract models: 2 of the 66 pages share at least a tenth of their text with it, 33% and 11%. No image matches.",
+            "he": "חפיפת טקסט עם נתוני אימון ש־Rivok פרסמה למודלי Tesseract שלה: לפחות עשירית מהטקסט של 2 מתוך 66 העמודים מופיעה גם בנתונים האלה: 33% ו־11%. אף תמונה לא זהה."
+          }
         }
       ],
       "release": "0.4.25"
@@ -1307,6 +1554,34 @@
               "value": 118.24
             }
           ]
+        },
+        {
+          "name": {
+            "en": "Rivok Paddle",
+            "he": "Rivok Paddle"
+          },
+          "ours": false,
+          "source_sha256": "7cdf9349b39d50076c3fa359cb6afc93a0661ac2b737438dc324f342e9c86f84",
+          "cells": [
+            {
+              "value": 81.31,
+              "interval": [
+                76.68,
+                85.52
+              ]
+            },
+            {
+              "value": 93.34,
+              "interval": [
+                91.16,
+                95.2
+              ]
+            }
+          ],
+          "note": {
+            "en": "paddleocr-hebrew 0.1.2, models at revision 7643e390, default settings. This is our own run, offline, not a result Rivok published. Rivok hasn't published this model's training data, so overlap with this set can't be ruled out. In the training data Rivok published for its Tesseract models we found no matching image, and no page that shares a tenth of its text.",
+            "he": "paddleocr-hebrew 0.1.2, מודלים בגרסה 7643e390, בהגדרות ברירת המחדל. זו הרצה שלנו, ללא רשת, ולא תוצאה ש־Rivok פרסמה. נתוני האימון של המודל הזה לא פורסמו, ולכן אי אפשר לשלול חפיפה עם הסט. בנתוני האימון ש־Rivok פרסמה למודלי Tesseract שלה לא מצאנו אף תמונה זהה, ואף עמוד שעשירית מהטקסט שלו מופיעה בהם."
+          }
         }
       ],
       "release": "0.4.25",
