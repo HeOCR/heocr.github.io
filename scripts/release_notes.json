@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.37": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.37",
+  "date": "2026-12-25",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.37",
+  "he": "המגיה קורא טוב יותר עמודים שנדפסו בטורים: עם תמונה בין הטורים, עם ריאיון או שיחה, ועם מילים בהירות על רקע כהה. הוא גם בודק פעם ביום אם יצאה גרסה חדשה, וצילום מאייפון נכנס לספר כעמוד אחד.",
+  "en": "The proofreader is better at reading pages printed in columns: with a picture between the columns, with an interview or dialogue, and with light words on a dark background. It also checks for a new version once a day, and an iPhone photo goes into the book as one page."
+ },
  "heocr-proofreader:v0.1.0-beta.36": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.36",
