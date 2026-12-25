@@ -59,7 +59,7 @@ T = {
         "desc": "We trained a Hebrew handwriting reader on computer-generated lines only, then added a few real ones. Results on present-day and old handwriting, with the limits.",
         "lede": (f"We trained one on {num(D['generated_lines'])} computer-generated lines and no real handwritten lines. On a public benchmark of present-day handwriting "
                  f"it made fewer character errors than our current reader: {pct(S['cer'])} against {pct(V['cer'])}. On old community registers it got more than half of the characters wrong."),
-        "status": "Experimental. These are research models: they are not in the app and are not released. “Our current reader” here is v1.4A, an internal reader we haven’t released; the app still uses v1.2. It learned from real and generated lines together, and began on real handwriting in other languages.",
+        "status": "Experimental. These are research models: they are not in the app and are not released. “Our current reader” here is v1.4A. It’s on Hugging Face as heocr-reader-handwriting v1.4, but the app still uses v1.2. It learned from real and generated lines together, and began on real handwriting in other languages.",
         "h_today": "Present-day handwriting",
         "p_today": (f"The ivrit.ai benchmark has 225 handwritten lines in phone photos, by ten writers with one page each. We read it once per reader. After the generated lines alone, "
                     f"we trained the same reader further with {D['real_lines']} real lines mixed in, and it improved again, in characters and in words."),
@@ -133,7 +133,7 @@ T = {
         "desc": "אימנו מודל לקריאת כתב יד עברי רק על שורות שנוצרו במחשב, ואז הוספנו מעט שורות אמיתיות. התוצאות על כתב יד של היום ועל כתב יד ישן, והמגבלות.",
         "lede": (f"אימנו מודל כזה על {num(D['generated_lines'])} שורות שנוצרו במחשב, בלי אף שורה אמיתית בכתב יד. במבחן פומבי של כתב יד בן ימינו "
                  f"הוא טעה בפחות תווים מהקורא הנוכחי שלנו: {pct(S['cer'])} לעומת {pct(V['cer'])}. בפנקסי קהילה ישנים הוא טעה ביותר ממחצית התווים."),
-        "status": "ניסיוני. אלה מודלים למחקר: הם לא באפליקציה ולא שוחררו. „הקורא הנוכחי שלנו” כאן הוא v1.4A, קורא פנימי שלא שחררנו; האפליקציה עדיין משתמשת ב־v1.2. הוא התאמן על שורות אמיתיות ועל שורות שנוצרו במחשב גם יחד, והתחיל מכתב יד אמיתי בשפות אחרות.",
+        "status": "ניסיוני. אלה מודלים למחקר: הם לא באפליקציה ולא שוחררו. „הקורא הנוכחי שלנו” כאן הוא v1.4A. הוא נמצא ב־Hugging Face בשם heocr-reader-handwriting v1.4, אבל האפליקציה עדיין משתמשת ב־v1.2. הוא התאמן על שורות אמיתיות ועל שורות שנוצרו במחשב גם יחד, והתחיל מכתב יד אמיתי בשפות אחרות.",
         "h_today": "כתב יד בן ימינו",
         "p_today": (f"במבחן של ivrit.ai יש 225 שורות בכתב יד בצילומי טלפון, מאת עשרה כותבים, עמוד אחד לכל כותב. כל קורא קרא אותו פעם אחת. אחרי האימון על השורות שנוצרו במחשב "
                     f"המשכנו לאמן את אותו קורא עם {D['real_lines']} שורות אמיתיות בתערובת, והוא השתפר שוב, גם בתווים וגם במילים."),
