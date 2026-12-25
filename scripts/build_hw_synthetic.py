@@ -81,8 +81,8 @@ T = {
         "lab_ref": "current reader", "lab_curve": "generated, then real", "lab_real": "real only",
         "learn": [
             f"<strong>On the registers, the generated lines added nothing we can see.</strong> A reader trained only on the {D['real_lines']} real lines does about as well there ({pct(DEV['realonly']['pinkas'][0])}).",
-            f"<strong>On the child’s writing it is the other way round.</strong> That reader gets {pct(DEV['realonly']['child'][0])} wrong, and every reader that began with generated lines gets 24% to 27%.",
-            "<strong>The curve for the child is not clear.</strong> Two trainings of the same point differ by up to 1.5 points, as much as the gaps between the points.",
+            f"<strong>On the child’s writing it is the other way round.</strong> That reader gets {pct(DEV['realonly']['child'][0])} wrong, and every reader that began with generated lines gets 19% to 22%.",
+            "<strong>The curve for the child is not clear.</strong> Two trainings of the same point differ by up to 1.6 points, as much as the gaps between the points.",
             f"<strong>On the registers it’s the real lines that help, not the extra training.</strong> The same extra steps without any real line left the score there where it was ({pair(DEV['t0']['pinkas'])}).",
         ],
         "all": "All figures for the two development sets",
@@ -126,6 +126,7 @@ T = {
         "influence": "An earlier reader of ours, which did learn from real lines, helped choose which letters to use. And our line finder, which learned from real pages, cut out the newest lines. So this reader never saw a real handwritten line in training, but it isn’t free of their influence.",
         "more": 'Two sets of our generated lines are public, for training only: <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">older lines</a> and <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v2">newer lines</a>. The newer lines come from a later version of the generator than the one used here, and this reader didn’t learn from them. The released readers are on the <a href="benchmarks.html">benchmarks page</a>.',
         "date": "24 December 2026",
+        "corrected": "<strong>Corrected on 25 December 2026:</strong> our reader put marks and numbers from the end of a line at its start. We scored the same readings again in the right order. For one of the 675 lines (the 225 ivrit.ai lines, read by three readers) we used the text from the original run.",
     },
     "he": {
         "title": "האם אפשר ללמד מודל לקרוא כתב יד בלי שורות אמיתיות?",
@@ -154,8 +155,8 @@ T = {
         "lab_ref": "הקורא הנוכחי", "lab_curve": "נוצרו במחשב, ואז אמיתיות", "lab_real": "רק אמיתיות",
         "learn": [
             f"<strong>בפנקסים השורות שנוצרו במחשב לא הוסיפו דבר שאפשר לראות.</strong> קורא שלמד רק מ־{D['real_lines']} השורות האמיתיות מצליח שם בערך באותה מידה ({pct(DEV['realonly']['pinkas'][0])}).",
-            f"<strong>בכתב היד של הילד או הילדה המצב הפוך.</strong> אותו קורא טועה ב־{pct(DEV['realonly']['child'][0])} מהתווים, וכל קורא שהתחיל משורות שנוצרו במחשב טועה ב־24% עד 27%.",
-            "<strong>העקומה בקבוצה הזאת אינה ברורה.</strong> שני אימונים של אותה נקודה נבדלים בעד 1.5 נקודות האחוז, כמו הפערים בין הנקודות.",
+            f"<strong>בכתב היד של הילד או הילדה המצב הפוך.</strong> אותו קורא טועה ב־{pct(DEV['realonly']['child'][0])} מהתווים, וכל קורא שהתחיל משורות שנוצרו במחשב טועה ב־19% עד 22%.",
+            "<strong>העקומה בקבוצה הזאת אינה ברורה.</strong> שני אימונים של אותה נקודה נבדלים בעד 1.6 נקודות האחוז, כמו הפערים בין הנקודות.",
             f"<strong>בפנקסים השורות האמיתיות הן שעוזרות, לא האימון הנוסף.</strong> אותם צעדי אימון נוספים בלי אף שורה אמיתית השאירו שם את התוצאה במקומה ({pair(DEV['t0']['pinkas'])}).",
         ],
         "all": "כל המספרים של שתי קבוצות הפיתוח",
@@ -199,6 +200,7 @@ T = {
         "influence": "קורא קודם שלנו, שכן התאמן על שורות אמיתיות, עזר לבחור באילו אותיות להשתמש. וכלי איתור השורות שלנו, שהתאמן על עמודים אמיתיים, חתך את השורות החדשות ביותר. לכן הקורא הזה לא ראה באימון אף שורה אמיתית בכתב יד, אבל הוא לא חף מהשפעתן.",
         "more": 'שני מאגרים של שורות שיצרנו במחשב פתוחים לציבור, לאימון בלבד: <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">שורות ישנות יותר</a> ו<a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v2">שורות חדשות יותר</a>. השורות החדשות נוצרו בגרסה מאוחרת יותר של המחולל מזו ששימשה כאן, והקורא הזה לא למד מהן. הקוראים ששחררנו מופיעים ב<a href="benchmarks.html">עמוד מדדי הביצועים</a>.',
         "date": "24 בדצמבר 2026",
+        "corrected": "<strong>תוקן ב־25 בדצמבר 2026:</strong> הקורא שלנו שם בתחילת השורה סימנים ומספרים שמקומם בסופה. חישבנו מחדש את הציונים של אותן קריאות, בסדר הנכון. בשורה אחת מתוך 675 (225 השורות של ivrit.ai, בשלושה קוראים) השתמשנו בטקסט מההרצה המקורית.",
     },
 }
 SAMPLES = (("generated-line-1.png", "הוא מכלכלם, מלמד את בניהם, מרפא את חוליה.", 939, 108), ("generated-line-2.png", "רעידת האדמה לא תבחר רק בגוש דן, אלא היא יכולה לפגוע בכל האזרחים.", 1280, 98), ("generated-line-3.png", "ואתה צודק גם שהיו ניסיונות לנצל את המצב, אם זה בפירות ואם זה בירקות.", 1280, 77))
@@ -297,7 +299,7 @@ def page(lang: str) -> str:
         shell.head(lang, e(t["title"]), e(t["desc"]), "hw-synthetic").replace(
             "</head>", f'<link rel="stylesheet" href="{p}{shell._versioned("hw-synthetic.css")}">\n</head>'),
         shell.header(lang, "hw-synthetic"),
-        shell.page_head(e(t["title"]), f'<p class="lede">{t["lede"]}</p>\n<p class="note">{t["date"]}. {t["status"]}</p>'),
+        shell.page_head(e(t["title"]), f'<p class="lede">{t["lede"]}</p>\n<p class="note">{t["date"]}. {t["status"]}</p>\n<p class="note">{t["corrected"]}</p>'),
         '<main id="main" class="wrap doc hs">\n',
         f'<section>\n<h2>{t["h_today"]}</h2>\n<p>{t["p_today"]}</p>\n{ivrit_table(t)}<p>{t["p_mind"]}</p>\n<p>{t["p_diff"]}</p>\n{diff_table(t)}</section>\n',
         f'<section>\n<h2>{t["h_old"]}</h2>\n<p>{t["p_old"]}</p>\n<div class="hs-figure">\n<p class="note">{t["y"]}</p>\n{legend(t)}<div class="hs-panels">\n'
