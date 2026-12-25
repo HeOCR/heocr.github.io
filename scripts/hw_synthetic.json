@@ -18,13 +18,13 @@
   {"a": "tuned", "b": "synth", "cer": -2.15, "cer_ci": [-3.42, -1.13], "wer": -7.92, "wer_ci": [-11.55, -5.53]}
  ],
  "dev": [
-  {"id": "v14a", "real": null, "pinkas": [15.77], "child": [21.71]},
-  {"id": "synth", "real": 0, "pinkas": [55.43], "pinkas_diff": 39.66, "pinkas_ci": [34.07, 44.17], "child": [20.83], "child_diff": -0.88},
-  {"id": "t0", "real": 0, "pinkas": [57.37, 55.87], "pinkas_diff": 40.85, "pinkas_ci": [35.01, 45.36], "child": [21.1, 21.01], "child_diff": -0.65},
-  {"id": "t10", "real": 97, "pinkas": [27.6, 27.84], "pinkas_diff": 11.95, "pinkas_ci": [10.54, 13.1], "child": [21.92, 21.19], "child_diff": -0.15},
-  {"id": "t25", "real": 243, "pinkas": [22.73, 22.09], "pinkas_diff": 6.64, "pinkas_ci": [5.66, 7.7], "child": [20.89, 20.04], "child_diff": -1.25},
-  {"id": "t50", "real": 485, "pinkas": [20.06, 19.92], "pinkas_diff": 4.22, "pinkas_ci": [3.67, 4.64], "child": [19.61, 21.22], "child_diff": -1.29},
-  {"id": "t100", "real": 971, "pinkas": [18.99, 19.13], "pinkas_diff": 3.29, "pinkas_ci": [2.36, 3.79], "child": [19.22, 20.13], "child_diff": -2.04},
-  {"id": "realonly", "real": 971, "pinkas": [18.41], "pinkas_diff": 2.64, "pinkas_ci": [1.08, 4.55], "child": [38.04], "child_diff": 16.33}
+  {"id": "v14a", "real": null, "pinkas": [15.58], "child": [21.71]},
+  {"id": "synth", "real": 0, "pinkas": [55.39], "pinkas_diff": 39.81, "pinkas_ci": [34.41, 44.18], "child": [20.83], "child_diff": -0.88},
+  {"id": "t0", "real": 0, "pinkas": [57.35, 55.82], "pinkas_diff": 41.01, "pinkas_ci": [35.33, 45.38], "child": [21.1, 21.01], "child_diff": -0.65},
+  {"id": "t10", "real": 97, "pinkas": [27.52, 27.74], "pinkas_diff": 12.05, "pinkas_ci": [10.76, 13.12], "child": [21.92, 21.19], "child_diff": -0.15},
+  {"id": "t25", "real": 243, "pinkas": [22.64, 21.96], "pinkas_diff": 6.72, "pinkas_ci": [5.71, 7.71], "child": [20.89, 20.04], "child_diff": -1.25},
+  {"id": "t50", "real": 485, "pinkas": [19.94, 19.8], "pinkas_diff": 4.29, "pinkas_ci": [3.77, 4.64], "child": [19.61, 21.22], "child_diff": -1.29},
+  {"id": "t100", "real": 971, "pinkas": [18.89, 18.98], "pinkas_diff": 3.35, "pinkas_ci": [2.57, 3.79], "child": [19.22, 20.13], "child_diff": -2.04},
+  {"id": "realonly", "real": 971, "pinkas": [18.27], "pinkas_diff": 2.69, "pinkas_ci": [1.12, 4.62], "child": [38.04], "child_diff": 16.33}
  ]
 }
