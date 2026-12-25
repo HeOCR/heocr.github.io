@@ -45,7 +45,7 @@
               22.75,
               33.15
             ],
-            "evaluations": 42
+            "evaluations": 47
           },
           {
             "value": 76.0,
@@ -53,7 +53,7 @@
               67.0,
               83.18
             ],
-            "evaluations": 42
+            "evaluations": 47
           }
         ],
         "note": {
@@ -63,85 +63,28 @@
       },
       {
         "name": {
-          "en": "Handwriting system, --hw-nc, NC v1.2 reader (HeOCR, NC licence)",
-          "he": "מערכת כתב יד, ‎--hw-nc‏, קורא NC v1.2 (HeOCR, רישיון לא מסחרי)"
+          "en": "Handwriting reader v1.4 (HeOCR, commercial licence)",
+          "he": "קורא כתב יד v1.4 (HeOCR, רישיון מסחרי)"
         },
-        "source_sha256": "651edc1861cc54560dfee7edf088f25eb0720780fbb87409ff92123c6096d363",
         "cells": [
           {
-            "value": 19.41,
+            "value": 23.3,
             "interval": [
-              14.46,
-              23.07
+              17.89,
+              28.49
             ]
           },
           {
-            "value": 53.99,
+            "value": 65.93,
             "interval": [
-              43.8,
-              61.33
+              55.9,
+              74.48
             ]
           }
         ],
         "note": {
-          "en": "Whole system on the same 225 lines: heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…) with the non-commercial handwriting reader NC v1.2, switched on with the flag --hw-nc, and everything else at default settings. CC BY-NC-SA. It returned no text for 5 of the 225 lines; they count as errors.",
-          "he": "מערכת שלמה על אותן 225 שורות: heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…) עם הקורא הלא־מסחרי לכתב יד NC v1.2, שמופעל בדגל ‎--hw-nc‏, וכל השאר בהגדרות ברירת המחדל. CC BY-NC-SA. ל־5 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
-        },
-        "heocr_model": true
-      },
-      {
-        "name": {
-          "en": "Handwriting system, --hw-nc, Mishkefet v1.0 pack (HeOCR, NC licence)",
-          "he": "מערכת כתב יד, ‎--hw-nc‏, חבילת Mishkefet v1.0 (HeOCR, רישיון לא מסחרי)"
-        },
-        "source_sha256": "11cb5e76455d306b773daf3ef062364d1cf436885c906e6fce432e37910a4ede",
-        "cells": [
-          {
-            "value": 34.95,
-            "interval": [
-              27.23,
-              45.84
-            ]
-          },
-          {
-            "value": 74.14,
-            "interval": [
-              65.42,
-              83.88
-            ]
-          }
-        ],
-        "note": {
-          "en": "Whole system on the same 225 lines with the flag --hw-nc and the earlier Mishkefet v1.0 pack. CC BY-NC-SA. It returned no text for 6 of the 225 lines; they count as errors.",
-          "he": "מערכת שלמה על אותן 225 שורות בדגל ‎--hw-nc‏ ועם חבילת Mishkefet v1.0 הקודמת. CC BY-NC-SA. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
-        },
-        "heocr_model": true
-      },
-      {
-        "name": {
-          "en": "Handwriting reader v1.2 (HeOCR, commercial licence)",
-          "he": "קורא כתב יד v1.2 (HeOCR, רישיון מסחרי)"
-        },
-        "source_sha256": "ff43fcaed8350760798e871b0b1172552bb031fecfc5c098a57ad9e4939cb317",
-        "cells": [
-          {
-            "value": 28.3,
-            "interval": [
-              22.15,
-              32.92
-            ]
-          },
-          {
-            "value": 74.67,
-            "interval": [
-              64.81,
-              81.83
-            ]
-          }
-        ],
-        "note": {
-          "en": "Reader (line) figure: heocr-reader-handwriting v1.2, the handwriting reader inside heocr 0.4.25, alone on the 225 line crops, not a whole-page system. It returned no text for 2 of the 225 lines; they count as errors.",
-          "he": "נתון קורא (שורות): heocr-reader-handwriting v1.2, קורא כתב היד שבתוך heocr 0.4.25, לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. ל־2 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+          "en": "Reader (line) figure: heocr-reader-handwriting v1.4 from Hugging Face, alone on the 225 line crops, not a whole-page system. It isn't inside heocr 0.4.25, which uses v1.2. Scored with the corrected order of punctuation and numbers in a line, which heocr 0.4.25 doesn't have yet.",
+          "he": "נתון קורא (שורות): heocr-reader-handwriting v1.4 מ־Hugging Face, לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. הוא לא נמצא בתוך heocr 0.4.25, שמשתמש בקורא v1.2. הנתון חושב עם הסדר המתוקן של סימני פיסוק ומספרים בשורה, שעדיין לא נמצא ב־heocr 0.4.25."
         },
         "heocr_model": true
       },
@@ -170,34 +113,6 @@
         "note": {
           "en": "Reader (line) figure on the same 225 lines, not a whole-page system. CC BY-NC-SA, built from Mishkefet; used with --hw-nc-line. It returned no text for 3 of the 225 lines; they count as errors.",
           "he": "נתון קורא (שורות) על אותן 225 שורות, לא מערכת של עמוד שלם. CC BY-NC-SA, נבנה מ־Mishkefet; בשימוש עם ‎--hw-nc-line‏. ל־3 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
-        },
-        "heocr_model": true
-      },
-      {
-        "name": {
-          "en": "Handwriting reader, Mishkefet v1.0 pack (HeOCR, NC licence)",
-          "he": "קורא כתב יד, חבילת Mishkefet v1.0 (HeOCR, רישיון לא מסחרי)"
-        },
-        "source_sha256": "11cb5e76455d306b773daf3ef062364d1cf436885c906e6fce432e37910a4ede",
-        "cells": [
-          {
-            "value": 21.96,
-            "interval": [
-              16.94,
-              25.75
-            ]
-          },
-          {
-            "value": 58.65,
-            "interval": [
-              49.24,
-              65.71
-            ]
-          }
-        ],
-        "note": {
-          "en": "Reader (line) figure on the same 225 lines, not a whole-page system; used with --hw-nc-line. CC BY-NC-SA. It returned no text for 2 of the 225 lines; they count as errors.",
-          "he": "נתון קורא (שורות) על אותן 225 שורות, לא מערכת של עמוד שלם; בשימוש עם ‎--hw-nc-line‏. CC BY-NC-SA. ל־2 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         },
         "heocr_model": true
       },

@@ -374,7 +374,8 @@ class FourTablesTest(unittest.TestCase):
         for lang, html in self.pages.items():
             section = html.split('<section id="handwriting"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
-            self.assertEqual(len(ours), 6)                                      # Shay 12-24: every row of ours is blue, and the table says so
+            # Shay 12-24: every row of ours is blue, and the table says so. Shay 12-25: three of them, the NC reader, the commercial reader and heocr
+            self.assertEqual([self.values(r[3])[0] for r in ours], ["19.10%", "23.30%", "28.72%"])
             self.assertEqual([r[1] for r in self.rows(section) if "HeOCR" in r[1] and "ours" not in r[0]], [])
             self.assertEqual(section.count("ours-legend"), 1)
             system, = (r for r in ours if r[1].startswith("heocr 0.4.25"))
@@ -515,9 +516,7 @@ class FourTablesTest(unittest.TestCase):
         allowed = {self.current_reader, self.previous_reader, *self.own_readers.values(), "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "Mishkefet v1 (third-party, non-commercial licence)",
-                   "Handwriting reader v1.2 (HeOCR, commercial licence)", "Handwriting reader NC v1.2 (HeOCR, NC licence)",
-                   "Handwriting system, --hw-nc, NC v1.2 reader (HeOCR, NC licence)", "Handwriting system, --hw-nc, Mishkefet v1.0 pack (HeOCR, NC licence)",
-                   "Handwriting reader, Mishkefet v1.0 pack (HeOCR, NC licence)",
+                   "Handwriting reader v1.4 (HeOCR, commercial licence)", "Handwriting reader NC v1.2 (HeOCR, NC licence)",
                    "unstructured", "LibreOffice", "Docling", "MarkItDown", "pandoc", "Azure Read", "Azure Layout", "pdftotext", "pymupdf4llm"}
         our_tables = self.pages["en"].split('<section id="external-benchmarks"', 1)[0]
         for table in re.findall(r"<table>.*?</table>", our_tables, re.S):
