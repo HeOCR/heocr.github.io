@@ -255,7 +255,7 @@ def row_html(row, t, lang, prefix="xs"):
         version = ltr(row["ours"]["version"])
         version_html = (f'<span class="xs-tag older">{t["older"].format(v=version)}</span>'
                         if row["flags"]["older_version"] else t["version"].format(v=version))
-        if row["defaults"] and not row["flags"]["older_version"] and row["ours"]["version"] not in row["ours"]["name"]["en"]:
+        if row["defaults"] and not row["flags"]["older_version"] and row["ours"]["version"] not in localized(row["ours"]["name"], "en"):
             # the figure is a separate model's, not a mode of the release: the release number is the defaults' only
             version_html = t["defaults_version"].format(v=version)
         if disclosure and not row["flags"]["older_version"]:
