@@ -74,7 +74,7 @@ T = {
         "p_old": (f"We also read two internal development sets, the kind we use to choose models. One is 156 lines from 5 pages of old community registers (the Pinkas dataset). "
                   f"The other is 86 lines by one child. On the registers, generated lines alone are not enough: {pct(DEV['synth']['pinkas'][0])} character errors, against {pct(DEV['v14a']['pinkas'][0])} for our current reader. "
                   f"Adding {DEV['t10']['real']} real lines brings that to about {T10:.0f}%, and each further step adds less. All stay behind our current reader."),
-        "corrected_old": "<strong>Corrected on 25 December 2026:</strong> 21 of the 156 lines had their words in the wrong order in our reference text, which made every reader’s error rate on the registers look higher than it is.",
+        "corrected_old": "<strong>Corrected on 25 December 2026:</strong> 21 of the 156 lines had their words in the wrong order in our reference text, which made every reader’s error rate on the registers look higher than it is. No conclusion changes.",
         "legend": ["Generated lines, then real ones (the line is the mean of two trainings, the dots are each one)", "Real lines only, no generated lines", "Our current reader (v1.4A)"],
         "pinkas_h": "Old registers", "pinkas_n": "5 pages, 156 lines", "child_h": "One child’s writing", "child_n": "one child, 86 lines",
         "y": "Character errors, %; lower is better", "x": "real lines added in training", "x_real": "real only",
@@ -149,7 +149,7 @@ T = {
         "p_old": (f"קראנו גם שתי קבוצות פיתוח פנימיות, מהסוג שמשמש אותנו לבחירת מודלים. האחת היא 156 שורות מ־5 עמודים של פנקסי קהילה ישנים (מאגר Pinkas). "
                   f"השנייה היא 86 שורות בכתב ידו של ילד אחד או ילדה אחת. בפנקסים השורות שנוצרו במחשב לא מספיקות לבדן: {pct(DEV['synth']['pinkas'][0])} שגיאות תווים, לעומת {pct(DEV['v14a']['pinkas'][0])} לקורא הנוכחי שלנו. "
                   f"עם {DEV['t10']['real']} שורות אמיתיות השגיאה יורדת לכ־{T10:.0f}%, וכל תוספת נוספת עוזרת פחות מקודמתה. כולם נשארים מאחורי הקורא הנוכחי."),
-        "corrected_old": "<strong>תוקן ב־25 בדצמבר 2026:</strong> ב־21 מתוך 156 השורות סדר המילים בטקסט הנכון שלנו היה שגוי, ולכן שיעור השגיאות של כל הקוראים בפנקסים נראה גבוה ממה שהוא באמת.",
+        "corrected_old": "<strong>תוקן ב־25 בדצמבר 2026:</strong> ב־21 מתוך 156 השורות סדר המילים בטקסט הנכון שלנו היה שגוי, ולכן שיעור השגיאות של כל הקוראים בפנקסים נראה גבוה ממה שהוא באמת. אף מסקנה לא השתנתה.",
         "legend": ["שורות שנוצרו במחשב ואז שורות אמיתיות (הקו הוא ממוצע של שני אימונים, הנקודות הן כל אימון לבדו)", "רק שורות אמיתיות, בלי שורות שנוצרו במחשב", "הקורא הנוכחי שלנו (v1.4A)"],
         "pinkas_h": "פנקסים ישנים", "pinkas_n": "5 עמודים, 156 שורות", "child_h": "כתב יד של ילד או ילדה", "child_n": "כותב או כותבת אחת, 86 שורות",
         "y": "שגיאות תווים באחוזים; נמוך יותר עדיף", "x": "שורות אמיתיות שנוספו באימון", "x_real": "רק אמיתיות",
