@@ -25,7 +25,7 @@ TEXT = {
         "best_other": "הטובה מלבדנו", "runner_up": "השנייה",
         "comparison_system": "מערכת להשוואה", "measured_result": "נמדד",
         "better": "טוב יותר", "side": "הימני", "lower": "נמוך = טוב", "higher": "גבוה = טוב",
-        "defaults": "בהגדרות ברירת המחדל: {figure}", "older": "{v} · לא הנוכחית", "version": "גרסה {v}", "parts": "{n} חלקים", "metrics": "{n} מדדים",
+        "defaults": "בהגדרות ברירת המחדל: {figure}", "older": "{v} · לא הנוכחית", "version": "גרסה {v}", "defaults_version": "הנתון בהגדרות ברירת המחדל: heocr {v}", "parts": "{n} חלקים", "metrics": "{n} מדדים",
         "primary_part": "המדד הראשי: {label}", "details": "פרטים",
         "all_metrics": "כל המדדים", "primary_systems": "המערכות במדד הראשי",
         "metric": "מדד", "system": "מערכת", "result": "תוצאה", "notes": "הערות",
@@ -50,7 +50,7 @@ TEXT = {
         "best_other": "Best other", "runner_up": "Runner-up",
         "comparison_system": "Comparison system", "measured_result": "Measured",
         "better": "better", "side": "left", "lower": "lower = better", "higher": "higher = better",
-        "defaults": "default settings: {figure}", "older": "{v} · older version", "version": "version {v}", "parts": "{n} parts", "metrics": "{n} metrics",
+        "defaults": "default settings: {figure}", "older": "{v} · older version", "version": "version {v}", "defaults_version": "default settings figure: heocr {v}", "parts": "{n} parts", "metrics": "{n} metrics",
         "primary_part": "Primary metric: {label}", "details": "Details",
         "all_metrics": "All metrics", "primary_systems": "Systems on the primary metric",
         "metric": "Metric", "system": "System", "result": "Result", "notes": "Notes",
@@ -255,6 +255,9 @@ def row_html(row, t, lang, prefix="xs"):
         version = ltr(row["ours"]["version"])
         version_html = (f'<span class="xs-tag older">{t["older"].format(v=version)}</span>'
                         if row["flags"]["older_version"] else t["version"].format(v=version))
+        if row["defaults"] and not row["flags"]["older_version"] and row["ours"]["version"] not in row["ours"]["name"]["en"]:
+            # the figure is a separate model's, not a mode of the release: the release number is the defaults' only
+            version_html = t["defaults_version"].format(v=version)
         if disclosure and not row["flags"]["older_version"]:
             version_html = ltr(localized(row["ours"]["name"], lang))
         lines = [f'<b>{escape(figure_label)}</b> · {t[metric["direction"]]}', version_html]
