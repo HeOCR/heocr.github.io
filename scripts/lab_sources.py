@@ -18,6 +18,9 @@ RULES = {
     "pdf": ("pdf/reader.py", "text-layer"),
 }
 
+# The apps' merged commit for an engine version whose apps tag does not exist yet. Other versions read the tag.
+APPS_COMMITS = {"0.4.27": "a5f292ae168bcce48bf4d10c044025e2bd77b30c"}
+
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "HeOCR-Lab/1.0"})
@@ -103,7 +106,7 @@ def refresh(version, read=fetch):
     card("upstream", field(nc, r"base_model: ([\w-]+/Mishkefet-v1)"), field(nc, r"Mishkefet-v1/tree/([a-f0-9]{40})"))
     # The phone readers share the engine's four printed models. Verify both mobile
     # conversions against the ONNX card, independently of the desktop engine pin.
-    mobile = "https://raw.githubusercontent.com/HeOCR/heocr-desktop/" + tag + "/"
+    mobile = "https://raw.githubusercontent.com/HeOCR/heocr-desktop/" + APPS_COMMITS.get(version, tag) + "/"
     platform_pins = {}
     for platform in ("android", "ios"):
         raw = read(mobile + platform + "/handwriting/pins.json")
