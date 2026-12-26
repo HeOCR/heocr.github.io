@@ -59,8 +59,8 @@
           }
         ],
         "note": {
-          "en": "heocr 0.4.26, default settings. It returned no text for 5 of the 225 lines; they count as errors.",
-          "he": "heocr 0.4.26, בהגדרות ברירת המחדל. ל־5 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+          "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), default settings. It returned no text for 5 of the 225 lines; they count as errors.",
+          "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…), בהגדרות ברירת המחדל. ל־5 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         }
       },
       {

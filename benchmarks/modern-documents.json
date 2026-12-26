@@ -3775,8 +3775,8 @@
       "heocr-reader-modern v1.1"
     ],
     "note": {
-      "en": "heocr 0.4.26, default settings. All of its figures on PH1, PS-v1 and P-mod-open, and the combined figures, are from its own runs.",
-      "he": "{{heocr 0.4.26}}, בהגדרות ברירת המחדל. כל הנתונים שלה ב־{{PH1}}, ב־{{PS-v1}} וב־{{P-mod-open}}, והנתונים המשולבים, הם מהריצות שלה עצמה."
+      "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), default settings. All of its figures on PH1, PS-v1 and P-mod-open, and the combined figures, are from its own runs.",
+      "he": "{{heocr 0.4.26}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 b4976c99…}}), בהגדרות ברירת המחדל. כל הנתונים שלה ב־{{PH1}}, ב־{{PS-v1}} וב־{{P-mod-open}}, והנתונים המשולבים, הם מהריצות שלה עצמה."
     },
     "registered": {
       "office": {

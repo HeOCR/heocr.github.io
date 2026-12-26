@@ -83,8 +83,8 @@
      }
     ],
     "note": {
-     "en": "heocr 0.4.26. Its text differs from heocr 0.4.25's, the version shown here before, so all four figures are its own. Default settings, output as Markdown (--format markdown). No document gave an empty output or failed.",
-     "he": "heocr 0.4.26. הטקסט שלה שונה מזה של heocr 0.4.25, הגרסה שהוצגה כאן קודם, ולכן כל ארבעת הנתונים הם שלה. בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown). אף מסמך לא נתן פלט ריק או נכשל."
+     "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…). Its text differs from heocr 0.4.25's, the version shown here before, so all four figures are its own. Default settings, output as Markdown (--format markdown). No document gave an empty output or failed.",
+     "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…). הטקסט שלה שונה מזה של heocr 0.4.25, הגרסה שהוצגה כאן קודם, ולכן כל ארבעת הנתונים הם שלה. בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown). אף מסמך לא נתן פלט ריק או נכשל."
     },
     "ours": true
    },

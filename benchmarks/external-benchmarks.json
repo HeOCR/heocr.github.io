@@ -190,8 +190,8 @@
             "he": "ל־5 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. אף שורה של הסט אינה מופיעה בשלמותה בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr, ו־2 מתוך 5,136 רצפים של שש מילים מופיעים בו. טקסט האימון של הקוראים האחרים שפועלים כאן לא נכלל בספירה הזאת."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.26, default settings. A standalone line image is read in single-line mode.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.26, בהגדרות ברירת המחדל. תמונה של שורה בודדת נקראת במצב של שורה אחת."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), default settings. A standalone line image is read in single-line mode.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…), בהגדרות ברירת המחדל. תמונה של שורה בודדת נקראת במצב של שורה אחת."
           },
           "source_sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"
         },
@@ -535,8 +535,8 @@
             "he": "‏3 מתוך 100 המשפטים חולקים רצף של שש מילים בעברית עם נתוני האימון של קורא השורות של heocr; אף משפט אינו מופיע כשורה שלמה. כמה ממאגרי האימון ונתוני האימון של Tesseract הסטנדרטי לא נבדקו."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.26, default settings.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.26, בהגדרות ברירת המחדל."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), default settings.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…), בהגדרות ברירת המחדל."
           },
           "source_sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"
         },
@@ -691,8 +691,8 @@
           },
           "ours": true,
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.26 passed the same number of tests as heocr 0.4.25: 10 of 18 image tests, by OCR, and 12 of 12 PDF tests, read from the file's text layer, not OCR.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.26 עברה אותו מספר בדיקות כמו heocr 0.4.25: 10 מתוך 18 בדיקות התמונה, בזיהוי תווים, ו־12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.26 (the published wheel, SHA-256 b4976c99…) passed the same number of tests as heocr 0.4.25: 10 of 18 image tests, by OCR, and 12 of 12 PDF tests, read from the file's text layer, not OCR.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…) עברה אותו מספר בדיקות כמו heocr 0.4.25: 10 מתוך 18 בדיקות התמונה, בזיהוי תווים, ו־12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים."
           },
           "cells": [
             {
@@ -1138,8 +1138,8 @@
             }
           ],
           "note": {
-            "en": "External set, made by others. Not our held-out set. 7 of the 39 evaluations scored 22 of its 30 pages. heocr 0.4.26, default settings. Both texts are compared after NFKC, without niqqud, cantillation or direction marks, and with spaces collapsed. 95% intervals over the pages.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. ב־7 מתוך 39 ההערכות נוקדו 22 מתוך 30 העמודים. heocr 0.4.26, בהגדרות ברירת המחדל. שני הטקסטים מושווים אחרי NFKC, בלי ניקוד, טעמים וסימני כיווניות, ועם רווחים מאוחדים. רווחי 95% על פני העמודים."
+            "en": "External set, made by others. Not our held-out set. 7 of the 39 evaluations scored 22 of its 30 pages. heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), default settings. Both texts are compared after NFKC, without niqqud, cantillation or direction marks, and with spaces collapsed. 95% intervals over the pages.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. ב־7 מתוך 39 ההערכות נוקדו 22 מתוך 30 העמודים. heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…), בהגדרות ברירת המחדל. שני הטקסטים מושווים אחרי NFKC, בלי ניקוד, טעמים וסימני כיווניות, ועם רווחים מאוחדים. רווחי 95% על פני העמודים."
           },
           "cell_overlaps": [
             {
@@ -1291,8 +1291,8 @@
           },
           "ours": true,
           "note": {
-            "en": "heocr 0.4.26, default settings. Measured by HeOCR on all 66 images, offline. A format adapter presents the OCR words in left-to-right visual sequence within each detected Hebrew line, as the source references commonly do, and exports detected tables as HTML. The authors' scorer and references are unchanged. The Hebrew language-macro score covers 215 matched text elements and 64 reference tables. The alternative page-average Overall is 39.93. No whole line and no six-word sequence of the set is in the text heocr's modern line reader was last trained on; the training text of the other readers wasn't part of this count.",
-            "he": "heocr 0.4.26, בהגדרות ברירת המחדל. נמדד על ידי HeOCR בכל 66 התמונות, ללא רשת. מתאם הפלט מסדר את מילות הזיהוי משמאל לימין בתוך כל שורה עברית בהתאם לסדר החזותי שמופיע ברבים מנתוני הייחוס, ומייצא את הטבלאות שזוהו כ־HTML. נתוני הייחוס והניקוד של המחברים נשארו כפי שפורסמו. ממוצע השפה העברית מבוסס על 215 רכיבי טקסט מותאמים ו־64 טבלאות ייחוס. הציון המשוקלל לפי ממוצע עמודים הוא 39.93. אף שורה שלמה ואף רצף של שש מילים מהסט אינם נמצאים בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr; טקסט האימון של הקוראים האחרים לא נכלל בספירה הזאת."
+            "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), default settings. Measured by HeOCR on all 66 images, offline. A format adapter presents the OCR words in left-to-right visual sequence within each detected Hebrew line, as the source references commonly do, and exports detected tables as HTML. The authors' scorer and references are unchanged. The Hebrew language-macro score covers 215 matched text elements and 64 reference tables. The alternative page-average Overall is 39.93. No whole line and no six-word sequence of the set is in the text heocr's modern line reader was last trained on; the training text of the other readers wasn't part of this count.",
+            "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…), בהגדרות ברירת המחדל. נמדד על ידי HeOCR בכל 66 התמונות, ללא רשת. מתאם הפלט מסדר את מילות הזיהוי משמאל לימין בתוך כל שורה עברית בהתאם לסדר החזותי שמופיע ברבים מנתוני הייחוס, ומייצא את הטבלאות שזוהו כ־HTML. נתוני הייחוס והניקוד של המחברים נשארו כפי שפורסמו. ממוצע השפה העברית מבוסס על 215 רכיבי טקסט מותאמים ו־64 טבלאות ייחוס. הציון המשוקלל לפי ממוצע עמודים הוא 39.93. אף שורה שלמה ואף רצף של שש מילים מהסט אינם נמצאים בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr; טקסט האימון של הקוראים האחרים לא נכלל בספירה הזאת."
           },
           "cells": [
             {
@@ -1481,8 +1481,8 @@
           },
           "ours": true,
           "note": {
-            "en": "heocr 0.4.26, default settings. Measured by HeOCR on 34 masked page images, offline at defaults. Word F1 compares page word counts regardless of order. WER measures the word sequence against the PAGE reading order. No line of four or more words appears whole in the training text of heocr's line reader; 6 of 33,602 six-word sequences do, on 3 of the 34 pages.",
-            "he": "heocr 0.4.26, בהגדרות ברירת המחדל. נמדד על ידי HeOCR ב־34 תמונות עמוד שבהן הוסתרו האזורים שלא תומללו, ללא רשת ובהגדרות ברירת המחדל. מדד F1 משווה את ספירות המילים בעמוד בלי להתחשב בסדר. שיעור השגיאות לפי סדר הקריאה משווה את רצף המילים לסדר בקובצי PAGE. אף שורה של ארבע מילים או יותר אינה מופיעה בשלמותה בטקסט האימון של קורא השורות של heocr; 6 מתוך 33,602 רצפים של שש מילים מופיעים בו, ב־3 מתוך 34 העמודים."
+            "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), default settings. Measured by HeOCR on 34 masked page images, offline at defaults. Word F1 compares page word counts regardless of order. WER measures the word sequence against the PAGE reading order. No line of four or more words appears whole in the training text of heocr's line reader; 6 of 33,602 six-word sequences do, on 3 of the 34 pages.",
+            "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…), בהגדרות ברירת המחדל. נמדד על ידי HeOCR ב־34 תמונות עמוד שבהן הוסתרו האזורים שלא תומללו, ללא רשת ובהגדרות ברירת המחדל. מדד F1 משווה את ספירות המילים בעמוד בלי להתחשב בסדר. שיעור השגיאות לפי סדר הקריאה משווה את רצף המילים לסדר בקובצי PAGE. אף שורה של ארבע מילים או יותר אינה מופיעה בשלמותה בטקסט האימון של קורא השורות של heocr; 6 מתוך 33,602 רצפים של שש מילים מופיעים בו, ב־3 מתוך 34 העמודים."
           },
           "cells": [
             {

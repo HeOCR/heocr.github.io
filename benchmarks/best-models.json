@@ -12,8 +12,8 @@
         "he": "heocr 0.4.26, נבחרו מסמכים מודרניים"
       },
       "settings": {
-        "en": "heocr 0.4.26. From the command line only: heocr FILE --ocr-model modern-documents. In the app, \"Modern documents\" reads with the default settings, as in the other heocr row.",
-        "he": "heocr 0.4.26. רק בשורת הפקודה: heocr FILE --ocr-model modern-documents. באפליקציה, הבחירה „מסמכים מודרניים” קוראת בהגדרות ברירת המחדל, כמו בשורה האחרת של heocr."
+        "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…). From the command line only: heocr FILE --ocr-model modern-documents. In the app, \"Modern documents\" reads with the default settings, as in the other heocr row.",
+        "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…). רק בשורת הפקודה: heocr FILE --ocr-model modern-documents. באפליקציה, הבחירה „מסמכים מודרניים” קוראת בהגדרות ברירת המחדל, כמו בשורה האחרת של heocr."
       },
       "overlap": {
         "en": "3 of the 100 sentences share a run of six Hebrew words with the training data of heocr's line reader; none matches as a whole line. Several training pools and the stock Tesseract's training data were not checked.",
@@ -128,8 +128,8 @@
         "he": "heocr 0.4.26, נבחר דפוס ישן"
       },
       "settings": {
-        "en": "heocr 0.4.26. In the app: choose \"Old print\" in the model menu. Command line: heocr FILE --ocr-model old-print. Six-word sequences shared with the training text: 6 of 33,602 for the line reader and 3 of 33,305 for the Tesseract model, each on 3 of the 34 pages.",
-        "he": "heocr 0.4.26. באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr FILE --ocr-model old-print. רצפים של שש מילים שמופיעים גם בטקסט האימון: 6 מתוך 33,602 אצל קורא השורות ו־3 מתוך 33,305 אצל מודל Tesseract, בכל אחד מהם ב־3 מתוך 34 העמודים."
+        "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…). In the app: choose \"Old print\" in the model menu. Command line: heocr FILE --ocr-model old-print. Six-word sequences shared with the training text: 6 of 33,602 for the line reader and 3 of 33,305 for the Tesseract model, each on 3 of the 34 pages.",
+        "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…). באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr FILE --ocr-model old-print. רצפים של שש מילים שמופיעים גם בטקסט האימון: 6 מתוך 33,602 אצל קורא השורות ו־3 מתוך 33,305 אצל מודל Tesseract, בכל אחד מהם ב־3 מתוך 34 העמודים."
       },
       "figures": {
         "1": {
@@ -160,8 +160,8 @@
         "he": "heocr 0.4.26, נבחרה ספרות"
       },
       "settings": {
-        "en": "heocr 0.4.26. In the app: choose \"Literature\" in the model menu. Command line: heocr FILE --ocr-model modern-literature",
-        "he": "heocr 0.4.26. באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr FILE --ocr-model modern-literature"
+        "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…). In the app: choose \"Literature\" in the model menu. Command line: heocr FILE --ocr-model modern-literature",
+        "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…). באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr FILE --ocr-model modern-literature"
       },
       "overlap": {
         "en": "One whole line of four or more words, of 1,086, is also in the training text of its line reader, and so are 9 of 5,136 six-word sequences. In each read, 4 to 9 of the 1,120 lines returned no text; they count as errors.",

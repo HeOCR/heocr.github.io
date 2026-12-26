@@ -17,7 +17,7 @@ SECTIONS = ["modern", "wide", "old-books", "literature"]         # UC-W off the 
 
 
 SITE_ROWS = "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"      # eval's file with every 0.4.26 figure (restricted-eval #4376)
-OLD_WHEEL = "c9ffeb80"      # 0.4.25's published wheel: no 0.4.26 row may name it
+WHEEL = "b4976c99"      # 0.4.26's published wheel
 
 
 class FourTablesTest(unittest.TestCase):
@@ -321,9 +321,7 @@ class FourTablesTest(unittest.TestCase):
         for lang, html in self.pages.items():
             for key in SECTIONS:
                 note = f.runs_note(self.data, key)[lang].replace("{{", "").replace("}}", "")
-                self.assertNotIn(OLD_WHEEL, note)
-                if key != "wide":
-                    self.assertIn("f387c08e", note)
+                self.assertIn(WHEEL if key == "wide" else "f387c08e", note)
                 self.assertNotIn("c0bce78b", note)
                 self.assertEqual(identical[lang] in note, key in ("modern", "literature"), (lang, key))   # PH1 and PS-v1; the pointed pages
                 self.assertEqual("PBY-H v1" in note, key == "literature", (lang, key))
@@ -362,7 +360,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual(card["results"]["source_sha256"], "ca6eb588ace919f5a35cd3bc876988c9ca676cdf5e08354591632d5e7555fcd1")
         row = next(row for row in card["results"]["rows"] if row.get("ours"))
         self.assertEqual(row["source_sha256"], SITE_ROWS)
-        self.assertNotIn(OLD_WHEEL, row["note"]["en"])
+        self.assertIn(WHEEL, row["note"]["en"])
         # 12-24, eval (restricted-eval #4125): 24.94% was an experimental reader that never shipped, not heocr 0.4.18's
         self.assertNotIn("8730e15a52ae693de226436c05bb4ed839743310ebedd418e508ce455b783058", json.dumps(card))
         summarize = lambda results: f.external_summaries([{**card, "results": results}], self.current)[0]["status"]
@@ -417,7 +415,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual([cell["value"] for cell in row["cells"]], [76.66, 64.37, 0.353, 0.514])
         summary, = f.external_summaries([card], self.current)
         self.assertEqual((summary["ours"]["figure"]["value"], summary["beside"]["figure"]["value"], summary["flags"]["overlap"]), (76.66, 64.37, False))
-        self.assertNotIn(OLD_WHEEL, row["note"]["en"])
+        self.assertIn(WHEEL, row["note"]["en"])
         for lang, words in (("en", ("the 21 pages with no overlap", "9 of its 30")), ("he", ("21 העמודים ללא חפיפה", "9 מתוך 30"))):
             article = self.section("external-benchmarks", lang).split('id="external-churro-ds">', 1)[1].split("</article>", 1)[0]
             for text in words + ("64.37%", "76.66%", "0.514", "0.353", "56.73–72.24%", "70.77–82.17%", "0.407–0.624<", "0.272–0.445<"):
@@ -440,7 +438,7 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {evaluations})
             for lang in ("en", "he"):
                 self.assertTrue(row["name"][lang].startswith("heocr 0.4.26"))
-                self.assertNotIn(OLD_WHEEL, row["note"][lang])
+                self.assertIn(WHEEL, row["note"][lang])
         self.assertEqual([cell["count"] for cell in cards["omniparsebench"]["rows"][0]["cells"]], [[10, 18], [12, 12]])
         self.assertEqual([cell["value"] for cell in cards["hazefira-historical-press"]["rows"][0]["cells"]], [95.36, 20.11])
         for key, values in (("dictarashi", [1.63, 5.17, 1.99, 6.9, 63.21]), ("docatlas-hebrew", [39.89, 25.75, 5.53, 18.43])):
@@ -857,7 +855,7 @@ class FourTablesTest(unittest.TestCase):
         for lang in ("en", "he"):
             section = self.section("modern", lang)
             self.assertNotIn("0.4.19", section)
-            self.assertNotIn(OLD_WHEEL, section)
+            self.assertIn(WHEEL, section)
             for docs, counted in (("office", "38"), ("hard", "37"), ("official", "63"), ("all", "PH1 38, PS-v1 37, P-mod-open 63")):
                 for measure in f.MEASURES:
                     ours, = [r for r in self.rows(self.view(docs, measure, lang)) if "ours" in r[0]]

@@ -66,8 +66,8 @@
     ],
     "ours": true,
     "note": {
-     "en": "heocr 0.4.26, reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs).",
-     "he": "heocr 0.4.26, קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs)."
+     "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs).",
+     "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs)."
     },
     "source_sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"
    },
