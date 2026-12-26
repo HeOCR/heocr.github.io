@@ -12,36 +12,36 @@
       "source": "restricted-eval #3516 (BEST_OTHER_INTERVALS.md): docx main CER %, the card's 7 works"
     },
     "table-scans": {
-      "version": "0.4.25",
+      "version": "0.4.26",
       "vs": "Rivok Full",
       "difference": 4.48,
       "interval": [
         -0.8,
         9.77
       ],
-      "source": "restricted-eval #4143, FIGURES-8.json (sha256 4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292): value recall, 40 pages in 20 documents, bootstrap over documents"
+      "source": "restricted-eval #4376, heocr-0426-site-rows.json (sha256 ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77): table-scans vs Rivok Full, values found, 40 pages; paired 95% interval"
     }
   },
   "external": {
     "hazefira-historical-press": {
-      "version": "0.4.25",
+      "version": "0.4.26",
       "vs": "Rivok Paddle",
-      "difference": 13.99,
+      "difference": 14.05,
       "interval": [
-        10.3,
-        18.08
+        10.34,
+        18.15
       ],
-      "source": "restricted-eval #4224, 7cdf9349b39d50076c3fa359cb6afc93a0661ac2b737438dc324f342e9c86f84: paired bootstrap, heocr 0.4.25 minus Rivok Paddle"
+      "source": "restricted-eval #4376, heocr-0426-site-rows.json (sha256 ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77): hazefira-historical-press vs Rivok Paddle, word F1, defaults; paired 95% interval"
     },
     "churro-ds": {
-      "version": "0.4.25",
+      "version": "0.4.26",
       "vs": "Rivok Paddle",
-      "difference": -4.24,
+      "difference": -4.25,
       "interval": [
-        -10.59,
+        -10.62,
         1.67
       ],
-      "source": "restricted-eval #4224, 7cdf9349b39d50076c3fa359cb6afc93a0661ac2b737438dc324f342e9c86f84: paired bootstrap, heocr 0.4.25 minus Rivok Paddle"
+      "source": "restricted-eval #4376, heocr-0426-site-rows.json (sha256 ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77): churro-ds vs Rivok Paddle, pooled character errors, 21 pages with no overlap; paired 95% interval"
     }
   }
 }

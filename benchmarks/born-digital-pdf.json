@@ -44,18 +44,18 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.25",
-     "he": "heocr 0.4.25"
+     "en": "heocr 0.4.26",
+     "he": "heocr 0.4.26"
     },
-    "source_sha256": "b766923c19ec772ca0bf6a64afeb68c8d57281b96791a9563a23431a85d4fdd3",
+    "source_sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77",
     "cells": [
      {
-      "value": 3.08,
+      "value": 3.0,
       "interval": [
-       1.33,
-       5.36
+       1.29,
+       5.27
       ],
-      "evaluations": 17
+      "evaluations": 18
      },
      {
       "value": 93.59,
@@ -63,7 +63,7 @@
        82.89,
        99.03
       ],
-      "evaluations": 17
+      "evaluations": 18
      },
      {
       "value": 95.97,
@@ -71,7 +71,7 @@
        92.12,
        98.63
       ],
-      "evaluations": 17
+      "evaluations": 18
      },
      {
       "value": 75.96,
@@ -79,12 +79,12 @@
        64.97,
        85.54
       ],
-      "evaluations": 17
+      "evaluations": 18
      }
     ],
     "note": {
-     "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…). Its text differs from heocr 0.4.19's, the version shown here before, so all four figures are its own. Default settings, output as Markdown (--format markdown). No document gave an empty output or failed.",
-     "he": "heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…). הטקסט שלה שונה מזה של heocr 0.4.19, הגרסה שהוצגה כאן קודם, ולכן כל ארבעת הנתונים הם שלה. בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown). אף מסמך לא נתן פלט ריק או נכשל."
+     "en": "heocr 0.4.26. Its text differs from heocr 0.4.25's, the version shown here before, so all four figures are its own. Default settings, output as Markdown (--format markdown). No document gave an empty output or failed.",
+     "he": "heocr 0.4.26. הטקסט שלה שונה מזה של heocr 0.4.25, הגרסה שהוצגה כאן קודם, ולכן כל ארבעת הנתונים הם שלה. בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown). אף מסמך לא נתן פלט ריק או נכשל."
     },
     "ours": true
    },
@@ -443,6 +443,6 @@
     "he": "מספרים שנמצאו סופר כל מספר בטקסט הנכון, יחד על פני כל המסמכים."
    }
   ],
-  "release": "0.4.25"
+  "release": "0.4.26"
  }
 }

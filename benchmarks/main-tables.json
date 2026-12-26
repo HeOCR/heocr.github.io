@@ -1156,7 +1156,7 @@
       }
     },
     "p-hist-open|heocr-0.4.12|all": {
-      "evaluations": 42,
+      "evaluations": 44,
       "interval": [
         7.72,
         17.39
@@ -1176,7 +1176,7 @@
       "value": 12.83
     },
     "p-hist-open|heocr-0.4.12|filtered": {
-      "evaluations": 42,
+      "evaluations": 44,
       "interval": [
         7.79,
         17.08
@@ -1236,7 +1236,7 @@
       "value": 7.223757885037919
     },
     "pby-h-open|heocr-0.4.12|consonantal": {
-      "evaluations": 42,
+      "evaluations": 44,
       "interval": [
         1.72,
         6.8
@@ -1256,7 +1256,7 @@
       "value": 4.02
     },
     "pby-h-open|heocr-0.4.12|consonantal_book": {
-      "evaluations": 42,
+      "evaluations": 44,
       "interval": [
         1.64,
         8.51
@@ -1276,7 +1276,7 @@
       "value": 4.02
     },
     "pby-h-pointed|heocr-0.4.12|niqqud_kept": {
-      "evaluations": 50,
+      "evaluations": 52,
       "interval": [
         8.02,
         15.17
