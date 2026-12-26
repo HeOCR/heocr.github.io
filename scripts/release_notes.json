@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.38": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.38",
+  "date": "2026-12-26",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.38",
+  "he": "אפשר לסמן תמונות ביד על הסריקה, וטבלה עם קווים נכנסת לקובץ Word לפרויקט בן־יהודה כטבלה אמיתית. שימו לב: אחרי העדכון הקובץ הזה מסמן את מקום התמונות באדום ולא מכניס אותן, עד שתשנו את הבחירה בחלון הייצוא. בספר שכבר נמצא בספרייה, טבלאות יופיעו רק אחרי „קריאה חוזרת” בעמוד.",
+  "en": "You can mark pictures by hand on the scan, and a table with ruled lines goes into the Word file for Project Ben-Yehuda as a real table. Please note: after the update, that file marks the place of each picture in red and does not hold the picture, until you change the choice in the export window. In a book that is already in the library, tables appear only after you choose “Read again” on the page."
+ },
  "heocr-proofreader:v0.1.0-beta.37": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.37",
