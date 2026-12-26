@@ -35,8 +35,8 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.25",
-     "he": "heocr 0.4.25"
+     "en": "heocr 0.4.26",
+     "he": "heocr 0.4.26"
     },
     "cells": [
      {
@@ -45,7 +45,7 @@
        0.0,
        2.4
       ],
-      "evaluations": 16
+      "evaluations": 17
      },
      {
       "value": 1.71,
@@ -53,7 +53,7 @@
        0.2,
        3.2
       ],
-      "evaluations": 16
+      "evaluations": 17
      },
      {
       "value": 3.08,
@@ -61,15 +61,15 @@
        0.71,
        9.48
       ],
-      "evaluations": 16
+      "evaluations": 17
      }
     ],
     "ours": true,
     "note": {
-     "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs).",
-     "he": "heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs)."
+     "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs).",
+     "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs)."
     },
-    "source_sha256": "b766923c19ec772ca0bf6a64afeb68c8d57281b96791a9563a23431a85d4fdd3"
+    "source_sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"
    },
    {
     "name": {
@@ -375,8 +375,8 @@
   ],
   "notes": [
    {
-    "en": "Tables: heocr 0.4.25 placed 100% / 100% / 83.4% of table cells correctly (F1, Word / PowerPoint / Excel).",
-    "he": "טבלאות: heocr 0.4.25 מיקם נכון 100% / 100% / 83.4% מתאי הטבלאות (F1‏, Word / PowerPoint / Excel)."
+    "en": "Tables: heocr 0.4.26 placed 100% / 100% / 83.4% of table cells correctly (F1, Word / PowerPoint / Excel).",
+    "he": "טבלאות: heocr 0.4.26 מיקם נכון 100% / 100% / 83.4% מתאי הטבלאות (F1‏, Word / PowerPoint / Excel)."
    },
    {
     "en": "With only 17 files from three publishers the intervals are wide; formats and the two routes (file and converted PDF) are never pooled.",
@@ -387,6 +387,6 @@
     "he": "שגיאת תווים יכולה לעבור 100% כשהמנוע מוסיף טקסט שאינו בקובץ."
    }
   ],
-  "release": "0.4.25"
+  "release": "0.4.26"
  }
 }

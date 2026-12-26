@@ -5,15 +5,15 @@
     "external-glotocr-table": {
       "model": "heocr-reader-modern",
       "version": "1.1",
-      "source_sha256": "e6fed3042126bfec9743972723d000be2d9a5296aafb8956f2071308ba2789a2",
+      "source_sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77",
       "interval_places": 2,
       "name": {
-        "en": "heocr 0.4.25, modern documents chosen",
-        "he": "heocr 0.4.25, נבחרו מסמכים מודרניים"
+        "en": "heocr 0.4.26, modern documents chosen",
+        "he": "heocr 0.4.26, נבחרו מסמכים מודרניים"
       },
       "settings": {
-        "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…). From the command line only: heocr FILE --ocr-model modern-documents. In the app, \"Modern documents\" reads with the default settings, as in the other heocr row.",
-        "he": "heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…). רק בשורת הפקודה: heocr FILE --ocr-model modern-documents. באפליקציה, הבחירה „מסמכים מודרניים” קוראת בהגדרות ברירת המחדל, כמו בשורה האחרת של heocr."
+        "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…). From the command line only: heocr FILE --ocr-model modern-documents. In the app, \"Modern documents\" reads with the default settings, as in the other heocr row.",
+        "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…). רק בשורת הפקודה: heocr FILE --ocr-model modern-documents. באפליקציה, הבחירה „מסמכים מודרניים” קוראת בהגדרות ברירת המחדל, כמו בשורה האחרת של heocr."
       },
       "overlap": {
         "en": "3 of the 100 sentences share a run of six Hebrew words with the training data of heocr's line reader; none matches as a whole line. Several training pools and the stock Tesseract's training data were not checked.",
@@ -26,7 +26,7 @@
             15.24,
             23.14
           ],
-          "evaluations": 38
+          "evaluations": 45
         },
         "2": {
           "value": 16.07,
@@ -34,7 +34,7 @@
             12.09,
             20.35
           ],
-          "evaluations": 38
+          "evaluations": 45
         },
         "3": {
           "value": 10.79,
@@ -42,7 +42,7 @@
             7.29,
             14.51
           ],
-          "evaluations": 38
+          "evaluations": 45
         },
         "4": {
           "value": 8.6,
@@ -50,7 +50,7 @@
             5.36,
             12.43
           ],
-          "evaluations": 38
+          "evaluations": 45
         },
         "5": {
           "value": 27.45,
@@ -58,7 +58,7 @@
             22.0,
             32.88
           ],
-          "evaluations": 38
+          "evaluations": 45
         },
         "6": {
           "value": 23.54,
@@ -66,7 +66,7 @@
             18.12,
             29.24
           ],
-          "evaluations": 38
+          "evaluations": 45
         },
         "7": {
           "value": 21.95,
@@ -74,7 +74,7 @@
             17.07,
             26.94
           ],
-          "evaluations": 38
+          "evaluations": 45
         },
         "8": {
           "value": 18.06,
@@ -82,7 +82,7 @@
             13.43,
             22.98
           ],
-          "evaluations": 38
+          "evaluations": 45
         },
         "9": {
           "value": 11.3,
@@ -90,7 +90,7 @@
             7.37,
             15.35
           ],
-          "evaluations": 38
+          "evaluations": 45
         },
         "10": {
           "value": 8.93,
@@ -98,7 +98,7 @@
             5.34,
             13.38
           ],
-          "evaluations": 38
+          "evaluations": 45
         },
         "11": {
           "value": 32.61,
@@ -106,7 +106,7 @@
             25.78,
             39.36
           ],
-          "evaluations": 38
+          "evaluations": 45
         },
         "12": {
           "value": 27.19,
@@ -114,54 +114,54 @@
             20.82,
             34.01
           ],
-          "evaluations": 38
+          "evaluations": 45
         }
       }
     },
     "external-hazefira-historical-press-table": {
       "model": "heocr-reader-print",
       "version": "1.1",
-      "source_sha256": "e6fed3042126bfec9743972723d000be2d9a5296aafb8956f2071308ba2789a2",
+      "source_sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77",
       "interval_places": 2,
       "name": {
-        "en": "heocr 0.4.25, old print chosen",
-        "he": "heocr 0.4.25, נבחר דפוס ישן"
+        "en": "heocr 0.4.26, old print chosen",
+        "he": "heocr 0.4.26, נבחר דפוס ישן"
       },
       "settings": {
-        "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…). In the app: choose \"Old print\" in the model menu. Command line: heocr FILE --ocr-model old-print. Six-word sequences shared with the training text: 6 of 33,602 for the line reader and 3 of 33,305 for the Tesseract model, each on 3 of the 34 pages.",
-        "he": "heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…). באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr FILE --ocr-model old-print. רצפים של שש מילים שמופיעים גם בטקסט האימון: 6 מתוך 33,602 אצל קורא השורות ו־3 מתוך 33,305 אצל מודל Tesseract, בכל אחד מהם ב־3 מתוך 34 העמודים."
+        "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…). In the app: choose \"Old print\" in the model menu. Command line: heocr FILE --ocr-model old-print. Six-word sequences shared with the training text: 6 of 33,602 for the line reader and 3 of 33,305 for the Tesseract model, each on 3 of the 34 pages.",
+        "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…). באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr FILE --ocr-model old-print. רצפים של שש מילים שמופיעים גם בטקסט האימון: 6 מתוך 33,602 אצל קורא השורות ו־3 מתוך 33,305 אצל מודל Tesseract, בכל אחד מהם ב־3 מתוך 34 העמודים."
       },
       "figures": {
         "1": {
-          "value": 95.76,
+          "value": 95.77,
           "interval": [
-            94.96,
-            96.54
+            94.98,
+            96.55
           ],
-          "evaluations": 30
+          "evaluations": 36
         },
         "2": {
-          "value": 19.39,
+          "value": 16.25,
           "interval": [
-            12.46,
-            27.15
+            10.69,
+            22.96
           ],
-          "evaluations": 30
+          "evaluations": 36
         }
       }
     },
     "external-dictarashi-table": {
       "model": "heocr-reader-print",
       "version": "1.1",
-      "source_sha256": "ff02e02eaf67bbad3e1b2329c3f2999dd9bdb58323b652c607fc8e42eb0cbba0",
+      "source_sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77",
       "interval_places": 2,
       "name": {
-        "en": "heocr 0.4.25, literature chosen",
-        "he": "heocr 0.4.25, נבחרה ספרות"
+        "en": "heocr 0.4.26, literature chosen",
+        "he": "heocr 0.4.26, נבחרה ספרות"
       },
       "settings": {
-        "en": "heocr 0.4.25 (the published wheel, SHA-256 c9ffeb80…). In the app: choose \"Literature\" in the model menu. Command line: heocr FILE --ocr-model modern-literature",
-        "he": "heocr 0.4.25 (קובץ ה־wheel שפורסם, SHA-256 c9ffeb80…). באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr FILE --ocr-model modern-literature"
+        "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…). In the app: choose \"Literature\" in the model menu. Command line: heocr FILE --ocr-model modern-literature",
+        "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…). באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr FILE --ocr-model modern-literature"
       },
       "overlap": {
         "en": "One whole line of four or more words, of 1,086, is also in the training text of its line reader, and so are 9 of 5,136 six-word sequences. In each read, 4 to 9 of the 1,120 lines returned no text; they count as errors.",
@@ -174,7 +174,7 @@
             0.67,
             1.38
           ],
-          "evaluations": 34
+          "evaluations": 41
         },
         "2": {
           "value": 3.14,
@@ -182,7 +182,7 @@
             2.45,
             4.12
           ],
-          "evaluations": 34
+          "evaluations": 41
         },
         "3": {
           "value": 1.37,
@@ -190,7 +190,7 @@
             0.93,
             1.96
           ],
-          "evaluations": 34
+          "evaluations": 41
         },
         "4": {
           "value": 4.61,
@@ -198,7 +198,7 @@
             3.48,
             6.53
           ],
-          "evaluations": 34
+          "evaluations": 41
         },
         "5": {
           "value": 73.39,
@@ -206,7 +206,7 @@
             66.45,
             77.55
           ],
-          "evaluations": 34
+          "evaluations": 41
         }
       }
     }

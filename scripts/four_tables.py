@@ -164,10 +164,10 @@ LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open":
 
 # The page's date and the newest published engine. Each row still names the version it was measured on.
 NEWEST_VERSION = {
-    "he": '<p class="note">עודכן ב־<bdi dir="ltr">24.12.2026</bdi>. בכל שורה כתובה הגרסה שנמדדה. '
-          'הגרסה החדשה ביותר היא <bdi dir="ltr">heocr 0.4.25</bdi>.</p>',
-    "en": '<p class="note">Updated 24 December 2026. Each row names the version that was measured. The newest version '
-          'is heocr 0.4.25.</p>',
+    "he": '<p class="note">עודכן ב־<bdi dir="ltr">26.12.2026</bdi>. בכל שורה כתובה הגרסה שנמדדה. '
+          'הגרסה החדשה ביותר היא <bdi dir="ltr">heocr 0.4.26</bdi>.</p>',
+    "en": '<p class="note">Updated 26 December 2026. Each row names the version that was measured. The newest version '
+          'is heocr 0.4.26.</p>',
 }
 
 
@@ -1200,7 +1200,8 @@ def external_summaries(cards, current_release):
         results = card.get("results") or {}
         chosen = chosen_ours(results, current_release)
         system = chosen[3] if chosen else None
-        rows = [row for row in results.get("rows", ()) if row is system or not row.get("ours") or row.get("best_model")]
+        # "table_only": a model of ours with a better successor of its kind stays in the full table and leaves the card
+        rows = [row for row in results.get("rows", ()) if (row is system or not row.get("ours") or row.get("best_model")) and not row.get("table_only")]
         rows += best_model_entry(card) if results else []
         selected = best_heocr(results, rows, system) if chosen else None
         interval_places = results.get("interval_places", 1)
@@ -1216,17 +1217,21 @@ def external_summaries(cards, current_release):
         lead_star = None
         if status == "lead" and other["rank"] != 1:
             # Eval's paired difference is the system's: when that lead is clear, so is the lead of our better row.
+            # A model's row can carry its own, measured for that row alone.
             difference = card.get("lead_difference")
+            of_row = {**selected["lead_difference"], "version": chosen[2]} if selected is not system and "lead_difference" in selected else None
             own = primary if selected is system else external_metric(results["columns"][0], [row for row in rows if row is system or not is_heocr(row)],
                                                                       0, system, interval_places=interval_places)
             clear = bool(difference and own["ours"] and own["ours"]["rank"] == 1 and own["other"] and lead_uncertainty(own, difference, chosen[2]) is None)
-            lead_star = None if clear else lead_uncertainty(primary, difference if selected is system else None, chosen[2])
+            lead_star = None if clear else lead_uncertainty(primary, difference if selected is system else of_row, chosen[2])
         summaries.append({
             "id": card_id,
             "name": card["name"],
             "description": EXTERNAL_SHORT_DESCRIPTIONS.get(card_id, card.get("description")),
             "detail_id": f"external-{card_id}",
-            "ours": {"name": selected["name"], "version": chosen[2], "figure": ours["figure"] if ours else None} if chosen else None,
+            "ours": {"name": selected["name"], "version": chosen[2], "figure": ours["figure"] if ours else None,
+                     # "card_note": a sentence that must stay with the figure on the closed card too
+                     "note": selected.get("card_note")} if chosen else None,
             "defaults": system["cells"][0] if chosen and selected is not system and (system["cells"][0] or {}).get("value") is not None else None,
             # "beside": a second figure of our row that the set's own rule keeps in sight on the closed card, with its label
             "beside": {"label": results["beside"]["label"], "figure": metrics[results["beside"]["column"] - 1]["ours"]["figure"]} if chosen and "beside" in results else None,

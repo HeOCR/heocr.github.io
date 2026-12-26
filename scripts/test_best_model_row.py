@@ -51,8 +51,8 @@ class BestModelRowTest(unittest.TestCase):
     def test_two_heocr_rows_where_the_data_has_a_best_model(self):
         for table_id, entry in FIXTURE.items():
             rows = ours_rows(table(self.pages["en"], table_id))
-            # old books also has our row with default settings; handwriting, our two released handwriting readers
-            extra = {"p-hist-open-table": 1, "external-ivritai-handwriting-table": 2}.get(table_id, 0)
+            # old books also has our row with default settings; handwriting, our three published handwriting readers
+            extra = {"p-hist-open-table": 1, "external-ivritai-handwriting-table": 3}.get(table_id, 0)
             self.assertEqual(len(rows), 2 + extra, table_id)
             labels = [label for label, _ in rows]
             self.assertTrue(any(f'heocr best model: {entry["model"]} v{entry["version"]}' in label for label in labels), table_id)
