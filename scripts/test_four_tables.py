@@ -366,7 +366,14 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual(summary["ours"]["name"]["en"], "Experimental handwriting reader NC v0.1 (HeOCR, NC licence)")
         self.assertEqual((summary["ours"]["figure"]["value"], summary["defaults"]["value"]), (16.99, 28.72))
         self.assertTrue(summary["best_other"]["name"]["en"].startswith("Mishkefet v1 (third-party"))
-        self.assertFalse(summary["lead_star"]["paired"])                        # the two intervals overlap, so the lead has its asterisk
+        # eval 12-26 (restricted-eval #4372): the paired range against Mishkefet excludes zero, so this row's lead has no asterisk;
+        # the difference is that row's alone: with it gone the intervals overlap and the asterisk is back
+        self.assertIsNone(summary["lead_star"])
+        for change in ({"lead_difference": None}, {"heocr_model": False}):
+            rows = [{k: v for k, v in {**r, **change}.items() if v is not None and v is not False} if "lead_difference" in r else r for r in card["results"]["rows"]]
+            rows = [r for r in rows if "heocr_model" in r or "NC v0.1" not in str(r["name"])]
+            other, = f.external_summaries([{**card, "results": {**card["results"], "rows": rows}}], self.current)
+            self.assertFalse(other["lead_star"]["paired"])
         system = {**card["results"], "rows": [r for r in card["results"]["rows"] if not r.get("heocr_model")]}
         self.assertEqual(summarize(system), "behind")                           # eval 12-22: overlap alone doesn't make this gap close
         self.assertEqual(summarize({**system, "overlap_is_close": True}), "close")

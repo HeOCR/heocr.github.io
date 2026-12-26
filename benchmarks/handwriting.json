@@ -114,14 +114,23 @@
           }
         ],
         "note": {
-          "en": "Reader (line) figure: the model alone on the 225 line crops, not a whole-page system. An experimental model for non-commercial use only; it isn't in heocr or the app. The page conditions of some generated training lines (phone or scan, ink, ruled paper) were chosen from a description of this benchmark's pages. No page or text from it was used.",
-          "he": "נתון קורא (שורות): המודל לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. מודל ניסיוני לשימוש לא מסחרי בלבד; הוא לא נמצא ב־heocr או באפליקציה. תנאי הצילום של חלק משורות האימון שיצרנו (טלפון או סריקה, דיו, נייר שורות) נבחרו לפי תיאור של הדפים במבחן הזה. לא השתמשנו באף דף או טקסט ממנו."
+          "en": "Reader (line) figure: the model alone on the 225 line crops, not a whole-page system. An experimental model for non-commercial use only; it isn't in heocr or the app. The page conditions of some generated training lines (phone or scan, ink, ruled paper) were chosen from a description of this benchmark's pages. No page or text from it was used. Paired difference in character errors: −4.97 points [−6.64, −3.22]. For this comparison we ran Mishkefet v1 through our own port, which gets 21.96%.",
+          "he": "נתון קורא (שורות): המודל לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. מודל ניסיוני לשימוש לא מסחרי בלבד; הוא לא נמצא ב־heocr או באפליקציה. תנאי הצילום של חלק משורות האימון שיצרנו (טלפון או סריקה, דיו, נייר שורות) נבחרו לפי תיאור של הדפים במבחן הזה. לא השתמשנו באף דף או טקסט ממנו. ההפרש המזווג בשגיאות תווים: ‎−4.97 נקודות [‎−6.64, ‎−3.22]. בהשוואה הזאת הרצנו את Mishkefet v1 דרך ההתאמה שלנו, שמקבלת 21.96%."
         },
         "card_note": {
           "en": "The page conditions of some generated training lines (phone or scan, ink, ruled paper) were chosen from a description of this benchmark's pages. No page or text from it was used.",
           "he": "תנאי הצילום של חלק משורות האימון שיצרנו (טלפון או סריקה, דיו, נייר שורות) נבחרו לפי תיאור של הדפים במבחן הזה. לא השתמשנו באף דף או טקסט ממנו."
         },
-        "heocr_model": true
+        "heocr_model": true,
+        "lead_difference": {
+          "vs": "Mishkefet v1 (third-party, non-commercial licence)",
+          "difference": -4.97,
+          "interval": [
+            -6.64,
+            -3.22
+          ],
+          "source_sha256": "0946cdeaa49659708107dd32390fc9a8a0be2ae3db1c07bf7257a28745835d65"
+        }
       },
       {
         "name": {

@@ -1217,11 +1217,13 @@ def external_summaries(cards, current_release):
         lead_star = None
         if status == "lead" and other["rank"] != 1:
             # Eval's paired difference is the system's: when that lead is clear, so is the lead of our better row.
+            # A model's row can carry its own, measured for that row alone.
             difference = card.get("lead_difference")
+            of_row = {**selected["lead_difference"], "version": chosen[2]} if selected is not system and "lead_difference" in selected else None
             own = primary if selected is system else external_metric(results["columns"][0], [row for row in rows if row is system or not is_heocr(row)],
                                                                       0, system, interval_places=interval_places)
             clear = bool(difference and own["ours"] and own["ours"]["rank"] == 1 and own["other"] and lead_uncertainty(own, difference, chosen[2]) is None)
-            lead_star = None if clear else lead_uncertainty(primary, difference if selected is system else None, chosen[2])
+            lead_star = None if clear else lead_uncertainty(primary, difference if selected is system else of_row, chosen[2])
         summaries.append({
             "id": card_id,
             "name": card["name"],
