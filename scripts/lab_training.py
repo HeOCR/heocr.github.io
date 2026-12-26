@@ -6,13 +6,9 @@ import json
 from pathlib import Path
 
 SNAPSHOT = Path(__file__).with_name("lab_training.json")
-# The modern H4 and historical O1 jobs, respectively. These are digests of
-# TRAIN labels.jsonl inputs. A different revision needs a new source mapping.
+# The historical O1 job: the card's digest and that of its TRAIN labels.jsonl. A different revision
+# needs a new source mapping. The modern card gives its own counts since v1.1.
 PINS = {
-    "reader-modern": (
-        "e325e45b63b8268119c83b20b3cd7dc28b2686c385cb4df6cc6aed781e1922e5",
-        "6250104e5ce795b44ccf04b3cd315ffb30faca73ade0f6c0a3e8023644b38d69",
-    ),
     "reader-print": (
         "bae449625a31bc4066ec5042e530b880ea2e1607525bcb9c91e3a4d3a69d46b9",
         "875916e8bcb48cf37713bdd9fc0d476e3f4e8271a8bc7e3d809e8af791a401ee",

@@ -46,7 +46,6 @@ def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-NC_TAG = "v1.1"
 REWRITTEN = {
     "c4376626813153a2b61ebbec8f60b3f14236a427": "cf599a26514a03d57f844448e1e17fc49b09fcfd",  # v2-p7, the training snapshot
     "70ebb7114c3513e162559a674485cc0a0a0a12b5": "7752750de350672b34a24c45fc77adda883937e3",  # v2-p6, same Vilna manifest bytes
@@ -59,7 +58,9 @@ def refresh(version, read=fetch):
     root = GH + tag + "/src/heocr/"
     registry = read(root + "models.py")
     pins = {}
-    for key, revision in re.findall(r"HeOCR/heocr-(reader-[\w-]+)/resolve/([a-f0-9]{40})/", registry):
+    named = dict(re.findall(r'^(\w+) = "([a-f0-9]{40})"$', registry, re.M))
+    for key, revision in re.findall(r"HeOCR/heocr-(reader-[\w-]+)/resolve/([a-f0-9]{40}|\{\w+\})/", registry):
+        revision = named.get(revision.strip("{}"), revision)
         pins.setdefault(key, revision)  # the registry lists the shipped default first and any kept older version after it
     pins.update(re.findall(r'"heocr-(tess-\w+)",\s+"([a-f0-9]{40})"', registry))
     records, cards = {}, {}
@@ -87,18 +88,18 @@ def refresh(version, read=fetch):
         "tess-pointed",
     ):
         card(key, "HeOCR/heocr-" + key, pins[key])
-    # v1.1 continues v1.0 by one short pass, and its card counts that pass only. The base counts come from the v1.0 card it cites.
-    base = field(
-        cards["reader-pointed"],
-        r"continues \[v1\.0\]\(https://huggingface\.co/HeOCR/heocr-reader-pointed/blob/([a-f0-9]{40})/README\.md\)",
-    )
-    card("reader-pointed-v1.0", "HeOCR/heocr-reader-pointed", base)
-    for key, ref in (("reader-handwriting-nc", NC_TAG), ("reader-handwriting-mobile", None)):
-        repo = "HeOCR/heocr-" + key
-        # The NC reader is read at its release tag, never at main; the engine pins no revision for it.
-        card(key, repo, json.loads(read(HF + "api/models/" + repo + ("/revision/" + ref if ref else "")))["sha"])
+    repo = "HeOCR/heocr-reader-handwriting-mobile"
+    card("reader-handwriting-mobile", repo, json.loads(read(HF + "api/models/" + repo))["sha"])
+    repo = "HeOCR/heocr-reader-handwriting-nc"
+    card("reader-handwriting-nc", repo, named["_NC_REVISION"])
     nc = cards["reader-handwriting-nc"]
-    require(nc, "fine-tune of", "Mishkefet-v1", "CC BY-NC-SA", "Non-commercial")
+    require(registry, f'HANDWRITING_NC_VERSION = "{records["reader-handwriting-nc"]["version"]}"')
+    # The card counts the replay lines; the notice beside it names where they come from.
+    notice = read(HF + repo + "/raw/" + named["_NC_REVISION"] + "/NOTICE.md")
+    replay = field(nc, r"([\d,]+) replay lines")
+    require(notice, "cyttic/diffusionpen-hebrew-handwriting", "MIT dataset card", f"selected {replay} screened lines")
+    records["reader-handwriting-nc"]["notice_sha256"] = digest(notice)
+    require(nc, "Based on", "fine-tuned the visual backbone", "Mishkefet-v1", "CC BY-NC-SA", "Non-commercial")
     card("upstream", field(nc, r"base_model: ([\w-]+/Mishkefet-v1)"), field(nc, r"Mishkefet-v1/tree/([a-f0-9]{40})"))
     # The phone readers share the engine's four printed models. Verify both mobile
     # conversions against the ONNX card, independently of the desktop engine pin.
@@ -132,8 +133,6 @@ def refresh(version, read=fetch):
         if len(revisions) != 2:
             raise ValueError("Review print source revisions")
         cited = revisions[0 if name == "pairs" else 1]
-        if name == "pairs":
-            require(cards["reader-modern"], cited)
         # The 12-17 permanent LFS deletion re-hashed the dataset's history, so the cited ids no longer exist. Each is mapped to
         # the commit with the same manifest bytes (data, 12-18); the manifest sha256 below must still match the recorded one.
         revision = REWRITTEN.get(cited, cited)
@@ -166,23 +165,67 @@ def training(cards):
     def add(key, sources, train=None, **extra):
         result[key] = dict(sources=sources, train=train or {}, **extra)
 
-    for key in ("reader-modern", "reader-print"):
-        c = cards[key]
-        require(
-            c,
-            "trained from scratch",
-            "Rivok Labs line dataset",
-            "Hebrew print line pairs",
-            "plenary records",
-            "own printed sheets",
-            "open fonts",
-            "CC BY-SA 4.0",
-            "CC0",
-        )
-        sources = dict(rivok={}, pairs={}, official={}, sheets={}, rendered={})
-        if key == "reader-print":
-            sources["vilna"] = {"lines": count(c, r"([\d,]+) lines from the Vilna")}
-        add(key, sources, {"samples": count(c, r"trained on (\d+) million samples") * 1_000_000})
+    c = cards["reader-print"]
+    require(
+        c,
+        "trained from scratch",
+        "Rivok Labs line dataset",
+        "Hebrew print line pairs",
+        "plenary records",
+        "own printed sheets",
+        "open fonts",
+        "CC BY-SA 4.0",
+        "CC0",
+    )
+    add(
+        "reader-print",
+        dict(
+            rivok={},
+            pairs={},
+            official={},
+            sheets={},
+            rendered={},
+            vilna={"lines": count(c, r"([\d,]+) lines from the Vilna")},
+        ),
+        {"samples": count(c, r"trained on (\d+) million samples") * 1_000_000},
+    )
+    c = cards["reader-modern"]
+    require(c, "trained from scratch", "without any of the 1,087 images", "to look like phone photos", "CC BY-SA 4.0")
+    documents = {
+        "invented": {"lines": count(c, r"\| ([\d,]+) \| Invented documents drawn")},
+        "statistics": {"lines": count(c, r"\| ([\d,]+) \| Printed and scanned statistical tables")},
+        "pairs": {"lines": count(c, r"\| ([\d,]+) \| HeOCR's Hebrew print line pairs")},
+        "official": {"lines": count(c, r"\| ([\d,]+) \| Knesset plenary records")},
+        "publicDocs": {
+            "lines": count(c, r"\| ([\d,]+) \| \d+ public documents"),
+            "documents": count(c, r"\| (\d+) public documents"),
+        },
+        "sheets": {"lines": count(c, r"\| ([\d,]+) \| HeOCR's own printed sheets")},
+        "inventedForms": {"lines": count(c, r"\| ([\d,]+) \| Forms, letters and notices that HeOCR invented")},
+        "publicPages": {
+            "lines": count(c, r"\| ([\d,]+) \| \d+ printed pages of public"),
+            "pages": count(c, r"\| (\d+) printed pages of public"),
+        },
+    }
+    lines = count(c, r"drawn from ([\d,]+) lines")
+    if sum(x["lines"] for x in documents.values()) != lines:
+        raise ValueError("Modern training totals disagree")
+    add(
+        "reader-modern",
+        documents,
+        {"lines": lines, "samples": count(c, r"trained on (\d+) million samples") * 1_000_000},
+        breakdown={
+            "statistics": {
+                "cbs": count(c, r"Central Bureau of Statistics \(([\d,]+)\)"),
+                "insurance": count(c, r"National Insurance Institute \(([\d,]+)\)"),
+                "bank": count(c, r"Bank of Israel \(([\d,]+)\)"),
+            },
+            "official": {
+                "parliament": count(c, r"plenary records \(([\d,]+)\)"),
+                "gazettes": count(c, r"official gazettes \(([\d,]+)\)"),
+            },
+        },
+    )
 
     c = cards["tess-modern"]
     require(c, "Rivok Full", "CC0", "CC BY-SA")
@@ -223,34 +266,42 @@ def training(cards):
         {"lines": lines, "samples": count(c, r"([\d,]+) samples seen")},
         parent=field(c, r"old-print (v[\d.]+), fine-tuned"),
     )
-    top, c = cards["reader-pointed"], cards["reader-pointed-v1.0"]
-    require(c, "public-domain scans", "private photos", "open fonts")
+    c = cards["reader-pointed"]
+    require(c, "Private photographs of a printed Hebrew Bible", "are drawn with open fonts", "vowel marks only")
+
+    def row(label, step):
+        """One cell of the card's table of sources: | source | step 2 | step 3 |."""
+        cells = field(c, r"\| (" + label + r"[^|]*\|[^|]*\|[^|]*)\|").split("|")
+        return int(cells[step - 1].replace(",", "").replace("*", ""))
+
+    drawn = {
+        "pby": row("Project Ben-Yehuda", 2),
+        "parliament": row("Plenary records", 2),
+        "laws": row("Laws of the State", 2),
+    }
+    marks = {
+        "pby": row("Project Ben-Yehuda", 3),
+        "photos": row("Private photographs", 3),
+        "salkinson": row("Salkinson", 3),
+        "nachmuli": row("Nachmuli", 3),
+        "openScans": row("Internet Archive", 3),
+    }
+    convention = {
+        "drawn": {"lines": sum(drawn.values())},
+        "biblical": {"lines": row("Private photographs", 2)},
+        "prayer": {"lines": row("Prayer books", 2)},
+    }
+    lines = row(r"\*\*Total", 2)
+    if sum(x["lines"] for x in convention.values()) != lines or lines != count(c, r"convention:\*\* ([\d,]+) lines"):
+        raise ValueError("Pointed training totals disagree")
     add(
         "reader-pointed",
-        {
-            "drawn": {"lines": count(c, r"([\d,]+) drawn lines")},
-            "biblical": {"lines": count(c, r"([\d,]+) Bible lines")},
-            "prayer": {"lines": count(c, r"([\d,]+) prayer-book lines")},
-        },
-        {
-            "lines": count(c, r"steps on ([\d,]+) lines"),
-            "steps": count(c, r"([\d,]+) steps on"),
-            "continuation": count(top, r"continuation used \*\*([\d,]+) line examples\*\*"),
-        },
-        breakdown={
-            "drawn": {
-                "pby": count(c, r"([\d,]+) lines of Project Ben-Yehuda"),
-                "sefaria": count(c, r"([\d,]+) lines of Sefaria"),
-                "parliament": count(c, r"([\d,]+) lines of Knesset"),
-                "laws": count(c, r"([\d,]+) lines of Israeli laws"),
-            },
-            "convention": {
-                "photos": count(c, r"([\d,]+) line images cut from private photos"),
-                "scans": count(c, r"([\d,]+) lines from public-domain scans"),
-            },
-        },
-        parent=field(c, r"continued heocr-reader-print (v[\d.]+)"),
-        convention=count(c, r"fitted on ([\d,]+) lines"),
+        convention,
+        {"lines": lines, "steps": count(c, r"convention:\*\* [\d,]+ lines, ([\d,]+) steps")},
+        breakdown={"drawn": drawn, "marks": marks},
+        parent=field(c, r"heocr-reader-print (v[\d.]+)\]"),
+        encoder=count(c, r"([\d,]+) labelled lines in all"),
+        marks=count(c, r"vowel marks only:\*\* ([\d,]+) lines"),
     )
     c = cards["reader-handwriting"]
     require(c, "random initialisation", "NorHand", "Belfort", "third-generation generator", "CC BY 4.0")
@@ -305,13 +356,19 @@ def training(cards):
         parent=field(c, r"handwriting reader (v[\d.]+)"),
     )
     c = cards["reader-handwriting-nc"]
+    nc = {
+        "gen1": {"lines": count(c, r"([\d,]+) Gen1 lines")},
+        "gen3": {"lines": count(c, r"([\d,]+) Gen3 lines")},
+        "fonts": {"lines": count(c, r"([\d,]+) open-font lines")},
+        "pinkas": {"lines": count(c, r"([\d,]+) Pinkas TRAIN crops")},
+        "writers": {"lines": count(c, r"([\d,]+) modern crops")},
+        "diffusion": {"lines": count(c, r"([\d,]+) replay lines")},
+    }
     add(
         "reader-handwriting-nc",
-        {
-            "pinkas": {"lines": count(c, r"([\d,]+) training lines from \[The Pinkas Dataset")},
-            "writers": {"lines": count(c, r"([\d,]+) contributed handwritten lines")},
-            "diffusion": {"lines": count(c, r"([\d,]+) screened training lines from \[cyttic")},
-        },
+        nc,
+        {"lines": sum(x["lines"] for x in nc.values()), "samples": count(c, r"([\d,]+) draws")},
+        updates=count(c, r"used ([\d,]+) updates"),
     )
     require(
         cards["orient-v1"],
@@ -335,7 +392,7 @@ def training(cards):
     add("ppocrv5_mobile_det", dict(detector={}))
     for rec in result.values():
         for stage, totals in rec.get("breakdown", {}).items():
-            parent = rec["convention"] if stage == "convention" else rec["sources"][stage]["lines"]
+            parent = rec["marks"] if stage == "marks" else rec["sources"][stage]["lines"]
             if sum(totals.values()) != parent:
                 raise ValueError("Training breakdown disagrees with the stage total")
     return result
