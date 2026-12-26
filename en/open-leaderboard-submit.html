@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit to the open leaderboard</title>
+<meta name="description" content="How to submit a reader&#x27;s outputs to the open leaderboard: one JSON file, one pull request.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+Hebrew:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../heocr-cta.css?v=21988e13fd">
+<script>(function(){try{if(localStorage.getItem("heocr-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}})()</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HeOCR">
+<meta property="og:title" content="Submit to the open leaderboard">
+<meta property="og:description" content="How to submit a reader&#x27;s outputs to the open leaderboard: one JSON file, one pull request.">
+<meta property="og:url" content="https://heocr.org/en/open-leaderboard-submit.html">
+<meta property="og:image" content="https://heocr.org/og-image-en-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://heocr.org/en/open-leaderboard-submit.html">
+<link rel="alternate" hreflang="he" href="https://heocr.org/open-leaderboard-submit.html">
+<link rel="alternate" hreflang="en" href="https://heocr.org/en/open-leaderboard-submit.html">
+<link rel="alternate" hreflang="x-default" href="https://heocr.org/open-leaderboard-submit.html">
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="./" aria-label="HeOCR"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+<nav class="site-nav" aria-label="Site"><a href="download.html">Download</a><a href="integrations.html">Integrations</a><a href="benchmarks.html">Benchmarks</a><a href="datasets.html">Datasets</a><a href="lab/">Lab</a><a href="rights.html">Rights &amp; takedown</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>I want to help!</a></nav>
+<div class="tools">
+<div class="lang-toggle" role="group" aria-label="Language / שפה">
+<span aria-current="page" lang="en">English</span>
+        <a href="../open-leaderboard-submit.html" lang="he" hreflang="he">עברית</a>
+</div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"><svg class="ico i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.6 5.6 0 0 1 6.4 3 5.6 5.6 0 1 0 13 9.6z"></path></svg><svg class="ico i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"></path></svg><span class="label">Night mode</span></button>
+</div>
+</div>
+</header>
+<div class="band gridband"><div class="wrap page-head">
+<h1><span class="bb" data-tag="h1 · 0.99">Submit to the open leaderboard</span></h1>
+<p class="lede">Run your reader on the public images, write the texts into one JSON file, and open a pull request. No account with us, no locked tool.</p>
+</div></div>
+<main id="main" class="wrap doc">
+<ol>
+<li>Download the set's public images. P-mod-open v0 has 65 images (31 pages) at the revision pinned in the dataset repository.</li>
+<li>Run your reader on each image and keep the text in logical reading order. <code dir='ltr'>heocr-bench reproduce</code> shows how to run common systems.</li>
+<li>Write one file in the format below. Check it locally with <code dir='ltr'>heocr-bench submission check FILE</code> and compute the row with <code dir='ltr'>heocr-bench submission score FILE</code>.</li>
+<li>Open a pull request that adds exactly one file, <code dir='ltr'>entries/SET/NAME-VERSION.json</code>. The file name comes from the reader name and version. It changes no other file.</li>
+<li>CI checks the file and scores it with the pinned scorer, and shows the result on the pull request. After the merge the row appears on the board.</li>
+</ol>
+<h2>File format</h2>
+<p><code dir='ltr'>type</code>: <code dir='ltr'>open</code> (open weights), <code dir='ltr'>free-closed</code> (closed but free), <code dir='ltr'>paid</code>. <code dir='ltr'>weights</code>: <code dir='ltr'>open</code> or <code dir='ltr'>closed</code>.</p>
+<h3>Example</h3>
+<pre dir="ltr"><code>{
+  &quot;schema&quot;: &quot;heocr.submission.v1&quot;,
+  &quot;set&quot;: &quot;p-mod-open-v0&quot;,
+  &quot;reader&quot;: {
+    &quot;name&quot;: &quot;Example OCR&quot;,
+    &quot;version&quot;: &quot;1.2&quot;,
+    &quot;license&quot;: &quot;Apache-2.0&quot;,
+    &quot;weights&quot;: &quot;open&quot;,
+    &quot;type&quot;: &quot;open&quot;,
+    &quot;url&quot;: &quot;https://example.org/ocr&quot;
+  },
+  &quot;settings&quot;: &quot;example-ocr 1.2 from PyPI, defaults: example-ocr run IMAGE --lang he&quot;,
+  &quot;text_format&quot;: &quot;plain&quot;,
+  &quot;predictions&quot;: {
+    &quot;pmod-001-archive&quot;: &quot;…&quot;,
+    &quot;pmod-001-scanner&quot;: &quot;…&quot;
+  }
+}</code></pre>
+<h3>Rules</h3>
+<ul>
+<li>Exactly six fields. Any other field is refused.</li>
+<li><code dir='ltr'>predictions</code>: one entry for each unit id of the set, none missing, none extra. Empty text is allowed.</li>
+<li>UTF-8 without control characters: at most 400,000 characters per unit and 24 MB in all.</li>
+<li><code dir='ltr'>settings</code>: 20 to 4,000 characters, enough for someone else to rerun it: version, model files, command and prompt.</li>
+<li>The file and its outputs are public in the pull request, so only sets whose terms allow that are accepted: today P-mod-open v0 only.</li>
+<li>Never submit outputs produced on closed or sealed sets, and do not train on the public set and present the result as an independent score.</li>
+</ul>
+<p>Full guide in the code: <a href="https://github.com/HeOCR/heocr-bench/blob/main/docs/submission.md">docs/submission.md</a></p>
+<p><a href="open-leaderboard.html">Back to the board</a> · <a href="https://github.com/HeOCR/open-leaderboard-public">HeOCR/open-leaderboard-public</a></p>
+</main>
+<footer class="site-footer">
+<div class="wrap foot">
+  <a class="lockup foot-logo" href="./" aria-label="HeOCR, home page"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+  <nav class="foot-nav" aria-label="Footer links">
+    <a href="about.html">About</a>
+    <a href="rights.html">Licences &amp; rights</a>
+    <a href="help.html">I want to help</a>
+    <a href="./#sources">Credits</a>
+  </nav>
+</div>
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>
