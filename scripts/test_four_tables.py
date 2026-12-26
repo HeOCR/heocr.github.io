@@ -856,7 +856,7 @@ class FourTablesTest(unittest.TestCase):
             section = self.section("modern", lang)
             self.assertNotIn("0.4.19", section)
             self.assertIn(WHEEL, section)
-            for docs, counted in (("office", "39"), ("hard", "38"), ("official", "64"), ("all", "PH1 39, PS-v1 38, P-mod-open 64")):
+            for docs, counted in (("office", "39"), ("hard", "38"), ("official", "81"), ("all", "PH1 39, PS-v1 38, P-mod-open 81")):
                 for measure in f.MEASURES:
                     ours, = [r for r in self.rows(self.view(docs, measure, lang)) if "ours" in r[0]]
                     self.assertTrue(ours[1].startswith("heocr 0.4.27"))
