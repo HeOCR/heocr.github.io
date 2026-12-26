@@ -123,7 +123,7 @@ def page(lang: str) -> str:
             f'<pre><code>{e(snippet)}</code></pre>\n<p>{note[lang]}</p>\n'
             f'<p><a href="{link}">{e(t["source"])}</a></p>\n</section>\n')
     w.append("</main>\n")
-    w.append(shell.footer([f'<p><a href="{REPO}">HeOCR/heocr</a> · <a href="./">HeOCR</a></p>'], lang))
+    w.append(shell.footer(lang))
     w.append(shell.tail(lang))
     return "".join(w)
 

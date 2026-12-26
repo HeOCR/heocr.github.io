@@ -33,7 +33,7 @@
 <header class="site-header">
 <div class="wrap bar">
 <a class="brand" href="./" aria-label="HeOCR"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
-<nav class="site-nav" aria-label="Site"><a href="download.html">Download</a><a href="integrations.html">Integrations</a><a href="benchmarks.html">Benchmarks</a><a href="datasets.html">Datasets</a><a href="htext.html">Text corpora</a><a href="lab/">Lab</a><a href="rights.html">Rights &amp; takedown</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>I want to help!</a></nav>
+<nav class="site-nav" aria-label="Site"><a href="download.html">Download</a><a href="integrations.html">Integrations</a><a href="benchmarks.html">Benchmarks</a><a href="datasets.html">Datasets</a><a href="lab/">Lab</a><a href="rights.html">Rights &amp; takedown</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>I want to help!</a></nav>
 <div class="tools">
 <div class="lang-toggle" role="group" aria-label="Language / שפה">
 <span aria-current="page" lang="en">English</span>
@@ -50,13 +50,13 @@
 <main id="main" class="wrap doc">
 <section>
 <h2>Status</h2>
-<p>Version 0.4.22 is available from the <a href="https://github.com/HeOCR/heocr-desktop/releases">releases page</a>. The macOS app is signed and notarized; the Windows installer is not yet code-signed.</p>
+<p>Version 0.4.25 is available from the <a href="https://github.com/HeOCR/heocr-desktop/releases">releases page</a>. The macOS app is signed and notarized, and from version 0.4.24 the Windows app and installer are signed too.</p>
 </section>
 <section>
 <h2>What is signed</h2>
-<p>Only installers built by GitHub Actions from the public source are signed, and each signing is approved by hand.</p>
+<p>Only installers built from the public source are signed, and each signing is approved by hand.</p>
 <p>macOS: signed with an Apple Developer ID and notarized by Apple.</p>
-<p>Windows: the installers are not code-signed yet. Once a certificate is issued, this page will name the signer and the certificate holder.</p>
+<p>Windows: built by GitHub Actions and signed from version 0.4.24 on. The signer shown is “Open Source Developer Shay Palacci Affek”; the certificate is held by Shay Palachy Affek and issued by Certum. Earlier versions are not signed.</p>
 </section>
 <section>
 <h2>Team roles</h2>
@@ -69,11 +69,13 @@
 </main>
 <footer class="site-footer">
 <div class="wrap foot">
-<div class="foot-brand">He<b>OCR</b></div>
-<div class="foot-text">
-<p><a href="https://github.com/HeOCR/heocr-desktop">HeOCR/heocr-desktop</a> · <a href="./">HeOCR</a></p>
-<p><a href="about.html">About</a> · <a href="rights.html">Rights &amp; takedown</a> · <a href="code-signing.html">Code signing policy</a> · <a href="help.html">I want to help!</a> · <a href="https://github.com/HeOCR/heocr/blob/main/CONTRIBUTING.md">Contribute code</a></p><p class="foot-partner"><span>In partnership with DataHack</span><a href="https://datahack.org.il"><img class="dh-day" src="../assets/datahack-logo-dark-blue.svg" alt="DataHack" width="120" height="20"><img class="dh-night" src="../assets/datahack-logo-white.png" alt="DataHack" width="126" height="20"></a></p>
-</div>
+  <a class="lockup foot-logo" href="./" aria-label="HeOCR, home page"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+  <nav class="foot-nav" aria-label="Footer links">
+    <a href="about.html">About</a>
+    <a href="rights.html">Licences &amp; rights</a>
+    <a href="help.html">I want to help</a>
+    <a href="./#sources">Credits</a>
+  </nav>
 </div>
 </footer>
 <script src="../theme.js"></script>

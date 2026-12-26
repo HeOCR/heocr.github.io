@@ -128,7 +128,7 @@ class LabMap(unittest.TestCase):
             self.assertIn('href="../lab/" aria-current="page"', page)
             self.assertNotIn("eval_refs", page)
             self.assertNotIn("restricted-eval", page)
-            self.assertNotIn("foot-partner", page)
+            self.assertIn('<a href="../about.html">', page)
             self.assertEqual(page.count('role="tab"'), len(lab.TRACKS))
             bench = (lab.ROOT / lab.shell.site_path(lang, "bench")).read_text()
             for fragment in re.findall(r'benchmarks.html#([^"]+)', page):
@@ -142,6 +142,19 @@ class LabMap(unittest.TestCase):
                     for target in targets.split():
                         self.assertIn(target, ids)
                         self.assertEqual(source == "counts", target in ("dev", "test"))
+
+    def test_posts_list(self):
+        for lang in lab.shell.LANGS:
+            page = lab.page(lang, self.lock, self.tests)
+            block = re.search(r'<nav class="posts".*?</nav>', page, re.S)[0]
+            self.assertLess(page.index(block), page.index("<h1>"))
+            dates = re.findall(r'datetime="([^"]+)"', block)
+            self.assertEqual(dates, sorted(dates, reverse=True))
+            self.assertEqual(re.findall(r'href="([^"]+)"', block), ["../synthetic-print.html", "../synthetic-handwriting.html", "#data-map"])
+            self.assertIn(' id="data-map"', page)
+            for key in ("hw-synthetic", "print-synthetic"):
+                post = (lab.ROOT / lab.shell.site_path(lang, key)).read_text()
+                self.assertIn('<a href="lab/" aria-current="page">', post)
 
     def test_stages_and_units(self):
         training = self.lock["training"]

@@ -27,7 +27,9 @@ COPY = {
         "title": "HeOCR Proofreader",
         "intro": "‏HeOCR Proofreader עוזרת לכם להגיה ספרים סרוקים בעברית. פתחו קובץ PDF או תמונות כדי לקבל טיוטת טקסט. השוו אותה לסריקה ותקנו לפי הדפוס. בסוף תוכלו לשמור את הטקסט בקובץ Word.",
         "download": "הורדה והתקנה",
-        "news": "גרסה {version} כוללת את מנוע HeOCR 0.4.18. אפשר להתקין אותה מעל גרסת הבטא הקודמת ולשמור את הספרים, ההגדרות והתיקונים המקומיים.",
+        "news": "גרסה {version} כוללת את מנוע HeOCR 0.4.24. אפשר להתקין אותה מעל גרסת הבטא הקודמת ולשמור את הספרים, ההגדרות והתיקונים המקומיים.",
+        "again": ("שמרתם „הקובץ המוקלד, מתוקן” בגרסה beta.31,‏ beta.32 או beta.33? שמרו אותו שוב מאותו ספר בגרסה הזאת.",
+                  "בקובץ הישן ייתכן שאות עברה למילה הסמוכה, במקום שבו תיקנתם מילה והוספתם אחריה מילה נוספת. ייתכן גם שבחירה שחזרה על עצמה בעמודים אחרים חסרה בו. התיקונים שלכם שמורים בספר. שינויים שעשיתם ביד בקובץ הישן לא יעברו לקובץ החדש."),
         "download_win": "הורדה ל־Windows",
         "download_mac": "הורדה ל־Mac",
         "availability": "כפתורי ההורדה יופיעו כשההתקנה תהיה זמינה. אם חסר כפתור למחשב שלכם, פנו לשי.",
@@ -35,6 +37,7 @@ COPY = {
         "checksum": "בדיקת SHA-256",
         "corrections": "לחצו על Ctrl+F או על Cmd+F כדי לחפש ולהחליף מילה, ביטוי בשורה אחת או סימן בכל העמודים שכבר נקראו. חלון העריכה מבדיל בין מקף עברי (־), קו מפריד קצר (–) ומקף מקלדת (-).",
         "steps": "הגהה של עמוד אחד",
+        "guide": "המדריך המלא, צעד אחר צעד: מסריקה לקובץ Word",
         "actions": (
             "פתחו את HeOCR Proofreader. לחצו על „פתיחת ספר” ובחרו את קובץ הניסיון מתוך „הורדות”.",
             "אם מופיע חלון „פרטי הספר”, אפשר להשאיר את הבחירות כפי שהן. לחצו על „המשך לעמוד”.",
@@ -57,10 +60,10 @@ COPY = {
         "privacy": "תרומת עמודים",
         "donation": (
             "‏HeOCR Proofreader שולחת עמוד רק אם הסכמתם לתרום וסימנתם שהספר בנחלת הכלל.",
-            "נשלחים תמונת העמוד; הטקסט כפי שתיקנתם אותו, עם סוגי השורות, מספרי הפסקאות וסימני ההערות; סוג הדפוס; שם הספר כפי שהקלדתם אותו (ריק אם לא הקלדתם); גרסאות האפליקציה ונוסח ההסכמה; ומזהה עמוד אקראי. לא נשלחים שם ולא כתובת דואר אלקטרוני.",
+            "נשלחים תמונת העמוד; טיוטת ה־OCR, כלומר מה שכל קורא קרא בעמוד, עם שם הקורא וגרסתו; הטקסט כפי שתיקנתם אותו, עם סוגי השורות, מספרי הפסקאות וסימני ההערות; יומן הפעולות המלא שלכם בעמוד: כל תיקון, מחיקה וביטול, עם השעה ועם ציון אם הקלדתם אותו או בחרתם אותו מתוך קריאה; סוג הדפוס; שם הספר כפי שהקלדתם אותו (ריק אם לא הקלדתם); גרסאות האפליקציה ונוסח ההסכמה; ושלושה קודים אקראיים: אחד לעמוד, אחד שמחבר בין העמודים של אותו ספר, ואחד להתקנה שלכם, שזהה בכל העמודים שתשלחו. לא נשלחים שם ולא כתובת דואר אלקטרוני.",
             "עמודים שנתרמו משוחררים ברישיון CC0, ועמוד משוחרר רק אחרי שבדקנו שהספר שלו בנחלת הכלל.",
             "בחירה ב„לא” באפליקציה מוחקת את העמודים שממתינים לשליחה ומפסיקה את השליחה.",
-            "בלי מפתח, שום דבר לא יוצא מהמחשב שלכם מלבד העמודים שהסכמתם לתרום.",
+            "בלי מפתח, שום דבר לא יוצא מהמחשב שלכם מלבד העמודים שהסכמתם לתרום, ואם הסכמתם לכך, שאלה יומית ל־GitHub אם יש גרסה חדשה של Proofreader, שלא מספרת דבר עליכם או על הספרים שלכם.",
         ),
         "privacy_link": "HeOCR Proofreader: מה היא שולחת",
         "feedback": "שמונה שאלות אחרי הניסיון",
@@ -117,7 +120,9 @@ COPY = {
         "title": "HeOCR Proofreader",
         "intro": "HeOCR Proofreader helps you proofread scanned Hebrew books. Open a PDF or images to get a draft. Compare the draft with the scan and correct it to match the print. Save the text as a Word file when you finish.",
         "download": "Download and install",
-        "news": "Version {version} includes the HeOCR 0.4.18 engine. Install it over the previous beta to keep your local books, settings, and corrections.",
+        "news": "Version {version} includes the HeOCR 0.4.24 engine. Install it over the previous beta to keep your local books, settings, and corrections.",
+        "again": ("Did you save “The typed file, corrected” with beta.31, beta.32 or beta.33? Save it again from the same book with this version.",
+                  "In the old file, a letter may have moved into the next word where you corrected a word and added another after it. A choice repeated on other pages may also be missing. Your corrections are safe in the book. Changes you made by hand in the old file will not carry over to the new one."),
         "download_win": "Download for Windows",
         "download_mac": "Download for Mac",
         "availability": "Download buttons will appear when the installers are ready. If there’s no button for your computer, contact Shay.",
@@ -147,10 +152,10 @@ COPY = {
         "privacy": "Donating pages",
         "donation": (
             "HeOCR Proofreader sends a page only if you agreed to donate and marked the book as public domain.",
-            "It sends the page's picture; the text as you corrected it, with line types, paragraph numbers and footnote marks; the kind of print; the book's title as you typed it (empty if you typed none); the versions of the app and of the consent text; and a random page ID. No name and no email address are sent.",
+            "It sends the page's picture; the OCR draft, meaning what each reader read on the page, with the reader's name and version; the text as you corrected it, with line types, paragraph numbers and footnote marks; the full log of your actions on the page: every correction, deletion and undo, with its time and whether you typed it or chose it from a reader; the kind of print; the book's title as you typed it (empty if you typed none); the versions of the app and of the consent text; and three random codes: one for the page, one that keeps the pages of the same book together, and one for your installation of the app, the same on every page you send. No name and no email address are sent.",
             "Donated pages are released under CC0, and a page is released only after we have checked that its book is in the public domain.",
             "Choosing “No” in the app clears the pages waiting to be sent and stops further sending.",
-            "Without a key, nothing leaves your computer except the pages you agreed to donate.",
+            "Without a key, nothing leaves your computer except the pages you agreed to donate and, if you said yes to it, a daily question to GitHub about a newer Proofreader version, which says nothing about you or your books.",
         ),
         "privacy_link": "HeOCR Proofreader: what it sends",
         "feedback": "Eight questions after the trial",
@@ -235,7 +240,10 @@ def downloads(lang: str, version: dict) -> str:
     if not all(version[system] for system in ("windows", "macos")):
         blocks.append(f'<p class="note">{e(t["availability"])}</p>')
     else:
-        blocks.append(f'<p>{e(t["news"].format(version=version["tag"].removeprefix("v")))}</p>')
+        news = e(t["news"]).format(version=f'<bdi dir="ltr">{e(version["tag"].removeprefix("v"))}</bdi>')
+        blocks.append(f'<p>{news}</p>')
+        ask, why = t["again"]
+        blocks.append(f'<p class="note"><strong>{e(ask)}</strong> {e(why)}</p>')
     for system, title, platform, drawing in zip(("win", "mac"), ("Windows", "Mac"),
                                                 ("windows", "macos"), DRAWINGS, strict=True):
         asset = version[platform]
@@ -315,13 +323,14 @@ def page(lang: str, version: dict, samples: list[dict]) -> str:
         + '<main class="wrap doc proofreader" id="main">\n'
         + section(t, "download", downloads(lang, version))
         + section(t, "samples", f'<p>{e(t["pick"])}</p>\n' + sample_cards(lang, regular))
-        + section(t, "steps", f'<p>{e(t["setup"])}</p><ol>\n{items(t["actions"])}\n</ol>'
+        + section(t, "steps", (f'<p><a class="btn" href="proofreader-guide.html">{e(t["guide"])}</a></p>\n' if "guide" in t else "")
+                  + f'<p>{e(t["setup"])}</p><ol>\n{items(t["actions"])}\n</ol>'
                   f'<p>{e(t["corrections"])}</p><p>{e(t["export_note"])}</p><div class="figures">{pictures}</div>')
         + section(t, "feedback", f'<p>{e(t["reply"])}</p><ol>\n{items(t["questions"])}\n</ol>{sheet}')
         + disclosure(t["limits"], f'<p>{e(t["limits_text"])}</p>')
         + disclosure(t["privacy"], donations + privacy)
         + section(t, "advanced", advanced)
-        + cta.next_help(lang, "proofreader_next") + "</main>\n" + shell.footer([], lang) + shell.tail(lang)
+        + cta.next_help(lang, "proofreader_next") + "</main>\n" + shell.footer(lang) + shell.tail(lang)
     )
 
 

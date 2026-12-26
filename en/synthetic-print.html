@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do generated lines help a print reader that already has real ones?</title>
+<meta name="description" content="We trained the same Hebrew print reader on real lines only, and on real and computer-generated lines together. Together made fewer errors on both test sets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+Hebrew:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../heocr-cta.css?v=21988e13fd">
+<script>(function(){try{if(localStorage.getItem("heocr-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}})()</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HeOCR">
+<meta property="og:title" content="Do generated lines help a print reader that already has real ones?">
+<meta property="og:description" content="We trained the same Hebrew print reader on real lines only, and on real and computer-generated lines together. Together made fewer errors on both test sets.">
+<meta property="og:url" content="https://heocr.org/en/synthetic-print.html">
+<meta property="og:image" content="https://heocr.org/og-image-en-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://heocr.org/en/synthetic-print.html">
+<link rel="alternate" hreflang="he" href="https://heocr.org/synthetic-print.html">
+<link rel="alternate" hreflang="en" href="https://heocr.org/en/synthetic-print.html">
+<link rel="alternate" hreflang="x-default" href="https://heocr.org/synthetic-print.html">
+<link rel="stylesheet" href="../print-synthetic.css?v=5023ac53fa">
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="./" aria-label="HeOCR"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+<nav class="site-nav" aria-label="Site"><a href="download.html">Download</a><a href="integrations.html">Integrations</a><a href="benchmarks.html">Benchmarks</a><a href="datasets.html">Datasets</a><a href="lab/" aria-current="page">Lab</a><a href="rights.html">Rights &amp; takedown</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>I want to help!</a></nav>
+<div class="tools">
+<div class="lang-toggle" role="group" aria-label="Language / שפה">
+<span aria-current="page" lang="en">English</span>
+        <a href="../synthetic-print.html" lang="he" hreflang="he">עברית</a>
+</div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"><svg class="ico i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.6 5.6 0 0 1 6.4 3 5.6 5.6 0 1 0 13 9.6z"></path></svg><svg class="ico i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"></path></svg><span class="label">Night mode</span></button>
+</div>
+</div>
+</header>
+<div class="band gridband"><div class="wrap page-head">
+<h1><span class="bb" data-tag="h1 · 0.99">Do generated lines help a print reader that already has real ones?</span></h1>
+<p class="lede">Yes. We trained the same Hebrew print reader twice: once on real lines only, and once on the same real lines plus computer-generated ones. The reader that had both made fewer character errors on both test sets we used. The gain is small, about one error in <bdi dir="ltr">500</bdi> characters. On the official publications the largest gain was in numbers.</p>
+<p class="note"><bdi dir="ltr">25</bdi> December <bdi dir="ltr">2026</bdi>. The reader that learned from both is heocr-reader-modern v1.1, which HeOCR uses today. The real-only reader was trained for this test and stays unreleased.</p>
+</div></div>
+<main id="main" class="wrap doc ps">
+<section>
+<h2>The result</h2>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Character errors (<bdi dir="ltr">95%</bdi> interval)</th><th scope="col" class="num">Official publications (P-mod-open)</th><th scope="col" class="num">Office documents (PH1), phone photos</th></tr></thead>
+<tbody>
+<tr><th scope="row">Real and generated lines (v1.1)</th><td class="num"><bdi dir="ltr">2.85%</bdi><span> (<bdi dir="ltr">1.98–4.59</bdi>)</span></td><td class="num"><bdi dir="ltr">0.33%</bdi><span> (<bdi dir="ltr">0.20–0.52</bdi>)</span></td></tr>
+<tr><th scope="row">Real lines only</th><td class="num"><bdi dir="ltr">3.04%</bdi><span> (<bdi dir="ltr">2.19–4.77</bdi>)</span></td><td class="num"><bdi dir="ltr">0.53%</bdi><span> (<bdi dir="ltr">0.29–0.88</bdi>)</span></td></tr>
+<tr><th scope="row"><strong>Real only minus both, in points</strong></th><td class="num"><strong><bdi dir="ltr">+0.19</bdi><span> (<bdi dir="ltr">+0.09 … +0.31</bdi>)</span></strong></td><td class="num"><strong><bdi dir="ltr">+0.20</bdi><span> (<bdi dir="ltr">+0.07 … +0.38</bdi>)</span></strong></td></tr>
+</tbody></table></div>
+<p>P-mod-open is <bdi dir="ltr">65</bdi> images of <bdi dir="ltr">31</bdi> pages from <bdi dir="ltr">14</bdi> documents. From PH1 we used the <bdi dir="ltr">27</bdi> phone photos of its <bdi dir="ltr">25</bdi> printed pages. In plain counts, the real-only reader made <bdi dir="ltr">1,774</bdi> errors against <bdi dir="ltr">1,661</bdi> in <bdi dir="ltr">58,290</bdi> characters of P-mod-open, and <bdi dir="ltr">210</bdi> against <bdi dir="ltr">132</bdi> in <bdi dir="ltr">39,825</bdi> characters of PH1.</p>
+<p>On PH1's <bdi dir="ltr">25</bdi> scans, which weren't part of the rule, the real-only reader made <bdi dir="ltr">0.71%</bdi> errors against <bdi dir="ltr">0.25%</bdi> (<bdi dir="ltr">+0.46, +0.16 … +0.85</bdi>).</p>
+<p>Two trainings never come out exactly alike. As a yardstick we used a second run of v1.1's recipe, on a list that differs by <bdi dir="ltr">190</bdi> of <bdi dir="ltr">594,255</bdi> lines. It made <bdi dir="ltr">2.92%</bdi> and <bdi dir="ltr">0.37%</bdi> errors, <bdi dir="ltr">0.07</bdi> and <bdi dir="ltr">0.04</bdi> points more than v1.1, and neither gap is clearly different from zero. The difference between the two readers is larger than that on both sets.</p>
+<figure class="ps-figure"><figcaption class="note">Character errors beyond those of v1.1, in points. The dot is the difference, the line is its <bdi dir="ltr">95%</bdi> interval. Right of zero means more errors than v1.1.</figcaption>
+<table class="ps-chart">
+<thead><tr><th scope="col">Compared with v1.1</th><th scope="col"><span class="benchmark-sr-only">Difference</span><div class="ps-scale" dir="ltr" aria-hidden="true"><span style="left:0.0%">−0.1</span><span style="left:20.0%">0</span><span style="left:40.0%">+0.1</span><span style="left:60.0%">+0.2</span><span style="left:80.0%">+0.3</span><span style="left:100.0%">+0.4</span></div></th><th scope="col" class="num">Difference and <bdi dir="ltr">95%</bdi> interval</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" colspan="3" class="ps-set">Official publications (P-mod-open)</th></tr>
+<tr class="ps-real"><th scope="row">Real lines only</th><td class="ps-plot"><div class="ps-track" dir="ltr" aria-hidden="true"><span class="ps-zero" style="left:20.0%"></span><span class="ps-range" style="left:38.0%;width:44.0%"></span><span class="ps-point" style="left:58.0%"></span></div></td><td class="num"><strong><bdi dir="ltr">+0.19</bdi></strong><span><bdi dir="ltr">+0.09 … +0.31</bdi></span></td></tr>
+<tr class="ps-again"><th scope="row">Second run of v1.1’s recipe</th><td class="ps-plot"><div class="ps-track" dir="ltr" aria-hidden="true"><span class="ps-zero" style="left:20.0%"></span><span class="ps-range" style="left:8.0%;width:58.0%"></span><span class="ps-point" style="left:34.0%"></span></div></td><td class="num"><strong><bdi dir="ltr">+0.07</bdi></strong><span><bdi dir="ltr">−0.06 … +0.23</bdi></span></td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="3" class="ps-set">Office documents (PH1), phone photos</th></tr>
+<tr class="ps-real"><th scope="row">Real lines only</th><td class="ps-plot"><div class="ps-track" dir="ltr" aria-hidden="true"><span class="ps-zero" style="left:20.0%"></span><span class="ps-range" style="left:34.0%;width:62.0%"></span><span class="ps-point" style="left:60.0%"></span></div></td><td class="num"><strong><bdi dir="ltr">+0.20</bdi></strong><span><bdi dir="ltr">+0.07 … +0.38</bdi></span></td></tr>
+<tr class="ps-again"><th scope="row">Second run of v1.1’s recipe</th><td class="ps-plot"><div class="ps-track" dir="ltr" aria-hidden="true"><span class="ps-zero" style="left:20.0%"></span><span class="ps-range" style="left:16.0%;width:24.0%"></span><span class="ps-point" style="left:28.0%"></span></div></td><td class="num"><strong><bdi dir="ltr">+0.04</bdi></strong><span><bdi dir="ltr">−0.02 … +0.10</bdi></span></td></tr>
+</tbody>
+</table></figure>
+<p><strong>Inside HeOCR</strong> the picture is the same. There, a line the reader is unsure of keeps another engine's text. The real-only reader made <bdi dir="ltr">2.67%</bdi> errors against <bdi dir="ltr">2.49%</bdi> on P-mod-open (<bdi dir="ltr">+0.18, +0.07 … +0.32</bdi>), and <bdi dir="ltr">0.54%</bdi> against <bdi dir="ltr">0.35%</bdi> on PH1 (<bdi dir="ltr">+0.19, +0.06 … +0.39</bdi>). This part ran on a development version of HeOCR, so these are not figures for a release.</p>
+</section>
+<section>
+<h2>Where it helps</h2>
+<p>We had not made these comparisons part of the test's rule, so read them as pointers.</p>
+<ul>
+<li><strong>Numbers, on the official publications.</strong> The largest gap there: the real-only reader missed <bdi dir="ltr">229</bdi> of <bdi dir="ltr">1,229</bdi> numbers, and v1.1 missed <bdi dir="ltr">131</bdi>. That is <bdi dir="ltr">18.6%</bdi> against <bdi dir="ltr">10.7%</bdi>, or <bdi dir="ltr">+8.0</bdi> points (<bdi dir="ltr">+4.6 … +10.2</bdi>).</li>
+<li><strong>English letters, in the photos of office documents.</strong> The real-only reader missed <bdi dir="ltr">46</bdi> of <bdi dir="ltr">611</bdi> Latin letters, and v1.1 missed <bdi dir="ltr">7</bdi>: <bdi dir="ltr">+6.4</bdi> points (<bdi dir="ltr">+2.5 … +11.0</bdi>).</li>
+<li><strong>Words.</strong> The real-only reader got <bdi dir="ltr">1.0</bdi> point more words wrong on P-mod-open (<bdi dir="ltr">+0.5 … +1.4</bdi>) and <bdi dir="ltr">0.5</bdi> on PH1 (<bdi dir="ltr">+0.1 … +1.0</bdi>).</li>
+</ul>
+<p>By kind of image on P-mod-open, only the photos show a difference by themselves:</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Real only minus both, in points</th><th scope="col" class="num">Difference</th><th scope="col" class="num"><bdi dir="ltr">95%</bdi> interval</th></tr></thead>
+<tbody>
+<tr><th scope="row">Phone photos</th><td class="num"><bdi dir="ltr">+0.31</bdi></td><td class="num"><bdi dir="ltr">+0.14 … +0.62</bdi></td></tr>
+<tr><th scope="row">Scans</th><td class="num"><bdi dir="ltr">+0.14</bdi></td><td class="num"><bdi dir="ltr">−0.14 … +0.41</bdi></td></tr>
+<tr><th scope="row">Clean images made straight from PDFs (<bdi dir="ltr">3</bdi> documents)</th><td class="num"><bdi dir="ltr">−0.07</bdi></td><td class="num"><bdi dir="ltr">−0.46 … +0.03</bdi></td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>What the readers learned from</h2>
+<ul>
+<li><strong>Real lines: <bdi dir="ltr">260,583</bdi>.</strong> “Real” means that the image came from a real page of paper. It doesn't always mean that we found the page that way. Almost half the lines (<bdi dir="ltr">123,858</bdi>) are from published statistical tables that were printed and then scanned. Next come old books and Knesset records. <bdi dir="ltr">4,417</bdi> lines are from forms, letters and notices that we invented, printed, and scanned or photographed, and <bdi dir="ltr">4,422</bdi> from other sheets we printed ourselves. The exception is <bdi dir="ltr">9,618</bdi> clean images made straight from public PDFs, with no paper in between.</li>
+<li><strong>Generated lines: <bdi dir="ltr">333,672</bdi></strong>, from invented documents that our generator drew to look like phone photos. Another part was drawn during training, in open fonts. Together, generated lines were <bdi dir="ltr">47%</bdi> of what v1.1 saw.</li>
+<li><strong>Apart from the damage described below, everything else was kept the same:</strong> the network, the number of steps (<bdi dir="ltr">14</bdi> million samples) and the mix of real sources.</li>
+</ul>
+</section>
+<section>
+<h2>What this doesn't show</h2>
+<ul>
+<li><strong>Each reader was trained once.</strong> The gap between two runs of the same recipe is a single example, not a measured spread.</li>
+<li><strong>The real-only reader saw each real line about twice as often,</strong> <bdi dir="ltr">54</bdi> times against <bdi dir="ltr">28</bdi>, because both had the same number of steps.</li>
+<li><strong>The hardest damage was not dealt out identically.</strong> Curled pages, side shadows and motion blur went to lines drawn during training in v1.1, and to real lines in the other reader. They reached about <bdi dir="ltr">11%</bdi> and <bdi dir="ltr">12%</bdi> of the samples.</li>
+<li><strong>PH1 may favour generated lines a little.</strong> <bdi dir="ltr">10</bdi> of its <bdi dir="ltr">25</bdi> pages use typefaces that were first held out for it, and our generator has since drawn some of those.</li>
+<li><strong>It says what these generated lines add to these real ones.</strong> It doesn't say whether more real lines could replace them.</li>
+<li><strong>Both sets are small.</strong></li>
+</ul>
+</section>
+<section>
+<h2>How we tested</h2>
+<p>We wrote down the comparison and its rule before training. Each set was read once for this comparison, and we would have published the result either way. The rule: the whole <bdi dir="ltr">95%</bdi> interval had to be on one side of zero, and the difference had to be larger than the gap between the two runs of one recipe. The intervals come from <bdi dir="ltr">5,000</bdi> random draws, of whole documents on P-mod-open and of whole pages on PH1. We chose documents over pages for P-mod-open after training, but before any test page was read. Drawn by pages, the difference there is <bdi dir="ltr">+0.19</bdi> (<bdi dir="ltr">+0.04 … +0.35</bdi>), so the outcome is the same.</p>
+<p>The main figures measure the reader without the text HeOCR takes from another engine when the reader is unsure. Other rules still kept that engine's text in about <bdi dir="ltr">2%</bdi> of the lines, about equally for both readers: <bdi dir="ltr">70</bdi> and <bdi dir="ltr">73</bdi> of about <bdi dir="ltr">3,350</bdi> lines on P-mod-open, and <bdi dir="ltr">35</bdi> and <bdi dir="ltr">38</bdi> of <bdi dir="ltr">1,593</bdi> on PH1, photos and scans together. Order on the page isn't counted, because both readers get the same page layout. No image from either set is in the training lists.</p>
+<p>The sources of v1.1's training lines are listed in <a href="https://github.com/HeOCR/heocr/blob/main/src/heocr/models_data/NOTICE.heocr_lines_modern">its notice</a>. For handwriting we asked the opposite question: <a href="synthetic-handwriting.html">can a reader learn without real lines?</a></p>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap foot">
+  <a class="lockup foot-logo" href="./" aria-label="HeOCR, home page"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+  <nav class="foot-nav" aria-label="Footer links">
+    <a href="about.html">About</a>
+    <a href="rights.html">Licences &amp; rights</a>
+    <a href="help.html">I want to help</a>
+    <a href="./#sources">Credits</a>
+  </nav>
+</div>
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

@@ -8,6 +8,8 @@ import re
 from html import escape
 from pathlib import Path
 
+import build_hw_synthetic
+import build_print_synthetic
 import build_system_tables
 import lab_training
 import lab_counts
@@ -518,6 +520,35 @@ def panel(track, key, lock, tests, i, rows):
 <div class="readout" role="status"></div>{breakdown}</article>'''
 
 
+def posts(lang, title, subtitle):
+    """The list at the top of the Lab, newest first: (ISO date, date as shown, link, title, one line). A new post is added here."""
+    i = shell.LANGS.index(lang)
+    hw = build_hw_synthetic.T[lang]
+    pr = build_print_synthetic.T[lang]
+    items = [
+        ("2026-12-25", pr["date"], "../synthetic-print.html", build_print_synthetic.read(lang)["title"], pr["line"]),
+        (
+            "2026-12-24",
+            hw["date"],
+            "../synthetic-handwriting.html",
+            hw["title"],
+            (
+                "אימנו קורא על שורות שנוצרו במחשב, ואז הוספנו מעט שורות אמיתיות. ניסיוני.",
+                "We trained a reader on computer-generated lines, then added a few real ones. Experimental.",
+            )[i],
+        ),
+        ("2026-12-15", ("15 בדצמבר 2026", "15 December 2026")[i], "#data-map", title, subtitle),
+    ]
+    rows = "".join(
+        f'<li><time datetime="{iso}">{shown}</time><a href="{href}">{escape(name)}</a><p>{line}</p></li>\n'
+        for iso, shown, href, name, line in sorted(items, reverse=True)
+    )
+    return (
+        f'<nav class="posts" aria-labelledby="posts-title"><h2 id="posts-title">{("פוסטים מהמעבדה", "Lab posts")[i]}</h2>\n'
+        f"<ul>\n{rows}</ul></nav>\n"
+    )
+
+
 def page(lang, lock, tests, rows=None):
     if rows is None:
         rows = json.loads(lab_counts.SNAPSHOT.read_text())
@@ -585,7 +616,7 @@ def page(lang, lock, tests, rows=None):
         head
         + nested(shell.header(lang, "lab"))
         + f'''<main id="main" class="lab wrap">
-<div class="intro"><div><span class="eyebrow">{t("מעבדה", "Lab")} / <bdi>HeOCR {lock["engine"]}</bdi></span>
+{posts(lang, title, subtitle)}<div class="intro" id="data-map"><div><span class="eyebrow">{t("מעבדה", "Lab")} / <bdi>HeOCR {lock["engine"]}</bdi></span>
 <h1>{title}</h1><p>{subtitle}</p></div>
 <button type="button" id="motion" data-pause="{t("עצירת תנועה", "Pause motion")}" data-play="{
             t("הפעלת תנועה", "Play motion")
@@ -599,12 +630,16 @@ def page(lang, lock, tests, rows=None):
                 "Select a node to inspect connections and source terms. Line width does not encode volume. A missing count is unknown.",
             )
         }</p>
-</main><footer class="wrap lab-foot"><a href="../datasets.html">{shell.STR[lang]["nav"]["datasets"]}</a>
+<p class="lab-foot"><a href="../datasets.html">{shell.STR[lang]["nav"]["datasets"]}</a>
 <a href="../benchmarks.html">{shell.STR[lang]["nav"]["bench"]}</a>
+<a href="../handwriting-datasets.html">{t("מאגרי כתב יד", "Handwriting datasets")}</a>
+<a href="../synthetic-handwriting.html">{t("ניסוי: כתב יד שנוצר במחשב", "Experiment: generated handwriting")}</a>
+<a href="../synthetic-print.html">{t("ניסוי: דפוס שנוצר במחשב", "Experiment: generated print")}</a>
 <a href="https://github.com/HeOCR/heocr.github.io/blob/main/scripts/lab_release.json">{
             t("רשומות המקור", "Source records")
-        }</a></footer>
-<script src="{base}{shell._versioned("lab.js")}"></script>'''
+        }</a></p>
+</main>
+{nested(shell.footer(lang))}<script src="{base}{shell._versioned("lab.js")}"></script>'''
         + nested(shell.tail(lang))
     )
 

@@ -1,0 +1,22 @@
+name: Handwriting datasets
+on:
+  pull_request:
+    paths:
+      - 'handwriting-datasets.html'
+      - 'en/handwriting-datasets.html'
+      - 'hw-datasets.*'
+      - 'scripts/*hw_datasets*'
+      - 'scripts/shell.py'
+      - '.github/workflows/hw-datasets.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -B scripts/build_hw_datasets.py --check
+      - run: node --check hw-datasets.js

@@ -1,13 +1,47 @@
 {
   "_about": "Eval's paired 95% intervals of the difference, heocr minus the best other system, on a card's primary measure and in its units (Shay 12-17: what the asterisk of 'We lead*' shows). Used only for the heocr version and runner-up named here. glance: keyed by our set's key; external: by card id.",
   "glance": {
-    "office-files": {"version": "0.4.18", "vs": "unstructured", "difference": -1.97, "interval": [-3.42, 1.64],
-                     "source": "restricted-eval #3516 (BEST_OTHER_INTERVALS.md): docx main CER %, the card's 7 works"},
-    "table-scans": {"version": "0.4.18", "vs": "Rivok Full", "difference": 4.2, "interval": [-1.5, 9.9],
-                    "source": "restricted-eval #3505/#3516: row B value recall, 40 pages in 20 documents, bootstrap over documents"}
+    "office-files": {
+      "version": "0.4.18",
+      "vs": "unstructured",
+      "difference": -1.97,
+      "interval": [
+        -3.42,
+        1.64
+      ],
+      "source": "restricted-eval #3516 (BEST_OTHER_INTERVALS.md): docx main CER %, the card's 7 works"
+    },
+    "table-scans": {
+      "version": "0.4.26",
+      "vs": "Rivok Full",
+      "difference": 4.48,
+      "interval": [
+        -0.8,
+        9.77
+      ],
+      "source": "restricted-eval #4376, heocr-0426-site-rows.json (sha256 ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77): table-scans vs Rivok Full, values found, 40 pages; paired 95% interval"
+    }
   },
   "external": {
-    "hazefira-historical-press": {"version": "0.4.19", "vs": "PaddleOCR-VL-1.8, plain-text prompt", "difference": 49.1, "interval": [40.0, 58.3],
-                                  "source": "restricted-eval #3587/#3588/#3606/#3607: HaZefira word F1, 34 pages, heocr 0.4.18 sealed read (0.4.19 gives the same text output) minus PaddleOCR-VL-1.8, paired page bootstrap over pages"}
+    "hazefira-historical-press": {
+      "version": "0.4.26",
+      "vs": "Rivok Paddle",
+      "difference": 14.05,
+      "interval": [
+        10.34,
+        18.15
+      ],
+      "source": "restricted-eval #4376, heocr-0426-site-rows.json (sha256 ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77): hazefira-historical-press vs Rivok Paddle, word F1, defaults; paired 95% interval"
+    },
+    "churro-ds": {
+      "version": "0.4.26",
+      "vs": "Rivok Paddle",
+      "difference": -4.25,
+      "interval": [
+        -10.62,
+        1.67
+      ],
+      "source": "restricted-eval #4376, heocr-0426-site-rows.json (sha256 ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77): churro-ds vs Rivok Paddle, pooled character errors, 21 pages with no overlap; paired 95% interval"
+    }
   }
 }

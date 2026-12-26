@@ -1,0 +1,51 @@
+{
+ "note": "Aggregate figures only, from one registered read per reader. Character errors minus those of v1.1, in points, order not counted, confidence limit off. 95% intervals: 5,000 draws of whole documents (P-mod-open) or whole pages (PH1).",
+ "axis": [
+  -0.1,
+  0.4
+ ],
+ "sets": [
+  {
+   "id": "pmod",
+   "rows": [
+    {
+     "id": "real",
+     "diff": 0.19,
+     "ci": [
+      0.09,
+      0.31
+     ]
+    },
+    {
+     "id": "again",
+     "diff": 0.07,
+     "ci": [
+      -0.06,
+      0.23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ph1",
+   "rows": [
+    {
+     "id": "real",
+     "diff": 0.2,
+     "ci": [
+      0.07,
+      0.38
+     ]
+    },
+    {
+     "id": "again",
+     "diff": 0.04,
+     "ci": [
+      -0.02,
+      0.1
+     ]
+    }
+   ]
+  }
+ ]
+}

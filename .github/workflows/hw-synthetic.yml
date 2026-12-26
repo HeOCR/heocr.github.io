@@ -1,0 +1,22 @@
+name: Handwriting experiment post
+on:
+  pull_request:
+    paths:
+      - 'synthetic-handwriting.html'
+      - 'en/synthetic-handwriting.html'
+      - 'hw-synthetic.*'
+      - 'scripts/*hw_synthetic*'
+      - 'scripts/shell.py'
+      - '.github/workflows/hw-synthetic.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -B scripts/build_hw_synthetic.py --check
+      - run: node --check hw-synthetic.js

@@ -6,21 +6,21 @@
   "heocr_runs": {
     "version": "0.4.12",
     "note": {
-      "he": "{{heocr 0.4.19}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 f387c08e…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.18}} בכל הקלטים של {{PH1}}, {{PS-v1}} ו־{{P-mod-open}}, ולכן כל נתון נשאר ללא שינוי. {{heocr 0.4.18}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 8b778ffc…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.17}} בכל הקלטים של {{PH1}}, {{PS-v1}} ו־{{P-mod-open}}. {{heocr 0.4.17}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 7be3da77…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.16}}, {{0.4.15}}, {{0.4.14}}, {{0.4.13}} ו־{{0.4.12}} בכל הקלטים של {{PH1}} ו־{{PS-v1}}. ב־{{P-mod-open}} הטקסט שלה שונה מזה של {{0.4.16}}, הטקסט של {{0.4.16}} שונה מזה של {{0.4.15}}, והטקסט של {{0.4.15}} שונה מזה של {{0.4.14}} ו־{{0.4.13}} ב־{{3}} מתוך {{65}} התמונות. הנתונים הרשומים של {{P-mod-open}}, מצטברים, הם של {{0.4.17}} עצמה; שאר הנתונים, כולל הנתונים המשולבים, הם עדיין מהריצות של {{0.4.12}}.",
-      "en": "heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives exactly the same text output as heocr 0.4.18 on every input of PH1, PS-v1 and P-mod-open, so every figure is unchanged. heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives exactly the same text output as heocr 0.4.17 on every input of PH1, PS-v1 and P-mod-open. heocr 0.4.17 (the published wheel, SHA-256 7be3da77…) gives exactly the same text output as heocr 0.4.16, 0.4.15, 0.4.14, 0.4.13 and 0.4.12 on every input of PH1 and PS-v1. On P-mod-open its text differs from that of 0.4.16, 0.4.16's from that of 0.4.15, and 0.4.15's from that of 0.4.14 and 0.4.13 on 3 of the 65 images. The set's registered P-mod-open figures, pooled, are those of 0.4.17 itself; the other figures, the combined ones included, are still those of the 0.4.12 runs."
+      "he": "{{heocr 0.4.19}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 f387c08e…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.18}} בכל הקלטים של {{PH1}}, {{PS-v1}} ו־{{P-mod-open}}, ולכן כל נתון נשאר ללא שינוי. {{heocr 0.4.18}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 8b778ffc…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.17}} בכל הקלטים של {{PH1}}, {{PS-v1}} ו־{{P-mod-open}}. {{heocr 0.4.17}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 7be3da77…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.16}}, {{0.4.15}}, {{0.4.14}}, {{0.4.13}} ו־{{0.4.12}} בכל הקלטים של {{PH1}} ו־{{PS-v1}}. ב־{{P-mod-open}} הטקסט שלה שונה מזה של {{0.4.16}}, הטקסט של {{0.4.16}} שונה מזה של {{0.4.15}}, והטקסט של {{0.4.15}} שונה מזה של {{0.4.14}} ו־{{0.4.13}} ב־{{3}} מתוך {{65}} התמונות. הנתונים הרשומים של {{P-mod-open}}, מצטברים, הם של {{0.4.17}} עצמה. שאר הנתונים של {{P-mod-open}} והנתונים המשולבים הם של {{0.4.19}} עצמה; הנתונים של {{PH1}} ו־{{PS-v1}} הם מהריצות של {{0.4.12}}.",
+      "en": "heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives exactly the same text output as heocr 0.4.18 on every input of PH1, PS-v1 and P-mod-open, so every figure is unchanged. heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives exactly the same text output as heocr 0.4.17 on every input of PH1, PS-v1 and P-mod-open. heocr 0.4.17 (the published wheel, SHA-256 7be3da77…) gives exactly the same text output as heocr 0.4.16, 0.4.15, 0.4.14, 0.4.13 and 0.4.12 on every input of PH1 and PS-v1. On P-mod-open its text differs from that of 0.4.16, 0.4.16's from that of 0.4.15, and 0.4.15's from that of 0.4.14 and 0.4.13 on 3 of the 65 images. The set's registered P-mod-open figures, pooled, are those of 0.4.17 itself. The other P-mod-open figures and the combined figures are 0.4.19's own; the PH1 and PS-v1 figures are those of the 0.4.12 runs."
     },
     "sections": {
       "wide": {
-        "he": "הנתונים הם של {{heocr 0.4.19}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 f387c08e…}}), בהגדרות ברירת המחדל, לפי מסמך ב־{{150}} המסמכים האלה. הטקסט שלה במסמכים האלה זהה בייט לבייט לזה של {{heocr 0.4.18}}, ושונה מזה של {{heocr 0.4.17}} ב־{{7}} מתוך {{150}} הצגות סריקה וב־{{8}} מתוך {{150}} הצגות דיגיטליות; הנתונים המוצגים לא השתנו עד שתי ספרות אחרי הנקודה. (מול {{heocr 0.4.16}} הטקסט שלה שונה, כמו זה של 0.4.17.)",
-        "en": "The figures are those of heocr 0.4.19 (the published wheel, SHA-256 f387c08e…), default settings, by document on these 150 documents. Its text on these documents is byte-identical to that of heocr 0.4.18, and differs from that of heocr 0.4.17 on 7 of 150 scan renderings and 8 of 150 digital renderings; the figures shown are unchanged to two decimals. (Against heocr 0.4.16 its text differs, as 0.4.17's did.)"
+        "he": "הנתונים הם של {{heocr 0.4.26}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 b4976c99…}}), בהגדרות ברירת המחדל, לפי מסמך ב־{{150}} המסמכים האלה.",
+        "en": "The figures are those of heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), default settings, by document on these 150 documents."
       },
       "literature": {
-        "he": "{{heocr 0.4.19}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 f387c08e…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.18}} ב־{{55}} העמודים הלא מנוקדים ({{PBY-H v1}}), ולכן העמודה הזאת לא השתנתה. ב־{{24}} העמודים המנוקדים ({{PBY-H v0.1}}) הטקסט שלה שונה מזה של 0.4.18 ב־{{20}} עמודים; הנתון המוצג, שגיאות תווים כולל ניקוד, הוא של 0.4.19 עצמה: 11.38% (מרווח 95% מ־8.86 עד 13.81%), לעומת 11.41% של 0.4.18 (הפרש מזווג -0.021 נקודות, מרווח -0.124 עד +0.067). {{heocr 0.4.18}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 8b778ffc…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.17}} בכל הקלטים של הסט הזה. בעמודים המנוקדים ({{PBY-H v0.1}}) {{heocr 0.4.17}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 7be3da77…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.16}}, {{0.4.15}}, {{0.4.14}}, {{0.4.13}} ו־{{0.4.12}}, ולכן הנתונים שם הם מהריצות של {{0.4.12}}. ב־{{55}} העמודים הלא מנוקדים ({{PBY-H v1}}) היא מפיקה בדיוק את אותו טקסט כמו {{0.4.16}} ו־{{0.4.15}}, והטקסט של {{0.4.15}} שונה מזה של {{0.4.14}} ב־{{28}} עמודים ומזה של {{0.4.13}} ב־{{29}}; העמודה הזאת עדיין מציגה את הנתון של הריצה של {{0.4.12}}, ובהשוואה המזווגת של {{0.4.15}} מול {{0.4.13}} לא סומן הבדל.",
-        "en": "heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives exactly the same text output as heocr 0.4.18 on the 55 unpointed pages (PBY-H v1), so that column is unchanged. On the 24 pointed pages (PBY-H v0.1) its text differs from 0.4.18's on 20 pages; the figure shown, character errors with points included, is that of 0.4.19 itself: 11.38% (95% interval 8.86 to 13.81%), against 11.41% for 0.4.18 (paired difference -0.021 points, interval -0.124 to +0.067). heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives exactly the same text output as heocr 0.4.17 on every input of this set. On the pointed pages (PBY-H v0.1) heocr 0.4.17 (the published wheel, SHA-256 7be3da77…) gives exactly the same text output as heocr 0.4.16, 0.4.15, 0.4.14, 0.4.13 and 0.4.12, so those figures are those of the 0.4.12 runs. On the 55 unpointed pages (PBY-H v1) it gives exactly the same text output as 0.4.16 and 0.4.15, and 0.4.15's text differs from 0.4.14's on 28 pages and from 0.4.13's on 29; that column still shows the 0.4.12 run's figure, and the paired comparison of 0.4.15 with 0.4.13 flags no difference."
+        "he": "{{heocr 0.4.19}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 f387c08e…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.18}} ב־{{55}} העמודים הלא מנוקדים ({{PBY-H v1}}), ולכן העמודה הזאת לא השתנתה. ב־{{24}} העמודים המנוקדים ({{PBY-H v0.1}}) הטקסט שלה שונה מזה של 0.4.18 ב־{{20}} עמודים; הנתון המוצג, שגיאות תווים כולל ניקוד, הוא של 0.4.19 עצמה: 11.38% (מרווח 95% מ־8.86 עד 13.81%), לעומת 11.41% של 0.4.18 (הפרש מזווג -0.021 נקודות, מרווח -0.124 עד +0.067). {{heocr 0.4.18}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 8b778ffc…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.17}} בכל הקלטים של הסט הזה. בעמודים המנוקדים ({{PBY-H v0.1}}) {{heocr 0.4.17}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 7be3da77…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.16}}, {{0.4.15}}, {{0.4.14}}, {{0.4.13}} ו־{{0.4.12}}, ולכן הנתונים שם הם מהריצות של {{0.4.12}}. ב־{{55}} העמודים הלא מנוקדים ({{PBY-H v1}}) היא מפיקה בדיוק את אותו טקסט כמו {{0.4.16}} ו־{{0.4.15}}, והטקסט של {{0.4.15}} שונה מזה של {{0.4.14}} ב־{{28}} עמודים ומזה של {{0.4.13}} ב־{{29}}; הנתונים בעמודה הזאת הם של {{0.4.19}} עצמה, ובהשוואה המזווגת של {{0.4.15}} מול {{0.4.13}} לא סומן הבדל.",
+        "en": "heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives exactly the same text output as heocr 0.4.18 on the 55 unpointed pages (PBY-H v1), so that column is unchanged. On the 24 pointed pages (PBY-H v0.1) its text differs from 0.4.18's on 20 pages; the figure shown, character errors with points included, is that of 0.4.19 itself: 11.38% (95% interval 8.86 to 13.81%), against 11.41% for 0.4.18 (paired difference -0.021 points, interval -0.124 to +0.067). heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives exactly the same text output as heocr 0.4.17 on every input of this set. On the pointed pages (PBY-H v0.1) heocr 0.4.17 (the published wheel, SHA-256 7be3da77…) gives exactly the same text output as heocr 0.4.16, 0.4.15, 0.4.14, 0.4.13 and 0.4.12, so those figures are those of the 0.4.12 runs. On the 55 unpointed pages (PBY-H v1) it gives exactly the same text output as 0.4.16 and 0.4.15, and 0.4.15's text differs from 0.4.14's on 28 pages and from 0.4.13's on 29; the figures in that column are 0.4.19's own, and the paired comparison of 0.4.15 with 0.4.13 flags no difference."
       },
       "old-books": {
-        "he": "{{heocr 0.4.19}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 f387c08e…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.18}} בכל הקלטים של הסט הזה, ולכן כל נתון נשאר ללא שינוי. {{heocr 0.4.18}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 8b778ffc…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.17}} בכל הקלטים של הסט הזה. בכל האזורים בתמונות של הקבוצה הזאת {{heocr 0.4.17}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 7be3da77…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.16}} ו־{{0.4.15}}. ב־{{16}} מתוך {{30}} האזורים הטקסט של {{0.4.15}} שונה מזה של {{0.4.14}} ו־{{0.4.13}}, ובשאר הוא בדיוק אותו טקסט כמו של {{0.4.14}}, {{0.4.13}} ו־{{0.4.12}}. הנתונים הם עדיין מהריצות של {{0.4.12}}; בהשוואה המזווגת של {{0.4.15}} מול {{0.4.13}} בקבוצה הזאת לא סומן הבדל.",
-        "en": "heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives exactly the same text output as heocr 0.4.18 on every input of this set, so every figure is unchanged. heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives exactly the same text output as heocr 0.4.17 on every input of this set. On every image region of this set heocr 0.4.17 (the published wheel, SHA-256 7be3da77…) gives exactly the same text output as heocr 0.4.16 and 0.4.15. On 16 of the 30 regions 0.4.15's text differs from that of 0.4.14 and 0.4.13, and on the rest it is exactly the same as 0.4.14, 0.4.13 and 0.4.12. The figures are still those of the 0.4.12 runs; the paired comparison of 0.4.15 with 0.4.13 on this set flags no difference."
+        "he": "{{heocr 0.4.19}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 f387c08e…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.18}} בכל הקלטים של הסט הזה, ולכן כל נתון נשאר ללא שינוי. {{heocr 0.4.18}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 8b778ffc…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.17}} בכל הקלטים של הסט הזה. בכל האזורים בתמונות של הקבוצה הזאת {{heocr 0.4.17}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 7be3da77…}}) מפיקה בדיוק את אותו טקסט כמו {{heocr 0.4.16}} ו־{{0.4.15}}. ב־{{16}} מתוך {{30}} האזורים הטקסט של {{0.4.15}} שונה מזה של {{0.4.14}} ו־{{0.4.13}}, ובשאר הוא בדיוק אותו טקסט כמו של {{0.4.14}}, {{0.4.13}} ו־{{0.4.12}}. הנתונים הם של {{0.4.19}} עצמה; בהשוואה המזווגת של {{0.4.15}} מול {{0.4.13}} בקבוצה הזאת לא סומן הבדל.",
+        "en": "heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives exactly the same text output as heocr 0.4.18 on every input of this set, so every figure is unchanged. heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives exactly the same text output as heocr 0.4.17 on every input of this set. On every image region of this set heocr 0.4.17 (the published wheel, SHA-256 7be3da77…) gives exactly the same text output as heocr 0.4.16 and 0.4.15. On 16 of the 30 regions 0.4.15's text differs from that of 0.4.14 and 0.4.13, and on the rest it is exactly the same as 0.4.14, 0.4.13 and 0.4.12. The figures are 0.4.19's own; the paired comparison of 0.4.15 with 0.4.13 on this set flags no difference."
       }
     }
   },
@@ -1314,7 +1314,7 @@
       }
     },
     "ph1|heocr|all": {
-      "evaluations": 28,
+      "evaluations": 31,
       "interval": [
         0.3752676975067293,
         0.9753894233116851
@@ -1334,7 +1334,7 @@
       "value": 0.6441136671177267
     },
     "ph1|heocr|all_o": {
-      "evaluations": 28,
+      "evaluations": 31,
       "interval": [
         0.40373389564636,
         1.106906104679925
@@ -1354,7 +1354,7 @@
       "value": 0.7193400836623792
     },
     "ph1|heocr|phone": {
-      "evaluations": 28,
+      "evaluations": 31,
       "interval": [
         0.5701189484051822,
         1.5472363372394482
@@ -1374,7 +1374,7 @@
       "value": 1.0178753936966816
     },
     "ph1|heocr|phone_o": {
-      "evaluations": 28,
+      "evaluations": 31,
       "interval": [
         0.6262846088743804,
         1.7554729450640232
@@ -1394,7 +1394,7 @@
       "value": 1.150031387319523
     },
     "ph1|heocr|scanner": {
-      "evaluations": 28,
+      "evaluations": 31,
       "interval": [
         0.13849020496550335,
         0.3837102220403152
@@ -1414,7 +1414,7 @@
       "value": 0.24081742888008642
     },
     "ph1|heocr|scanner_o": {
-      "evaluations": 28,
+      "evaluations": 31,
       "interval": [
         0.13290240734587852,
         0.43171006681881924
@@ -3834,7 +3834,7 @@
       }
     },
     "psv1|heocr|all": {
-      "evaluations": 32,
+      "evaluations": 35,
       "interval": [
         2.217692720792853,
         5.620510881892315
@@ -3854,7 +3854,7 @@
       "value": 3.6615083153293475
     },
     "psv1|heocr|all_o": {
-      "evaluations": 32,
+      "evaluations": 35,
       "interval": [
         2.3702969504014737,
         5.981434198285929
@@ -3874,7 +3874,7 @@
       "value": 3.9243305464679508
     },
     "psv1|heocr|angle": {
-      "evaluations": 32,
+      "evaluations": 35,
       "interval": [
         3.3561389037152054,
         12.694354487434426
@@ -3894,7 +3894,7 @@
       "value": 6.9905709357048345
     },
     "psv1|heocr|angle_o": {
-      "evaluations": 32,
+      "evaluations": 35,
       "interval": [
         3.852822860313497,
         13.321952453211939
@@ -3914,7 +3914,7 @@
       "value": 7.53261440284341
     },
     "psv1|heocr|crumpled": {
-      "evaluations": 32,
+      "evaluations": 35,
       "interval": [
         2.2447924484248096,
         3.8218975771364705
@@ -3934,7 +3934,7 @@
       "value": 2.9091091795206756
     },
     "psv1|heocr|crumpled_o": {
-      "evaluations": 32,
+      "evaluations": 35,
       "interval": [
         2.315612201936694,
         3.985929474729164
@@ -3954,7 +3954,7 @@
       "value": 3.0090068258007188
     },
     "psv1|heocr|flat": {
-      "evaluations": 32,
+      "evaluations": 35,
       "interval": [
         0.5540631296171927,
         8.867822318526544
@@ -3974,7 +3974,7 @@
       "value": 3.3026846874005598
     },
     "psv1|heocr|flat_o": {
-      "evaluations": 32,
+      "evaluations": 35,
       "interval": [
         0.6365113759479957,
         9.173733420308764
@@ -3994,7 +3994,7 @@
       "value": 3.4876206631931828
     },
     "psv1|heocr|lowlight": {
-      "evaluations": 32,
+      "evaluations": 35,
       "interval": [
         0.9378575581940616,
         1.9936356404136835
@@ -4014,7 +4014,7 @@
       "value": 1.4436684586913195
     },
     "psv1|heocr|lowlight_o": {
-      "evaluations": 32,
+      "evaluations": 35,
       "interval": [
         1.0623097471578555,
         2.30799840827696

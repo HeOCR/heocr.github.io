@@ -1,5 +1,5 @@
 """Build the dataset catalog page (datasets.html, en/datasets.html) and the home page's summary of it,
-from pinned release metadata.
+from pinned release metadata. The page's text section comes from build_htext.py (once a page of its own, htext.html).
 
 Site review 2, ARCH-01: the full catalog moved from the home page to its own page; home keeps the totals,
 one card per group and a link to the catalog.
@@ -32,6 +32,7 @@ GROUPS = {
     "text": {"en": "Text corpora", "he": "מאגרי טקסט"},
     "synthetic": {"en": "Synthetic and mixed training data", "he": "נתוני אימון סינתטיים ומשולבים"},
     "benchmarks": {"en": "Benchmarks", "he": "מאגרי הערכה"},
+    "tests": {"en": "Test files for developers", "he": "קובצי בדיקה למפתחים"},
     "contributors": {"en": "For contributors", "he": "למתנדבים"},
 }
 COPY = {
@@ -40,19 +41,21 @@ COPY = {
         "source": "Catalog as of {date}; totals as of {totals_date}. Rights and permitted uses are stated with each release.",
         "partial_scope": "part {scope} only",
         "unverified": "Not yet verified: the 9,880 images of nonlegislative-phone-heavy-v1 (taken from the catalog) and the 95 pages of phone photos (in the source-page floor).",
-        "coverage": "The dataset count includes superseded releases and collections. Images count every published release once: line-image pairs (real and synthetic) and page images; merged unions and copies are not counted again. Text lines are the three htext releases’ own totals, as on the htext page. Source pages are a floor: only some datasets state them.",
+        "coverage": "The dataset count includes superseded releases and collections. Images count every published release once: line-image pairs (real and synthetic) and page images; merged unions and copies are not counted again. Text lines are the three htext releases’ own totals, as in the text corpora section. Source pages are a floor: only some datasets state them.",
         "stats": {"datasets": "datasets", "documents": "documents or works", "pages": "source pages",
                   "images": "images", "lines": "lines", "text_lines": "text lines", "pages_min": "source pages (at least)", "words": "words", "characters": "characters", "bytes": "bytes"},
         "one_document": "document or work",
+        "credits": "Credits",
         "approval": "Access requires approval",
         "current": "Current release",
+        "older": "Older version",
         "superseded": "Superseded (kept for reproducibility)",
         "withdrawn": "Withdrawn",
         "pending": "Publication pending",
         "versions": "Versions",
         "experimental": "EXPERIMENTAL",
-        "synthetic_policy": "We generate Hebrew lines and pages in print and handwriting and release them under CC0 1.0 for training and development only, while reserving benchmark evaluation for held-out examples from real documents.",
-        "synthetic_note": "In handwriting, synthetic data already improves results on a real test set held out from training: the handwriting reader in heocr 0.4.19, heocr-reader-handwriting v1.2, was trained mainly on lines made by our handwriting generators (64,000, then 24,000 more), plus 557 real lines from Pinkas and 261 other real modern lines. On the ivrit.ai set, heocr 0.4.19 has 32.0% character errors, against 61.2% for heocr 0.4.8.4. In print, our best results still come from training on images of real lines and their transcriptions.",
+        "synthetic_policy": "We generate Hebrew lines and pages in print and handwriting and release them under open licences (CC0 1.0 or Creative Commons, stated with each release) for training and development only, while reserving benchmark evaluation for held-out examples from real documents.",
+        "synthetic_note": "In handwriting, synthetic data already improves results on a real test set held out from training: the handwriting reader in heocr 0.4.26, heocr-reader-handwriting v1.2, was trained mainly on lines made by our handwriting generators (64,000, then 24,000 more), plus 557 real lines from Pinkas and 261 other real modern lines. On the ivrit.ai set, heocr 0.4.26 with default settings has 27.6% character errors, against 61.2% for heocr 0.4.8.4. In print, our best results still come from training on images of real lines and their transcriptions.",
         "by_source": {"real": "Real image datasets by source", "text": "Text corpora by source"},
         "legacy": "Also on GitHub",
         "hash": "Archive of scanned Hebrew handwriting",
@@ -66,19 +69,21 @@ COPY = {
         "source": "הקטלוג מעודכן ל-{date}; הסכומים מעודכנים ל-{totals_date}. תנאי השימוש וזכויות היוצרים מפורטים לצד כל גרסה.",
         "partial_scope": "חלק {scope} בלבד",
         "unverified": "טרם אומתו: 9,880 התמונות של nonlegislative-phone-heavy-v1 (נלקחו מהקטלוג) ו־95 עמודי צילומי הטלפון (שנכללים ברף התחתון של עמודי המקור).",
-        "coverage": "מספר המאגרים כולל גם גרסאות שהוחלפו ואוספים מאוחדים. התמונות סופרות כל גרסה שפורסמה פעם אחת: זוגות שורה־ותמונה (אמיתיים וסינתטיים) ותמונות עמודים; איחודים והעתקים אינם נספרים שוב. שורות הטקסט הן סכומי שלוש גרסאות htext עצמן, כמו בעמוד htext. עמודי המקור הם רף תחתון: רק חלק מהמאגרים מציינים אותם.",
+        "coverage": "מספר המאגרים כולל גם גרסאות שהוחלפו ואוספים מאוחדים. התמונות סופרות כל גרסה שפורסמה פעם אחת: זוגות שורה־ותמונה (אמיתיים וסינתטיים) ותמונות עמודים; איחודים והעתקים אינם נספרים שוב. שורות הטקסט הן סכומי שלוש גרסאות htext עצמן, כמו בחלק של מאגרי הטקסט. עמודי המקור הם רף תחתון: רק חלק מהמאגרים מציינים אותם.",
         "stats": {"datasets": "מאגרים", "documents": "מסמכים או יצירות", "pages": "עמודי מקור",
                   "images": "תמונות", "lines": "שורות", "text_lines": "שורות טקסט", "pages_min": "עמודי מקור (לפחות)", "words": "מילים", "characters": "תווים", "bytes": "בתים"},
         "one_document": "מסמך או יצירה",
+        "credits": "קרדיטים",
         "approval": "הגישה דורשת אישור",
         "current": "הגרסה העדכנית",
+        "older": "גרסה ישנה יותר",
         "superseded": "גרסה שהוחלפה (נשמרת לצורך שחזור)",
         "withdrawn": "הוסרה",
         "pending": "טרם פורסם",
         "versions": "גרסאות",
         "experimental": "ניסיוני",
-        "synthetic_policy": "אנחנו מייצרים שורות ועמודים בעברית בדפוס ובכתב יד ומפרסמים אותם בתנאי CC0 1.0 לאימון ולפיתוח בלבד, ובמדדי הביצועים משתמשים רק בדוגמאות ממסמכים אמיתיים שנשמרו בנפרד מנתוני האימון.",
-        "synthetic_note": "בכתב יד, נתונים סינתטיים כבר משפרים את התוצאות על סט מבחן אמיתי שהופרד מהאימון: קורא כתב היד של heocr 0.4.19, heocr-reader-handwriting v1.2, אומן בעיקר על שורות שיצרו מחוללי כתב היד שלנו (64,000, ואחריהן עוד 24,000), ועוד 557 שורות אמיתיות מ-Pinkas ו-261 שורות אמיתיות מודרניות אחרות. על סט ivrit.ai שיעור שגיאות התווים של heocr 0.4.19 הוא 32.0%, לעומת 61.2% ב-heocr 0.4.8.4. בדפוס, התוצאות הטובות ביותר שלנו עדיין מגיעות מאימון על תמונות של שורות אמיתיות ותמלולן.",
+        "synthetic_policy": "אנחנו מייצרים שורות ועמודים בעברית בדפוס ובכתב יד ומפרסמים אותם ברישיונות פתוחים (CC0 1.0 או Creative Commons, כמצוין בכל גרסה) לאימון ולפיתוח בלבד, ובמדדי הביצועים משתמשים רק בדוגמאות ממסמכים אמיתיים שנשמרו בנפרד מנתוני האימון.",
+        "synthetic_note": "בכתב יד, נתונים סינתטיים כבר משפרים את התוצאות על סט מבחן אמיתי שהופרד מהאימון: קורא כתב היד של heocr 0.4.26, heocr-reader-handwriting v1.2, אומן בעיקר על שורות שיצרו מחוללי כתב היד שלנו (64,000, ואחריהן עוד 24,000), ועוד 557 שורות אמיתיות מ-Pinkas ו-261 שורות אמיתיות מודרניות אחרות. על סט ivrit.ai שיעור שגיאות התווים של heocr 0.4.26 בהגדרות ברירת המחדל הוא 27.6%, לעומת 61.2% ב-heocr 0.4.8.4. בדפוס, התוצאות הטובות ביותר שלנו עדיין מגיעות מאימון על תמונות של שורות אמיתיות ותמלולן.",
         "by_source": {"real": "מאגרי תמונות לפי מקור", "text": "מאגרי טקסט לפי מקור"},
         "legacy": "מאגרים נוספים ב־GitHub",
         "hash": "ארכיון סריקות של כתבי יד בעברית",
@@ -110,6 +115,9 @@ LICENSES = {
     "cbs": {"en": "CBS use licence; credit to the Israel Central Bureau of Statistics is required. CC0 manifest and annotations.",
             "he": "רישיון השימוש של הלשכה המרכזית לסטטיסטיקה; נדרש ציון המקור. הרשימה והתיוגים ב־CC0."},
 }
+# A link to something inside a closed <details> (an old htext.html#... address, too) opens it first.
+OPEN_TARGET = """<script>(function(){function show(){var t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!t)return;var hidden=false;for(var d=t;d;d=d.parentElement)if(d.tagName==="DETAILS"&&!d.open){d.open=true;hidden=true}if(hidden)t.scrollIntoView()}addEventListener("hashchange",show);show()})()</script>
+"""
 HUB_ID = re.compile(r"HeOCR/[a-z0-9-]+")
 
 
@@ -136,8 +144,15 @@ def load_catalog() -> dict:
     for row in entries:
         if row["group"] not in GROUPS or row["license"] not in LICENSES:
             raise ValueError(f"Unknown catalog group or licence for {row['id']}")
-        if row.get("status") not in (None, "current", "superseded"):
+        if (tag := row.get("tag")) and not re.fullmatch(r"[a-z0-9.-]+", tag):
+            raise ValueError(f"Invalid tag for {row['id']}")
+        if row.get("status") not in (None, "current", "older", "superseded"):
             raise ValueError(f"Unexpected release status for {row['id']}")
+        if credits := row.get("credits"):
+            if set(credits) != {"en", "he"} or len(credits["en"]) != len(credits["he"]):
+                raise ValueError(f"Credits must match in both languages for {row['id']}")
+            if any(not c["text"] or not c.get("url", "https://").startswith("https://") for lang in credits for c in credits[lang]):
+                raise ValueError(f"Invalid credit for {row['id']}")
         if type(row.get("duplicates_sources", False)) is not bool:
             raise ValueError(f"Expected a boolean duplicates_sources for {row['id']}")
         if (path := row.get("release_path")) and not re.fullmatch(r"[a-z0-9.-]+(?:/[a-z0-9.-]+)*", path):
@@ -213,14 +228,16 @@ def sum_reported(entries: list[dict], key: str) -> int | None:
 def release_links(row: dict, *, model: bool = False, latest_only: bool = False) -> str:
     kind = "" if model else "datasets/"
     root = f"https://huggingface.co/{kind}{escape(row['id'], quote=True)}"
-    revision = row["version"] if model else row["revision"]
+    revision = row["version"] if model else row.get("tag") or row["revision"]
     url = root if row.get("access") == "manual" else f"{root}/tree/{revision}"
     if row.get("release_path") and row.get("access") != "manual":
         url += f'/{escape(row["release_path"], quote=True)}'
     links = [f'<a href="{url}">Hugging Face</a>']
+    withdrawn = {previous["label"] for previous in row.get("withdrawn_versions", [])}
     dois = row["dois"][-1:] if latest_only else row["dois"]
     for ref in dois:
-        label = "Zenodo" if len(dois) == 1 else f"Zenodo {ref['label']}"
+        # A record of a withdrawn version says which version it is, so it does not pass for the current one.
+        label = "Zenodo" if len(dois) == 1 and ref["label"] not in withdrawn else f"Zenodo {ref['label']}"
         links.append(f'<a href="https://doi.org/{ref["id"]}">{escape(label)}</a>')
     return " ".join(links)
 
@@ -272,6 +289,16 @@ def earlier_links(row: dict) -> list[str]:
     ]
 
 
+def credits_html(row: dict, lang: str) -> str:
+    """The people and projects a release's licence or thanks require us to name, shown on its card."""
+    if not (credits := row.get("credits")):
+        return ""
+    items = "".join(
+        "<li>" + (f'<a href="{escape(c["url"], quote=True)}">{escape(c["text"])}</a>' if c.get("url") else escape(c["text"])) + "</li>"
+        for c in credits[lang])
+    return f'        <div class="catalog-licence">{escape(COPY[lang]["credits"])}:<ul>{items}</ul></div>\n'
+
+
 def card(row: dict, lang: str, relatives: list[dict] | None = None) -> str:
     stats = []
     for key, value in {**row["counts"], **row.get("release_counts", {})}.items():
@@ -294,7 +321,7 @@ def card(row: dict, lang: str, relatives: list[dict] | None = None) -> str:
         f'        <h4><bdi dir="ltr">{escape(row["title"])}</bdi></h4>',
         f'        <p>{escape(row["description"][lang])}</p>',
         f'        <div class="catalog-licence">{escape(" · ".join(details))}{edition_html}</div>',
-        stats_html
+        credits_html(row, lang) + stats_html
         + f'        <div class="row" dir="ltr">{release_links(row, latest_only=True)}</div>',
         version_history(row, relatives or [], lang) + '      </article>',
     ])
@@ -356,7 +383,7 @@ def catalog(data: dict, lang: str, *, summary: bool) -> str:
         if row.get("status") != "superseded" and not row.get("duplicates_sources")
     ]
     totals_file = json.loads((Path(__file__).resolve().parents[1] / "datasets" / "site-totals.json").read_text(encoding="utf-8"))
-    htext_lines = sum(by_id[f"HeOCR/htext-{name}"]["counts"]["lines"] for name in ("cc0", "by", "by-sa"))     # the same total as htext.html
+    htext_lines = sum(by_id[f"HeOCR/htext-{name}"]["counts"]["lines"] for name in ("cc0", "by", "by-sa"))     # the same total as in the text section
     fields = [("datasets", len(entries)), ("images", totals_file["images"]), ("text_lines", htext_lines),
               ("pages_min", totals_file["source_pages_at_least"])]
     totals = " · ".join(statistic(name, count, lang) for name, count in fields if count is not None)
@@ -398,7 +425,13 @@ def catalog(data: dict, lang: str, *, summary: bool) -> str:
         else:
             lines.append(f'    <h3 id="{key}">{title}</h3>')
         rows = [row for row in entries if row["group"] == key]
-        if slots := data["collections"].get(key):
+        if key == "text":        # the three releases as cards; every source, its versions, rights and credits come from htext's own records
+            import build_htext
+            slots = data["collections"][key]
+            lines.append(build_htext.intro(lang, data))
+            lines.extend(collection_section([row for row in rows if row["id"] in {slot["id"] for slot in slots}], slots, [], "", lang))
+            lines.append(build_htext.section(lang, data))
+        elif slots := data["collections"].get(key):
             components = [
                 (
                     f"https://huggingface.co/datasets/{part['id']}/tree/{by_id[part['id']]['revision']}/{part['path']}",
@@ -435,18 +468,17 @@ def page(data: dict, lang: str) -> str:
         shell.head(lang, escape(t["title"]), escape(t["desc"]), "datasets"),
         shell.header(lang, "datasets"),
         shell.page_head(escape(t["title"]), f'<p class="lede">{escape(t["desc"])}</p>' + cta.datasets_lead(lang)),
+        shell.toc(lang, [(key, escape(group[lang]), None) for key, group in GROUPS.items()]),
         '<main id="main" class="wrap home">\n',
         catalog(data, lang, summary=False), "\n",
         "</main>\n",
-        shell.footer(['<p><a href="./">HeOCR</a></p>'], lang),
+        shell.footer(lang),
+        OPEN_TARGET,
         shell.tail(lang),
     ])
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
+def write(check: bool) -> None:
     data = load_catalog()
     stale = []
     outputs = [(path, render(data, language, path.read_text(encoding="utf-8"))) for language, path in HOME.items()]
@@ -454,12 +486,18 @@ def main() -> None:
     for path, expected in outputs:
         current = path.read_text(encoding="utf-8") if path.exists() else None
         if expected != current:
-            if args.check:
+            if check:
                 stale.append(str(path.relative_to(ROOT)))
             else:
                 path.write_text(expected, encoding="utf-8")
     if stale:
         raise SystemExit("Stale dataset pages: " + ", ".join(stale))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    write(parser.parse_args().check)
 
 
 if __name__ == "__main__":

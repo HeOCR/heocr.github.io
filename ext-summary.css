@@ -101,6 +101,9 @@
 /* HeOCR's figure: ✦ marks the primary figure, as everywhere on the site */
 .xs-ours { display: flex; flex-direction: column; gap: 1px; }
 .xs-figure { display: inline-flex; align-items: baseline; gap: 5px; font: 700 1.08rem/1.3 var(--font-body); }
+.xs-row-name, .xs-defaults { font-size: var(--fs-micro); line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
+.xs-row-name { color: var(--text); }
+.xs-defaults { color: var(--muted); }
 .xs-primary { color: var(--accent); font-weight: 700; font-size: 0.86em; }
 .xs-metric { font-size: var(--fs-micro); color: var(--muted); line-height: 1.35; }
 .xs-name, .xs-desc, .xs-metric { white-space: normal; overflow-wrap: anywhere; }
@@ -183,6 +186,8 @@
   .xs-row { grid-template-areas: "status place open" "bench bench bench" "ours ours ours" "gap gap gap"; }
   .xs-name { font-size: 0.95rem; }
   .xs-detail :is(th, td) { padding: 6px 8px; }
+  .xs .xs-detail tbody th[scope="row"] { white-space: normal; }
+  .xs .xs-detail table:has(tbody td:first-child) :is(th, td):first-child { width: 1%; min-width: 0; }  /* the place column: as narrow as its word */
 }
 @media (prefers-reduced-motion: reduce) { .xs-open svg { transition: none; } }
 

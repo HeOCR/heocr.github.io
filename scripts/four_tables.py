@@ -28,6 +28,7 @@ RELEASE_CHECK = ROOT / "benchmarks" / "release-0.4.12.json"
 EXTERNAL = ROOT / "benchmarks" / "external-benchmarks.json"
 HANDWRITING = ROOT / "benchmarks" / "handwriting.json"     # one set made by others: modern handwritten lines
 TABLE_SCANS = ROOT / "benchmarks" / "table-scans.json"   # tables printed and scanned (our held-out table-scans v1)
+PRINT_RELEASE = ROOT / "benchmarks" / "print-release.json"   # our release on old books and literature, and its row with defaults
 BORN_DIGITAL = ROOT / "benchmarks" / "born-digital.json"   # Office files read as files (Office v1 small set)
 BORN_DIGITAL_PDF = ROOT / "benchmarks" / "born-digital-pdf.json"  # PDF files with their text inside (PDF-D T small set)
 e = tables.e
@@ -89,10 +90,10 @@ TEXT = {
         "unpointed": "Unpointed", "pointed": "Pointed", "lit_show": "Show", "lit_both": "Both",
         "pbyh_intro": "Pages from public-domain Hebrew works in Project Ben-Yehuda, from printed books imaged from Internet Archive or Wikimedia Commons scans of the exact editions. The text has no vowel marks, and vowel marks and cantillation are removed from both sides before scoring.",
         "pbyh_intervals": "Intervals are 95%, from resampling works (28) and, separately, printed books (12). Pooled page CER, vowel marks and cantillation removed from both sides.",
-        "lit_favours": "Both heocr figures measure the full system, with the print kind selected. Other families are represented by the reader with the lowest error on the unpointed pages.",
+        "lit_favours": "Both heocr rows measure the full system: one with the print kind selected, one with default settings. Other families are represented by the reader with the lowest error on the unpointed pages.",
         "notes": "Notes ({n})",
         "c1_v01_order": "P-mod-open v0.1 uses corrected reference line order and line breaks for every reader in the ordered figures. One person made the correction after seeing earlier pooled results, without seeing model output or page-level results. There was no second check. The order-free figures use the original reference lines.",
-        "ours_tag": "print kind chosen", "ours_old_kind": "Print kind chosen: old print.", "ours_lit_kind": "Print kind chosen: literature; pointed column: pointed.",
+        "ours_tag": "print kind chosen", "defaults_tag": "defaults", "ours_old_kind": "Print kind chosen: old print.", "ours_lit_kind": "Print kind chosen: literature; pointed column: pointed.",
         "ours_old_about": "heocr as a system, with old print named by the user. Its figures on this set are in preparation.",
         "ours_lit_about": "heocr as a system, with literature named by the user: unpointed for one column, pointed for the other. Its figures on these sets are in preparation.",
         "defaults": "{name}, defaults", "best": "Lowest measured error or highest measured recall in this column",
@@ -134,10 +135,10 @@ TEXT = {
         "unpointed": "ללא ניקוד", "pointed": "מנוקד", "lit_show": "הצגה", "lit_both": "שניהם",
         "pbyh_intro": "עמודים מיצירות ספרות עבריות (ללא ניקוד) מפרויקט בן-יהודה, שמקורם בסריקות של המהדורות המקוריות ב-Internet Archive וב-Wikimedia Commons. לפני חישוב הציונים הוסרו סימני ניקוד וטעמים הן מטקסט המקור והן מפלט המנועים.",
         "pbyh_intervals": "רווחי הסמך הם ברמת ביטחון של 95%, וחושבו בשתי דרכים: לפי יצירות (28 יצירות) ובנפרד לפי ספרים (12 ספרים). שיעור השגיאות (CER) מחושב במצטבר לפי עמוד, לאחר הסרת סימני ניקוד וטעמים משני הצדדים.",
-        "lit_favours": "שני הנתונים של heocr מתייחסים למערכת המלאה, עם בחירה של סוג הדפוס. בכל משפחה אחרת מוצג המנוע עם שיעור השגיאות הנמוך ביותר בעמודים ללא ניקוד.",
+        "lit_favours": "שתי השורות של heocr מתייחסות למערכת המלאה: אחת עם בחירה של סוג הדפוס, ואחת בהגדרות ברירת המחדל. בכל משפחה אחרת מוצג המנוע עם שיעור השגיאות הנמוך ביותר בעמודים ללא ניקוד.",
         "notes": "הערות ({n})",
         "c1_v01_order": "במדדים הכוללים סדר של P-mod-open v0.1, סדר השורות ומעברי השורה בתמלילי הייחוס תוקנו עבור כל המנועים. אדם אחד ערך את התיקון לאחר שראה תוצאות מצטברות קודמות, בלי לראות פלט של מודל או תוצאות לפי עמוד. לא נערכה בדיקה נוספת. המדדים ללא סדר משתמשים בשורות הייחוס המקוריות.",
-        "ours_tag": "סוג הדפוס נבחר", "ours_old_kind": "סוג הדפוס שנבחר: ישן.", "ours_lit_kind": "סוג הדפוס שנבחר: ספרות; בעמודה המנוקדת: מנוקד.",
+        "ours_tag": "סוג הדפוס נבחר", "defaults_tag": "ברירות מחדל", "ours_old_kind": "סוג הדפוס שנבחר: ישן.", "ours_lit_kind": "סוג הדפוס שנבחר: ספרות; בעמודה המנוקדת: מנוקד.",
         "ours_old_about": "heocr כמערכת, כשהמשתמש מציין שזה דפוס ישן. הנתונים שלו על הקבוצה הזו בהכנה.",
         "ours_lit_about": "heocr כמערכת, כשהמשתמש מציין שזו ספרות: ללא ניקוד לעמודה אחת, ומנוקדת לאחרת. הנתונים שלו על הקבוצות האלה בהכנה.",
         "defaults": "{name}, ברירות מחדל", "best": "שיעור השגיאות הנמוך ביותר או שיעור השדות הנכון הגבוה ביותר שנמדדו בעמודה",
@@ -159,6 +160,15 @@ LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open":
           # the table containers of the page before the four sections
           "ph1-systems": ("modern", "office"), "psv1-systems": ("modern", "hard"), "p-mod-open-table": ("modern", "official"),
           "pby-h-open-table": ("literature", None), "pby-h-pointed-table": ("literature", None)}
+
+
+# The page's date and the newest published engine. Each row still names the version it was measured on.
+NEWEST_VERSION = {
+    "he": '<p class="note">עודכן ב־<bdi dir="ltr">26.12.2026</bdi>. בכל שורה כתובה הגרסה שנמדדה. '
+          'הגרסה החדשה ביותר היא <bdi dir="ltr">heocr 0.4.26</bdi>.</p>',
+    "en": '<p class="note">Updated 26 December 2026. Each row names the version that was measured. The newest version '
+          'is heocr 0.4.26.</p>',
+}
 
 
 def load_combined(path: Path = COMBINED) -> dict:
@@ -216,13 +226,25 @@ def old_capture(scores, reader, column):
     return _from_counts(edits, chars)
 
 
+def registered_of(docs, column, system, measure, data, config, scores, combined):
+    """A single set's registered (pooled) figure. Ours is the measured release's own where the combined file names one: a figure
+    it doesn't have is left out, never an earlier release's."""
+    if docs == "all":
+        return None
+    release = combined.get("heocr_release")
+    if system == HEOCR and release:
+        value = release["registered"].get(docs, {}).get(column, {}).get(measure)
+        return None if value is None else {"value": Fraction(str(value))}
+    return published(docs, column, system, measure, data, config, scores)
+
+
 def figure_of(docs, column, system, measure, data, config, scores, combined):
     """scorer's combined file first; for a single set it doesn't cover, the published figure; else its status."""
     entry = combined.get("views", {}).get(docs, {}).get("columns", {}).get(column, {}).get(system, {})
     given = entry.get(measure)
     if given:
         if "ratio" in given:
-            registered = published(docs, column, system, measure, data, config, scores) if docs != "all" else None
+            registered = registered_of(docs, column, system, measure, data, config, scores, combined)
             return {"value": Fraction(str(given["ratio"])), "interval": [100 * x for x in given["ci95"]] if "ci95" in given else None,
                     "capped": entry.get("capped_captures", {}).get(measure) if column == "all" else None,
                     "registered": registered and registered["value"]}
@@ -263,7 +285,7 @@ def combined_detail(lang, figure):
 
 
 def short(name):
-    return f'<bdi dir="ltr">{e(name)}</bdi>'
+    return f'<bdi dir="{ext_summary.direction(name)}">{e(name)}</bdi>'
 
 
 def runs_version(data):
@@ -288,16 +310,23 @@ def behind_icon(full, about=""):
     return f'<small class="benchmark-fraction">{full}</small>{about}'
 
 
-def system_label(lang, data, config, system):
+def system_label(lang, data, config, system, release=None):
+    """``release``: the heocr release a section was measured on, when it isn't the page's (its version, line reader and note)."""
     sys_id, _ = SYSTEMS[system]
     entry = {s["id"]: s for s in data["systems"]}[sys_id]
     ours = system == HEOCR
+    version, note = data["heocr_version"], runs_note(data)
+    if ours and release:
+        old_reader, reader = release["reader"]
+        entry = {**entry, "name": {k: v.replace(version, release["version"]) for k, v in entry["name"].items()},
+                 "parts": {**entry["parts"], "recognizer": {k: v.replace(old_reader, reader) for k, v in entry["parts"]["recognizer"].items()}}}
+        version, note = release["version"], release["note"]
     full = tables.rich(entry["name"][lang])
     if entry.get("about"):                                                    # a service: model and request settings
         about = behind_icon(full, f'<small class="benchmark-fraction">{tables.rich(entry["about"][lang])}</small>')
     else:
-        about = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, entry["parts"], entry.get("note") or (runs_note(data) if ours else None)))
-    name = short(f'heocr {data["heocr_version"]}' if ours else NAMES[system])
+        about = behind_icon(full, tables.parts_detail(tables.STR[lang], lang, entry["parts"], entry.get("note") or (note if ours else None)))
+    name = short(f'heocr {version}' if ours else NAMES[system])
     return entry, {"id": system, "name": name, "ours": ours, "family": entry.get("family"), "paid": bool(entry.get("paid")),
                    "partial": False, "about": about, "about_label": main_sets.TEXT[lang]["about"]}
 
@@ -373,12 +402,15 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
     columns = COLUMNS[docs]
     rows = []
     for system in SYSTEMS:
-        entry, row = system_label(lang, data, config, system)
+        entry, row = system_label(lang, data, config, system, combined.get("heocr_release"))
         row["figures"] = {c: figure_of(docs, c, system, measure, data, config, scores, combined) for c in columns}
         if system == HEOCR:      # 12-22: the evaluation count of each set behind our own figures (eval's counter, N = counted + pending)
             for figure in row["figures"].values():
                 if "interval" in figure:
                     figure["sets_n"] = set_counts(docs)
+            note = combined.get("views", {}).get(docs, {}).get("all_lines_note")      # 12-22: every system with all lines counted (eval)
+            if note and measure == "P":
+                row["about"] = f'<small class="benchmark-fraction">{e(note[lang])}</small>' + row["about"]
         if system in WHERE_MEASURED and not any("value" in figure for figure in row["figures"].values()):
             continue
         row["rank"] = row["figures"]["all"].get("value")
@@ -466,10 +498,13 @@ def best_model_row(lang, table_id, columns, entry):
     if entry.get("settings"):
         about.append(f'<small class="benchmark-fraction">{e(entry["settings"][lang])}</small>')
     first = next((figures[c]["value"] for c in columns if "value" in figures[c]), None)
+    if entry.get("overlap"):                  # possible overlap with training data: behind the asterisk, as on every row
+        about.insert(0, f'<small class="benchmark-fraction">* {e(entry["overlap"][lang])}</small>')
+    label = entry["name"][lang] if "name" in entry else BEST_MODEL_LABEL[lang].format(model=model)      # the release and the chosen print kind
     # The Hebrew label starts with "heocr", so its direction is set, not guessed: it reads from the right like the page.
-    name = f'<bdi dir="{"rtl" if lang == "he" else "ltr"}">{e(BEST_MODEL_LABEL[lang].format(model=model))}</bdi>'
+    name = f'<bdi dir="{"rtl" if lang == "he" else "ltr"}">{e(label)}</bdi>'
     return {"id": "heocr-best-model", "name": name, "ours": True, "best_model": True,
-            "family": None, "paid": False, "partial": False, "plain": "heocr", "visible": [], "notes": [],
+            "family": None, "paid": False, "partial": False, "plain": "heocr", "visible": [], "notes": [], "star": bool(entry.get("overlap")),
             "about": "".join(about), "about_label": main_sets.TEXT[lang]["about"], "figures": figures,
             "rank": first, "choice_rank": first}
 
@@ -542,6 +577,11 @@ def anchors(section):
     return "".join(f'<span class="legacy-anchor" id="{old}"></span>' for old, (target, _) in LEGACY.items() if target == section)
 
 
+def modern_version(data, combined):
+    """The heocr release the modern documents were measured on."""
+    return combined.get("heocr_release", {}).get("version", data["heocr_version"])
+
+
 def modern_section(lang, data, config, scores, combined):
     t, shared, rt = TEXT[lang], main_sets.TEXT[lang], main_sets.rel.T[lang]
     number = counts(data, scores, combined)
@@ -558,10 +598,10 @@ def modern_section(lang, data, config, scores, combined):
             above += "</p>"
             above += f'<p class="view-title">{e(t["choice_" + docs])} · {e(t["measure_" + measure])}</p>'
             if docs != "all" and measure == "P":
-                registered = published(docs, "all", HEOCR, measure, data, config, scores)
+                registered = registered_of(docs, "all", HEOCR, measure, data, config, scores, combined)
                 if registered:
                     figure = f'{float(100 * registered["value"]):.2f}%'
-                    above += f'<p class="note">{e(t["release_registered"].format(version=data["heocr_version"], figure=figure))}</p>'
+                    above += f'<p class="note">{e(t["release_registered"].format(version=modern_version(data, combined), figure=figure))}</p>'
             table = render(lang, f"modern-{docs}-{measure}", f'{t["choice_" + docs]} · {t["measure_" + measure]}', columns,
                            [e(t["col_" + c]) for c in columns], rows, lambda row, c: cell_html(lang, row, c), config["families"])
             views.append(f'<div class="view" data-docs="{docs}" data-measure="{measure}">{above}{table}</div>')
@@ -576,7 +616,7 @@ def modern_section(lang, data, config, scores, combined):
 
 # eval's wording, word for word; anything not written there needs eval's sign
 WIDE = {
-    "en": {"reader": "{{heocr-tess-modern v1.0}}, a fine-tune of Rivok's Tesseract model; on scans, the line reader {{heocr-reader-modern v1.0}} rereads the lines it can handle",
+    "en": {"reader": "{{heocr-tess-modern v1.0}}, a fine-tune of Rivok's Tesseract model; on scans, the line reader {{heocr-reader-modern v1.1}} rereads the lines it can handle",
            "title": "Real documents, simulated scan", "lower": "Character errors, lower is better.",
            "set": "474 pages from 325 documents by 236 publishers.",
            "notes": ("These are real published documents (PDF or Word). Each page was turned into an image and processed to look like a scan; no paper was scanned.",
@@ -584,7 +624,7 @@ WIDE = {
                      "The reference text is taken from the file's text layer. Text inside pictures and logos is not part of it, for every system alike.",
                      "This set is shown on its own and does not enter the combined modern-documents figure.",
                      "Intervals are 95%, from resampling documents.")},
-    "he": {"reader": "{{heocr-tess-modern v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr-reader-modern v1.0}} קורא שוב את השורות שהוא יכול לקרוא",
+    "he": {"reader": "{{heocr-tess-modern v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr-reader-modern v1.1}} קורא שוב את השורות שהוא יכול לקרוא",
            "title": "מסמכים אמיתיים, סריקה מדומה", "lower": "שגיאות תווים, נמוך עדיף.",
            "set": "474 עמודים מ־325 מסמכים של 236 מפרסמים.",
            "notes": ("אלה מסמכים אמיתיים שפורסמו (PDF או Word). כל עמוד הומר לתמונה ועובד כך שייראה כמו סריקה; לא נסרק נייר.",
@@ -616,7 +656,7 @@ def wide_rows(lang, data, config, wide, measure):
                                        if system == "heocr" else f'<small class="benchmark-fraction">{e(f"heocr {version}")}</small>')   # this release's parts only
         cell = given[measure]
         detail = {"evaluations": cell.get("evaluations", wide["evaluations"]), "interval": cell["interval"],   # a row's own count, when its file gives one
-                  "adjusted_interval": cell.get("adjusted"), "adjusted_of": wide["evaluations"]}
+                  "adjusted_interval": cell.get("adjusted"), "adjusted_of": wide.get("adjusted_for") or wide["evaluations"]}
         row["figures"] = {measure: {"value": cell["value"], "detail": detail}}
         row["rank"], row["choice_rank"] = cell["value"], given["P"]["value"]      # a family's row is chosen once, on the main measure
         row["notes"] = [f'<span class="row-note">{e(note[lang])}</span>' for note in given.get("notes", [])]
@@ -639,7 +679,9 @@ def wide_section(lang, data, config, wide=None, release=None):
         # a reader's own notes stay true on any pages; one heocr row, this release (Shay 12-09: older versions off every table)
         rows = {system: {"notes": wide["rows"].get(system, {}).get("notes", []), **row} for system, row in kept["rows"].items()
                 if not system.startswith("heocr-")}
-        wide = {**wide, "version": data["heocr_version"], "evaluations": kept["evaluations"], "rows": rows,
+        wide = {**wide, "version": kept.get("release", data["heocr_version"]), "evaluations": kept["evaluations"], "rows": rows,
+                # the number the adjusted bounds were computed for: it stays when the count grows, until eval recomputes them
+                "adjusted_for": kept.get("adjusted_source", {}).get("evaluations"),
                 "under_notes": kept.get("under_notes", {}), "view_notes": kept.get("view_notes", wide.get("view_notes", []))}
     t, w, views = TEXT[lang], WIDE[lang], []
     for measure in MEASURES:
@@ -778,11 +820,30 @@ def old_books_rows(lang, config, scores):
     return rows
 
 
+def print_release():
+    return json.loads(PRINT_RELEASE.read_text(encoding="utf-8"))
+
+
+def print_note(lang, section, kind):
+    return f'<small class="benchmark-fraction">{tables.rich(print_release()["sections"][section][kind + "_note"][lang])}</small>'
+
+
+def defaults_row(lang, section, ours, figures, rank):
+    """heocr with default settings, beside the row with the print kind chosen (Shay 12-13, 12-17: the system, and each chosen mode)."""
+    return {**ours, "id": "heocr-defaults", "tag": TEXT[lang]["defaults_tag"], "figures": figures, "rank": rank, "best": {},
+            "about": print_note(lang, section, "defaults")}
+
+
+def cell_figure(lang, cell):
+    return {**_from_cell(cell), "interval": cell["interval"], "extra": tables.detail(tables.STR[lang], cell, ours=True, places=2)}
+
+
 def old_books_section(lang, data, config, scores, version):
     """``version``: the heocr version whose lane holds our figures; the row is named after the version shown (data)."""
     t, rt, set_config = TEXT[lang], main_sets.rel.T[lang], config["sets"]["p-hist-open"]
     columns = ("filtered",)
-    ours = pending_row(lang, "ours_old", columns, data["heocr_version"])
+    release = print_release()
+    ours = pending_row(lang, "ours_old", columns, release["version"])
     lane = system_lane(set_config, version)
     if lane:
         ours["figures"]["filtered"], ours["notes"] = system_figure(lang, config, "p-hist-open", lane, "filtered")
@@ -790,8 +851,13 @@ def old_books_section(lang, data, config, scores, version):
         ours["figures"]["filtered"]["extra"] += (f'<small class="benchmark-fraction">{e(t["col_all_lines"])}: '
                                                  f'{main_sets.rel.percentage(over_all["value"])}</small>')
         ours["rank"] = ours["figures"]["filtered"]["value"]
-        ours["about"] = f'<small class="benchmark-fraction">{e(t["ours_old_kind"])}</small>{runs_about(lang, data, "old-books")}'
-    rows = old_books_rows(lang, config, scores) + [ours]
+        ours["about"] = f'<small class="benchmark-fraction">{e(t["ours_old_kind"])}</small>{print_note(lang, "old-books", "chosen")}'
+    given = release["sections"]["old-books"]["defaults"]
+    figure = cell_figure(lang, given["filtered"])
+    figure["extra"] += (f'<small class="benchmark-fraction">{e(t["col_all_lines"])}: '
+                        f'{main_sets.rel.percentage(_from_cell(given["all"])["value"])}</small>')
+    defaults = defaults_row(lang, "old-books", ours, {"filtered": figure}, figure["value"])
+    rows = old_books_rows(lang, config, scores) + [ours, defaults]
     mark_best(rows, columns, config["families"])
     table = render(lang, "p-hist-open-table", t["old"], columns, [e(t["col_filtered"])], rows,
                    lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
@@ -899,25 +965,22 @@ def kept_literature_rows(lang, config, scores, release, data=None):
         entry["rank"] = entry["figures"]["unpointed"].get("value")
         out.append(entry)
     previous_lane = f'heocr-{release["previous_version"]}'
-    for version, figures in kept["ours"].items():
-        if version != release["version"]:          # one heocr row per table: this release (Shay 12-09)
-            continue
-        row = {"id": f"heocr-{version}", "name": short(f'heocr {data["heocr_version"] if data else version}'), "tag": t["ours_tag"], "plain": "heocr", "family": None,
-               "paid": False, "ours": True, "heocr": True, "partial": False, "visible": [],
-               "about_label": main_sets.TEXT[lang]["about"],
-               "notes": [f'<span class="row-note">{e(note[lang])}</span>' for note in figures.get("notes", [])]}
-        if version == release["version"]:          # the caveats, as on the release row before
-            caveats = [t["ours_lit_kind"], *[note[lang] for note in config["sets"]["pby-h-open"]["view_notes"][previous_lane][:2]]]
-            row["about"] = "".join(f'<small class="benchmark-fraction">{e(note)}</small>' for note in caveats if note) + (runs_about(lang, data, "literature") if data else "")
-        else:
-            row["about"] = f'<small class="benchmark-fraction">{e(t["ours_lit_kind"])}</small>'
-        row["figures"] = {column: {**_from_cell(figures[column]), "extra": tables.detail(s, figures[column], ours=True, places=2)}
-                          for column in ("unpointed", "pointed")}
-        row["figures"]["unpointed"]["extra"] += (f'<small class="benchmark-fraction">{e(rt["interval_book"])}</small>'
-                                                 f'{tables.detail(s, figures["by_book"], places=2)}')
-        row["rank"] = row["figures"]["unpointed"]["value"]
-        out.append(row)
-    return out
+    shown, figures = print_release()["version"], kept["ours"][print_release()["version"]]
+    caveats = [t["ours_lit_kind"], *[note[lang] for note in config["sets"]["pby-h-open"]["view_notes"][previous_lane][:2]]]
+    row = {"id": f"heocr-{shown}", "name": short(f"heocr {shown}"), "tag": t["ours_tag"], "plain": "heocr", "family": None,
+           "paid": False, "ours": True, "heocr": True, "partial": False, "visible": [], "notes": [], "about_label": main_sets.TEXT[lang]["about"],
+           "about": "".join(f'<small class="benchmark-fraction">{e(note)}</small>' for note in caveats if note) + print_note(lang, "literature", "chosen")}
+
+    def own(cells):
+        result = {column: cell_figure(lang, cells[column]) for column in ("unpointed", "pointed")}
+        result["unpointed"]["extra"] += (f'<small class="benchmark-fraction">{e(rt["interval_book"])}</small>'
+                                         f'{tables.detail(s, cells["by_book"], places=2)}')
+        return result
+
+    row["figures"] = own(figures)
+    row["rank"] = row["figures"]["unpointed"]["value"]
+    given = own(print_release()["sections"]["literature"]["defaults"])
+    return out + [row, defaults_row(lang, "literature", row, given, given["unpointed"]["value"])]
 
 
 def literature_section(lang, config, scores, version, release=None, data=None):
@@ -1004,19 +1067,27 @@ EXTERNAL_PART_COUNTS = {"rivok": 3, "omniparsebench": 2, "cc-ocr-mtvqa-rrc-mlt":
 EXTERNAL_METRIC_NAMES = {"rivok": {"he": "שגיאות תווים", "en": "Character errors"}}
 
 
+def is_heocr(row):
+    """The full system ("ours"), or one of our released models or modes ("heocr_model")."""
+    return bool(row.get("ours") or row.get("heocr_model"))
+
+
 def external_metric(spec, rows, primary_index, selected, *, interval_places=1):
     """Rank the visible figures for one metric, with at most one HeOCR row."""
     higher = spec.get("higher", False)
     measured = []
     for row in rows:
         cell = row["cells"][primary_index] or {}
+        if spec.get("format") == "ratio":
+            cell = {**cell, "ratio": True}
         if not cell.get("not_shown") and cell.get("value") is not None:
             summary_overlap = next((block.get("summary") for block in row.get("cell_overlaps", ())
                                     if primary_index + 1 in block["columns"]), None)
-            measured.append({"name": row["name"], "figure": cell, "ours": row is selected,
+            measured.append({"name": row["name"], "figure": cell, "ours": row is selected, "heocr": is_heocr(row),
                              "overlap": row.get("overlap"), "note": row.get("note"),
                              "summary_overlap": summary_overlap, "interval_places": row.get("interval_places", interval_places)})
     measured.sort(key=lambda row: Fraction(str(row["figure"]["value"])), reverse=higher)
+    listed, measured = measured, [row for row in measured if row["ours"] or not row["heocr"]]
     previous = None
     for index, row in enumerate(measured, 1):
         value = row["figure"]["value"]
@@ -1027,12 +1098,13 @@ def external_metric(spec, rows, primary_index, selected, *, interval_places=1):
     ours = next((row for row in measured if row["ours"]), None)
     other = next((row for row in measured if not row["ours"]), None)
     return {"label": spec["label"], "direction": "higher" if higher else "lower",
-            "systems": measured, "ours": ours, "other": other}
+            "systems": measured, "listed": listed, "ours": ours, "other": other}
 
 
-def external_standing(metric, *, neutral=False):
+def external_standing(metric, *, neutral=False, overlap_is_close=True):
     """First on the point estimate leads (Shay 12-17: never "Close" when ahead); behind with intersecting published
-    intervals is Close; else Behind."""
+    intervals is Close; else Behind. A set whose data says "overlap_is_close": false stays Behind (eval 12-22: a large gap
+    on the same lines, until the interval of the difference is computed)."""
     if not metric or not metric["ours"]:
         return "none"
     ours, other = metric["ours"], metric["other"]
@@ -1041,7 +1113,7 @@ def external_standing(metric, *, neutral=False):
     if ours["rank"] == 1:
         return "measured" if neutral else "lead"
     intervals = [row["figure"].get("interval") for row in (ours, other)]
-    if all(intervals) and max(bounds[0] for bounds in intervals) <= min(bounds[1] for bounds in intervals):
+    if overlap_is_close and all(intervals) and max(bounds[0] for bounds in intervals) <= min(bounds[1] for bounds in intervals):
         return "close"
     return "behind"
 
@@ -1073,7 +1145,8 @@ def lead_uncertainty(metric, difference, version):
 
 def chosen_ours(results, current_release):
     """The one heocr row a card shows: the newest released version, its defaults first (what a user gets)."""
-    current = tuple(map(int, current_release.split(".")))
+    # a set measured on a newer release than the page's other tables names it itself ("release")
+    current = tuple(map(int, results.get("release", current_release).split(".")))
     released = []
     for row in results.get("rows", ()):
         if not row.get("ours") or row.get("best_model"):
@@ -1087,6 +1160,28 @@ def chosen_ours(results, current_release):
     return max(released, key=lambda row: row[:2], default=None)
 
 
+def best_model_entry(card):
+    """The set's best-model row (best-models.json) in the card's own row format, or nothing."""
+    entry = best_models().get(f'external-{card["id"]}-table')
+    if not entry:
+        return []
+    model = f'{entry["model"]} v{entry["version"]}'
+    return [{"name": entry.get("name") or {lang: BEST_MODEL_LABEL[lang].format(model=model) for lang in ("he", "en")},
+             "heocr_model": True, "cells": [entry["figures"].get(str(column)) for column in range(1, len(card["results"]["columns"]) + 1)],
+             **({"interval_places": entry["interval_places"]} if "interval_places" in entry else {}),
+             **{key: entry[source] for key, source in (("overlap", "overlap"), ("note", "settings")) if entry.get(source)}}]
+
+
+def best_heocr(results, rows, system):
+    """Shay 12-24: a card stands on HeOCR's best row on its main figure: the system, or one of our released models or
+    modes. The system's row keeps a tie."""
+    spec = (results.get("columns") or [{}])[0]
+    measured = [row for row in rows if (row is system or (is_heocr(row) and (row.get("heocr_model") or row.get("best_model"))))
+                and row["cells"] and (row["cells"][0] or {}).get("value") is not None and not row["cells"][0].get("not_shown")]
+    sign = -1 if spec.get("higher", False) else 1
+    return min(measured, key=lambda row: (sign * Fraction(str(row["cells"][0]["value"])), row is not system), default=system)
+
+
 def with_lead_differences(cards):
     differences = glance.lead_differences("external")
     return [{**card, "lead_difference": differences[card["id"]]} if card["id"] in differences else card for card in cards]
@@ -1096,7 +1191,7 @@ def external_summaries(cards, current_release):
     """Summarize the signed card data using the same primary column as the table.
 
     The rank and denominator cover rows shown with a figure in that column.
-    Count HeOCR once, preferring defaults at the newest released version.
+    Count HeOCR once, by its best row; the newest release's defaults are given beside it when they are another row.
     Equal figures share a rank. Cell values and displayed counts are copied as-is.
     """
     current = tuple(map(int, current_release.split(".")))
@@ -1104,8 +1199,11 @@ def external_summaries(cards, current_release):
     for card in cards:
         results = card.get("results") or {}
         chosen = chosen_ours(results, current_release)
-        selected = chosen[3] if chosen else None
-        rows = [row for row in results.get("rows", ()) if row is selected or not row.get("ours")]
+        system = chosen[3] if chosen else None
+        # "table_only": a model of ours with a better successor of its kind stays in the full table and leaves the card
+        rows = [row for row in results.get("rows", ()) if (row is system or not row.get("ours") or row.get("best_model")) and not row.get("table_only")]
+        rows += best_model_entry(card) if results else []
+        selected = best_heocr(results, rows, system) if chosen else None
         interval_places = results.get("interval_places", 1)
         metrics = [external_metric(spec, rows, index, selected, interval_places=interval_places)
                    for index, spec in enumerate(results.get("columns", ()))]
@@ -1115,15 +1213,28 @@ def external_summaries(cards, current_release):
         card_id = card["id"]
         neutral = results.get("neutral_comparison", False)
         no_row = card.get("no_row")
-        status = "excluded" if no_row else external_standing(primary, neutral=neutral)
-        lead_star = (lead_uncertainty(primary, card.get("lead_difference"), chosen[2])
-                     if status == "lead" and other["rank"] != 1 else None)
+        status = "excluded" if no_row else external_standing(primary, neutral=neutral, overlap_is_close=results.get("overlap_is_close", True))
+        lead_star = None
+        if status == "lead" and other["rank"] != 1:
+            # Eval's paired difference is the system's: when that lead is clear, so is the lead of our better row.
+            # A model's row can carry its own, measured for that row alone.
+            difference = card.get("lead_difference")
+            of_row = {**selected["lead_difference"], "version": chosen[2]} if selected is not system and "lead_difference" in selected else None
+            own = primary if selected is system else external_metric(results["columns"][0], [row for row in rows if row is system or not is_heocr(row)],
+                                                                      0, system, interval_places=interval_places)
+            clear = bool(difference and own["ours"] and own["ours"]["rank"] == 1 and own["other"] and lead_uncertainty(own, difference, chosen[2]) is None)
+            lead_star = None if clear else lead_uncertainty(primary, difference if selected is system else of_row, chosen[2])
         summaries.append({
             "id": card_id,
             "name": card["name"],
             "description": EXTERNAL_SHORT_DESCRIPTIONS.get(card_id, card.get("description")),
             "detail_id": f"external-{card_id}",
-            "ours": {"name": selected["name"], "version": chosen[2], "figure": ours["figure"] if ours else None} if chosen else None,
+            "ours": {"name": selected["name"], "version": chosen[2], "figure": ours["figure"] if ours else None,
+                     # "card_note": a sentence that must stay with the figure on the closed card too
+                     "note": selected.get("card_note")} if chosen else None,
+            "defaults": system["cells"][0] if chosen and selected is not system and (system["cells"][0] or {}).get("value") is not None else None,
+            # "beside": a second figure of our row that the set's own rule keeps in sight on the closed card, with its label
+            "beside": {"label": results["beside"]["label"], "figure": metrics[results["beside"]["column"] - 1]["ours"]["figure"]} if chosen and "beside" in results else None,
             "rank": ours["rank"] if ours else None,
             "systems_measured": len(primary["systems"]) if primary else 0,
             "best_other": {"name": other["name"], "figure": other["figure"]} if other else None,
@@ -1148,8 +1259,9 @@ def external_cell(lang, row, column):
         return '<td class="num"><span class="not-shown">—</span></td>'
     if "count" in figure:
         passed, of = figure["count"]
-        return f'<td class="num"><strong class="benchmark-score"><bdi dir="ltr">{passed} / {of}</bdi></strong></td>'
-    label = EXTERNAL_TEXT[lang]["cell_overlap"] if figure.get("star") else tables.STR[lang]["cell_more_other"]
+        extra = main_sets.icon(figure["more"], figure["extra"]) if figure.get("extra") else ""
+        return f'<td class="num"><strong class="benchmark-score"><bdi dir="ltr">{passed} / {of}</bdi></strong>{extra}</td>'
+    label = EXTERNAL_TEXT[lang]["cell_overlap"] if figure.get("star") else figure.get("more") or tables.STR[lang]["cell_more_other"]
     return reader_cell(lang, row, column, label)
 
 
@@ -1196,7 +1308,7 @@ def external_table(lang, card, current_release, *, mark=False):
                     raise tables.DataError(f'{name}: a count that does not match its value for {entry["name"]}')
                 figure["count"] = (passed, of)
             if "interval" in cell:
-                figure["extra"] = tables.detail(tables.STR[lang], cell, places=entry.get("interval_places", results.get("interval_places", 1)))
+                figure["extra"] = tables.detail(tables.STR[lang], {**cell, "ratio": ratio}, places=entry.get("interval_places", results.get("interval_places", 1)))
             if entry.get("ours") and cell.get("evaluations_at_least"):    # 12-19: a lower bound from eval's merged result files, until a full count exists
                 bound = {"en": "Evaluations on this set: N ≥ {n}<br>A lower bound: earlier reads are only in narrative records.",
                          "he": "הערכות על הקבוצה: ‎N ≥ {n}<br>גבול תחתון: קריאות קודמות מתועדות רק בתיאור."}[lang].format(n=cell["evaluations_at_least"])
@@ -1204,6 +1316,7 @@ def external_table(lang, card, current_release, *, mark=False):
             if entry.get("ours") and cell.get("evaluations") and not cell.get("evaluations_at_least"):    # 12-22: the full count from eval's counter (restricted-eval#3753): N = counted + pending
                 count = {"en": "Evaluations on this set: {n}", "he": "הערכות על הקבוצה: {n}"}[lang].format(n=cell["evaluations"])
                 figure["extra"] = f'<small class="benchmark-fraction">{count}</small>' + figure.get("extra", "")
+                figure["more"] = tables.STR[lang]["cell_more" if "interval" in cell else "evaluations"]      # the icon says what is behind it
             if column in cell_overlaps:
                 figure["star"] = True
                 figure["extra"] = figure.get("extra", "") + f'<small class="benchmark-fraction">* {e(cell_overlaps[column])}</small>'
@@ -1211,7 +1324,7 @@ def external_table(lang, card, current_release, *, mark=False):
         overlap, note = entry.get("overlap"), entry.get("note")        # a note carries no asterisk
         disclosure = f'<small class="benchmark-fraction">* {e(overlap[lang])}</small>' if overlap else ""
         disclosure += f'<small class="benchmark-fraction">{e(note[lang])}</small>' if note else ""
-        rows.append({"id": i, "family": str(i), "name": short(entry["name"][lang]) if isinstance(entry["name"], dict) else short(entry["name"]), "ours": entry.get("ours", False),
+        rows.append({"id": i, "family": str(i), "name": short(entry["name"][lang]) if isinstance(entry["name"], dict) else short(entry["name"]), "ours": is_heocr(entry),
                      "paid": entry.get("paid", False), "about": disclosure, "about_label": main_sets.TEXT[lang]["about"],
                      "star": bool(overlap), "visible": [],
                      "rank": figures[1].get("value"), "figures": figures,
@@ -1428,33 +1541,36 @@ def page(lang, data, config, scores, combined):
         card_section(lang, table_scans, data["heocr_version"], "table-scans", mark=True),
         external_section(lang, external, data["heocr_version"]),
     ]
-    at_a_glance = glance.section(lang, data["heocr_version"], glance_specs(lang, config, handwriting, born_digital, born_digital_pdf, table_scans),
+    at_a_glance = glance.section(lang, data["heocr_version"], glance_specs(lang, config, handwriting, born_digital, born_digital_pdf, table_scans, modern=modern_version(data, combined),
+                                                                                 wide=(release or {}).get("kept", {}).get("wide", {}).get("release")),
                                  RENDERED, external_summaries)
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
-        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>' + cta.bench_lead(lang)),
+        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>{NEWEST_VERSION[lang]}' + cta.bench_lead(lang)),
         at_a_glance, shell.toc(lang, toc), *sections,
-        f'<div class="wrap">{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang),
+        f'<div class="wrap">{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(lang), shell.tail(lang),
     ])
 
 
-def glance_specs(lang, config, *cards):
+def glance_specs(lang, config, *cards, modern, wide=None):
     """Our held-out sets, one row each: the table on this page that holds the set and the column it ranks by."""
     t, codes = TEXT[lang], config["sets"]["p-hist-open"]["code"]
     character = t["col_filtered"]
+    own = print_release()["version"]
     specs = [
-        {"key": "modern", "anchor": "modern", "table": "modern-all-P", "column": "all", "title": t["modern"], "metric": character,
+        {"key": "modern", "anchor": "modern", "table": "modern-all-P", "column": "all", "title": t["modern"], "metric": character, "release": modern,
          "description": f'{t["choice_all"]} · {t["measure_P"]} · PH1 · PS-v1 · P-mod-open v0.1', "scale": 100},
         {"key": "wide", "anchor": "wide", "table": "wide-P", "column": "P", "title": WIDE[lang]["title"], "metric": character,
-         "description": f'{t["measure_P"]} · wide-modern v1', "scale": 1},
+         "description": f'{t["measure_P"]} · wide-modern v1', "scale": 1, **({"release": wide} if wide else {})},
         {"key": "old-books", "anchor": "old-books", "table": "p-hist-open-table", "column": "filtered", "title": t["old"],
-         "metric": character, "description": codes, "scale": 100},
+         "metric": character, "description": codes, "scale": 100, "release": own},
     ]
     for column in ("unpointed", "pointed"):
         specs.append({"key": f"literature-{column}", "anchor": "literature", "table": "literature-table", "column": column,
-                      "title": f'{t["literature"]} · {t[column]}', "metric": character, "description": "PBY-H v1 · PBY-H v0.1",
-                      "scale": 100})
+                      "title": f'{t["literature"]} · {t[column]}', "metric": character,
+                      "description": "PBY-H v1 · PBY-H v0.1",
+                      "scale": 100, "release": own})
     for card, anchor in zip(cards, ("handwriting", "office-files", "pdf-files", "table-scans")):
         specs.append({"key": anchor, "anchor": anchor, "card": card, "title": card["title"][lang], "description": card["name"]})
     return specs

@@ -33,14 +33,14 @@ T = {
         "sections": [
             ("Status", [
                 f'Version {DESKTOP_VERSION} is available from the <a href="{RELEASES}">releases page</a>. '
-                'The macOS app is signed and notarized; the Windows installer is not yet code-signed.'
+                'The macOS app is signed and notarized, and from version 0.4.24 the Windows app and installer are signed too.'
                 if DESKTOP_READY else f'Available installers and their release notes are on the <a href="{RELEASES}">releases page</a>.',
             ]),
             ("What is signed", [
-                "Only installers built by GitHub Actions from the public source are signed, and each signing is approved by hand.",
+                "Only installers built from the public source are signed, and each signing is approved by hand.",
                 "macOS: signed with an Apple Developer ID and notarized by Apple.",
-                "Windows: the installers are not code-signed yet. Once a certificate is issued, this page will name the signer "
-                "and the certificate holder.",
+                "Windows: built by GitHub Actions and signed from version 0.4.24 on. The signer shown is “Open Source Developer Shay Palacci Affek”; "
+                "the certificate is held by Shay Palachy Affek and issued by Certum. Earlier versions are not signed.",
             ]),
             ("Team roles", [
                 f"Committers and reviewers: Shay Palachy Affek ({SHAY}), with AI coding agents that work through reviewed pull "
@@ -63,13 +63,13 @@ T = {
         "sections": [
             ("מצב", [
                 f'גרסה {DESKTOP_VERSION} זמינה ב<a href="{RELEASES}">עמוד הגרסאות</a>. '
-                'האפליקציה ל־macOS חתומה ומאושרת (notarized), והמתקין ל־Windows עוד לא חתום בחתימת קוד.'
+                'האפליקציה ל־macOS חתומה ומאושרת (notarized), ומגרסה 0.4.24 גם האפליקציה והמתקין ל־Windows חתומים.'
                 if DESKTOP_READY else f'המתקינים הזמינים והערות הגרסה נמצאים ב<a href="{RELEASES}">עמוד הגרסאות</a>.',
             ]),
             ("מה נחתם", [
-                "נחתמים רק מתקינים שנבנו ב־GitHub Actions מקוד המקור הפומבי, וכל חתימה מאושרת ידנית.",
+                "נחתמים רק מתקינים שנבנו מקוד המקור הפומבי, וכל חתימה מאושרת ידנית.",
                 "macOS: חתומה ב־Apple Developer ID ומאושרת (notarized) על ידי Apple.",
-                "Windows: המתקינים עוד לא חתומים. כשתונפק תעודה, העמוד הזה יציין מי חותם ומי מחזיק בתעודה.",
+                "Windows: נבנית ב־GitHub Actions וחתומה מגרסה 0.4.24. שם החותם שמוצג הוא <bdi dir=\"ltr\">Open Source Developer Shay Palacci Affek</bdi>. בתעודה מחזיק שי פלצ'י אפק, והנפיקה אותה חברת Certum. גרסאות קודמות אינן חתומות.",
             ]),
             ("תפקידים בצוות", [
                 f"כותבי קוד ובודקים: שי פלצ'י אפק ({SHAY}), עם סוכני קוד מבוססי בינה מלאכותית שעובדים דרך בקשות משיכה "
@@ -99,7 +99,7 @@ def page(lang: str) -> str:
     for heading, paragraphs in t["sections"]:
         w.append(f"<section>\n<h2>{e(heading)}</h2>\n" + "".join(f"<p>{p}</p>\n" for p in paragraphs) + "</section>\n")
     w.append("</main>\n")
-    w.append(shell.footer([f'<p><a href="{REPO}">HeOCR/heocr-desktop</a> · <a href="./">HeOCR</a></p>'], lang))
+    w.append(shell.footer(lang))
     w.append(shell.tail(lang))
     return "".join(w)
 

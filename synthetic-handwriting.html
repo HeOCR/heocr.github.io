@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>האם אפשר ללמד מודל לקרוא כתב יד בלי שורות אמיתיות?</title>
+<meta name="description" content="אימנו מודל לקריאת כתב יד עברי רק על שורות שנוצרו במחשב, ואז הוספנו מעט שורות אמיתיות. התוצאות על כתב יד של היום ועל כתב יד ישן, והמגבלות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+Hebrew:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="heocr-cta.css?v=21988e13fd">
+<script>(function(){try{if(localStorage.getItem("heocr-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}})()</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HeOCR">
+<meta property="og:title" content="האם אפשר ללמד מודל לקרוא כתב יד בלי שורות אמיתיות?">
+<meta property="og:description" content="אימנו מודל לקריאת כתב יד עברי רק על שורות שנוצרו במחשב, ואז הוספנו מעט שורות אמיתיות. התוצאות על כתב יד של היום ועל כתב יד ישן, והמגבלות.">
+<meta property="og:url" content="https://heocr.org/synthetic-handwriting.html">
+<meta property="og:image" content="https://heocr.org/og-image-he-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://heocr.org/synthetic-handwriting.html">
+<link rel="alternate" hreflang="he" href="https://heocr.org/synthetic-handwriting.html">
+<link rel="alternate" hreflang="en" href="https://heocr.org/en/synthetic-handwriting.html">
+<link rel="alternate" hreflang="x-default" href="https://heocr.org/synthetic-handwriting.html">
+<link rel="stylesheet" href="hw-synthetic.css?v=021ae6876d">
+</head>
+<body class="site">
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="./" aria-label="HeOCR"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+<nav class="site-nav" aria-label="ניווט באתר"><a href="download.html">הורדה</a><a href="integrations.html">שילובים</a><a href="benchmarks.html">מדדי ביצועים</a><a href="datasets.html">מאגרי נתונים</a><a href="lab/" aria-current="page">מעבדה</a><a href="rights.html">זכויות והסרה</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>אני רוצה לעזור!</a></nav>
+<div class="tools">
+<div class="lang-toggle" role="group" aria-label="שפה / Language">
+<span aria-current="page" lang="he">עברית</span>
+        <a href="en/synthetic-handwriting.html" lang="en" hreflang="en">English</a>
+</div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"><svg class="ico i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.6 5.6 0 0 1 6.4 3 5.6 5.6 0 1 0 13 9.6z"></path></svg><svg class="ico i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"></path></svg><span class="label">מצב לילה</span></button>
+</div>
+</div>
+</header>
+<div class="band gridband"><div class="wrap page-head">
+<h1><span class="bb" data-tag="h1 · 0.99">האם אפשר ללמד מודל לקרוא כתב יד בלי שורות אמיתיות?</span></h1>
+<p class="lede">אימנו מודל כזה על <bdi dir="ltr">219,851</bdi> שורות שנוצרו במחשב, בלי אף שורה אמיתית בכתב יד. במבחן פומבי של כתב יד בן ימינו הוא טעה בפחות תווים מהקורא הנוכחי שלנו: <bdi dir="ltr">20.67%</bdi> לעומת <bdi dir="ltr">23.30%</bdi>. בפנקסי קהילה ישנים הוא טעה ביותר ממחצית התווים.</p>
+<p class="note">24 בדצמבר 2026. ניסיוני. אלה מודלים למחקר, והם לא באפליקציה. אחד מהם, „שורות שנוצרו במחשב, ואז 971 שורות אמיתיות”, נמצא ב־Hugging Face בשם heocr-reader-handwriting-experimental v0.1. „הקורא הנוכחי שלנו” כאן הוא v1.4A. הוא נמצא ב־Hugging Face בשם heocr-reader-handwriting v1.4, אבל האפליקציה עדיין משתמשת ב־v1.2. הוא התאמן על שורות אמיתיות ועל שורות שנוצרו במחשב גם יחד, והתחיל מכתב יד אמיתי בשפות אחרות.</p>
+<p class="note"><strong>תוקן ב־25 בדצמבר 2026:</strong> הקורא שלנו שם בתחילת השורה סימנים ומספרים שמקומם בסופה. חישבנו מחדש את הציונים של אותן קריאות, בסדר הנכון. בשורה אחת מתוך 675 (225 השורות של ivrit.ai, בשלושה קוראים) השתמשנו בטקסט מההרצה המקורית.</p>
+</div></div>
+<main id="main" class="wrap doc hs">
+<section>
+<h2>כתב יד בן ימינו</h2>
+<p>במבחן של ivrit.ai יש 225 שורות בכתב יד בצילומי טלפון, מאת עשרה כותבים, עמוד אחד לכל כותב. כל קורא קרא אותו פעם אחת. אחרי האימון על השורות שנוצרו במחשב המשכנו לאמן את אותו קורא עם 971 שורות אמיתיות בתערובת, והוא השתפר שוב, גם בתווים וגם במילים.</p>
+<div class="tablewrap"><table class="hs-ivrit">
+<thead><tr><th scope="col">קורא</th><th scope="col" class="num">שגיאות תווים</th><th scope="col"><div class="hs-scale" dir="ltr"><span>0</span><span>20%</span><span>40%</span></div></th><th scope="col" class="num">רווח סמך 95%</th><th scope="col" class="num">שגיאות מילים</th><th scope="col" class="num">רווח סמך 95%</th></tr></thead>
+<tbody>
+<tr class="hs-v14a"><th scope="row">הקורא הנוכחי שלנו (v1.4A)</th><td class="num"><strong><bdi dir="ltr">23.30%</bdi></strong></td><td class="hs-ci"><div class="hs-track" dir="ltr" aria-hidden="true"><span class="hs-range" style="left:44.73%;width:26.50%"></span><span class="hs-point" style="left:58.25%"></span></div></td><td class="num"><bdi dir="ltr">17.9–28.5</bdi></td><td class="num"><bdi dir="ltr">65.93%</bdi></td><td class="num"><bdi dir="ltr">55.9–74.5</bdi></td></tr>
+<tr class="hs-synth"><th scope="row">רק שורות שנוצרו במחשב</th><td class="num"><strong><bdi dir="ltr">20.67%</bdi></strong></td><td class="hs-ci"><div class="hs-track" dir="ltr" aria-hidden="true"><span class="hs-range" style="left:42.12%;width:17.17%"></span><span class="hs-point" style="left:51.68%"></span></div></td><td class="num"><bdi dir="ltr">16.9–23.7</bdi></td><td class="num"><bdi dir="ltr">64.41%</bdi></td><td class="num"><bdi dir="ltr">56.5–70.3</bdi></td></tr>
+<tr class="hs-tuned"><th scope="row">שורות שנוצרו במחשב, ואז 971 שורות אמיתיות</th><td class="num"><strong><bdi dir="ltr">18.52%</bdi></strong></td><td class="hs-ci"><div class="hs-track" dir="ltr" aria-hidden="true"><span class="hs-range" style="left:35.05%;width:19.30%"></span><span class="hs-point" style="left:46.30%"></span></div></td><td class="num"><bdi dir="ltr">14.0–21.7</bdi></td><td class="num"><bdi dir="ltr">56.49%</bdi></td><td class="num"><bdi dir="ltr">45.8–64.1</bdi></td></tr>
+</tbody></table></div>
+<p>שני דברים שחשוב לזכור: תערובת השורות החדשות ביותר נקבעה לפי תיאור שלנו של התנאים במבחן הזה, וייתכן שחלק מהשיפור נובע מכך. וחלק מהשורות שנוצרו במחשב פגומות, ולכן זה לא המיטב שאפשר להשיג משורות כאלה.</p>
+<p>מספר מתחת לאפס פירושו פחות שגיאות. כשכל רווח הסמך נמצא בצד אחד של האפס, אנחנו מתייחסים להפרש כאל הפרש ברור. במילים לא נמצא הפרש בין הקורא שלמד רק משורות שנוצרו במחשב לבין הקורא הנוכחי שלנו.</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">הפרשים, בנקודות האחוז</th><th scope="col" class="num">שגיאות תווים</th><th scope="col" class="num">רווח סמך 95%</th><th scope="col" class="num">שגיאות מילים</th><th scope="col" class="num">רווח סמך 95%</th></tr></thead>
+<tbody>
+<tr><th scope="row">רק שורות שנוצרו פחות הקורא הנוכחי</th><td class="num"><bdi dir="ltr">−2.63</bdi></td><td class="num"><bdi dir="ltr">−5.33 … −0.62</bdi></td><td class="num"><bdi dir="ltr">−1.51</bdi></td><td class="num"><bdi dir="ltr">−5.05 … +1.50</bdi></td></tr>
+<tr><th scope="row">עם 971 שורות אמיתיות פחות הקורא הנוכחי</th><td class="num"><bdi dir="ltr">−4.78</bdi></td><td class="num"><bdi dir="ltr">−7.44 … −2.89</bdi></td><td class="num"><bdi dir="ltr">−9.44</bdi></td><td class="num"><bdi dir="ltr">−12.67 … −6.99</bdi></td></tr>
+<tr><th scope="row">עם 971 שורות אמיתיות פחות רק שורות שנוצרו</th><td class="num"><bdi dir="ltr">−2.15</bdi></td><td class="num"><bdi dir="ltr">−3.42 … −1.13</bdi></td><td class="num"><bdi dir="ltr">−7.92</bdi></td><td class="num"><bdi dir="ltr">−11.55 … −5.53</bdi></td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>כתב יד ישן, וילד או ילדה אחת</h2>
+<p>קראנו גם שתי קבוצות פיתוח פנימיות, מהסוג שמשמש אותנו לבחירת מודלים. האחת היא 156 שורות מ־5 עמודים של פנקסי קהילה ישנים (מאגר Pinkas). השנייה היא 86 שורות בכתב ידו של ילד אחד או ילדה אחת. בפנקסים השורות שנוצרו במחשב לא מספיקות לבדן: <bdi dir="ltr">55.39%</bdi> שגיאות תווים, לעומת <bdi dir="ltr">15.58%</bdi> לקורא הנוכחי שלנו. עם 97 שורות אמיתיות השגיאה יורדת לכ־28%, וכל תוספת נוספת עוזרת פחות מקודמתה. כולם נשארים מאחורי הקורא הנוכחי.</p>
+<p class="note"><strong>תוקן ב־25 בדצמבר 2026:</strong> ב־25 מתוך 156 השורות הייתה טעות בטקסט הנכון שלנו, כמעט תמיד בסדר המילים, ולכן שיעור השגיאות של כל הקוראים בפנקסים נראה גבוה ממה שהוא באמת. אף מסקנה לא השתנתה.</p>
+<div class="hs-figure">
+<p class="note">שגיאות תווים באחוזים; נמוך יותר עדיף</p>
+<ul class="hs-legend"><li><svg width="26" height="14" aria-hidden="true"><line class="hs-curve" x1="0" x2="26" y1="7" y2="7"/><circle class="hs-dot" cx="13" cy="7" r="4.5"/></svg><span>שורות שנוצרו במחשב ואז שורות אמיתיות (הקו הוא ממוצע של שני אימונים, הנקודות הן כל אימון לבדו)</span></li><li><svg width="26" height="14" aria-hidden="true"><path class="hs-real" d="M13 0l7 7-7 7-7-7z"/></svg><span>רק שורות אמיתיות, בלי שורות שנוצרו במחשב</span></li><li><svg width="26" height="14" aria-hidden="true"><line class="hs-refline" x1="0" x2="26" y1="7" y2="7"/></svg><span>הקורא הנוכחי שלנו (v1.4A)</span></li></ul>
+<div class="hs-panels">
+<div class="hs-panel"><h3>פנקסים ישנים</h3><p class="note">5 עמודים, 156 שורות</p>
+<svg viewBox="0 0 460 300" direction="ltr" role="group" aria-label="פנקסים ישנים. שגיאות תווים באחוזים; נמוך יותר עדיף"><line class="hs-base" x1="34" x2="460" y1="250.0" y2="250.0"/><text x="26" y="254.0" text-anchor="end">0</text><line class="hs-grid" x1="34" x2="460" y1="171.3" y2="171.3"/><text x="26" y="175.3" text-anchor="end">20</text><line class="hs-grid" x1="34" x2="460" y1="92.7" y2="92.7"/><text x="26" y="96.7" text-anchor="end">40</text><line class="hs-grid" x1="34" x2="460" y1="14.0" y2="14.0"/><text x="26" y="18.0" text-anchor="end">60</text><line class="hs-refline" x1="34" x2="460" y1="188.7" y2="188.7"/><polyline class="hs-curve" points="44.0,27.4 76.8,141.3 126.1,162.3 207.8,171.8 372.0,175.5"/><circle class="hs-dot" cx="44.0" cy="24.4" r="4.5"/><circle class="hs-dot" cx="44.0" cy="30.4" r="4.5"/><text x="44.0" y="268" text-anchor="middle">0</text><circle class="hs-dot" cx="76.8" cy="141.8" r="4.5"/><circle class="hs-dot" cx="76.8" cy="140.9" r="4.5"/><text x="76.8" y="268" text-anchor="middle">97</text><circle class="hs-dot" cx="126.1" cy="160.9" r="4.5"/><circle class="hs-dot" cx="126.1" cy="163.6" r="4.5"/><text x="126.1" y="268" text-anchor="middle">243</text><circle class="hs-dot" cx="207.8" cy="171.6" r="4.5"/><circle class="hs-dot" cx="207.8" cy="172.1" r="4.5"/><text x="207.8" y="268" text-anchor="middle">485</text><circle class="hs-dot" cx="372.0" cy="175.7" r="4.5"/><circle class="hs-dot" cx="372.0" cy="175.3" r="4.5"/><text x="372.0" y="268" text-anchor="middle">971</text><path class="hs-real" d="M424 171.1l7 7-7 7-7-7z"/><text x="424" y="268" text-anchor="middle">⁨רק אמיתיות⁩</text><text x="203" y="288" text-anchor="middle">⁨שורות אמיתיות שנוספו באימון⁩</text><text class="hs-lab" x="208" y="206.7" text-anchor="middle">⁨הקורא הנוכחי 15.6⁩</text><text class="hs-lab" x="91" y="108.4">⁨נוצרו במחשב, ואז אמיתיות⁩</text><text class="hs-lab" x="424" y="164.1" text-anchor="middle">18.3</text><rect class="hs-hit" x="28.0" y="14" width="32" height="236" tabindex="0" role="img" aria-label="57.35% / 55.82% שגיאות תווים עם 0 שורות אמיתיות (שני אימונים)" data-value="57.35% / 55.82%" data-name="שגיאות תווים עם 0 שורות אמיתיות (שני אימונים)"/><rect class="hs-hit" x="60.8" y="14" width="32" height="236" tabindex="0" role="img" aria-label="27.52% / 27.74% שגיאות תווים עם 97 שורות אמיתיות (שני אימונים)" data-value="27.52% / 27.74%" data-name="שגיאות תווים עם 97 שורות אמיתיות (שני אימונים)"/><rect class="hs-hit" x="110.1" y="14" width="32" height="236" tabindex="0" role="img" aria-label="22.64% / 21.96% שגיאות תווים עם 243 שורות אמיתיות (שני אימונים)" data-value="22.64% / 21.96%" data-name="שגיאות תווים עם 243 שורות אמיתיות (שני אימונים)"/><rect class="hs-hit" x="191.8" y="14" width="32" height="236" tabindex="0" role="img" aria-label="19.94% / 19.80% שגיאות תווים עם 485 שורות אמיתיות (שני אימונים)" data-value="19.94% / 19.80%" data-name="שגיאות תווים עם 485 שורות אמיתיות (שני אימונים)"/><rect class="hs-hit" x="356.0" y="14" width="32" height="236" tabindex="0" role="img" aria-label="18.89% / 18.98% שגיאות תווים עם 971 שורות אמיתיות (שני אימונים)" data-value="18.89% / 18.98%" data-name="שגיאות תווים עם 971 שורות אמיתיות (שני אימונים)"/><rect class="hs-hit" x="400" y="14" width="48" height="236" tabindex="0" role="img" aria-label="18.27% שגיאות תווים עם 971 שורות אמיתיות ובלי שורות שנוצרו במחשב" data-value="18.27%" data-name="שגיאות תווים עם 971 שורות אמיתיות ובלי שורות שנוצרו במחשב"/></svg>
+<p class="hs-read">אפשר להצביע על ערך, או לעבור אליו עם Tab.</p></div>
+<div class="hs-panel"><h3>כתב יד של ילד או ילדה</h3><p class="note">כותב או כותבת אחת, 86 שורות</p>
+<svg viewBox="0 0 460 300" direction="ltr" role="group" aria-label="כתב יד של ילד או ילדה. שגיאות תווים באחוזים; נמוך יותר עדיף"><line class="hs-base" x1="34" x2="460" y1="250.0" y2="250.0"/><text x="26" y="254.0" text-anchor="end">0</text><line class="hs-grid" x1="34" x2="460" y1="171.3" y2="171.3"/><text x="26" y="175.3" text-anchor="end">20</text><line class="hs-grid" x1="34" x2="460" y1="92.7" y2="92.7"/><text x="26" y="96.7" text-anchor="end">40</text><line class="hs-grid" x1="34" x2="460" y1="14.0" y2="14.0"/><text x="26" y="18.0" text-anchor="end">60</text><line class="hs-refline" x1="34" x2="460" y1="164.6" y2="164.6"/><polyline class="hs-curve" points="44.0,167.2 76.8,165.2 126.1,169.5 207.8,169.7 372.0,172.6"/><circle class="hs-dot" cx="44.0" cy="167.0" r="4.5"/><circle class="hs-dot" cx="44.0" cy="167.4" r="4.5"/><text x="44.0" y="268" text-anchor="middle">0</text><circle class="hs-dot" cx="76.8" cy="163.8" r="4.5"/><circle class="hs-dot" cx="76.8" cy="166.7" r="4.5"/><text x="76.8" y="268" text-anchor="middle">97</text><circle class="hs-dot" cx="126.1" cy="167.8" r="4.5"/><circle class="hs-dot" cx="126.1" cy="171.2" r="4.5"/><text x="126.1" y="268" text-anchor="middle">243</text><circle class="hs-dot" cx="207.8" cy="172.9" r="4.5"/><circle class="hs-dot" cx="207.8" cy="166.5" r="4.5"/><text x="207.8" y="268" text-anchor="middle">485</text><circle class="hs-dot" cx="372.0" cy="174.4" r="4.5"/><circle class="hs-dot" cx="372.0" cy="170.8" r="4.5"/><text x="372.0" y="268" text-anchor="middle">971</text><path class="hs-real" d="M424 93.4l7 7-7 7-7-7z"/><text x="424" y="268" text-anchor="middle">⁨רק אמיתיות⁩</text><text x="203" y="288" text-anchor="middle">⁨שורות אמיתיות שנוספו באימון⁩</text><text class="hs-lab" x="208" y="150.6" text-anchor="middle">⁨הקורא הנוכחי 21.7⁩</text><text class="hs-lab" x="208" y="195.7" text-anchor="middle">⁨נוצרו במחשב, ואז אמיתיות⁩</text><text class="hs-lab" x="424" y="86.4" text-anchor="middle">38.0</text><rect class="hs-hit" x="28.0" y="14" width="32" height="236" tabindex="0" role="img" aria-label="21.10% / 21.01% שגיאות תווים עם 0 שורות אמיתיות (שני אימונים)" data-value="21.10% / 21.01%" data-name="שגיאות תווים עם 0 שורות אמיתיות (שני אימונים)"/><rect class="hs-hit" x="60.8" y="14" width="32" height="236" tabindex="0" role="img" aria-label="21.92% / 21.19% שגיאות תווים עם 97 שורות אמיתיות (שני אימונים)" data-value="21.92% / 21.19%" data-name="שגיאות תווים עם 97 שורות אמיתיות (שני אימונים)"/><rect class="hs-hit" x="110.1" y="14" width="32" height="236" tabindex="0" role="img" aria-label="20.89% / 20.04% שגיאות תווים עם 243 שורות אמיתיות (שני אימונים)" data-value="20.89% / 20.04%" data-name="שגיאות תווים עם 243 שורות אמיתיות (שני אימונים)"/><rect class="hs-hit" x="191.8" y="14" width="32" height="236" tabindex="0" role="img" aria-label="19.61% / 21.22% שגיאות תווים עם 485 שורות אמיתיות (שני אימונים)" data-value="19.61% / 21.22%" data-name="שגיאות תווים עם 485 שורות אמיתיות (שני אימונים)"/><rect class="hs-hit" x="356.0" y="14" width="32" height="236" tabindex="0" role="img" aria-label="19.22% / 20.13% שגיאות תווים עם 971 שורות אמיתיות (שני אימונים)" data-value="19.22% / 20.13%" data-name="שגיאות תווים עם 971 שורות אמיתיות (שני אימונים)"/><rect class="hs-hit" x="400" y="14" width="48" height="236" tabindex="0" role="img" aria-label="38.04% שגיאות תווים עם 971 שורות אמיתיות ובלי שורות שנוצרו במחשב" data-value="38.04%" data-name="שגיאות תווים עם 971 שורות אמיתיות ובלי שורות שנוצרו במחשב"/></svg>
+<p class="hs-read">אפשר להצביע על ערך, או לעבור אליו עם Tab.</p></div>
+</div></div>
+<ul>
+<li><strong>בפנקסים השורות שנוצרו במחשב לא הוסיפו דבר שאפשר לראות.</strong> קורא שלמד רק מ־971 השורות האמיתיות מצליח שם בערך באותה מידה (<bdi dir="ltr">18.27%</bdi>).</li>
+<li><strong>בכתב היד של הילד או הילדה המצב הפוך.</strong> אותו קורא טועה ב־<bdi dir="ltr">38.04%</bdi> מהתווים, וכל קורא שהתחיל משורות שנוצרו במחשב טועה ב־19% עד 22%.</li>
+<li><strong>העקומה בקבוצה הזאת אינה ברורה.</strong> שני אימונים של אותה נקודה נבדלים בעד 1.6 נקודות האחוז, כמו הפערים בין הנקודות.</li>
+<li><strong>בפנקסים השורות האמיתיות הן שעוזרות, לא האימון הנוסף.</strong> אותם צעדי אימון נוספים בלי אף שורה אמיתית השאירו שם את התוצאה במקומה (<bdi dir="ltr">57.35 / 55.82</bdi>).</li>
+</ul>
+<details>
+<summary>כל המספרים של שתי קבוצות הפיתוח</summary>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">קורא</th><th scope="col" class="num">שורות אמיתיות</th><th scope="col" class="num">פנקסים, %</th><th scope="col" class="num">פחות v1.4A</th><th scope="col" class="num">רווח סמך 95%</th><th scope="col" class="num">ילד או ילדה, %</th><th scope="col" class="num">פחות v1.4A</th></tr></thead>
+<tbody>
+<tr><th scope="row">הקורא הנוכחי שלנו (v1.4A)</th><td class="num">–</td><td class="num"><bdi dir="ltr">15.58</bdi></td><td class="num">–</td><td class="num">–</td><td class="num"><bdi dir="ltr">21.71</bdi></td><td class="num">–</td></tr>
+<tr><th scope="row">רק שורות שנוצרו במחשב</th><td class="num">0</td><td class="num"><bdi dir="ltr">55.39</bdi></td><td class="num"><bdi dir="ltr">+39.81</bdi></td><td class="num"><bdi dir="ltr">+34.41 … +44.18</bdi></td><td class="num"><bdi dir="ltr">20.83</bdi></td><td class="num"><bdi dir="ltr">−0.88</bdi></td></tr>
+<tr><th scope="row">אותם צעדים נוספים, בלי שורות אמיתיות</th><td class="num">0</td><td class="num"><bdi dir="ltr">57.35 / 55.82</bdi></td><td class="num"><bdi dir="ltr">+41.01</bdi></td><td class="num"><bdi dir="ltr">+35.33 … +45.38</bdi></td><td class="num"><bdi dir="ltr">21.10 / 21.01</bdi></td><td class="num"><bdi dir="ltr">−0.65</bdi></td></tr>
+<tr><th scope="row">10% מהשורות האמיתיות</th><td class="num">97</td><td class="num"><bdi dir="ltr">27.52 / 27.74</bdi></td><td class="num"><bdi dir="ltr">+12.05</bdi></td><td class="num"><bdi dir="ltr">+10.76 … +13.12</bdi></td><td class="num"><bdi dir="ltr">21.92 / 21.19</bdi></td><td class="num"><bdi dir="ltr">−0.15</bdi></td></tr>
+<tr><th scope="row">25%</th><td class="num">243</td><td class="num"><bdi dir="ltr">22.64 / 21.96</bdi></td><td class="num"><bdi dir="ltr">+6.72</bdi></td><td class="num"><bdi dir="ltr">+5.71 … +7.71</bdi></td><td class="num"><bdi dir="ltr">20.89 / 20.04</bdi></td><td class="num"><bdi dir="ltr">−1.25</bdi></td></tr>
+<tr><th scope="row">50%</th><td class="num">485</td><td class="num"><bdi dir="ltr">19.94 / 19.80</bdi></td><td class="num"><bdi dir="ltr">+4.29</bdi></td><td class="num"><bdi dir="ltr">+3.77 … +4.64</bdi></td><td class="num"><bdi dir="ltr">19.61 / 21.22</bdi></td><td class="num"><bdi dir="ltr">−1.29</bdi></td></tr>
+<tr><th scope="row">כל השורות האמיתיות</th><td class="num">971</td><td class="num"><bdi dir="ltr">18.89 / 18.98</bdi></td><td class="num"><bdi dir="ltr">+3.35</bdi></td><td class="num"><bdi dir="ltr">+2.57 … +3.79</bdi></td><td class="num"><bdi dir="ltr">19.22 / 20.13</bdi></td><td class="num"><bdi dir="ltr">−2.04</bdi></td></tr>
+<tr><th scope="row">רק שורות אמיתיות, בלי שורות שנוצרו במחשב</th><td class="num">971</td><td class="num"><bdi dir="ltr">18.27</bdi></td><td class="num"><bdi dir="ltr">+2.69</bdi></td><td class="num"><bdi dir="ltr">+1.12 … +4.62</bdi></td><td class="num"><bdi dir="ltr">38.04</bdi></td><td class="num"><bdi dir="ltr">+16.33</bdi></td></tr>
+</tbody></table></div>
+<p class="note">שני מספרים הם שני אימונים עם זרעים אקראיים שונים. רווח הסמך דוגם עמודים שלמים וממצע את שני האימונים. לקבוצה של הילד או הילדה אין רווח סמך: אי אפשר לחשב אותו מכותב אחד או מכותבת אחת.</p>
+</details>
+</section>
+<section>
+<h2>מה התוצאות לא מראות</h2>
+<ul>
+<li><strong>חלק מהשיפור יכול לנבוע מהתאמה שיצרנו בעצמנו.</strong> תערובת השורות החדשות ביותר נקבעה לפי תיאור שלנו של התנאים במבחן של ivrit.ai. מי שיצרו את השורות לא פתחו את המבחן. איננו יודעים כמה זה עזר.</li>
+<li><strong>אלה עשרה כותבים עם עמוד אחד לכל אחד,</strong> ולכן אי אפשר ללמוד מכאן על כתב יד בכלל. את כתב ידם של מבוגרים בני ימינו מחוץ למבחן הזה עוד נבדוק, על כותבים חדשים.</li>
+<li><strong>המספרים במבחן הפומבי הם מאימון אחד של כל קורא.</strong> המקריות שבין אימון לאימון לא נמדדה שם.</li>
+<li><strong>העקומה בפנקסים היא בחלקה למידה של סוג הכתב הזה.</strong> 557 מתוך 971 השורות האמיתיות באות מעמודים אחרים של אותם פנקסים. גם הקורא הנוכחי שלנו התאמן על עמודים אחרים שלהם.</li>
+<li><strong>„רק שורות אמיתיות” לא מודד כמה שווים נתונים אמיתיים.</strong> הקורא הזה קיבל פחות צעדי אימון ומעט מאוד שורות. הוא מראה רק מה נותנות 971 השורות האלה לבדן.</li>
+<li><strong>איננו טוענים ששיעור מסוים של שורות אמיתיות מספיק,</strong> ואיננו מכריזים על אף נקודה בעקומה כטובה ביותר.</li>
+<li><strong>חלק מהשורות שנוצרו במחשב פגומות.</strong> לפי הערכה גסה שלא מדדנו, בכ־10 מכל 100 מהשורות החדשות ביותר עדיין יכולה להיות אות שנקראת לא נכון: אות שנראית כמו אות אחרת מזו שבטקסט. גם חלק מהשורות הישנות יותר פגומות.</li>
+<li><strong>יותר ממחצית השורות שנוצרו במחשב ישנות יותר, ולעינינו גם חלשות יותר.</strong> הן באות מהמחוללים הקודמים שלנו ומהדפסה פשוטה בגופני כתב יד, והן נראות לנו פחות דומות לכתב יד אמיתי מהשורות החדשות ביותר. ייתכן שהחלפתן תיתן קורא טוב יותר. לא בדקנו זאת.</li>
+</ul>
+</section>
+<section>
+<h2>איך עשינו את זה</h2>
+<div class="hs-samples">
+<img src="assets/lab/generated-line-1.png" alt="שורה בכתב יד עברי שנוצרה במחשב: הוא מכלכלם, מלמד את בניהם, מרפא את חוליה." width="939" height="108" loading="lazy">
+<img src="assets/lab/generated-line-2.png" alt="שורה בכתב יד עברי שנוצרה במחשב: רעידת האדמה לא תבחר רק בגוש דן, אלא היא יכולה לפגוע בכל האזרחים." width="1280" height="98" loading="lazy">
+<img src="assets/lab/generated-line-3.png" alt="שורה בכתב יד עברי שנוצרה במחשב: ואתה צודק גם שהיו ניסיונות לנצל את המצב, אם זה בפירות ואם זה בירקות." width="1280" height="77" loading="lazy">
+</div>
+<p class="note">שלוש שורות מגרסת ניסיון של המחולל החדש ביותר שלנו, שנוצרו כמה שעות לפני הגרסה ששימשה בניסוי הזה. אף אדם לא כתב אותן, והקורא הזה לא התאמן על שלוש השורות האלה.</p>
+<ul>
+<li><strong>שורות שנוצרו במחשב: <bdi dir="ltr">219,851</bdi>.</strong> <bdi dir="ltr">84,841</bdi> משני המחוללים הקודמים שלנו, <bdi dir="ltr">43,588</bdi> בגופני כתב יד פתוחים, ו־<bdi dir="ltr">91,422</bdi> מהמחולל החדש ביותר שלנו, שמשתמש בגופני כתב יד ובמיזוג של שני גופנים.</li>
+<li><strong>האימון:</strong> <bdi dir="ltr">60,000</bdi> צעדים ממשקלים אקראיים, בלי מודל קודם כנקודת פתיחה.</li>
+<li><strong>שורות אמיתיות: 971.</strong> 557 ממאגר Pinkas ו־414 מאת 7 אנשים שכותבים היום. הוספנו 10%, 25%, 50% ואת כולן, עם שני אימונים בכל שלב.</li>
+<li><strong>כללים שנקבעו מראש:</strong> כל השוואה נכתבה לפני שקראנו את המספרים של הקוראים החדשים. קבוצות הפיתוח שימשו להסתכל על העקומה, לא לבחור מנצח.</li>
+<li><strong>הקריאה:</strong> כל הקוראים משתמשים במודל אותיות וברשימת מילים כדי לבחור בין קריאות אפשריות. במבחן של ivrit.ai שלושתם השתמשו באותו מודל אותיות ישן יותר, שלמד גם מהטקסטים של המאגר הפומבי CHURRO. ייתכן שגם הטקסטים הנכונים של המבחן עצמו פומביים.</li>
+</ul>
+</section>
+<section>
+<h2>של מי האותיות</h2>
+<p>„בלי שורות אמיתיות” אינו „בלי כתב יד אמיתי”. מאחורי השורות שנוצרו במחשב יש אותיות של אנשים אמיתיים:</p>
+<ul>
+<li><strong>אותיות של 15 כותבים:</strong> Arie Shaus (אוניברסיטת תל אביב), <a href="https://doi.org/10.6084/m9.figshare.11423352.v1">Modern Hebrew dataset</a>, ‏CC BY 4.0. האותיות נחתכו, נוקו, שונו בגודלן וחוברו לשורות חדשות.</li>
+<li><strong>119 גופנים:</strong> מיזם <a href="https://www.ot-hayim.co.il/">אות.חיים</a>, גופנים מכתב ידם של הנרצחים והנופלים ב־7 באוקטובר 2023 ובמלחמה שאחריו. תודה למיזם ולמשפחות.</li>
+<li><strong>אותיות מצוירות:</strong> בחלק מהשורות הישנות יותר, מודל שלמד מהאותיות ומהגופנים האלה צייר את האותיות.</li>
+<li><strong>גופנים פתוחים:</strong> גברת לוין (AlefAlefAlef), ‏Playpen Sans Hebrew ‏(TypeTogether), ‏Miri ‏(Elad Mizrahi ו־Miri Kosov), ‏Solitreo ‏(the Solitreo Project Authors) וגופנים של Culmus ‏(Maxim Iorsh).</li>
+<li><strong>השורות האמיתיות ועמודי הפנקסים:</strong> <a href="https://doi.org/10.5281/zenodo.3569694">The Pinkas Dataset</a>, ‏Irina Rabaev, ‏Berat Kurar Barakat ו־Jihad El-Sana, ‏CC BY 4.0, ואנשים שמסרו לנו את כתב ידם.</li>
+<li><strong>המבחן הפומבי:</strong> <a href="https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark">ivrit.ai hebrew-handwriting-ocr-benchmark</a>.</li>
+</ul>
+<p>קורא קודם שלנו, שכן התאמן על שורות אמיתיות, עזר לבחור באילו אותיות להשתמש. וכלי איתור השורות שלנו, שהתאמן על עמודים אמיתיים, חתך את השורות החדשות ביותר. לכן הקורא הזה לא ראה באימון אף שורה אמיתית בכתב יד, אבל הוא לא חף מהשפעתן.</p>
+<p>שני מאגרים של שורות שיצרנו במחשב פתוחים לציבור, לאימון בלבד: <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">שורות ישנות יותר</a> ו<a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v2">שורות חדשות יותר</a>. השורות החדשות נוצרו בגרסה מאוחרת יותר של המחולל מזו ששימשה כאן, והקורא הזה לא למד מהן. הקוראים ששחררנו מופיעים ב<a href="benchmarks.html">עמוד מדדי הביצועים</a>.</p>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap foot">
+  <a class="lockup foot-logo" href="./" aria-label="HeOCR, לדף הבית"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+  <nav class="foot-nav" aria-label="קישורים בתחתית העמוד">
+    <a href="about.html">אודות</a>
+    <a href="rights.html">רישיונות וזכויות</a>
+    <a href="help.html">אני רוצה לעזור</a>
+    <a href="./#sources">קרדיטים</a>
+  </nav>
+</div>
+</footer>
+<script src="hw-synthetic.js?v=be0f99e4bd" defer></script>
+<script src="theme.js"></script>
+</body>
+</html>

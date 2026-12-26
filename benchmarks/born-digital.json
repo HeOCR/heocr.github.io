@@ -35,8 +35,8 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.19",
-     "he": "heocr 0.4.19"
+     "en": "heocr 0.4.26",
+     "he": "heocr 0.4.26"
     },
     "cells": [
      {
@@ -45,7 +45,7 @@
        0.0,
        2.4
       ],
-      "evaluations": 14
+      "evaluations": 17
      },
      {
       "value": 1.71,
@@ -53,22 +53,23 @@
        0.2,
        3.2
       ],
-      "evaluations": 14
+      "evaluations": 17
      },
      {
-      "value": 2.72,
+      "value": 3.08,
       "interval": [
        0.71,
        9.48
       ],
-      "evaluations": 14
+      "evaluations": 17
      }
     ],
     "ours": true,
     "note": {
-     "en": "heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives the same scores as heocr 0.4.18 on every measure on all 113 works, so every figure is unchanged. Its output differs in 36 files: 46 PowerPoint blocks changed role from body to textbox, and 1,585 blocks gained a list-level field. heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives the same content as heocr 0.4.17 on all 113 works (only the version string differs), so every figure is unchanged. heocr 0.4.17 (the published wheel, SHA-256 7be3da77…), read on all 113 works: its scores equal those of heocr 0.4.14 to four decimals on every measure, and those of heocr 0.4.16 on every measure except four of Word (docx), where 0.4.17's are higher: heading blocks, F1 0.9959 and recall 0.9919 (0.4.16: 0.9877 and 0.9756), and list blocks, F1 0.9125 and recall 0.8391 (0.4.16: 0.9122 and 0.8386). The character-error figures are still those of the 0.4.12 run: heocr 0.4.14 (published wheel, SHA-256 7d24ea3a…) gives exactly the same text output as heocr 0.4.13 and 0.4.12 on every input of this set. Version 0.4.12, the published wheel (SHA-256 8e4d4fac…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs). Its figures, intervals included, are those of 0.4.8.4.",
-     "he": "heocr 0.4.19 (קובץ ה־wheel שפורסם, SHA-256 f387c08e…) מפיקה אותם ציונים כמו heocr 0.4.18 בכל המדדים בכל 113 העבודות, ולכן כל נתון נשאר ללא שינוי. הפלט שלה שונה ב־36 קבצים: 46 גושים ב־PowerPoint שינו את התפקיד שלהם מ־body ל־textbox, ו־1,585 גושים קיבלו שדה רמת רשימה. heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) מפיקה אותו תוכן כמו heocr 0.4.17 בכל 113 העבודות (רק מחרוזת הגרסה שונה), ולכן כל נתון נשאר ללא שינוי. heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 7be3da77…), נקראה על כל 113 העבודות: הציונים שלה זהים לאלה של heocr 0.4.14 עד ארבע ספרות אחרי הנקודה בכל המדדים, ולאלה של heocr 0.4.16 בכל המדדים מלבד ארבעה ב־Word ‏(docx), שבהם הציונים של 0.4.17 גבוהים יותר: בגושי הכותרות ה־F1 שלה 0.9959 והכיסוי 0.9919 (ב־0.4.16: ‏0.9877 ו־0.9756), ובגושי הרשימות ה־F1 ‏0.9125 והכיסוי 0.8391 (ב־0.4.16: ‏0.9122 ו־0.8386). נתוני שגיאות התווים הם עדיין מהריצה של 0.4.12: heocr 0.4.14 (קובץ ה־wheel שפורסם, SHA-256 7d24ea3a…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.13 ו־0.4.12 בכל הקלטים של הסט הזה. גרסה 0.4.12, קובץ ה־wheel שפורסם (SHA-256 8e4d4fac…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs). הנתונים שלה, כולל המרווחים, זהים לאלה של 0.4.8.4."
-    }
+     "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs).",
+     "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs)."
+    },
+    "source_sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"
    },
    {
     "name": {
@@ -374,8 +375,8 @@
   ],
   "notes": [
    {
-    "en": "Tables: heocr 0.4.14 placed 100% / 100% / 83.4% of table cells correctly (F1, Word / PowerPoint / Excel).",
-    "he": "טבלאות: heocr 0.4.14 מיקם נכון 100% / 100% / 83.4% מתאי הטבלאות (F1‏, Word / PowerPoint / Excel)."
+    "en": "Tables: heocr 0.4.26 placed 100% / 100% / 83.4% of table cells correctly (F1, Word / PowerPoint / Excel).",
+    "he": "טבלאות: heocr 0.4.26 מיקם נכון 100% / 100% / 83.4% מתאי הטבלאות (F1‏, Word / PowerPoint / Excel)."
    },
    {
     "en": "With only 17 files from three publishers the intervals are wide; formats and the two routes (file and converted PDF) are never pooled.",
@@ -385,6 +386,7 @@
     "en": "Character error can pass 100% when a reader adds text that is not in the file.",
     "he": "שגיאת תווים יכולה לעבור 100% כשהמנוע מוסיף טקסט שאינו בקובץ."
    }
-  ]
+  ],
+  "release": "0.4.26"
  }
 }

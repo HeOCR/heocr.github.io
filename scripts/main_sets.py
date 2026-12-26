@@ -331,6 +331,12 @@ def row_label(lang, row):
     return label
 
 
+def ours_legend(lang, count):
+    """Shay 12-24: a table with more than one HeOCR row says what the blue rows are."""
+    text = {"he": "כחול = HeOCR", "en": "blue = HeOCR"}[lang]
+    return f'<p class="note ours-legend"><i aria-hidden="true"></i>{text}</p>\n' if count > 1 else ""
+
+
 def render_table(lang, table_id, caption, head_cells, rows, columns, cell_html, *, higher=False, families=(), labels=None, choice_note=True, choice_mark=True):
     """One table with every row; the rows outside the default view carry ``extra`` and the closed button hides them."""
     t = TEXT[lang]
@@ -356,4 +362,5 @@ def render_table(lang, table_id, caption, head_cells, rows, columns, cell_html, 
     return (f'<div class="set-block"><div id="{table_id}" class="benchmark-table{wide}"><div class="tablewrap"><table>'
             f'<caption class="benchmark-sr-only">{e(caption)}</caption><thead><tr>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div></div>{button}</div>\n'
+            + ours_legend(lang, sum(bool(row.get("ours")) for row in rows))
             + (f'<p class="note choice-note">{e(t["choice_note"])}</p>\n' if contested and choice_note else ""))

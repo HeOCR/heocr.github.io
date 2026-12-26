@@ -27,7 +27,7 @@ PACKAGE_OLD_PRINT_REVISION = "57d1addb7dd5bfc4c1ef94c0862f4a75990a75ba"
 SCAN_TABLES_REVISION = "cb91b9437bc4bde535e12232f04a9e10fe76c93b"
 # Names and model card revisions from pipeline's 0.4.6 naming handoff. The order network ships inside the wheel.
 MODEL_ROWS = (
-    ((("heocr-reader-modern v1.0", f"{HF}/heocr-reader-modern/tree/569a601b9349deb7ed743b28cb3a5d204966f0a5"),), "package", "Apache-2.0"),
+    ((("heocr-reader-modern v1.1", f"{HF}/heocr-reader-modern/tree/7ca65fcb8852730958cdcaa22084f0a135b40292"),), "package", "Apache-2.0"),
     ((("heocr-reader-print v1.0", f"{HF}/heocr-reader-print/tree/bc5a1b2608617bbeff88907edf6bf00f683d4a21"),), "download", "Apache-2.0"),
     ((("heocr-tess-modern v1.0", f"{HF}/heocr-tess-modern/tree/d3a9c4214bfd04ff9701e724057853d272703c92"),), "package", "Apache-2.0"),
     ((("heocr-tess-oldprint v1.2", f"{OLD_PRINT_HUB}/tree/{PACKAGE_OLD_PRINT_REVISION}"),

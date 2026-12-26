@@ -11,7 +11,9 @@
   },
   "sources": {
     "ivrit.ai benchmark": "https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark",
-    "ivrit.ai licence": "https://www.ivrit.ai/en/the-license/"
+    "ivrit.ai licence": "https://www.ivrit.ai/en/the-license/",
+    "heocr-reader-handwriting-experimental": "https://huggingface.co/HeOCR/heocr-reader-handwriting-experimental",
+    "heocr-reader-handwriting-nc-experimental": "https://huggingface.co/HeOCR/heocr-reader-handwriting-nc-experimental"
   },
   "results": {
     "source_sha256": "ca6eb588ace919f5a35cd3bc876988c9ca676cdf5e08354591632d5e7555fcd1",
@@ -33,168 +35,131 @@
     "rows": [
       {
         "name": {
-          "en": "heocr 0.4.19",
-          "he": "heocr 0.4.19"
+          "en": "heocr 0.4.26",
+          "he": "heocr 0.4.26"
         },
-        "source_sha256": "02ff0eaaf354ec50f1ad44d1dca6c5f2c592e73c167f397a7e4cdbf726d4948f",
+        "source_sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77",
         "ours": true,
         "cells": [
           {
-            "value": 31.99,
+            "value": 27.56,
             "interval": [
-              27.45,
-              36.53
+              20.96,
+              32.18
             ],
-            "evaluations": 35
+            "evaluations": 51
           },
           {
-            "value": 79.97,
+            "value": 73.62,
             "interval": [
-              72.33,
-              87.42
+              62.79,
+              81.82
             ],
-            "evaluations": 35
+            "evaluations": 51
           }
         ],
         "note": {
-          "en": "heocr 0.4.19 (the published wheel, SHA-256 f387c08e…) gives exactly the same text output as heocr 0.4.18 on every input of this set, so every figure is unchanged. heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) gives exactly the same text output as heocr 0.4.17 on every input of this set. heocr 0.4.17 (the published wheel, SHA-256 7be3da77…), default settings. Its text differs from that of heocr 0.4.16. It returned no text for 6 of the 225 lines; they count as errors.",
-          "he": "heocr 0.4.19 (קובץ ה־wheel שפורסם, SHA-256 f387c08e…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.18 בכל הקלטים של הסט הזה, ולכן כל נתון נשאר ללא שינוי. heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) מפיקה בדיוק את אותו טקסט כמו heocr 0.4.17 בכל הקלטים של הסט הזה. heocr 0.4.17 (קובץ ה־wheel שפורסם, SHA-256 7be3da77…), בהגדרות ברירת המחדל. הטקסט שלה שונה מזה של heocr 0.4.16. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+          "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), default settings. It returned no text for 5 of the 225 lines; they count as errors.",
+          "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…), בהגדרות ברירת המחדל. ל־5 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         }
       },
       {
         "name": {
-          "en": "Handwriting system, --hw-nc, NC v1.1 reader (HeOCR, NC licence)",
-          "he": "מערכת כתב יד, ‎--hw-nc‏, קורא NC v1.1 (HeOCR, רישיון לא מסחרי)"
+          "en": "Experimental handwriting reader v0.1 (HeOCR, commercial licence)",
+          "he": "קורא כתב יד ניסיוני v0.1 (HeOCR, רישיון מסחרי)"
         },
-        "source_sha256": "11cb5e76455d306b773daf3ef062364d1cf436885c906e6fce432e37910a4ede",
         "cells": [
           {
-            "value": 33.31,
+            "value": 18.52,
             "interval": [
-              25.43,
-              44.78
+              14.02,
+              21.74
             ]
           },
           {
-            "value": 70.65,
+            "value": 56.49,
             "interval": [
-              61.69,
-              81.35
+              45.75,
+              64.12
             ]
           }
         ],
         "note": {
-          "en": "Whole system on the same 225 lines, forced to the non-commercial handwriting reader with the flag --hw-nc (heocr 0.4.18 command line). CC BY-NC-SA. It returned no text for 5 of the 225 lines; they count as errors.",
-          "he": "מערכת שלמה על אותן 225 שורות, כשהקורא הלא־מסחרי לכתב יד נכפה בדגל ‎--hw-nc‏ (שורת הפקודה של heocr 0.4.18). CC BY-NC-SA. ל־5 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+          "en": "Reader (line) figure: heocr-reader-handwriting-experimental v0.1 from Hugging Face, alone on the 225 line crops, not a whole-page system. An experimental model: it isn't inside heocr 0.4.26 or the app. Scored with the corrected order of punctuation and numbers in a line.",
+          "he": "נתון קורא (שורות): heocr-reader-handwriting-experimental v0.1 מ־Hugging Face, לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. זה מודל ניסיוני: הוא לא נמצא בתוך heocr 0.4.26 וגם לא באפליקציה. הנתון חושב עם הסדר המתוקן של סימני פיסוק ומספרים בשורה."
+        },
+        "heocr_model": true
+      },
+      {
+        "name": {
+          "en": "Experimental handwriting reader NC v0.1 (HeOCR, NC licence)",
+          "he": "קורא כתב יד ניסיוני NC v0.1 (HeOCR, רישיון לא מסחרי)"
+        },
+        "cells": [
+          {
+            "value": 16.99,
+            "interval": [
+              12.99,
+              20.06
+            ],
+            "evaluations": 51
+          },
+          {
+            "value": 53.58,
+            "interval": [
+              43.51,
+              61.19
+            ],
+            "evaluations": 51
+          }
+        ],
+        "note": {
+          "en": "Reader (line) figure: the model alone on the 225 line crops, not a whole-page system. An experimental model for non-commercial use only; it isn't in heocr or the app. The page conditions of some generated training lines (phone or scan, ink, ruled paper) were chosen from a description of this benchmark's pages. No page or text from it was used. Paired difference in character errors: −4.97 points [−6.64, −3.22]. For this comparison we ran Mishkefet v1 through our own port, which gets 21.96%.",
+          "he": "נתון קורא (שורות): המודל לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. מודל ניסיוני לשימוש לא מסחרי בלבד; הוא לא נמצא ב־heocr או באפליקציה. תנאי הצילום של חלק משורות האימון שיצרנו (טלפון או סריקה, דיו, נייר שורות) נבחרו לפי תיאור של הדפים במבחן הזה. לא השתמשנו באף דף או טקסט ממנו. ההפרש המזווג בשגיאות תווים: ‎−4.97 נקודות [‎−6.64, ‎−3.22]. בהשוואה הזאת הרצנו את Mishkefet v1 דרך ההתאמה שלנו, שמקבלת 21.96%."
+        },
+        "card_note": {
+          "en": "The page conditions of some generated training lines (phone or scan, ink, ruled paper) were chosen from a description of this benchmark's pages. No page or text from it was used.",
+          "he": "תנאי הצילום של חלק משורות האימון שיצרנו (טלפון או סריקה, דיו, נייר שורות) נבחרו לפי תיאור של הדפים במבחן הזה. לא השתמשנו באף דף או טקסט ממנו."
+        },
+        "heocr_model": true,
+        "lead_difference": {
+          "vs": "Mishkefet v1 (third-party, non-commercial licence)",
+          "difference": -4.97,
+          "interval": [
+            -6.64,
+            -3.22
+          ],
+          "source_sha256": "0946cdeaa49659708107dd32390fc9a8a0be2ae3db1c07bf7257a28745835d65"
         }
       },
       {
         "name": {
-          "en": "Handwriting system, --hw-nc, Mishkefet v1.0 pack (HeOCR, NC licence)",
-          "he": "מערכת כתב יד, ‎--hw-nc‏, חבילת Mishkefet v1.0 (HeOCR, רישיון לא מסחרי)"
+          "en": "Handwriting reader NC v1.2 (HeOCR, NC licence)",
+          "he": "קורא כתב יד NC v1.2 (HeOCR, רישיון לא מסחרי)"
         },
-        "source_sha256": "11cb5e76455d306b773daf3ef062364d1cf436885c906e6fce432e37910a4ede",
+        "source_sha256": "42acf8eb86ea660da4bea4a0130e73ec02500b60d96e068078be46c94903566f",
         "cells": [
           {
-            "value": 34.95,
+            "value": 19.1,
             "interval": [
-              27.23,
-              45.84
+              14.2,
+              22.58
             ]
           },
           {
-            "value": 74.14,
+            "value": 53.35,
             "interval": [
-              65.42,
-              83.88
+              43.02,
+              60.54
             ]
           }
         ],
         "note": {
-          "en": "Whole system on the same 225 lines with the flag --hw-nc and the earlier Mishkefet v1.0 pack. CC BY-NC-SA. It returned no text for 6 of the 225 lines; they count as errors.",
-          "he": "מערכת שלמה על אותן 225 שורות בדגל ‎--hw-nc‏ ועם חבילת Mishkefet v1.0 הקודמת. CC BY-NC-SA. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
-        }
-      },
-      {
-        "name": {
-          "en": "Handwriting reader (HeOCR, commercial licence)",
-          "he": "קורא כתב יד (HeOCR, רישיון מסחרי)"
+          "en": "Reader (line) figure on the same 225 lines, not a whole-page system. CC BY-NC-SA, built from Mishkefet; used with --hw-nc-line. It returned no text for 3 of the 225 lines; they count as errors.",
+          "he": "נתון קורא (שורות) על אותן 225 שורות, לא מערכת של עמוד שלם. CC BY-NC-SA, נבנה מ־Mishkefet; בשימוש עם ‎--hw-nc-line‏. ל־3 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         },
-        "source_sha256": "8730e15a52ae693de226436c05bb4ed839743310ebedd418e508ce455b783058",
-        "cells": [
-          {
-            "value": 24.94,
-            "interval": [
-              20.13,
-              30.14
-            ]
-          },
-          {
-            "value": 69.66,
-            "interval": [
-              61.56,
-              77.02
-            ]
-          }
-        ],
-        "note": {
-          "en": "Reader (line) figure, HW v1.4 arm A: the handwriting reader of heocr 0.4.18 (the published wheel, SHA-256 8b778ffc…) alone on the 225 line crops, not a whole-page system. It is the reader 0.4.18 uses by default, with no extra setting.",
-          "he": "נתון קורא (שורות), HW v1.4 זרוע A: קורא כתב היד של heocr 0.4.18 (קובץ ה־wheel שפורסם, SHA-256 8b778ffc…) לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. זה הקורא ש־0.4.18 משתמשת בו כברירת מחדל, בלי הגדרה נוספת."
-        }
-      },
-      {
-        "name": {
-          "en": "Handwriting reader NC v1.1 (HeOCR, NC licence)",
-          "he": "קורא כתב יד NC v1.1 (HeOCR, רישיון לא מסחרי)"
-        },
-        "source_sha256": "11cb5e76455d306b773daf3ef062364d1cf436885c906e6fce432e37910a4ede",
-        "cells": [
-          {
-            "value": 20.1,
-            "interval": [
-              15.34,
-              23.26
-            ]
-          },
-          {
-            "value": 53.99,
-            "interval": [
-              44.55,
-              60.5
-            ]
-          }
-        ],
-        "note": {
-          "en": "Reader (line) figure on the same 225 lines, not a whole-page system. CC BY-NC-SA, built from Mishkefet; used with --hw-nc-line.",
-          "he": "נתון קורא (שורות) על אותן 225 שורות, לא מערכת של עמוד שלם. CC BY-NC-SA, נבנה מ־Mishkefet; בשימוש עם ‎--hw-nc-line‏."
-        }
-      },
-      {
-        "name": {
-          "en": "Handwriting reader, Mishkefet v1.0 pack (HeOCR, NC licence)",
-          "he": "קורא כתב יד, חבילת Mishkefet v1.0 (HeOCR, רישיון לא מסחרי)"
-        },
-        "source_sha256": "11cb5e76455d306b773daf3ef062364d1cf436885c906e6fce432e37910a4ede",
-        "cells": [
-          {
-            "value": 21.96,
-            "interval": [
-              16.94,
-              25.75
-            ]
-          },
-          {
-            "value": 58.65,
-            "interval": [
-              49.24,
-              65.71
-            ]
-          }
-        ],
-        "note": {
-          "en": "Reader (line) figure on the same 225 lines, not a whole-page system; used with --hw-nc-line. CC BY-NC-SA. It returned no text for 2 of the 225 lines; they count as errors.",
-          "he": "נתון קורא (שורות) על אותן 225 שורות, לא מערכת של עמוד שלם; בשימוש עם ‎--hw-nc-line‏. CC BY-NC-SA. ל־2 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
-        }
+        "heocr_model": true,
+        "table_only": true
       },
       {
         "name": {
@@ -281,6 +246,8 @@
         "en": "The set is under the ivrit.ai licence (CC BY 4.0, use limited to AI training or academic research; its terms must be accepted to read the data).",
         "he": "הסט ברישיון ivrit.ai (CC BY 4.0, שימוש מוגבל לאימון בינה מלאכותית או למחקר אקדמי; צריך לאשר את תנאיו כדי לקרוא את הנתונים)."
       }
-    ]
+    ],
+    "release": "0.4.26",
+    "overlap_is_close": false
   }
 }

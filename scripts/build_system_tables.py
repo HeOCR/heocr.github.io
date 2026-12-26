@@ -118,7 +118,11 @@ def detail(t: dict, cell: dict | None, ours: bool = False, *, places: int = 1) -
     rows only, and beside another system's figure only its intervals stand."""
     cell = cell or {}
     n, interval = cell.get("evaluations"), cell.get("interval")
-    interval_text = PLACEHOLDER if not interval else f"{interval[0]:.{places}f}–{interval[1]:.{places}f}%"
+    if cell.get("ratio"):                         # a publisher's own 0-1 measure: three decimals, as its value, and no percent sign
+        places, unit = 3, ""
+    else:
+        unit = "%"
+    interval_text = PLACEHOLDER if not interval else f"{interval[0]:.{places}f}–{interval[1]:.{places}f}{unit}"
     adjusted = cell.get("adjusted_interval")
     extra = ""
     if adjusted:                                  # shown only where the scorer's file has one; the plain one is then named as plain

@@ -1,0 +1,39 @@
+/* Lab post on generated handwriting: the interval chart in the table and the two learning curves. */
+.hs { --hs-tuned: #2447f9; --hs-real: #c4701a; --hs-ref: var(--series-tess); }
+[data-theme="dark"] .hs { --hs-tuned: #6f86f5; --hs-real: #c4701a; }
+.site main.hs section { margin-block: 20px; max-width: none; }
+.site main.hs td, .site main.hs th { vertical-align: middle; }
+.hs .tablewrap { max-width: 1040px; margin-block: 14px; }
+.hs td.num, .hs th.num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hs td bdi, .hs text { font-variant-numeric: tabular-nums; }
+.hs th[scope="row"] { white-space: normal; min-width: 13em; }
+.hs-ci { min-width: 220px; width: 36%; vertical-align: middle; }
+.hs-track { position: relative; height: 22px; background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 25% 100%; border-inline-end: 1px solid var(--line); }
+.hs-range { position: absolute; top: 10px; height: 2px; background: var(--hs-tuned); }
+.hs-point { position: absolute; top: 6px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--hs-tuned); box-shadow: 0 0 0 2px var(--bg); }
+.hs-v14a .hs-range, .hs-v14a .hs-point { background: var(--hs-ref); }
+.hs-scale { display: flex; justify-content: space-between; font: 500 .7rem/1 var(--font-mono); color: var(--muted); }
+.hs-samples { display: grid; gap: 8px; margin: 14px 0 6px; max-width: 680px; }
+.hs-samples img { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+.hs-figure { margin: 18px 0 8px; }
+.hs-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px 28px; }
+.hs-panel h3 { margin: 0 0 2px; }
+.hs-panel .note { margin: 0 0 6px; }
+.hs-panel svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hs svg text { font: 500 12px var(--font-body); fill: var(--muted); }
+.hs svg .hs-lab { fill: var(--text); font-weight: 700; }
+.hs-grid { stroke: var(--line); stroke-width: 1; }
+.hs-base { stroke: var(--line-strong); stroke-width: 1; }
+.hs-curve { fill: none; stroke: var(--hs-tuned); stroke-width: 2; stroke-linejoin: round; }
+.hs-dot { fill: var(--hs-tuned); stroke: var(--bg); stroke-width: 1.5; }
+.hs-refline { stroke: var(--hs-ref); stroke-width: 2; stroke-dasharray: 6 4; }
+.hs-real { fill: var(--hs-real); stroke: var(--bg); stroke-width: 1.5; }
+.hs-hit { fill: transparent; outline: none; cursor: default; }
+.hs-hit:hover, .hs-hit:focus-visible { fill: var(--accent); fill-opacity: .07; }
+.hs-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 12px; padding: 0; list-style: none; font-size: var(--fs-small); }
+.site main.doc .hs-legend li { margin: 0; display: inline-flex; align-items: center; gap: 7px; }
+.hs-legend svg { flex: none; }
+.hs-read { min-height: 1.6em; margin: 6px 0 0; font-size: var(--fs-small); }
+.hs-read strong { font-variant-numeric: tabular-nums; }
+.hs details { margin: 12px 0; }
+.hs summary { cursor: pointer; font-weight: 700; }

@@ -1,0 +1,30 @@
+{
+ "note": "Aggregate figures only. ivrit.ai: one read per reader, 225 lines, 10 writers. Pinkas and child: internal development sets, one read per reader. Pairs are the two seeds.",
+ "generated_lines": 219851,
+ "batches": {"letters": 84841, "open_fonts": 43588, "newest": 91422},
+ "steps": 60000,
+ "real_lines": 971,
+ "real_pinkas": 557,
+ "real_today": 414,
+ "real_today_writers": 7,
+ "ivritai": [
+  {"id": "v14a", "cer": 23.3, "cer_ci": [17.89, 28.49], "wer": 65.93, "wer_ci": [55.9, 74.48]},
+  {"id": "synth", "cer": 20.67, "cer_ci": [16.85, 23.72], "wer": 64.41, "wer_ci": [56.46, 70.3]},
+  {"id": "tuned", "cer": 18.52, "cer_ci": [14.02, 21.74], "wer": 56.49, "wer_ci": [45.75, 64.12]}
+ ],
+ "ivritai_diff": [
+  {"a": "synth", "b": "v14a", "cer": -2.63, "cer_ci": [-5.33, -0.62], "wer": -1.51, "wer_ci": [-5.05, 1.5]},
+  {"a": "tuned", "b": "v14a", "cer": -4.78, "cer_ci": [-7.44, -2.89], "wer": -9.44, "wer_ci": [-12.67, -6.99]},
+  {"a": "tuned", "b": "synth", "cer": -2.15, "cer_ci": [-3.42, -1.13], "wer": -7.92, "wer_ci": [-11.55, -5.53]}
+ ],
+ "dev": [
+  {"id": "v14a", "real": null, "pinkas": [15.58], "child": [21.71]},
+  {"id": "synth", "real": 0, "pinkas": [55.39], "pinkas_diff": 39.81, "pinkas_ci": [34.41, 44.18], "child": [20.83], "child_diff": -0.88},
+  {"id": "t0", "real": 0, "pinkas": [57.35, 55.82], "pinkas_diff": 41.01, "pinkas_ci": [35.33, 45.38], "child": [21.1, 21.01], "child_diff": -0.65},
+  {"id": "t10", "real": 97, "pinkas": [27.52, 27.74], "pinkas_diff": 12.05, "pinkas_ci": [10.76, 13.12], "child": [21.92, 21.19], "child_diff": -0.15},
+  {"id": "t25", "real": 243, "pinkas": [22.64, 21.96], "pinkas_diff": 6.72, "pinkas_ci": [5.71, 7.71], "child": [20.89, 20.04], "child_diff": -1.25},
+  {"id": "t50", "real": 485, "pinkas": [19.94, 19.8], "pinkas_diff": 4.29, "pinkas_ci": [3.77, 4.64], "child": [19.61, 21.22], "child_diff": -1.29},
+  {"id": "t100", "real": 971, "pinkas": [18.89, 18.98], "pinkas_diff": 3.35, "pinkas_ci": [2.57, 3.79], "child": [19.22, 20.13], "child_diff": -2.04},
+  {"id": "realonly", "real": 971, "pinkas": [18.27], "pinkas_diff": 2.69, "pinkas_ci": [1.12, 4.62], "child": [38.04], "child_diff": 16.33}
+ ]
+}

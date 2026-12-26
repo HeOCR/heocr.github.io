@@ -21,7 +21,7 @@ T = {
   "steps_h": "צעדים ראשונים",
   "steps": [("מורידים", "לוחצים על כפתור ההורדה של המערכת שלכם."), ("פותחים", "ב־Mac גוררים את HeOCR לתיקיית היישומים. ב־Windows מריצים את המתקין."), ("גוררים פנימה", "צילום, סריקה או PDF, ומקבלים את הטקסט.")],
   "warn_mac": "macOS שואלת אם לפתוח?", "warn_mac_body": "זו שאלה רגילה לאפליקציה שהורדה מהאינטרנט. HeOCR ל־Mac חתומה ומאושרת. לוחצים <kbd>Open</kbd> / <kbd>פתיחה</kbd>.",
-  "warn_win": "Windows מציגה אזהרה?", "warn_win_body": "המתקין עוד לא חתום בחתימת קוד, ולכן Windows מזהירה.<ol><li>אם תרצו, בודקים את הקובץ מול ה־SHA-256 שבתחתית הדף.</li><li>לוחצים <kbd>More info</kbd>.</li><li>לוחצים <kbd>Run anyway</kbd>.</li></ol>",
+  "warn_win": "Windows מציגה אזהרה?", "warn_win_body": "המתקין חתום, אבל החתימה חדשה, ולכן Windows עשויה עדיין להזהיר.<ol><li>אם תרצו, בודקים את הקובץ מול ה־SHA-256 שבתחתית הדף.</li><li>לוחצים <kbd>More info</kbd>.</li><li>לוחצים <kbd>Run anyway</kbd>.</li></ol>",
   "warn_android": "התקנה מקובץ APK", "warn_android_body": "<ol><li>פותחים את הקובץ בטלפון.</li><li>אם Android מבקשת, מאפשרים זמנית התקנה מהדפדפן או ממנהל הקבצים.</li><li>חוזרים להתקנה. אחר כך אפשר לכבות שוב את ההרשאה.</li></ol>",
   "dev_h": "למפתחים", "dev_hint": "חבילת פייתון ומודלים לזיהוי תווים",
   "pip_h": "חבילת הפייתון", "pip_p": "קוראת מסמך שלם מהקוד שלכם. דורשת Python 3.11 ומעלה.", "copy": "העתקה", "copied": "הועתק",
@@ -29,7 +29,7 @@ T = {
   "th": ["מודל", "גרסה", "גודל", "רישיון", ""], "get": "הורדה",
   "choose_model": "איזה לבחור? בדרך כלל <code>heocr-tess-oldprint</code>: אליו שייכות התוצאות שפרסמנו. <code>heocr-tess-oldprint-full</code> אומן גם על עמודים ממערכי המבחן הפומביים, ולכן אין לו ציון בלתי תלוי.",
   "links": [("repo", "הקוד ב־GitHub", "https://github.com/HeOCR/heocr"), ("model", "המודלים ב־Hugging Face", "https://huggingface.co/HeOCR"), ("terminal", "PyPI", "https://pypi.org/project/heocr/")],
-  "lic": "קוד ומודלים ברישיון Apache-2.0 · נתונים פתוחים ב־CC0", "all": "כל הגרסאות ב־GitHub", "sums": "SHA-256", "sum_none": "בדף הגרסה",
+  "lic": "קוד ומודלים ברישיון Apache-2.0 · נתונים פתוחים ב־CC0", "all": "מה חדש בכל גרסה", "sums": "SHA-256", "sum_none": "בדף הגרסה",
  },
  "en": {
   "title": "Download HeOCR", "tag": "h1 · 0.99",
@@ -51,7 +51,7 @@ T = {
   "steps_h": "First steps",
   "steps": [("Download", "Press your system's download button."), ("Open", "On a Mac, drag HeOCR to Applications. On Windows, run the installer."), ("Drop it in", "A photo, a scan or a PDF, and get the text.")],
   "warn_mac": "macOS asks whether to open it?", "warn_mac_body": "That's the usual question for an app downloaded from the internet. HeOCR for Mac is signed and notarized. Press <kbd>Open</kbd>.",
-  "warn_win": "Windows shows a warning?", "warn_win_body": "The installer isn't code-signed yet, so Windows warns.<ol><li>If you like, check the file against the SHA-256 at the bottom of this page.</li><li>Press <kbd>More info</kbd>.</li><li>Press <kbd>Run anyway</kbd>.</li></ol>",
+  "warn_win": "Windows shows a warning?", "warn_win_body": "The installer is signed, but the signature is new, so Windows may still warn.<ol><li>If you like, check the file against the SHA-256 at the bottom of this page.</li><li>Press <kbd>More info</kbd>.</li><li>Press <kbd>Run anyway</kbd>.</li></ol>",
   "warn_android": "Installing from an APK file", "warn_android_body": "<ol><li>Open the file on your phone.</li><li>If Android asks, allow installing from your browser or file manager for now.</li><li>Return to the installer. You can turn the permission off again afterwards.</li></ol>",
   "dev_h": "For developers", "dev_hint": "Python package and reading models",
   "pip_h": "The Python package", "pip_p": "Reads a whole document from your code. Needs Python 3.11 or later.", "copy": "Copy", "copied": "Copied",
@@ -59,7 +59,7 @@ T = {
   "th": ["Model", "Version", "Size", "Licence", ""], "get": "Download",
   "choose_model": "Which one? Usually <code>heocr-tess-oldprint</code>: our published results belong to it. <code>heocr-tess-oldprint-full</code> was also trained on pages from our public test sets, so it has no independent score.",
   "links": [("repo", "Code on GitHub", "https://github.com/HeOCR/heocr"), ("model", "Models on Hugging Face", "https://huggingface.co/HeOCR"), ("terminal", "PyPI", "https://pypi.org/project/heocr/")],
-  "lic": "Code and models under Apache-2.0 · open data under CC0", "all": "All versions on GitHub", "sums": "SHA-256", "sum_none": "on the release page",
+  "lic": "Code and models under Apache-2.0 · open data under CC0", "all": "What’s new in each version", "sums": "SHA-256", "sum_none": "on the release page",
  },
 }
 

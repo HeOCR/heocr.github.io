@@ -50,7 +50,7 @@ def page(lang: str) -> str:
     return ''.join([shell.head(lang, escape(t['title']), escape(t['lede']), 'record'), shell.header(lang, 'record'),
         shell.page_head(escape(t['title']), f'<p class="lede">{escape(t["lede"])}</p>'),
         f'<main id="main" class="wrap doc"><section><p>{escape(t["intro"])}</p><h2>{escape(t["heading"])}</h2><ul>{items}</ul><p>{escape(t["detail"])}</p><p>{links}</p></section></main>\n',
-        shell.footer(['<p><a href="./">HeOCR</a></p>'], lang), shell.tail(lang)])
+        shell.footer(lang), shell.tail(lang)])
 
 def main() -> int:
     parser = argparse.ArgumentParser()

@@ -17,7 +17,7 @@ TEXT = {
         "lead_star_paired": "לפני כולם בהערכה הנקודתית. ההפרש, HeOCR פחות {vs}: {d} [{lo}, {hi}] (מרווח סמך 95%), והמרווח חוצה את האפס.",
         "lead_star_overlap": "לפני כולם בהערכה הנקודתית: HeOCR פחות {vs} הוא {d}. אין מרווח סמך מזווג להפרש, ומרווחי הסמך שפורסמו חופפים: HeOCR {ours}, {vs} {other}.",
         "lead_star_unknown": "לפני כולם בהערכה הנקודתית; לפחות לאחת משתי התוצאות אין מרווח סמך פומבי.",
-        "key_scale": "כל פס בקנה מידה משלו", "key_rank": "הדירוג לפי המערכות המוצגות",
+        "key_scale": "כל פס בקנה מידה משלו", "key_rank": "הדירוג לפי המערכות המוצגות; HeOCR נספר פעם אחת, לפי התוצאה הטובה ביותר שלו",
         "standing": "מצב", "benchmark": "בנצ'מרק", "place": "מקום",
         "lead": "מובילים", "tie": "שוויון במקום הראשון", "close": "קרובים", "behind": "מאחור",
         "none": "לא נמדד עדיין", "measured": "אין השוואה", "soon": "בקרוב",
@@ -25,7 +25,7 @@ TEXT = {
         "best_other": "הטובה מלבדנו", "runner_up": "השנייה",
         "comparison_system": "מערכת להשוואה", "measured_result": "נמדד",
         "better": "טוב יותר", "side": "הימני", "lower": "נמוך = טוב", "higher": "גבוה = טוב",
-        "older": "{v} · לא הנוכחית", "version": "גרסה {v}", "parts": "{n} חלקים", "metrics": "{n} מדדים",
+        "defaults": "בהגדרות ברירת המחדל: {figure}", "older": "{v} · לא הנוכחית", "version": "גרסה {v}", "defaults_version": "הנתון בהגדרות ברירת המחדל: heocr {v}", "parts": "{n} חלקים", "metrics": "{n} מדדים",
         "primary_part": "המדד הראשי: {label}", "details": "פרטים",
         "all_metrics": "כל המדדים", "primary_systems": "המערכות במדד הראשי",
         "metric": "מדד", "system": "מערכת", "result": "תוצאה", "notes": "הערות",
@@ -42,7 +42,7 @@ TEXT = {
         "lead_star_paired": "Ahead on the point estimate. Difference, HeOCR minus {vs}: {d} [{lo}, {hi}] (95% interval), which crosses zero.",
         "lead_star_overlap": "Ahead on the point estimate: HeOCR minus {vs} is {d}. There is no paired interval of the difference, and the published intervals overlap: HeOCR {ours}, {vs} {other}.",
         "lead_star_unknown": "Ahead on the point estimate; a published confidence interval is unavailable for one or both results.",
-        "key_scale": "Each strip has its own scale", "key_rank": "Ranks cover the systems shown",
+        "key_scale": "Each strip has its own scale", "key_rank": "Ranks cover the systems shown; HeOCR counts once, by its best result",
         "standing": "Standing", "benchmark": "Benchmark", "place": "Place",
         "lead": "We lead", "tie": "Tied for first", "close": "Close", "behind": "Behind",
         "none": "Not measured", "measured": "No comparison", "soon": "Soon",
@@ -50,7 +50,7 @@ TEXT = {
         "best_other": "Best other", "runner_up": "Runner-up",
         "comparison_system": "Comparison system", "measured_result": "Measured",
         "better": "better", "side": "left", "lower": "lower = better", "higher": "higher = better",
-        "older": "{v} · older version", "version": "version {v}", "parts": "{n} parts", "metrics": "{n} metrics",
+        "defaults": "default settings: {figure}", "older": "{v} · older version", "version": "version {v}", "defaults_version": "default settings figure: heocr {v}", "parts": "{n} parts", "metrics": "{n} metrics",
         "primary_part": "Primary metric: {label}", "details": "Details",
         "all_metrics": "All metrics", "primary_systems": "Systems on the primary metric",
         "metric": "Metric", "system": "System", "result": "Result", "notes": "Notes",
@@ -69,8 +69,13 @@ def localized(value, lang):
     return value[lang] if isinstance(value, dict) else value
 
 
+def direction(text):
+    """A name with Hebrew words reads from the right, wherever its Latin parts stand; figures and Latin names from the left."""
+    return "rtl" if any("א" <= letter <= "ת" for letter in str(text)) else "ltr"
+
+
 def ltr(value):
-    return f'<bdi dir="ltr">{escape(str(value))}</bdi>'
+    return f'<bdi dir="{direction(value)}">{escape(str(value))}</bdi>'
 
 
 def figure_text(cell):
@@ -78,6 +83,8 @@ def figure_text(cell):
         return DASH
     if "count" in cell:
         return " / ".join(map(str, cell["count"]))
+    if cell.get("ratio"):
+        return f'{Decimal(str(cell["value"])):.3f}'
     return f'{Decimal(str(cell["value"])):.2f}%'
 
 
@@ -189,7 +196,7 @@ def detail(row, t, lang):
             (t["metric"], "HeOCR", t["place"], comparison), "".join(parts), t["all_metrics"]))
     if metric and metric["systems"]:
         systems = []
-        for system in metric["systems"]:
+        for system in metric["listed"]:
             name = ltr(localized(system["name"], lang))
             disclosure = []
             if system["overlap"]:
@@ -200,11 +207,12 @@ def detail(row, t, lang):
             if disclosure:
                 body = "<br>".join(map(escape, disclosure))
                 name += main_sets.icon(main_sets.TEXT[lang]["about"], f'<small class="benchmark-fraction">{body}</small>')
-            attrs = ' class="ours"' if system["ours"] else ""
-            systems.append(f'<tr{attrs}><td>{system["rank"]}{overlap_text(system, lang)}</td><th scope="row">{name}</th>'
+            attrs = ' class="ours"' if system["heocr"] else ""
+            systems.append(f'<tr{attrs}><td>{system.get("rank", DASH)}{overlap_text(system, lang)}</td><th scope="row">{name}</th>'
                            f'<td class="num">{figure_with_details(system, lang)}</td></tr>')
         out.append(f'<h4>{t["primary_systems"]}</h4>' + detail_table(
-            (t["place"], t["system"], t["result"]), "".join(systems), t["primary_systems"]))
+            (t["place"], t["system"], t["result"]), "".join(systems), t["primary_systems"])
+                   + main_sets.ours_legend(lang, sum(system["heocr"] for system in metric["listed"])))
     notes = [localized(note, lang) for note in row["notes"]]
     if metric and metric["ours"] and metric["other"] and not all(s["figure"].get("interval") for s in (metric["ours"], metric["other"])):
         notes.append(t["no_interval"])
@@ -247,6 +255,9 @@ def row_html(row, t, lang, prefix="xs"):
         version = ltr(row["ours"]["version"])
         version_html = (f'<span class="xs-tag older">{t["older"].format(v=version)}</span>'
                         if row["flags"]["older_version"] else t["version"].format(v=version))
+        if row["defaults"] and not row["flags"]["older_version"] and row["ours"]["version"] not in localized(row["ours"]["name"], "en"):
+            # the figure is a separate model's, not a mode of the release: the release number is the defaults' only
+            version_html = t["defaults_version"].format(v=version)
         if disclosure and not row["flags"]["older_version"]:
             version_html = ltr(localized(row["ours"]["name"], lang))
         lines = [f'<b>{escape(figure_label)}</b> · {t[metric["direction"]]}', version_html]
@@ -254,11 +265,20 @@ def row_html(row, t, lang, prefix="xs"):
             lines.append(disclosure)
         elif row["flags"]["overlap"]:
             lines.append(f'* {t["overlap"]}')
+        if row["ours"].get("note"):
+            lines.append(escape(localized(row["ours"]["note"], lang)))
         figure_note = "".join(f'<span class="xs-note-line">{line}</span>' for line in lines)
+        best_row = ""
+        if row["defaults"]:                        # the figure is a released model's or mode's: name it, and keep the defaults in sight
+            best_row = (f'<span class="xs-row-name">{ltr(localized(row["ours"]["name"], lang))}</span>'
+                        f'<span class="xs-defaults">{t["defaults"].format(figure=ltr(figure_text(row["defaults"])))}</span>')
+        if row.get("beside"):
+            beside = localized(row["beside"]["label"], lang).format(figure=ltr(figure_text(row["beside"]["figure"])))
+            best_row += f'<span class="xs-defaults">{beside}</span>'
         ours = (f'<span class="xs-ours"><span class="xs-figure"><span class="xs-primary" aria-label="{t["primary"]}">✦</span>'
                 f'{ltr(figure_text(row["ours"]["figure"]))}'
                 f'{note_marker(t["overlap"] if row["flags"]["overlap"] else t["note"], figure_note, star=row["flags"]["overlap"])}'
-                f'</span></span>')
+                f'</span>{best_row}</span>')
         if metric["other"]:
             place = f'<span class="xs-place">{place_text(metric, t)}</span>'
             best = row["best_other"]

@@ -1,0 +1,135 @@
+{
+  "schema": "heocr.print_release.v1",
+  "version": "0.4.26",
+  "source": {
+    "path": "heocr-restricted-eval/preregistration/heocr_0426_full_read_2026-12-26/results/heocr-0426-site-rows.json",
+    "sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"
+  },
+  "about": "heocr's own release and its row with default settings on old books (P-hist-open) and literature (PBY-H). The rows with the print kind chosen are in main-tables.json and release-0.4.12.json (kept).",
+  "sections": {
+    "old-books": {
+      "chosen_note": {
+        "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…). In the app: choose \"Old print\" in the model menu. Command line: heocr --download-model old-print ; heocr FILE --ocr-model old-print",
+        "he": "{{heocr 0.4.26}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 b4976c99…}}). באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: {{heocr --download-model old-print ; heocr FILE --ocr-model old-print}}"
+      },
+      "defaults_note": {
+        "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…). Default settings, no print kind chosen.",
+        "he": "{{heocr 0.4.26}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 b4976c99…}}). הגדרות ברירת המחדל, בלי לבחור את סוג הדפוס."
+      },
+      "defaults": {
+        "filtered": {
+          "evaluations": 44,
+          "interval": [
+            8.46,
+            18.64
+          ],
+          "source": {
+            "path": "heocr-restricted-eval/preregistration/heocr_0426_full_read_2026-12-26/results/heocr-0426-site-rows.json",
+            "pointers": {
+              "interval": [
+                "/sets/historical_print/defaults/interval/0",
+                "/sets/historical_print/defaults/interval/1"
+              ],
+              "scale": 1,
+              "value": "/sets/historical_print/defaults/value"
+            },
+            "sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"
+          },
+          "value": 13.7
+        },
+        "all": {
+          "evaluations": 44,
+          "interval": [
+            8.47,
+            18.84
+          ],
+          "source": {
+            "path": "heocr-restricted-eval/preregistration/heocr_0426_full_read_2026-12-26/results/heocr-0426-site-rows.json",
+            "pointers": {
+              "interval": [
+                "/sets/historical_print/defaults_all_lines/interval/0",
+                "/sets/historical_print/defaults_all_lines/interval/1"
+              ],
+              "scale": 1,
+              "value": "/sets/historical_print/defaults_all_lines/value"
+            },
+            "sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"
+          },
+          "value": 13.88
+        }
+      }
+    },
+    "literature": {
+      "chosen_note": {
+        "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…). Unpointed: In the app: choose \"Literature\" in the model menu. Command line: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature. Pointed: In the app: choose \"Pointed\" in the model menu. Command line: heocr --download-model pointed ; heocr FILE --ocr-model pointed. On the pointed pages the text is the same as with default settings.",
+        "he": "{{heocr 0.4.26}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 b4976c99…}}). ללא ניקוד: באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: {{heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature}}. מנוקד: באפליקציה: בתפריט „קריאה עם” לבחור „דפוס מנוקד”. בשורת הפקודה: {{heocr --download-model pointed ; heocr FILE --ocr-model pointed}}. בעמודים המנוקדים הגדרות ברירת המחדל מפיקות את אותו הטקסט."
+      },
+      "defaults_note": {
+        "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…). Default settings, no print kind chosen.",
+        "he": "{{heocr 0.4.26}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 b4976c99…}}). הגדרות ברירת המחדל, בלי לבחור את סוג הדפוס."
+      },
+      "defaults": {
+        "unpointed": {
+          "evaluations": 44,
+          "interval": [
+            2.14,
+            7.6
+          ],
+          "source": {
+            "path": "heocr-restricted-eval/preregistration/heocr_0426_full_read_2026-12-26/results/heocr-0426-site-rows.json",
+            "pointers": {
+              "interval": [
+                "/sets/literature_unpointed/defaults/interval/0",
+                "/sets/literature_unpointed/defaults/interval/1"
+              ],
+              "scale": 1,
+              "value": "/sets/literature_unpointed/defaults/value"
+            },
+            "sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"
+          },
+          "value": 4.6
+        },
+        "by_book": {
+          "evaluations": 44,
+          "interval": [
+            1.96,
+            9.07
+          ],
+          "source": {
+            "path": "heocr-restricted-eval/preregistration/heocr_0426_full_read_2026-12-26/results/heocr-0426-site-rows.json",
+            "pointers": {
+              "interval": [
+                "/sets/literature_unpointed/defaults_by_book/interval/0",
+                "/sets/literature_unpointed/defaults_by_book/interval/1"
+              ],
+              "scale": 1,
+              "value": "/sets/literature_unpointed/defaults_by_book/value"
+            },
+            "sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"
+          },
+          "value": 4.6
+        },
+        "pointed": {
+          "evaluations": 52,
+          "interval": [
+            8.02,
+            15.17
+          ],
+          "source": {
+            "path": "heocr-restricted-eval/preregistration/heocr_0426_full_read_2026-12-26/results/heocr-0426-site-rows.json",
+            "pointers": {
+              "interval": [
+                "/sets/literature_pointed/niqqud_kept/interval/0",
+                "/sets/literature_pointed/niqqud_kept/interval/1"
+              ],
+              "scale": 1,
+              "value": "/sets/literature_pointed/niqqud_kept/value"
+            },
+            "sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"
+          },
+          "value": 11.76
+        }
+      }
+    }
+  }
+}

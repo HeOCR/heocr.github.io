@@ -1,7 +1,7 @@
 """The site shell, one source for every page: head, header, footer, page head, page index.
 
 The "Bounding Box" brand (design/brand-handover/). Styles are site.css and theme.js at the site root,
-used as delivered; nothing here writes CSS. The generated pages (benchmarks, htext) call these
+used as delivered; nothing here writes CSS. The generated pages (benchmarks, datasets) call these
 functions; the hand-written pages (index, rights) carry the same blocks, kept in sync by
 scripts/apply_shell.py between ``<!-- shell:… -->`` markers.
 
@@ -25,27 +25,24 @@ FONTS = ("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;7
 PAGES = {
     "home": "index.html",
     "bench": "benchmarks.html",
-    "htext": "htext.html",
     "rights": "rights.html",
     "download": "download.html",
     "datasets": "datasets.html",
     "privacy": "privacy.html",  # linked from the Download page, not in the header
-    "code-signing": "code-signing.html",  # linked from the footers and the apps sections, not in the header
+    "code-signing": "code-signing.html",  # linked from About and the apps sections, not in the header
     "integrations": "integrations.html",
 }
-LINKED_PAGES = PAGES | {"lab": "lab/", "record": "record.html", "methodology": "methodology.html", "leaderboard": "leaderboard.html",
+LINKED_PAGES = PAGES | {"lab": "lab/", "hw-datasets": "handwriting-datasets.html", "hw-synthetic": "synthetic-handwriting.html", "print-synthetic": "synthetic-print.html", "record": "record.html", "methodology": "methodology.html", "leaderboard": "leaderboard.html",
                        "bench_models": "benchmarks-models.html",
+                       "proofreader-guide": "proofreader-guide.html",  # Hebrew only, linked from the Hebrew Proofreader page
                        "olb": "open-leaderboard.html", "olb_submit": "open-leaderboard-submit.html",  # the open leaderboard v1
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
                        "help": "help.html", "tool": "which-tool.html",
+                       "report": "report.html",  # opened by the apps' "Report a problem"
+                       "releases": "release-notes.html",  # generated from the GitHub releases
                        "about": "about.html", "how_built": "how-heocr-is-built.html"}  # About: linked first in every footer
 # Launch switch: True puts the help button in every header and on the home page, and lets search engines list the help page.
 HELP_LIVE = True
-CODE_SIGNING = {"he": "מדיניות חתימת קוד", "en": "Code signing policy"}
-ABOUT = {"he": "אודות", "en": "About"}
-HELP_CTA = {"he": "אני רוצה לעזור!", "en": "I want to help!"}
-CONTRIBUTE_CODE = {"he": "תרומת קוד", "en": "Contribute code"}
-CONTRIBUTING_URL = "https://github.com/HeOCR/heocr/blob/main/CONTRIBUTING.md"
 # The tool chooser (which-tool.html) is reached from the home hero, the benchmarks page and the download page's model choice.
 TOOL_ASK = {"he": "באיזה כלי כדאי לי להשתמש?", "en": "Which tool should I use?"}
 TOOL_HINT = {"he": "בוחרים את סוג המסמך ורואים את הטבלה המתאימה.", "en": "Pick your kind of document and see its table."}
@@ -57,26 +54,24 @@ LANGS = ("he", "en")
 
 
 def site_path(lang: str, page: str) -> str:
-    """Path of ``page`` in ``lang`` relative to the site root, e.g. ``en/htext.html``."""
+    """Path of ``page`` in ``lang`` relative to the site root, e.g. ``en/datasets.html``."""
     return LANG_DIR[lang] + LINKED_PAGES[page]
 
 
-NAV = ("download", "integrations", "bench", "datasets", "htext", "lab", "rights")  # site review 2, ARCH-01
+NAV = ("download", "integrations", "bench", "datasets", "lab", "rights")  # site review 2, ARCH-01
 
 STR = {
     "en": {
-        "nav": {"lab": "Lab", "download": "Download", "integrations": "Integrations", "bench": "Benchmarks", "datasets": "Datasets", "htext": "Text corpora",
+        "nav": {"lab": "Lab", "download": "Download", "integrations": "Integrations", "bench": "Benchmarks", "datasets": "Datasets",
                 "rights": "Rights &amp; takedown"},
         "nav_aria": "Site", "lang_aria": "Language / שפה", "theme": "Night mode",
         "skip": "Skip to content", "toc_aria": "On this page", "lang_name": "English",
-        "partner": "In partnership with DataHack",
     },
     "he": {
-        "nav": {"lab": "מעבדה", "download": "הורדה", "integrations": "שילובים", "bench": "מדדי ביצועים", "datasets": "מאגרי נתונים", "htext": "מאגרי טקסט",
+        "nav": {"lab": "מעבדה", "download": "הורדה", "integrations": "שילובים", "bench": "מדדי ביצועים", "datasets": "מאגרי נתונים",
                 "rights": "זכויות והסרה"},
         "nav_aria": "ניווט באתר", "lang_aria": "שפה / Language", "theme": "מצב לילה",
         "skip": "דילוג לתוכן", "toc_aria": "בעמוד זה", "lang_name": "עברית",
-        "partner": "בשיתוף עמותת דאטה-האק",
     },
 }
 
@@ -161,7 +156,7 @@ def head(lang: str, title: str, desc: str | None, page: str) -> str:
 def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_link: tuple[str, str] | None = None) -> str:
     t = STR[lang]
     other = "he" if lang == "en" else "en"
-    current = "bench" if page == "bench_models" else page        # the per-model tables sit under the Benchmarks entry
+    current = {"bench_models": "bench", "hw-synthetic": "lab", "print-synthetic": "lab"}.get(page, page)   # per-model tables sit under Benchmarks, Lab posts under Lab
     nav = "".join(f'<a href="{_rel(lang, lang, k)}"{" aria-current=\"page\"" if k == current else ""}>{t["nav"][k]}</a>' for k in nav_items)
     if section_link:
         href, label = section_link
@@ -179,27 +174,64 @@ def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_li
             '</div>\n</div>\n</header>\n')
 
 
-DATAHACK_URL = "https://datahack.org.il"
+# The home page's partners strip, in the order shown. Off unless "on" is True. This repository is public: add a partner,
+# its logo files and its site.css lines only when it is switched on. The key is the logo's class in site.css.
+PARTNERS = (
+    {"key": "datahack", "on": True, "url": "https://datahack.org.il", "he": "עמותת דאטה-האק", "en": "DataHack"},
+    {"key": "adanim", "on": True, "url": "https://adanim.org.il", "he": "אדנים", "en": "Adanim"},
+)
+PARTNERS_TITLE = {"he": "שותפים", "en": "Partners"}
 
 
-def partner(lang: str) -> str:
-    """The partnership strip, the footer's last line on every page (DataHack logo from assets/)."""
-    links = [f'<a href="about.html">{ABOUT[lang]}</a>', f'<a href="rights.html">{STR[lang]["nav"]["rights"]}</a>', f'<a href="code-signing.html">{CODE_SIGNING[lang]}</a>']
-    if HELP_LIVE:
-        links.append(f'<a href="help.html">{HELP_CTA[lang]}</a>')
-        links.append(f'<a href="{CONTRIBUTING_URL}">{CONTRIBUTE_CODE[lang]}</a>')     # the code path, next to the data path
-    link = f'<p>{" · ".join(links)}</p>'                       # Shay: the same line on every page
-    return (link + f'<p class="foot-partner"><span>{STR[lang]["partner"]}</span>'
-            f'<a href="{DATAHACK_URL}"><img class="dh-day" src="{prefix(lang)}assets/datahack-logo-dark-blue.svg" '
-            'alt="DataHack" width="120" height="20">'
-            f'<img class="dh-night" src="{prefix(lang)}assets/datahack-logo-white.png" alt="DataHack" '
-            'width="126" height="20"></a></p>')
+# Thanks: projects whose work we build on. They are not partners. The logos are the projects' own, unchanged:
+# Ot.Hayim approved the use of its logo by email on 2026-12-24 (a Hebrew and an English version); its credit is written "מיזם אות.חיים".
+# Project Ben-Yehuda's logo is from its public repository, projectbenyehuda/bybe, app/assets/images/BYP_logo_scroll.svg and
+# BYP_logo_scroll_white.svg (2026-12-24); swap it if the project prefers another. The key is the logo's class in site.css.
+THANKS_TITLE = {"he": "תודות", "en": "Thanks"}
+THANKS = (
+    {"key": "othayim",
+     "he": ("https://www.ot-hayim.co.il/", "מיזם אות.חיים", "גופני כתב היד שלו הם משאב מרכזי בעבודה שלנו על כתב יד."),
+     "en": ("https://www.ot-hayim.co.il/en/", "Ot.Hayim Project", "Its handwriting fonts are a key resource for our handwriting work.")},
+    {"key": "benyehuda",
+     "he": ("https://benyehuda.org/", "פרויקט בן־יהודה", "הטקסטים שמתנדביו מקלידים ומגיהים הם מקור מרכזי למאגרי הטקסט והשורות שלנו."),
+     "en": ("https://benyehuda.org/", "Project Ben-Yehuda", "The texts its volunteers type and proofread are a key source for our text and line datasets.")},
+)
 
 
-def footer(lines: list[str], lang: str) -> str:
-    """The footer: the brand, then the page's own lines (each a ready <p>…</p>), then the partnership strip."""
-    return ('<footer class="site-footer">\n<div class="wrap foot">\n<div class="foot-brand">He<b>OCR</b></div>\n'
-            '<div class="foot-text">\n' + "\n".join([*lines, partner(lang)]) + '\n</div>\n</div>\n</footer>\n')
+def thanks(lang: str) -> str:
+    """The thanks strip: the home page only, between the partners strip and the footer."""
+    title = THANKS_TITLE[lang]
+    items = "".join(f'    <li><a href="{p[lang][0]}"><span class="thanks-logo {p["key"]}" role="img" aria-label="{e(p[lang][1])}"></span></a>'
+                    f'<p>{e(p[lang][2])}</p></li>\n' for p in THANKS)
+    return (f'<section class="thanks" aria-label="{title}">\n<div class="wrap thanks-row">\n  <h2>{title}</h2>\n'
+            f'  <ul>\n{items}  </ul>\n</div>\n</section>\n')
+
+
+def partners(lang: str) -> str:
+    """The partners strip: the home page only, straight before the footer."""
+    items = "".join(f'    <li><a class="partner" href="{p["url"]}"><span class="partner-logo {p["key"]}" role="img" aria-label="{e(p[lang])}"></span></a></li>\n'
+                    for p in PARTNERS if p.get("on"))
+    if not items:
+        return ""
+    title = PARTNERS_TITLE[lang]
+    return (f'<section class="partners" aria-label="{title}">\n<div class="wrap partners-row">\n  <h2>{title}</h2>\n'
+            f'  <ul>\n{items}  </ul>\n</div>\n</section>\n')
+
+
+FOOT = {
+    "he": {"home": "HeOCR, לדף הבית", "aria": "קישורים בתחתית העמוד", "about": "אודות", "rights": "רישיונות וזכויות", "help": "אני רוצה לעזור", "credits": "קרדיטים"},
+    "en": {"home": "HeOCR, home page", "aria": "Footer links", "about": "About", "rights": "Licences &amp; rights", "help": "I want to help", "credits": "Credits"},
+}
+
+
+def footer(lang: str) -> str:
+    """The footer: one line, the same on every page. What a page has to say of its own goes in its body."""
+    t = FOOT[lang]
+    help_link = f'    <a href="help.html">{t["help"]}</a>\n' if HELP_LIVE else ""
+    return ('<footer class="site-footer">\n<div class="wrap foot">\n'
+            f'  <a class="lockup foot-logo" href="./" aria-label="{t["home"]}">{MARK}<span dir="ltr">He<b>OCR</b></span></a>\n'
+            f'  <nav class="foot-nav" aria-label="{t["aria"]}">\n    <a href="about.html">{t["about"]}</a>\n    <a href="rights.html">{t["rights"]}</a>\n'
+            f'{help_link}    <a href="./#sources">{t["credits"]}</a>\n  </nav>\n</div>\n</footer>\n')
 
 
 def tail(lang: str) -> str:
@@ -222,4 +254,4 @@ def toc(lang: str, links: list[tuple[str, str, str | None]]) -> str:
     return f'<nav class="wrap" aria-label="{STR[lang]["toc_aria"]}"><div class="toc">{items}</div></nav>\n'
 
 
-__all__ = ["e", "head", "head_assets", "header", "footer", "partner", "tail", "boxed", "page_head", "toc", "prefix", "STR", "PAGES"]
+__all__ = ["e", "head", "head_assets", "header", "footer", "partners", "thanks", "tail", "boxed", "page_head", "toc", "prefix", "STR", "PAGES"]

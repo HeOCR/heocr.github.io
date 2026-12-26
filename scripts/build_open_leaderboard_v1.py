@@ -121,8 +121,9 @@ def board(lang: str) -> str:
     if not data["rows"]:
         w.append(f'<p>{e(t["empty"])}</p>\n')
     w.append(f'<p class="note">{e(t["note"])}</p>\n<p class="note">{e(t["by"])} <a href="{OLP}">HeOCR/open-leaderboard-public</a>. '
-             f'<a href="{BENCH}">{e(t["bench_link"])}</a>.</p>\n</main>\n')
-    w.append(shell.footer([f'<p><a href="{shell._rel(lang, lang, "bench")}">{e(shell.STR[lang]["nav"]["bench"])}</a> · <a href="./">HeOCR</a></p>'], lang))
+             f'<a href="{BENCH}">{e(t["bench_link"])}</a>.</p>\n'
+             f'<p><a href="{shell._rel(lang, lang, "bench")}">{e(shell.STR[lang]["nav"]["bench"])}</a></p>\n</main>\n')
+    w.append(shell.footer(lang))
     w.append(shell.tail(lang))
     return "".join(w)
 
@@ -135,8 +136,8 @@ def submit(lang: str) -> str:
          f'<h2>{e(t["fmt"])}</h2>\n<p>{t["typeinfo"]}</p>\n<h3>{e(t["example"])}</h3>\n<pre dir="ltr"><code>{e(EXAMPLE)}</code></pre>\n',
          f'<h3>{e(t["rules"])}</h3>\n<ul>\n' + "".join(f"<li>{s}</li>\n" for s in t["rule_list"]) + "</ul>\n",
          f'<p>{e(t["ref"])}<a href="{BENCH}/blob/main/docs/submission.md">docs/submission.md</a></p>\n',
-         f'<p><a href="{shell._rel(lang, lang, "olb")}">{e(t["back"])}</a></p>\n</main>\n',
-         shell.footer([f'<p><a href="{OLP}">HeOCR/open-leaderboard-public</a> · <a href="./">HeOCR</a></p>'], lang), shell.tail(lang)]
+         f'<p><a href="{shell._rel(lang, lang, "olb")}">{e(t["back"])}</a> · <a href="{OLP}">HeOCR/open-leaderboard-public</a></p>\n</main>\n',
+         shell.footer(lang), shell.tail(lang)]
     return "".join(w)
 
 

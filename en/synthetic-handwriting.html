@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a reader learn handwriting without real handwritten lines?</title>
+<meta name="description" content="We trained a Hebrew handwriting reader on computer-generated lines only, then added a few real ones. Results on present-day and old handwriting, with the limits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+Hebrew:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../heocr-cta.css?v=21988e13fd">
+<script>(function(){try{if(localStorage.getItem("heocr-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}})()</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HeOCR">
+<meta property="og:title" content="Can a reader learn handwriting without real handwritten lines?">
+<meta property="og:description" content="We trained a Hebrew handwriting reader on computer-generated lines only, then added a few real ones. Results on present-day and old handwriting, with the limits.">
+<meta property="og:url" content="https://heocr.org/en/synthetic-handwriting.html">
+<meta property="og:image" content="https://heocr.org/og-image-en-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://heocr.org/en/synthetic-handwriting.html">
+<link rel="alternate" hreflang="he" href="https://heocr.org/synthetic-handwriting.html">
+<link rel="alternate" hreflang="en" href="https://heocr.org/en/synthetic-handwriting.html">
+<link rel="alternate" hreflang="x-default" href="https://heocr.org/synthetic-handwriting.html">
+<link rel="stylesheet" href="../hw-synthetic.css?v=021ae6876d">
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="./" aria-label="HeOCR"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+<nav class="site-nav" aria-label="Site"><a href="download.html">Download</a><a href="integrations.html">Integrations</a><a href="benchmarks.html">Benchmarks</a><a href="datasets.html">Datasets</a><a href="lab/" aria-current="page">Lab</a><a href="rights.html">Rights &amp; takedown</a><a class="cta-help-sm" href="help.html"><svg class="cta-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3h10v14h-10z"/><path d="M6.5 7h4M6.5 10h4"/><path d="M12.5 9h8v12.5h-8z" style="fill:var(--cta-ico-fill)"/></svg>I want to help!</a></nav>
+<div class="tools">
+<div class="lang-toggle" role="group" aria-label="Language / שפה">
+<span aria-current="page" lang="en">English</span>
+        <a href="../synthetic-handwriting.html" lang="he" hreflang="he">עברית</a>
+</div>
+<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"><svg class="ico i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.6 5.6 0 0 1 6.4 3 5.6 5.6 0 1 0 13 9.6z"></path></svg><svg class="ico i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"></path></svg><span class="label">Night mode</span></button>
+</div>
+</div>
+</header>
+<div class="band gridband"><div class="wrap page-head">
+<h1><span class="bb" data-tag="h1 · 0.99">Can a reader learn handwriting without real handwritten lines?</span></h1>
+<p class="lede">We trained one on <bdi dir="ltr">219,851</bdi> computer-generated lines and no real handwritten lines. On a public benchmark of present-day handwriting it made fewer character errors than our current reader: <bdi dir="ltr">20.67%</bdi> against <bdi dir="ltr">23.30%</bdi>. On old community registers it got more than half of the characters wrong.</p>
+<p class="note">24 December 2026. Experimental. These are research models, and they are not in the app. One of them, “Generated lines, then 971 real lines”, is on Hugging Face as heocr-reader-handwriting-experimental v0.1. “Our current reader” here is v1.4A. It’s on Hugging Face as heocr-reader-handwriting v1.4, but the app still uses v1.2. It learned from real and generated lines together, and began on real handwriting in other languages.</p>
+<p class="note"><strong>Corrected on 25 December 2026:</strong> our reader put marks and numbers from the end of a line at its start. We scored the same readings again in the right order. For one of the 675 lines (the 225 ivrit.ai lines, read by three readers) we used the text from the original run.</p>
+</div></div>
+<main id="main" class="wrap doc hs">
+<section>
+<h2>Present-day handwriting</h2>
+<p>The ivrit.ai benchmark has 225 handwritten lines in phone photos, by ten writers with one page each. We read it once per reader. After the generated lines alone, we trained the same reader further with 971 real lines mixed in, and it improved again, in characters and in words.</p>
+<div class="tablewrap"><table class="hs-ivrit">
+<thead><tr><th scope="col">Reader</th><th scope="col" class="num">Character errors</th><th scope="col"><div class="hs-scale" dir="ltr"><span>0</span><span>20%</span><span>40%</span></div></th><th scope="col" class="num">95% interval</th><th scope="col" class="num">Word errors</th><th scope="col" class="num">95% interval</th></tr></thead>
+<tbody>
+<tr class="hs-v14a"><th scope="row">Our current reader (v1.4A)</th><td class="num"><strong><bdi dir="ltr">23.30%</bdi></strong></td><td class="hs-ci"><div class="hs-track" dir="ltr" aria-hidden="true"><span class="hs-range" style="left:44.73%;width:26.50%"></span><span class="hs-point" style="left:58.25%"></span></div></td><td class="num"><bdi dir="ltr">17.9–28.5</bdi></td><td class="num"><bdi dir="ltr">65.93%</bdi></td><td class="num"><bdi dir="ltr">55.9–74.5</bdi></td></tr>
+<tr class="hs-synth"><th scope="row">Generated lines only</th><td class="num"><strong><bdi dir="ltr">20.67%</bdi></strong></td><td class="hs-ci"><div class="hs-track" dir="ltr" aria-hidden="true"><span class="hs-range" style="left:42.12%;width:17.17%"></span><span class="hs-point" style="left:51.68%"></span></div></td><td class="num"><bdi dir="ltr">16.9–23.7</bdi></td><td class="num"><bdi dir="ltr">64.41%</bdi></td><td class="num"><bdi dir="ltr">56.5–70.3</bdi></td></tr>
+<tr class="hs-tuned"><th scope="row">Generated lines, then 971 real lines</th><td class="num"><strong><bdi dir="ltr">18.52%</bdi></strong></td><td class="hs-ci"><div class="hs-track" dir="ltr" aria-hidden="true"><span class="hs-range" style="left:35.05%;width:19.30%"></span><span class="hs-point" style="left:46.30%"></span></div></td><td class="num"><bdi dir="ltr">14.0–21.7</bdi></td><td class="num"><bdi dir="ltr">56.49%</bdi></td><td class="num"><bdi dir="ltr">45.8–64.1</bdi></td></tr>
+</tbody></table></div>
+<p>Two things to keep in mind: the mix of the newest generated lines was shaped by our own description of this benchmark’s conditions, so part of the gain may come from that. And some generated lines are faulty, so this isn’t the best that generated lines can do.</p>
+<p>Below zero means fewer errors. When the whole interval is on one side of zero, we count the difference as shown. For words, the reader trained on generated lines only shows no difference from our current reader.</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Differences, in points</th><th scope="col" class="num">Character errors</th><th scope="col" class="num">95% interval</th><th scope="col" class="num">Word errors</th><th scope="col" class="num">95% interval</th></tr></thead>
+<tbody>
+<tr><th scope="row">Generated only minus our current reader</th><td class="num"><bdi dir="ltr">−2.63</bdi></td><td class="num"><bdi dir="ltr">−5.33 … −0.62</bdi></td><td class="num"><bdi dir="ltr">−1.51</bdi></td><td class="num"><bdi dir="ltr">−5.05 … +1.50</bdi></td></tr>
+<tr><th scope="row">With 971 real lines minus our current reader</th><td class="num"><bdi dir="ltr">−4.78</bdi></td><td class="num"><bdi dir="ltr">−7.44 … −2.89</bdi></td><td class="num"><bdi dir="ltr">−9.44</bdi></td><td class="num"><bdi dir="ltr">−12.67 … −6.99</bdi></td></tr>
+<tr><th scope="row">With 971 real lines minus generated only</th><td class="num"><bdi dir="ltr">−2.15</bdi></td><td class="num"><bdi dir="ltr">−3.42 … −1.13</bdi></td><td class="num"><bdi dir="ltr">−7.92</bdi></td><td class="num"><bdi dir="ltr">−11.55 … −5.53</bdi></td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>Old handwriting, and one child</h2>
+<p>We also read two internal development sets, the kind we use to choose models. One is 156 lines from 5 pages of old community registers (the Pinkas dataset). The other is 86 lines by one child. On the registers, generated lines alone are not enough: <bdi dir="ltr">55.39%</bdi> character errors, against <bdi dir="ltr">15.58%</bdi> for our current reader. Adding 97 real lines brings that to about 28%, and each further step adds less. All stay behind our current reader.</p>
+<p class="note"><strong>Corrected on 25 December 2026:</strong> 25 of the 156 lines had a mistake in our reference text, almost always in the word order, which made every reader’s error rate on the registers look higher than it is. No conclusion changes.</p>
+<div class="hs-figure">
+<p class="note">Character errors, %; lower is better</p>
+<ul class="hs-legend"><li><svg width="26" height="14" aria-hidden="true"><line class="hs-curve" x1="0" x2="26" y1="7" y2="7"/><circle class="hs-dot" cx="13" cy="7" r="4.5"/></svg><span>Generated lines, then real ones (the line is the mean of two trainings, the dots are each one)</span></li><li><svg width="26" height="14" aria-hidden="true"><path class="hs-real" d="M13 0l7 7-7 7-7-7z"/></svg><span>Real lines only, no generated lines</span></li><li><svg width="26" height="14" aria-hidden="true"><line class="hs-refline" x1="0" x2="26" y1="7" y2="7"/></svg><span>Our current reader (v1.4A)</span></li></ul>
+<div class="hs-panels">
+<div class="hs-panel"><h3>Old registers</h3><p class="note">5 pages, 156 lines</p>
+<svg viewBox="0 0 460 300" direction="ltr" role="group" aria-label="Old registers. Character errors, %; lower is better"><line class="hs-base" x1="34" x2="460" y1="250.0" y2="250.0"/><text x="26" y="254.0" text-anchor="end">0</text><line class="hs-grid" x1="34" x2="460" y1="171.3" y2="171.3"/><text x="26" y="175.3" text-anchor="end">20</text><line class="hs-grid" x1="34" x2="460" y1="92.7" y2="92.7"/><text x="26" y="96.7" text-anchor="end">40</text><line class="hs-grid" x1="34" x2="460" y1="14.0" y2="14.0"/><text x="26" y="18.0" text-anchor="end">60</text><line class="hs-refline" x1="34" x2="460" y1="188.7" y2="188.7"/><polyline class="hs-curve" points="44.0,27.4 76.8,141.3 126.1,162.3 207.8,171.8 372.0,175.5"/><circle class="hs-dot" cx="44.0" cy="24.4" r="4.5"/><circle class="hs-dot" cx="44.0" cy="30.4" r="4.5"/><text x="44.0" y="268" text-anchor="middle">0</text><circle class="hs-dot" cx="76.8" cy="141.8" r="4.5"/><circle class="hs-dot" cx="76.8" cy="140.9" r="4.5"/><text x="76.8" y="268" text-anchor="middle">97</text><circle class="hs-dot" cx="126.1" cy="160.9" r="4.5"/><circle class="hs-dot" cx="126.1" cy="163.6" r="4.5"/><text x="126.1" y="268" text-anchor="middle">243</text><circle class="hs-dot" cx="207.8" cy="171.6" r="4.5"/><circle class="hs-dot" cx="207.8" cy="172.1" r="4.5"/><text x="207.8" y="268" text-anchor="middle">485</text><circle class="hs-dot" cx="372.0" cy="175.7" r="4.5"/><circle class="hs-dot" cx="372.0" cy="175.3" r="4.5"/><text x="372.0" y="268" text-anchor="middle">971</text><path class="hs-real" d="M424 171.1l7 7-7 7-7-7z"/><text x="424" y="268" text-anchor="middle">⁨real only⁩</text><text x="203" y="288" text-anchor="middle">⁨real lines added in training⁩</text><text class="hs-lab" x="208" y="206.7" text-anchor="middle">⁨current reader 15.6⁩</text><text class="hs-lab" x="91" y="108.4">⁨generated, then real⁩</text><text class="hs-lab" x="424" y="164.1" text-anchor="middle">18.3</text><rect class="hs-hit" x="28.0" y="14" width="32" height="236" tabindex="0" role="img" aria-label="57.35% / 55.82% character errors with 0 real lines (two trainings)" data-value="57.35% / 55.82%" data-name="character errors with 0 real lines (two trainings)"/><rect class="hs-hit" x="60.8" y="14" width="32" height="236" tabindex="0" role="img" aria-label="27.52% / 27.74% character errors with 97 real lines (two trainings)" data-value="27.52% / 27.74%" data-name="character errors with 97 real lines (two trainings)"/><rect class="hs-hit" x="110.1" y="14" width="32" height="236" tabindex="0" role="img" aria-label="22.64% / 21.96% character errors with 243 real lines (two trainings)" data-value="22.64% / 21.96%" data-name="character errors with 243 real lines (two trainings)"/><rect class="hs-hit" x="191.8" y="14" width="32" height="236" tabindex="0" role="img" aria-label="19.94% / 19.80% character errors with 485 real lines (two trainings)" data-value="19.94% / 19.80%" data-name="character errors with 485 real lines (two trainings)"/><rect class="hs-hit" x="356.0" y="14" width="32" height="236" tabindex="0" role="img" aria-label="18.89% / 18.98% character errors with 971 real lines (two trainings)" data-value="18.89% / 18.98%" data-name="character errors with 971 real lines (two trainings)"/><rect class="hs-hit" x="400" y="14" width="48" height="236" tabindex="0" role="img" aria-label="18.27% character errors with 971 real lines and no generated ones" data-value="18.27%" data-name="character errors with 971 real lines and no generated ones"/></svg>
+<p class="hs-read">Point at a value, or move to it with Tab.</p></div>
+<div class="hs-panel"><h3>One child’s writing</h3><p class="note">one child, 86 lines</p>
+<svg viewBox="0 0 460 300" direction="ltr" role="group" aria-label="One child’s writing. Character errors, %; lower is better"><line class="hs-base" x1="34" x2="460" y1="250.0" y2="250.0"/><text x="26" y="254.0" text-anchor="end">0</text><line class="hs-grid" x1="34" x2="460" y1="171.3" y2="171.3"/><text x="26" y="175.3" text-anchor="end">20</text><line class="hs-grid" x1="34" x2="460" y1="92.7" y2="92.7"/><text x="26" y="96.7" text-anchor="end">40</text><line class="hs-grid" x1="34" x2="460" y1="14.0" y2="14.0"/><text x="26" y="18.0" text-anchor="end">60</text><line class="hs-refline" x1="34" x2="460" y1="164.6" y2="164.6"/><polyline class="hs-curve" points="44.0,167.2 76.8,165.2 126.1,169.5 207.8,169.7 372.0,172.6"/><circle class="hs-dot" cx="44.0" cy="167.0" r="4.5"/><circle class="hs-dot" cx="44.0" cy="167.4" r="4.5"/><text x="44.0" y="268" text-anchor="middle">0</text><circle class="hs-dot" cx="76.8" cy="163.8" r="4.5"/><circle class="hs-dot" cx="76.8" cy="166.7" r="4.5"/><text x="76.8" y="268" text-anchor="middle">97</text><circle class="hs-dot" cx="126.1" cy="167.8" r="4.5"/><circle class="hs-dot" cx="126.1" cy="171.2" r="4.5"/><text x="126.1" y="268" text-anchor="middle">243</text><circle class="hs-dot" cx="207.8" cy="172.9" r="4.5"/><circle class="hs-dot" cx="207.8" cy="166.5" r="4.5"/><text x="207.8" y="268" text-anchor="middle">485</text><circle class="hs-dot" cx="372.0" cy="174.4" r="4.5"/><circle class="hs-dot" cx="372.0" cy="170.8" r="4.5"/><text x="372.0" y="268" text-anchor="middle">971</text><path class="hs-real" d="M424 93.4l7 7-7 7-7-7z"/><text x="424" y="268" text-anchor="middle">⁨real only⁩</text><text x="203" y="288" text-anchor="middle">⁨real lines added in training⁩</text><text class="hs-lab" x="208" y="150.6" text-anchor="middle">⁨current reader 21.7⁩</text><text class="hs-lab" x="208" y="195.7" text-anchor="middle">⁨generated, then real⁩</text><text class="hs-lab" x="424" y="86.4" text-anchor="middle">38.0</text><rect class="hs-hit" x="28.0" y="14" width="32" height="236" tabindex="0" role="img" aria-label="21.10% / 21.01% character errors with 0 real lines (two trainings)" data-value="21.10% / 21.01%" data-name="character errors with 0 real lines (two trainings)"/><rect class="hs-hit" x="60.8" y="14" width="32" height="236" tabindex="0" role="img" aria-label="21.92% / 21.19% character errors with 97 real lines (two trainings)" data-value="21.92% / 21.19%" data-name="character errors with 97 real lines (two trainings)"/><rect class="hs-hit" x="110.1" y="14" width="32" height="236" tabindex="0" role="img" aria-label="20.89% / 20.04% character errors with 243 real lines (two trainings)" data-value="20.89% / 20.04%" data-name="character errors with 243 real lines (two trainings)"/><rect class="hs-hit" x="191.8" y="14" width="32" height="236" tabindex="0" role="img" aria-label="19.61% / 21.22% character errors with 485 real lines (two trainings)" data-value="19.61% / 21.22%" data-name="character errors with 485 real lines (two trainings)"/><rect class="hs-hit" x="356.0" y="14" width="32" height="236" tabindex="0" role="img" aria-label="19.22% / 20.13% character errors with 971 real lines (two trainings)" data-value="19.22% / 20.13%" data-name="character errors with 971 real lines (two trainings)"/><rect class="hs-hit" x="400" y="14" width="48" height="236" tabindex="0" role="img" aria-label="38.04% character errors with 971 real lines and no generated ones" data-value="38.04%" data-name="character errors with 971 real lines and no generated ones"/></svg>
+<p class="hs-read">Point at a value, or move to it with Tab.</p></div>
+</div></div>
+<ul>
+<li><strong>On the registers, the generated lines added nothing we can see.</strong> A reader trained only on the 971 real lines does about as well there (<bdi dir="ltr">18.27%</bdi>).</li>
+<li><strong>On the child’s writing it is the other way round.</strong> That reader gets <bdi dir="ltr">38.04%</bdi> wrong, and every reader that began with generated lines gets 19% to 22%.</li>
+<li><strong>The curve for the child is not clear.</strong> Two trainings of the same point differ by up to 1.6 points, as much as the gaps between the points.</li>
+<li><strong>On the registers it’s the real lines that help, not the extra training.</strong> The same extra steps without any real line left the score there where it was (<bdi dir="ltr">57.35 / 55.82</bdi>).</li>
+</ul>
+<details>
+<summary>All figures for the two development sets</summary>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Reader</th><th scope="col" class="num">Real lines</th><th scope="col" class="num">Registers, %</th><th scope="col" class="num">Minus v1.4A</th><th scope="col" class="num">95% interval</th><th scope="col" class="num">Child, %</th><th scope="col" class="num">Minus v1.4A</th></tr></thead>
+<tbody>
+<tr><th scope="row">Our current reader (v1.4A)</th><td class="num">–</td><td class="num"><bdi dir="ltr">15.58</bdi></td><td class="num">–</td><td class="num">–</td><td class="num"><bdi dir="ltr">21.71</bdi></td><td class="num">–</td></tr>
+<tr><th scope="row">Generated lines only</th><td class="num">0</td><td class="num"><bdi dir="ltr">55.39</bdi></td><td class="num"><bdi dir="ltr">+39.81</bdi></td><td class="num"><bdi dir="ltr">+34.41 … +44.18</bdi></td><td class="num"><bdi dir="ltr">20.83</bdi></td><td class="num"><bdi dir="ltr">−0.88</bdi></td></tr>
+<tr><th scope="row">Same extra steps, no real lines</th><td class="num">0</td><td class="num"><bdi dir="ltr">57.35 / 55.82</bdi></td><td class="num"><bdi dir="ltr">+41.01</bdi></td><td class="num"><bdi dir="ltr">+35.33 … +45.38</bdi></td><td class="num"><bdi dir="ltr">21.10 / 21.01</bdi></td><td class="num"><bdi dir="ltr">−0.65</bdi></td></tr>
+<tr><th scope="row">10% of the real lines</th><td class="num">97</td><td class="num"><bdi dir="ltr">27.52 / 27.74</bdi></td><td class="num"><bdi dir="ltr">+12.05</bdi></td><td class="num"><bdi dir="ltr">+10.76 … +13.12</bdi></td><td class="num"><bdi dir="ltr">21.92 / 21.19</bdi></td><td class="num"><bdi dir="ltr">−0.15</bdi></td></tr>
+<tr><th scope="row">25%</th><td class="num">243</td><td class="num"><bdi dir="ltr">22.64 / 21.96</bdi></td><td class="num"><bdi dir="ltr">+6.72</bdi></td><td class="num"><bdi dir="ltr">+5.71 … +7.71</bdi></td><td class="num"><bdi dir="ltr">20.89 / 20.04</bdi></td><td class="num"><bdi dir="ltr">−1.25</bdi></td></tr>
+<tr><th scope="row">50%</th><td class="num">485</td><td class="num"><bdi dir="ltr">19.94 / 19.80</bdi></td><td class="num"><bdi dir="ltr">+4.29</bdi></td><td class="num"><bdi dir="ltr">+3.77 … +4.64</bdi></td><td class="num"><bdi dir="ltr">19.61 / 21.22</bdi></td><td class="num"><bdi dir="ltr">−1.29</bdi></td></tr>
+<tr><th scope="row">All the real lines</th><td class="num">971</td><td class="num"><bdi dir="ltr">18.89 / 18.98</bdi></td><td class="num"><bdi dir="ltr">+3.35</bdi></td><td class="num"><bdi dir="ltr">+2.57 … +3.79</bdi></td><td class="num"><bdi dir="ltr">19.22 / 20.13</bdi></td><td class="num"><bdi dir="ltr">−2.04</bdi></td></tr>
+<tr><th scope="row">Real lines only, no generated lines</th><td class="num">971</td><td class="num"><bdi dir="ltr">18.27</bdi></td><td class="num"><bdi dir="ltr">+2.69</bdi></td><td class="num"><bdi dir="ltr">+1.12 … +4.62</bdi></td><td class="num"><bdi dir="ltr">38.04</bdi></td><td class="num"><bdi dir="ltr">+16.33</bdi></td></tr>
+</tbody></table></div>
+<p class="note">Two figures are two trainings with different random seeds. The interval draws whole pages and averages the two trainings. The child’s set has no interval: one child can’t give one.</p>
+</details>
+</section>
+<section>
+<h2>What this doesn’t show</h2>
+<ul>
+<li><strong>Part of the gain may come from a match we built in.</strong> The mix of the newest generated lines was shaped by our own description of the ivrit.ai benchmark’s conditions. The people who made the lines didn’t open the benchmark. We can’t tell how much this helped.</li>
+<li><strong>It is ten writers with one page each,</strong> so it says nothing about handwriting in general. Adults writing today beyond this benchmark are still to be tested, on new writers.</li>
+<li><strong>The benchmark figures come from one training of each reader.</strong> Chance between trainings is not measured there.</li>
+<li><strong>The register curve is partly learning that kind of writing.</strong> 557 of the 971 real lines come from other pages of the same registers. Our current reader also trained on other pages of them.</li>
+<li><strong>“Real lines only” is not what real data is worth.</strong> That reader had fewer training steps and very few lines. It shows only what these 971 lines give alone.</li>
+<li><strong>We don’t claim that some share of real lines is enough,</strong> and we don’t call any point of the curve the best.</li>
+<li><strong>Some generated lines are faulty.</strong> By a rough estimate that we haven’t measured, about 10 in 100 of the newest lines may still have a misread letter: a letter that looks like a different one from the letter in the text. Some of the older lines are faulty too.</li>
+<li><strong>More than half of the generated lines are older, and to our eyes weaker.</strong> They come from our earlier generators and from plain renders of handwriting fonts, and to us they look less like real handwriting than the newest lines. Replacing them may give a better reader. We haven’t tested that.</li>
+</ul>
+</section>
+<section>
+<h2>How we did it</h2>
+<div class="hs-samples">
+<img src="../assets/lab/generated-line-1.png" alt="Generated line of Hebrew handwriting: הוא מכלכלם, מלמד את בניהם, מרפא את חוליה." width="939" height="108" loading="lazy">
+<img src="../assets/lab/generated-line-2.png" alt="Generated line of Hebrew handwriting: רעידת האדמה לא תבחר רק בגוש דן, אלא היא יכולה לפגוע בכל האזרחים." width="1280" height="98" loading="lazy">
+<img src="../assets/lab/generated-line-3.png" alt="Generated line of Hebrew handwriting: ואתה צודק גם שהיו ניסיונות לנצל את המצב, אם זה בפירות ואם זה בירקות." width="1280" height="77" loading="lazy">
+</div>
+<p class="note">Three lines from a test version of our newest generator, made a few hours before the version used in this experiment. No person wrote them, and this reader didn’t train on these three.</p>
+<ul>
+<li><strong>Generated lines: <bdi dir="ltr">219,851</bdi>.</strong> <bdi dir="ltr">84,841</bdi> came from our two earlier generators, <bdi dir="ltr">43,588</bdi> were written in open handwriting fonts, and <bdi dir="ltr">91,422</bdi> came from our newest generator, which uses handwriting fonts and blends of two fonts.</li>
+<li><strong>Training:</strong> <bdi dir="ltr">60,000</bdi> steps from random weights, with no earlier model as a start.</li>
+<li><strong>Real lines: 971.</strong> 557 from the Pinkas dataset and 414 by 7 people writing today. We added 10%, 25%, 50% and all of them, with two trainings at each step.</li>
+<li><strong>Rules set in advance:</strong> each comparison was written down before we read the new readers’ figures. The development sets were used to look at the curve, not to choose a winner.</li>
+<li><strong>Reading:</strong> all readers use a letter model and a word list to choose between likely readings. On ivrit.ai all three used the same, older letter model, which also learned from the texts of the public CHURRO dataset. The benchmark’s own correct texts may be public too.</li>
+</ul>
+</section>
+<section>
+<h2>Whose letters these are</h2>
+<p>“No real handwritten lines” doesn’t mean no real handwriting. Real people’s letters are behind the generated lines:</p>
+<ul>
+<li><strong>Letters of 15 writers:</strong> Arie Shaus (Tel Aviv University), <a href="https://doi.org/10.6084/m9.figshare.11423352.v1">Modern Hebrew dataset</a>, CC BY 4.0. We cut out, cleaned and resized the letters and joined them into new lines.</li>
+<li><strong>119 fonts:</strong> the <a href="https://www.ot-hayim.co.il/en/">Ot.Hayim</a> project, fonts from the handwriting of people killed on 7 October 2023 and in the war that followed. We thank the project and the families.</li>
+<li><strong>Drawn letters:</strong> in some of the older lines, a model that learned from these letters and fonts drew the letters.</li>
+<li><strong>Open fonts:</strong> Gveret Levin (AlefAlefAlef), Playpen Sans Hebrew (TypeTogether), Miri (Elad Mizrahi and Miri Kosov), Solitreo (the Solitreo Project Authors) and Culmus fonts (Maxim Iorsh).</li>
+<li><strong>Real lines and the register pages:</strong> <a href="https://doi.org/10.5281/zenodo.3569694">The Pinkas Dataset</a>, Irina Rabaev, Berat Kurar Barakat and Jihad El-Sana, CC BY 4.0, and people who gave us their handwriting.</li>
+<li><strong>Benchmark:</strong> <a href="https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark">ivrit.ai hebrew-handwriting-ocr-benchmark</a>.</li>
+</ul>
+<p>An earlier reader of ours, which did learn from real lines, helped choose which letters to use. And our line finder, which learned from real pages, cut out the newest lines. So this reader never saw a real handwritten line in training, but it isn’t free of their influence.</p>
+<p>Two sets of our generated lines are public, for training only: <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v1">older lines</a> and <a href="https://huggingface.co/datasets/HeOCR/hebrew-handwriting-synthetic-lines-v2">newer lines</a>. The newer lines come from a later version of the generator than the one used here, and this reader didn’t learn from them. The released readers are on the <a href="benchmarks.html">benchmarks page</a>.</p>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap foot">
+  <a class="lockup foot-logo" href="./" aria-label="HeOCR, home page"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>
+  <nav class="foot-nav" aria-label="Footer links">
+    <a href="about.html">About</a>
+    <a href="rights.html">Licences &amp; rights</a>
+    <a href="help.html">I want to help</a>
+    <a href="./#sources">Credits</a>
+  </nav>
+</div>
+</footer>
+<script src="../hw-synthetic.js?v=be0f99e4bd" defer></script>
+<script src="../theme.js"></script>
+</body>
+</html>

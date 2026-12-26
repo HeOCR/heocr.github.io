@@ -295,13 +295,8 @@ main.home h2 { margin: 0 0 8px; }
 .source-version { border-block-start: 1px solid var(--line); margin-block-start: 12px; padding-block-start: 12px; }
 .source-version h4 { margin-block-start: 0; }
 .quick-start code { white-space: pre-wrap; overflow-wrap: anywhere; }
-
-/* ---------- 10. Footer ---------- */
-.site-footer { margin-top: 56px; padding-block: 30px 44px; border-top: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); font-size: var(--fs-small); }
-.site-footer .foot { display: flex; flex-wrap: wrap; gap: 14px 48px; }
-.site-footer .foot-brand { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--text); flex: none; line-height: 1.3; }
-.site-footer .foot-text { flex: 1 1 320px; }
-.site-footer p { margin: 0 0 6px; max-width: 62em; }
+.site main.doc li { overflow-wrap: anywhere; }
+.site main.doc li code { white-space: normal; }
 
 /* ---------- 11. Narrow containers ---------- */
 @container site (max-width: 820px) {
@@ -333,7 +328,6 @@ main.home h2 { margin: 0 0 8px; }
   .gate-list .code { min-width: 0; margin-inline-end: 6px; }
   .site .gate-list a { font-size: 0.88rem; }
   .gate-list .name { font-size: 0.8rem; }
-  .site-footer { margin-top: 40px; }
 }
 
 /* ---------- 12. Bounding Box brand layer ---------- */
@@ -341,7 +335,7 @@ h1, h2 { letter-spacing: -0.035em; }
 h1 { line-height: 1.1; }
 h3 { font-weight: 700; }
 code, .site .site-nav a, .lang-toggle, .theme-toggle, .status, .verdict, .dir, .tag-ours, .tag-n, .kicker, thead th, td.num, .ci,
-.site .btn, .method > summary, .toc a small, .gate-list .code, .hc, .hc-run, .gate-count strong, .foot-brand, .meta { font-family: var(--font-mono); }
+.site .btn, .method > summary, .toc a small, .gate-list .code, .hc, .hc-run, .gate-count strong, .meta { font-family: var(--font-mono); }
 
 /* the box: a detected region. Outline, four handles, optional tag */
 .bb { position: relative; outline: 1.5px solid var(--accent); outline-offset: 8px; }
@@ -608,6 +602,8 @@ pre code { background: none; padding: 0; white-space: pre; }
 }
 .benchmark-table .ours > th { border-inline-start: 3px solid var(--accent); }
 .benchmark-table .ours a { text-decoration: underline; text-underline-offset: 2px; }
+.ours-legend { display: flex; align-items: center; gap: 6px; margin-block: 8px 0; font-size: var(--fs-micro); }
+.ours-legend i { flex: none; width: 14px; height: 12px; background: var(--accent-soft); border: 1px solid var(--accent); border-inline-start-width: 3px; }
 .benchmark-primary, .benchmark-reader-note {
   display: block;
   font-size: var(--fs-micro);
@@ -718,13 +714,76 @@ pre code { background: none; padding: 0; white-space: pre; }
   .benchmark-table.benchmark-summary .benchmark-fraction { font-size: 0.6rem; line-height: 1.2; overflow-wrap: anywhere; }
 }
 
-/* ---------- Footer partnership strip ---------- */
-.site-footer .foot-partner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 12px 0 0; font-size: var(--fs-micro); color: var(--muted); }
-.site-footer .foot-partner a { display: inline-flex; }
-.site-footer .foot-partner img { display: block; height: 20px; width: auto; }
-.site-footer .foot-partner .dh-night { display: none; }
-[data-theme="dark"] .site-footer .foot-partner .dh-day { display: none; }
-[data-theme="dark"] .site-footer .foot-partner .dh-night { display: block; }
+/* ---------- Footer: one line, every page ---------- */
+.site-footer {
+  margin-top: 56px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 32px; padding-block: 8px; }
+.foot-nav { display: flex; flex-wrap: wrap; column-gap: 26px; }
+.site .foot a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 5px; margin-inline: -5px; color: inherit; }
+.site .foot a:hover { color: var(--accent); }
+.site .foot .foot-logo { gap: 0.45em; font-size: 1rem; color: var(--text); }
+.site .foot .foot-logo:hover { text-decoration: none; }
+
+/* ---------- Partners strip: home page, right above the footer ---------- */
+.partners { margin-top: 56px; border-top: 1px solid var(--line); }
+.partners + .thanks, .partners + .site-footer, .thanks + .site-footer { margin-top: 0; }
+.partners-row { display: flex; align-items: center; justify-content: space-between; column-gap: 40px; padding-block: 24px; }
+.partners h2 { flex: none; font-size: var(--fs-small); color: var(--muted); }
+.partners ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 36px; margin: 0; padding: 0; list-style: none; }
+.partner { display: flex; align-items: center; min-height: 44px; }
+.partner-logo { display: block; background: center / contain no-repeat; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+/* One box per logo. The boxes differ so that the logos look the same height.
+   --k scales the whole row together; a new partner needs one new line here, and its logo files below.
+   Only partners that shell.PARTNERS switches on have files in this repository. */
+.partners { --k: 1; }
+.partner-logo.datahack  { width: calc(150px * var(--k)); height: calc(25px * var(--k)); background-image: var(--logo-datahack); }
+.partner-logo.adanim    { width: calc(137px * var(--k)); height: calc(24px * var(--k)); background-image: var(--logo-adanim); }
+:root {
+  --logo-datahack: url(assets/datahack-logo-dark-blue.svg);
+  --logo-adanim: url(assets/partners/adanim-light.svg);
+  --logo-benyehuda: url(assets/thanks/benyehuda-light.svg);
+}
+[data-theme="dark"] {
+  --logo-datahack: url(assets/datahack-logo-white.png);
+  --logo-adanim: url(assets/partners/adanim-dark.svg);
+  --logo-benyehuda: url(assets/thanks/benyehuda-dark.svg);
+}
+
+/* Thanks strip: below the partners. The logos are shown as their owners made them. Ot.Hayim's has dark blue lettering,
+   so in night mode it stands on a white plate; Project Ben-Yehuda has a white version of its own. */
+.thanks { margin-top: 56px; border-top: 1px solid var(--line); }
+.thanks-row { display: flex; align-items: flex-start; justify-content: space-between; column-gap: 40px; padding-block: 24px; }
+.thanks h2 { flex: none; margin: 0; font-size: var(--fs-small); color: var(--muted); }
+.thanks ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 20px 48px; margin: 0; padding: 0; list-style: none; }
+.thanks li { width: 300px; max-width: 100%; }
+.thanks a { display: flex; align-items: center; width: fit-content; height: 68px; }
+.thanks p { margin: 6px 0 0; font-size: var(--fs-small); color: var(--muted); }
+.thanks-logo { display: block; background: center / contain no-repeat; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.thanks-logo.othayim { width: 180px; height: 52px; background-image: url(assets/thanks/othayim-he.png); }
+[lang="en"] .thanks-logo.othayim { width: 184px; height: 66px; background-image: url(assets/thanks/othayim-en.png); }
+.thanks-logo.benyehuda { width: 175px; height: 30px; background-image: var(--logo-benyehuda); }
+[data-theme="dark"] .thanks a { height: 80px; }
+[data-theme="dark"] .thanks-logo.othayim { box-sizing: content-box; padding: 6px 12px; border-radius: var(--radius); background-color: #fff; background-origin: content-box; }
+
+/* ---------- Tablet and phone ---------- */
+@container site (max-width: 1040px) {
+  .thanks-row { display: block; padding-block: 16px; }
+  .thanks ul { justify-content: flex-start; margin-top: 8px; }
+  .partners-row { display: block; padding-block: 16px; }
+  .partners ul { justify-content: flex-start; margin-top: 4px; }
+}
+@container site (max-width: 640px) {
+  .site-footer, .partners { margin-top: 40px; }
+  .foot { display: block; padding-block: 8px 12px; }
+  .foot-nav { justify-content: space-between; column-gap: 10px; }
+  .partners ul { --k: 0.88; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+}
 
 /* Owner 2026-11-29: a note marker sits on the score's line, never on a line of its own. */
 td .benchmark-score { display: inline-block; }
@@ -831,6 +890,8 @@ details.show-all[open] .when-open { display: inline; }
 @media (min-width: 700px) { .benchmark-page .set-block .tablewrap tbody th[scope="row"] { white-space: nowrap; }
   .benchmark-page .set-block .tablewrap tbody th[scope="row"] :is(.benchmark-fraction, .benchmark-flag-tag, .shown-mark, details.cell-more[open]) { white-space: normal; } }
 @media (max-width: 699px) { .set-block .benchmark-table th:first-child { width: auto; } }
+/* The handwriting rows have long names: on a phone they wrap, so the figures stay in view. */
+@media (max-width: 699px) { #handwriting .set-block .benchmark-table tbody th, #handwriting .set-block .benchmark-table tbody th > bdi { white-space: normal; } }
 .set-block .benchmark-table .reader-access.row-tag { border-color: var(--accent); color: var(--accent); }
 /* A note that belongs to one choice of documents shows in the notes only while that choice is picked. */
 #modern .docs-note { display: none; }
@@ -894,3 +955,15 @@ details.demo-more > summary:focus-visible { outline: 2px solid var(--accent); ou
   #demo.demo-wide .grid { grid-template-columns: 1fr; }
   #demo.demo-wide .read { contain: none; max-height: 20em; min-height: 0; }
 }
+
+/* The text corpora part of the datasets page (it was htext.html). */
+.text-intro, .text-corpora p, .text-corpora li { max-width: 48em; overflow-wrap: anywhere; }
+.text-corpora .facts { padding: 4px 0; padding-inline-start: 20px; font-size: 0.9rem; }
+.text-corpora .status { margin: 0 0 10px; margin-inline-end: 6px; }
+.text-corpora h4 { font-size: 1.05rem; margin: 0 0 6px; }
+.text-corpora h5 { font-size: 1rem; margin: 0 0 8px; }
+.text-corpora .credit-source { margin-block-start: 14px; }
+.text-corpora li code { white-space: normal; }
+.text-corpora td { vertical-align: top; }
+.text-corpora td code { white-space: normal; overflow-wrap: anywhere; }
+.catalog-card p, .catalog-card li { overflow-wrap: anywhere; }

@@ -44,9 +44,8 @@ def interval_of(figure):
 def card_from_table(spec, table, version):
     """A card in external-benchmarks.json's shape from the rows a table on this page drew (values in percent)."""
     column, rows = spec["column"], []
+    has_defaults = any(row["id"] == "heocr-defaults" for row in table["rows"])       # beside it stands a row with a print kind chosen
     for row in table["rows"]:
-        if row.get("best_model"):             # the summary counts heocr once: the system row
-            continue
         figure = row["figures"].get(column, {})
         if "value" not in figure:
             continue
@@ -54,15 +53,17 @@ def card_from_table(spec, table, version):
         interval = interval_of(figure)
         if interval:
             cell["interval"] = interval
-        entry = {"name": f"heocr {version}" if row.get("ours") else plain(row["name"]), "ours": bool(row.get("ours")),
-                 "cells": [cell]}
+        mode = bool(row.get("ours")) and (row.get("best_model") or (has_defaults and row["id"] != "heocr-defaults"))
+        entry = {"name": f"heocr {version}" if row.get("ours") and not mode else plain(row["name"]) + (f', {row["tag"]}' if mode and row.get("tag") else ""),
+                 "ours": bool(row.get("ours")) and not mode, "heocr_model": mode, "cells": [cell]}
         note = plain(" ".join(row.get("notes") or []))
         if note:
             entry["note"] = note
         rows.append(entry)
     label = {"he": spec["metric"], "en": spec["metric"]}
     return {"id": spec["anchor"], "name": spec["title"], "description": spec["description"],
-            "results": {"columns": [{"label": label, "higher": table["higher"]}], "rows": rows, "interval_places": 1}}
+            "results": {"columns": [{"label": label, "higher": table["higher"]}], "rows": rows, "interval_places": 1,
+                        **({"release": version} if "release" in spec else {})}}
 
 
 def section(lang, version, specs, rendered, summaries):
@@ -72,7 +73,7 @@ def section(lang, version, specs, rendered, summaries):
         if spec.get("card"):
             card = {**spec["card"], "description": spec["description"]}
         else:
-            card = card_from_table(spec, rendered[(lang, spec["table"])], version)
+            card = card_from_table(spec, rendered[(lang, spec["table"])], spec.get("release", version))
         if spec["key"] in differences:
             card = {**card, "lead_difference": differences[spec["key"]]}
         cards.append((spec, card))

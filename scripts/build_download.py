@@ -52,27 +52,27 @@ QUICK_START = (
 )
 # The engine wheel includes the modern recognizer, photo detector, modern scan line reader and handwriting line reader.
 # Named print downloads add the shared print line reader. Automatic routing is opt-in.
-PACKAGE_VERSION = "0.4.22"
-PACKAGE_WHEEL_MB = 97  # The release wheel is 97,612,041 bytes.
+PACKAGE_VERSION = "0.4.26"
+PACKAGE_WHEEL_MB = 98  # The release wheel is 97,739,845 bytes.
 PACKAGE_REPO = "https://github.com/HeOCR/heocr"
 PACKAGE_PYPI = f"https://pypi.org/project/heocr/{PACKAGE_VERSION}/"
 PACKAGE_INSTALL = ("pip install heocr\n"
                    "heocr file.pdf -o out.txt")
 # Keep both digests empty while staging. Fill them from the verified public desktop release.
-DESKTOP_VERSION = "0.4.22"
+DESKTOP_VERSION = "0.4.25"
 DESKTOP_REPO = "https://github.com/HeOCR/heocr-desktop"
 DESKTOP_DOWNLOADS = (
     ("macOS", "desktop_mac", f"HeOCR-{DESKTOP_VERSION}-macos.dmg",
-     "1beed5f96f92dc88bc983aaf8a60bfb8d2a8048848f7b75a691eeb9a0b7f8710"),
+     "4fa28c2a7f9c61b8263a3dcf163967a9b34954f9c0628e170e76564fc0d17be4"),
     ("Windows", "desktop_win", f"HeOCR-{DESKTOP_VERSION}-windows-x64.msi",
-     "8f2bbde86e02503d50bc41ba93587e78190945e2c677f8ef3b5de7a9ab9a4211"),
+     "5f59100db2e2d9ed4dd09d301c8ff12fd62189c36792dadbb2baa1220d65e121"),
 )
 DESKTOP_READY = all(digest is not None for _, _, _, digest in DESKTOP_DOWNLOADS)
-ANDROID_VERSION = "0.4.22"
+ANDROID_VERSION = "0.4.25"
 ANDROID_TAG = f"android-v{ANDROID_VERSION}"
 ANDROID_APK = f"HeOCR-android-{ANDROID_VERSION}-arm64.apk"
-ANDROID_SHA256 = "13a004133e1fbaab11d5839433b36bc509475626d9553367939468a9f8cb2e33"
-ANDROID_MB = "95.7"  # 95,711,235 bytes
+ANDROID_SHA256 = "9c8fe6a15724ec8680051522698947322e58e2d67d13f56e95b9669b173ebd9b"
+ANDROID_MB = "96.1"  # 96,133,123 bytes
 TESSERACT = "https://github.com/tesseract-ocr/tesseract"
 # The Proofreader's published installers, as on its own page (scripts/build_proofreader.py --sync-release keeps this file).
 PROOFREADER = json.loads((ROOT / "assets" / "proofreader" / "releases.json").read_text(encoding="utf-8"))
@@ -127,7 +127,7 @@ T = {
 }
 
 
-DESKTOP_MB = {"mac": "284.9 MB", "win": "201.3 MB"}  # GitHub release assets: 284,877,994 and 201,307,537 bytes.
+DESKTOP_MB = {"mac": "294.8 MB", "win": "201.4 MB"}  # GitHub release assets: 294,804,650 and 201,412,608 bytes.
 NEXT_DESKTOP = None  # set to the next version only once it has a date
 SYSTEMS = ("mac", "win", "android", "ios")
 ANCHORS = {"mac": "macos", "win": "windows", "android": "android", "proof": "proofreader"}
@@ -137,7 +137,6 @@ MODEL_DOWNLOADS = (
     ("heocr-tess-oldprint", f"{MODEL_HUB}/resolve/{models_table.OLD_PRINT_REVISION}/{QUICK_START_MODEL}.traineddata"),
     ("heocr-tess-oldprint-full", f"{FULL_MODEL_HUB}/resolve/v1.1/phist_v2.traineddata"),
 )
-CREDIT = {"he": "נוצר ומתוחזק בידי שי פלצ'י אפק", "en": "Created and maintained by Shay Palachy Affek"}
 
 
 def app_releases() -> dict:
@@ -349,10 +348,9 @@ def page_footer(lang: str, apps: dict) -> str:
     pins.extend((PROOFREADER[system]["name"], PROOFREADER[system]["sha256"])
                 for system in ("macos", "windows") if PROOFREADER.get(system))
     hashes = "".join(f'<dt>{escape(file)}</dt><dd>{escape(sha)}</dd>' for file, sha in pins)
-    links = html_link(f"{DESKTOP_REPO}/releases", t["all"])
+    links = f'{html_link("release-notes.html", t["all"])} · {html_link("privacy.html", T[lang]["privacy"])}'
     return (
         f'<div class="wrap"><div class="dl-foot"><p>{t["lic"]}</p><p>{links}</p>'
-        f'<p class="dl-credit">{escape(CREDIT[lang], quote=False)}</p>'
         f'<details><summary>{ico("shield")}{t["sums"]}{ico("chevron-down")}</summary>'
         f'<dl class="sums">{hashes}</dl></details></div></div>\n'
     )
@@ -375,7 +373,7 @@ def page(lang: str) -> str:
           f'<h2>{t["apps_h"]}</h2><p class="sub">{t["apps_sub"]}</p><ul class="dl-apps">{cards}</ul>'
           f'<div class="dl-more"><div class="label">{t["more_label"]}<p>{t["more_text"]}</p></div>{proof}</div></section>'
         + first_steps(lang) + "</div>\n" + developers(lang) + page_footer(lang, apps) + "</main>\n"
-        + shell.footer([f'<p>{html_link("privacy.html", more["privacy"])}</p>'], lang) + shell.tail(lang)
+        + shell.footer(lang) + shell.tail(lang)
     )
 
 

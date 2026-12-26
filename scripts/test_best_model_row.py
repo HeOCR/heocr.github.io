@@ -1,5 +1,6 @@
 """Shay 12-13: every benchmark table shows two heocr rows, the system (newest release, defaults) and our best single model
 read directly on that set, drawn from benchmarks/best-models.json. These tests use fixture figures, never eval's."""
+import json
 import re
 import sys
 import unittest
@@ -37,6 +38,10 @@ class BestModelRowTest(unittest.TestCase):
         f.RENDERED.clear()
         data, config, scores = tables.load(), m.load_config(), m.load_scores()
         cls.version = data["heocr_version"]
+        # the handwriting set names its own release
+        cls.versions = {"wide-P": json.loads(f.RELEASE_CHECK.read_text(encoding="utf-8"))["kept"]["wide"]["release"],
+                        "external-ivritai-handwriting-table": json.loads(f.HANDWRITING.read_text(encoding="utf-8"))["results"]["release"],
+                        "p-hist-open-table": f.print_release()["version"]}
         cls.pages = {lang: tables.page(lang, data, config, scores, f.load_combined()) for lang in ("he", "en")}
         f.BEST_MODEL_DATA = {}
         f.RENDERED.clear()
@@ -46,11 +51,13 @@ class BestModelRowTest(unittest.TestCase):
     def test_two_heocr_rows_where_the_data_has_a_best_model(self):
         for table_id, entry in FIXTURE.items():
             rows = ours_rows(table(self.pages["en"], table_id))
-            self.assertEqual(len(rows), 2, table_id)
+            # old books also has our row with default settings; handwriting, our three published handwriting readers
+            extra = {"p-hist-open-table": 1, "external-ivritai-handwriting-table": 3}.get(table_id, 0)
+            self.assertEqual(len(rows), 2 + extra, table_id)
             labels = [label for label, _ in rows]
             self.assertTrue(any(f'heocr best model: {entry["model"]} v{entry["version"]}' in label for label in labels), table_id)
-            self.assertTrue(any(f"heocr {self.version}" in label for label in labels), table_id)
-            self.assertEqual(len(ours_rows(table(self.plain, table_id))), 1, table_id)
+            self.assertTrue(any(f"heocr {self.versions.get(table_id, self.version)}" in label for label in labels), table_id)
+            self.assertEqual(len(ours_rows(table(self.plain, table_id))), 1 + extra, table_id)
 
     def test_hebrew_label(self):
         html = table(self.pages["he"], "p-hist-open-table")
@@ -85,8 +92,12 @@ class BestModelRowTest(unittest.TestCase):
             {"name": "heocr best model: m v1.0", "ours": True, "best_model": True, "cells": [{"value": 1.0}]},
             {"name": "Other", "cells": [{"value": 3.0}]}]}}
         summary = f.external_summaries([card], self.version)[0]
-        self.assertEqual(summary["ours"]["name"], f"heocr {self.version}")
-        self.assertEqual(summary["systems_measured"], 2)
+        self.assertEqual(summary["ours"]["name"], "heocr best model: m v1.0")                    # Shay 12-24: the card stands on our best row
+        self.assertEqual((summary["rank"], summary["systems_measured"], summary["best_other"]["name"]), (1, 2, "Other"))
+        self.assertEqual(summary["defaults"], {"value": 5.0})
+        card["results"]["rows"][1]["cells"] = [{"value": 5.0}]                                   # a tie stays the system's
+        summary = f.external_summaries([card], self.version)[0]
+        self.assertEqual((summary["ours"]["name"], summary["defaults"], summary["rank"]), (f"heocr {self.version}", None, 2))
 
     def test_a_best_model_entry_needs_the_signed_file(self):
         f.BEST_MODEL_DATA = {"p-hist-open-table": {**FIXTURE["p-hist-open-table"], "source_sha256": "x"}}
