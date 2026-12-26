@@ -2,7 +2,7 @@
   "schema": "heocr.system_tables.v1",
   "status": "measured",
   "status_note": "Scores for heocr and other readers. Empty cells indicate unavailable measurements.",
-  "heocr_version": "0.4.19",
+  "heocr_version": "0.4.27",
   "heocr_runs": {
     "version": "0.4.12",
     "note": {
@@ -28,8 +28,8 @@
     {
       "id": "heocr",
       "name": {
-        "he": "{{heocr 0.4.19}}, ברירות מחדל",
-        "en": "{{heocr 0.4.19}}, defaults"
+        "he": "{{heocr 0.4.27}}, ברירות מחדל",
+        "en": "{{heocr 0.4.27}}, defaults"
       },
       "parts": {
         "detector": {
@@ -45,12 +45,12 @@
           "en": "heocr's own up/down classifier, heocr-orient v1.0"
         },
         "recognizer": {
-          "he": "{{heocr-tess-modern v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות, קורא השורות {{heocr-reader-modern v1.0}} קורא שוב את השורות שהוא יכול לקרוא",
-          "en": "heocr-tess-modern v1.0, a fine-tune of Rivok's Tesseract model; on scans, the line reader heocr-reader-modern v1.0 rereads the lines it can handle"
+          "he": "{{heocr-tess-modern v1.0}}, כוונון עדין של מודל {{Tesseract}} של {{Rivok}}; בסריקות ובצילומים, קורא השורות {{heocr-reader-modern v1.1}} קורא שוב את השורות שהוא יכול לקרוא",
+          "en": "heocr-tess-modern v1.0, a fine-tune of Rivok's Tesseract model; on scans and photos, the line reader heocr-reader-modern v1.1 rereads the lines it can handle"
         },
         "tables": {
-          "he": "הכללים של {{heocr}} מוצאים את הטבלאות; מגרסה 0.4.17 קורא הטבלאות {{heocr-reader-table v1.0}} קורא את התאים של טבלאות מודרניות עם קווים, טבלאות שורות וגיליונות מספרים צפופים",
-          "en": "heocr's own rules find the tables; since 0.4.17 the table reader heocr-reader-table v1.0 reads the cells of modern ruled tables, row tables and dense numeric sheets"
+          "he": "הכללים של {{heocr}} מוצאים את הטבלאות; מגרסה 0.4.17 קורא הטבלאות {{heocr-reader-table}} (מגרסה 0.4.23: {{v1.2}}) קורא את התאים של טבלאות מודרניות עם קווים, טבלאות שורות וגיליונות מספרים צפופים",
+          "en": "heocr's own rules find the tables; since 0.4.17 the table reader heocr-reader-table (v1.2 since 0.4.23) reads the cells of modern ruled tables, row tables and dense numeric sheets"
         }
       },
       "view_notes": []
