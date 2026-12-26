@@ -98,8 +98,8 @@
     },
     "reader-handwriting-mobile": {
       "repo": "HeOCR/heocr-reader-handwriting-mobile",
-      "revision": "b243ec63d45cac002bcc8af0c8f88bbb66c74b99",
-      "sha256": "aefa95dbd9bbf3bb70a6e9887eb01f571ab216eb05e39c01a29313c9447ab0ab",
+      "revision": "6af35e973a04d0e2ae0d5c14c53d915e63863c2a",
+      "sha256": "92a0bfb4e1fb4400d55ef6ae5a81c8cc3b12b992c76e6d5ed7e9c08837b016da",
       "version": "v1.0",
       "licence": "apache-2.0"
     },
