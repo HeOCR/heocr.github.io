@@ -40,30 +40,35 @@ class LabMap(unittest.TestCase):
             with self.assertRaises(ValueError):
                 lab_training.apply(copy.deepcopy(self.lock), corrupt)
         with self.assertRaises(ValueError):
-            lab_training.project(lab_counts.SNAPSHOT, "reader-modern")
+            lab_training.project(lab_counts.SNAPSHOT, "reader-print")
         stale = copy.deepcopy(self.lock)
-        stale["cards"]["reader-modern"]["sha256"] = "a" * 64
+        stale["cards"]["reader-print"]["sha256"] = "a" * 64
         with self.assertRaises(ValueError):
             lab_training.apply(stale, data)
         for lang in lab.shell.LANGS:
             html = lab.page(lang, self.lock, self.tests)
             for n in [
-                464909,
                 537004,
-                12317,
                 11817,
+                594255,
+                333672,
+                123858,
+                58728,
+                109,
+                42658,
+                29172,
+                969,
+                588216,
+                10086,
+                5686,
                 3200,
-                987,
                 128,
-                29818,
-                208,
                 19219,
-                15,
-                69,
                 557,
-                338,
+                468,
                 23998,
-                11543,
+                156611,
+                7624,
             ]:
                 self.assertIn(f">{n:,}<", html)
 
@@ -163,7 +168,7 @@ class LabMap(unittest.TestCase):
             rec = training[model]
             self.assertEqual(rec["train"]["lines"], sum(v["lines"] for v in rec["sources"].values()))
             self.assertLess(rec["train"]["lines"], rec["train"]["samples"])
-        for key in ("reader-pointed", "reader-handwriting-mobile", "tess-modern"):
+        for key in ("reader-modern", "reader-pointed", "reader-handwriting-nc", "reader-handwriting-mobile", "tess-modern"):
             self.assertEqual(
                 training[key]["train"]["lines"], sum(x["lines"] for x in training[key]["sources"].values())
             )

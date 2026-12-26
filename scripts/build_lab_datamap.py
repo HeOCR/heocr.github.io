@@ -18,9 +18,8 @@ import shell
 
 ROOT = Path(__file__).resolve().parents[1]
 # The Lab may stay behind the benchmark tables: an entry {benchmark version: Lab version} holds it there, --refresh included,
-# until its own refresh PR, which removes the entry. 0.4.27 waits for lab_sources.py to read the newer model cards (modern v1.1,
-# pointed v2.0, NC v1.2) and for the apps' own 0.4.27 tag.
-HELD: dict[str, str] = {"0.4.27": "0.4.19"}
+# until its own refresh PR, which removes the entry.
+HELD: dict[str, str] = {}
 
 LOCK = ROOT / "scripts/lab_release.json"
 
@@ -64,12 +63,17 @@ SOURCES = {
     "official": ("דברי הכנסת ורשומות", "Knesset & gazettes", "modern", "§6"),
     "sheets": ("דפים מודפסים · HeOCR", "HeOCR print captures", "modern", "CC0 · CC BY 4.0 · Unicode v3"),
     "rendered": ("דפוס בגופנים פתוחים", "Open-font renders", "synthetic", "CC0 · PD"),
+    "invented": ("מסמכים שהמצאנו, בהדמיית צילום", "Invented documents, simulated photos", "synthetic", "card"),
+    "inventedForms": ("טפסים ומכתבים שהמצאנו", "Invented forms & letters", "synthetic", "CC0"),
+    "statistics": ("טבלאות סטטיסטיות", "Statistical tables", "modern", "card"),
+    "publicDocs": ("מסמכים של גופים ציבוריים", "Public bodies’ documents", "modern", "card"),
+    "publicPages": ("עמודים מודפסים ממסמכים ציבוריים", "Printed public pages", "modern", "card"),
     "books": ("סריקות ספרים", "Scanned books", "old", "PD · CC BY-SA"),
     "vilna": ("דפוס וילנה ורש״י", "Vilna & Rashi", "old", "PD · CC BY-SA 4.0"),
     "phone": ("צילומי טלפון · HeOCR", "HeOCR phone captures", "modern", "CC0 1.0"),
     "historical": ("הדמיית דפוס ישן", "Old-print renders", "synthetic", "card"),
     "replay": ("שורות מאימון קודם", "Replay crops", "real", "card"),
-    "drawn": ("ניקוד מודרני בגופנים פתוחים", "Modern pointed renders", "synthetic", "PD · CC0 · CC BY 4.0"),
+    "drawn": ("ניקוד מודרני בגופנים פתוחים", "Modern pointed renders", "synthetic", "card"),
     "biblical": ("צילומי תנ״ך", "Bible photographs", "modern", "private"),
     "pointedBooks": ("סריקות ספרים מנוקדים", "Pointed book scans", "old", "PD"),
     "prayer": ("סריקות סידורים", "Prayer book scans", "old", "PD"),
@@ -82,7 +86,7 @@ SOURCES = {
     "gen3": ("מחולל כתב יד · דור 3", "HeOCR generator · Gen 3", "synthetic", "CC0 · CC BY 4.0 · fonts"),
     "scripts": ("כתבי יד בשפות אחרות", "Other writing systems", "real", "MIT"),
     "biblia": ("כתבי יד מימי הביניים", "BiblIA · medieval", "old", "CC BY-NC-SA 4.0"),
-    "diffusion": ("הדמיית כתב יד · DiffusionPen", "DiffusionPen", "synthetic", "CC BY 4.0"),
+    "diffusion": ("הדמיית כתב יד · DiffusionPen", "DiffusionPen", "synthetic", "MIT"),
     "glyphs": ("הרכבת אותיות · HHD", "HHD glyph composites", "synthetic", "CC BY 3.0"),
     "captures": ("צילומים וסריקות · HeOCR", "HeOCR photos & scans", "modern", "card"),
     "simulated": ("הדמיית צילומי טלפון", "Simulated photos", "synthetic", "CC0"),
@@ -110,7 +114,13 @@ SUBGROUPS = {
     "english": ("אנגלית", "English"),
     "norwegian": ("נורווגית", "Norwegian"),
     "pby": ("פרויקט בן־יהודה", "Project Ben-Yehuda"),
-    "sefaria": ("ספריא", "Sefaria"),
+    "cbs": ("הלשכה המרכזית לסטטיסטיקה", "Central Bureau of Statistics"),
+    "insurance": ("המוסד לביטוח לאומי", "National Insurance Institute"),
+    "bank": ("בנק ישראל", "Bank of Israel"),
+    "gazettes": ("רשומות", "Official gazettes"),
+    "salkinson": ("תנ״ך זלקינסון–גינצבורג", "Salkinson–Ginsburg Bible"),
+    "nachmuli": ("סידור נחמולי, קורפו", "Nachmuli prayer book, Corfu"),
+    "openScans": ("ספרים מודרניים, ארכיון האינטרנט וויקישיתוף", "Modern books, Internet Archive & Wikimedia Commons"),
     "parliament": ("דברי הכנסת", "Parliamentary records"),
     "laws": ("חוקים", "Statutes"),
     "photos": ("תצלומים", "Photos"),
@@ -153,7 +163,6 @@ UNITS = {
     "approx": ("שורות", "lines"),
     "pretrain": ("שורות באימון המקדים", "pretraining lines"),
     "specialize": ("שורות בעברית", "Hebrew lines"),
-    "continuation": ("שורות בהמשך האימון (v1.1)", "continuation lines (v1.1)"),
     "pages_min": ("עמודים לפחות", "pages minimum"),
     "lines_min": ("שורות לפחות", "lines minimum"),
 }
@@ -196,13 +205,13 @@ def stages(key, rec, i):
         dose = numbers(dict(steps=rec["steps"]), i) if "steps" in rec else t("אימון המשך", "Fine-tuning")
         return [start, dose, "INT8"]
     return {
-        "reader-modern": [random, t("שורות דפוס", "Print lines"), "FP16"],
+        "reader-modern": [random, t("שורות ממסמכים", "Document lines"), "FP16"],
         "reader-print": [random, t("דפוס מרובע ורש״י", "Square & Rashi"), "FP16", "INT8"],
         "reader-pointed": [
             "Print " + parent,
-            t("שיטת ניקוד", "Pointing convention") + " · " + numbers({"lines": rec.get("convention", 0)}, i),
-            t("שורות מנוקדות", "Pointed lines"),
-            "INT8",
+            t("1 · אימון כללי", "1 · General training") + " · " + numbers({"lines": rec.get("encoder", 0)}, i),
+            t("2 · שיטות ניקוד", "2 · Pointing conventions"),
+            t("3 · סימני ניקוד", "3 · Vowel marks") + " · " + numbers({"lines": rec.get("marks", 0)}, i),
         ],
         "reader-handwriting": [
             random,
@@ -214,8 +223,8 @@ def stages(key, rec, i):
         "reader-handwriting-nc": [
             t("אימון רב־לשוני", "Multilingual pretraining"),
             "Mishkefet-v1",
-            t("כוונון עדין", "Fine-tuning"),
-            "NC3",
+            t("כוונון עדין", "Fine-tuning") + " · " + numbers({"updates": rec.get("updates", 0)}, i),
+            "FP16",
         ],
         "reader-handwriting-mobile": [
             "Handwriting " + parent,
@@ -493,7 +502,7 @@ def panel(track, key, lock, tests, i, rows):
         parts = []
         for stage, totals in rec["breakdown"].items():
             heading = (
-                t("התאמת שיטת הניקוד", "Convention fitting") if stage == "convention" else SOURCES[stage][i]
+                t("השלב השלישי: סימני הניקוד", "Third stage: vowel marks") if stage == "marks" else SOURCES[stage][i]
             )
             detail = " · ".join(
                 SUBGROUPS[sub][i] + " " + numbers({"lines": n}, i) for sub, n in totals.items()
@@ -650,10 +659,10 @@ def main():
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument(
         "--train-from",
-        nargs=2,
+        nargs=1,
         type=Path,
-        metavar=("MODERN", "PRINT"),
-        help="Recount the two pinned TRAIN label files offline",
+        metavar="PRINT",
+        help="Recount the pinned TRAIN label file offline",
     )
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--counts-from", type=Path, help="Project an approved public count inventory")

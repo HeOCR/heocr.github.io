@@ -1,13 +1,13 @@
 {
-  "engine": "0.4.19",
-  "registry_sha256": "7d77c10164c978a1bd1d8bef72f08b885823b8c1a49c188ebe4a0caf1252bf4c",
+  "engine": "0.4.27",
+  "registry_sha256": "8f5208af2031d0c7b54d4461606faa9f1f76615776e5276f99224d3a4647bf93",
   "rules": {
-    "tables": "98fcd25c4f5a2989e420b7594b9057cd9794443659dd7452889e4d390433a10e",
+    "tables": "f6086c17e0dd7a3ac8f2231c99e4109d6ef133d5e7ddac4893ede84fa5a79d0c",
     "forms": "29bf525cb5e47b86c46b6cdbd87e71ceeb21f02433d79571354dd58374f91267",
     "fields": "1556a22b90a7bf0cfb6bc253879f8534d6a3eb44fb4242d248f6027fa7852b20",
     "marks": "5b00e776b66e8c30b2fa32a88319e0e811544f0bd1d29962c029b5ce396a6de0",
-    "office": "67c60a945540e7c0a913c4c02ce05611d8e7510e23dde3c00e0a80beb55731ea",
-    "pdf": "65f99cd0822de885d557c698d5ab53db61dc399ab0afbc13272e2484a9ed2aaf"
+    "office": "d9d0d341267724eee4e27717be955c29aace750b2f538eff519d0af98b2e962c",
+    "pdf": "c490b3e30e5a589c580fffe2b1439af2de09d145b7960f902089d5ba19e9b0b6"
   },
   "mobile": {
     "android": "e6555ade98ce3f89bc66cda90ea0ecc585dd573577a9a18d903116eedb3d0a02",
@@ -28,9 +28,9 @@
   "cards": {
     "reader-modern": {
       "repo": "HeOCR/heocr-reader-modern",
-      "revision": "569a601b9349deb7ed743b28cb3a5d204966f0a5",
-      "sha256": "e325e45b63b8268119c83b20b3cd7dc28b2686c385cb4df6cc6aed781e1922e5",
-      "version": "v1.0",
+      "revision": "7ca65fcb8852730958cdcaa22084f0a135b40292",
+      "sha256": "a7bebf9df07f009b4829a4994eb8563ed08b5f7181fb9fae8da4da07619355f0",
+      "version": "v1.1",
       "licence": "apache-2.0"
     },
     "reader-print": {
@@ -42,9 +42,9 @@
     },
     "reader-pointed": {
       "repo": "HeOCR/heocr-reader-pointed",
-      "revision": "6cf2a095ac2d5bc63f3211d823b96d5c2d7a3432",
-      "sha256": "fb5f696a708d78eba813f0ddf29abfb184df6a4d7cc56cf5b79afeb76139c985",
-      "version": "v1.1",
+      "revision": "b99dfddcf22816d9bbdd36ebac5519787ac2864e",
+      "sha256": "2c7e8236cc826f7bbe335c1e92bd233d83125d9767b67be22c7db7e484cb0beb",
+      "version": "v2.0",
       "licence": "apache-2.0"
     },
     "reader-handwriting": {
@@ -82,26 +82,20 @@
       "version": "v1.0",
       "licence": "apache-2.0"
     },
-    "reader-pointed-v1.0": {
-      "repo": "HeOCR/heocr-reader-pointed",
-      "revision": "d3434bc477926c51e1901ecef1af48beb744ba66",
-      "sha256": "f6990812a1d9ea38f6ff63470dbd4544f797f15b968dfa2030b7ab22d21ea33d",
-      "version": "v1.0",
-      "licence": "apache-2.0"
-    },
-    "reader-handwriting-nc": {
-      "repo": "HeOCR/heocr-reader-handwriting-nc",
-      "revision": "2b7e05d8982add1031f17e3fae540b100b55965d",
-      "sha256": "feebd4b4220a51671567269cb13d2169c0c14981c7174ebf5eeeb99bf7c4a201",
-      "version": "v1.1",
-      "licence": "cc-by-nc-sa-4.0"
-    },
     "reader-handwriting-mobile": {
       "repo": "HeOCR/heocr-reader-handwriting-mobile",
       "revision": "6af35e973a04d0e2ae0d5c14c53d915e63863c2a",
       "sha256": "92a0bfb4e1fb4400d55ef6ae5a81c8cc3b12b992c76e6d5ed7e9c08837b016da",
       "version": "v1.0",
       "licence": "apache-2.0"
+    },
+    "reader-handwriting-nc": {
+      "repo": "HeOCR/heocr-reader-handwriting-nc",
+      "revision": "ca2cfccdf67b68843cf34153d336eacd4ec89592",
+      "sha256": "ed62e240c348d7183df661173b569db240dcdb06ebee3dccadacbdfe5ae633fc",
+      "version": "v1.2",
+      "licence": "cc-by-nc-sa-4.0",
+      "notice_sha256": "a96b30a65456795e4cc70f983fe355936997fb34aaaa5f56883911a33a007fd7"
     },
     "upstream": {
       "repo": "itayinbar/Mishkefet-v1",
@@ -120,35 +114,6 @@
     }
   },
   "training": {
-    "reader-modern": {
-      "sources": {
-        "rivok": {
-          "lines": 4000,
-          "documents": 12
-        },
-        "pairs": {
-          "lines": 95612,
-          "documents": 105
-        },
-        "official": {
-          "lines": 26982,
-          "documents": 79
-        },
-        "sheets": {
-          "lines": 4451,
-          "documents": 9
-        },
-        "rendered": {
-          "lines": 333864,
-          "pages": 12317
-        }
-      },
-      "train": {
-        "samples": 14000000,
-        "lines": 464909,
-        "pages_min": 12317
-      }
-    },
     "reader-print": {
       "sources": {
         "rivok": {
@@ -180,6 +145,51 @@
         "samples": 16000000,
         "lines": 537004,
         "pages_min": 11817
+      }
+    },
+    "reader-modern": {
+      "sources": {
+        "invented": {
+          "lines": 333672
+        },
+        "statistics": {
+          "lines": 123858
+        },
+        "pairs": {
+          "lines": 93378
+        },
+        "official": {
+          "lines": 26903
+        },
+        "publicDocs": {
+          "lines": 6125,
+          "documents": 109
+        },
+        "sheets": {
+          "lines": 4422
+        },
+        "inventedForms": {
+          "lines": 4417
+        },
+        "publicPages": {
+          "lines": 1480,
+          "pages": 17
+        }
+      },
+      "train": {
+        "lines": 594255,
+        "samples": 14000000
+      },
+      "breakdown": {
+        "statistics": {
+          "cbs": 58728,
+          "insurance": 62417,
+          "bank": 2713
+        },
+        "official": {
+          "parliament": 23410,
+          "gazettes": 3493
+        }
       }
     },
     "tess-modern": {
@@ -238,34 +248,36 @@
     "reader-pointed": {
       "sources": {
         "drawn": {
-          "lines": 47373
+          "lines": 40945
         },
         "biblical": {
-          "lines": 1546
+          "lines": 1418
         },
         "prayer": {
           "lines": 295
         }
       },
       "train": {
-        "lines": 49214,
-        "steps": 987,
-        "continuation": 11543
+        "lines": 42658,
+        "steps": 969
       },
       "breakdown": {
         "drawn": {
-          "pby": 29818,
-          "sefaria": 5683,
-          "parliament": 7121,
-          "laws": 4751
+          "pby": 29172,
+          "parliament": 7095,
+          "laws": 4678
         },
-        "convention": {
-          "photos": 1546,
-          "scans": 208
+        "marks": {
+          "pby": 1011,
+          "photos": 1421,
+          "salkinson": 5686,
+          "nachmuli": 1864,
+          "openScans": 104
         }
       },
-      "parent": "v1.1",
-      "convention": 1754
+      "parent": "v1.0",
+      "encoder": 588216,
+      "marks": 10086
     },
     "reader-handwriting": {
       "sources": {
@@ -326,17 +338,30 @@
     },
     "reader-handwriting-nc": {
       "sources": {
+        "gen1": {
+          "lines": 64000
+        },
+        "gen3": {
+          "lines": 24000
+        },
+        "fonts": {
+          "lines": 43588
+        },
         "pinkas": {
           "lines": 557
         },
         "writers": {
-          "lines": 338
+          "lines": 468
         },
         "diffusion": {
           "lines": 23998
         }
       },
-      "train": {}
+      "train": {
+        "lines": 156611,
+        "samples": 224686
+      },
+      "updates": 7624
     },
     "orient-v1": {
       "sources": {
