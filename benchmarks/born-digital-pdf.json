@@ -44,26 +44,26 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.26",
-     "he": "heocr 0.4.26"
+     "en": "heocr 0.4.27",
+     "he": "heocr 0.4.27"
     },
-    "source_sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77",
+    "source_sha256": "b58ff47ab8a2a0ee211aeb7494a6210b2e67cedc975336a40d32394cc2b8906f",
     "cells": [
      {
-      "value": 3.0,
+      "value": 2.97,
       "interval": [
-       1.29,
-       5.27
+       1.25,
+       5.24
       ],
-      "evaluations": 18
+      "evaluations": 19
      },
      {
-      "value": 93.59,
+      "value": 93.77,
       "interval": [
-       82.89,
-       99.03
+       83.08,
+       99.17
       ],
-      "evaluations": 18
+      "evaluations": 19
      },
      {
       "value": 95.97,
@@ -71,20 +71,20 @@
        92.12,
        98.63
       ],
-      "evaluations": 18
+      "evaluations": 19
      },
      {
-      "value": 75.96,
+      "value": 76.24,
       "interval": [
-       64.97,
-       85.54
+       65.58,
+       85.59
       ],
-      "evaluations": 18
+      "evaluations": 19
      }
     ],
     "note": {
-     "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…). Its text differs from heocr 0.4.25's, the version shown here before, so all four figures are its own. Default settings, output as Markdown (--format markdown). No document gave an empty output or failed.",
-     "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…). הטקסט שלה שונה מזה של heocr 0.4.25, הגרסה שהוצגה כאן קודם, ולכן כל ארבעת הנתונים הם שלה. בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown). אף מסמך לא נתן פלט ריק או נכשל."
+     "en": "heocr 0.4.27. Its text differs from heocr 0.4.26's, the version shown here before, so all four figures are its own. Default settings, output as Markdown (--format markdown). No document gave an empty output or failed.",
+     "he": "heocr 0.4.27. הטקסט שלה שונה מזה של heocr 0.4.26, הגרסה שהוצגה כאן קודם, ולכן כל ארבעת הנתונים הם שלה. בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown). אף מסמך לא נתן פלט ריק או נכשל."
     },
     "ours": true
    },
@@ -443,6 +443,6 @@
     "he": "מספרים שנמצאו סופר כל מספר בטקסט הנכון, יחד על פני כל המסמכים."
    }
   ],
-  "release": "0.4.26"
+  "release": "0.4.27"
  }
 }

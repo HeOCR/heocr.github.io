@@ -32,8 +32,8 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.26",
-     "he": "heocr 0.4.26"
+     "en": "heocr 0.4.27",
+     "he": "heocr 0.4.27"
     },
     "ours": true,
     "cells": [
@@ -43,7 +43,7 @@
        88.84,
        96.26
       ],
-      "evaluations": 17
+      "evaluations": 18
      },
      {
       "value": 99.21,
@@ -51,14 +51,14 @@
        94.39,
        99.69
       ],
-      "evaluations": 17
+      "evaluations": 18
      }
     ],
     "note": {
-     "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), default settings.",
-     "he": "heocr 0.4.26 (קובץ ה־wheel שפורסם, SHA-256 b4976c99…), בהגדרות ברירת המחדל."
+     "en": "heocr 0.4.27, default settings.",
+     "he": "heocr 0.4.27, בהגדרות ברירת המחדל."
     },
-    "source_sha256": "ea3aee2cad68c9896549c98be9a7b3d22ab342b6e2a251c1682d2a0d60be0a77"
+    "source_sha256": "b58ff47ab8a2a0ee211aeb7494a6210b2e67cedc975336a40d32394cc2b8906f"
    },
    {
     "name": {
@@ -143,6 +143,6 @@
     }
    }
   ],
-  "release": "0.4.26"
+  "release": "0.4.27"
  }
 }
