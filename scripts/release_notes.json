@@ -677,5 +677,14 @@
   "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.25",
   "he": "הטקסט של תמונות מקוריות מאייפון כבר לא מופיע לפעמים פעמיים, עמודים ישרים בכתב יד נקראים מהר יותר, וטבלאות מספרים בסריקות וב-PDF יוצאות מסודרות יותר.",
   "en": "The text of original iPhone photos no longer sometimes appears twice, upright handwritten pages are read faster, and number tables in scans and PDFs come out in better shape."
+ },
+ "heocr:v0.4.26": {
+  "repo": "heocr",
+  "tag": "v0.4.26",
+  "date": "2026-12-26",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.26",
+  "he": "צילומי טלפון של דפוס מודרני נקראים בדיוק רב יותר. בכתב יד, נקודה או מספר בסוף שורה נשארים בסופה, טורי טקסט קצרים זה לצד זה נקראים אחד אחרי השני, ובטבלאות סרוקות שורות שנערמו לשורה אחת נקראות מחדש, כל אחת בנפרד.",
+  "en": "Phone photos of modern print are read more accurately. In handwriting, a full stop or number at the end of a line stays at its end, short columns of text side by side are read one after the other, and in scanned tables, rows that were piled into one are read again, each on its own."
  }
 }
