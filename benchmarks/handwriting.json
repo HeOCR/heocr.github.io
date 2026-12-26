@@ -12,7 +12,8 @@
   "sources": {
     "ivrit.ai benchmark": "https://huggingface.co/datasets/ivrit-ai/hebrew-handwriting-ocr-benchmark",
     "ivrit.ai licence": "https://www.ivrit.ai/en/the-license/",
-    "heocr-reader-handwriting-experimental": "https://huggingface.co/HeOCR/heocr-reader-handwriting-experimental"
+    "heocr-reader-handwriting-experimental": "https://huggingface.co/HeOCR/heocr-reader-handwriting-experimental",
+    "heocr-reader-handwriting-nc-experimental": "https://huggingface.co/HeOCR/heocr-reader-handwriting-nc-experimental"
   },
   "results": {
     "source_sha256": "ca6eb588ace919f5a35cd3bc876988c9ca676cdf5e08354591632d5e7555fcd1",
@@ -91,6 +92,39 @@
       },
       {
         "name": {
+          "en": "Experimental handwriting reader NC v0.1 (HeOCR, NC licence)",
+          "he": "קורא כתב יד ניסיוני NC v0.1 (HeOCR, רישיון לא מסחרי)"
+        },
+        "cells": [
+          {
+            "value": 16.99,
+            "interval": [
+              12.99,
+              20.06
+            ],
+            "evaluations": 51
+          },
+          {
+            "value": 53.58,
+            "interval": [
+              43.51,
+              61.19
+            ],
+            "evaluations": 51
+          }
+        ],
+        "note": {
+          "en": "Reader (line) figure: the model alone on the 225 line crops, not a whole-page system. An experimental model for non-commercial use only; it isn't in heocr or the app. The page conditions of some generated training lines (phone or scan, ink, ruled paper) were chosen from a description of this benchmark's pages. No page or text from it was used.",
+          "he": "נתון קורא (שורות): המודל לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. מודל ניסיוני לשימוש לא מסחרי בלבד; הוא לא נמצא ב־heocr או באפליקציה. תנאי הצילום של חלק משורות האימון שיצרנו (טלפון או סריקה, דיו, נייר שורות) נבחרו לפי תיאור של הדפים במבחן הזה. לא השתמשנו באף דף או טקסט ממנו."
+        },
+        "card_note": {
+          "en": "The page conditions of some generated training lines (phone or scan, ink, ruled paper) were chosen from a description of this benchmark's pages. No page or text from it was used.",
+          "he": "תנאי הצילום של חלק משורות האימון שיצרנו (טלפון או סריקה, דיו, נייר שורות) נבחרו לפי תיאור של הדפים במבחן הזה. לא השתמשנו באף דף או טקסט ממנו."
+        },
+        "heocr_model": true
+      },
+      {
+        "name": {
           "en": "Handwriting reader NC v1.2 (HeOCR, NC licence)",
           "he": "קורא כתב יד NC v1.2 (HeOCR, רישיון לא מסחרי)"
         },
@@ -115,7 +149,8 @@
           "en": "Reader (line) figure on the same 225 lines, not a whole-page system. CC BY-NC-SA, built from Mishkefet; used with --hw-nc-line. It returned no text for 3 of the 225 lines; they count as errors.",
           "he": "נתון קורא (שורות) על אותן 225 שורות, לא מערכת של עמוד שלם. CC BY-NC-SA, נבנה מ־Mishkefet; בשימוש עם ‎--hw-nc-line‏. ל־3 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         },
-        "heocr_model": true
+        "heocr_model": true,
+        "table_only": true
       },
       {
         "name": {

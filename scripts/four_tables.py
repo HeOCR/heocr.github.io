@@ -1200,7 +1200,8 @@ def external_summaries(cards, current_release):
         results = card.get("results") or {}
         chosen = chosen_ours(results, current_release)
         system = chosen[3] if chosen else None
-        rows = [row for row in results.get("rows", ()) if row is system or not row.get("ours") or row.get("best_model")]
+        # "table_only": a model of ours with a better successor of its kind stays in the full table and leaves the card
+        rows = [row for row in results.get("rows", ()) if (row is system or not row.get("ours") or row.get("best_model")) and not row.get("table_only")]
         rows += best_model_entry(card) if results else []
         selected = best_heocr(results, rows, system) if chosen else None
         interval_places = results.get("interval_places", 1)
@@ -1226,7 +1227,9 @@ def external_summaries(cards, current_release):
             "name": card["name"],
             "description": EXTERNAL_SHORT_DESCRIPTIONS.get(card_id, card.get("description")),
             "detail_id": f"external-{card_id}",
-            "ours": {"name": selected["name"], "version": chosen[2], "figure": ours["figure"] if ours else None} if chosen else None,
+            "ours": {"name": selected["name"], "version": chosen[2], "figure": ours["figure"] if ours else None,
+                     # "card_note": a sentence that must stay with the figure on the closed card too
+                     "note": selected.get("card_note")} if chosen else None,
             "defaults": system["cells"][0] if chosen and selected is not system and (system["cells"][0] or {}).get("value") is not None else None,
             # "beside": a second figure of our row that the set's own rule keeps in sight on the closed card, with its label
             "beside": {"label": results["beside"]["label"], "figure": metrics[results["beside"]["column"] - 1]["ours"]["figure"]} if chosen and "beside" in results else None,

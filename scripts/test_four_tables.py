@@ -360,11 +360,11 @@ class FourTablesTest(unittest.TestCase):
         # 12-24, eval (restricted-eval #4125): 24.94% was an experimental reader that never shipped, not heocr 0.4.18's
         self.assertNotIn("8730e15a52ae693de226436c05bb4ed839743310ebedd418e508ce455b783058", json.dumps(card))
         summarize = lambda results: f.external_summaries([{**card, "results": results}], self.current)[0]["status"]
-        # Shay 12-25: the card stands on the experimental reader; "best other" is never one of our models; the defaults stay beside it
+        # Lead 12-26: the best NC reader takes the card's non-commercial row, and heads the card; "best other" is never one of our models; the defaults stay beside it
         summary, = f.external_summaries([card], self.current)
         self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"]), ("lead", 1, 4))
-        self.assertEqual(summary["ours"]["name"]["en"], "Experimental handwriting reader v0.1 (HeOCR, commercial licence)")
-        self.assertEqual((summary["ours"]["figure"]["value"], summary["defaults"]["value"]), (18.52, 28.72))
+        self.assertEqual(summary["ours"]["name"]["en"], "Experimental handwriting reader NC v0.1 (HeOCR, NC licence)")
+        self.assertEqual((summary["ours"]["figure"]["value"], summary["defaults"]["value"]), (16.99, 28.72))
         self.assertTrue(summary["best_other"]["name"]["en"].startswith("Mishkefet v1 (third-party"))
         self.assertFalse(summary["lead_star"]["paired"])                        # the two intervals overlap, so the lead has its asterisk
         system = {**card["results"], "rows": [r for r in card["results"]["rows"] if not r.get("heocr_model")]}
@@ -374,8 +374,8 @@ class FourTablesTest(unittest.TestCase):
         for lang, html in self.pages.items():
             section = html.split('<section id="handwriting"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
-            # Shay 12-24: every row of ours is blue, and the table says so. Shay 12-25: three of them, the experimental reader, the NC reader and heocr
-            self.assertEqual([self.values(r[3])[0] for r in ours], ["18.52%", "19.10%", "28.72%"])
+            # Shay 12-24: every row of ours is blue, and the table says so. Shay 12-25: one per kind. Lead 12-26: the table also keeps NC v1.2
+            self.assertEqual([self.values(r[3])[0] for r in ours], ["16.99%", "18.52%", "19.10%", "28.72%"])
             self.assertEqual([r[1] for r in self.rows(section) if "HeOCR" in r[1] and "ours" not in r[0]], [])
             self.assertEqual(section.count("ours-legend"), 1)
             system, = (r for r in ours if r[1].startswith("heocr 0.4.25"))
@@ -385,6 +385,14 @@ class FourTablesTest(unittest.TestCase):
             closed = html.split('id="xso-handwriting"', 1)[1].split('class="xs-place"', 1)[0]
             self.assertIn({"en": "default settings figure: heocr ", "he": "הנתון בהגדרות ברירת המחדל: heocr "}[lang] + '<bdi dir="ltr">0.4.25</bdi>', closed)
             self.assertNotIn({"en": "version <bdi", "he": "גרסה <bdi"}[lang], closed)
+            # eval 12-26 (restricted-eval #4370): how some training lines were chosen stays with the figure, on the closed card and in the table
+            for part in (closed, section):
+                self.assertIn({"en": "chosen from a description of this benchmark&#x27;s pages. No page or text from it was used.",
+                               "he": "נבחרו לפי תיאור של הדפים במבחן הזה. לא השתמשנו באף דף או טקסט ממנו."}[lang], part)
+            # the opened card lists three rows of ours; NC v1.2 is in the full table only, and no page shows the internal name
+            opened = html.split('id="xso-handwriting"', 1)[1].split("</li>\n", 1)[0]
+            self.assertEqual([figure in opened for figure in ("16.99%", "18.52%", "28.72%", "19.10%")], [True, True, True, False])
+            self.assertNotIn("NC v1.3", html)
 
     def test_churro_ds_shows_the_pages_with_no_overlap_beside_all_pages(self):
         # 12-24, eval (restricted-eval #4165, FIGURES-13.json): the rule filed for this set since 0.4.9. No claim of a gain.
@@ -520,7 +528,7 @@ class FourTablesTest(unittest.TestCase):
         allowed = {self.current_reader, self.previous_reader, *self.own_readers.values(), "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "Mishkefet v1 (third-party, non-commercial licence)",
-                   "Experimental handwriting reader v0.1 (HeOCR, commercial licence)", "Handwriting reader NC v1.2 (HeOCR, NC licence)",
+                   "Experimental handwriting reader NC v0.1 (HeOCR, NC licence)", "Experimental handwriting reader v0.1 (HeOCR, commercial licence)", "Handwriting reader NC v1.2 (HeOCR, NC licence)",
                    "unstructured", "LibreOffice", "Docling", "MarkItDown", "pandoc", "Azure Read", "Azure Layout", "pdftotext", "pymupdf4llm"}
         our_tables = self.pages["en"].split('<section id="external-benchmarks"', 1)[0]
         for table in re.findall(r"<table>.*?</table>", our_tables, re.S):

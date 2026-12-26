@@ -265,6 +265,8 @@ def row_html(row, t, lang, prefix="xs"):
             lines.append(disclosure)
         elif row["flags"]["overlap"]:
             lines.append(f'* {t["overlap"]}')
+        if row["ours"].get("note"):
+            lines.append(escape(localized(row["ours"]["note"], lang)))
         figure_note = "".join(f'<span class="xs-note-line">{line}</span>' for line in lines)
         best_row = ""
         if row["defaults"]:                        # the figure is a released model's or mode's: name it, and keep the defaults in sight
