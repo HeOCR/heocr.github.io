@@ -695,5 +695,14 @@
   "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.26",
   "he": "צילומי טלפון של דפוס מודרני נקראים בדיוק רב יותר. בכתב יד, נקודה או מספר בסוף שורה נשארים בסופה, טורי טקסט קצרים זה לצד זה נקראים אחד אחרי השני, ובטבלאות סרוקות שורות שנערמו לשורה אחת נקראות מחדש, כל אחת בנפרד.",
   "en": "Phone photos of modern print are read more accurately. In handwriting, a full stop or number at the end of a line stays at its end, short columns of text side by side are read one after the other, and in scanned tables, rows that were piled into one are read again, each on its own."
+ },
+ "heocr:v0.4.27": {
+  "repo": "heocr",
+  "tag": "v0.4.27",
+  "date": "2026-12-26",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.27",
+  "he": "בטקסט מ-PDF פחות סוגריים עגולים פונים לכיוון הלא נכון, ועמודים עם רשימות ארוכות או טבלאות גדולות נקראים הרבה יותר מהר. בסריקות בשני טורים, השורה שבתחתית העמוד נקראת אחרונה. טקסט נסתר שכתוב הפוך כבר לא מוחזר, והפקודה heocr מסתיימת בקוד שגיאה כשלא נקרא כלום.",
+  "en": "In PDF text, fewer round brackets face the wrong way, and pages with long lists or large tables are read much faster. In two-column scans, the line at the foot of the page is read last. Backwards hidden text is no longer returned, and the heocr command exits with an error code when nothing could be read."
  }
 }
