@@ -1,5 +1,5 @@
 """The models table shared by the home page and the download page: what a page is read with, where each model lives (pinned
-revisions for heocr 0.4.6), whether it ships in the package, and its licence."""
+revisions, as in heocr 0.4.27), whether it ships in the package, and its licence."""
 from __future__ import annotations
 
 import html
@@ -8,13 +8,13 @@ T = {
     "en": {
         "models_head": ("What", "Model", "In the package?", "Licence"),
         "models_package": "In the package", "models_download": "One-time download", "models_app": "In the app",
-        "models_rows": ("Reading modern documents", "Old print, Rashi, literature and pointed", "Tesseract for modern documents", "Tesseract for old print, literature and pointed",
+        "models_rows": ("Reading modern documents", "Old print, Rashi and literature", "Pointed text", "Handwriting", "Tesseract for modern documents", "Tesseract for old print, literature and pointed",
                         "Flattening a curled sheet", "Finding lines in photos", "Finding tables on scans", "Reading table cells", "Reading order", "Reading for the proofreading app"),
     },
     "he": {
         "models_head": ("מה", "מודל", "בחבילה?", "רישיון"),
         "models_package": "בחבילה", "models_download": "הורדה חד־פעמית", "models_app": "באפליקציה",
-        "models_rows": ("קריאת מסמכים מודרניים", "דפוס ישן, רש\"י, ספרות ומנוקד", "Tesseract למסמכים מודרניים", "Tesseract לדפוס ישן, לספרות ולמנוקד",
+        "models_rows": ("קריאת מסמכים מודרניים", "דפוס ישן, רש\"י וספרות", "טקסט מנוקד", "כתב יד", "Tesseract למסמכים מודרניים", "Tesseract לדפוס ישן, לספרות ולמנוקד",
                         "יישור דף מקופל", "איתור שורות בצילומים", "איתור טבלאות בסריקות", "קריאת תאי טבלאות", "סדר קריאה", "קריאה לאפליקציית ההגהה"),
     },
 }
@@ -28,8 +28,10 @@ SCAN_TABLES_REVISION = "cb91b9437bc4bde535e12232f04a9e10fe76c93b"
 # Names and model card revisions from pipeline's 0.4.6 naming handoff. The order network ships inside the wheel.
 MODEL_ROWS = (
     ((("heocr-reader-modern v1.1", f"{HF}/heocr-reader-modern/tree/7ca65fcb8852730958cdcaa22084f0a135b40292"),), "package", "Apache-2.0"),
-    ((("heocr-reader-print v1.0", f"{HF}/heocr-reader-print/tree/bc5a1b2608617bbeff88907edf6bf00f683d4a21"),), "download", "Apache-2.0"),
-    ((("heocr-tess-modern v1.0", f"{HF}/heocr-tess-modern/tree/d3a9c4214bfd04ff9701e724057853d272703c92"),), "package", "Apache-2.0"),
+    ((("heocr-reader-print v1.1", f"{HF}/heocr-reader-print/tree/b273382ed4cdfe4c8939ed9f3192dbf9f1c366af"),), "package", "Apache-2.0"),
+    ((("heocr-reader-pointed v2.0", f"{HF}/heocr-reader-pointed/tree/b99dfddcf22816d9bbdd36ebac5519787ac2864e"),), "download", "Apache-2.0"),
+    ((("heocr-reader-handwriting v1.2", f"{HF}/heocr-reader-handwriting/tree/72cf80e96d29636979009efa5e55132e67104677"),), "package", "Apache-2.0"),
+    ((("heocr-tess-modern v1.0", f"{HF}/heocr-tess-modern/tree/e1467be8efaba0b2878a31d878eb2085eb70548c"),), "package", "Apache-2.0"),
     ((("heocr-tess-oldprint v1.2", f"{OLD_PRINT_HUB}/tree/{PACKAGE_OLD_PRINT_REVISION}"),
       ("heocr-tess-literature v1.1", f"{HF}/heocr-tess-literature/tree/ccac07846d66dcf6d408df3633a561916ea0b6b8"),
       ("heocr-tess-pointed v1.0", f"{HF}/heocr-tess-pointed/tree/729d1dd7202b29dae8985bcaa229788aa13c0256")), "package", "Apache-2.0"),
@@ -38,7 +40,7 @@ MODEL_ROWS = (
     # New in 0.4.16. SCAN_TABLES_REVISION: the model card commit, filled in when HeOCR/heocr-scan-table-detector is published.
     ((("heocr-scan-table-detector v1.3", f"{HF}/heocr-scan-table-detector/tree/{SCAN_TABLES_REVISION}"),), "package", "Apache-2.0"),
     # New in 0.4.17: the table reader, fetched on first use at this pinned revision (heocr#633).
-    ((("heocr-reader-table v1.0", f"{HF}/heocr-reader-table/tree/05c21f4acf64d4280a173982b57d9fd8080697e1"),), "download", "Apache-2.0"),
+    ((("heocr-reader-table v1.2", f"{HF}/heocr-reader-table/tree/823f29079553903ebbebc3d8dff60ea280f7d646"),), "download", "Apache-2.0"),
     ((("heocr-order v1.0", "https://github.com/HeOCR/heocr/blob/v0.4.6/src/heocr/models_data/order.onnx"),), "package", "Apache-2.0"),
     ((("heocr-reader-literature v1.0", f"{HF}/heocr-reader-literature/tree/63cf8292158e39846b64795730564657df670491"),), "app", "Apache-2.0"),
 )

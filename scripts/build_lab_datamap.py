@@ -17,9 +17,10 @@ import lab_sources
 import shell
 
 ROOT = Path(__file__).resolve().parents[1]
-# The Lab may stay one release behind the benchmark tables: an entry {benchmark version: Lab version} holds it there until its
-# own refresh PR, which removes the entry (empty since the refresh to 0.4.19, 12-22). --refresh never checks this: it adopts the release.
-HELD: dict[str, str] = {}
+# The Lab may stay behind the benchmark tables: an entry {benchmark version: Lab version} holds it there, --refresh included,
+# until its own refresh PR, which removes the entry. 0.4.27 waits for lab_sources.py to read the newer model cards (modern v1.1,
+# pointed v2.0, NC v1.2) and for the apps' own 0.4.27 tag.
+HELD: dict[str, str] = {"0.4.27": "0.4.19"}
 
 LOCK = ROOT / "scripts/lab_release.json"
 
@@ -664,7 +665,7 @@ def main():
     )
     lab_counts.validate(rows)
     version, tests = benchmarks()
-    lock = lab_sources.refresh(version) if args.refresh else json.loads(LOCK.read_text())
+    lock = lab_sources.refresh(HELD.get(version, version)) if args.refresh else json.loads(LOCK.read_text())
     snapshot = (
         {k: lab_training.project(path, k) for k, path in zip(lab_training.PINS, args.train_from, strict=True)}
         if args.train_from
