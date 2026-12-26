@@ -186,8 +186,8 @@
             }
           ],
           "overlap": {
-            "en": "None of the set's lines appears whole in the text heocr's modern line reader was last trained on, and 2 of 5,136 six-word sequences do. The training text of the other readers used here wasn't part of this count.",
-            "he": "אף שורה של הסט אינה מופיעה בשלמותה בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr, ו־2 מתוך 5,136 רצפים של שש מילים מופיעים בו. טקסט האימון של הקוראים האחרים שפועלים כאן לא נכלל בספירה הזאת."
+            "en": "It returned no text for 5 of the 1,120 lines; they count as errors. None of the set's lines appears whole in the text heocr's modern line reader was last trained on, and 2 of 5,136 six-word sequences do. The training text of the other readers used here wasn't part of this count.",
+            "he": "ל־5 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. אף שורה של הסט אינה מופיעה בשלמותה בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr, ו־2 מתוך 5,136 רצפים של שש מילים מופיעים בו. טקסט האימון של הקוראים האחרים שפועלים כאן לא נכלל בספירה הזאת."
           },
           "note": {
             "en": "External set, made by others. Not our held-out set. heocr 0.4.26, default settings. A standalone line image is read in single-line mode.",
@@ -1291,8 +1291,8 @@
           },
           "ours": true,
           "note": {
-            "en": "heocr 0.4.26, default settings. Measured by HeOCR on all 66 images, offline. A format adapter presents the OCR words in left-to-right visual sequence within each detected Hebrew line, as the source references commonly do, and exports detected tables as HTML. The authors' scorer and references are unchanged. The Hebrew language-macro score covers 215 matched text elements and 64 reference tables. No whole line and no six-word sequence of the set is in the text heocr's modern line reader was last trained on; the training text of the other readers wasn't part of this count.",
-            "he": "heocr 0.4.26, בהגדרות ברירת המחדל. נמדד על ידי HeOCR בכל 66 התמונות, ללא רשת. מתאם הפלט מסדר את מילות הזיהוי משמאל לימין בתוך כל שורה עברית בהתאם לסדר החזותי שמופיע ברבים מנתוני הייחוס, ומייצא את הטבלאות שזוהו כ־HTML. נתוני הייחוס והניקוד של המחברים נשארו כפי שפורסמו. ממוצע השפה העברית מבוסס על 215 רכיבי טקסט מותאמים ו־64 טבלאות ייחוס. אף שורה שלמה ואף רצף של שש מילים מהסט אינם נמצאים בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr; טקסט האימון של הקוראים האחרים לא נכלל בספירה הזאת."
+            "en": "heocr 0.4.26, default settings. Measured by HeOCR on all 66 images, offline. A format adapter presents the OCR words in left-to-right visual sequence within each detected Hebrew line, as the source references commonly do, and exports detected tables as HTML. The authors' scorer and references are unchanged. The Hebrew language-macro score covers 215 matched text elements and 64 reference tables. The alternative page-average Overall is 39.93. No whole line and no six-word sequence of the set is in the text heocr's modern line reader was last trained on; the training text of the other readers wasn't part of this count.",
+            "he": "heocr 0.4.26, בהגדרות ברירת המחדל. נמדד על ידי HeOCR בכל 66 התמונות, ללא רשת. מתאם הפלט מסדר את מילות הזיהוי משמאל לימין בתוך כל שורה עברית בהתאם לסדר החזותי שמופיע ברבים מנתוני הייחוס, ומייצא את הטבלאות שזוהו כ־HTML. נתוני הייחוס והניקוד של המחברים נשארו כפי שפורסמו. ממוצע השפה העברית מבוסס על 215 רכיבי טקסט מותאמים ו־64 טבלאות ייחוס. הציון המשוקלל לפי ממוצע עמודים הוא 39.93. אף שורה שלמה ואף רצף של שש מילים מהסט אינם נמצאים בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr; טקסט האימון של הקוראים האחרים לא נכלל בספירה הזאת."
           },
           "cells": [
             {

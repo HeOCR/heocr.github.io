@@ -164,8 +164,8 @@
         "he": "heocr 0.4.26. באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr FILE --ocr-model modern-literature"
       },
       "overlap": {
-        "en": "One whole line of four or more words, of 1,086, is also in the training text of its line reader, and so are 9 of 5,136 six-word sequences.",
-        "he": "שורה שלמה אחת בת ארבע מילים או יותר, מתוך 1,086, מופיעה גם בטקסט האימון של קורא השורות, וכך גם 9 מתוך 5,136 רצפים של שש מילים."
+        "en": "One whole line of four or more words, of 1,086, is also in the training text of its line reader, and so are 9 of 5,136 six-word sequences. In each read, 4 to 9 of the 1,120 lines returned no text; they count as errors.",
+        "he": "שורה שלמה אחת בת ארבע מילים או יותר, מתוך 1,086, מופיעה גם בטקסט האימון של קורא השורות, וכך גם 9 מתוך 5,136 רצפים של שש מילים. בכל קריאה, ל־4 עד 9 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
       },
       "figures": {
         "1": {
