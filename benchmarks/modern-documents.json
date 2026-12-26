@@ -2520,8 +2520,8 @@
         }
       },
       "all_lines_note": {
-        "en": "The scores here leave out 909 lines whose text also occurs in training data. If every line is counted, the set's registered figure (pooled over all characters, errors not capped) goes from 6.94% to 10.53% for heocr 0.4.26, and from 4.61% to 5.22% for OpenAI gpt-6.1-terra. Compare the figures below with the registered figures, not with the percentage in the table. With every line counted: OpenAI gpt-6.1-terra 5.22%, heocr 0.4.26 10.53%, Claude Haiku 5.5 14.14%, Gemini 3.8 Flash 18.45%, Rivok Full 19.92%, Rivok Lite 20.53%, Google Vision 20.75%, Tesseract Fast 21.03%, Tesseract Best 21.30%, Rivok Paddle 21.30%, Google Document AI 21.94%, Mistral OCR 4.1 24.15%, Kraken 7.2 78.59%, Qwen3-VL 2B 227.52%, Gemma 4 31B 624.13%. gpt-6.1-terra is first and heocr second either way. The gap between heocr and Claude Haiku 5.5 is not settled either way: its 95% interval includes zero.",
-        "he": "הציונים כאן לא כוללים 909 שורות שהטקסט שלהן מופיע גם בנתוני אימון. כשסופרים את כל השורות, הנתון הרשום של הקבוצה (מצטבר על כל התווים, בלי הגבלת שגיאה) עולה מ־6.94% ל־10.53% ב־heocr 0.4.26, ומ־4.61% ל־5.22% ב־OpenAI gpt-6.1-terra. את הנתונים הבאים יש להשוות לנתונים הרשומים, ולא לאחוז שבטבלה. כשסופרים את כל השורות: OpenAI gpt-6.1-terra ‏5.22%, heocr 0.4.26 ‏10.53%, Claude Haiku 5.5 ‏14.14%, Gemini 3.8 Flash ‏18.45%, Rivok Full ‏19.92%, Rivok Lite ‏20.53%, Google Vision ‏20.75%, Tesseract Fast ‏21.03%, Tesseract Best ‏21.30%, Rivok Paddle ‏21.30%, Google Document AI ‏21.94%, Mistral OCR 4.1 ‏24.15%, Kraken 7.2 ‏78.59%, Qwen3-VL 2B ‏227.52%, Gemma 4 31B ‏624.13%. בשתי הדרכים gpt-6.1-terra ראשון ו־heocr שני. הפער בין heocr ל־Claude Haiku 5.5 לא מוכרע בשתי הדרכים: רווח הסמך של 95% כולל אפס."
+        "en": "The scores here leave out 909 lines whose text also occurs in training data. If every line is counted, the set's registered figure (pooled over all characters, errors not capped) goes from 6.94% to 10.53% for heocr 0.4.27, and from 4.61% to 5.22% for OpenAI gpt-6.1-terra. Compare the figures below with the registered figures, not with the percentage in the table. With every line counted: OpenAI gpt-6.1-terra 5.22%, heocr 0.4.27 10.53%, Claude Haiku 5.5 14.14%, Gemini 3.8 Flash 18.45%, Rivok Full 19.92%, Rivok Lite 20.53%, Google Vision 20.75%, Tesseract Fast 21.03%, Tesseract Best 21.30%, Rivok Paddle 21.30%, Google Document AI 21.94%, Mistral OCR 4.1 24.15%, Kraken 7.2 78.59%, Qwen3-VL 2B 227.52%, Gemma 4 31B 624.13%. gpt-6.1-terra is first and heocr second either way. The gap between heocr and Claude Haiku 5.5 is not settled either way: its 95% interval includes zero.",
+        "he": "הציונים כאן לא כוללים 909 שורות שהטקסט שלהן מופיע גם בנתוני אימון. כשסופרים את כל השורות, הנתון הרשום של הקבוצה (מצטבר על כל התווים, בלי הגבלת שגיאה) עולה מ־6.94% ל־10.53% ב־heocr 0.4.27, ומ־4.61% ל־5.22% ב־OpenAI gpt-6.1-terra. את הנתונים הבאים יש להשוות לנתונים הרשומים, ולא לאחוז שבטבלה. כשסופרים את כל השורות: OpenAI gpt-6.1-terra ‏5.22%, heocr 0.4.27 ‏10.53%, Claude Haiku 5.5 ‏14.14%, Gemini 3.8 Flash ‏18.45%, Rivok Full ‏19.92%, Rivok Lite ‏20.53%, Google Vision ‏20.75%, Tesseract Fast ‏21.03%, Tesseract Best ‏21.30%, Rivok Paddle ‏21.30%, Google Document AI ‏21.94%, Mistral OCR 4.1 ‏24.15%, Kraken 7.2 ‏78.59%, Qwen3-VL 2B ‏227.52%, Gemma 4 31B ‏624.13%. בשתי הדרכים gpt-6.1-terra ראשון ו־heocr שני. הפער בין heocr ל־Claude Haiku 5.5 לא מוכרע בשתי הדרכים: רווח הסמך של 95% כולל אפס."
       }
     },
     "hard": {
@@ -3769,14 +3769,14 @@
     "sha256": "90b5c60e4f2045413a7d0ba5d45e398feb47bede88b69234d3c2b70171cbf4da"
   },
   "heocr_release": {
-    "version": "0.4.26",
+    "version": "0.4.27",
     "reader": [
       "heocr-reader-modern v1.0",
       "heocr-reader-modern v1.1"
     ],
     "note": {
-      "en": "heocr 0.4.26 (the published wheel, SHA-256 b4976c99…), default settings. All of its figures on PH1, PS-v1 and P-mod-open, and the combined figures, are from its own runs.",
-      "he": "{{heocr 0.4.26}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 b4976c99…}}), בהגדרות ברירת המחדל. כל הנתונים שלה ב־{{PH1}}, ב־{{PS-v1}} וב־{{P-mod-open}}, והנתונים המשולבים, הם מהריצות שלה עצמה."
+      "en": "heocr 0.4.27 (the published wheel, SHA-256 37556e4a…), default settings. All of its figures on PH1, PS-v1 and P-mod-open, and the combined figures, are from its own runs.",
+      "he": "{{heocr 0.4.27}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 37556e4a…}}), בהגדרות ברירת המחדל. כל הנתונים שלה ב־{{PH1}}, ב־{{PS-v1}} וב־{{P-mod-open}}, והנתונים המשולבים, הם מהריצות שלה עצמה."
     },
     "registered": {
       "office": {
@@ -3823,7 +3823,7 @@
         "ps_v1.json": "ceaece81a11ad769b732bf4e0274621823afd5c5582b3398b8bca1f0676512a1",
         "pmod.json": "df8b263033235b70dedff8f8ee141d81221f48dd0e650a2eeb6fb4b5cdf8f198"
       },
-      "covers": "every heocr figure in this file. The key heocr-0.4.12 names the lane; the row is named after heocr_release.version. In the registered files heocr-0.4.15 is the slot of 0.4.26. PS-v1's registered figure per condition is not in them, so none is shown."
+      "covers": "every heocr figure in this file. The key heocr-0.4.12 names the lane; the row is named after heocr_release.version. In the registered files heocr-0.4.15 is the slot of 0.4.26. PS-v1's registered figure per condition is not in them, so none is shown. heocr 0.4.27 gives the same figures (restricted-eval #4399, RESULTS_1.md), so they stand for it too."
     }
   }
 }
