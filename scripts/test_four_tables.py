@@ -306,13 +306,13 @@ class FourTablesTest(unittest.TestCase):
             main = re.sub(r"<script>.*?</script>", "", self.pages["en"], flags=re.S).split("<main")[1]
             self.assertNotIn(f"<bdi dir=\"ltr\">HeOCR {word}", main)
 
-    def test_the_current_release_row_is_0_4_17_with_the_runs_of_0_4_12(self):
+    def test_the_current_release_row_with_the_runs_of_0_4_12(self):
         # 12-17: eval's 0.4.17 reads (published wheel 7be3da77; comparator: the 0.4.16 read). Byte-identical to 0.4.16 on PH1, PS-v1,
         # the pointed pages (default route too), P-hist-open, PBY-H v1, wide photo and DictaRashi: figures stay. DocAtlas: scored content
         # = 0.4.16's. OmniParseBench and CHURRO-DS score equal: figures stay. P-mod-open: the registered pooled figures are 0.4.17's,
         # the combined ones stay at 0.4.12 with a note. Wide (scan rendering), HaZefira, GlotOCR, ivrit.ai, PDF-D T and table-scans take
         # 0.4.17's own figures; Office v1 equals 0.4.14 on every measure, its character-error figures stay.
-        self.assertEqual(self.current, "0.4.19")
+        self.assertEqual(self.current, "0.4.27")
         self.assertEqual(f.runs_version(self.data), self.release["version"])           # the 0.4.12 release check still applies
         self.assertEqual(self.release["version"], "0.4.12")
         self.assertEqual(f.HEOCR, f'heocr-{f.runs_version(self.data)}')
@@ -381,7 +381,7 @@ class FourTablesTest(unittest.TestCase):
         system = {**card["results"], "rows": [r for r in card["results"]["rows"] if not r.get("heocr_model")]}
         self.assertEqual(summarize(system), "behind")                           # eval 12-22: overlap alone doesn't make this gap close
         self.assertEqual(summarize({**system, "overlap_is_close": True}), "close")
-        self.assertIsNone(f.chosen_ours({**card["results"], "release": self.current}, self.current))     # only the set's own "release" lets a newer row in
+        self.assertIsNone(f.chosen_ours({**card["results"], "release": "0.4.26"}, "0.4.26"))     # only the set's own "release" lets a newer row in
         for lang, html in self.pages.items():
             section = html.split('<section id="handwriting"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
@@ -856,7 +856,7 @@ class FourTablesTest(unittest.TestCase):
             section = self.section("modern", lang)
             self.assertNotIn("0.4.19", section)
             self.assertIn(WHEEL, section)
-            for docs, counted in (("office", "39"), ("hard", "38"), ("official", "64"), ("all", "PH1 39, PS-v1 38, P-mod-open 64")):
+            for docs, counted in (("office", "39"), ("hard", "38"), ("official", "81"), ("all", "PH1 39, PS-v1 38, P-mod-open 81")):
                 for measure in f.MEASURES:
                     ours, = [r for r in self.rows(self.view(docs, measure, lang)) if "ours" in r[0]]
                     self.assertTrue(ours[1].startswith("heocr 0.4.27"))

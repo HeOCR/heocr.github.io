@@ -713,5 +713,14 @@
   "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.27",
   "he": "בטקסט מ-PDF פחות סוגריים עגולים פונים לכיוון הלא נכון, ועמודים עם רשימות ארוכות או טבלאות גדולות נקראים הרבה יותר מהר. בסריקות בשני טורים, השורה שבתחתית העמוד נקראת אחרונה. טקסט נסתר שכתוב הפוך כבר לא מוחזר, והפקודה heocr מסתיימת בקוד שגיאה כשלא נקרא כלום.",
   "en": "In PDF text, fewer round brackets face the wrong way, and pages with long lists or large tables are read much faster. In two-column scans, the line at the foot of the page is read last. Backwards hidden text is no longer returned, and the heocr command exits with an error code when nothing could be read."
+ },
+ "heocr-desktop:v0.4.27": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.27",
+  "date": "2026-12-27",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.27",
+  "he": "צילומי טלפון של טקסט מודרני מודפס נקראים בדיוק רב יותר, וגם טבלאות, טורים ורשימות מספרים. קובצי PDF עם רשימות ארוכות או טבלאות גדולות נקראים הרבה יותר מהר.",
+  "en": "Phone photos of modern printed text are read more accurately, and so are tables, columns and lists of numbers. PDFs with long lists or large tables are read much faster."
  }
 }
