@@ -49,7 +49,7 @@
 </div></div>
 <main id="main" class="wrap doc">
 <ol>
-<li>מורידים את התמונות הציבוריות של הקבוצה. P-mod-open v0 מכילה 65 תמונות (31 עמודים) בגרסה הנעוצה במאגר הנתונים.</li>
+<li>מורידים את התמונות הציבוריות של הקבוצה, בגרסה שהמדד נועץ: <a href='https://huggingface.co/datasets/HeOCR/p-mod-open-v0'><code dir='ltr'>p-mod-open-v0</code></a> (65 תמונות של 31 עמודים) או <a href='https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1'><code dir='ltr'>hw-lines-kids-dev-v1</code></a> (90 שורות בכתב יד). פקודות ההורדה במדריך המלא למטה. ‏<code dir='ltr'>heocr-bench units --set SET</code> מציג את המזהה של כל תמונה.</li>
 <li>מריצים את הקורא שלכם על כל תמונה ושומרים את הטקסט בסדר קריאה לוגי. ‏<code dir='ltr'>heocr-bench reproduce</code> מראה איך מריצים מערכות נפוצות.</li>
 <li>כותבים קובץ אחד בפורמט למטה. בודקים אותו מקומית: <code dir='ltr'>heocr-bench submission check FILE</code>, ומחשבים את השורה: <code dir='ltr'>heocr-bench submission score FILE</code>.</li>
 <li>פותחים בקשת משיכה שמוסיפה בדיוק קובץ אחד, <code dir='ltr'>entries/SET/NAME-VERSION.json</code>. שם הקובץ נגזר משם הקורא והגרסה. הוא לא משנה שום קובץ אחר.</li>
@@ -82,11 +82,11 @@
 <li><code dir='ltr'>predictions</code>: יחידה אחת לכל מזהה של הקבוצה, בלי חסרים ובלי עודפים. טקסט ריק מותר.</li>
 <li>UTF-8 בלי תווי בקרה: עד 400,000 תווים ליחידה ו־24 מגה־בייט בסך הכול.</li>
 <li><code dir='ltr'>settings</code>: 20 עד 4,000 תווים, מספיק כדי שמישהו אחר יריץ מחדש: גרסה, קבצי מודל, פקודה ופרומפט.</li>
-<li>ההגשה והפלט ציבוריים בבקשה. לכן רק קבוצות שהרישיון שלהן מתיר זאת מתקבלות: היום P-mod-open v0 בלבד.</li>
+<li>ההגשה והפלט ציבוריים בבקשה. לכן רק קבוצות שהרישיון שלהן מתיר זאת מתקבלות: היום <code dir='ltr'>p-mod-open-v0</code> ו־<code dir='ltr'>hw-lines-kids-dev-v1</code>.</li>
 <li>אין להגיש פלט שנוצר מקבוצות סגורות או חסויות, ואין לאמן על הקבוצה הציבורית ולהציג זאת כציון בלתי תלוי.</li>
 </ul>
 <p>מדריך מלא בקוד: <a href="https://github.com/HeOCR/heocr-bench/blob/main/docs/submission.md">docs/submission.md</a></p>
-<p><a href="open-leaderboard.html">חזרה ללוח</a> · <a href="https://github.com/HeOCR/open-leaderboard-public">HeOCR/open-leaderboard-public</a></p>
+<p><a href="open-leaderboard.html">חזרה ללוח</a> · <a href="https://github.com/HeOCR/open-leaderboard-entries">HeOCR/open-leaderboard-entries</a></p>
 </main>
 <footer class="site-footer">
 <div class="wrap foot">

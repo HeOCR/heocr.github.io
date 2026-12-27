@@ -1,1 +1,2375 @@
-{"schema":"heocr.board-rows.v1","scorers":[],"rows":[]}
+{
+ "rows": [
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/heocr-reader-handwriting-nc-v1.2.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.20143472022955525,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "CC-BY-NC-SA-4.0",
+    "name": "heocr-reader-handwriting-nc",
+    "type": "open",
+    "url": "https://huggingface.co/HeOCR/heocr-reader-handwriting-nc",
+    "version": "v1.2",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "HeOCR/heocr-reader-handwriting-nc at ca2cfccdf67b68843cf34153d336eacd4ec89592 (backbone.fp16.onnx sha256 3da820c473c55b18f4a8d24ccf2cd7f3fcece4881c37d3b09234585429505bde), loaded by heocr 0.4.19 as shipped, one view; line image fed directly, no page pipeline",
+   "strata": {},
+   "submission_sha256": "aa4d6cebd7b0bb8db49ac1c3fb53e4f2d1371fd6c8e919fb2708679d3ee8932e",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/mishkefet-v1-itay-inbar-16380452d628.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.2387374461979914,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "CC-BY-NC-SA-4.0",
+    "name": "Mishkefet-v1 (Itay Inbar)",
+    "type": "open",
+    "url": "https://huggingface.co/itayinbar/Mishkefet-v1",
+    "version": "16380452d628",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "itayinbar/Mishkefet-v1 at 16380452d62839f369c36f17312c94d5d1af1768, unchanged weights and language models as FP16 ONNX (backbone.fp16.onnx sha256 d7cf4fb3c89016c52038ea6405e6080da62742eb75a589b6ad6d5388bdb48630), loaded by heocr 0.4.19, one view; line image fed directly, no page segmentation",
+   "strata": {},
+   "submission_sha256": "f54135817c6b9c8a49b54cc4969709eb176d8c386f96468281703f5d0003598e",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/heocr-reader-handwriting-v1.4.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.28292682926829266,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "heocr-reader-handwriting",
+    "type": "open",
+    "url": "https://huggingface.co/HeOCR/heocr-reader-handwriting",
+    "version": "v1.4",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "heocr-reader-handwriting-v1.4.onnx (sha256 8cc46e527735330b49ecd077235fa64080e9d6f4cd039c26c8a466969f3e9d9f); line image fed directly to the reader, no page pipeline, no Tesseract; heocr 0.4.19 line reader code, default three views, bundled alphabet and decoder priors (priors sha256 8ad5e9c9c482fe7edb9a8108cc2ecca77cd888b895c7aa2223657d43a96e64b3)",
+   "strata": {},
+   "submission_sha256": "da8df4ba7573a1502b1e2eecfd896370359af9eccf130eedf0b85af9fad89fbd",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/heocr-0.4.27.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.35581061692969873,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "heocr",
+    "params": {
+     "settings": {
+      "heocr_version": "0.4.27",
+      "lines": true
+     }
+    },
+    "type": "open",
+    "url": "https://pypi.org/project/heocr/",
+    "version": "0.4.27",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "pip install heocr==0.4.27; tessdata heb+eng with configs/tsv; heocr --format text per line image, VLM off, default settings",
+   "strata": {},
+   "submission_sha256": "0420536f14fa11d4f7e0fa7c0f519569bbb5546f63fe717ac1f10490d41c7f8d",
+   "text_format": "heocr-cell-delimited"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/heocr-reader-handwriting-v1.2.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.3790530846484935,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "heocr-reader-handwriting",
+    "type": "open",
+    "url": "https://huggingface.co/HeOCR/heocr-reader-handwriting",
+    "version": "v1.2",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "heocr-reader-handwriting-v1.2.onnx (sha256 8edc4ffefb1d0a606717391d635300b27796fd5fdb9bd8c48f81bf3c4606b120); line image fed directly to the reader, no page pipeline, no Tesseract; heocr 0.4.19 line reader code, default three views, bundled alphabet and decoder priors (priors sha256 8ad5e9c9c482fe7edb9a8108cc2ecca77cd888b895c7aa2223657d43a96e64b3)",
+   "strata": {},
+   "submission_sha256": "f02df688ee6eb881378a312c2621594d1783285ef6ca4b6b3af37f9cf75d5f12",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/heocr-reader-handwriting-mobile-v1.0.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.3824964131994261,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "heocr-reader-handwriting-mobile",
+    "type": "open",
+    "url": "https://huggingface.co/HeOCR/heocr-reader-handwriting-mobile",
+    "version": "v1.0",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "heocr-reader-handwriting-mobile-v1.0.onnx (sha256 522e1cbad6f2c6501ba20c24e6717812b679bae66bd9db546d615b3d61f351f9); line image fed directly to the reader, no page pipeline, no Tesseract; heocr 0.4.19 line reader code, default three views, bundled alphabet and decoder priors (priors sha256 8ad5e9c9c482fe7edb9a8108cc2ecca77cd888b895c7aa2223657d43a96e64b3)",
+   "strata": {},
+   "submission_sha256": "2b86219dc30ba530fe3c669a464748bd42365c53da9a030183496ca6966887c7",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/heb-rivok-tesseract-int8-2.2-tesseract-5.5.3-48119fd81f77.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.5868005738880918,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "CC-BY-SA-4.0",
+    "name": "heb_rivok (Tesseract, int8)",
+    "type": "open",
+    "url": "https://huggingface.co/Rivok/tesseract-heb-rivok",
+    "version": "2.2, tesseract 5.5.3, 48119fd81f77",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "tesseract 5.5.3, -l heb_rivok --oem 1 --psm 13, one image per call; heb_rivok.traineddata sha256 48119fd81f779b3644103b5726f7e08bedfd33cc7f34fa33e13d8cc13ec56d3e; source https://huggingface.co/Rivok/tesseract-heb-rivok",
+   "strata": {},
+   "submission_sha256": "a4f484597847386ec3dab11eb7755f0790a21a3f788d328680263dc711d57750",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/heb-rivok-tesseract-float-2.2-tesseract-5.5.3-b4d3bcfc235a.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.5899569583931134,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "CC-BY-SA-4.0",
+    "name": "heb_rivok (Tesseract, float)",
+    "type": "open",
+    "url": "https://huggingface.co/Rivok/tesseract-heb-rivok",
+    "version": "2.2, tesseract 5.5.3, b4d3bcfc235a",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "tesseract 5.5.3, -l heb_rivok --oem 1 --psm 13, one image per call; heb_rivok.traineddata sha256 b4d3bcfc235a0ea28d911f7f91d1f822a849e324070352eac9ed1c051fbc03af; source https://huggingface.co/Rivok/tesseract-heb-rivok",
+   "strata": {},
+   "submission_sha256": "87c6c31fd69902fbe71a73cb4cf722bf24abcba9fc518516043f15b91ea839db",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/tesseract-heb-tessdata-best-tesseract-5.5.3-dbaa827aea6b.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.6588235294117647,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Tesseract heb (tessdata_best)",
+    "type": "open",
+    "url": "https://github.com/tesseract-ocr/tessdata_best",
+    "version": "tesseract 5.5.3, dbaa827aea6b",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "tesseract 5.5.3, -l heb --oem 1 --psm 7, one image per call; heb.traineddata sha256 dbaa827aea6bc21215638447f17783a1004987c2d0bf5573d111fee397abdae5; source https://github.com/tesseract-ocr/tessdata_best",
+   "strata": {},
+   "submission_sha256": "42d07e838c12acd2ab8155c2530afb8f38fc2f39d4f136d85be0a8817b776f7e",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/heb-rivok-lite-eng-tesseract-int8-2.2-tesseract-5.5.3-d606c41338b8.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.6614060258249641,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "CC-BY-SA-4.0",
+    "name": "heb_rivok_lite+eng (Tesseract, int8)",
+    "type": "open",
+    "url": "https://huggingface.co/Rivok/tesseract-heb-rivok",
+    "version": "2.2, tesseract 5.5.3, d606c41338b8",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "tesseract 5.5.3, -l heb_rivok_lite+eng --oem 1 --psm 13, one image per call; heb_rivok_lite.traineddata sha256 d606c41338b838c6c7b43a4659c64b497d6b27125894808735cdd4c2df242840; eng.traineddata sha256 7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2; source https://huggingface.co/Rivok/tesseract-heb-rivok",
+   "strata": {},
+   "submission_sha256": "5788883d6e0ba641c20d9d9084db611700841b8872b2062ff6f35b36ea158bc7",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/heb4-boro11204-tesseract-tesseract-5.5.3-a1422a71e9e7.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.672309899569584,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "heb4 (boro11204, Tesseract)",
+    "type": "open",
+    "url": "https://github.com/boro11204/hebrew-ocr-offline",
+    "version": "tesseract 5.5.3, a1422a71e9e7",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "tesseract 5.5.3, -l heb4 --oem 1 --psm 7, one image per call; heb4.traineddata sha256 a1422a71e9e7d060b5cc0c08e3060cc5e7a9a9ea41ecc0da43ec07d8946769a6; source https://github.com/boro11204/hebrew-ocr-offline",
+   "strata": {},
+   "submission_sha256": "8654be115b3633b6752546bfe727b2a939366a0af99e753aadd5f01fa363051b",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/tesseract-heb-5.5.3-heb-11f9e43ab227.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.7222381635581062,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Tesseract heb",
+    "params": {
+     "settings": {
+      "lines": true
+     }
+    },
+    "type": "open",
+    "url": "https://github.com/tesseract-ocr/tesseract",
+    "version": "5.5.3, heb 11f9e43ab227",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "tesseract 5.5.3, heb.traineddata (sha256 prefix 11f9e43ab227), OEM 1, PSM 7, one line image per call",
+   "strata": {},
+   "submission_sha256": "b5ea058347e9a45ccee1e6e7ec9452d6e502790f495a9653757eb4692b02754d",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/tesseract-script-hebrew-tessdata-best-tesseract-5.5.3-656090bce4c4.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.7354375896700144,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Tesseract script/Hebrew (tessdata_best)",
+    "type": "open",
+    "url": "https://github.com/tesseract-ocr/tessdata_best",
+    "version": "tesseract 5.5.3, 656090bce4c4",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "tesseract 5.5.3, -l Hebrew --oem 1 --psm 7, one image per call; Hebrew.traineddata sha256 656090bce4c45eedef9e5f9adde04a42d7a146ba37d39d88936f34a88628bcc6; source https://github.com/tesseract-ocr/tessdata_best",
+   "strata": {},
+   "submission_sha256": "8ed4d445dbc2307450afb233c151480a1c4aca2a39271e80942320fe75297cf9",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/paddleocr-hebrew-rivok-0.1.2-models-2df59d5205b3-recognition-only.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.8533715925394548,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "paddleocr-hebrew (Rivok)",
+    "type": "open",
+    "url": "https://huggingface.co/Rivok/paddleocr-hebrew",
+    "version": "0.1.2, models 2df59d5205b3, recognition only",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "pip install paddleocr-hebrew==0.1.2, models Rivok/paddleocr-hebrew at 2df59d5205b392e22a2862275d637e442a90dc7d, CPU; recognition only, no detector: rec.rec_crops([whole line image], mode='cascade'), then post_process, then fix_geresh_yod_text",
+   "strata": {},
+   "submission_sha256": "c5268f2a3cb17931bfbe964c30bddcd09d4acab6973d237eb12ed71b46bad4f8",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/surya-ocr-2.5-0.24.1-gguf-bb8e8dc4ee1d.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 0.8596843615494979,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Modified OpenRAIL-M",
+    "name": "Surya OCR 2.5",
+    "type": "open",
+    "url": "https://github.com/datalab-to/surya",
+    "version": "0.24.1, GGUF bb8e8dc4ee1d",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "pip install surya-ocr==0.24.1; block OCR (RecognitionPredictor with a layout of one Text block covering the line crop), its llama.cpp backend (build 12359, Apple GPU); weights datalab-to/surya-ocr-2.5-gguf at bb8e8dc4ee1dd3609bf31b3f738d70589ffb7ec2; block HTML turned into plain text: table rows and <br> become lines, cells are split by a space; the default full-page mode on the same crops was read first and gave 180.69% CER",
+   "strata": {},
+   "submission_sha256": "d33f088515053d145798857d33c361602b5fd41664df09fac7d13cd0b8c461c8",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/qwen4-35b-a3b-q8-0-gguf-3260a77d6f04.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 1.169583931133429,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Qwen4-35B-A3B",
+    "type": "open",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "version": "Q8_0 GGUF, 3260a77d6f04",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "llama.cpp llama-server build 13723 (one NVIDIA A40, rented Linux machine), unsloth/Qwen4-35B-A3B-GGUF at 3260a77d6f04ad2a5b227b1915b6a1d148140fad, files Qwen4-35B-A3B-Q8_0 (2 parts) and mmproj-BF16.gguf, per-layer table kept off the GPU; one image per request, temperature 0, repeat penalty 1.05, thinking off, at most 512 new tokens; image scaled to at most 2,352,000 pixels; prompt: Read all the text in this image of one handwritten Hebrew line. Keep the original spelling, punctuation and numbers. Return plain text only, without Markdown or commentary.",
+   "strata": {},
+   "submission_sha256": "aa8edd24615d088a1c87c7888514716210b690485093df72cfdc308074f6b186",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/qwen3.5-9b-qwen3.5-9b-q8-0.gguf-3885219b6810.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 1.594261119081779,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Qwen3.5-9B",
+    "type": "open",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+    "version": "Qwen3.5-9B-Q8_0.gguf, 3885219b6810",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "llama.cpp llama-server build 12359 (one NVIDIA A40, rented Linux machine), unsloth/Qwen3.5-9B-GGUF at 3885219b6810b007914f3a7950a8d1b469d598a5, files Qwen3.5-9B-Q8_0.gguf and mmproj-BF16.gguf; one image per request, temperature 0, repeat penalty 1.05, thinking off, at most 512 new tokens; image scaled to at most 2,352,000 pixels; prompt: Read all the text in this image of one handwritten Hebrew line. Keep the original spelling, punctuation and numbers. Return plain text only, without Markdown or commentary.",
+   "strata": {},
+   "submission_sha256": "ab7e7d40224b221e40952f115fe8fa098e9d7e264ff6613fed5f004b9fd9852b",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/gemma-3-4b-gemma-3-4b-it-f16.gguf-d09762237476.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 2.8860832137733143,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Gemma Terms",
+    "name": "Gemma 3 4B",
+    "type": "open",
+    "url": "https://huggingface.co/google/gemma-3-4b-it",
+    "version": "gemma-3-4b-it-f16.gguf, d09762237476",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "llama.cpp llama-server build 12359 (one NVIDIA A40, rented Linux machine), ggml-org/gemma-3-4b-it-GGUF at d0976223747697cb51e056d85c532013931fe52e, files gemma-3-4b-it-f16.gguf and mmproj-model-f16.gguf; one image per request, temperature 0, repeat penalty 1.05, thinking off, at most 512 new tokens; image sent as is; prompt: Read all the text in this image of one handwritten Hebrew line. Keep the original spelling, punctuation and numbers. Return plain text only, without Markdown or commentary.",
+   "strata": {},
+   "submission_sha256": "070b5a776801213dc427aab5040d83473537263c40f1c248589c1f8fee8e5d32",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/dots.ocr-dots.ocr-f16.gguf-2c093a32ca36.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 3.7156384505021522,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "MIT",
+    "name": "dots.ocr",
+    "type": "open",
+    "url": "https://huggingface.co/dots-studio/dots.ocr",
+    "version": "dots.ocr-f16.gguf, 2c093a32ca36",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "llama.cpp llama-server build 12359 (Apple GPU), ggml-org/dots.ocr-GGUF at 2c093a32ca360a396bc6d87d60408636130b9d9b, files dots.ocr-f16.gguf and mmproj-dots.ocr-f16.gguf; one image per request, temperature 0, repeat penalty 1.0, thinking off, at most 512 new tokens; image sent as is; prompt: Extract the text content from this image.",
+   "strata": {},
+   "submission_sha256": "9dcff8e05c7a0770a74616b5535f32135404df429678cb404a95b198926b49bc",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/deepseek-ocr-2-aaa02f3811945a91062062994c5c4a3f4c0af2b0.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 4.808608321377331,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "DeepSeek-OCR-2",
+    "params": {
+     "settings": {
+      "lines": true
+     }
+    },
+    "type": "open",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2",
+    "version": "aaa02f3811945a91062062994c5c4a3f4c0af2b0",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "deepseek-ai/DeepSeek-OCR-2 at aaa02f3811945a91062062994c5c4a3f4c0af2b0, the authors' own infer code with transformers 4.46.3 and torch 2.8.0 on one NVIDIA A40; prompt '<image>\\nFree OCR. ' (the authors' prompt for text without layout, fixed before the read); base_size 1024, image_size 768, crop_mode on, greedy, at most 8192 new tokens, no-repeat 35-grams; layout markers removed. With the document prompt the same lines gave 3,687% CER",
+   "strata": {},
+   "submission_sha256": "9f79c9147a2437e2d04be367d47a407d442e5fc1f6037b0f35acd280f74011dd",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/qwen3-vl-4b-instruct-qwen3vl-4b-instruct-f16.gguf-1cd86afb9a95.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 4.8143472022955525,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Qwen3-VL-4B-Instruct",
+    "type": "open",
+    "url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+    "version": "Qwen3VL-4B-Instruct-F16.gguf, 1cd86afb9a95",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "llama.cpp llama-server build 12359 (one NVIDIA A40, rented Linux machine), Qwen/Qwen3-VL-4B-Instruct-GGUF at 1cd86afb9a95c410a6038ab3b40d8b578c892266, files Qwen3VL-4B-Instruct-F16.gguf and mmproj-Qwen3VL-4B-Instruct-F16.gguf; one image per request, temperature 0, repeat penalty 1.05, thinking off, at most 512 new tokens; image scaled to at most 2,352,000 pixels; prompt: Read all the text in this image of one handwritten Hebrew line. Keep the original spelling, punctuation and numbers. Return plain text only, without Markdown or commentary.",
+   "strata": {},
+   "submission_sha256": "2a6d325d5232d55f97f9814b1882bd44b16b877f782b82894fcbe47f9926fafb",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/hw-lines-kids-dev-v1/paddleocr-vl-1.8-plain-text-prompt-7ce6ff8e4aac449e61f6086641912161b09216ae.json",
+   "headline": {
+    "metric": "micro_cer",
+    "value": 7.606886657101865,
+    "view": "all"
+   },
+   "pins": {
+    "manifest_sha256": "c59d3d42e37fcc5991438b66528e11f9f201e20765e003621be5099c05ebaf06",
+    "normalization": "line_fold_v1",
+    "revision": "e8d9a2811403e18b43a1d2d506bddbd297c68bc5",
+    "source": "https://huggingface.co/datasets/HeOCR/hebrew-handwriting-lines-v1"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "PaddleOCR-VL-1.8, plain-text prompt",
+    "params": {
+     "settings": {
+      "lines": true
+     }
+    },
+    "type": "open",
+    "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+    "version": "7ce6ff8e4aac449e61f6086641912161b09216ae",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "hw-lines-kids-dev-v1",
+   "settings": "heocr-bench reproduce paddleocr-vl-1.8 at the pinned revision; whole image, recognizer only (no layout stage), task prompt 'OCR:', greedy, at most 4096 new tokens, at most 1,003,520 pixels; transformers 5.25.0, torch 2.8.0, bf16, one NVIDIA A40; 6 of 90 outputs stopped at the token limit and are scored as they are",
+   "strata": {},
+   "submission_sha256": "97de799dd3450dd4d2d1ce5f15dcb107f0951ae2ccf793f2c5fe384b46796a00",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/heocr-0.4.27.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 4966,
+    "metric": "micro_page_cer",
+    "value": 0.07039478347154299,
+    "view": "filtered",
+    "wer": 0.11761363636363636
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "heocr",
+    "params": {
+     "settings": {
+      "heocr_version": "0.4.27",
+      "lines": false
+     }
+    },
+    "type": "open",
+    "url": "https://pypi.org/project/heocr/",
+    "version": "0.4.27",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "pip install heocr==0.4.27; tessdata heb+eng with configs/tsv; heocr --format text per page, VLM off, default settings",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1242,
+     "page_cer": 0.26442410048967424
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 755,
+     "page_cer": 0.06591008293321693
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1367,
+     "page_cer": 0.075395731068336
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 809,
+     "page_cer": 0.04461971209530638
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 793,
+     "page_cer": 0.043737245601456066
+    }
+   },
+   "submission_sha256": "cf657e780cd48ea6c6b0f28a2aeebb8f254af82d4808ee68550b3e0a8860fcd8",
+   "text_format": "heocr-cell-delimited"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/heocr-0.4.19.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 5223,
+    "metric": "micro_page_cer",
+    "value": 0.07403784818201148,
+    "view": "filtered",
+    "wer": 0.1273538961038961
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "heocr",
+    "params": {
+     "settings": {
+      "heocr_version": "0.4.19",
+      "lines": false
+     }
+    },
+    "type": "open",
+    "url": "https://pypi.org/project/heocr/",
+    "version": "0.4.19",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "pip install heocr==0.4.19; tessdata heb+eng with configs/tsv; heocr --format text per page, VLM off, default settings",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1502,
+     "page_cer": 0.31977858207366405
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 733,
+     "page_cer": 0.06398952422522916
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1361,
+     "page_cer": 0.07506480613314213
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 829,
+     "page_cer": 0.04572279521261927
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 798,
+     "page_cer": 0.044013016380784295
+    }
+   },
+   "submission_sha256": "15188544e4b443de759979244f5dc4df916cc0a7fca98df1f3b288a9a1b951dd",
+   "text_format": "heocr-cell-delimited"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/heocr-0.4.22.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 5228,
+    "metric": "micro_page_cer",
+    "value": 0.07410872492735134,
+    "view": "filtered",
+    "wer": 0.12775974025974027
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "heocr",
+    "params": {
+     "settings": {
+      "heocr_version": "0.4.22",
+      "lines": false
+     }
+    },
+    "type": "open",
+    "url": "https://pypi.org/project/heocr/",
+    "version": "0.4.22",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "pip install heocr==0.4.22; tessdata heb+eng with configs/tsv; heocr --format text per page, VLM off, default settings",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1502,
+     "page_cer": 0.31977858207366405
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 733,
+     "page_cer": 0.06398952422522916
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1362,
+     "page_cer": 0.07511996028900778
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 831,
+     "page_cer": 0.04583310352435056
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 800,
+     "page_cer": 0.04412332469251558
+    }
+   },
+   "submission_sha256": "a94d51d0f6ed9dba129b427aeed3a60396256f60da503bc18a06ad127eccb249",
+   "text_format": "heocr-cell-delimited"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/pg-ocr-hebrew-v1-f9f99d867422.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 5743,
+    "metric": "micro_page_cer",
+    "value": 0.08140902969735629,
+    "view": "filtered",
+    "wer": 0.13319805194805195
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "PG-OCR Hebrew",
+    "type": "open",
+    "url": "https://huggingface.co/loay/pg-ocr-hebrew-v1",
+    "version": "v1, f9f99d867422",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "the publisher's infer.py page mode with defaults on CPU (INT8, greedy); models loay/pg-ocr-hebrew-v1 at f9f99d86742214f0c9df89cebfe11fb27fb6e1cc and loay/pg-ocr-shared-v1 at 41d573ce9f6b0d78ddee31e4f6caa9eac7cb7f20; Markdown turned into plain text: heading and bold marks removed, table rows and <br> become lines, cells are split by a space",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1563,
+     "page_cer": 0.33276559506067704
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 656,
+     "page_cer": 0.05726756874727194
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1367,
+     "page_cer": 0.075395731068336
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1213,
+     "page_cer": 0.06690199106502676
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 944,
+     "page_cer": 0.05206552313716838
+    }
+   },
+   "submission_sha256": "0919772725495a965619637e7b8f54e85c6411b9bbee061aaafbb6a9490d9af6",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/pg-ocr-multilingual-v1-a64e63d43093.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 5831,
+    "metric": "micro_page_cer",
+    "value": 0.08265646041533772,
+    "view": "filtered",
+    "wer": 0.1304383116883117
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "PG-OCR Multilingual",
+    "type": "open",
+    "url": "https://huggingface.co/loay/pg-ocr-multilingual-v1",
+    "version": "v1, a64e63d43093",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "the publisher's infer.py page mode with defaults on CPU (INT8, greedy); models loay/pg-ocr-multilingual-v1 at a64e63d430938b46bd4aa7af06f4867ca669c513 and loay/pg-ocr-shared-v1 at 41d573ce9f6b0d78ddee31e4f6caa9eac7cb7f20; Markdown turned into plain text: heading and bold marks removed, table rows and <br> become lines, cells are split by a space",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1543,
+     "page_cer": 0.32850755801575476
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 782,
+     "page_cer": 0.06826713225665648
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1395,
+     "page_cer": 0.07694004743257404
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1171,
+     "page_cer": 0.06458551651866969
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 940,
+     "page_cer": 0.05184490651370581
+    }
+   },
+   "submission_sha256": "593c5943f2e72827395c0fcd3452c53c88a2866517d6302486791715eb6ac1a2",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/surya-ocr-2.5-0.24.1-gguf-bb8e8dc4ee1d.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 6395,
+    "metric": "micro_page_cer",
+    "value": 0.09065135728967326,
+    "view": "filtered",
+    "wer": 0.15900974025974027
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Modified OpenRAIL-M",
+    "name": "Surya OCR 2.5",
+    "type": "open",
+    "url": "https://github.com/datalab-to/surya",
+    "version": "0.24.1, GGUF bb8e8dc4ee1d",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "pip install surya-ocr==0.24.1; full-page OCR with defaults (RecognitionPredictor, skip_labels=[] so text inside figures is read too), its llama.cpp backend (build 12359, Apple GPU); weights datalab-to/surya-ocr-2.5-gguf at bb8e8dc4ee1dd3609bf31b3f738d70589ffb7ec2; block HTML turned into plain text: table rows and <br> become lines, cells are split by a space",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1339,
+     "page_cer": 0.28507558015754736
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 1256,
+     "page_cer": 0.10964644260148407
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1722,
+     "page_cer": 0.09497545640063979
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 957,
+     "page_cer": 0.052782527163421765
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1121,
+     "page_cer": 0.061827808725387456
+    }
+   },
+   "submission_sha256": "50dafc641082bbe96dd01057a13cc82593e46cdb482304fa07c5988cc77285a9",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/tesseract-script-hebrew-tessdata-best-tesseract-5.5.3-656090bce4c4.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 9799,
+    "metric": "micro_page_cer",
+    "value": 0.13890424551704586,
+    "view": "filtered",
+    "wer": 0.26599025974025975
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Tesseract script/Hebrew (tessdata_best)",
+    "type": "open",
+    "url": "https://github.com/tesseract-ocr/tessdata_best",
+    "version": "tesseract 5.5.3, 656090bce4c4",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "tesseract 5.5.3, -l Hebrew --oem 1 --psm 3, one image per call; Hebrew.traineddata sha256 656090bce4c45eedef9e5f9adde04a42d7a146ba37d39d88936f34a88628bcc6; source https://github.com/tesseract-ocr/tessdata_best",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1937,
+     "page_cer": 0.41239088780072386
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 2311,
+     "page_cer": 0.20174596246180707
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1907,
+     "page_cer": 0.10517897523578401
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1592,
+     "page_cer": 0.08780541613810601
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2052,
+     "page_cer": 0.11317632783630246
+    }
+   },
+   "submission_sha256": "20548f73cf109fae65186124c67d9c620c859c14458ba7353ddea88ecb732e27",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/qwen4-35b-a3b-q8-0-gguf-3260a77d6f04.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 10047,
+    "metric": "micro_page_cer",
+    "value": 0.1424197320859026,
+    "view": "filtered",
+    "wer": 0.26525974025974025
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Qwen4-35B-A3B",
+    "type": "open",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "version": "Q8_0 GGUF, 3260a77d6f04",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "llama.cpp llama-server build 13723 (one NVIDIA A40, rented Linux machine), unsloth/Qwen4-35B-A3B-GGUF at 3260a77d6f04ad2a5b227b1915b6a1d148140fad, files Qwen4-35B-A3B-Q8_0 (2 parts) and mmproj-BF16.gguf, per-layer table kept off the GPU; one image per request, temperature 0, repeat penalty 1.05, thinking off, at most 8192 new tokens; image scaled to at most 2,352,000 pixels; prompt: Read all the text in this Hebrew page image in natural reading order. Keep the original spelling, punctuation and numbers. Return plain text only, without Markdown or commentary.",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1009,
+     "page_cer": 0.21481796891632957
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 998,
+     "page_cer": 0.08712352684417285
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1426,
+     "page_cer": 0.07864982626440903
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2394,
+     "page_cer": 0.13203904914235287
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 4220,
+     "page_cer": 0.23275053775301968
+    }
+   },
+   "submission_sha256": "b6d9d917d76cddf0935a7e0ff3f02e3ad4fa6fbc873d6e1730d41bf69a403f47",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/heb-rivok-tesseract-float-2.2-tesseract-5.5.3-b4d3bcfc235a.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 10324,
+    "metric": "micro_page_cer",
+    "value": 0.14634630377773053,
+    "view": "filtered",
+    "wer": 0.23417207792207792
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "CC-BY-SA-4.0",
+    "name": "heb_rivok (Tesseract, float)",
+    "type": "open",
+    "url": "https://huggingface.co/Rivok/tesseract-heb-rivok",
+    "version": "2.2, tesseract 5.5.3, b4d3bcfc235a",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "tesseract 5.5.3, -l heb_rivok --oem 1 --psm 3, one image per call; heb_rivok.traineddata sha256 b4d3bcfc235a0ea28d911f7f91d1f822a849e324070352eac9ed1c051fbc03af; source https://huggingface.co/Rivok/tesseract-heb-rivok",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1872,
+     "page_cer": 0.39855226740472643
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 1344,
+     "page_cer": 0.11732867743343518
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2318,
+     "page_cer": 0.1278473332965639
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2675,
+     "page_cer": 0.14753736694059896
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2115,
+     "page_cer": 0.11665103965583806
+    }
+   },
+   "submission_sha256": "bbf222f0bc7857366da0ef8bf421aec65902720ec39e6fcdad76ece58fe9cb21",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/heb-rivok-tesseract-int8-2.2-tesseract-5.5.3-48119fd81f77.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 10356,
+    "metric": "micro_page_cer",
+    "value": 0.1467999149479056,
+    "view": "filtered",
+    "wer": 0.2318181818181818
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "CC-BY-SA-4.0",
+    "name": "heb_rivok (Tesseract, int8)",
+    "type": "open",
+    "url": "https://huggingface.co/Rivok/tesseract-heb-rivok",
+    "version": "2.2, tesseract 5.5.3, 48119fd81f77",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "tesseract 5.5.3, -l heb_rivok --oem 1 --psm 3, one image per call; heb_rivok.traineddata sha256 48119fd81f779b3644103b5726f7e08bedfd33cc7f34fa33e13d8cc13ec56d3e; source https://huggingface.co/Rivok/tesseract-heb-rivok",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1881,
+     "page_cer": 0.40046838407494145
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 1353,
+     "page_cer": 0.11811436054124837
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2300,
+     "page_cer": 0.1268545584909823
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2663,
+     "page_cer": 0.14687551707021124
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2159,
+     "page_cer": 0.11907782251392643
+    }
+   },
+   "submission_sha256": "38f20e4d9f9aa1693209b6d213231413661d7025eddbdd499cb891b1fc4e1c53",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/tesseract-heb-5.5.3-heb-11f9e43ab227.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 11042,
+    "metric": "micro_page_cer",
+    "value": 0.15652420440853357,
+    "view": "filtered",
+    "wer": 0.294237012987013
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Tesseract heb",
+    "params": {
+     "settings": {
+      "lines": false
+     }
+    },
+    "type": "open",
+    "url": "https://github.com/tesseract-ocr/tesseract",
+    "version": "5.5.3, heb 11f9e43ab227",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "tesseract 5.5.3, heb.traineddata (sha256 prefix 11f9e43ab227), OEM 1, PSM 3, one image per call; heocr-bench reproduce/pmod_open.py --system tesseract",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 2078,
+     "page_cer": 0.44241004896742603
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 1453,
+     "page_cer": 0.1268441728502837
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2316,
+     "page_cer": 0.1277370249848326
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2820,
+     "page_cer": 0.15553471954111742
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2375,
+     "page_cer": 0.13099112018090564
+    }
+   },
+   "submission_sha256": "b280cd987587edff82d85707f3901c0e044f6dbb36cb39c3c5f02bfe24271565",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/tesseract-heb-tessdata-best-tesseract-5.5.3-dbaa827aea6b.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 11201,
+    "metric": "micro_page_cer",
+    "value": 0.15877808491034093,
+    "view": "filtered",
+    "wer": 0.304788961038961
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Tesseract heb (tessdata_best)",
+    "type": "open",
+    "url": "https://github.com/tesseract-ocr/tessdata_best",
+    "version": "tesseract 5.5.3, dbaa827aea6b",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "tesseract 5.5.3, -l heb --oem 1 --psm 3, one image per call; heb.traineddata sha256 dbaa827aea6bc21215638447f17783a1004987c2d0bf5573d111fee397abdae5; source https://github.com/tesseract-ocr/tessdata_best",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1983,
+     "page_cer": 0.42218437300404515
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 1498,
+     "page_cer": 0.13077258838934963
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2457,
+     "page_cer": 0.13551376096188847
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2841,
+     "page_cer": 0.15669295681429596
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2422,
+     "page_cer": 0.13358336550659092
+    }
+   },
+   "submission_sha256": "e5cb868b25d165eb17dc5c568c4399f8b2539dc24ac9095b34fab1c074693af9",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/heb-rivok-lite-eng-tesseract-int8-2.2-tesseract-5.5.3-d606c41338b8.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 11387,
+    "metric": "micro_page_cer",
+    "value": 0.16141469983698348,
+    "view": "filtered",
+    "wer": 0.26801948051948055
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "CC-BY-SA-4.0",
+    "name": "heb_rivok_lite+eng (Tesseract, int8)",
+    "type": "open",
+    "url": "https://huggingface.co/Rivok/tesseract-heb-rivok",
+    "version": "2.2, tesseract 5.5.3, d606c41338b8",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "tesseract 5.5.3, -l heb_rivok_lite+eng --oem 1 --psm 3, one image per call; heb_rivok_lite.traineddata sha256 d606c41338b838c6c7b43a4659c64b497d6b27125894808735cdd4c2df242840; eng.traineddata sha256 7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2; source https://huggingface.co/Rivok/tesseract-heb-rivok",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1871,
+     "page_cer": 0.3983393655524803
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 1449,
+     "page_cer": 0.1264949803579223
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2542,
+     "page_cer": 0.14020186421046826
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2870,
+     "page_cer": 0.15829242733439966
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2655,
+     "page_cer": 0.14643428382328608
+    }
+   },
+   "submission_sha256": "62b99f466a34c29e51a979e7f2ad5bc97e9b0708c4352b3adae87f8743640f04",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/paddleocr-hebrew-rivok-0.1.2-models-2df59d5205b3.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 12584,
+    "metric": "micro_page_cer",
+    "value": 0.17838259267134454,
+    "view": "filtered",
+    "wer": 0.4387175324675325
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "paddleocr-hebrew (Rivok)",
+    "type": "open",
+    "url": "https://huggingface.co/Rivok/paddleocr-hebrew",
+    "version": "0.1.2, models 2df59d5205b3",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "pip install paddleocr-hebrew==0.1.2; HebrewOCR.word(models).read(image) with defaults on CPU, the text of its lines in order; models Rivok/paddleocr-hebrew at 2df59d5205b392e22a2862275d637e442a90dc7d",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1852,
+     "page_cer": 0.39429423035980415
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 3221,
+     "page_cer": 0.2811872544740288
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2648,
+     "page_cer": 0.14604820473222657
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2523,
+     "page_cer": 0.139153935249021
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2340,
+     "page_cer": 0.12906072472560806
+    }
+   },
+   "submission_sha256": "2ead3ff300644d1c945587d96cbc9fab3b98ce31155616c48d63dc16743407a2",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/heb4-boro11204-tesseract-tesseract-5.5.3-a1422a71e9e7.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 12617,
+    "metric": "micro_page_cer",
+    "value": 0.17885037919058758,
+    "view": "filtered",
+    "wer": 0.35633116883116883
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "heb4 (boro11204, Tesseract)",
+    "type": "open",
+    "url": "https://github.com/boro11204/hebrew-ocr-offline",
+    "version": "tesseract 5.5.3, a1422a71e9e7",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "tesseract 5.5.3, -l heb4 --oem 1 --psm 3, one image per call; heb4.traineddata sha256 a1422a71e9e7d060b5cc0c08e3060cc5e7a9a9ea41ecc0da43ec07d8946769a6; source https://github.com/boro11204/hebrew-ocr-offline",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 1945,
+     "page_cer": 0.4140941026186928
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 1577,
+     "page_cer": 0.13766914011348755
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2755,
+     "page_cer": 0.15194969940985054
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 3250,
+     "page_cer": 0.17925100656334456
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 3090,
+     "page_cer": 0.17042634162484144
+    }
+   },
+   "submission_sha256": "0cc574b3cf6b896ab122cf1e757c35d849043893c10df7359fbf3e0b229e0f34",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/myna-ocr-1.1.0-models-c13629a2e357.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 14114,
+    "metric": "micro_page_cer",
+    "value": 0.20007087674533985,
+    "view": "filtered",
+    "wer": 0.4232142857142857
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Myna OCR",
+    "type": "open",
+    "url": "https://huggingface.co/greasebird/myna-ocr",
+    "version": "1.1.0, models c13629a2e357",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "pip install myna-ocr==1.1.0; Converter(models, threads=4).convert(image) with defaults on CPU, no language hint; models greasebird/myna-ocr at c13629a2e3576fa61a2e5ee6594600060a45ea38; page HTML turned into plain text: table rows and <br> become lines, cells are split by a space",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 2234,
+     "page_cer": 0.4756227379178199
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 3013,
+     "page_cer": 0.26302924487123525
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 3202,
+     "page_cer": 0.17660360708179362
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2790,
+     "page_cer": 0.1538800948651481
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 2875,
+     "page_cer": 0.15856819811372788
+    }
+   },
+   "submission_sha256": "641eeba9bbb62182c5937f5b591e205a91abf134c2a69e02f72a742fcc4fb985",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/qwen3.5-9b-qwen3.5-9b-q8-0.gguf-3885219b6810.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 40611,
+    "metric": "micro_page_cer",
+    "value": 0.5756751009993621,
+    "view": "filtered",
+    "wer": 1.2019480519480519
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Qwen3.5-9B",
+    "type": "open",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+    "version": "Qwen3.5-9B-Q8_0.gguf, 3885219b6810",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "llama.cpp llama-server build 12359 (one NVIDIA A40, rented Linux machine), unsloth/Qwen3.5-9B-GGUF at 3885219b6810b007914f3a7950a8d1b469d598a5, files Qwen3.5-9B-Q8_0.gguf and mmproj-BF16.gguf; one image per request, temperature 0, repeat penalty 1.05, thinking off, at most 8192 new tokens; image scaled to at most 2,352,000 pixels; prompt: Read all the text in this Hebrew page image in natural reading order. Keep the original spelling, punctuation and numbers. Return plain text only, without Markdown or commentary.",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 16541,
+     "page_cer": 3.5216095380029806
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 4846,
+     "page_cer": 0.42304670449585335
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1865,
+     "page_cer": 0.10286250068942694
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 1850,
+     "page_cer": 0.10203518835144228
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 15509,
+     "page_cer": 0.8553858033202801
+    }
+   },
+   "submission_sha256": "5977dd00b3a00c7a9231d9a0af91e578f713c3f83de932dc6cef1e7e9cfccdbb",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/dots.ocr-dots.ocr-f16.gguf-2c093a32ca36.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 70231,
+    "metric": "micro_page_cer",
+    "value": 0.9955489403926572,
+    "view": "filtered",
+    "wer": 1.280275974025974
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "MIT",
+    "name": "dots.ocr",
+    "type": "open",
+    "url": "https://huggingface.co/dots-studio/dots.ocr",
+    "version": "dots.ocr-f16.gguf, 2c093a32ca36",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "llama.cpp llama-server build 12359 (Apple GPU), ggml-org/dots.ocr-GGUF at 2c093a32ca360a396bc6d87d60408636130b9d9b, files dots.ocr-f16.gguf and mmproj-dots.ocr-f16.gguf; one image per request, temperature 0, repeat penalty 1.0, thinking off, at most 8192 new tokens; image sent as is; prompt: Extract the text content from this image.; HTML tables in the output turned into plain text: rows are lines, cells are split by a space; 12 of 65 outputs stopped at the token limit and are scored as they are",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 13159,
+     "page_cer": 2.801575473706621
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 3429,
+     "page_cer": 0.2993452640768223
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 13821,
+     "page_cer": 0.7622855882190723
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 14325,
+     "page_cer": 0.7900832827753571
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 25497,
+     "page_cer": 1.4062655121063372
+    }
+   },
+   "submission_sha256": "87a52726dde29a3e5868e9db2d70bfcf09dbac36a6df837bf031857873de5ea8",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/paddleocr-vl-1.8-plain-text-prompt-7ce6ff8e4aac449e61f6086641912161b09216ae.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 74045,
+    "metric": "micro_page_cer",
+    "value": 1.0496137217378978,
+    "view": "filtered",
+    "wer": 1.2700487012987014
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "PaddleOCR-VL-1.8, plain-text prompt",
+    "params": {
+     "settings": {
+      "lines": false
+     }
+    },
+    "type": "open",
+    "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
+    "version": "7ce6ff8e4aac449e61f6086641912161b09216ae",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "heocr-bench reproduce paddleocr-vl-1.8 at the pinned revision; whole image, recognizer only (no layout stage), task prompt 'OCR:', greedy, at most 4096 new tokens, at most 1,003,520 pixels; transformers 5.25.0, torch 2.8.0, bf16, one NVIDIA A40; 21 of 65 outputs stopped at the token limit and are scored as they are",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 18605,
+     "page_cer": 3.961038961038961
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 4144,
+     "page_cer": 0.36176342208642515
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 16837,
+     "page_cer": 0.9286305223098561
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 20194,
+     "page_cer": 1.1137830235508246
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 14265,
+     "page_cer": 0.7867740334234185
+    }
+   },
+   "submission_sha256": "1a657908b6af3525b813e1771058d6c782e5b20463b63d90ab43c1791d6c3419",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/gemma-3-4b-gemma-3-4b-it-f16.gguf-d09762237476.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 170221,
+    "metric": "micro_page_cer",
+    "value": 2.4129420936990575,
+    "view": "filtered",
+    "wer": 2.9329545454545456
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Gemma Terms",
+    "name": "Gemma 3 4B",
+    "type": "open",
+    "url": "https://huggingface.co/google/gemma-3-4b-it",
+    "version": "gemma-3-4b-it-f16.gguf, d09762237476",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "llama.cpp llama-server build 12359 (one NVIDIA A40, rented Linux machine), ggml-org/gemma-3-4b-it-GGUF at d0976223747697cb51e056d85c532013931fe52e, files gemma-3-4b-it-f16.gguf and mmproj-model-f16.gguf; one image per request, temperature 0, repeat penalty 1.05, thinking off, at most 8192 new tokens; image sent as is; prompt: Read all the text in this Hebrew page image in natural reading order. Keep the original spelling, punctuation and numbers. Return plain text only, without Markdown or commentary.",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 12212,
+     "page_cer": 2.599957419629551
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 30882,
+     "page_cer": 2.6959406372762986
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 49340,
+     "page_cer": 2.7213060504108983
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 62244,
+     "page_cer": 3.4330152777011747
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 15543,
+     "page_cer": 0.8572610446197121
+    }
+   },
+   "submission_sha256": "5de9a77eeb5e46d163121a34da8283014ffb7c4a3bcb565c7e8f0c6c219c4da5",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/deepseek-ocr-2-aaa02f3811945a91062062994c5c4a3f4c0af2b0.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 190110,
+    "metric": "micro_page_cer",
+    "value": 2.6948756113119288,
+    "view": "filtered",
+    "wer": 1.4030032467532467
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "DeepSeek-OCR-2",
+    "params": {
+     "settings": {
+      "lines": false
+     }
+    },
+    "type": "open",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2",
+    "version": "aaa02f3811945a91062062994c5c4a3f4c0af2b0",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "heocr-bench reproduce deepseek-ocr-2 --clean at the pinned revision; official prompt '<image>\\n<|grounding|>Convert the document to markdown. '; base 1024, image 768, crop mode, eval mode, greedy, max 8192 new tokens, no-repeat 35-gram; transformers 4.46.3, bf16, eager attention, one NVIDIA A40",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 48059,
+     "page_cer": 10.231850117096018
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 23194,
+     "page_cer": 2.0247926669576604
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 65647,
+     "page_cer": 3.620704870111963
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 33708,
+     "page_cer": 1.859136285919144
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 19502,
+     "page_cer": 1.0756163476917986
+    }
+   },
+   "submission_sha256": "fbe95acaffe1c63995be0966bf060ba3dc19b2a6e0aaa75fcba2fce1194c5a1a",
+   "text_format": "plain"
+  },
+  {
+   "entry": "entries/p-mod-open-v0/qwen3-vl-4b-instruct-qwen3vl-4b-instruct-f16.gguf-1cd86afb9a95.json",
+   "headline": {
+    "carriers": 65,
+    "chars": 70545,
+    "edits": 531648,
+    "metric": "micro_page_cer",
+    "value": 7.536295981288539,
+    "view": "filtered",
+    "wer": 8.714285714285714
+   },
+   "pins": {
+    "dataset": "HeOCR/p-mod-open-v0",
+    "manifest_sha256": "f173417a49f960f8bdd2bf9950a9e676d2070aeb6d6a6a3b0066887af6a11190",
+    "normalization": "line_fold_v1",
+    "revision": "8a333595aa86eada04af089845347b28134fd31b"
+   },
+   "reader": {
+    "license": "Apache-2.0",
+    "name": "Qwen3-VL-4B-Instruct",
+    "type": "open",
+    "url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+    "version": "Qwen3VL-4B-Instruct-F16.gguf, 1cd86afb9a95",
+    "weights": "open"
+   },
+   "schema": "heocr.board-row.v1",
+   "scorer": {
+    "package": "heocr-bench",
+    "version": "0.1.0"
+   },
+   "set": "p-mod-open-v0",
+   "settings": "llama.cpp llama-server build 12359 (one NVIDIA A40, rented Linux machine), Qwen/Qwen3-VL-4B-Instruct-GGUF at 1cd86afb9a95c410a6038ab3b40d8b578c892266, files Qwen3VL-4B-Instruct-F16.gguf and mmproj-Qwen3VL-4B-Instruct-F16.gguf; one image per request, temperature 0, repeat penalty 1.05, thinking off, at most 8192 new tokens; image scaled to at most 2,352,000 pixels; prompt: Read all the text in this Hebrew page image in natural reading order. Keep the original spelling, punctuation and numbers. Return plain text only, without Markdown or commentary.",
+   "strata": {
+    "archive": {
+     "carriers": 5,
+     "chars": 4697,
+     "edits": 48385,
+     "page_cer": 10.301256120928253
+    },
+    "issuer-render": {
+     "carriers": 9,
+     "chars": 11455,
+     "edits": 81961,
+     "page_cer": 7.155041466608468
+    },
+    "issuer-scan": {
+     "carriers": 0,
+     "chars": null,
+     "edits": null,
+     "page_cer": null
+    },
+    "phone-a": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 136596,
+     "page_cer": 7.533837074623573
+    },
+    "phone-b": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 130635,
+     "page_cer": 7.205063151508466
+    },
+    "scanner": {
+     "carriers": 17,
+     "chars": 18131,
+     "edits": 134071,
+     "page_cer": 7.3945728310628205
+    }
+   },
+   "submission_sha256": "17aa892e9543469f77e84b8c265238f1ff27af5d91e9a36238fa75bc9113b7e8",
+   "text_format": "plain"
+  }
+ ],
+ "schema": "heocr.board-rows.v1",
+ "scorers": [
+  [
+   "heocr-bench",
+   "0.1.0"
+  ]
+ ]
+}

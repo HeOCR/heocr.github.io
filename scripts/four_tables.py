@@ -163,6 +163,8 @@ LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open":
 
 
 # The page's date and the newest published engine. Each row still names the version it was measured on.
+OPEN_BOARD = {"he": '<p class="note"><a href="open-leaderboard.html">הלוח הפתוח</a>: ציוני קוראים על קבוצות ציבוריות, וכל אחד יכול להגיש.</p>',
+              "en": '<p class="note"><a href="open-leaderboard.html">Open leaderboard</a>: scores on public sets, and anyone can submit a reader.</p>'}
 NEWEST_VERSION = {
     "he": '<p class="note">עודכן ב־<bdi dir="ltr">26.12.2026</bdi>. בכל שורה כתובה הגרסה שנמדדה. '
           'הגרסה החדשה ביותר היא <bdi dir="ltr">heocr 0.4.27</bdi>.</p>',
@@ -1547,7 +1549,7 @@ def page(lang, data, config, scores, combined):
     return "".join([
         shell.head(lang, e(t["title"]), e(t["lede"]), "bench"), shell.header(lang, "bench"),
         '<main id="main" class="bench benchmark-page">\n',
-        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>{NEWEST_VERSION[lang]}' + cta.bench_lead(lang)),
+        shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>{NEWEST_VERSION[lang]}' + cta.bench_lead(lang) + OPEN_BOARD[lang]),
         at_a_glance, shell.toc(lang, toc), *sections,
         f'<div class="wrap">{cta.next_help(lang, "bench_next")}</div>\n</main>\n', script(), shell.footer(lang), shell.tail(lang),
     ])

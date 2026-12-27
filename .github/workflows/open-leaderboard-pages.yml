@@ -1,6 +1,6 @@
 name: Open leaderboard pages
 # The board and the submission guide are generated from open-leaderboard/rows-v1.json (a copy of the scored rows in
-# HeOCR/open-leaderboard-public). Fails if a page is out of date.
+# HeOCR/open-leaderboard-v1). Fails if a page is out of date.
 on:
   pull_request:
     paths:

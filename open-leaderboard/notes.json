@@ -1,0 +1,106 @@
+{
+ "p-mod-open-v0": {
+  "set": [
+   "31 עמודים ב-65 צילומים וסריקות. בתמונות הציבוריות הסמל הממלכתי מוסתר, ולכן המספרים אינם ניתנים להשוואה לציוני v0 המלאים.",
+   "31 pages in 65 photos and scans. The public images have the state emblem masked, so the figures are not comparable with the full v0 scores."
+  ],
+  "Tesseract heb": [
+   "השורה \"Tesseract heb\" משתמשת במודל העברי המהיר של גוגל (tessdata_fast), שמותקן כברירת מחדל ברוב המערכות. למודל הגדול יותר של גוגל (tessdata_best) יש שורה נפרדת.",
+   "The \"Tesseract heb\" row uses Google's fast Hebrew model (tessdata_fast), the one most systems install by default. Google's larger model (tessdata_best) has its own row."
+  ],
+  "PaddleOCR-VL-1.8, plain-text prompt": [
+   "21 מתוך 65 הפלטים נעצרו במגבלת האורך, רובם בגלל טקסט שחוזר על עצמו. הם נספרים כפי שהם, ולכן השגיאה יכולה לעבור 100%.",
+   "21 of 65 outputs stopped at the length limit, mostly because of repeated text. They count as they are, so the error can pass 100%."
+  ],
+  "dots.ocr": [
+   "12 מתוך 65 הפלטים נעצרו במגבלת האורך, ורובם חזרו שוב ושוב על אותו טקסט. סימוני טבלאות הומרו לטקסט רגיל לפני הניקוד.",
+   "12 of the 65 outputs stopped at the length limit, most of them repeating the same text. Table markup was converted to plain text before scoring."
+  ],
+  "Qwen3.5-9B": [
+   "2 מתוך 65 הפלטים נעצרו במגבלת האורך בגלל טקסט שחוזר על עצמו. הם נספרים כפי שהם, ולכן השגיאה יכולה לעבור 100%.",
+   "2 of the 65 outputs stopped at the length limit because of repeated text. They count as they are, so the error can pass 100%."
+  ],
+  "Gemma 3 4B": [
+   "12 מתוך 65 הפלטים נעצרו במגבלת האורך, רובם בגלל טקסט שחוזר על עצמו. הם נספרים כפי שהם, ולכן השגיאה יכולה לעבור 100%.",
+   "12 of the 65 outputs stopped at the length limit, mostly because of repeated text. They count as they are, so the error can pass 100%."
+  ],
+  "Qwen3-VL-4B-Instruct": [
+   "כל 65 הפלטים נעצרו במגבלת האורך, רובם בגלל טקסט שחוזר על עצמו. בשני הפלטים שבדקנו הטקסט התחיל מהכתוב בדף, ואז חזר שוב ושוב על אותה מילה או אות. הגדרות אחרות עשויות לתת תוצאה אחרת. הם נספרים כפי שהם, ולכן השגיאה יכולה לעבור 100%.",
+   "All 65 outputs stopped at the length limit, mostly because of repeated text. In the two outputs we looked at, the text began with what is on the page and then repeated the same word or letter over and over. Other settings may give a different result. They count as they are, so the error can pass 100%."
+  ],
+  "Qwen4-35B-A3B": [
+   "המודל הורץ בגרסה דחוסה (Q8_0). אף פלט לא נעצר במגבלת האורך. נתוני האימון של המודל אינם ידועים, והתמונות האלה ציבוריות.",
+   "The model was run in a compressed version (Q8_0). No output stopped at the length limit. The model's training data is unknown, and these images are public."
+  ]
+ },
+ "hw-lines-kids-dev-v1": {
+  "set": [
+   "90 שורות בכתב ידו של ילד אחד, משלושה עמודים. זהו מדגם צר, ואין להסיק ממנו על כתב יד של מבוגרים. מאגר ציבורי ברישיון CC0. שורות ה-DEV של המבוגרים אינן כאן, כי מודלים של HeOCR אומנו עליהן. שורה 30 בכל עמוד היא אותו משפט חימום, שנמצא גם בנתוני אימון של חלק מהקוראים. בלי שלוש השורות האלה (87 שורות) הסדר משתנה רק בין Tesseract heb (tessdata_best) לבין heb_rivok_lite+eng, ולכן אין לומר שאחד מהם מוביל. גם בין heocr-reader-handwriting v1.2 לבין heocr-reader-handwriting-mobile ההפרש קטן מכדי לומר מי מוביל. המספרים כאן אינם משמשים לבחירת מודל.",
+   "90 lines by one child, from three pages. It is a narrow sample and says nothing about adult handwriting. Public CC0 dataset. The adult DEV lines are left out because HeOCR models trained on them. Line 30 of each page is the same warm-up sentence, which is also in some readers' training data. Without those three lines (87 lines) the order changes only between Tesseract heb (tessdata_best) and heb_rivok_lite+eng, so neither of them is ahead. The gap between heocr-reader-handwriting v1.2 and heocr-reader-handwriting-mobile is also too small to say which is ahead. These figures are not used to choose a model."
+  ],
+  "heocr": [
+   "כל התוכנה, שורה אחת בכל קריאה. קורא כתב היד שבתוכה (v1.2) לא ראה באימון תמונה, עמוד, ילד או נוסח מהקבוצה הזאת. שאר הקוראים שבתוכנה לא נבדקו לגבי הנוסח. בלי שורות החימום (87 שורות): 34.87%. גרסה 0.4.22: 38.54% (87 שורות: 37.93%).",
+   "The whole program, one line per run. Its handwriting reader (v1.2) saw no picture, page, child or wording of this set in training. The other readers in the program weren't checked for the wording. Without the warm-up lines (87 lines): 34.87%. Version 0.4.22: 38.54% (87 lines: 37.93%)."
+  ],
+  "Tesseract heb": [
+   "השורה \"Tesseract heb\" משתמשת במודל העברי המהיר של גוגל (tessdata_fast), שמותקן כברירת מחדל ברוב המערכות. למודל הגדול יותר של גוגל (tessdata_best) יש שורה נפרדת.",
+   "The \"Tesseract heb\" row uses Google's fast Hebrew model (tessdata_fast), the one most systems install by default. Google's larger model (tessdata_best) has its own row."
+  ],
+  "PaddleOCR-VL-1.8, plain-text prompt": [
+   "6 מתוך 90 הפלטים נעצרו במגבלת האורך, רובם בגלל טקסט שחוזר על עצמו. הם נספרים כפי שהם, ולכן השגיאה יכולה לעבור 100%.",
+   "6 of 90 outputs stopped at the length limit, mostly because of repeated text. They count as they are, so the error can pass 100%."
+  ],
+  "Surya OCR 2.5": [
+   "נקרא במצב בלוק, המתאים לשורה בודדת. במצב העמוד המלא, שהוא ברירת המחדל, השגיאה על אותן שורות הייתה 180.69%.",
+   "Read in block mode, which suits a single line. In the default full-page mode the error on the same lines was 180.69%."
+  ],
+  "dots.ocr": [
+   "אף אחד מ-90 הפלטים לא הכיל עברית: 38 היו ריקים ו-11 נעצרו במגבלת האורך. בבדיקת ביקורת המודל קרא נכון שורה מודפסת באותו גודל.",
+   "None of the 90 outputs held any Hebrew: 38 were empty and 11 stopped at the length limit. In a control check the model read a printed line of the same size correctly."
+  ],
+  "DeepSeek-OCR-2": [
+   "ב-87 מתוך 90 הפלטים לא הייתה אף אות עברית. השורות נקראו עם הפקודה שמפתחי המודל נותנים לטקסט ללא פריסת עמוד, והיא נקבעה לפני הקריאה. עם הפקודה שלהם למסמכים שלמים השגיאה על אותן שורות הייתה 3,687%. בבדיקת ביקורת המודל קרא נכון שורה מודפסת באנגלית, אבל לא שורה מודפסת בעברית.",
+   "87 of the 90 outputs held no Hebrew letter. The lines were read with the prompt the model's authors give for text without a page layout, chosen before the read. With their whole-document prompt the error on the same lines was 3,687%. In a control check the model read a printed English line correctly, but not a printed Hebrew one."
+  ],
+  "Qwen3.5-9B": [
+   "5 מתוך 90 הפלטים נעצרו במגבלת האורך בגלל טקסט שחוזר על עצמו, וב-19 לא הייתה אף אות עברית. הם נספרים כפי שהם, ולכן השגיאה יכולה לעבור 100%.",
+   "5 of the 90 outputs stopped at the length limit because of repeated text, and 19 held no Hebrew letter. They count as they are, so the error can pass 100%."
+  ],
+  "Gemma 3 4B": [
+   "9 מתוך 90 הפלטים נעצרו במגבלת האורך בגלל טקסט שחוזר על עצמו. הם נספרים כפי שהם, ולכן השגיאה יכולה לעבור 100%.",
+   "9 of the 90 outputs stopped at the length limit because of repeated text. They count as they are, so the error can pass 100%."
+  ],
+  "Qwen3-VL-4B-Instruct": [
+   "18 מתוך 90 הפלטים נעצרו במגבלת האורך, רובם בגלל טקסט שחוזר על עצמו. הם נספרים כפי שהם, ולכן השגיאה יכולה לעבור 100%.",
+   "18 of the 90 outputs stopped at the length limit, mostly because of repeated text. They count as they are, so the error can pass 100%."
+  ],
+  "paddleocr-hebrew (Rivok)": [
+   "קורא של טקסט מודפס, לא של כתב יד. זיהוי בלבד על כל תמונת שורה, בלי שלב איתור הטקסט, כי בקבוצות של שורות כל שורה מוזנת ישירות לקורא. עם צינור העמוד המלא של החבילה השגיאה הייתה נמוכה יותר: 74.03%. ההחלטה להציג זיהוי בלבד התקבלה לפני הקריאה. 5 מתוך 90 הפלטים היו ריקים, והם נספרים כשגיאות. בלי שורות החימום (87 שורות): 85.70%.",
+   "A reader of print, not of handwriting. Recognition only on each whole line image, without the text detector, because in line sets each line goes straight to the reader. With the package's full page pipeline the error was lower: 74.03%. The decision to show recognition only was made before the reading. 5 of the 90 outputs were blank and count as errors. Without the warm-up lines (87 lines): 85.70%."
+  ],
+  "heocr-reader-handwriting v1.4": [
+   "השורה הוזנה ישירות לקורא, בלי שאר התוכנה. הקורא אומן על הנוסח של 61 מתוך 90 השורות, בכתב ידם של ילדים אחרים; הוא לא ראה את הילד הזה. בלי שורות החימום: 27.11% על 87 שורות; 26.35% על 29 שורות שהנוסח שלהן חדש לו ו-27.47% על 58 שהנוסח שלהן מוכר לו. גם קוראים שלא ראו אף נוסח טועים מעט פחות ב-29 השורות האלה, כלומר הן פשוט קלות יותר, ולא נראה יתרון לנוסח מוכר.",
+   "Line fed directly to the reader, without the rest of the program. It trained on the wording of 61 of the 90 lines, written by other children; it has not seen this child. Without the warm-up lines: 27.11% on 87 lines, made up of 26.35% on 29 lines whose wording is new to it and 27.47% on 58 whose wording it has seen. Readers that saw none of the wording also do slightly better on those 29 lines, so they are simply easier, and seen wording shows no visible advantage."
+  ],
+  "heocr-reader-handwriting-nc": [
+   "השורה הוזנה ישירות לקורא, בלי שאר התוכנה. לשימוש לא מסחרי בלבד; נבנה על בסיס Mishkefet-v1. אומן על הנוסח של 61 מתוך 90 השורות, בכתב ידם של ילדים אחרים. בלי שורות החימום: 18.83% על 87 שורות; 18.27% על 29 שורות שהנוסח שלהן חדש לו ו-19.10% על 58 שהנוסח שלהן מוכר לו. גם קוראים שלא ראו אף נוסח טועים מעט פחות ב-29 השורות האלה, כלומר הן פשוט קלות יותר, ולא נראה יתרון לנוסח מוכר.",
+   "Line fed directly to the reader, without the rest of the program. Non-commercial use only; built on Mishkefet-v1. It trained on the wording of 61 of the 90 lines, written by other children. Without the warm-up lines: 18.83% on 87 lines, made up of 18.27% on 29 lines whose wording is new to it and 19.10% on 58 whose wording it has seen. Readers that saw none of the wording also do slightly better on those 29 lines, so they are simply easier, and seen wording shows no visible advantage."
+  ],
+  "heocr-reader-handwriting v1.2": [
+   "השורה הוזנה ישירות לקורא, בלי שאר התוכנה. זה קורא כתב היד שבתוך heocr 0.4.22 ו-0.4.27. בנתוני האימון שלו לא נמצאו תמונות, עמודים או נוסחים של הילד. בלי שורות החימום (87 שורות): 37.00%.",
+   "Line fed directly to the reader, without the rest of the program. This is the handwriting reader inside heocr 0.4.22 and 0.4.27. No image, page or wording from this child was found in its training data. Without the warm-up lines (87 lines): 37.00%."
+  ],
+  "heocr-reader-handwriting-mobile": [
+   "השורה הוזנה ישירות לקורא, בלי שאר התוכנה. זו גרסה קטנה של קורא כתב היד v1.2. בנתוני האימון שלו לא נמצאו תמונות, עמודים או נוסחים של הילד. בלי שורות החימום (87 שורות): 37.36%.",
+   "Line fed directly to the reader, without the rest of the program. A small version of handwriting reader v1.2. No image, page or wording from this child was found in its training data. Without the warm-up lines (87 lines): 37.36%."
+  ],
+  "Mishkefet-v1 (Itay Inbar)": [
+   "השורה הוזנה ישירות לקורא, בלי חלוקת עמוד לשורות. לשימוש לא מסחרי בלבד. הגרסה הזו היא מ-17 באוקטובר 2026 והמאגר פורסם ב-22 בדצמבר 2026, ולכן היא לא אומנה על התמונות מתוך המאגר. לא ידוע אם ראתה את הנוסח. בלי שורות החימום (87 שורות): 22.49%.",
+   "Line fed directly to the reader, without splitting a page into lines. Non-commercial use only. This version is from 17 October 2026 and the dataset was published on 22 December 2026, so it did not train on the images from this dataset. Whether it saw the wording is unknown. Without the warm-up lines (87 lines): 22.49%."
+  ],
+  "Qwen4-35B-A3B": [
+   "המודל הורץ בגרסה דחוסה (Q8_0). פלט אחד מתוך 90 נעצר במגבלת האורך, אחרי שחזר שוב ושוב על סימן שאלה, ובלעדיו השגיאה היא 88.85%. ב-3 פלטים לא הייתה אף אות עברית. כל הפלטים נספרים כפי שהם, ולכן השגיאה יכולה לעבור 100%. נתוני האימון של המודל אינם ידועים. בלי שורות החימום (87 שורות): 118.59%.",
+   "The model was run in a compressed version (Q8_0). One of the 90 outputs stopped at the length limit after repeating a question mark over and over; without it the error is 88.85%. 3 outputs held no Hebrew letter. All outputs count as they are, so the error can pass 100%. The model's training data is unknown. Without the warm-up lines (87 lines): 118.59%."
+  ]
+ }
+}
