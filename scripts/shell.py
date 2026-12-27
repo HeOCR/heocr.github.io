@@ -35,6 +35,7 @@ PAGES = {
 LINKED_PAGES = PAGES | {"lab": "lab/", "hw-datasets": "handwriting-datasets.html", "hw-synthetic": "synthetic-handwriting.html", "print-synthetic": "synthetic-print.html", "record": "record.html", "methodology": "methodology.html", "leaderboard": "leaderboard.html",
                        "bench_models": "benchmarks-models.html",
                        "proofreader-guide": "proofreader-guide.html",  # Hebrew only, linked from the Hebrew Proofreader page
+                       "olb": "open-leaderboard.html", "olb_submit": "open-leaderboard-submit.html",  # the open leaderboard v1
                        "proofreader": "proofreader.html",  # the older per-model tables, behind the system tables
                        "help": "help.html", "tool": "which-tool.html",
                        "report": "report.html",  # opened by the apps' "Report a problem"
