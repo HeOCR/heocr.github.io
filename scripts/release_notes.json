@@ -740,5 +740,14 @@
   "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.27",
   "he": "צילומי טלפון של טקסט מודרני מודפס נקראים בדיוק רב יותר, וגם טבלאות, טורים ורשימות מספרים. קובצי PDF עם רשימות ארוכות או טבלאות גדולות נקראים הרבה יותר מהר.",
   "en": "Phone photos of modern printed text are read more accurately, and so are tables, columns and lists of numbers. PDFs with long lists or large tables are read much faster."
+ },
+ "heocr:v0.4.28": {
+  "repo": "heocr",
+  "tag": "v0.4.28",
+  "date": "2026-12-28",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.28",
+  "he": "בסריקות, heocr מחפש שורות שדולגו בכל עמוד, ומה שלא נקרא בביטחון מופיע ב-unread. אותיות וספרות בקצה של תאי טבלה נקראות בשלמותן, וטבלאות מספרים שעומדות זו מתחת לזו נשארות נפרדות. ב-PDF, פריטי רשימה ומשפטים נשברים פחות לשורות.",
+  "en": "On scans, heocr looks on every page for lines that were passed over, and lists those it cannot read surely in unread. Letters and digits at the edge of table cells are read whole, and number tables below each other stay separate. In PDFs, list items and sentences are broken into lines less often."
  }
 }
