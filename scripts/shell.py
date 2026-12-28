@@ -174,21 +174,20 @@ def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_li
             '</div>\n</div>\n</header>\n')
 
 
-# The home page's partners strip, in the order shown. Off unless "on" is True. This repository is public: add a partner,
-# its logo files and its site.css lines only when it is switched on. The key is the logo's class in site.css.
-PARTNERS = (
-    {"key": "datahack", "on": True, "url": "https://datahack.org.il", "he": "עמותת דאטה-האק", "en": "DataHack"},
-    {"key": "adanim", "on": True, "url": "https://adanim.org.il", "he": "אדנים", "en": "Adanim"},
-)
+# The home page's partners strip, in the order shown: a logo that links to the partner, and one short line. This repository
+# is public: add a partner and its logo files only when that is approved. The key is the logo's class in site.css.
+# The logos are the owners' own, unchanged. Ot.Hayim approved the use of its logo by email on 2026-12-24 (a Hebrew and an
+# English version); its credit is written "מיזם אות.חיים". Project Ben-Yehuda's logo is from its public repository,
+# projectbenyehuda/bybe, app/assets/images/BYP_logo_scroll.svg and BYP_logo_scroll_white.svg (2026-12-24); swap it if the
+# project prefers another.
 PARTNERS_TITLE = {"he": "שותפים", "en": "Partners"}
-
-
-# Thanks: projects whose work we build on. They are not partners. The logos are the projects' own, unchanged:
-# Ot.Hayim approved the use of its logo by email on 2026-12-24 (a Hebrew and an English version); its credit is written "מיזם אות.חיים".
-# Project Ben-Yehuda's logo is from its public repository, projectbenyehuda/bybe, app/assets/images/BYP_logo_scroll.svg and
-# BYP_logo_scroll_white.svg (2026-12-24); swap it if the project prefers another. The key is the logo's class in site.css.
-THANKS_TITLE = {"he": "תודות", "en": "Thanks"}
-THANKS = (
+PARTNERS = (
+    {"key": "datahack",
+     "he": ("https://datahack.org.il", "עמותת דאטה-האק", "עמותה ישראלית שפועלת לגיוון במדעי הנתונים ובבינה מלאכותית, ולשימוש בהם לטובת החברה."),
+     "en": ("https://datahack.org.il", "DataHack", "An Israeli non-profit working for diversity in data science and AI, and for their use for social good.")},
+    {"key": "adanim",
+     "he": ("https://adanim.org.il", "אדנים", "מכון מחקר יישומי עצמאי, שפועל לחיזוק מערכות הרווחה והשירותים החברתיים בישראל."),
+     "en": ("https://adanim.org.il", "Adanim", "An independent applied research institute that works to strengthen Israel’s welfare and social services.")},
     {"key": "othayim",
      "he": ("https://www.ot-hayim.co.il/", "מיזם אות.חיים", "גופני כתב היד שלו הם משאב מרכזי בעבודה שלנו על כתב יד."),
      "en": ("https://www.ot-hayim.co.il/en/", "Ot.Hayim Project", "Its handwriting fonts are a key resource for our handwriting work.")},
@@ -198,22 +197,11 @@ THANKS = (
 )
 
 
-def thanks(lang: str) -> str:
-    """The thanks strip: the home page only, between the partners strip and the footer."""
-    title = THANKS_TITLE[lang]
-    items = "".join(f'    <li><a href="{p[lang][0]}"><span class="thanks-logo {p["key"]}" role="img" aria-label="{e(p[lang][1])}"></span></a>'
-                    f'<p>{e(p[lang][2])}</p></li>\n' for p in THANKS)
-    return (f'<section class="thanks" aria-label="{title}">\n<div class="wrap thanks-row">\n  <h2>{title}</h2>\n'
-            f'  <ul>\n{items}  </ul>\n</div>\n</section>\n')
-
-
 def partners(lang: str) -> str:
     """The partners strip: the home page only, straight before the footer."""
-    items = "".join(f'    <li><a class="partner" href="{p["url"]}"><span class="partner-logo {p["key"]}" role="img" aria-label="{e(p[lang])}"></span></a></li>\n'
-                    for p in PARTNERS if p.get("on"))
-    if not items:
-        return ""
     title = PARTNERS_TITLE[lang]
+    items = "".join(f'    <li><a href="{url}"><span class="partner-logo {p["key"]}" role="img" aria-label="{e(name)}"></span></a><p>{e(line)}</p></li>\n'
+                    for p in PARTNERS for url, name, line in (p[lang],))
     return (f'<section class="partners" aria-label="{title}">\n<div class="wrap partners-row">\n  <h2>{title}</h2>\n'
             f'  <ul>\n{items}  </ul>\n</div>\n</section>\n')
 
@@ -254,4 +242,4 @@ def toc(lang: str, links: list[tuple[str, str, str | None]]) -> str:
     return f'<nav class="wrap" aria-label="{STR[lang]["toc_aria"]}"><div class="toc">{items}</div></nav>\n'
 
 
-__all__ = ["e", "head", "head_assets", "header", "footer", "partners", "thanks", "tail", "boxed", "page_head", "toc", "prefix", "STR", "PAGES"]
+__all__ = ["e", "head", "head_assets", "header", "footer", "partners", "tail", "boxed", "page_head", "toc", "prefix", "STR", "PAGES"]
