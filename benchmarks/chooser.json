@@ -2658,7 +2658,8 @@
    "best": {
     "P": [],
     "O": [
-     "claude-haiku-5-5"
+     "claude-haiku-5-5",
+     "heocr"
     ]
    }
   },

@@ -359,8 +359,12 @@ def extra_pmod_rows(lang, config, scores):
     return [{**row, "ours": False} for row in older if row["id"] not in taken | superseded and not row["heocr"]]
 
 
-def mark_best(rows, columns, families, *, higher=False):
-    """Per column: the best among the rows the closed table shows, and the best among all rows (ties all), whoever they are."""
+def mark_best(rows, columns, families, *, higher=False, places=2):
+    """Per column: the best among the rows the closed table shows, and the best among all rows, whoever they are.
+    Rows that show the same figure, at the table's ``places``, all get the mark: a difference the page does not show decides nothing."""
+    def seen(figure):
+        return f'{float(100 * figure["value"]):.{figure.get("places", places)}f}'
+
     choosable = any(main_sets._choice(row) is not None for row in rows)
     shown = main_sets.shown_by_default(rows, list(families), higher=higher) if choosable else {row["id"] for row in rows}
     for kind, pool in (("closed", [r for r in rows if r["id"] in shown]), ("open", rows)):
@@ -369,7 +373,7 @@ def mark_best(rows, columns, families, *, higher=False):
             best = (max if higher else min)(values) if values else None
             for row in pool:
                 figure = row["figures"].get(column, {})
-                if "value" in figure and figure["value"] == best:
+                if "value" in figure and seen(figure) == seen({**figure, "value": best}):
                     row.setdefault("best", {}).setdefault(column, set()).add(kind)
     return rows
 
@@ -441,7 +445,7 @@ def modern_rows(lang, docs, measure, data, config, scores, combined):
             rows.append({**old, "name": short(NAMES.get(old["id"], old["plain"])), "about": behind_icon(short(old["plain"]), about),
                          "about_label": main_sets.TEXT[lang]["about"], "figures": figures, "rank": figures["all"].get("value"),
                          "choice_rank": figures["all"].get("value"), "notes": [], "visible": []})
-    return mark_best(rows, columns, config["families"])        # Shay 12-06: the best of every column of every table, the unresolved sentences stay beside them
+    return mark_best(rows, columns, config["families"], places=1)        # Shay 12-06: the best of every column of every table, the unresolved sentences stay beside them
 
 
 def counts(data, scores, combined):
@@ -666,7 +670,7 @@ def wide_rows(lang, data, config, wide, measure):
         if system == "heocr":
             row["visible"] = [f'<span class="row-note">{e(note[lang])}</span>' for note in wide.get("view_notes", [])]      # always in view
         rows.append(row)
-    return mark_best(rows, [measure], wide_families(config))
+    return mark_best(rows, [measure], wide_families(config), places=1)
 
 
 def wide_families(config):

@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_system_tables as tables  # noqa: E402
@@ -737,14 +738,14 @@ class FourTablesTest(unittest.TestCase):
             ("office", "P"): (ours, ours, ours),
             ("office", "O"): (ours, ours, ours),
             ("official", "P"): (openai, openai, openai, ours),
-            ("official", "O"): (ours, "Claude Haiku 5.5", openai, ours),
+            ("official", "O"): (ours, {ours, "Claude Haiku 5.5"}, openai, ours),        # both show 2.6%
         }
         for (docs, measure), winners in expected.items():
             view = self.view(docs, measure)
             for column, winner in enumerate(winners):
                 for kind in ("c", "o"):
                     actual = marked(view, column, kind)
-                    self.assertEqual([n.removesuffix(" Paid") for n in actual], [winner] if winner else [], (docs, measure, column, kind))
+                    self.assertEqual({n.removesuffix(" Paid") for n in actual}, winner if isinstance(winner, set) else {winner}, (docs, measure, column, kind))
         for measure in f.MEASURES:
             all_row = next(r for r in self.rows(self.view("all", measure)) if r[1].startswith(openai))
             self.assertIn("OpenAI models had a part in completing", all_row[2])
@@ -756,6 +757,15 @@ class FourTablesTest(unittest.TestCase):
         for column, winner in lowest.items():
             for kind in ("c", "o"):
                 self.assertEqual([n.removesuffix(" Paid") for n in marked(self.section("literature"), column, kind)], [winner], (column, kind))
+
+    def test_rows_that_show_the_same_best_figure_all_get_the_mark(self):
+        def marks(values, **options):
+            rows = [{"id": str(i), "figures": {"c": {"value": v}}} for i, v in enumerate(values)]
+            with mock.patch.object(f.main_sets, "_choice", return_value=None):
+                return ["best" in row for row in f.mark_best(rows, ["c"], [], **options)]
+        self.assertEqual(marks([0.026320, 0.026331, 0.0272], places=1), [True, True, False])
+        self.assertEqual(marks([0.0263, 0.0268], places=1), [True, False])           # 2.6% and 2.7%
+        self.assertEqual(marks([0.0263, 0.0264]), [True, False])                     # shown apart with two decimals
 
     def test_ps_v1_and_old_print_have_the_new_rows_with_their_notes(self):
         hard = self.view("hard", "P")
