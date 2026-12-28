@@ -109,10 +109,10 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.0584,
+              "ratio": 0.05843053906460152,
               "ci95": [
-                0.0278,
-                0.0944
+                0.027775141895786285,
+                0.09441446439848326
               ]
             },
             "capped_captures": {
@@ -120,10 +120,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0202,
+              "ratio": 0.02015863952908901,
               "ci95": [
-                0.0137,
-                0.0288
+                0.013654192206408575,
+                0.028768037121560258
               ]
             }
           },
@@ -351,10 +351,10 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.0438,
+              "ratio": 0.043801677708405345,
               "ci95": [
-                0.0156,
-                0.0777
+                0.015631077591253883,
+                0.07765361654073115
               ]
             },
             "capped_captures": {
@@ -362,10 +362,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0171,
+              "ratio": 0.017069362219611244,
               "ci95": [
-                0.0129,
-                0.0215
+                0.01286406906985642,
+                0.02147476769995132
               ]
             }
           },
@@ -593,10 +593,10 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.0592,
+              "ratio": 0.05915930102061635,
               "ci95": [
-                0.0168,
-                0.1075
+                0.01683225960953625,
+                0.10745156377978222
               ]
             },
             "capped_captures": {
@@ -604,10 +604,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0155,
+              "ratio": 0.015479925485267216,
               "ci95": [
-                0.0073,
-                0.0268
+                0.0073231261492985675,
+                0.026801556040313788
               ]
             }
           },
@@ -1593,10 +1593,10 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.1134,
+              "ratio": 0.11335977174796319,
               "ci95": [
-                0.0427,
-                0.2075
+                0.04268849236246829,
+                0.20746972230475524
               ]
             },
             "capped_captures": {
@@ -1604,10 +1604,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0291,
+              "ratio": 0.02911716032037618,
               "ci95": [
-                0.0166,
-                0.0467
+                0.016585479515621927,
+                0.046689698075830184
               ]
             }
           },
@@ -1855,10 +1855,10 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.0654,
+              "ratio": 0.06536880903431086,
               "ci95": [
-                0.0042,
-                0.4203
+                0.004168263944689924,
+                0.4202626641651032
               ]
             },
             "capped_captures": {
@@ -1866,10 +1866,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0172,
+              "ratio": 0.017203972293363012,
               "ci95": [
-                0.0055,
-                0.0346
+                0.005548412162259702,
+                0.03464203233256351
               ]
             }
           },
@@ -2117,10 +2117,10 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.1117,
+              "ratio": 0.11171430086058379,
               "ci95": [
-                0.0288,
-                0.2515
+                0.02880530902487459,
+                0.2514591998623605
               ]
             },
             "capped_captures": {
@@ -2128,10 +2128,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0263,
+              "ratio": 0.02631998616128318,
               "ci95": [
-                0.0213,
-                0.0345
+                0.02127387324447361,
+                0.034467354746156406
               ]
             }
           },
@@ -2379,10 +2379,10 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.1229,
+              "ratio": 0.12288859502682058,
               "ci95": [
-                0.0367,
-                0.2247
+                0.03669654077994713,
+                0.22471939962535945
               ]
             },
             "capped_captures": {
@@ -2390,10 +2390,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0294,
+              "ratio": 0.02941572553099089,
               "ci95": [
-                0.0127,
-                0.0515
+                0.012733936399285233,
+                0.05149298870113088
               ]
             }
           },
@@ -3823,7 +3823,7 @@
         "ps_v1.json": "ceaece81a11ad769b732bf4e0274621823afd5c5582b3398b8bca1f0676512a1",
         "pmod.json": "df8b263033235b70dedff8f8ee141d81221f48dd0e650a2eeb6fb4b5cdf8f198"
       },
-      "covers": "every heocr figure in this file. The key heocr-0.4.12 names the lane; the row is named after heocr_release.version. In the registered files heocr-0.4.15 is the slot of 0.4.26. PS-v1's registered figure per condition is not in them, so none is shown. The official and combined cells and the official registered figures are 0.4.28's, two decimals, from heocr-restricted-eval/preregistration/heocr_0428_full_read_2026-12-28/results/heocr-0428-site-rows.json (sha256 2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383) and results/pmod-figures-0428.json beside it (restricted-eval #4726, sha256 f279ac81ae228e90584baefe7536bd7ef520aa302aa0d959ea9d117c4355517a); the other cells did not change."
+      "covers": "every heocr figure in this file. The key heocr-0.4.12 names the lane; the row is named after heocr_release.version. In the registered files heocr-0.4.15 is the slot of 0.4.26. PS-v1's registered figure per condition is not in them, so none is shown. The official and combined cells and the official registered figures are 0.4.28's: the cells from heocr-restricted-eval/preregistration/heocr_0428_full_read_2026-12-28/results/cells_modern.json (restricted-eval #4724, sha256 50f6b060d793fe221ec9f0693e5288c9dc19fc5d56139892d6cab93227c11dc1), the registered figures from results/pmod-figures-0428.json beside it (restricted-eval #4726, sha256 f279ac81ae228e90584baefe7536bd7ef520aa302aa0d959ea9d117c4355517a). The other cells did not change."
     }
   }
 }

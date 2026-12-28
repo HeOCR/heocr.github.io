@@ -83,8 +83,8 @@
      }
     ],
     "note": {
-     "en": "heocr 0.4.28. All four figures are the same as those of heocr 0.4.27. Default settings, output as Markdown (--format markdown). No document gave an empty output or failed.",
-     "he": "heocr 0.4.28. כל ארבעת הנתונים שווים לאלה של heocr 0.4.27. בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown). אף מסמך לא נתן פלט ריק או נכשל."
+     "en": "heocr 0.4.28. The text is the same as that of heocr 0.4.27; in 10 of the 40 files some line breaks differ. Default settings, output as Markdown (--format markdown). No document gave an empty output or failed.",
+     "he": "heocr 0.4.28. הטקסט זהה לזה של heocr 0.4.27; ב־10 מתוך 40 הקבצים חלק ממעברי השורה שונים. בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown). אף מסמך לא נתן פלט ריק או נכשל."
     },
     "ours": true
    },
