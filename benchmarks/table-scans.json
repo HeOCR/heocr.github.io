@@ -55,8 +55,8 @@
      }
     ],
     "note": {
-     "en": "heocr 0.4.28, default settings.",
-     "he": "heocr 0.4.28, בהגדרות ברירת המחדל."
+     "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…), default settings.",
+     "he": "heocr 0.4.28 (קובץ ה־wheel שפורסם, SHA-256 178eb9b8…), בהגדרות ברירת המחדל."
     },
     "source_sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
    },
