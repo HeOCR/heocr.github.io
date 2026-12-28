@@ -180,10 +180,12 @@ def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_li
 # English version); its credit is written "מיזם אות.חיים". Project Ben-Yehuda's logo is from its public repository,
 # projectbenyehuda/bybe, app/assets/images/BYP_logo_scroll.svg and BYP_logo_scroll_white.svg (2026-12-24); swap it if the
 # project prefers another.
+# eLijah-Lab approved the use of its logo here, as a partner, in a meeting on 2026-12-28. The file is from the lab's own site,
+# elijahlab.haifa.ac.il/wp-content/uploads/2025/12/dark-3-1024x162.png (2026-12-28), unchanged; swap it if the lab sends another.
 PARTNERS_TITLE = {"he": "שותפים", "en": "Partners"}
 PARTNERS = (
     {"key": "datahack",
-     "he": ("https://datahack.org.il", "עמותת דאטה-האק", "עמותה לגיוון ולשימוש חברתי במדעי הנתונים ובבינה מלאכותית."),
+     "he": ("https://datahack.org.il", "עמותת דאטה-האק", "עמותה לגיוון ולשימוש חברתי במדעי הנתונים וב-AI."),
      "en": ("https://datahack.org.il", "DataHack", "A non-profit for diversity in data science and AI.")},
     {"key": "adanim",
      "he": ("https://adanim.org.il", "אדנים", "מכון מחקר יישומי לחיזוק מערכות הרווחה בישראל."),
@@ -193,7 +195,10 @@ PARTNERS = (
      "en": ("https://www.ot-hayim.co.il/en/", "Ot.Hayim Project", "Its fonts are a key resource for our handwriting work.")},
     {"key": "benyehuda",
      "he": ("https://benyehuda.org/", "פרויקט בן־יהודה", "הטקסטים שמתנדביו מגיהים הם מקור מרכזי למאגרים שלנו."),
-     "en": ("https://benyehuda.org/", "Project Ben-Yehuda", "Texts its volunteers proofread are key to our datasets.")},
+     "en": ("https://benyehuda.org/", "Project Ben-Yehuda", "Its volunteers’ texts are key to our datasets.")},
+    {"key": "elijah",
+     "he": ("https://elijahlab.haifa.ac.il/", "מעבדת אליהו, אוניברסיטת חיפה", "מעבדת מדעי הרוח הדיגיטליים של אוניברסיטת חיפה."),
+     "en": ("https://elijahlab.haifa.ac.il/?lang=en", "eLijah-Lab, University of Haifa", "The University of Haifa’s digital humanities lab.")},
 )
 
 
