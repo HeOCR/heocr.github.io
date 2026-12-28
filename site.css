@@ -730,27 +730,30 @@ pre code { background: none; padding: 0; white-space: pre; }
 .site .foot .foot-logo:hover { text-decoration: none; }
 
 /* ---------- Partners strip: home page, right above the footer ----------
-   A fixed grid of equal columns: 4, then 2 (from 900 px down), then 1 (from 520 px down). */
+   The heading, and below it a fixed grid of equal columns for the five partners: one row of 5; from 1140 px down, a row
+   of 3 and a centred row of 2; from 640 px down, one column. Another partner needs new column counts. */
 .partners { margin-top: 56px; border-top: 1px solid var(--line); }
 .partners + .site-footer { margin-top: 0; }
-.partners-row { display: flex; align-items: flex-start; column-gap: 40px; padding-block: 24px; }
-.partners h2 { flex: none; margin: 0; font-size: var(--fs-small); color: var(--muted); }
-.partners ul { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 36px; margin: 0; padding: 0; list-style: none; }
+.partners-row { padding-block: 24px; }
+.partners h2 { margin: 0; font-size: var(--fs-small); color: var(--muted); }
+.partners ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 28px; margin: 8px 0 0; padding: 0; list-style: none; }
 .partners a { display: block; width: 200px; max-width: 100%; }
 .partners p { margin: 6px 0 0; font-size: var(--fs-small); color: var(--muted); }
 
 /* Every logo has the same box, and stands on the same baseline in it (--base, from the top of the box).
-   --w is the logo's width, set by eye so that the four look the same size: a heavy wordmark is a little lower, and one
+   --w is the logo's width, set by eye so that they look the same size: a heavy wordmark is a little lower, and one
    with a tagline higher. --up is the distance from the top of the picture to the wordmark's own baseline at that width.
-   The logos are shown as their owners made them. Ot.Hayim's has dark blue lettering, so in night mode its box is white. */
-.partner-logo { --base: 39px; --x: 0px; display: block; height: 68px; background: no-repeat left var(--x) top calc(var(--base) - var(--up)) / var(--w) auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-[dir="rtl"] .partner-logo { background-position-x: right var(--x); }
+   The logos are shown as their owners made them. Ot.Hayim's and eLijah-Lab's have dark blue
+   lettering, so in night mode their boxes are white. eLijah-Lab's is a block of four rows: it stands in the middle of the box. */
+.partner-logo { --base: 39px; --up: 0px; display: block; height: 68px; background: no-repeat left top calc(var(--base) - var(--up)) / min(var(--w), 100%) auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+[dir="rtl"] .partner-logo { background-position-x: right; }
 [lang="en"] .partner-logo { --base: 35px; }
 .partner-logo.datahack { --w: 144px; --up: 23px; background-image: var(--logo-datahack); }
 .partner-logo.adanim { --w: 126px; --up: 21.5px; background-image: var(--logo-adanim); }
 .partner-logo.othayim { --w: 173px; --up: 29px; background-image: url(assets/thanks/othayim-he.png); }
 [lang="en"] .partner-logo.othayim { --w: 150px; --up: 24px; background-image: url(assets/thanks/othayim-en.png); }
 .partner-logo.benyehuda { --w: 175px; --up: 20px; background-image: var(--logo-benyehuda); }
+.partner-logo.elijah { --w: 190px; background-image: url(assets/partners/elijah.png); background-position-y: center; }
 :root {
   --logo-datahack: url(assets/datahack-logo-dark-blue.svg);
   --logo-adanim: url(assets/partners/adanim-light.svg);
@@ -761,23 +764,22 @@ pre code { background: none; padding: 0; white-space: pre; }
   --logo-adanim: url(assets/partners/adanim-dark.svg);
   --logo-benyehuda: url(assets/thanks/benyehuda-dark.svg);
 }
-[data-theme="dark"] .partner-logo.othayim { --x: calc((200px - var(--w)) / 2); border-radius: var(--radius); background-color: #fff; }
+[data-theme="dark"] :is(.partner-logo.othayim, .partner-logo.elijah) { background-position-x: center; border-radius: var(--radius); background-color: #fff; }
+[data-theme="dark"] .partner-logo.elijah { --w: 180px; }
 
 /* ---------- Tablet and phone ---------- */
-@container site (max-width: 1040px) {
-  .partners-row { display: block; padding-block: 16px; }
-  .partners ul { gap: 20px 28px; margin-top: 8px; }
-}
-@container site (max-width: 900px) {
-  .partners ul { grid-template-columns: repeat(2, minmax(0, 300px)); gap: 20px 48px; }
+@container site (max-width: 1140px) {
+  .partners-row { padding-block: 16px; }
+  .partners ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .partners li { grid-column: span 2; }
+  .partners li:nth-child(4) { grid-column: 2 / span 2; }
 }
 @container site (max-width: 640px) {
   .site-footer, .partners { margin-top: 40px; }
   .foot { display: block; padding-block: 8px 12px; }
   .foot-nav { justify-content: space-between; column-gap: 10px; }
-}
-@container site (max-width: 520px) {
   .partners ul { grid-template-columns: minmax(0, 300px); }
+  .partners li, .partners li:nth-child(4) { grid-column: 1; }
 }
 
 /* Owner 2026-11-29: a note marker sits on the score's line, never on a line of its own. */

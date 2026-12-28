@@ -44,7 +44,7 @@ class Shell(unittest.TestCase):
 
     def test_every_logo_belongs_to_a_partner(self):
         on = [p["key"] for p in shell.PARTNERS]
-        self.assertEqual(len(set(on)), 4)
+        self.assertEqual(len(set(on)), 5)
         for folder in ("assets/partners", "assets/thanks"):
             for file in (ROOT / folder).iterdir():
                 self.assertIn(re.split(r"[-.]", file.name)[0], on)
