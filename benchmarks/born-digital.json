@@ -35,8 +35,8 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.27",
-     "he": "heocr 0.4.27"
+     "en": "heocr 0.4.28",
+     "he": "heocr 0.4.28"
     },
     "cells": [
      {
@@ -45,7 +45,7 @@
        0.0,
        2.4
       ],
-      "evaluations": 18
+      "evaluations": 19
      },
      {
       "value": 1.71,
@@ -53,7 +53,7 @@
        0.2,
        3.2
       ],
-      "evaluations": 18
+      "evaluations": 19
      },
      {
       "value": 3.08,
@@ -61,15 +61,15 @@
        0.71,
        9.48
       ],
-      "evaluations": 18
+      "evaluations": 19
      }
     ],
     "ours": true,
     "note": {
-     "en": "heocr 0.4.27 (the published wheel, SHA-256 37556e4a…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs).",
-     "he": "heocr 0.4.27 (קובץ ה־wheel שפורסם, SHA-256 37556e4a…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs)."
+     "en": "heocr 0.4.28, reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs).",
+     "he": "heocr 0.4.28, קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs)."
     },
-    "source_sha256": "b58ff47ab8a2a0ee211aeb7494a6210b2e67cedc975336a40d32394cc2b8906f"
+    "source_sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
    },
    {
     "name": {
@@ -375,8 +375,8 @@
   ],
   "notes": [
    {
-    "en": "Tables: heocr 0.4.27 placed 100% / 100% / 83.4% of table cells correctly (F1, Word / PowerPoint / Excel).",
-    "he": "טבלאות: heocr 0.4.27 מיקם נכון 100% / 100% / 83.4% מתאי הטבלאות (F1‏, Word / PowerPoint / Excel)."
+    "en": "Tables: heocr 0.4.28 placed 100% / 100% / 83.4% of table cells correctly (F1, Word / PowerPoint / Excel).",
+    "he": "טבלאות: heocr 0.4.28 מיקם נכון 100% / 100% / 83.4% מתאי הטבלאות (F1‏, Word / PowerPoint / Excel)."
    },
    {
     "en": "With only 17 files from three publishers the intervals are wide; formats and the two routes (file and converted PDF) are never pooled.",
@@ -387,6 +387,6 @@
     "he": "שגיאת תווים יכולה לעבור 100% כשהמנוע מוסיף טקסט שאינו בקובץ."
    }
   ],
-  "release": "0.4.27"
+  "release": "0.4.28"
  }
 }

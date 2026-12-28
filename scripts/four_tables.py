@@ -167,9 +167,9 @@ OPEN_BOARD = {"he": '<p class="note"><a href="open-leaderboard.html">הלוח ה
               "en": '<p class="note"><a href="open-leaderboard.html">Open leaderboard</a>: scores on public sets, and anyone can submit a reader.</p>'}
 NEWEST_VERSION = {
     "he": '<p class="note">עודכן ב־<bdi dir="ltr">26.12.2026</bdi>. בכל שורה כתובה הגרסה שנמדדה. '
-          'הגרסה החדשה ביותר היא <bdi dir="ltr">heocr 0.4.27</bdi>.</p>',
+          'הגרסה החדשה ביותר היא <bdi dir="ltr">heocr 0.4.28</bdi>.</p>',
     "en": '<p class="note">Updated 26 December 2026. Each row names the version that was measured. The newest version '
-          'is heocr 0.4.27.</p>',
+          'is heocr 0.4.28.</p>',
 }
 
 
