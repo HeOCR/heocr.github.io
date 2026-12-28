@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.42": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.42",
+  "date": "2026-12-28",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.42",
+  "he": "קובצי Word וקובצי טקסט אפשר עכשיו לבחור מיד כשטוענים קובץ מוקלד. בקובץ מוקלד בלי מעברי עמוד, מספרי עמודים וכותרות רצות שזוהו בסריקה נשארים בתמונה שלהם; בספר שכבר פתחתם לבדיקה, טענו שוב את הקובץ המוקלד דרך „ייבוא תעתיק קיים” שבתפריט הספר. גם הקריאה השתפרה: עמודי דיאלוג נקראים כפרוזה, עם פסקה לכל דובר, פסקאות בלי הזחה נפרדות זו מזו, כל הערת סיום שמספרה בשוליים מתחילה פסקה, וראש העמוד ותחתיתו בכתבי עת לא נכנסים לטקסט. פחות מילים באנגלית ומילים שליד מירכאות נטויות מסומנות לבדיקה. בספר שכבר נקרא, השיפורים בקריאה חלים רק אחרי „קריאה חוזרת”.",
+  "en": "Word files and text files can now both be chosen at once when you load a typed file. In a typed file without page breaks, page numbers and running heads that were found on the scan stay on their own image; in a book you have already opened for review, load the typed file again with “Import an existing transcription” in the book menu. Reading is better too: pages of dialogue are read as prose, with a paragraph for each speaker, paragraphs without an indent are kept apart, each endnote with its number in the margin begins a paragraph, and the head and foot of a magazine’s page stay out of the text. Fewer English words, and fewer words beside slanted quotation marks, are marked for review. In a book already read, the better reading holds only after “Read again”."
+ },
  "heocr-proofreader:v0.1.0-beta.41": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.41",
