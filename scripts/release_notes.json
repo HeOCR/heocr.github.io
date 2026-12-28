@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.40": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.40",
+  "date": "2026-12-28",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.40",
+  "he": "בבדיקת קובץ מוקלד, מעבר עמוד בקובץ הוורד מתחיל עכשיו את התמונה הבאה. כשמספר העמודים לא שווה למספר התמונות, המגיה אומר את זה ומאפשר להזיז את הטקסט תמונה אחת קדימה או אחורה. בספר שכבר פתחתם לבדיקה, טענו שוב את הקובץ המוקלד דרך „ייבוא תעתיק קיים” שבתפריט הספר. בנוסף, ציטוט גדול בין שני טורים כבר לא נעלם מהעמוד, והערת שוליים שנמשכת לעמוד הבא נשארת הערה אחת בקובץ הוורד.",
+  "en": "When you review a typed file, a page break in the Word file now starts the next image. When there are more or fewer pages than images, the Proofreader says so and lets you move the text one image later or earlier. In a book you have already opened for review, load the typed file again with “Import an existing transcription” in the book menu. Also, a large quotation between two columns no longer disappears from the page, and a footnote that goes on to the next page stays one footnote in the Word file."
+ },
  "heocr-proofreader:v0.1.0-beta.39": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.39",
