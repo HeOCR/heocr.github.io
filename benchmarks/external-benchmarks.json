@@ -139,8 +139,8 @@
         },
         {
           "name": {
-            "en": "heocr 0.4.27, defaults",
-            "he": "heocr 0.4.27, ברירות מחדל"
+            "en": "heocr 0.4.28, defaults",
+            "he": "heocr 0.4.28, ברירות מחדל"
           },
           "ours": true,
           "cells": [
@@ -150,7 +150,7 @@
                 1.17,
                 2.2
               ],
-              "evaluations": 46
+              "evaluations": 51
             },
             {
               "value": 5.17,
@@ -158,7 +158,7 @@
                 4.02,
                 6.65
               ],
-              "evaluations": 46
+              "evaluations": 51
             },
             {
               "value": 1.99,
@@ -166,7 +166,7 @@
                 1.44,
                 2.7
               ],
-              "evaluations": 46
+              "evaluations": 51
             },
             {
               "value": 6.9,
@@ -174,7 +174,7 @@
                 5.42,
                 9.32
               ],
-              "evaluations": 46
+              "evaluations": 51
             },
             {
               "value": 63.21,
@@ -182,7 +182,7 @@
                 56.09,
                 68.35
               ],
-              "evaluations": 46
+              "evaluations": 51
             }
           ],
           "overlap": {
@@ -190,10 +190,10 @@
             "he": "ל־5 מתוך 1,120 השורות לא הוחזר טקסט; הן נספרות כשגיאות. אף שורה של הסט אינה מופיעה בשלמותה בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr, ו־2 מתוך 5,136 רצפים של שש מילים מופיעים בו. טקסט האימון של הקוראים האחרים שפועלים כאן לא נכלל בספירה הזאת."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.27 (the published wheel, SHA-256 37556e4a…), default settings. A standalone line image is read in single-line mode.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.27 (קובץ ה־wheel שפורסם, SHA-256 37556e4a…), בהגדרות ברירת המחדל. תמונה של שורה בודדת נקראת במצב של שורה אחת."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…), default settings. A standalone line image is read in single-line mode.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.28 (קובץ ה־wheel שפורסם, SHA-256 178eb9b8…), בהגדרות ברירת המחדל. תמונה של שורה בודדת נקראת במצב של שורה אחת."
           },
-          "source_sha256": "b58ff47ab8a2a0ee211aeb7494a6210b2e67cedc975336a40d32394cc2b8906f"
+          "source_sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
         },
         {
           "name": "Tesseract heb (Best)",
@@ -320,7 +320,7 @@
           "he": "חפיפה עם טקסט האימון שלנו (השוואת טקסט בלבד, בלי השוואת תמונות): אף שורה של הסט אינה מופיעה בשלמותה בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr, ו־2 מתוך 5,136 רצפים של שש מילים מופיעים בו. כשנבחרה ספרות ב־heocr: ‏9 מתוך 5,136 רצפים של שש מילים ואחת מתוך 1,086 השורות בנות ארבע מילים או יותר מופיעים בטקסט האימון של קורא השורות, heocr-reader-print v1.1 ‏(534,711 שורות, רשימה מנוקה), ו־8 מתוך 5,801 רצפים ואף שורה כזאת בטקסט האימון של מודל ה־Tesseract, ‏heocr-tess-literature v1.1 ‏(36,192 שורות, לפי הרשימה של קודמו v1.0). טקסט האימון של הקוראים האחרים לא נכלל בספירה הזאת. מתוך 1,115 השורות השונות בסט, בתיוגי זוגות השורות הפומביים שלנו יש 9 (0.8%; אחת בת ארבע מילים או יותר), ובאוסף htext שהם נשענים עליו 22 (2.0%; 3 בנות ארבע מילים או יותר). לא נבדקו: טקסט האימון של מודלי ה־Tesseract של heocr לדפוס מודרני, לדפוס ישן ולטקסט מנוקד, נתוני האימון של heb_rashi7 ושל Tesseract הרגיל, וקובצי הטקסט הסינתטי של Rivok."
         }
       ],
-      "release": "0.4.27",
+      "release": "0.4.28",
       "overlap_is_close": false
     }
   },
@@ -428,50 +428,50 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.27",
-            "he": "heocr 0.4.27"
+            "en": "heocr 0.4.28",
+            "he": "heocr 0.4.28"
           },
           "ours": true,
           "cells": [
             {
-              "value": 19.49,
+              "value": 19.45,
               "interval": [
-                15.52,
-                23.63
+                15.47,
+                23.6
               ],
-              "evaluations": 50
+              "evaluations": 55
             },
             {
-              "value": 16.93,
+              "value": 16.92,
               "interval": [
-                12.87,
-                21.52
+                12.86,
+                21.51
               ],
-              "evaluations": 50
+              "evaluations": 55
             },
             {
-              "value": 11.43,
+              "value": 11.38,
               "interval": [
-                7.81,
-                15.28
+                7.76,
+                15.24
               ],
-              "evaluations": 50
+              "evaluations": 55
             },
             {
-              "value": 9.68,
+              "value": 9.66,
               "interval": [
-                6.08,
-                14.1
+                6.05,
+                14.09
               ],
-              "evaluations": 50
+              "evaluations": 55
             },
             {
-              "value": 27.55,
+              "value": 27.52,
               "interval": [
-                22.13,
-                33.02
+                22.11,
+                32.99
               ],
-              "evaluations": 50
+              "evaluations": 55
             },
             {
               "value": 24.18,
@@ -479,7 +479,7 @@
                 18.74,
                 30.02
               ],
-              "evaluations": 50
+              "evaluations": 55
             },
             {
               "value": 21.75,
@@ -487,7 +487,7 @@
                 16.97,
                 26.52
               ],
-              "evaluations": 50
+              "evaluations": 55
             },
             {
               "value": 18.37,
@@ -495,7 +495,7 @@
                 13.88,
                 23.29
               ],
-              "evaluations": 50
+              "evaluations": 55
             },
             {
               "value": 11.43,
@@ -503,7 +503,7 @@
                 7.67,
                 15.38
               ],
-              "evaluations": 50
+              "evaluations": 55
             },
             {
               "value": 9.38,
@@ -511,7 +511,7 @@
                 5.89,
                 13.7
               ],
-              "evaluations": 50
+              "evaluations": 55
             },
             {
               "value": 32.08,
@@ -519,7 +519,7 @@
                 25.33,
                 38.72
               ],
-              "evaluations": 50
+              "evaluations": 55
             },
             {
               "value": 27.37,
@@ -527,7 +527,7 @@
                 21.15,
                 34.09
               ],
-              "evaluations": 50
+              "evaluations": 55
             }
           ],
           "overlap": {
@@ -535,10 +535,10 @@
             "he": "‏3 מתוך 100 המשפטים חולקים רצף של שש מילים בעברית עם נתוני האימון של קורא השורות של heocr; אף משפט אינו מופיע כשורה שלמה. כמה ממאגרי האימון ונתוני האימון של Tesseract הסטנדרטי לא נבדקו."
           },
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.27 (the published wheel, SHA-256 37556e4a…), default settings.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.27 (קובץ ה־wheel שפורסם, SHA-256 37556e4a…), בהגדרות ברירת המחדל."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…), default settings.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.28 (קובץ ה־wheel שפורסם, SHA-256 178eb9b8…), בהגדרות ברירת המחדל."
           },
-          "source_sha256": "b58ff47ab8a2a0ee211aeb7494a6210b2e67cedc975336a40d32394cc2b8906f"
+          "source_sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
         },
         {
           "name": {
@@ -645,11 +645,11 @@
       ],
       "notes": [
         {
-          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.27 with default settings, and in a second row with a print kind chosen. Images it returned no text for count as errors.",
-          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.27 בהגדרות ברירת המחדל, ובשורה נוספת עם סוג דפוס שנבחר. תמונות שלא הוחזר להן טקסט נספרות כשגיאות."
+          "en": "A synthetic set made by others: rendered sentences, not scanned pages. heocr 0.4.28 with default settings, and in a second row with a print kind chosen. Images it returned no text for count as errors.",
+          "he": "סט סינתטי שבנו אחרים: משפטים מרונדרים, לא עמודים סרוקים. heocr 0.4.28 בהגדרות ברירת המחדל, ובשורה נוספת עם סוג דפוס שנבחר. תמונות שלא הוחזר להן טקסט נספרות כשגיאות."
         }
       ],
-      "release": "0.4.27"
+      "release": "0.4.28"
     }
   },
   {
@@ -686,13 +686,13 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.27, defaults",
-            "he": "heocr 0.4.27, ברירות מחדל"
+            "en": "heocr 0.4.28, defaults",
+            "he": "heocr 0.4.28, ברירות מחדל"
           },
           "ours": true,
           "note": {
-            "en": "External set, made by others. Not our held-out set. heocr 0.4.27 (the published wheel, SHA-256 37556e4a…) passed the same number of tests as heocr 0.4.25: 10 of 18 image tests, by OCR, and 12 of 12 PDF tests, read from the file's text layer, not OCR.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.27 (קובץ ה־wheel שפורסם, SHA-256 37556e4a…) עברה אותו מספר בדיקות כמו heocr 0.4.25: 10 מתוך 18 בדיקות התמונה, בזיהוי תווים, ו־12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים."
+            "en": "External set, made by others. Not our held-out set. heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…) passed the same number of tests as heocr 0.4.25: 10 of 18 image tests, by OCR, and 12 of 12 PDF tests, read from the file's text layer, not OCR.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. heocr 0.4.28 (קובץ ה־wheel שפורסם, SHA-256 178eb9b8…) עברה אותו מספר בדיקות כמו heocr 0.4.25: 10 מתוך 18 בדיקות התמונה, בזיהוי תווים, ו־12 מתוך 12 בדיקות ה־PDF, בקריאה משכבת הטקסט של הקובץ ולא בזיהוי תווים."
           },
           "cells": [
             {
@@ -701,7 +701,7 @@
                 10,
                 18
               ],
-              "evaluations": 25
+              "evaluations": 26
             },
             {
               "value": 100.0,
@@ -709,10 +709,10 @@
                 12,
                 12
               ],
-              "evaluations": 25
+              "evaluations": 26
             }
           ],
-          "source_sha256": "b58ff47ab8a2a0ee211aeb7494a6210b2e67cedc975336a40d32394cc2b8906f"
+          "source_sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
         },
         {
           "name": "Indra OCR",
@@ -1021,8 +1021,8 @@
           "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. יש רק 30 בדיקות מ־5 מסמכים, ולכן הפרש של בדיקות ספורות אומר מעט."
         },
         {
-          "en": "10 of the 30 tests are in Yiddish and 8 are on synthetic copies. Without the Yiddish tests heocr 0.4.27 passed 6 of 13 image tests and 7 of 7 PDF tests (text layer).",
-          "he": "10 מתוך 30 הבדיקות ביידיש ו־8 על עותקים סינתטיים. בלי בדיקות היידיש עברה heocr 0.4.27‏ 6 מתוך 13 בדיקות תמונה ו־7 מתוך 7 בדיקות PDF (משכבת הטקסט)."
+          "en": "10 of the 30 tests are in Yiddish and 8 are on synthetic copies. Without the Yiddish tests heocr 0.4.28 passed 6 of 13 image tests and 7 of 7 PDF tests (text layer).",
+          "he": "10 מתוך 30 הבדיקות ביידיש ו־8 על עותקים סינתטיים. בלי בדיקות היידיש עברה heocr 0.4.28‏ 6 מתוך 13 בדיקות תמונה ו־7 מתוך 7 בדיקות PDF (משכבת הטקסט)."
         },
         {
           "en": "A test passes or fails, for example on whether a given excerpt appears or whether two excerpts come in the right order. There is no character error rate. We graded heocr with the owner's own program (omni-parse-bench 1.7.0). The owner does not release the systems' outputs, so we could not grade the published results again.",
@@ -1033,7 +1033,7 @@
           "he": "הבדיקות: Datalab,‏ OmniParseBench (CC BY 4.0), עם עמודים מ־FinePDFs (ODC-BY); הזכויות במסמכים המקוריים נשארות של בעליהן. אנחנו מפרסמים ציונים ומספרים בלבד."
         }
       ],
-      "release": "0.4.27"
+      "release": "0.4.28"
     }
   },
   {
@@ -1099,8 +1099,8 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.27, defaults",
-            "he": "heocr 0.4.27, ברירות מחדל"
+            "en": "heocr 0.4.28, defaults",
+            "he": "heocr 0.4.28, ברירות מחדל"
           },
           "ours": true,
           "cells": [
@@ -1110,7 +1110,7 @@
                 70.77,
                 82.17
               ],
-              "evaluations": 40
+              "evaluations": 42
             },
             {
               "value": 64.37,
@@ -1118,7 +1118,7 @@
                 56.73,
                 72.24
               ],
-              "evaluations": 40
+              "evaluations": 42
             },
             {
               "value": 0.353,
@@ -1126,7 +1126,7 @@
                 0.272,
                 0.445
               ],
-              "evaluations": 40
+              "evaluations": 42
             },
             {
               "value": 0.514,
@@ -1134,12 +1134,12 @@
                 0.407,
                 0.624
               ],
-              "evaluations": 40
+              "evaluations": 42
             }
           ],
           "note": {
-            "en": "External set, made by others. Not our held-out set. 7 of the 40 evaluations scored 22 of its 30 pages. heocr 0.4.27 (the published wheel, SHA-256 37556e4a…), default settings. Both texts are compared after NFKC, without niqqud, cantillation or direction marks, and with spaces collapsed. 95% intervals over the pages.",
-            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. ב־7 מתוך 40 ההערכות נוקדו 22 מתוך 30 העמודים. heocr 0.4.27 (קובץ ה־wheel שפורסם, SHA-256 37556e4a…), בהגדרות ברירת המחדל. שני הטקסטים מושווים אחרי NFKC, בלי ניקוד, טעמים וסימני כיווניות, ועם רווחים מאוחדים. רווחי 95% על פני העמודים."
+            "en": "External set, made by others. Not our held-out set. 7 of the 42 evaluations scored 22 of its 30 pages. heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…), default settings. Both texts are compared after NFKC, without niqqud, cantillation or direction marks, and with spaces collapsed. 95% intervals over the pages.",
+            "he": "סט חיצוני, שיצרו אחרים. זה אינו סט בחינה שמור שלנו. ב־7 מתוך 42 ההערכות נוקדו 22 מתוך 30 העמודים. heocr 0.4.28 (קובץ ה־wheel שפורסם, SHA-256 178eb9b8…), בהגדרות ברירת המחדל. שני הטקסטים מושווים אחרי NFKC, בלי ניקוד, טעמים וסימני כיווניות, ועם רווחים מאוחדים. רווחי 95% על פני העמודים."
           },
           "cell_overlaps": [
             {
@@ -1151,7 +1151,7 @@
               "he": "CHURRO-DS לוקח עמודים ממאגר Pinkas בלי לשמור על החלוקה של Pinkas עצמו לאימון ולמבחן. 9 מתוך 30 העמודים שלו בעברית חופפים לחלק האימון הרשמי של Pinkas, ש־HeOCR מתאמנת עליו: 5 זהים לעמודים שם ו־4 כמעט זהים. לכתב יד, סט המבחן הרשמי של Pinkas הוא המדד הנכון (ראו את Pinkas בקישור למטה)."
             }
           ],
-          "source_sha256": "b58ff47ab8a2a0ee211aeb7494a6210b2e67cedc975336a40d32394cc2b8906f"
+          "source_sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
         },
         {
           "name": {
@@ -1201,7 +1201,7 @@
         }
       ],
       "together": true,
-      "release": "0.4.27",
+      "release": "0.4.28",
       "interval_places": 2,
       "notes": [
         {
@@ -1286,13 +1286,13 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.27, defaults",
-            "he": "heocr 0.4.27, ברירות מחדל"
+            "en": "heocr 0.4.28, defaults",
+            "he": "heocr 0.4.28, ברירות מחדל"
           },
           "ours": true,
           "note": {
-            "en": "heocr 0.4.27 (the published wheel, SHA-256 37556e4a…), default settings. Measured by HeOCR on all 66 images, offline. A format adapter presents the OCR words in left-to-right visual sequence within each detected Hebrew line, as the source references commonly do, and exports detected tables as HTML. The authors' scorer and references are unchanged. The Hebrew language-macro score covers 215 matched text elements and 64 reference tables. The alternative page-average Overall is 39.93. No whole line and no six-word sequence of the set is in the text heocr's modern line reader was last trained on; the training text of the other readers wasn't part of this count.",
-            "he": "heocr 0.4.27 (קובץ ה־wheel שפורסם, SHA-256 37556e4a…), בהגדרות ברירת המחדל. נמדד על ידי HeOCR בכל 66 התמונות, ללא רשת. מתאם הפלט מסדר את מילות הזיהוי משמאל לימין בתוך כל שורה עברית בהתאם לסדר החזותי שמופיע ברבים מנתוני הייחוס, ומייצא את הטבלאות שזוהו כ־HTML. נתוני הייחוס והניקוד של המחברים נשארו כפי שפורסמו. ממוצע השפה העברית מבוסס על 215 רכיבי טקסט מותאמים ו־64 טבלאות ייחוס. הציון המשוקלל לפי ממוצע עמודים הוא 39.93. אף שורה שלמה ואף רצף של שש מילים מהסט אינם נמצאים בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr; טקסט האימון של הקוראים האחרים לא נכלל בספירה הזאת."
+            "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…), default settings. Measured by HeOCR on all 66 images, offline. A format adapter presents the OCR words in left-to-right visual sequence within each detected Hebrew line, as the source references commonly do, and exports detected tables as HTML. The authors' scorer and references are unchanged. The Hebrew language-macro score covers 215 matched text elements and 64 reference tables. The alternative page-average Overall is 39.93. No whole line and no six-word sequence of the set is in the text heocr's modern line reader was last trained on; the training text of the other readers wasn't part of this count.",
+            "he": "heocr 0.4.28 (קובץ ה־wheel שפורסם, SHA-256 178eb9b8…), בהגדרות ברירת המחדל. נמדד על ידי HeOCR בכל 66 התמונות, ללא רשת. מתאם הפלט מסדר את מילות הזיהוי משמאל לימין בתוך כל שורה עברית בהתאם לסדר החזותי שמופיע ברבים מנתוני הייחוס, ומייצא את הטבלאות שזוהו כ־HTML. נתוני הייחוס והניקוד של המחברים נשארו כפי שפורסמו. ממוצע השפה העברית מבוסס על 215 רכיבי טקסט מותאמים ו־64 טבלאות ייחוס. הציון המשוקלל לפי ממוצע עמודים הוא 39.93. אף שורה שלמה ואף רצף של שש מילים מהסט אינם נמצאים בטקסט שעליו אומן לאחרונה קורא השורות המודרני של heocr; טקסט האימון של הקוראים האחרים לא נכלל בספירה הזאת."
           },
           "cells": [
             {
@@ -1301,7 +1301,7 @@
                 35.7,
                 49.02
               ],
-              "evaluations": 27
+              "evaluations": 28
             },
             {
               "value": 25.75,
@@ -1309,18 +1309,18 @@
                 19.7,
                 32.6
               ],
-              "evaluations": 27
+              "evaluations": 28
             },
             {
               "value": 5.53,
-              "evaluations": 27
+              "evaluations": 28
             },
             {
               "value": 18.43,
-              "evaluations": 27
+              "evaluations": 28
             }
           ],
-          "source_sha256": "b58ff47ab8a2a0ee211aeb7494a6210b2e67cedc975336a40d32394cc2b8906f"
+          "source_sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
         },
         {
           "name": {
@@ -1439,7 +1439,7 @@
           }
         }
       ],
-      "release": "0.4.27"
+      "release": "0.4.28"
     }
   },
   {
@@ -1476,22 +1476,22 @@
       "rows": [
         {
           "name": {
-            "en": "heocr 0.4.27, defaults",
-            "he": "heocr 0.4.27, ברירות מחדל"
+            "en": "heocr 0.4.28, defaults",
+            "he": "heocr 0.4.28, ברירות מחדל"
           },
           "ours": true,
           "note": {
-            "en": "heocr 0.4.27 (the published wheel, SHA-256 37556e4a…), default settings. Measured by HeOCR on 34 masked page images, offline at defaults. Word F1 compares page word counts regardless of order. WER measures the word sequence against the PAGE reading order. No line of four or more words appears whole in the training text of heocr's line reader; 6 of 33,602 six-word sequences do, on 3 of the 34 pages.",
-            "he": "heocr 0.4.27 (קובץ ה־wheel שפורסם, SHA-256 37556e4a…), בהגדרות ברירת המחדל. נמדד על ידי HeOCR ב־34 תמונות עמוד שבהן הוסתרו האזורים שלא תומללו, ללא רשת ובהגדרות ברירת המחדל. מדד F1 משווה את ספירות המילים בעמוד בלי להתחשב בסדר. שיעור השגיאות לפי סדר הקריאה משווה את רצף המילים לסדר בקובצי PAGE. אף שורה של ארבע מילים או יותר אינה מופיעה בשלמותה בטקסט האימון של קורא השורות של heocr; 6 מתוך 33,602 רצפים של שש מילים מופיעים בו, ב־3 מתוך 34 העמודים."
+            "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…), default settings. Measured by HeOCR on 34 masked page images, offline at defaults. Word F1 compares page word counts regardless of order. WER measures the word sequence against the PAGE reading order. No line of four or more words appears whole in the training text of heocr's line reader; 6 of 33,602 six-word sequences do, on 3 of the 34 pages.",
+            "he": "heocr 0.4.28 (קובץ ה־wheel שפורסם, SHA-256 178eb9b8…), בהגדרות ברירת המחדל. נמדד על ידי HeOCR ב־34 תמונות עמוד שבהן הוסתרו האזורים שלא תומללו, ללא רשת ובהגדרות ברירת המחדל. מדד F1 משווה את ספירות המילים בעמוד בלי להתחשב בסדר. שיעור השגיאות לפי סדר הקריאה משווה את רצף המילים לסדר בקובצי PAGE. אף שורה של ארבע מילים או יותר אינה מופיעה בשלמותה בטקסט האימון של קורא השורות של heocr; 6 מתוך 33,602 רצפים של שש מילים מופיעים בו, ב־3 מתוך 34 העמודים."
           },
           "cells": [
             {
-              "value": 95.38,
+              "value": 95.37,
               "interval": [
                 94.52,
-                96.2
+                96.19
               ],
-              "evaluations": 41
+              "evaluations": 46
             },
             {
               "value": 20.09,
@@ -1499,10 +1499,10 @@
                 13.05,
                 28.13
               ],
-              "evaluations": 41
+              "evaluations": 46
             }
           ],
-          "source_sha256": "b58ff47ab8a2a0ee211aeb7494a6210b2e67cedc975336a40d32394cc2b8906f"
+          "source_sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
         },
         {
           "name": {
@@ -1593,11 +1593,11 @@
           }
         }
       ],
-      "release": "0.4.27",
+      "release": "0.4.28",
       "notes": [
         {
-          "en": "Training overlap of heocr 0.4.27 with old print chosen. Line reader (heocr-reader-print v1.1): word sequences were checked on 534,711 of its 537,004 training lines; an earlier check of all of them found 4 lines or blocks of this set that match a training line exactly, and no shared run of eight words. Tesseract model (v1.2): checked on the 36,203 training lines of its direct predecessor, v1.1; the training data of the Rivok model it was fine-tuned from was not checked. No newspaper is among the source books that are listed by name; most of the Tesseract model's scans are listed only by a file code.",
-          "he": "חפיפה עם נתוני האימון של heocr 0.4.27 כשנבחר דפוס ישן. קורא השורות (heocr-reader-print v1.1): רצפי המילים נבדקו ב־534,711 מתוך 537,004 שורות האימון שלו; בבדיקה קודמת של כל השורות נמצאו 4 שורות או קטעים מהסט הזה שזהים לשורת אימון, ולא נמצא אף רצף משותף של שמונה מילים. מודל Tesseract (v1.2): נבדקו 36,203 שורות האימון של קודמו הישיר, v1.1; נתוני האימון של מודל Rivok שממנו הוא כוונן לא נבדקו. בין ספרי המקור שרשומים בשמם אין עיתון; רוב הסריקות של מודל Tesseract רשומות רק בקוד קובץ."
+          "en": "Training overlap of heocr 0.4.28 with old print chosen. Line reader (heocr-reader-print v1.1): word sequences were checked on 534,711 of its 537,004 training lines; an earlier check of all of them found 4 lines or blocks of this set that match a training line exactly, and no shared run of eight words. Tesseract model (v1.2): checked on the 36,203 training lines of its direct predecessor, v1.1; the training data of the Rivok model it was fine-tuned from was not checked. No newspaper is among the source books that are listed by name; most of the Tesseract model's scans are listed only by a file code.",
+          "he": "חפיפה עם נתוני האימון של heocr 0.4.28 כשנבחר דפוס ישן. קורא השורות (heocr-reader-print v1.1): רצפי המילים נבדקו ב־534,711 מתוך 537,004 שורות האימון שלו; בבדיקה קודמת של כל השורות נמצאו 4 שורות או קטעים מהסט הזה שזהים לשורת אימון, ולא נמצא אף רצף משותף של שמונה מילים. מודל Tesseract (v1.2): נבדקו 36,203 שורות האימון של קודמו הישיר, v1.1; נתוני האימון של מודל Rivok שממנו הוא כוונן לא נבדקו. בין ספרי המקור שרשומים בשמם אין עיתון; רוב הסריקות של מודל Tesseract רשומות רק בקוד קובץ."
         }
       ]
     }
