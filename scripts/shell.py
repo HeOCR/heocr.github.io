@@ -183,17 +183,17 @@ def header(lang: str, page: str, nav_items: tuple[str, ...] = NAV, *, section_li
 PARTNERS_TITLE = {"he": "שותפים", "en": "Partners"}
 PARTNERS = (
     {"key": "datahack",
-     "he": ("https://datahack.org.il", "עמותת דאטה-האק", "עמותה ישראלית שפועלת לגיוון במדעי הנתונים ובבינה מלאכותית, ולשימוש בהם לטובת החברה."),
-     "en": ("https://datahack.org.il", "DataHack", "An Israeli non-profit working for diversity in data science and AI, and for their use for social good.")},
+     "he": ("https://datahack.org.il", "עמותת דאטה-האק", "עמותה לגיוון ולשימוש חברתי במדעי הנתונים ובבינה מלאכותית."),
+     "en": ("https://datahack.org.il", "DataHack", "A non-profit for diversity in data science and AI.")},
     {"key": "adanim",
-     "he": ("https://adanim.org.il", "אדנים", "מכון מחקר יישומי עצמאי, שפועל לחיזוק מערכות הרווחה והשירותים החברתיים בישראל."),
-     "en": ("https://adanim.org.il", "Adanim", "An independent applied research institute that works to strengthen Israel’s welfare and social services.")},
+     "he": ("https://adanim.org.il", "אדנים", "מכון מחקר יישומי לחיזוק מערכות הרווחה בישראל."),
+     "en": ("https://adanim.org.il", "Adanim", "An applied research institute for Israel’s welfare services.")},
     {"key": "othayim",
      "he": ("https://www.ot-hayim.co.il/", "מיזם אות.חיים", "גופני כתב היד שלו הם משאב מרכזי בעבודה שלנו על כתב יד."),
-     "en": ("https://www.ot-hayim.co.il/en/", "Ot.Hayim Project", "Its handwriting fonts are a key resource for our handwriting work.")},
+     "en": ("https://www.ot-hayim.co.il/en/", "Ot.Hayim Project", "Its fonts are a key resource for our handwriting work.")},
     {"key": "benyehuda",
-     "he": ("https://benyehuda.org/", "פרויקט בן־יהודה", "הטקסטים שמתנדביו מקלידים ומגיהים הם מקור מרכזי למאגרי הטקסט והשורות שלנו."),
-     "en": ("https://benyehuda.org/", "Project Ben-Yehuda", "The texts its volunteers type and proofread are a key source for our text and line datasets.")},
+     "he": ("https://benyehuda.org/", "פרויקט בן־יהודה", "הטקסטים שמתנדביו מגיהים הם מקור מרכזי למאגרים שלנו."),
+     "en": ("https://benyehuda.org/", "Project Ben-Yehuda", "Texts its volunteers proofread are key to our datasets.")},
 )
 
 
