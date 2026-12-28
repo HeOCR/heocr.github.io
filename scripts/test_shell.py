@@ -1,4 +1,4 @@
-"""The footer is the same on every page, and the partners strip shows only partners that are switched on, on the home page only."""
+"""The footer is the same on every page, and one partners strip, a logo and a line each, is on the home page only."""
 import re
 import subprocess
 import unittest
@@ -33,28 +33,21 @@ class Shell(unittest.TestCase):
         for name, text in self.pages.items():
             lang = "en" if name.startswith("en/") else "he"
             if name in ("index.html", "en/index.html"):
-                self.assertIn(shell.partners(lang) + shell.thanks(lang) + shell.footer(lang).strip(), text)
-                for project in shell.THANKS:                     # each logo is a link with its project's name
-                    url, name_, _ = project[lang]
-                    self.assertIn(f'<a href="{url}"><span class="thanks-logo {project["key"]}" role="img" aria-label="{name_}">', text)
+                self.assertIn(shell.partners(lang) + shell.footer(lang).strip(), text)
+                self.assertEqual(text.count('class="partners"'), 1)
+                for partner in shell.PARTNERS:                   # each logo is a link with its partner's name, and has a line
+                    url, name_, line = partner[lang]
+                    self.assertIn(f'<li><a href="{url}"><span class="partner-logo {partner["key"]}" role="img" aria-label="{name_}"></span></a><p>{line}</p></li>', text)
             else:
                 self.assertNotIn('class="partners"', text, name)
-                self.assertNotIn('class="thanks"', text, name)
+            self.assertNotIn('class="thanks"', text, name)
 
-    def test_a_partner_is_off_until_switched_on(self):
-        saved = shell.PARTNERS
-        try:
-            shell.PARTNERS = ({k: v for k, v in saved[0].items() if k != "on"}, saved[1])
-            self.assertEqual(shell.partners("he").count("<li>"), 1)
-            shell.PARTNERS = ()
-            self.assertEqual(shell.partners("he"), "")
-        finally:
-            shell.PARTNERS = saved
-
-    def test_logo_files_belong_to_partners_that_are_on(self):
-        on = [p["key"] for p in shell.PARTNERS if p.get("on")]
-        for file in (ROOT / "assets/partners").iterdir():
-            self.assertIn(re.split(r"[-.]", file.name)[0], on)
+    def test_every_logo_belongs_to_a_partner(self):
+        on = [p["key"] for p in shell.PARTNERS]
+        self.assertEqual(len(set(on)), 4)
+        for folder in ("assets/partners", "assets/thanks"):
+            for file in (ROOT / folder).iterdir():
+                self.assertIn(re.split(r"[-.]", file.name)[0], on)
         css = (ROOT / "site.css").read_text(encoding="utf-8")
         self.assertEqual(set(re.findall(r"\.partner-logo\.(\w+)", css)), set(on))
         for start in ("\n:root {\n  --logo", '\n[data-theme="dark"] {\n  --logo'):     # one block per theme, on a line of its own
@@ -65,12 +58,12 @@ class Shell(unittest.TestCase):
             self.assertTrue((ROOT / url).is_file(), url)
 
     def test_the_second_partner_is_named_in_the_strip_and_nowhere_else(self):
-        # Its logo, label and link are allowed; any other mention in this repository is a mistake.
+        # Its logo, label, link and line are allowed; any other mention in this repository is a mistake.
         partner = shell.PARTNERS[1]
-        word, label = partner["key"], partner["he"]
+        word, label = partner["key"], partner["he"][1]
         allowed = {
             "index.html": 2, "en/index.html": 3,                    # link, class (and the English label)
-            "scripts/shell.py": 3, "site.css": 6,                   # the same, in the source; the logo's size and files
+            "scripts/shell.py": 4, "site.css": 6,                   # the same, in the source; the logo's size and files
         }
         for name in tracked():
             if name.startswith("assets/partners/") and re.split(r"[-.]", Path(name).name)[0] == word:
