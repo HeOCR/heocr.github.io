@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.41": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.41",
+  "date": "2026-12-28",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.41",
+  "he": "בבדיקת קובץ מוקלד בלי מעברי עמוד, המגיה אומר עכשיו באילו תמונות לא בטוח איפה הטקסט מתחיל, ואפשר לתקן את זה בלחיצה על המילה הראשונה שמודפסת בתמונה. תמונה שלא נקראה מקבלת את הטקסט שבין שתי שכנותיה. הערות שוליים מוצגות בתמונה שבה הן מודפסות, גם כשכולן מודפסות יחד בסוף. בספר שכבר פתחתם לבדיקה, טענו שוב את הקובץ המוקלד דרך „ייבוא תעתיק קיים” שבתפריט הספר. בנוסף, שורה ראשונה בעמוד שפותחת פסקה מוזחת כמו כל פסקה, ומילים קטנות בתוך שרטוט לא מסומנות עוד כהערות שוליים.",
+  "en": "When you review a typed file without page breaks, the Proofreader now names the images where it is not certain where the text starts, and you can correct that by pressing the first word printed on the image. An image that could not be read gets the text between its two neighbours. Footnotes are shown on the image where they are printed, also when they are all printed together at the end. In a book you have already opened for review, load the typed file again with “Import an existing transcription” in the book menu. Also, the first line of a page is indented when it begins a paragraph, and small words inside a drawing are no longer marked as footnotes."
+ },
  "heocr-proofreader:v0.1.0-beta.40": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.40",
