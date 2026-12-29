@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>דיווח על בעיה</title>
-<meta name="description" content="איך לדווח במייל על בעיה באפליקציות של HeOCR.">
+<meta name="description" content="דיווח על בעיה באפליקציות של HeOCR או באתר.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+Hebrew:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HeOCR">
 <meta property="og:title" content="דיווח על בעיה">
-<meta property="og:description" content="איך לדווח במייל על בעיה באפליקציות של HeOCR.">
+<meta property="og:description" content="דיווח על בעיה באפליקציות של HeOCR או באתר.">
 <meta property="og:url" content="https://heocr.org/report.html">
 <meta property="og:image" content="https://heocr.org/og-image-he-1200x630.png">
 <meta property="og:image:width" content="1200">
@@ -45,31 +45,35 @@
 </header>
 <div class="band gridband"><div class="wrap page-head">
 <h1><span class="bb" data-tag="h1 · 0.99">דיווח על בעיה</span></h1>
-<p class="lede">משהו לא עובד? כתבו לנו במייל.</p>
+<p class="lede">כתבו באיזו אפליקציה השתמשתם ומה ניסיתם לעשות.</p>
 </div></div>
-<main id="main" class="wrap doc">
-<p style="margin-top:28px"><a class="btn primary" href="mailto:heocrproject@gmail.com?subject=%D7%91%D7%A2%D7%99%D7%94%20%D7%91%D6%BEHeOCR&amp;body=%D7%9E%D7%94%20%D7%A2%D7%A9%D7%99%D7%AA%D7%9D%3F%0D%0A%0D%0A%D7%9E%D7%94%20%D7%A7%D7%A8%D7%94%3F%0D%0A%0D%0A%D7%9E%D7%94%20%D7%A6%D7%99%D7%A4%D7%99%D7%AA%D7%9D%20%D7%A9%D7%99%D7%A7%D7%A8%D7%94%3F%0D%0A%0D%0A%D7%91%D7%90%D7%99%D7%96%D7%95%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94%20%D7%95%D7%91%D7%90%D7%99%D7%96%D7%95%20%D7%92%D7%A8%D7%A1%D7%94%3F%0D%0A%0D%0A%D7%91%D7%90%D7%99%D7%96%D7%94%20%D7%9E%D7%97%D7%A9%D7%91%20%D7%90%D7%95%20%D7%98%D7%9C%D7%A4%D7%95%D7%9F%3F%0D%0A%0D%0A%D7%A0%D7%90%20%D7%9C%D7%90%20%D7%9C%D7%A6%D7%A8%D7%A3%20%D7%9E%D7%A1%D7%9E%D7%9B%D7%99%D7%9D%20%D7%A4%D7%A8%D7%98%D7%99%D7%99%D7%9D.">כתיבת מייל</a></p>
-<section>
-<h2>איך כותבים</h2>
-<p>הכפתור פותח מייל חדש עם השאלות שלמטה. לא נפתח? שלחו מייל מכל מקום שנוח לכם, גם מהדפדפן, אל הכתובת הזאת:</p>
-<p><strong><bdi dir="ltr">heocrproject@gmail.com</bdi></strong></p>
-<p>את המיילים קורא צוות HeOCR, בעזרת עוזר בינה מלאכותית (Claude של Anthropic).</p>
-</section>
-<section>
-<h2>מה לכתוב</h2>
-<ul>
-<li>מה עשיתם?</li>
-<li>מה קרה?</li>
-<li>מה ציפיתם שיקרה?</li>
-<li>באיזו אפליקציה ובאיזו גרסה?</li>
-<li>באיזה מחשב או טלפון?</li>
-</ul>
-</section>
-<section>
-<h2>מה לא לשלוח</h2>
-<p>נא לא לצרף מסמכים פרטיים, ולא צילומי מסך שרואים בהם מסמך כזה. ברוב המקרים מספיק לתאר במילים.</p>
-</section>
+<main id="main" class="wrap report">
+<form id="report-form" hidden autocomplete="off">
+  <label for="message">מה קרה?</label>
+  <textarea id="message" dir="auto" rows="5" required maxlength="4000"></textarea>
+  <label for="email">כתובת מייל לתשובה (לא חובה)</label>
+  <input id="email" type="email" dir="ltr" maxlength="254" pattern=".+@.+[.].+">
+  <p class="note">נשלחים רק מה שכתבתם והעובדה שהדיווח הגיע מהאתר.</p>
+  <button class="btn primary" type="submit" data-sending="שולחים…">שליחה</button>
+</form>
+<p id="receipt" role="status" data-sent="הדיווח נשלח, תודה! מספר הדיווח" data-failed="לא הצלחנו לאשר שהדיווח נשלח. אפשר לנסות שוב או לשלוח במייל למטה."></p>
+<p class="note">צוות HeOCR קורא את הדיווחים בעזרת עוזר בינה מלאכותית. <a href="privacy.html#reports">פרטיות</a></p>
+<details id="alternative" open>
+  <summary>מעדיפים לשלוח במייל?</summary>
+  <p><bdi dir="ltr" id="address">heocrproject@gmail.com</bdi></p>
+  <p id="template">מה קרה?
+
+כתבו באיזו אפליקציה השתמשתם ומה ניסיתם לעשות.</p>
+  <div class="report-actions">
+    <button class="btn" hidden data-copy="address">העתקת הכתובת</button>
+    <button class="btn" hidden data-copy="message">העתקת הטקסט</button>
+    <a class="btn" id="mail" href="mailto:heocrproject@gmail.com?subject=%D7%91%D7%A2%D7%99%D7%94%20%D7%91%D6%BEHeOCR&amp;body=%D7%9E%D7%94%20%D7%A7%D7%A8%D7%94%3F%0D%0A%0D%0A%D7%9B%D7%AA%D7%91%D7%95%20%D7%91%D7%90%D7%99%D7%96%D7%95%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94%20%D7%94%D7%A9%D7%AA%D7%9E%D7%A9%D7%AA%D7%9D%20%D7%95%D7%9E%D7%94%20%D7%A0%D7%99%D7%A1%D7%99%D7%AA%D7%9D%20%D7%9C%D7%A2%D7%A9%D7%95%D7%AA.">פתיחה בתוכנת המייל שלי</a>
+    <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=heocrproject%40gmail.com&amp;su=%D7%91%D7%A2%D7%99%D7%94%20%D7%91%D6%BEHeOCR&amp;body=%D7%9E%D7%94%20%D7%A7%D7%A8%D7%94%3F%0D%0A%0D%0A%D7%9B%D7%AA%D7%91%D7%95%20%D7%91%D7%90%D7%99%D7%96%D7%95%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94%20%D7%94%D7%A9%D7%AA%D7%9E%D7%A9%D7%AA%D7%9D%20%D7%95%D7%9E%D7%94%20%D7%A0%D7%99%D7%A1%D7%99%D7%AA%D7%9D%20%D7%9C%D7%A2%D7%A9%D7%95%D7%AA." target="_blank" rel="noreferrer">כתיבה ב־Gmail</a>
+  </div>
+  <p class="note" id="feedback" role="status" data-copied="הועתק" data-manual="סמנו והעתיקו ידנית." data-hint="לא נפתח כלום? אפשר להעתיק את הטקסט או לכתוב ב־Gmail."></p>
+</details>
 </main>
+<script src="report.js?v=7f695432dd"></script>
 <footer class="site-footer">
 <div class="wrap foot">
   <a class="lockup foot-logo" href="./" aria-label="HeOCR, לדף הבית"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>

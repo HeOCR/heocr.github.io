@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Report a problem</title>
-<meta name="description" content="How to report a problem in the HeOCR apps by email.">
+<meta name="description" content="Report a problem with a HeOCR app or the website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Noto+Sans+Hebrew:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HeOCR">
 <meta property="og:title" content="Report a problem">
-<meta property="og:description" content="How to report a problem in the HeOCR apps by email.">
+<meta property="og:description" content="Report a problem with a HeOCR app or the website.">
 <meta property="og:url" content="https://heocr.org/en/report.html">
 <meta property="og:image" content="https://heocr.org/og-image-en-1200x630.png">
 <meta property="og:image:width" content="1200">
@@ -45,31 +45,35 @@
 </header>
 <div class="band gridband"><div class="wrap page-head">
 <h1><span class="bb" data-tag="h1 · 0.99">Report a problem</span></h1>
-<p class="lede">Something isn&#x27;t working? Email us.</p>
+<p class="lede">Tell us which app you used and what you were trying to do.</p>
 </div></div>
-<main id="main" class="wrap doc">
-<p style="margin-top:28px"><a class="btn primary" href="mailto:heocrproject@gmail.com?subject=A%20problem%20in%20HeOCR&amp;body=What%20did%20you%20do%3F%0D%0A%0D%0AWhat%20happened%3F%0D%0A%0D%0AWhat%20did%20you%20expect%20to%20happen%3F%0D%0A%0D%0AWhich%20app%2C%20and%20which%20version%3F%0D%0A%0D%0AWhich%20computer%20or%20phone%3F%0D%0A%0D%0APlease%20don%27t%20attach%20private%20documents.">Write an email</a></p>
-<section>
-<h2>How to write</h2>
-<p>The button opens a new email with the questions below. If nothing opens, write from any mail you use, including in the browser, to this address:</p>
-<p><strong><bdi dir="ltr">heocrproject@gmail.com</bdi></strong></p>
-<p>The HeOCR team reads these emails, with the help of an AI assistant (Claude, by Anthropic).</p>
-</section>
-<section>
-<h2>What to write</h2>
-<ul>
-<li>What did you do?</li>
-<li>What happened?</li>
-<li>What did you expect to happen?</li>
-<li>Which app, and which version?</li>
-<li>Which computer or phone?</li>
-</ul>
-</section>
-<section>
-<h2>What not to send</h2>
-<p>Please don&#x27;t attach private documents, or screenshots that show one. A description in words is usually enough.</p>
-</section>
+<main id="main" class="wrap report">
+<form id="report-form" hidden autocomplete="off">
+  <label for="message">What happened?</label>
+  <textarea id="message" dir="auto" rows="5" required maxlength="4000"></textarea>
+  <label for="email">Email for a reply (optional)</label>
+  <input id="email" type="email" dir="ltr" maxlength="254" pattern=".+@.+[.].+">
+  <p class="note">We send only what you enter and the fact that you used this website.</p>
+  <button class="btn primary" type="submit" data-sending="Sending…">Send</button>
+</form>
+<p id="receipt" role="status" data-sent="Sent, thank you! Report number" data-failed="We couldn’t confirm delivery. Try again or use email below."></p>
+<p class="note">The HeOCR team reads reports with help from an AI assistant. <a href="privacy.html#reports">Privacy</a></p>
+<details id="alternative" open>
+  <summary>Prefer email?</summary>
+  <p><bdi dir="ltr" id="address">heocrproject@gmail.com</bdi></p>
+  <p id="template">What happened?
+
+Tell us which app you used and what you were trying to do.</p>
+  <div class="report-actions">
+    <button class="btn" hidden data-copy="address">Copy address</button>
+    <button class="btn" hidden data-copy="message">Copy text</button>
+    <a class="btn" id="mail" href="mailto:heocrproject@gmail.com?subject=A%20problem%20in%20HeOCR&amp;body=What%20happened%3F%0D%0A%0D%0ATell%20us%20which%20app%20you%20used%20and%20what%20you%20were%20trying%20to%20do.">Open in my mail app</a>
+    <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=heocrproject%40gmail.com&amp;su=A%20problem%20in%20HeOCR&amp;body=What%20happened%3F%0D%0A%0D%0ATell%20us%20which%20app%20you%20used%20and%20what%20you%20were%20trying%20to%20do." target="_blank" rel="noreferrer">Write in Gmail</a>
+  </div>
+  <p class="note" id="feedback" role="status" data-copied="Copied" data-manual="Select and copy manually." data-hint="Nothing opened? Copy the text, or write in Gmail."></p>
+</details>
 </main>
+<script src="../report.js?v=7f695432dd"></script>
 <footer class="site-footer">
 <div class="wrap foot">
   <a class="lockup foot-logo" href="./" aria-label="HeOCR, home page"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" class="lg-box sw2"></rect><rect x="4" y="4" width="6" height="6" class="lg-h"></rect><rect x="38" y="4" width="6" height="6" class="lg-h"></rect><rect x="4" y="38" width="6" height="6" class="lg-h"></rect><rect x="38" y="38" width="6" height="6" class="lg-h"></rect><path d="M16 18H32V32.5" class="lg-ink sw45"></path><path d="M16 24.5V32.5" class="lg-ink sw45"></path></svg><span dir="ltr">He<b>OCR</b></span></a>

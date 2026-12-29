@@ -1,9 +1,9 @@
-"""Build the "report a problem" pages (report.html, en/report.html). The apps open them for people with no mail program.
+"""Build the "report a problem" pages (report.html, en/report.html). Phones open these pages in the browser.
 
     python3 scripts/build_report.py           # write the pages
     python3 scripts/build_report.py --check   # exit 1 if a page is out of date
 
-There is no form: the person writes from their own mail and sends it themselves.
+The email fallback also works without JavaScript.
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import argparse
 import html
 import sys
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shell  # noqa: E402
@@ -22,40 +22,71 @@ e = html.escape
 
 T = {
     "he": {
-        "title": "דיווח על בעיה", "desc": "איך לדווח במייל על בעיה באפליקציות של HeOCR.",
-        "lede": "משהו לא עובד? כתבו לנו במייל.",
-        "button": "כתיבת מייל", "subject": "בעיה ב־HeOCR",
-        "how": ("איך כותבים", "הכפתור פותח מייל חדש עם השאלות שלמטה. לא נפתח? שלחו מייל מכל מקום שנוח לכם, גם מהדפדפן, אל הכתובת הזאת:"),
-        "what": "מה לכתוב",
-        "questions": ("מה עשיתם?", "מה קרה?", "מה ציפיתם שיקרה?", "באיזו אפליקציה ובאיזו גרסה?", "באיזה מחשב או טלפון?"),
-        "who": "את המיילים קורא צוות HeOCR, בעזרת עוזר בינה מלאכותית (Claude של Anthropic).",
-        "private": ("מה לא לשלוח", "נא לא לצרף מסמכים פרטיים, ולא צילומי מסך שרואים בהם מסמך כזה. ברוב המקרים מספיק לתאר במילים."),
+        "title": "דיווח על בעיה", "desc": "דיווח על בעיה באפליקציות של HeOCR או באתר.",
+        "lede": "כתבו באיזו אפליקציה השתמשתם ומה ניסיתם לעשות.",
+        "what": "מה קרה?", "email": "כתובת מייל לתשובה (לא חובה)",
+        "send": "שליחה", "sending": "שולחים…", "sent": "הדיווח נשלח, תודה! מספר הדיווח",
+        "failed": "לא הצלחנו לאשר שהדיווח נשלח. אפשר לנסות שוב או לשלוח במייל למטה.",
+        "note": "נשלחים רק מה שכתבתם והעובדה שהדיווח הגיע מהאתר.",
+        "who": "צוות HeOCR קורא את הדיווחים בעזרת עוזר בינה מלאכותית.", "privacy": "פרטיות",
+        "alternative": "מעדיפים לשלוח במייל?", "mail": "פתיחה בתוכנת המייל שלי",
+        "gmail": "כתיבה ב־Gmail", "subject": "בעיה ב־HeOCR",
+        "copy": "העתקת הטקסט", "address": "העתקת הכתובת", "copied": "הועתק",
+        "manual": "סמנו והעתיקו ידנית.", "hint": "לא נפתח כלום? אפשר להעתיק את הטקסט או לכתוב ב־Gmail.",
     },
     "en": {
-        "title": "Report a problem", "desc": "How to report a problem in the HeOCR apps by email.",
-        "lede": "Something isn't working? Email us.",
-        "button": "Write an email", "subject": "A problem in HeOCR",
-        "how": ("How to write", "The button opens a new email with the questions below. If nothing opens, write from any mail you use, including in the browser, to this address:"),
-        "what": "What to write",
-        "questions": ("What did you do?", "What happened?", "What did you expect to happen?", "Which app, and which version?", "Which computer or phone?"),
-        "who": "The HeOCR team reads these emails, with the help of an AI assistant (Claude, by Anthropic).",
-        "private": ("What not to send", "Please don't attach private documents, or screenshots that show one. A description in words is usually enough."),
+        "title": "Report a problem", "desc": "Report a problem with a HeOCR app or the website.",
+        "lede": "Tell us which app you used and what you were trying to do.",
+        "what": "What happened?", "email": "Email for a reply (optional)",
+        "send": "Send", "sending": "Sending…", "sent": "Sent, thank you! Report number",
+        "failed": "We couldn’t confirm delivery. Try again or use email below.",
+        "note": "We send only what you enter and the fact that you used this website.",
+        "who": "The HeOCR team reads reports with help from an AI assistant.", "privacy": "Privacy",
+        "alternative": "Prefer email?", "mail": "Open in my mail app",
+        "gmail": "Write in Gmail", "subject": "A problem in HeOCR",
+        "copy": "Copy text", "address": "Copy address", "copied": "Copied",
+        "manual": "Select and copy manually.", "hint": "Nothing opened? Copy the text, or write in Gmail.",
     },
 }
 
 
 def page(lang: str) -> str:
     t = T[lang]
-    body = "\r\n".join(line for q in t["questions"] for line in (q, "")) + "\r\n" + t["private"][1].split(",")[0].rstrip(".") + "."
-    mail = f"mailto:{EMAIL}?subject={quote(t['subject'], safe='')}&body={quote(body, safe='')}"
+    template = t["what"] + "\n\n" + t["lede"]
+    body = template.replace("\n", "\r\n")
+    mail = f"mailto:{EMAIL}?" + urlencode({"subject": t["subject"], "body": body}, quote_via=quote)
+    gmail = "https://mail.google.com/mail/?" + urlencode(
+        {"view": "cm", "fs": "1", "to": EMAIL, "su": t["subject"], "body": body}, quote_via=quote)
+    prefix = shell.prefix(lang)
     return "".join([
         shell.head(lang, e(t["title"]), e(t["desc"]), "report"), shell.header(lang, "report"),
         shell.page_head(e(t["title"]), f'<p class="lede">{e(t["lede"])}</p>'),
-        '<main id="main" class="wrap doc">\n',
-        f'<p style="margin-top:28px"><a class="btn primary" href="{e(mail)}">{e(t["button"])}</a></p>\n',
-        f'<section>\n<h2>{e(t["how"][0])}</h2>\n<p>{e(t["how"][1])}</p>\n<p><strong><bdi dir="ltr">{EMAIL}</bdi></strong></p>\n<p>{e(t["who"])}</p>\n</section>\n',
-        f'<section>\n<h2>{e(t["what"])}</h2>\n<ul>\n' + "".join(f"<li>{e(q)}</li>\n" for q in t["questions"]) + "</ul>\n</section>\n",
-        f'<section>\n<h2>{e(t["private"][0])}</h2>\n<p>{e(t["private"][1])}</p>\n</section>\n</main>\n',
+        f"""<main id="main" class="wrap report">
+<form id="report-form" hidden autocomplete="off">
+  <label for="message">{e(t["what"])}</label>
+  <textarea id="message" dir="auto" rows="5" required maxlength="4000"></textarea>
+  <label for="email">{e(t["email"])}</label>
+  <input id="email" type="email" dir="ltr" maxlength="254" pattern=".+@.+[.].+">
+  <p class="note">{e(t["note"])}</p>
+  <button class="btn primary" type="submit" data-sending="{e(t["sending"])}">{e(t["send"])}</button>
+</form>
+<p id="receipt" role="status" data-sent="{e(t["sent"])}" data-failed="{e(t["failed"])}"></p>
+<p class="note">{e(t["who"])} <a href="privacy.html#reports">{e(t["privacy"])}</a></p>
+<details id="alternative" open>
+  <summary>{e(t["alternative"])}</summary>
+  <p><bdi dir="ltr" id="address">{EMAIL}</bdi></p>
+  <p id="template">{e(template)}</p>
+  <div class="report-actions">
+    <button class="btn" hidden data-copy="address">{e(t["address"])}</button>
+    <button class="btn" hidden data-copy="message">{e(t["copy"])}</button>
+    <a class="btn" id="mail" href="{e(mail)}">{e(t["mail"])}</a>
+    <a class="btn" href="{e(gmail)}" target="_blank" rel="noreferrer">{e(t["gmail"])}</a>
+  </div>
+  <p class="note" id="feedback" role="status" data-copied="{e(t["copied"])}" data-manual="{e(t["manual"])}" data-hint="{e(t["hint"])}"></p>
+</details>
+</main>
+<script src="{prefix}{shell._versioned('report.js')}"></script>
+""",
         shell.footer(lang), shell.tail(lang),
     ])
 
