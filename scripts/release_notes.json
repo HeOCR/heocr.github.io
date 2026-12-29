@@ -767,5 +767,14 @@
   "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.28",
   "he": "בסריקות, heocr מחפש שורות שדולגו בכל עמוד, ומה שלא נקרא בביטחון מופיע ב-unread. אותיות וספרות בקצה של תאי טבלה נקראות בשלמותן, וטבלאות מספרים שעומדות זו מתחת לזו נשארות נפרדות. ב-PDF, פריטי רשימה ומשפטים נשברים פחות לשורות.",
   "en": "On scans, heocr looks on every page for lines that were passed over, and lists those it cannot read surely in unread. Letters and digits at the edge of table cells are read whole, and number tables below each other stay separate. In PDFs, list items and sentences are broken into lines less often."
+ },
+ "heocr-desktop:v0.4.28": {
+  "repo": "heocr-desktop",
+  "tag": "v0.4.28",
+  "date": "2026-12-29",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.28",
+  "he": "טבלאות סרוקות נקראות טוב יותר, פחות שורות הולכות לאיבוד בסריקות, ואפשר לדווח לנו על בעיה ישר מהיישום. קובצי PDF שהאותיות בהם מצוירות כצורות נקראים ביותר מקרים.",
+  "en": "Scanned tables are read better, fewer lines are lost on scans, and you can report a problem to us from the app. PDFs whose letters are drawn as shapes are read in more cases."
  }
 }
