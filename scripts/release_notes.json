@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.43": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.43",
+  "date": "2026-12-29",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.43",
+  "he": "ספר שהוסר יוצא מהספרייה מיד, גם כשאחד הקבצים שלו פתוח בתוכנה אחרת או מסומן לקריאה בלבד. תפריט שלוש הנקודות, ובו ההגדרות והשפה, מופיע גם במסך הספרייה. מספר עמוד שמודפס ממש מתחת לשורה האחרונה מזוהה ככזה ביותר מקרים ולא מצטרף לטקסט; בספר שכבר נקרא, זה חל רק אחרי „קריאה חוזרת”. בייצוא המוכן להגהה נכתב מקף עליון בין מילים בעברית, וקו ארוך נכתב כקו מפריד אחד. סימן הערת שוליים שאחריו נקודה או פסיק מקושר עכשיו להערה שלו בקובץ Word.",
+  "en": "A removed book leaves the library at once, also when one of its files is open in another program or is read-only. The three-dot menu, with the settings and the language, is on the library screen too. A page number printed right under the last row is known as one in more cases and does not join the text; in a book already read, this holds only after “Read again”. In the proofreading-ready export, Hebrew words are joined by a maqaf and a long dash is written as one dash. A footnote mark followed by a full stop or a comma is now linked to its note in the Word file."
+ },
  "heocr-proofreader:v0.1.0-beta.42": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.42",
