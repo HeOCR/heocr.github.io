@@ -776,5 +776,14 @@
   "url": "https://github.com/HeOCR/heocr-desktop/releases/tag/v0.4.28",
   "he": "טבלאות סרוקות נקראות טוב יותר, פחות שורות הולכות לאיבוד בסריקות, ואפשר לדווח לנו על בעיה ישר מהיישום. קובצי PDF שהאותיות בהם מצוירות כצורות נקראים ביותר מקרים.",
   "en": "Scanned tables are read better, fewer lines are lost on scans, and you can report a problem to us from the app. PDFs whose letters are drawn as shapes are read in more cases."
+ },
+ "heocr:v0.4.29": {
+  "repo": "heocr",
+  "tag": "v0.4.29",
+  "date": "2026-12-29",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.29",
+  "he": "ב-Mac או ב-Linux, heocr שהותקן עם pip היה עלול לשלוח ל-Microsoft דיווחי שימוש טכניים דרך הספרייה ONNX Runtime. לא מצאנו בהם תוכן ממסמכים, ומעכשיו הדיווח כבוי. פלט JSON כבר לא נעצר בשגיאה בחלק מטבלאות המספרים הסרוקות.",
+  "en": "On a Mac or on Linux, heocr installed with pip could send technical usage events to Microsoft through the ONNX Runtime library. We found no document content in them, and the reporting is now off. JSON output no longer stops with an error on some scanned number tables."
  }
 }
