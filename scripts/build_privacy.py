@@ -56,8 +56,8 @@ T = {
                 "heocr.github.io is hosted on GitHub Pages, which may log visits under GitHub's privacy statement, and loads its fonts from Google Fonts. The site sets no cookies; your night-mode choice is kept in your browser's local storage only.",
             ]),
             ("Reporting a problem", [
-                "When you press Send, we receive what you wrote and your email address if you gave one for a reply. The desktop app and Proofreader include the app name, version, operating system and processor type shown on the form. The website only adds that you used the site. On a phone the form opens in your browser. We never add document text, filenames or paths.",
-                "We keep the report, its number and the time it arrived in private Cloudflare R2 storage, separate from donated pages. We use your internet address to limit repeated submissions and do not store it. The HeOCR team reads reports with help from an AI assistant (Claude by Anthropic) to fix problems and reply to you.",
+                "When you press Send, we receive what you wrote and your email address if you gave one for a reply. The desktop app and Proofreader include the app name, version, operating system and processor type shown on the form. The website tells us the report came from the site. Each form adds a random code so trying again won’t create a duplicate. On a phone the form opens in your browser. We never add document text, filenames or paths.",
+                "We keep the report, its number and the time it arrived in a private Cloudflare R2 bucket used only for reports. We use your internet address to limit repeated submissions and do not store it. The HeOCR team reads reports with help from an AI assistant (Claude by Anthropic) to fix problems and reply to you.",
                 "If you choose email instead, your mail service opens a draft. Choosing Gmail opens the template in Google’s website. We receive your address, message and any attachments in our Gmail mailbox only when you send the email.",
                 "To ask us to delete a report, email <a href=\"mailto:heocrproject@gmail.com\">heocrproject@gmail.com</a> with the report number or the approximate date you sent it.",
             ]),
@@ -101,8 +101,8 @@ T = {
                 "האתר heocr.github.io מתארח ב־GitHub Pages, שעשוי לרשום ביקורים לפי הצהרת הפרטיות של GitHub, וטוען את הגופנים שלו מ־Google Fonts. האתר אינו שומר עוגיות; הבחירה במצב לילה נשמרת רק באחסון המקומי של הדפדפן.",
             ]),
             ("דיווח על בעיה", [
-                "בלחיצה על „שליחה” אנחנו מקבלים את מה שכתבתם ואת כתובת המייל אם מסרתם אותה לתשובה. אפליקציית המחשב ו־Proofreader מצרפות את שם האפליקציה, הגרסה, מערכת ההפעלה וסוג המעבד שמוצגים בטופס. האתר מוסיף רק שהדיווח הגיע מהאתר. בטלפון הטופס נפתח בדפדפן. אנחנו לא מצרפים טקסט ממסמכים, שמות קבצים או נתיבים.",
-                "הדיווח נשמר עם מספר הדיווח ומועד הקבלה באחסון פרטי של Cloudflare R2, בנפרד מהעמודים שנתרמו. כתובת האינטרנט משמשת להגבלת קצב השליחה ואנחנו לא שומרים אותה. צוות HeOCR קורא את הדיווחים בעזרת עוזר בינה מלאכותית (Claude של Anthropic) כדי לתקן בעיות ולענות לכם.",
+                "בלחיצה על „שליחה” אנחנו מקבלים את מה שכתבתם ואת כתובת המייל אם מסרתם אותה לתשובה. אפליקציית המחשב ו־Proofreader מצרפות את שם האפליקציה, הגרסה, מערכת ההפעלה וסוג המעבד שמוצגים בטופס. האתר מציין שהדיווח הגיע ממנו. כל טופס מוסיף קוד אקראי כדי שניסיון שליחה נוסף לא ייצור דיווח כפול. בטלפון הטופס נפתח בדפדפן. אנחנו לא מצרפים טקסט ממסמכים, שמות קבצים או נתיבים.",
+                "הדיווח נשמר עם מספר הדיווח ומועד הקבלה באחסון פרטי ב־Cloudflare R2 שמיועד רק לדיווחים. כתובת האינטרנט משמשת להגבלת קצב השליחה ואנחנו לא שומרים אותה. צוות HeOCR קורא את הדיווחים בעזרת עוזר בינה מלאכותית (Claude של Anthropic) כדי לתקן בעיות ולענות לכם.",
                 "אם תבחרו לדווח במייל, תיפתח טיוטה בשירות המייל שלכם. בחירה ב־Gmail פותחת את התבנית באתר של Google. רק כשתשלחו את המייל נקבל בתיבת ה־Gmail שלנו את הכתובת שלכם, את ההודעה ואת הקבצים שתצרפו.",
                 "כדי לבקש מחיקה של דיווח, כתבו אל <a href=\"mailto:heocrproject@gmail.com\"><bdi dir=\"ltr\">heocrproject@gmail.com</bdi></a> וציינו את מספר הדיווח או מתי בערך שלחתם אותו.",
             ]),
