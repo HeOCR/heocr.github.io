@@ -12,10 +12,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-02-01.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-02-01.pdf",
    "code": "P-02-01",
    "pages": 2,
-   "bytes": 150041
+   "bytes": 93614
   },
   {
    "id": "P-02-02",
@@ -26,10 +26,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-02-02.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-02-02.pdf",
    "code": "P-02-02",
    "pages": 2,
-   "bytes": 142665
+   "bytes": 107246
   },
   {
    "id": "P-02-03",
@@ -40,10 +40,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-02-03.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-02-03.pdf",
    "code": "P-02-03",
    "pages": 2,
-   "bytes": 170698
+   "bytes": 136863
   },
   {
    "id": "P-02-04",
@@ -54,10 +54,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-02-04.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-02-04.pdf",
    "code": "P-02-04",
    "pages": 2,
-   "bytes": 127520
+   "bytes": 77342
   },
   {
    "id": "P-02-05",
@@ -68,10 +68,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-02-05.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-02-05.pdf",
    "code": "P-02-05",
    "pages": 2,
-   "bytes": 144086
+   "bytes": 94454
   },
   {
    "id": "P-02-06",
@@ -82,10 +82,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-02-06.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-02-06.pdf",
    "code": "P-02-06",
    "pages": 2,
-   "bytes": 165662
+   "bytes": 101592
   },
   {
    "id": "P-02-07",
@@ -96,10 +96,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-02-07.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-02-07.pdf",
    "code": "P-02-07",
    "pages": 2,
-   "bytes": 158565
+   "bytes": 83546
   },
   {
    "id": "P-02-08",
@@ -110,10 +110,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-02-08.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-02-08.pdf",
    "code": "P-02-08",
    "pages": 2,
-   "bytes": 133932
+   "bytes": 84487
   },
   {
    "id": "P-02-09",
@@ -124,10 +124,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-02-09.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-02-09.pdf",
    "code": "P-02-09",
    "pages": 2,
-   "bytes": 167116
+   "bytes": 139816
   },
   {
    "id": "P-02-10",
@@ -138,10 +138,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-02-10.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-02-10.pdf",
    "code": "P-02-10",
    "pages": 2,
-   "bytes": 125103
+   "bytes": 78014
   },
   {
    "id": "P-05-01",
@@ -152,10 +152,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-05-01.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-05-01.pdf",
    "code": "P-05-01",
    "pages": 5,
-   "bytes": 342168
+   "bytes": 222757
   },
   {
    "id": "P-05-02",
@@ -166,10 +166,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-05-02.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-05-02.pdf",
    "code": "P-05-02",
    "pages": 5,
-   "bytes": 306607
+   "bytes": 218367
   },
   {
    "id": "P-05-03",
@@ -180,10 +180,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-05-03.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-05-03.pdf",
    "code": "P-05-03",
    "pages": 5,
-   "bytes": 329285
+   "bytes": 217645
   },
   {
    "id": "P-05-04",
@@ -194,10 +194,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-05-04.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-05-04.pdf",
    "code": "P-05-04",
    "pages": 5,
-   "bytes": 322475
+   "bytes": 186720
   },
   {
    "id": "P-05-05",
@@ -208,10 +208,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-05-05.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-05-05.pdf",
    "code": "P-05-05",
    "pages": 5,
-   "bytes": 315170
+   "bytes": 224257
   },
   {
    "id": "P-05-06",
@@ -222,10 +222,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-05-06.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-05-06.pdf",
    "code": "P-05-06",
    "pages": 5,
-   "bytes": 330673
+   "bytes": 240356
   },
   {
    "id": "P-05-07",
@@ -236,10 +236,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-05-07.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-05-07.pdf",
    "code": "P-05-07",
    "pages": 5,
-   "bytes": 345459
+   "bytes": 254471
   },
   {
    "id": "P-05-08",
@@ -250,10 +250,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-05-08.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-05-08.pdf",
    "code": "P-05-08",
    "pages": 5,
-   "bytes": 309732
+   "bytes": 229000
   },
   {
    "id": "P-05-09",
@@ -264,10 +264,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-05-09.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-05-09.pdf",
    "code": "P-05-09",
    "pages": 5,
-   "bytes": 306780
+   "bytes": 212109
   },
   {
    "id": "P-05-10",
@@ -278,10 +278,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-05-10.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-05-10.pdf",
    "code": "P-05-10",
    "pages": 5,
-   "bytes": 375988
+   "bytes": 264769
   },
   {
    "id": "P-10-01",
@@ -292,10 +292,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-10-01.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-10-01.pdf",
    "code": "P-10-01",
    "pages": 10,
-   "bytes": 575195
+   "bytes": 401929
   },
   {
    "id": "P-10-02",
@@ -306,10 +306,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-10-02.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-10-02.pdf",
    "code": "P-10-02",
    "pages": 10,
-   "bytes": 570220
+   "bytes": 387751
   },
   {
    "id": "P-10-03",
@@ -320,10 +320,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-10-03.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-10-03.pdf",
    "code": "P-10-03",
    "pages": 10,
-   "bytes": 566671
+   "bytes": 400247
   },
   {
    "id": "P-10-04",
@@ -334,10 +334,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-10-04.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-10-04.pdf",
    "code": "P-10-04",
    "pages": 10,
-   "bytes": 526161
+   "bytes": 343930
   },
   {
    "id": "P-10-05",
@@ -348,10 +348,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-10-05.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-10-05.pdf",
    "code": "P-10-05",
    "pages": 10,
-   "bytes": 541673
+   "bytes": 362912
   },
   {
    "id": "P-10-06",
@@ -362,10 +362,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-10-06.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-10-06.pdf",
    "code": "P-10-06",
    "pages": 10,
-   "bytes": 590613
+   "bytes": 424036
   },
   {
    "id": "P-10-07",
@@ -376,10 +376,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-10-07.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-10-07.pdf",
    "code": "P-10-07",
    "pages": 10,
-   "bytes": 620105
+   "bytes": 440579
   },
   {
    "id": "P-10-08",
@@ -390,10 +390,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-10-08.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-10-08.pdf",
    "code": "P-10-08",
    "pages": 10,
-   "bytes": 559805
+   "bytes": 384263
   },
   {
    "id": "P-10-09",
@@ -404,10 +404,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-10-09.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-10-09.pdf",
    "code": "P-10-09",
    "pages": 10,
-   "bytes": 609880
+   "bytes": 415985
   },
   {
    "id": "P-10-10",
@@ -418,10 +418,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-10-10.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-10-10.pdf",
    "code": "P-10-10",
    "pages": 10,
-   "bytes": 696581
+   "bytes": 510061
   },
   {
    "id": "P-15-01",
@@ -432,10 +432,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-15-01.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-15-01.pdf",
    "code": "P-15-01",
    "pages": 15,
-   "bytes": 741143
+   "bytes": 492475
   },
   {
    "id": "P-15-02",
@@ -446,10 +446,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-15-02.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-15-02.pdf",
    "code": "P-15-02",
    "pages": 15,
-   "bytes": 799587
+   "bytes": 561945
   },
   {
    "id": "P-15-03",
@@ -460,10 +460,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-15-03.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-15-03.pdf",
    "code": "P-15-03",
    "pages": 15,
-   "bytes": 811751
+   "bytes": 562924
   },
   {
    "id": "P-15-04",
@@ -474,10 +474,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-15-04.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-15-04.pdf",
    "code": "P-15-04",
    "pages": 15,
-   "bytes": 898968
+   "bytes": 663083
   },
   {
    "id": "P-15-05",
@@ -488,10 +488,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-15-05.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-15-05.pdf",
    "code": "P-15-05",
    "pages": 15,
-   "bytes": 750665
+   "bytes": 526319
   },
   {
    "id": "P-15-06",
@@ -502,10 +502,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-15-06.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-15-06.pdf",
    "code": "P-15-06",
    "pages": 15,
-   "bytes": 815209
+   "bytes": 598022
   },
   {
    "id": "P-15-07",
@@ -516,10 +516,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-15-07.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-15-07.pdf",
    "code": "P-15-07",
    "pages": 15,
-   "bytes": 875533
+   "bytes": 613514
   },
   {
    "id": "P-15-08",
@@ -530,10 +530,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-15-08.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-15-08.pdf",
    "code": "P-15-08",
    "pages": 15,
-   "bytes": 867653
+   "bytes": 605664
   },
   {
    "id": "P-15-09",
@@ -544,10 +544,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-15-09.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-15-09.pdf",
    "code": "P-15-09",
    "pages": 15,
-   "bytes": 824982
+   "bytes": 596377
   },
   {
    "id": "P-15-10",
@@ -558,10 +558,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-15-10.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-15-10.pdf",
    "code": "P-15-10",
    "pages": 15,
-   "bytes": 827835
+   "bytes": 541571
   },
   {
    "id": "P-20-01",
@@ -572,10 +572,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-20-01.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-20-01.pdf",
    "code": "P-20-01",
    "pages": 20,
-   "bytes": 1109894
+   "bytes": 813046
   },
   {
    "id": "P-20-02",
@@ -586,10 +586,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-20-02.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-20-02.pdf",
    "code": "P-20-02",
    "pages": 20,
-   "bytes": 1031397
+   "bytes": 741432
   },
   {
    "id": "P-20-03",
@@ -600,10 +600,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-20-03.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-20-03.pdf",
    "code": "P-20-03",
    "pages": 20,
-   "bytes": 1111065
+   "bytes": 781841
   },
   {
    "id": "P-20-04",
@@ -614,10 +614,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-20-04.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-20-04.pdf",
    "code": "P-20-04",
    "pages": 20,
-   "bytes": 1069382
+   "bytes": 737822
   },
   {
    "id": "P-20-05",
@@ -628,10 +628,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-20-05.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-20-05.pdf",
    "code": "P-20-05",
    "pages": 20,
-   "bytes": 1073567
+   "bytes": 744582
   },
   {
    "id": "P-20-06",
@@ -642,10 +642,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-20-06.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-20-06.pdf",
    "code": "P-20-06",
    "pages": 20,
-   "bytes": 1173492
+   "bytes": 810093
   },
   {
    "id": "P-20-07",
@@ -656,10 +656,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-20-07.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-20-07.pdf",
    "code": "P-20-07",
    "pages": 20,
-   "bytes": 1164548
+   "bytes": 827613
   },
   {
    "id": "P-20-08",
@@ -670,10 +670,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-20-08.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-20-08.pdf",
    "code": "P-20-08",
    "pages": 20,
-   "bytes": 1106781
+   "bytes": 766783
   },
   {
    "id": "P-20-09",
@@ -684,10 +684,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-20-09.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-20-09.pdf",
    "code": "P-20-09",
    "pages": 20,
-   "bytes": 1034652
+   "bytes": 728857
   },
   {
    "id": "P-20-10",
@@ -698,10 +698,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-20-10.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-20-10.pdf",
    "code": "P-20-10",
    "pages": 20,
-   "bytes": 1051086
+   "bytes": 720388
   },
   {
    "id": "P-30-01",
@@ -712,10 +712,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-30-01.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-30-01.pdf",
    "code": "P-30-01",
    "pages": 30,
-   "bytes": 1711912
+   "bytes": 1259638
   },
   {
    "id": "P-30-02",
@@ -726,10 +726,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-30-02.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-30-02.pdf",
    "code": "P-30-02",
    "pages": 30,
-   "bytes": 1582090
+   "bytes": 1168645
   },
   {
    "id": "P-30-03",
@@ -740,10 +740,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-30-03.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-30-03.pdf",
    "code": "P-30-03",
    "pages": 30,
-   "bytes": 1583661
+   "bytes": 1136759
   },
   {
    "id": "P-30-04",
@@ -754,10 +754,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-30-04.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-30-04.pdf",
    "code": "P-30-04",
    "pages": 30,
-   "bytes": 1500683
+   "bytes": 1091764
   },
   {
    "id": "P-30-05",
@@ -768,10 +768,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-30-05.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-30-05.pdf",
    "code": "P-30-05",
    "pages": 30,
-   "bytes": 1497727
+   "bytes": 1094019
   },
   {
    "id": "P-30-06",
@@ -782,10 +782,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-30-06.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-30-06.pdf",
    "code": "P-30-06",
    "pages": 30,
-   "bytes": 1599121
+   "bytes": 1163233
   },
   {
    "id": "P-30-07",
@@ -796,10 +796,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-30-07.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-30-07.pdf",
    "code": "P-30-07",
    "pages": 30,
-   "bytes": 1679980
+   "bytes": 1206012
   },
   {
    "id": "P-30-08",
@@ -810,10 +810,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-30-08.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-30-08.pdf",
    "code": "P-30-08",
    "pages": 30,
-   "bytes": 1567186
+   "bytes": 1127918
   },
   {
    "id": "P-30-09",
@@ -824,10 +824,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-30-09.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-30-09.pdf",
    "code": "P-30-09",
    "pages": 30,
-   "bytes": 1538815
+   "bytes": 1118032
   },
   {
    "id": "P-30-10",
@@ -838,10 +838,10 @@
     "scanner",
     "copier"
    ],
-   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/3c88e8124aa00d950a9c6e6c5e96f62f72390670/print/P-30-10.pdf",
+   "url": "https://huggingface.co/datasets/HeOCR/heocr-contribute-kits/resolve/e4708db79b9aa72ba60907ea6e1c2c6335f5fb91/print/P-30-10.pdf",
    "code": "P-30-10",
    "pages": 30,
-   "bytes": 1412791
+   "bytes": 1003921
   },
   {
    "id": "FB-05-01",
