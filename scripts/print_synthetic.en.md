@@ -2,7 +2,7 @@
 
 **Yes. We trained the same Hebrew print reader twice: once on real lines only, and once on the same real lines plus computer-generated ones. The reader that had both made fewer character errors on both test sets we used. The gain is small, about one error in 500 characters. On the official publications the largest gain was in numbers.**
 
-25 December 2026. The reader that learned from both is heocr-reader-modern v1.1, which HeOCR uses today. The real-only reader was trained for this test and stays unreleased.
+25 December 2026. Updated 30 December 2026: we added [what we tried next](#next). The result and its figures are unchanged. The reader that learned from both is heocr-reader-modern v1.1, which HeOCR still uses in version 0.4.29. The real-only reader was trained for this test and stays unreleased.
 
 ## The result
 
@@ -44,13 +44,22 @@ By kind of image on P-mod-open, only the photos show a difference by themselves:
 - **Generated lines: 333,672**, from invented documents that our generator drew to look like phone photos. Another part was drawn during training, in open fonts. Together, generated lines were 47% of what v1.1 saw.
 - **Apart from the damage described below, everything else was kept the same:** the network, the number of steps (14 million samples) and the mix of real sources.
 
+## What we tried next
+
+After this test we trained two more readers of the same size, on real and generated lines together. This time we added real lines, mostly from official publications, and changed the mix.
+
+- **Official publications:** the first of the two read them better than v1.1, by a small but clear margin. For the second, the gain wasn't clear.
+- **Phone photos of sheets we printed ourselves:** both read them slightly worse than v1.1. Most of the extra errors were spaces.
+
+We don't release a reader that is worse on one kind of page, so v1.1 stays. We compared these readers on our internal development sets, which we use for choosing models, and not on the two test sets above. That's why there are no figures here. More than one thing changed in each training, so this isn't a clean test of real lines against generated ones.
+
 ## What this doesn't show
 
 - **Each reader was trained once.** The gap between two runs of the same recipe is a single example, not a measured spread.
 - **The real-only reader saw each real line about twice as often,** 54 times against 28, because both had the same number of steps.
 - **The hardest damage was not dealt out identically.** Curled pages, side shadows and motion blur went to lines drawn during training in v1.1, and to real lines in the other reader. They reached about 11% and 12% of the samples.
 - **PH1 may favour generated lines a little.** 10 of its 25 pages use typefaces that were first held out for it, and our generator has since drawn some of those.
-- **It says what these generated lines add to these real ones.** It doesn't say whether more real lines could replace them.
+- **It says what these generated lines add to these real ones.** It doesn't say whether more real lines could replace them. The two later readers don't answer that either, because they learned from generated lines too.
 - **Both sets are small.**
 
 ## How we tested
