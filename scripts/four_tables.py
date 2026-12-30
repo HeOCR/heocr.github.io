@@ -80,7 +80,7 @@ TEXT = {
         "release_literature": "{pages} retained unpointed pages and {pointed_pages} pointed pages. The unpointed score uses the smaller set.",
         "literature_uncertainty": "Pointed figures are point estimates without a paired interval.",
         "official_source": "The official publications include public Knesset text. It may have been used in training external readers.",
-        "pending": "in preparation", "not_measured": "not tested",
+        "pending": "in preparation", "not_measured": "not tested", "own_row": "in a row of its own",
         "show": "Show everything tested", "hide": "Show the best of each family",
         "o_note": "In \u201cLetters only, no order\u201d the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
         "office_prefix": "Office documents: ", "lower": "Character errors, lower is better.",
@@ -93,7 +93,7 @@ TEXT = {
         "lit_favours": "Both heocr rows measure the full system: one with the print kind selected, one with default settings. Other families are represented by the reader with the lowest error on the unpointed pages.",
         "notes": "Notes ({n})",
         "c1_v01_order": "P-mod-open v0.1 uses corrected reference line order and line breaks for every reader in the ordered figures. One person made the correction after seeing earlier pooled results, without seeing model output or page-level results. There was no second check. The order-free figures use the original reference lines.",
-        "ours_tag": "print kind chosen", "defaults_tag": "defaults", "ours_old_kind": "Print kind chosen: old print.", "ours_lit_kind": "Print kind chosen: literature; pointed column: pointed.",
+        "ours_tag": "print kind chosen", "defaults_tag": "defaults", "ours_old_kind": "Print kind chosen: old print.", "ours_lit_kind": "Print kind chosen: literature.",
         "ours_old_about": "heocr as a system, with old print named by the user. Its figures on this set are in preparation.",
         "ours_lit_about": "heocr as a system, with literature named by the user: unpointed for one column, pointed for the other. Its figures on these sets are in preparation.",
         "defaults": "{name}, defaults", "best": "Lowest measured error or highest measured recall in this column",
@@ -125,7 +125,7 @@ TEXT = {
         "release_literature": "{pages} עמודים ללא ניקוד שנשארו בסט ו־{pointed_pages} עמודים מנוקדים. הציון ללא ניקוד חושב על הסט המוקטן.",
         "literature_uncertainty": "הנתונים בעמודים המנוקדים הם אומדנים ללא רווח סמך להפרש בין הקוראים.",
         "official_source": "הפרסומים הרשמיים כוללים טקסט פומבי של הכנסת, שעשוי היה לשמש לאימון מנועים חיצוניים.",
-        "pending": "בהכנה", "not_measured": "לא נמדד",
+        "pending": "בהכנה", "not_measured": "לא נמדד", "own_row": "בשורה נפרדת",
         "show": "הצגת כל מה שנבדק", "hide": "הצגת הטוב ביותר מכל משפחה",
         "o_note": "ב\u201eאותיות בלבד, בלי סדר\u201d שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
         "office_prefix": "מסמכי משרד: ", "lower": "שגיאות תווים, נמוך עדיף.",
@@ -138,7 +138,7 @@ TEXT = {
         "lit_favours": "שתי השורות של heocr מתייחסות למערכת המלאה: אחת עם בחירה של סוג הדפוס, ואחת בהגדרות ברירת המחדל. בכל משפחה אחרת מוצג המנוע עם שיעור השגיאות הנמוך ביותר בעמודים ללא ניקוד.",
         "notes": "הערות ({n})",
         "c1_v01_order": "במדדים הכוללים סדר של P-mod-open v0.1, סדר השורות ומעברי השורה בתמלילי הייחוס תוקנו עבור כל המנועים. אדם אחד ערך את התיקון לאחר שראה תוצאות מצטברות קודמות, בלי לראות פלט של מודל או תוצאות לפי עמוד. לא נערכה בדיקה נוספת. המדדים ללא סדר משתמשים בשורות הייחוס המקוריות.",
-        "ours_tag": "סוג הדפוס נבחר", "defaults_tag": "ברירות מחדל", "ours_old_kind": "סוג הדפוס שנבחר: ישן.", "ours_lit_kind": "סוג הדפוס שנבחר: ספרות; בעמודה המנוקדת: מנוקד.",
+        "ours_tag": "סוג הדפוס נבחר", "defaults_tag": "ברירות מחדל", "ours_old_kind": "סוג הדפוס שנבחר: ישן.", "ours_lit_kind": "סוג הדפוס שנבחר: ספרות.",
         "ours_old_about": "heocr כמערכת, כשהמשתמש מציין שזה דפוס ישן. הנתונים שלו על הקבוצה הזו בהכנה.",
         "ours_lit_about": "heocr כמערכת, כשהמשתמש מציין שזו ספרות: ללא ניקוד לעמודה אחת, ומנוקדת לאחרת. הנתונים שלו על הקבוצות האלה בהכנה.",
         "defaults": "{name}, ברירות מחדל", "best": "שיעור השגיאות הנמוך ביותר או שיעור השדות הנכון הגבוה ביותר שנמדדו בעמודה",
@@ -506,13 +506,15 @@ def best_model_row(lang, table_id, columns, entry):
     first = next((figures[c]["value"] for c in columns if "value" in figures[c]), None)
     if entry.get("overlap"):                  # possible overlap with training data: behind the asterisk, as on every row
         about.insert(0, f'<small class="benchmark-fraction">* {e(entry["overlap"][lang])}</small>')
+    if entry.get("difference"):               # against our earlier model, where a lead isn't shown: behind the asterisk too
+        about.insert(0, f'<small class="benchmark-fraction">* {e(entry["difference"][lang])}</small>')
     label = entry["name"][lang] if "name" in entry else BEST_MODEL_LABEL[lang].format(model=model)      # the release and the chosen print kind
     # The Hebrew label starts with "heocr", so its direction is set, not guessed: it reads from the right like the page.
     name = f'<bdi dir="{"rtl" if lang == "he" else "ltr"}">{e(label)}</bdi>'
     return {"id": "heocr-best-model", "name": name, "ours": True, "best_model": True,
-            "family": None, "paid": False, "partial": False, "plain": "heocr", "visible": [], "notes": [], "star": bool(entry.get("overlap")),
+            "family": None, "paid": False, "partial": False, "plain": "heocr", "visible": [], "notes": [], "star": bool(entry.get("overlap") or entry.get("difference")),
             "about": "".join(about), "about_label": main_sets.TEXT[lang]["about"], "figures": figures,
-            "rank": first, "choice_rank": first}
+            "rank": figures[columns[0]].get("value"), "choice_rank": first}
 
 
 def with_best_model(lang, table_id, columns, rows, higher=False):
@@ -729,7 +731,8 @@ def pending_row(lang, name_key, columns, version):
 def reader_cell(lang, row, column, label):
     figure = row["figures"][column]
     if "status" in figure:
-        return f'<td class="num"><span class="pending">{e(TEXT[lang][figure["status"]])}</span></td>'
+        kind = "row-note" if figure["status"] == "own_row" else "pending"
+        return f'<td class="num"><span class="{kind}">{e(TEXT[lang][figure["status"]])}</span></td>'
     extra = figure.get("extra", "")
     if extra.startswith('<small class="benchmark-fraction">'):
         extra = main_sets.icon(label, extra)
@@ -984,6 +987,8 @@ def kept_literature_rows(lang, config, scores, release, data=None):
         return result
 
     row["figures"] = own(figures)
+    if "literature-table" in best_models():   # on the pointed pages our best model has its own row
+        row["figures"]["pointed"] = {"status": "own_row"}
     row["rank"] = row["figures"]["unpointed"]["value"]
     given = own(print_release()["sections"]["literature"]["defaults"])
     return out + [row, defaults_row(lang, "literature", row, given, given["unpointed"]["value"])]
@@ -995,6 +1000,11 @@ def literature_section(lang, config, scores, version, release=None, data=None):
     kept = (release or {}).get("kept", {}).get("literature")
     rows = mark_best(kept_literature_rows(lang, config, scores, release, data) if kept else literature_rows(lang, config, scores, version),
                      columns, config["families"])
+    if kept:
+        rows = with_best_model(lang, "literature-table", columns, rows)     # before the sort values below are read
+        for row in rows:                      # its interval goes to the summary card too, as our other rows' does
+            if row.get("best_model"):
+                row["figures"]["pointed"]["interval"] = best_models()["literature-table"]["figures"]["pointed"]["interval"]
     table = render(lang, "literature-table", t["literature"], columns, [e(t["unpointed"]), e(t["pointed"])],
                    rows, lambda row, c: reader_cell(lang, row, c, rt["cell_more"]), config["families"])
     # each row carries its two figures, so the Show buttons can re-sort the rows on the visible column (script below)

@@ -20,6 +20,8 @@ SECTIONS = ["modern", "wide", "old-books", "literature"]         # UC-W off the 
 SITE_ROWS = "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"      # eval's file with every 0.4.28 figure (restricted-eval #4725)
 WHEEL = "178eb9b8"      # 0.4.28's published wheel
 
+POINTED_MODEL = "heocr-reader-fullypointed v1.0"          # our best model on the pointed pages, a row of its own
+
 
 class FourTablesTest(unittest.TestCase):
     @classmethod
@@ -283,7 +285,9 @@ class FourTablesTest(unittest.TestCase):
             for table in re.findall(r"<table>.*?</table>", wide, re.S):   # one heocr row: this release (Shay 12-09)
                 self.assertEqual([r[1].split(" ")[1] for r in self.rows(table) if r[1].startswith("heocr")], [self.release["kept"]["wide"]["release"]])
             for table in re.findall(r"<table>.*?</table>", literature, re.S):   # the print kind chosen, and the defaults (Shay 12-13, 12-17)
-                self.assertEqual([r[1].split(" ")[1] for r in self.rows(table) if r[1].startswith("heocr")], [self.print_release["version"]] * 2)
+                self.assertEqual([r[1].split(" ")[1] for r in self.rows(table) if r[1].startswith("heocr ")], [self.print_release["version"]] * 2)
+                self.assertEqual([r[1] for r in self.rows(table) if r[1].startswith("heocr-")], [r[1] for r in self.rows(table) if r[1].startswith(POINTED_MODEL)])
+                self.assertEqual(sum(r[1].startswith(POINTED_MODEL) for r in self.rows(table)), 1)
             our_tables = our_tables.replace(wide, "").replace(literature, "")
             own = {key: re.search(rf'<section id="{key}" .*?</section>', our_tables, re.S).group(0) for key in self.own_readers}
             external = html.split('<section id="external-benchmarks"', 1)[1]
@@ -329,7 +333,7 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual("P-mod-open" in note, key == "modern", (lang, key))              # where 0.4.17's text differs from 0.4.16's
                 self.assertEqual("0.4.12" in note, key != "wide", (lang, key))                 # wide: 0.4.28's own figures
                 section = re.sub(r"<[^>]+>", "", self.section(key, lang))
-                ours = [r for r in self.rows(self.section(key, lang)) if "ours" in r[0]]
+                ours = [r for r in self.rows(self.section(key, lang)) if "ours" in r[0] and not r[1].startswith(POINTED_MODEL)]
                 self.assertTrue(ours and all(r[1].startswith({"modern": self.modern_reader, "wide": "heocr 0.4.28"}.get(key, self.print_reader)) for r in ours), (lang, key))
                 self.assertEqual(f.e(note) in section, key == "wide", (lang, key))            # the others have their own release's note
         # every card row is named 0.4.17, names its wheel and says how its output relates to the figures shown, in both languages
@@ -535,7 +539,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertNotIn("wide", self.section("modern").split("<h2>")[0].replace('id="modern" class="wrap domain"', ""))
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
-        allowed = {self.current_reader, self.previous_reader, *self.own_readers.values(), "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
+        allowed = {POINTED_MODEL, self.current_reader, self.previous_reader, *self.own_readers.values(), "heocr 0.4.7", "Rivok Full", "Rivok Lite", "Rivok Paddle", "Tesseract (Best)", "Tesseract (Fast)", "Google Vision",
                    "Google Document AI", "Google Drive", "Claude Haiku 5.5", "OpenAI gpt-6.1-terra", "Gemini 3.8 Flash", "Kraken", "Qwen3-VL-2B",
                    "Mistral OCR 4.1", "DictaRashi", "Gemma 4 31B", "Mishkefet v1 (third-party, non-commercial licence)",
                    "Experimental handwriting reader NC v0.1 (HeOCR, NC licence)", "Experimental handwriting reader v0.1 (HeOCR, commercial licence)", "Handwriting reader NC v1.2 (HeOCR, NC licence)",
@@ -798,7 +802,7 @@ class FourTablesTest(unittest.TestCase):
             tbody = section.split("<tbody>")[1]
             trs = re.findall(r"<tr[^>]*>", tbody)
             self.assertTrue(trs)
-            self.assertEqual(sum("data-u=" not in tr for tr in trs), 1, "only DictaRashi was not run on the unpointed pages")
+            self.assertEqual(sum("data-u=" not in tr for tr in trs), 2, "only DictaRashi and our pointed model were not run on the unpointed pages")
             self.assertTrue(all("data-u=" in tr or "data-p=" in tr for tr in trs))
             self.assertIn("data-p=", tbody)
             self.assertIn("input[name=lit]", self.page_script(lang))
@@ -836,7 +840,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual(round(self.release["kept"]["literature"]["ours"]["0.4.12"]["unpointed"]["value"], 2), 3.88)    # its own entry stays
         self.assertEqual({kept[c]["value"] for c in ("unpointed", "by_book")}, {cells[f"pby-h-open|{f.HEOCR}|consonantal"]["value"]})
         for lang, tags in (("en", ("print kind chosen", "defaults")), ("he", ("סוג הדפוס נבחר", "ברירות מחדל"))):
-            for section, wanted in (("old-books", (["12.64%"], ["13.70%"])), ("literature", (["4.02%", "11.76%"], ["4.60%", "11.76%"]))):
+            for section, wanted in (("old-books", (["12.64%"], ["13.70%"])), ("literature", (["4.02%", f.TEXT[lang]["own_row"]], ["4.60%", "11.76%"], [f.TEXT[lang]["not_measured"], "11.47%"]))):
                 ours = [r for r in self.rows(self.section(section, lang)) if "ours" in r[0]]
                 self.assertEqual([self.values(r[3]) for r in ours], [list(w) for w in wanted], (lang, section))
                 for row, tag in zip(ours, tags):
@@ -848,8 +852,17 @@ class FourTablesTest(unittest.TestCase):
                 row = glance.split(f'id="xso-{key}">', 1)[1].split("</summary>", 1)[0]
                 self.assertIn(chosen, row.split('class="xs-row-name"', 1)[0])
                 self.assertIn(value, row.split('class="xs-defaults"', 1)[1].split("</span>", 1)[0])
-            row = glance.split('id="xso-literature-pointed">', 1)[1].split("</summary>", 1)[0]                  # both rows give the same figure
-            self.assertNotIn("xs-defaults", row)
+            card = glance.split('id="xso-literature-pointed">', 1)[1]                  # restricted-eval #4872: our best model leads the card
+            row = card.split("</summary>", 1)[0]
+            self.assertIn("11.47%", row.split('class="xs-row-name"', 1)[0])
+            self.assertIn("11.76%", row.split('class="xs-defaults"', 1)[1].split("</span>", 1)[0])
+            self.assertNotIn("heocr 0.4.28, ", card.split("</li>", 1)[0])              # it took the place of the row with the kind chosen
+            pointed = next(r for r in self.rows(self.section("literature", lang)) if r[1].startswith(POINTED_MODEL))
+            self.assertIn('class="star"', pointed[2])                                  # a lead over our earlier model isn't shown, both halves given
+            for figure in ("−0.27", "−0.51", "+0.08", "12.37%", "12.01%"):
+                self.assertIn(figure, pointed[2])
+            self.assertIn("7.85–14.74%", re.sub(r"<[^>]+>", "", pointed[3]))
+            self.assertNotIn("--ocr-model", pointed[2])                                # no release has an option for it yet
         for lang in ("en", "he"):
             note = f.e(columns["official"]["all_lines_note"][lang])                # every line counted: once, on the ordered measure
             self.assertEqual(self.pages[lang].count(note), 1)
@@ -894,8 +907,8 @@ class FourTablesTest(unittest.TestCase):
         self.assertTrue(self.values(old[3])[0].startswith(f"{value:.2f}%"), self.values(old[3]))
         for lang in self.pages:
             _, _, label, cells = next(r for r in self.rows(self.section("literature", lang)) if "ours" in r[0])
-            values = [self.release["sets"]["literature"][column]["value"] for column in ("unpointed", "pointed")]
-            self.assertEqual(self.values(cells), [f"{value:.2f}%" for value in values])
+            values = [self.release["sets"]["literature"][column]["value"] for column in ("unpointed",)]
+            self.assertEqual(self.values(cells), [f"{values[0]:.2f}%", f.TEXT[lang]["own_row"]])
             self.assertNotIn("figure-tag", cells)
             self.assertNotIn("model alone", label)
 
@@ -941,7 +954,7 @@ class FourTablesTest(unittest.TestCase):
                 self.assertNotIn("historical-benchmark", html)
                 self.assertEqual(html.count("<table"), 1)
                 self.assertIn(str(kept["earlier_pages"]), html)
-                ours = {r[1].split(" ")[1]: r for r in reversed(self.rows(html)) if "ours" in r[0]}      # the row with the print kind chosen
+                ours = {r[1].split(" ")[1]: r for r in reversed(self.rows(html)) if "ours" in r[0] and not r[1].startswith(POINTED_MODEL)}      # the row with the print kind chosen
                 self.assertEqual(sorted(ours), [self.print_release["version"]])
                 self.assertNotIn("identical text" if lang == "en" else "טקסט זהה", html)
                 caveat = self.config["sets"]["pby-h-open"]["view_notes"][f'heocr-{self.release["previous_version"]}'][0][lang]
@@ -1012,7 +1025,7 @@ class FourTablesTest(unittest.TestCase):
         head = re.search(r"<thead>.*?</thead>", old, re.S).group(0)
         self.assertEqual(len(re.findall('<th scope="col">', head)), 2)
         self.assertIn("All lines: ", old)
-        for key, kind in (("old-books", "Print kind chosen: old print."), ("literature", "literature; pointed column: pointed.")):
+        for key, kind in (("old-books", "Print kind chosen: old print."), ("literature", "Print kind chosen: literature.")):
             label = next(r[2] for r in self.rows(self.section(key)) if "ours" in r[0])
             self.assertIn('<span class="reader-access row-tag">print kind chosen</span>', label)
             self.assertIn(kind, label.split("<details")[1])

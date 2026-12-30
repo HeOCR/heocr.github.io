@@ -846,6 +846,9 @@ details.show-all[open] .when-open { display: inline; }
 #wide:has(#wide-measure-P:checked) .view[data-measure="P"], #wide:has(#wide-measure-O:checked) .view[data-measure="O"] { display: block; }
 #literature:has(#lit-unpointed:checked) #literature-table :is(th, td):nth-child(3) { display: none; }
 #literature:has(#lit-pointed:checked) #literature-table :is(th, td):nth-child(2) { display: none; }
+/* one of our rows with no figure in the column shown stands down: another of our rows gives that column */
+#literature:has(#lit-unpointed:checked) #literature-table tr.ours:not([data-u]),
+#literature:has(#lit-pointed:checked) #literature-table tr.ours:not([data-p]) { display: none; }
 @supports not selector(:has(*)) { #literature .controls { display: none; } }
 @supports not selector(:has(*)) { #wide .controls { display: none; } #wide .view, #wide .view-title { display: block; } }
 .external-benchmarks > summary { display: flex; align-items: center; gap: 6px; width: fit-content; min-height: 36px; margin-block-end: 10px;

@@ -209,6 +209,34 @@
           "evaluations": 51
         }
       }
+    },
+    "literature-table": {
+      "model": "heocr-reader-fullypointed",
+      "version": "1.0",
+      "source_sha256": "d4fd895298dcb0bfb868dc7413edbbe28b8fd29eff387cbc2a23dd1cfbbc7338",
+      "interval_places": 2,
+      "name": {
+        "en": "heocr-reader-fullypointed v1.0",
+        "he": "heocr-reader-fullypointed v1.0"
+      },
+      "settings": {
+        "en": "The model alone for the whole set, inside heocr 0.4.29 with pointed print chosen. On Hugging Face: HeOCR/heocr-reader-fullypointed (file SHA-256 e9adb829…). No heocr release has an option that loads this model yet.",
+        "he": "המודל לבדו על כל הקבוצה, בתוך heocr 0.4.29 עם בחירה בדפוס מנוקד. המודל ב־Hugging Face:‏ HeOCR/heocr-reader-fullypointed (קובץ SHA-256 e9adb829…). עדיין אין גרסה של heocr עם אפשרות שטוענת את המודל הזה."
+      },
+      "difference": {
+        "en": "Against heocr-reader-pointed v2.0 in the same run (11.74%): −0.27 points, 95% interval −0.51 to +0.08, so a lead isn't shown. In the letters alone it has slightly more errors: 12.37% against 12.01%.",
+        "he": "מול heocr-reader-pointed v2.0 באותה ריצה (11.74%): הפרש של ‎−0.27 נקודות, רווח סמך 95% מ־‎−0.51 עד ‎+0.08, ולכן לא הוכח יתרון. באותיות לבדן יש בו מעט יותר שגיאות: 12.37% מול 12.01%."
+      },
+      "figures": {
+        "pointed": {
+          "value": 11.47,
+          "interval": [
+            7.85,
+            14.74
+          ],
+          "evaluations": 57
+        }
+      }
     }
   }
 }
