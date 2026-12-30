@@ -61,7 +61,7 @@ TEXT = {
         "modern": "Modern documents", "old": "Old books", "literature": "Literature",
         "docs": "Documents", "measure": "What is measured",
         "choice_all": "All", "choice_office": "Office documents (PH1)", "choice_official": "Official publications (P-mod-open)", "choice_hard": "Photos in hard conditions (PS-v1)",
-        "measure_P": "Full reading, order included", "measure_O": "Letters only, no order",
+        "measure_P": "Full reading, order included", "measure_O": "Order and spaces ignored",
         "col_all": "All", "col_photo": "Photographed", "col_scan": "Scanned", "col_digital": "Digital", "col_flat": "Flat", "col_angle": "Angle", "col_crumpled": "Crumpled", "col_lowlight": "Dark",
         "count": "{pages} printed pages, {images} images.",
         "as_published": "The set's figures as published.",
@@ -82,7 +82,7 @@ TEXT = {
         "official_source": "The official publications include public Knesset text. It may have been used in training external readers.",
         "pending": "in preparation", "not_measured": "not tested", "own_row": "in a row of its own",
         "show": "Show everything tested", "hide": "Show the best of each family",
-        "o_note": "In \u201cLetters only, no order\u201d the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
+        "o_note": "In \u201cOrder and spaces ignored\u201d the reference lines are first put in the order the reader read them, and spaces are ignored: line order and word spacing don't count.",
         "office_prefix": "Office documents: ", "lower": "Character errors, lower is better.",
         "old_line": "{pages} pages of old print; character errors, lower is better. Unpointed text only: the set's pages and regions are unpointed body text.",
         "literature_line": "{pages} pages, unpointed and pointed; character errors, lower is better.",
@@ -106,7 +106,7 @@ TEXT = {
         "modern": "מסמכים מודרניים", "old": "ספרים ישנים", "literature": "ספרות",
         "docs": "מסמכים", "measure": "מה נמדד",
         "choice_all": "הכול", "choice_office": "מסמכי משרד (PH1)", "choice_official": "פרסומים רשמיים (P-mod-open)", "choice_hard": "צילום בתנאים קשים (PS-v1)",
-        "measure_P": "קריאה מלאה, כולל סדר", "measure_O": "אותיות בלבד, בלי סדר",
+        "measure_P": "קריאה מלאה, כולל סדר", "measure_O": "בלי סדר ורווחים",
         "col_all": "הכול", "col_photo": "צילום", "col_scan": "סריקה", "col_digital": "דיגיטלי", "col_flat": "שטוח", "col_angle": "בזווית", "col_crumpled": "מקומט", "col_lowlight": "חשוך",
         "count": "{pages} עמודים מודפסים, {images} תמונות.",
         "as_published": "נתוני הקבוצה כפי שפורסמו.",
@@ -127,7 +127,7 @@ TEXT = {
         "official_source": "הפרסומים הרשמיים כוללים טקסט פומבי של הכנסת, שעשוי היה לשמש לאימון מנועים חיצוניים.",
         "pending": "בהכנה", "not_measured": "לא נמדד", "own_row": "בשורה נפרדת",
         "show": "הצגת כל מה שנבדק", "hide": "הצגת הטוב ביותר מכל משפחה",
-        "o_note": "ב\u201eאותיות בלבד, בלי סדר\u201d שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
+        "o_note": "ב\u201eבלי סדר ורווחים\u201d שורות הייחוס מסודרות תחילה לפי הסדר שבו המנוע קרא אותן, והרווחים לא נספרים: סדר השורות והרווחים בין המילים לא משפיעים.",
         "office_prefix": "מסמכי משרד: ", "lower": "שגיאות תווים, נמוך עדיף.",
         "old_line": "{pages} עמודים בדפוס ישן; שגיאות תווים, נמוך עדיף. טקסט ללא ניקוד בלבד: העמודים והאזורים שנבדקו הם גוף טקסט ללא ניקוד.",
         "literature_line": "{pages} עמודים, ללא ניקוד ומנוקד; שגיאות תווים, נמוך עדיף.",
@@ -167,9 +167,9 @@ OPEN_BOARD = {"he": '<p class="note"><a href="open-leaderboard.html">הלוח ה
               "en": '<p class="note"><a href="open-leaderboard.html">Open leaderboard</a>: scores on public sets, and anyone can submit a reader.</p>'}
 NEWEST_VERSION = {
     "he": '<p class="note">עודכן ב־<bdi dir="ltr">26.12.2026</bdi>. בכל שורה כתובה הגרסה שנמדדה. '
-          'הגרסה החדשה ביותר היא <bdi dir="ltr">heocr 0.4.28</bdi>.</p>',
+          'הגרסה החדשה ביותר היא <bdi dir="ltr">heocr 0.4.29</bdi>.</p>',
     "en": '<p class="note">Updated 26 December 2026. Each row names the version that was measured. The newest version '
-          'is heocr 0.4.28.</p>',
+          'is heocr 0.4.29.</p>',
 }
 
 

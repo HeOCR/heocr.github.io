@@ -1,30 +1,30 @@
 {
   "schema": "heocr.print_release.v1",
-  "version": "0.4.28",
+  "version": "0.4.29",
   "source": {
-    "path": "heocr-restricted-eval/preregistration/heocr_0428_full_read_2026-12-28/results/heocr-0428-site-rows.json",
-    "sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
+    "path": "heocr-restricted-eval/preregistration/heocr_0429_full_read_2026-12-29/results/heocr-0429-site-rows.json",
+    "sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
   },
   "about": "heocr's own release and its row with default settings on old books (P-hist-open) and literature (PBY-H). The rows with the print kind chosen are in main-tables.json and release-0.4.12.json (kept).",
   "sections": {
     "old-books": {
       "chosen_note": {
-        "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…). In the app: choose \"Old print\" in the model menu. Command line: heocr --download-model old-print ; heocr FILE --ocr-model old-print",
-        "he": "{{heocr 0.4.28}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 178eb9b8…}}). באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: {{heocr --download-model old-print ; heocr FILE --ocr-model old-print}}"
+        "en": "heocr 0.4.29 (the published wheel, SHA-256 3e45ff14…). In the app: choose \"Old print\" in the model menu. Command line: heocr --download-model old-print ; heocr FILE --ocr-model old-print",
+        "he": "{{heocr 0.4.29}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 3e45ff14…}}). באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: {{heocr --download-model old-print ; heocr FILE --ocr-model old-print}}"
       },
       "defaults_note": {
-        "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…). Default settings, no print kind chosen.",
-        "he": "{{heocr 0.4.28}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 178eb9b8…}}). הגדרות ברירת המחדל, בלי לבחור את סוג הדפוס."
+        "en": "heocr 0.4.29 (the published wheel, SHA-256 3e45ff14…). Default settings, no print kind chosen.",
+        "he": "{{heocr 0.4.29}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 3e45ff14…}}). הגדרות ברירת המחדל, בלי לבחור את סוג הדפוס."
       },
       "defaults": {
         "filtered": {
-          "evaluations": 48,
+          "evaluations": 50,
           "interval": [
             8.46,
             18.64
           ],
           "source": {
-            "path": "heocr-restricted-eval/preregistration/heocr_0428_full_read_2026-12-28/results/heocr-0428-site-rows.json",
+            "path": "heocr-restricted-eval/preregistration/heocr_0429_full_read_2026-12-29/results/heocr-0429-site-rows.json",
             "pointers": {
               "interval": [
                 "/sets/historical_print/defaults/interval/0",
@@ -33,18 +33,18 @@
               "scale": 1,
               "value": "/sets/historical_print/defaults/value"
             },
-            "sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
+            "sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
           },
           "value": 13.7
         },
         "all": {
-          "evaluations": 48,
+          "evaluations": 50,
           "interval": [
             8.47,
             18.84
           ],
           "source": {
-            "path": "heocr-restricted-eval/preregistration/heocr_0428_full_read_2026-12-28/results/heocr-0428-site-rows.json",
+            "path": "heocr-restricted-eval/preregistration/heocr_0429_full_read_2026-12-29/results/heocr-0429-site-rows.json",
             "pointers": {
               "interval": [
                 "/sets/historical_print/defaults_all_lines/interval/0",
@@ -53,7 +53,7 @@
               "scale": 1,
               "value": "/sets/historical_print/defaults_all_lines/value"
             },
-            "sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
+            "sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
           },
           "value": 13.88
         }
@@ -61,22 +61,22 @@
     },
     "literature": {
       "chosen_note": {
-        "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…). Unpointed: In the app: choose \"Literature\" in the model menu. Command line: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature.",
-        "he": "{{heocr 0.4.28}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 178eb9b8…}}). ללא ניקוד: באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: {{heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature}}."
+        "en": "heocr 0.4.29 (the published wheel, SHA-256 3e45ff14…). Unpointed: In the app: choose \"Literature\" in the model menu. Command line: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature.",
+        "he": "{{heocr 0.4.29}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 3e45ff14…}}). ללא ניקוד: באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: {{heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature}}."
       },
       "defaults_note": {
-        "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…). Default settings, no print kind chosen. On the pointed pages the text is the same with \"Pointed\" chosen in the app's model menu, or with heocr --download-model pointed ; heocr FILE --ocr-model pointed.",
-        "he": "{{heocr 0.4.28}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 178eb9b8…}}). הגדרות ברירת המחדל, בלי לבחור את סוג הדפוס. בעמודים המנוקדים מתקבל אותו טקסט גם כשבוחרים „דפוס מנוקד” בתפריט „קריאה עם”, או עם {{heocr --download-model pointed ; heocr FILE --ocr-model pointed}}."
+        "en": "heocr 0.4.29 (the published wheel, SHA-256 3e45ff14…). Default settings, no print kind chosen. On the pointed pages the text is the same with \"Pointed\" chosen in the app's model menu, or with heocr --download-model pointed ; heocr FILE --ocr-model pointed.",
+        "he": "{{heocr 0.4.29}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 3e45ff14…}}). הגדרות ברירת המחדל, בלי לבחור את סוג הדפוס. בעמודים המנוקדים מתקבל אותו טקסט גם כשבוחרים „דפוס מנוקד” בתפריט „קריאה עם”, או עם {{heocr --download-model pointed ; heocr FILE --ocr-model pointed}}."
       },
       "defaults": {
         "unpointed": {
-          "evaluations": 48,
+          "evaluations": 50,
           "interval": [
-            2.14,
-            7.6
+            2.05,
+            7.53
           ],
           "source": {
-            "path": "heocr-restricted-eval/preregistration/heocr_0428_full_read_2026-12-28/results/heocr-0428-site-rows.json",
+            "path": "heocr-restricted-eval/preregistration/heocr_0429_full_read_2026-12-29/results/heocr-0429-site-rows.json",
             "pointers": {
               "interval": [
                 "/sets/literature_unpointed/defaults/interval/0",
@@ -85,18 +85,18 @@
               "scale": 1,
               "value": "/sets/literature_unpointed/defaults/value"
             },
-            "sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
+            "sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
           },
-          "value": 4.6
+          "value": 4.52
         },
         "by_book": {
-          "evaluations": 48,
+          "evaluations": 50,
           "interval": [
-            1.96,
+            1.94,
             9.07
           ],
           "source": {
-            "path": "heocr-restricted-eval/preregistration/heocr_0428_full_read_2026-12-28/results/heocr-0428-site-rows.json",
+            "path": "heocr-restricted-eval/preregistration/heocr_0429_full_read_2026-12-29/results/heocr-0429-site-rows.json",
             "pointers": {
               "interval": [
                 "/sets/literature_unpointed/defaults_by_book/interval/0",
@@ -105,18 +105,18 @@
               "scale": 1,
               "value": "/sets/literature_unpointed/defaults_by_book/value"
             },
-            "sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
+            "sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
           },
-          "value": 4.6
+          "value": 4.52
         },
         "pointed": {
-          "evaluations": 56,
+          "evaluations": 59,
           "interval": [
-            8.02,
+            8.01,
             15.17
           ],
           "source": {
-            "path": "heocr-restricted-eval/preregistration/heocr_0428_full_read_2026-12-28/results/heocr-0428-site-rows.json",
+            "path": "heocr-restricted-eval/preregistration/heocr_0429_full_read_2026-12-29/results/heocr-0429-site-rows.json",
             "pointers": {
               "interval": [
                 "/sets/literature_pointed/niqqud_kept/interval/0",
@@ -125,9 +125,9 @@
               "scale": 1,
               "value": "/sets/literature_pointed/niqqud_kept/value"
             },
-            "sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
+            "sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
           },
-          "value": 11.76
+          "value": 11.74
         }
       }
     }

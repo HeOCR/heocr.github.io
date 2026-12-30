@@ -35,8 +35,8 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.28",
-     "he": "heocr 0.4.28"
+     "en": "heocr 0.4.29",
+     "he": "heocr 0.4.29"
     },
     "cells": [
      {
@@ -45,7 +45,7 @@
        0.0,
        2.4
       ],
-      "evaluations": 19
+      "evaluations": 20
      },
      {
       "value": 1.71,
@@ -53,7 +53,7 @@
        0.2,
        3.2
       ],
-      "evaluations": 19
+      "evaluations": 20
      },
      {
       "value": 3.08,
@@ -61,15 +61,15 @@
        0.71,
        9.48
       ],
-      "evaluations": 19
+      "evaluations": 20
      }
     ],
     "ours": true,
     "note": {
-     "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs).",
-     "he": "heocr 0.4.28 (קובץ ה־wheel שפורסם, SHA-256 178eb9b8…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs)."
+     "en": "heocr 0.4.29 (the published wheel, SHA-256 3e45ff14…), reading the files themselves with OCR and conversion off (-f json --no-ocr --no-convert --no-repairs).",
+     "he": "heocr 0.4.29 (קובץ ה־wheel שפורסם, SHA-256 3e45ff14…), קוראת את הקבצים עצמם בלי OCR ובלי המרה (-f json --no-ocr --no-convert --no-repairs)."
     },
-    "source_sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383"
+    "source_sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
    },
    {
     "name": {
@@ -100,8 +100,8 @@
      }
     ],
     "note": {
-     "en": "unstructured 0.27.39.",
-     "he": "unstructured 0.27.39."
+     "en": "unstructured 0.27.39 leaves slide notes out unless it's told to include them (include_slide_notes). We ran it with its defaults. The main figures here don't count slide notes.",
+     "he": "unstructured 0.27.39 לא כולל את הערות השקופיות אלא אם מבקשים ממנו לכלול אותן (include_slide_notes). הרצנו אותו בהגדרות ברירת המחדל שלו. הנתונים העיקריים כאן לא סופרים את הערות השקופיות."
     }
    },
    {
@@ -375,8 +375,8 @@
   ],
   "notes": [
    {
-    "en": "Tables: heocr 0.4.28 placed 100% / 100% / 83.4% of table cells correctly (F1, Word / PowerPoint / Excel).",
-    "he": "טבלאות: heocr 0.4.28 מיקם נכון 100% / 100% / 83.4% מתאי הטבלאות (F1‏, Word / PowerPoint / Excel)."
+    "en": "Tables: heocr 0.4.29 placed 100% / 100% / 83.4% of table cells correctly (F1, Word / PowerPoint / Excel).",
+    "he": "טבלאות: heocr 0.4.29 מיקם נכון 100% / 100% / 83.4% מתאי הטבלאות (F1‏, Word / PowerPoint / Excel)."
    },
    {
     "en": "With only 17 files from three publishers the intervals are wide; formats and the two routes (file and converted PDF) are never pooled.",
@@ -387,6 +387,6 @@
     "he": "שגיאת תווים יכולה לעבור 100% כשהמנוע מוסיף טקסט שאינו בקובץ."
    }
   ],
-  "release": "0.4.28"
+  "release": "0.4.29"
  }
 }
