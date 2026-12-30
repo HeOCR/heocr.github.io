@@ -16,7 +16,7 @@ import shell
 
 e = html.escape
 ROOT = Path(__file__).resolve().parents[1]
-CONTACT = "heocrproject@gmail.com"
+CONTACT = "contact@heocr.org"
 GITHUB = "https://github.com/HeOCR"
 PYPI = "https://pypi.org/project/heocr/"
 
