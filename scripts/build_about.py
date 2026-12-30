@@ -103,8 +103,8 @@ T = {
                     f'An iPhone app is in preparation. See <a href="download.html">Download</a>.',
                 ]),
                 ("people-and-agents", "People and agents", [
-                    "HeOCR is built by one person directing AI coding agents. The agents write most of the code, run the experiments and prepare the "
-                    "releases. A person makes the decisions on data sources, rights, evaluation and what is released.",
+                    "HeOCR is a community project that makes heavy use of AI coding agents: they write most of the code, run experiments and prepare "
+                    "releases. People decide on data sources, rights, evaluation and what is released.",
                 ]),
             ],
         },
@@ -192,8 +192,8 @@ T = {
                     f'אפליקציה לאייפון בהכנה. ראו <a href="download.html">הורדה</a>.',
                 ]),
                 ("people-and-agents", "אנשים וסוכנים", [
-                    "HeOCR נבנה בידי אדם אחד שמכוון סוכני קוד של בינה מלאכותית. הסוכנים כותבים את רוב הקוד, מריצים את הניסויים ומכינים את הגרסאות. "
-                    "את ההחלטות על מקורות הנתונים, הזכויות, ההערכה ומה מתפרסם מקבל אדם.",
+                    "HeOCR הוא פרויקט קהילתי שנעזר הרבה בסוכני קוד של בינה מלאכותית: הם כותבים את רוב הקוד, מריצים ניסויים ומכינים גרסאות. "
+                    "את ההחלטות על מקורות הנתונים, הזכויות, ההערכה ומה מתפרסם מקבלים אנשים.",
                 ]),
             ],
         },
