@@ -44,10 +44,10 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.28",
-     "he": "heocr 0.4.28"
+     "en": "heocr 0.4.29",
+     "he": "heocr 0.4.29"
     },
-    "source_sha256": "2a620afca9d46730cb86a6a02aa5c224187e6246cb87ca4db9e97d3c0e78c383",
+    "source_sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f",
     "cells": [
      {
       "value": 2.97,
@@ -55,7 +55,7 @@
        1.25,
        5.24
       ],
-      "evaluations": 20
+      "evaluations": 21
      },
      {
       "value": 93.77,
@@ -63,7 +63,7 @@
        83.08,
        99.17
       ],
-      "evaluations": 20
+      "evaluations": 21
      },
      {
       "value": 95.97,
@@ -71,7 +71,7 @@
        92.12,
        98.63
       ],
-      "evaluations": 20
+      "evaluations": 21
      },
      {
       "value": 76.24,
@@ -79,12 +79,12 @@
        65.58,
        85.59
       ],
-      "evaluations": 20
+      "evaluations": 21
      }
     ],
     "note": {
-     "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…). The text is the same as that of heocr 0.4.27; in 10 of the 40 files some line breaks differ. Default settings, output as Markdown (--format markdown). No document gave an empty output or failed.",
-     "he": "heocr 0.4.28 (קובץ ה־wheel שפורסם, SHA-256 178eb9b8…). הטקסט זהה לזה של heocr 0.4.27; ב־10 מתוך 40 הקבצים חלק ממעברי השורה שונים. בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown). אף מסמך לא נתן פלט ריק או נכשל."
+     "en": "heocr 0.4.29 (the published wheel, SHA-256 3e45ff14…). Default settings, output as Markdown (--format markdown). No document gave an empty output or failed.",
+     "he": "heocr 0.4.29 (קובץ ה־wheel שפורסם, SHA-256 3e45ff14…). בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown). אף מסמך לא נתן פלט ריק או נכשל."
     },
     "ours": true
    },
@@ -443,6 +443,6 @@
     "he": "מספרים שנמצאו סופר כל מספר בטקסט הנכון, יחד על פני כל המסמכים."
    }
   ],
-  "release": "0.4.28"
+  "release": "0.4.29"
  }
 }

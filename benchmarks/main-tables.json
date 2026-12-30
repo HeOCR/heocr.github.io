@@ -1156,7 +1156,7 @@
       }
     },
     "p-hist-open|heocr-0.4.12|all": {
-      "evaluations": 48,
+      "evaluations": 50,
       "interval": [
         7.72,
         17.39
@@ -1176,7 +1176,7 @@
       "value": 12.83
     },
     "p-hist-open|heocr-0.4.12|filtered": {
-      "evaluations": 48,
+      "evaluations": 50,
       "interval": [
         7.79,
         17.08
@@ -1236,64 +1236,64 @@
       "value": 7.223757885037919
     },
     "pby-h-open|heocr-0.4.12|consonantal": {
-      "evaluations": 48,
-      "interval": [
-        1.72,
-        6.8
-      ],
-      "source": {
-        "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
-        "pointers": {
-          "interval": [
-            "/pby_h_unpointed_55/chosen_literature/ci95_by_work/0",
-            "/pby_h_unpointed_55/chosen_literature/ci95_by_work/1"
-          ],
-          "scale": 1,
-          "value": "/pby_h_unpointed_55/chosen_literature/cer"
-        },
-        "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
-      },
-      "value": 4.02
-    },
-    "pby-h-open|heocr-0.4.12|consonantal_book": {
-      "evaluations": 48,
+      "evaluations": 50,
       "interval": [
         1.64,
+        6.76
+      ],
+      "source": {
+        "path": "heocr-restricted-eval/preregistration/heocr_0429_full_read_2026-12-29/results/heocr-0429-site-rows.json",
+        "pointers": {
+          "interval": [
+            "/sets/literature_unpointed/literature_chosen/interval/0",
+            "/sets/literature_unpointed/literature_chosen/interval/1"
+          ],
+          "scale": 1,
+          "value": "/sets/literature_unpointed/literature_chosen/value"
+        },
+        "sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
+      },
+      "value": 3.94
+    },
+    "pby-h-open|heocr-0.4.12|consonantal_book": {
+      "evaluations": 50,
+      "interval": [
+        1.6,
         8.51
       ],
       "source": {
-        "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
+        "path": "heocr-restricted-eval/preregistration/heocr_0429_full_read_2026-12-29/results/heocr-0429-site-rows.json",
         "pointers": {
           "interval": [
-            "/pby_h_unpointed_55/chosen_literature/ci95_by_book/0",
-            "/pby_h_unpointed_55/chosen_literature/ci95_by_book/1"
+            "/sets/literature_unpointed/literature_chosen_by_book/interval/0",
+            "/sets/literature_unpointed/literature_chosen_by_book/interval/1"
           ],
           "scale": 1,
-          "value": "/pby_h_unpointed_55/chosen_literature/cer"
+          "value": "/sets/literature_unpointed/literature_chosen_by_book/value"
         },
-        "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
+        "sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
       },
-      "value": 4.02
+      "value": 3.94
     },
     "pby-h-pointed|heocr-0.4.12|niqqud_kept": {
-      "evaluations": 56,
+      "evaluations": 59,
       "interval": [
-        8.02,
+        8.01,
         15.17
       ],
       "source": {
-        "path": "heocr-restricted-eval/preregistration/heocr_0425_full_refresh_2026-12-24/results/FIGURES-8.json",
+        "path": "heocr-restricted-eval/preregistration/heocr_0429_full_read_2026-12-29/results/heocr-0429-site-rows.json",
         "pointers": {
           "interval": [
-            "/pby_h_pointed_24/ci95/0",
-            "/pby_h_pointed_24/ci95/1"
+            "/sets/literature_pointed/niqqud_kept/interval/0",
+            "/sets/literature_pointed/niqqud_kept/interval/1"
           ],
           "scale": 1,
-          "value": "/pby_h_pointed_24/cer_points_kept"
+          "value": "/sets/literature_pointed/niqqud_kept/value"
         },
-        "sha256": "4cf13e72c08f0b8bbb3c36acf154c21f82c875ca04d6b5495ca91d2bcf0ca292"
+        "sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
       },
-      "value": 11.76
+      "value": 11.74
     },
     "p-hist-open|dictarashi|all": {
       "value": 14.69721477476679,
