@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.45": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.45",
+  "date": "2026-12-30",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.45",
+  "he": "בבדיקת קובץ מוקלד החלון מראה רק את ההבדלים בין הקובץ לסריקה, זה אחר זה, עם כפתורים לתשובה. אותיות ומילים, פיסוק וניקוד נספרים בנפרד, ואת הבדלי הפיסוק והניקוד אפשר להציג או להסתיר. הבדל של ו או י נחשב להבדל באותיות. אותו ניקוד שנשמר בסדר אחר כבר לא מסומן כהבדל. מירכאות פותחות נמוכות נשמרות בטיוטה, ואות פתיחה גדולה שלא נקראה מתחברת למילה שלה. מקף בסוף שורה לפני מילה קצרה לא נעלם בייצוא. אם הטקסט המוקלד עוד מונח על העמודים, הקובץ נשמר מעצמו כשההנחה מסתיימת. בספר שכבר נקרא, המירכאות ואותיות הפתיחה משתנות רק אחרי „קריאה חוזרת”.",
+  "en": "Checking a typed file shows only the differences between the file and the scan, one after the other, with buttons to answer. Letters and words, punctuation, and niqqud are counted separately, and differences in punctuation and in niqqud can be shown or hidden. A ו or י more or less counts as a difference in letters. The same pointing stored in another order is no longer marked as a difference. Low opening quotation marks stay so in the draft, and a large first letter that was not read is joined to its word. A maqaf at the end of a line before a short word no longer disappears in the export. If the typed text is still being laid over the pages, the file is saved by itself when that is done. In a book already read, the quotation marks and the first letters change only after “Read again”."
+ },
  "heocr-proofreader:v0.1.0-beta.44": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.44",
