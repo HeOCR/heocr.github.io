@@ -1,13 +1,13 @@
 {
-  "tag": "v0.1.0-beta.44",
+  "tag": "v0.1.0-beta.45",
   "windows": {
-    "name": "HeOCR-Proofreader-0.1.0-beta.44-windows-x64.msi",
-    "size": 196179891,
-    "sha256": "4da95a705731cf62357f4da53b4f6effcd5fa5718fe6a415c255c5c31f7f823c"
+    "name": "HeOCR-Proofreader-0.1.0-beta.45-windows-x64.msi",
+    "size": 196188271,
+    "sha256": "cf980f3e058f25df605f7c9a9d7a42eb0eae9f42d374016a5b8c910239c5b3d3"
   },
   "macos": {
-    "name": "HeOCR-Proofreader-0.1.0-beta.44-macos.dmg",
-    "size": 247111209,
-    "sha256": "393ed4fb2d7f567571a9a925dfadbf5a2953af46840c4bece1e30978cb2158f2"
+    "name": "HeOCR-Proofreader-0.1.0-beta.45-macos.dmg",
+    "size": 247142098,
+    "sha256": "8bdc465f5cd4a2f771bb6620de93a06caa37a2fa85a4c4a949a9d73f8ee0ff1a"
   }
 }
