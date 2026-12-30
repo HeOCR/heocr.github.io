@@ -35,10 +35,10 @@ T = {
                     "so anyone can use them, check them and build on them.",
                     "We work in the open. The sets we test on, how we score and the results, including where other systems do better, are all published.",
                 ]),
-                ("founder", "Who builds it", [
-                    "HeOCR was founded by <a href=\"http://www.shaypalachy.com/\">Shay Palachy Affek</a>, who leads the project.",
-                    "It is built by one person directing AI coding agents. The agents write most of the code, run the experiments and prepare the "
-                    "releases. A person makes the decisions on data sources, rights, evaluation and what is released.",
+                ("community", "Who builds it", [
+                    "HeOCR is an open community project. Volunteers contribute handwriting, photos and scans, and check and label lines. "
+                    "Partners try it on their own documents and tell us what to fix. The code, the models and the datasets are open to contributions.",
+                    "Want to join? <a href=\"help.html\">I want to help!</a>",
                 ]),
                 ("licences", "Licences", [
                     "Code and model weights: Apache-2.0.",
@@ -65,6 +65,7 @@ T = {
                 ("contact", "Contact", [
                     f'Email: <a href="mailto:{CONTACT}">{CONTACT}</a>. Code and issues: <a href="{GITHUB}">github.com/HeOCR</a>.',
                     "<a href=\"code-signing.html\">Code signing policy</a> · <a href=\"privacy.html\">Privacy policy</a> · <a href=\"https://github.com/HeOCR/heocr/blob/main/CONTRIBUTING.md\">Contribute code</a>",
+                    "HeOCR was created and is led by <a href=\"https://www.shaypalachy.com/\">Shay Palachy Affek</a>.",
                 ]),
             ],
         },
@@ -123,10 +124,10 @@ T = {
                     "כדי שכל אחד יוכל להשתמש בהם, לבדוק אותם ולבנות עליהם.",
                     "אנחנו עובדים בשקיפות. הקבוצות שעליהן אנחנו בודקים, אופן החישוב והתוצאות מתפרסמות, גם כשמערכות אחרות טובות יותר.",
                 ]),
-                ("founder", "מי בונה אותו", [
-                    "את HeOCR ייסד <a href=\"http://www.shaypalachy.com/\">שי פלצ'י אפק</a>, שמוביל את הפרויקט.",
-                    "הוא נבנה בידי אדם אחד שמכוון סוכני קוד של בינה מלאכותית. הסוכנים כותבים את רוב הקוד, מריצים את הניסויים ומכינים את הגרסאות. "
-                    "את ההחלטות על מקורות הנתונים, הזכויות, ההערכה ומה מתפרסם מקבל אדם.",
+                ("community", "מי בונה אותו", [
+                    "HeOCR הוא פרויקט קהילתי פתוח. מתנדבות ומתנדבים תורמים כתב יד, צילומים וסריקות, ובודקים ומתייגים שורות. "
+                    "שותפים מנסים אותו על המסמכים שלהם ומספרים לנו מה צריך לתקן. הקוד, המודלים ומאגרי הנתונים פתוחים לתרומות.",
+                    "רוצים להצטרף? <a href=\"help.html\">אני רוצה לעזור!</a>",
                 ]),
                 ("licences", "רישיונות", [
                     "קוד ומשקלי מודלים: Apache-2.0.",
@@ -153,6 +154,7 @@ T = {
                 ("contact", "יצירת קשר", [
                     f'דוא"ל: <a href="mailto:{CONTACT}"><bdi dir="ltr">{CONTACT}</bdi></a>. קוד ודיווח על תקלות: <a href="{GITHUB}"><bdi dir="ltr">github.com/HeOCR</bdi></a>.',
                     "<a href=\"code-signing.html\">מדיניות חתימת קוד</a> · <a href=\"privacy.html\">מדיניות פרטיות</a> · <a href=\"https://github.com/HeOCR/heocr/blob/main/CONTRIBUTING.md\">תרומת קוד</a>",
+                    "הפרויקט נוצר ומובל על ידי <a href=\"https://www.shaypalachy.com/\">שי פלצ'י אפק</a>.",
                 ]),
             ],
         },
