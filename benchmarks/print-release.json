@@ -61,12 +61,12 @@
     },
     "literature": {
       "chosen_note": {
-        "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…). Unpointed: In the app: choose \"Literature\" in the model menu. Command line: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature. Pointed: In the app: choose \"Pointed\" in the model menu. Command line: heocr --download-model pointed ; heocr FILE --ocr-model pointed. On the pointed pages the text is the same as with default settings.",
-        "he": "{{heocr 0.4.28}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 178eb9b8…}}). ללא ניקוד: באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: {{heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature}}. מנוקד: באפליקציה: בתפריט „קריאה עם” לבחור „דפוס מנוקד”. בשורת הפקודה: {{heocr --download-model pointed ; heocr FILE --ocr-model pointed}}. בעמודים המנוקדים הגדרות ברירת המחדל מפיקות את אותו הטקסט."
+        "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…). Unpointed: In the app: choose \"Literature\" in the model menu. Command line: heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature.",
+        "he": "{{heocr 0.4.28}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 178eb9b8…}}). ללא ניקוד: באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: {{heocr --download-model modern-literature ; heocr FILE --ocr-model modern-literature}}."
       },
       "defaults_note": {
-        "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…). Default settings, no print kind chosen.",
-        "he": "{{heocr 0.4.28}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 178eb9b8…}}). הגדרות ברירת המחדל, בלי לבחור את סוג הדפוס."
+        "en": "heocr 0.4.28 (the published wheel, SHA-256 178eb9b8…). Default settings, no print kind chosen. On the pointed pages the text is the same with \"Pointed\" chosen in the app's model menu, or with heocr --download-model pointed ; heocr FILE --ocr-model pointed.",
+        "he": "{{heocr 0.4.28}} (קובץ ה־{{wheel}} שפורסם, {{SHA-256 178eb9b8…}}). הגדרות ברירת המחדל, בלי לבחור את סוג הדפוס. בעמודים המנוקדים מתקבל אותו טקסט גם כשבוחרים „דפוס מנוקד” בתפריט „קריאה עם”, או עם {{heocr --download-model pointed ; heocr FILE --ocr-model pointed}}."
       },
       "defaults": {
         "unpointed": {
