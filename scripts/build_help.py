@@ -93,6 +93,7 @@ STR = {
 LABEL_URL = "https://review.heocr.org/contribute"
 GITHUB_URL = "https://github.com/HeOCR"
 CONTRIBUTING_URL = f"{GITHUB_URL}/heocr/blob/main/CONTRIBUTING.md"
+OPEN_TASKS_URL = f"{GITHUB_URL}/heocr/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22"
 DONATION_URL = ""
 
 ICONS = {
@@ -138,7 +139,7 @@ WAYS = {
             ("devices", "אפליקציות", "Android, אייפון ומחשב."),
             ("bench", "מדדים והערכה", "מדידה הוגנת ופתוחה על סוגי טקסט רבים."),
         ],
-        "d_btn": "ל־GitHub", "d_more": "מדריך התרומה",
+        "d_btn": "משימות פתוחות", "d_more": "מדריך התרומה",
         # 3
         "l_h": "לתייג ולדרג ברשת", "l_intro": "עוזרים מהמחשב או מהטלפון, בלי להדפיס: מדרגים דוגמאות של כתב יד סינתטי, בודקים שורות מסופקות ומסמנים טעויות.",
         "l_steps": ["נכנסים עם Google או GitHub", "מסכימים פעם אחת לשחרור התיוגים ב־CC0", "מתחילים"],
@@ -170,7 +171,7 @@ WAYS = {
             ("devices", "Apps", "Android, iPhone and desktop."),
             ("bench", "Benchmarks and evaluation", "Fair, open measurement on many kinds of text."),
         ],
-        "d_btn": "To GitHub", "d_more": "Contribution guide",
+        "d_btn": "Open tasks", "d_more": "Contribution guide",
         "l_h": "Label and rate online", "l_intro": "Help from your computer or phone, without printing: rate synthetic handwriting samples, check doubtful lines, label errors.",
         "l_steps": ["Sign in with Google or GitHub", "Agree once that your labels are released under CC0", "Start"],
         "l_btn": "To the labeling area", "l_note": "For ages 18 and over.",
@@ -284,7 +285,7 @@ def ways_to_help(lang: str, print_chooser: str) -> str:
         + f'<div class="chooser">\n{print_chooser}</div>\n</section>\n'
         + section_head(2, "dev", "code", t["d_h"], t["d_intro"])
         + f'<ul class="tracks">\n{tracks}\n</ul>\n'
-        + f'<div class="way-actions"><a class="btn primary" href="{GITHUB_URL}">{e(t["d_btn"])}{external}</a>'
+        + f'<div class="way-actions"><a class="btn primary" href="{e(OPEN_TASKS_URL)}">{e(t["d_btn"])}{external}</a>'
         + f'<a class="more" href="{CONTRIBUTING_URL}">{e(t["d_more"])}{external}</a></div>\n</section>\n'
         + section_head(3, "label", "label", t["l_h"], t["l_intro"])
         + f'<ol class="steps3">{steps}</ol>\n'
