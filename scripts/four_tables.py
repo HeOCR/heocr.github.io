@@ -166,9 +166,9 @@ LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open":
 OPEN_BOARD = {"he": '<p class="note"><a href="open-leaderboard.html">הלוח הפתוח</a>: ציוני קוראים על קבוצות ציבוריות, וכל אחד יכול להגיש.</p>',
               "en": '<p class="note"><a href="open-leaderboard.html">Open leaderboard</a>: scores on public sets, and anyone can submit a reader.</p>'}
 NEWEST_VERSION = {
-    "he": '<p class="note">עודכן ב־<bdi dir="ltr">26.12.2026</bdi>. בכל שורה כתובה הגרסה שנמדדה. '
+    "he": '<p class="note">עודכן ב־<bdi dir="ltr">30.12.2026</bdi>. בכל שורה כתובה הגרסה שנמדדה. '
           'הגרסה החדשה ביותר היא <bdi dir="ltr">heocr 0.4.29</bdi>.</p>',
-    "en": '<p class="note">Updated 26 December 2026. Each row names the version that was measured. The newest version '
+    "en": '<p class="note">Updated 30 December 2026. Each row names the version that was measured. The newest version '
           'is heocr 0.4.29.</p>',
 }
 
