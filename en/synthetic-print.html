@@ -47,7 +47,7 @@
 <div class="band gridband"><div class="wrap page-head">
 <h1><span class="bb" data-tag="h1 · 0.99">Do generated lines help a print reader that already has real ones?</span></h1>
 <p class="lede">Yes. We trained the same Hebrew print reader twice: once on real lines only, and once on the same real lines plus computer-generated ones. The reader that had both made fewer character errors on both test sets we used. The gain is small, about one error in <bdi dir="ltr">500</bdi> characters. On the official publications the largest gain was in numbers.</p>
-<p class="note"><bdi dir="ltr">25</bdi> December <bdi dir="ltr">2026</bdi>. The reader that learned from both is heocr-reader-modern v1.1, which HeOCR uses today. The real-only reader was trained for this test and stays unreleased.</p>
+<p class="note"><bdi dir="ltr">25</bdi> December <bdi dir="ltr">2026</bdi>. Updated <bdi dir="ltr">30</bdi> December <bdi dir="ltr">2026</bdi>: we added <a href="#next">what we tried next</a>. The result and its figures are unchanged. The reader that learned from both is heocr-reader-modern v1.1, which HeOCR still uses in version <bdi dir="ltr">0.4.29</bdi>. The real-only reader was trained for this test and stays unreleased.</p>
 </div></div>
 <main id="main" class="wrap doc ps">
 <section>
@@ -103,6 +103,15 @@
 <li><strong>Apart from the damage described below, everything else was kept the same:</strong> the network, the number of steps (<bdi dir="ltr">14</bdi> million samples) and the mix of real sources.</li>
 </ul>
 </section>
+<section id="next">
+<h2>What we tried next</h2>
+<p>After this test we trained two more readers of the same size, on real and generated lines together. This time we added real lines, mostly from official publications, and changed the mix.</p>
+<ul>
+<li><strong>Official publications:</strong> the first of the two read them better than v1.1, by a small but clear margin. For the second, the gain wasn't clear.</li>
+<li><strong>Phone photos of sheets we printed ourselves:</strong> both read them slightly worse than v1.1. Most of the extra errors were spaces.</li>
+</ul>
+<p>We don't release a reader that is worse on one kind of page, so v1.1 stays. We compared these readers on our internal development sets, which we use for choosing models, and not on the two test sets above. That's why there are no figures here. More than one thing changed in each training, so this isn't a clean test of real lines against generated ones.</p>
+</section>
 <section>
 <h2>What this doesn't show</h2>
 <ul>
@@ -110,7 +119,7 @@
 <li><strong>The real-only reader saw each real line about twice as often,</strong> <bdi dir="ltr">54</bdi> times against <bdi dir="ltr">28</bdi>, because both had the same number of steps.</li>
 <li><strong>The hardest damage was not dealt out identically.</strong> Curled pages, side shadows and motion blur went to lines drawn during training in v1.1, and to real lines in the other reader. They reached about <bdi dir="ltr">11%</bdi> and <bdi dir="ltr">12%</bdi> of the samples.</li>
 <li><strong>PH1 may favour generated lines a little.</strong> <bdi dir="ltr">10</bdi> of its <bdi dir="ltr">25</bdi> pages use typefaces that were first held out for it, and our generator has since drawn some of those.</li>
-<li><strong>It says what these generated lines add to these real ones.</strong> It doesn't say whether more real lines could replace them.</li>
+<li><strong>It says what these generated lines add to these real ones.</strong> It doesn't say whether more real lines could replace them. The two later readers don't answer that either, because they learned from generated lines too.</li>
 <li><strong>Both sets are small.</strong></li>
 </ul>
 </section>

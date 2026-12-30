@@ -23,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 D = json.loads((HERE / "print_synthetic.json").read_text(encoding="utf-8"))
 KEY = "print-synthetic"
+NEXT = ("What we tried next", "מה ניסינו אחר כך")
 
 T = {
     "en": {
@@ -107,7 +108,8 @@ def body(lang: str, blocks: list[str]) -> str:
     w, inside = [], False
     for b in blocks:
         if b.startswith("## "):
-            w.append(("</section>\n" if inside else "") + f"<section>\n<h2>{inline(b[3:])}</h2>\n")
+            anchor = ' id="next"' if b[3:] in NEXT else ""   # the dated note links here
+            w.append(("</section>\n" if inside else "") + f"<section{anchor}>\n<h2>{inline(b[3:])}</h2>\n")
             inside = True
         elif b == "{{chart}}":
             w.append(chart(T[lang]))
