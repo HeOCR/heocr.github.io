@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.44": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.44",
+  "date": "2026-12-30",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.44",
+  "he": "בבדיקת קובץ מוקלד מסומנים פחות הבדלים מיותרים: סוג המקף או המירכאות וטקסט בסוגריים מרובעים כבר לא מסומנים. בספר שעוד נקרא, הקובץ המוקלד מונח רק על העמודים שכבר נקראו, ומותאם שוב לכולם בסוף. בייצוא המוכן להגהה, מילה שנשברה במקף בסוף שורה מתחברת בהרבה יותר מקרים. בכתבי עת, ארבעה טורים צרים עם כותרות נקראים לפי הסדר, ובספרים ישנים שורות שנקראו בחלקים מתחברות. כתם חיוור מתחת לטקסט לא נקרא עוד כמספר עמוד. אפשר לשלוח דיווח על תקלה מתוך ההגדרות. בספר שכבר נקרא, השינויים בקריאה חלים רק אחרי „קריאה חוזרת”.",
+  "en": "Checking a typed file marks fewer needless differences: the kind of hyphen or quotation mark, and text in square brackets, are no longer marked. In a book that is still being read, the typed file is laid only over the pages already read, and is matched to all of them again at the end. In the proofreading-ready export, a word broken by a hyphen at the end of a line is joined in many more cases. In magazines, four narrow columns with titles are read in order, and in old books rows that were read in pieces are joined. A pale stain under the text is no longer read as a page number. A problem report can be sent from Settings. In a book already read, the changes in reading hold only after “Read again”."
+ },
  "heocr-proofreader:v0.1.0-beta.43": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.43",
