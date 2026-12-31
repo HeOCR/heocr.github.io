@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.46": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.46",
+  "date": "2026-12-31",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.46",
+  "he": "בבדיקת קובץ מוקלד יש פחות סימוני שווא: שלוש נקודות שנקראו לא אחיד, לוכסן שלא זוהה בסריקה ומילה שהקריאה חיברה או שברה כבר לא מסומנים. הרווחים סביב לוכסן נבדקים לפי הדפוס, וכשהדפוס לא ברור אין סימון. כשדילגו בהקלדה על שורה שלמה, השורה כולה מסומנת. בייצוא לוורד בפורמט פרויקט בן־יהודה, מילה שנחצתה בסוף שורה מתחברת, או שומרת על המקף, לפי מה שמופיע במקום אחר בספר. הכיתוב ממורכז ונשאר עם האיור. איור עם מסגרת ישרה וברורה שנסרק בהטיה קלה מתיישר, והסריקה עצמה לא משתנה. טקסט רגיל בתוך מסגרת מודפסת שלמה נשאר במסגרת ואפשר לערוך אותו.",
+  "en": "Checking a typed file gives fewer false marks: three dots that were read unevenly, a slash that was not seen on the scan, and a word that the reading joined or broke are no longer marked. The spaces around a slash are checked against the print, and where the print is unclear nothing is marked. When a whole line was skipped in the typing, that whole line is marked. In the Word export in the Ben-Yehuda format, a word broken at the end of a line is joined, or keeps its maqaf, by what stands elsewhere in the book. A caption is centred and stays with its picture. A picture with a clear straight frame that was scanned at a slight tilt is straightened, and the scan itself does not change. Ordinary text inside a complete printed frame stays in a frame and can be edited."
+ },
  "heocr-proofreader:v0.1.0-beta.45": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.45",
