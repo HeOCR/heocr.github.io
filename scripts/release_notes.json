@@ -812,5 +812,14 @@
   "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.29",
   "he": "ב-Mac או ב-Linux, heocr שהותקן עם pip היה עלול לשלוח ל-Microsoft דיווחי שימוש טכניים דרך הספרייה ONNX Runtime. לא מצאנו בהם תוכן ממסמכים, ומעכשיו הדיווח כבוי. פלט JSON כבר לא נעצר בשגיאה בחלק מטבלאות המספרים הסרוקות.",
   "en": "On a Mac or on Linux, heocr installed with pip could send technical usage events to Microsoft through the ONNX Runtime library. We found no document content in them, and the reporting is now off. JSON output no longer stops with an error on some scanned number tables."
+ },
+ "heocr:v0.4.30": {
+  "repo": "heocr",
+  "tag": "v0.4.30",
+  "date": "2026-12-31",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.30",
+  "he": "סריקות PDF עם שכבת טקסט נסתרת שאי אפשר להשתמש בה נקראות קרוב יותר למודפס, והקריאה שלהן עלולה להימשך יותר זמן. יותר מספרים מורמים של הערות שוליים נשמרים בסריקות. בגזירות קטנות שאין בהן שום טקסט, heocr ממציא כתב יד לעיתים רחוקות יותר. יש קורא לבחירה לסריקות של דפים שמנוקדים במלואם.",
+  "en": "Scanned PDFs with an unusable hidden text layer are read more closely to the print, which can take longer. More raised footnote numbers are kept on scans. On small cuts without any text, heocr makes up handwriting less often. There is an optional reader for scans of fully pointed pages."
  }
 }
