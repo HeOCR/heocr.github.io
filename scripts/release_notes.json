@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.47": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.47",
+  "date": "2027-01-01",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.47",
+  "he": "בוחרים את הסריקה ואת קובץ ה־Word המוקלד באותו מסך, וספר חדש נפתח מיד, בלי שאלות בהתחלה. בבדיקת קובץ מוקלד המילים עצמן כתובות על הכפתורים, ומוצג כמה בדיקות נשארו בכל הספר. הקובץ המקורי לא משתנה: בשמירה מתקבלים עותק מתוקן ורשימת שינויים נפרדת. אחרי שכל העמודים הושלמו אפשר להתחיל הגהה שנייה. בייצוא לוורד בפורמט פרויקט בן־יהודה אפשר לסמן שורות למסגרת אחת, הדגשה ונטייה ברורות בדפוס נשמרות על המילה שלהן, ויותר איורים ממוסגרים מזוהים כאיור ולא כטבלה.",
+  "en": "You choose the scan and the typed Word file on one screen, and a new book opens at once, with no questions at the start. When you check a typed file, the words themselves are on the buttons, and the app shows how many checks are left in the whole book. Your original file stays unchanged: saving creates a corrected copy and a separate list of changes. Once every page is finished you can start a second pass. In the Word export in the Ben-Yehuda format you can mark lines as one frame, clear bold and italics in the print stay on their word, and more framed drawings are recognised as pictures and not as tables."
+ },
  "heocr-proofreader:v0.1.0-beta.46": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.46",
