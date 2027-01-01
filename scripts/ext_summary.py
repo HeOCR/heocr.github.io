@@ -11,7 +11,7 @@ TEXT = {
     "he": {
         "title": "במבט אחד",
         "primary": "המדד הראשי", "overlap": "חפיפה אפשרית עם נתוני האימון",
-        "key_close": "קרובים: מאחור, ומרווחי הסמך חופפים",
+        "key_close": "קרובים: מאחור, ומרווחי הסמך חופפים או שההפרש הוא עד 2 נקודות אחוז",
         "key_lead_star": "מובילים*: לפני כולם בהערכה הנקודתית, אך מרווח הסמך של ההפרש חוצה את האפס",
         "lead_star_label": "מובילים בהערכה הנקודתית",
         "lead_star_paired": "לפני כולם בהערכה הנקודתית. ההפרש, HeOCR פחות {vs}: {d} [{lo}, {hi}] (מרווח סמך 95%), והמרווח חוצה את האפס.",
@@ -36,7 +36,7 @@ TEXT = {
     "en": {
         "title": "At a glance",
         "primary": "primary figure", "overlap": "possible overlap with training data",
-        "key_close": "Close: behind, and the confidence intervals overlap",
+        "key_close": "Close: behind, and the confidence intervals overlap or the gap is at most 2 percentage points",
         "key_lead_star": "We lead*: ahead on the point estimate, but the interval of the difference crosses zero",
         "lead_star_label": "Ahead on the point estimate",
         "lead_star_paired": "Ahead on the point estimate. Difference, HeOCR minus {vs}: {d} [{lo}, {hi}] (95% interval), which crosses zero.",

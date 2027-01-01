@@ -180,7 +180,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual(len(card["results"]["rows"]), 30)
         summary, = f.external_summaries([card], self.current)
         self.assertEqual((summary["ours"]["figure"]["value"], summary["defaults"]["value"]), (1.94, 2.66))
-        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["best_other"]["name"]), ("behind", 4, 30, "Claude Opus 5.6"))
+        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["best_other"]["name"]), ("close", 4, 30, "Claude Opus 5.6"))
         for lang in self.pages:
             article = self.section("external-benchmarks", lang).split('id="external-historical-hebrew-print-ocr">', 1)[1].split("</article>", 1)[0]
             ours = [r for r in self.rows(article) if "ours" in r[0]]
@@ -191,11 +191,11 @@ class FourTablesTest(unittest.TestCase):
             self.assertNotIn("<img", article)
 
     def test_dictarashi_shows_the_defaults_and_literature_chosen(self):
-        # 12-24, eval (restricted-eval #4156, FIGURES-12.json): behind DictaRashi's own model by a measurable gap, so never "Close"
+        # 12-24, eval (restricted-eval #4156, FIGURES-12.json): behind DictaRashi's own model by a measurable gap; Close since 2027-01-01 by the size of the gap (CLOSE_POINTS)
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "dictarashi")
         summary, = f.external_summaries([card], self.current)
         self.assertEqual((summary["ours"]["name"]["en"], summary["ours"]["figure"]["value"], summary["defaults"]["value"]), ("heocr 0.4.30, literature chosen", 0.99, 1.63))
-        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["best_other"]["name"]), ("behind", 2, 5, "DictaRashi"))
+        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["best_other"]["name"]), ("close", 2, 5, "DictaRashi"))
         for lang in self.pages:
             article = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
             ours = [r for r in self.rows(article) if "ours" in r[0]]
@@ -263,18 +263,27 @@ class FourTablesTest(unittest.TestCase):
             self.assertTrue(later["flags"]["not_measured"])
             self.assertIsNone(later["rank"])
 
-    def test_external_summary_close_requires_intersecting_published_intervals(self):
-        for higher, ours, other in ((False, 4, 2), (True, 2, 4)):
+    def test_external_summary_close_by_the_size_of_the_gap(self):
+        def status(ours, other, **extra):
+            card = {"id": "rivok", "name": "Fixture", "results": {"columns": [{"label": {"en": "Metric"}, **extra}], "overlap_is_close": False,
+                    "rows": [{"name": "heocr 0.4.6, defaults", "ours": True, "cells": [{"value": ours}]}, {"name": "Leader", "cells": [{"value": other}]}]}}
+            return f.external_summaries([card], "0.4.6")[0]["status"]
+        self.assertEqual([status(2.1, 0.1), status(2.11, 0.1), status(0.1, 2.1)], ["close", "behind", "lead"])
+        self.assertEqual(status(50.0, 52.0, higher=True), "close")
+        self.assertEqual(status(10, 11, higher=True, format="ratio"), "behind")
+
+    def test_external_summary_close_by_intersecting_published_intervals(self):
+        for higher, ours, other in ((False, 5, 2), (True, 2, 5)):
             card = {"id": "rivok", "name": "Fixture", "results": {
                 "columns": [{"label": {"en": "Metric"}, "higher": higher}],
                 "rows": [
-                    {"name": "heocr 0.4.6, defaults", "ours": True, "cells": [{"value": ours, "interval": [2, 4]}]},
-                    {"name": "Leader", "cells": [{"value": other, "interval": [1, 2] if other == 2 else [4, 5]}]},
+                    {"name": "heocr 0.4.6, defaults", "ours": True, "cells": [{"value": ours, "interval": [2, 5]}]},
+                    {"name": "Leader", "cells": [{"value": other, "interval": [1, 2] if other == 2 else [5, 6]}]},
                 ],
             }}
             summary, = f.external_summaries([card], "0.4.6")
             self.assertEqual(summary["status"], "close")  # touching endpoints
-            card["results"]["rows"][1]["cells"][0]["interval"] = [0, 1] if other == 2 else [5, 6]
+            card["results"]["rows"][1]["cells"][0]["interval"] = [0, 1] if other == 2 else [6, 7]
             summary, = f.external_summaries([card], "0.4.6")
             self.assertEqual(summary["status"], "behind")
             card["results"]["rows"][1]["cells"][0].pop("interval")

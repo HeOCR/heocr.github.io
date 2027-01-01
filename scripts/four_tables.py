@@ -1118,10 +1118,14 @@ def external_metric(spec, rows, primary_index, selected, *, interval_places=1):
             "systems": measured, "listed": listed, "ours": ours, "other": other}
 
 
+# Shay 2027-01-01: behind by at most this many percentage points is Close too. The key says so on the page.
+CLOSE_POINTS = 2
+
+
 def external_standing(metric, *, neutral=False, overlap_is_close=True):
     """First on the point estimate leads (Shay 12-17: never "Close" when ahead); behind with intersecting published
-    intervals is Close; else Behind. A set whose data says "overlap_is_close": false stays Behind (eval 12-22: a large gap
-    on the same lines, until the interval of the difference is computed)."""
+    intervals, or by at most CLOSE_POINTS percentage points, is Close; else Behind. In a set whose data says
+    "overlap_is_close": false only the gap counts (eval 12-22: a large gap on the same lines)."""
     if not metric or not metric["ours"]:
         return "none"
     ours, other = metric["ours"], metric["other"]
@@ -1131,6 +1135,10 @@ def external_standing(metric, *, neutral=False, overlap_is_close=True):
         return "measured" if neutral else "lead"
     intervals = [row["figure"].get("interval") for row in (ours, other)]
     if overlap_is_close and all(intervals) and max(bounds[0] for bounds in intervals) <= min(bounds[1] for bounds in intervals):
+        return "close"
+    figures = [row["figure"] for row in (ours, other)]
+    if not any(figure.get("ratio") for figure in figures) and abs(
+            Fraction(str(figures[0]["value"])) - Fraction(str(figures[1]["value"]))) <= CLOSE_POINTS:
         return "close"
     return "behind"
 
