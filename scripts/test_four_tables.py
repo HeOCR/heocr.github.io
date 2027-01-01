@@ -17,8 +17,8 @@ import main_sets as m  # noqa: E402
 SECTIONS = ["modern", "wide", "old-books", "literature"]         # UC-W off the site (Shay 12-09)
 
 
-SITE_ROWS = "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"      # eval's file with every 0.4.29 figure (restricted-eval #4876)
-WHEEL = "3e45ff14"      # 0.4.29's published wheel
+SITE_ROWS = "04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60"      # eval's file with every 0.4.30 figure (restricted-eval #4928)
+WHEEL = "fc33d1e6"      # 0.4.30's published wheel
 
 POINTED_MODEL = "heocr-reader-fullypointed v1.0"          # our best model on the pointed pages, a row of its own
 
@@ -64,7 +64,7 @@ class FourTablesTest(unittest.TestCase):
 
     def test_external_benchmarks_are_below_ours_and_in_the_requested_order(self):
         expected = ["dictarashi", "hebocrbench", "glotocr", "omniparsebench", "metatr", "churro-ds", "cc-ocr-mtvqa-rrc-mlt",
-                    "docatlas-hebrew", "hazefira-historical-press"]
+                    "docatlas-hebrew", "hazefira-historical-press", "historical-hebrew-print-ocr"]
         cards = json.loads(f.EXTERNAL.read_text(encoding="utf-8"))
         for lang, html in self.pages.items():
             self.assertIn('href="#external-benchmarks"', html)
@@ -146,7 +146,7 @@ class FourTablesTest(unittest.TestCase):
         self.assertEqual([row.get("ours") for row in card["results"]["rows"]], [True, False])
         summary, = f.external_summaries([card], self.current)
         self.assertEqual(summary["status"], "measured")
-        self.assertEqual((summary["ours"]["name"]["en"], summary["defaults"]["value"]), ("heocr 0.4.29, modern documents chosen", 19.45))
+        self.assertEqual((summary["ours"]["name"]["en"], summary["defaults"]["value"]), ("heocr 0.4.30, modern documents chosen", 19.59))
         for lang in self.pages:
             section = self.section("external-benchmarks", lang)
             row = section.split('id="xs-glotocr">', 1)[1].split("</li>", 1)[0]
@@ -154,19 +154,19 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn('<span class="xs-status measured">', row)
             for block in (row, article):
                 self.assertIn(f.e(card["results"]["notes"][0][lang]), block)
-            # 12-24, eval (restricted-eval #4876): the second heocr row, one print kind chosen, names its setting
+            # 12-24, eval (restricted-eval #4928): the second heocr row, one print kind chosen, names its setting
             ours = [r for r in self.rows(article) if "ours" in r[0]]
-            self.assertEqual([self.values(r[3])[0] for r in sorted(ours, key=lambda r: "chosen" in r[1] or "נבחרו" in r[1])], ["19.45%", "19.08%"])
+            self.assertEqual([self.values(r[3])[0] for r in sorted(ours, key=lambda r: "chosen" in r[1] or "נבחרו" in r[1])], ["19.59%", "19.08%"])
             self.assertEqual(article.count("--ocr-model modern-documents"), 1)
             self.assertIn("19.08", row.split('class="xs-row-name"', 1)[0])                       # Shay 12-24: the card shows our best row, the defaults beside it
-            self.assertIn("19.45%", row.split('class="xs-defaults"', 1)[1].split("</span>", 1)[0])
+            self.assertIn("19.59%", row.split('class="xs-defaults"', 1)[1].split("</span>", 1)[0])
             self.assertTrue(all('class="star"' in r[2] for r in ours))           # one reader, one overlap note
 
     def test_hazefira_shows_the_defaults_and_old_print_chosen(self):
         # 12-24, eval (restricted-eval FIGURES-11.json, and its training-overlap check of both old-print models)
         card = next(card for card in f.with_lead_differences(json.loads(f.EXTERNAL.read_text(encoding="utf-8"))) if card["id"] == "hazefira-historical-press")
         summary, = f.external_summaries([card], self.current)
-        self.assertEqual((summary["ours"]["name"]["en"], summary["ours"]["figure"]["value"], summary["defaults"]["value"]), ("heocr 0.4.29, old print chosen", 95.76, 95.37))
+        self.assertEqual((summary["ours"]["name"]["en"], summary["ours"]["figure"]["value"], summary["defaults"]["value"]), ("heocr 0.4.30, old print chosen", 95.76, 95.37))
         self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["lead_star"]), ("lead", 1, 5, None))    # the defaults' own lead is clear
         for lang in self.pages:
             article = self.section("external-benchmarks", lang).split('id="external-hazefira-historical-press">', 1)[1].split("</article>", 1)[0]
@@ -174,11 +174,27 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual([self.values(r[3]) for r in ours], [["95.76%", "16.24%"], ["95.37%", "20.08%"]])
             self.assertIn("--ocr-model old-print", ours[0][2])
 
+    def test_the_old_hebrew_print_set_shows_every_system_and_no_lead(self):
+        # eval 01-01 (restricted-eval #4925, #4928): the benchmark author's 29 systems, three Claude models ahead of heocr
+        card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "historical-hebrew-print-ocr")
+        self.assertEqual(len(card["results"]["rows"]), 30)
+        summary, = f.external_summaries([card], self.current)
+        self.assertEqual((summary["ours"]["figure"]["value"], summary["defaults"]["value"]), (1.94, 2.66))
+        self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["best_other"]["name"]), ("behind", 4, 30, "Claude Opus 5.6"))
+        for lang in self.pages:
+            article = self.section("external-benchmarks", lang).split('id="external-historical-hebrew-print-ocr">', 1)[1].split("</article>", 1)[0]
+            ours = [r for r in self.rows(article) if "ours" in r[0]]
+            self.assertEqual([self.values(r[3]) for r in ours], [["1.94%", "1.56%", "2.78%"], ["2.66%", "2.37%", "3.28%"]])
+            self.assertEqual(len(self.rows(article)), 31)
+            for text in ("huggingface.co/datasets/moshe-kraft/historical-hebrew-print-ocr", "creativecommons.org/licenses/by-sa/4.0/", "Moshe Kraft"):
+                self.assertIn(text, article)
+            self.assertNotIn("<img", article)
+
     def test_dictarashi_shows_the_defaults_and_literature_chosen(self):
         # 12-24, eval (restricted-eval #4156, FIGURES-12.json): behind DictaRashi's own model by a measurable gap, so never "Close"
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "dictarashi")
         summary, = f.external_summaries([card], self.current)
-        self.assertEqual((summary["ours"]["name"]["en"], summary["ours"]["figure"]["value"], summary["defaults"]["value"]), ("heocr 0.4.29, literature chosen", 0.99, 1.63))
+        self.assertEqual((summary["ours"]["name"]["en"], summary["ours"]["figure"]["value"], summary["defaults"]["value"]), ("heocr 0.4.30, literature chosen", 0.99, 1.63))
         self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"], summary["best_other"]["name"]), ("behind", 2, 5, "DictaRashi"))
         for lang in self.pages:
             article = self.section("external-benchmarks", lang).split('id="external-dictarashi">', 1)[1].split("</article>", 1)[0]
@@ -271,7 +287,7 @@ class FourTablesTest(unittest.TestCase):
             summary, details = section.split('<div class="external-cards">', 1)
             self.assertEqual(re.findall(r'<li class="xs-item" id="xs-([^"]+)">', summary),
                              re.findall(r'<article class="external-card" id="external-([^"]+)">', details))
-            self.assertEqual(summary.count('<details name="xs">'), 9)
+            self.assertEqual(summary.count('<details name="xs">'), 10)
             self.assertNotIn('<details name="xs" open', summary)
             self.assertIn(f'{unmeasured}</span>', summary)
             self.assertIn('aria-label="primary figure">✦' if lang == "en" else 'aria-label="המדד הראשי">✦', summary)
@@ -331,10 +347,10 @@ class FourTablesTest(unittest.TestCase):
                 self.assertEqual(identical[lang] in note, key in ("modern", "literature"), (lang, key))   # PH1 and PS-v1; the pointed pages
                 self.assertEqual("PBY-H v1" in note, key == "literature", (lang, key))
                 self.assertEqual("P-mod-open" in note, key == "modern", (lang, key))              # where 0.4.17's text differs from 0.4.16's
-                self.assertEqual("0.4.12" in note, key != "wide", (lang, key))                 # wide: 0.4.29's own figures
+                self.assertEqual("0.4.12" in note, key != "wide", (lang, key))                 # wide: 0.4.30's own figures
                 section = re.sub(r"<[^>]+>", "", self.section(key, lang))
                 ours = [r for r in self.rows(self.section(key, lang)) if "ours" in r[0] and not r[1].startswith(POINTED_MODEL)]
-                self.assertTrue(ours and all(r[1].startswith({"modern": self.modern_reader, "wide": "heocr 0.4.29"}.get(key, self.print_reader)) for r in ours), (lang, key))
+                self.assertTrue(ours and all(r[1].startswith({"modern": self.modern_reader, "wide": "heocr 0.4.30"}.get(key, self.print_reader)) for r in ours), (lang, key))
                 self.assertEqual(f.e(note) in section, key == "wide", (lang, key))            # the others have their own release's note
         # every card row is named 0.4.17, names its wheel and says how its output relates to the figures shown, in both languages
         phrases = {}
@@ -360,7 +376,7 @@ class FourTablesTest(unittest.TestCase):
         for summary in f.external_summaries(cards, self.current):
             self.assertFalse(summary["flags"]["older_version"], summary)
 
-    def test_the_handwriting_section_shows_0_4_29_from_eval_s_scoring(self):
+    def test_the_handwriting_section_shows_0_4_30_from_eval_s_scoring(self):
         card = json.loads(f.HANDWRITING.read_text(encoding="utf-8"))
         self.assertEqual(card["results"]["source_sha256"], "ca6eb588ace919f5a35cd3bc876988c9ca676cdf5e08354591632d5e7555fcd1")
         row = next(row for row in card["results"]["rows"] if row.get("ours"))
@@ -373,7 +389,7 @@ class FourTablesTest(unittest.TestCase):
         summary, = f.external_summaries([card], self.current)
         self.assertEqual((summary["status"], summary["rank"], summary["systems_measured"]), ("lead", 1, 4))
         self.assertEqual(summary["ours"]["name"]["en"], "Experimental handwriting reader NC v0.1 (HeOCR, NC licence)")
-        self.assertEqual((summary["ours"]["figure"]["value"], summary["defaults"]["value"]), (16.99, 27.56))
+        self.assertEqual((summary["ours"]["figure"]["value"], summary["defaults"]["value"]), (16.99, 27.61))
         self.assertTrue(summary["best_other"]["name"]["en"].startswith("Mishkefet v1 (third-party"))
         # eval 12-26 (restricted-eval #4372): the paired range against Mishkefet excludes zero, so this row's lead has no asterisk;
         # the difference is that row's alone: with it gone the intervals overlap and the asterisk is back
@@ -391,15 +407,15 @@ class FourTablesTest(unittest.TestCase):
             section = html.split('<section id="handwriting"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             # Shay 12-24: every row of ours is blue, and the table says so. Shay 12-25: one per kind. Lead 12-26: the table also keeps NC v1.2
-            self.assertEqual([self.values(r[3])[0] for r in ours], ["16.99%", "18.52%", "19.10%", "27.56%"])
+            self.assertEqual([self.values(r[3])[0] for r in ours], ["16.99%", "18.52%", "19.10%", "27.61%"])
             self.assertEqual([r[1] for r in self.rows(section) if "HeOCR" in r[1] and "ours" not in r[0]], [])
             self.assertEqual(section.count("ours-legend"), 1)
-            system, = (r for r in ours if r[1].startswith("heocr 0.4.29"))
-            self.assertEqual(self.values(system[3])[:2], ["27.56%", "73.62%"])
+            system, = (r for r in ours if r[1].startswith("heocr 0.4.30"))
+            self.assertEqual(self.values(system[3])[:2], ["27.61%", "73.62%"])
             self.assertIn('href="#handwriting"', html)
-            # the headline reader isn't inside the release, so the closed card gives 0.4.29 to the default settings figure only
+            # the headline reader isn't inside the release, so the closed card gives 0.4.30 to the default settings figure only
             closed = html.split('id="xso-handwriting"', 1)[1].split('class="xs-place"', 1)[0]
-            self.assertIn({"en": "default settings figure: heocr ", "he": "הנתון בהגדרות ברירת המחדל: heocr "}[lang] + '<bdi dir="ltr">0.4.29</bdi>', closed)
+            self.assertIn({"en": "default settings figure: heocr ", "he": "הנתון בהגדרות ברירת המחדל: heocr "}[lang] + '<bdi dir="ltr">0.4.30</bdi>', closed)
             self.assertNotIn({"en": "version <bdi", "he": "גרסה <bdi"}[lang], closed)
             # eval 12-26 (restricted-eval #4370): how some training lines were chosen stays with the figure, on the closed card and in the table
             for part in (closed, section):
@@ -407,7 +423,7 @@ class FourTablesTest(unittest.TestCase):
                                "he": "נבחרו לפי תיאור של הדפים במבחן הזה. לא השתמשנו באף דף או טקסט ממנו."}[lang], part)
             # the opened card lists three rows of ours; NC v1.2 is in the full table only, and no page shows the internal name
             opened = html.split('id="xso-handwriting"', 1)[1].split("</li>\n", 1)[0]
-            self.assertEqual([figure in opened for figure in ("16.99%", "18.52%", "27.56%", "19.10%")], [True, True, True, False])
+            self.assertEqual([figure in opened for figure in ("16.99%", "18.52%", "27.61%", "19.10%")], [True, True, True, False])
             self.assertNotIn("NC v1.3", html)
 
     def test_churro_ds_shows_the_pages_with_no_overlap_beside_all_pages(self):
@@ -415,7 +431,7 @@ class FourTablesTest(unittest.TestCase):
         card = next(card for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if card["id"] == "churro-ds")
         self.assertEqual(card["results"]["source_sha256"], "3c66c248164158d7b99cff246c536f6d35f4419197c1bb1403ab8ed397fefccb")
         row, = (row for row in card["results"]["rows"] if row.get("ours"))
-        self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {43})
+        self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {44})
         # Lead 12-24: the pages with no overlap lead, in the table and on the card; the figure over all pages says what it includes
         self.assertEqual([cell["value"] for cell in row["cells"]], [76.66, 64.37, 0.353, 0.514])
         summary, = f.external_summaries([card], self.current)
@@ -432,25 +448,25 @@ class FourTablesTest(unittest.TestCase):
         plain = {"value": 5.0, "interval": [4.0, 6.0]}
         self.assertIn("4.0–6.0%", f.tables.detail(f.tables.STR["en"], plain))    # a percentage keeps its sign
 
-    def test_sets_read_on_0_4_29_name_its_wheel_and_eval_s_file(self):
-        # eval 12-24, figures now from restricted-eval #4876; the other sets follow as they are read
+    def test_sets_read_on_0_4_30_name_its_wheel_and_eval_s_file(self):
+        # eval 12-24, figures now from restricted-eval #4928; the other sets follow as they are read
         cards = {card["id"]: card["results"] for card in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) + [json.loads(path.read_text(encoding="utf-8")) for path in (f.BORN_DIGITAL, f.BORN_DIGITAL_PDF)] if card.get("results")}
-        self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.29"}, {"churro-ds", "dictarashi", "docatlas-hebrew", "glotocr", "hazefira-historical-press", "omniparsebench", "office-v1", "pdf-d-t"})
-        for key, evaluations in (("omniparsebench", 27), ("office-v1", 20), ("pdf-d-t", 21), ("glotocr", 60), ("hazefira-historical-press", 51),
-                                 ("dictarashi", 56), ("docatlas-hebrew", 29), ("churro-ds", 43)):
+        self.assertEqual({key for key, results in cards.items() if results.get("release") == "0.4.30"}, {"churro-ds", "dictarashi", "docatlas-hebrew", "glotocr", "hazefira-historical-press", "historical-hebrew-print-ocr", "omniparsebench", "office-v1", "pdf-d-t"})
+        for key, evaluations in (("omniparsebench", 28), ("office-v1", 21), ("pdf-d-t", 22), ("glotocr", 65), ("hazefira-historical-press", 56),
+                                 ("dictarashi", 61), ("docatlas-hebrew", 30), ("churro-ds", 44), ("historical-hebrew-print-ocr", 2)):
             row, = (row for row in cards[key]["rows"] if row.get("ours"))
             self.assertEqual(row["source_sha256"], SITE_ROWS)
             self.assertEqual({cell["evaluations"] for cell in row["cells"]}, {evaluations})
             for lang in ("en", "he"):
-                self.assertTrue(row["name"][lang].startswith("heocr 0.4.29"))
+                self.assertTrue(row["name"][lang].startswith("heocr 0.4.30"))
                 self.assertIn(WHEEL, row["note"][lang])
         self.assertEqual([cell["count"] for cell in cards["omniparsebench"]["rows"][0]["cells"]], [[10, 18], [12, 12]])
         self.assertEqual([cell["value"] for cell in cards["hazefira-historical-press"]["rows"][0]["cells"]], [95.37, 20.08])
         for key, values in (("dictarashi", [1.63, 5.17, 1.99, 6.9, 63.21]), ("docatlas-hebrew", [39.89, 25.75, 5.53, 18.43])):
             self.assertEqual([cell["value"] for row in cards[key]["rows"] if row.get("ours") for cell in row["cells"]], values)
-        self.assertEqual([cell["value"] for cell in cards["glotocr"]["rows"][0]["cells"]], [19.45, 16.92, 11.38, 9.66, 27.52, 24.18, 21.75, 18.37, 11.43, 9.38, 32.08, 27.37])
+        self.assertEqual([cell["value"] for cell in cards["glotocr"]["rows"][0]["cells"]], [19.59, 17.0, 11.38, 9.66, 27.8, 24.34, 21.98, 18.52, 11.43, 9.38, 32.52, 27.66])
 
-    def test_the_office_files_section_shows_0_4_29_from_its_scorer_file(self):
+    def test_the_office_files_section_shows_0_4_30_from_its_scorer_file(self):
         # Lead 12-09: Office v1 (eval's drawn 17 files) on the site, one heocr row, each format its own column
         card = json.loads(f.BORN_DIGITAL.read_text(encoding="utf-8"))
         self.assertEqual(card["results"]["source_sha256"], "13be04f49df052789c3ea6b9b4c86c206a99d8158c81f27c157260c9b673a93a")
@@ -458,12 +474,12 @@ class FourTablesTest(unittest.TestCase):
             section = html.split('<section id="office-files"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.29"), ours)
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.30"), ours)
             self.assertEqual(self.values(ours[0][3]), ["0.48%", "1.71%", "3.08%"])
             self.assertEqual(len(self.rows(section)), 10)
             self.assertIn('href="#office-files"', html)
 
-    def test_the_pdf_files_section_shows_0_4_29_from_its_scorer_file(self):
+    def test_the_pdf_files_section_shows_0_4_30_from_its_scorer_file(self):
         # Lead 12-09: PDF-D T small set (eval's drawn 40 documents) next to the Office files, one heocr row
         card = json.loads(f.BORN_DIGITAL_PDF.read_text(encoding="utf-8"))
         self.assertEqual(card["results"]["source_sha256"], "c412573c2e1c4beb0fb77aa168a5332cf84fdd0694e70a3ccae1e0d76ccdf41c")
@@ -471,7 +487,7 @@ class FourTablesTest(unittest.TestCase):
             section = html.split('<section id="pdf-files"', 1)[1].split("</section>", 1)[0]
             ours = [r for r in self.rows(section) if "ours" in r[0]]
             self.assertEqual(len(ours), 1)
-            self.assertTrue(ours[0][1].startswith("heocr 0.4.29"), ours)
+            self.assertTrue(ours[0][1].startswith("heocr 0.4.30"), ours)
             self.assertEqual(self.values(ours[0][3]), ["2.97%", "93.77%", "95.97%", "76.24%"])
             self.assertEqual(len(self.rows(section)), 10)
             self.assertIn('href="#pdf-files"', html)
@@ -479,8 +495,8 @@ class FourTablesTest(unittest.TestCase):
     def test_the_office_and_pdf_files_tables_mark_every_columns_best(self):
         # Shay 12-10: the best cell of every column, as on the other tables; error lowest, found/related highest; ties all
         import re
-        expected = {"office-files": {1: "heocr 0.4.29", 2: "Docling", 3: "heocr 0.4.29"},
-                    "pdf-files": {1: "Gemini 3.8 Flash", 2: "Gemini 3.8 Flash", 3: "Azure Read", 4: "heocr 0.4.29"}}
+        expected = {"office-files": {1: "heocr 0.4.30", 2: "Docling", 3: "heocr 0.4.30"},
+                    "pdf-files": {1: "Gemini 3.8 Flash", 2: "Gemini 3.8 Flash", 3: "Azure Read", 4: "heocr 0.4.30"}}
         for lang, html in self.pages.items():
             for section_id, best in expected.items():
                 section = html.split(f'<section id="{section_id}"', 1)[1].split("</section>", 1)[0]
@@ -533,9 +549,9 @@ class FourTablesTest(unittest.TestCase):
             self.assertEqual(section.count(sent), 12)                       # six paid readers, in each of the two views
             self.assertNotIn("0.4.19", section)
             self.assertEqual(re.findall(r"heocr-reader-modern v[\d.]+\d", re.sub(r"<[^>]+>", "", section)), ["heocr-reader-modern v1.1"] * 4)     # the reader this release carries, and the note on why it has no row of its own
-        # 12-24, eval (restricted-eval #4876): 0.4.29's own, with ranges that hold for up to 50 evaluations
+        # 12-24, eval (restricted-eval #4928): 0.4.30's own, with ranges that hold for up to 50 evaluations
         self.assertEqual({m: (c["value"], c["interval"], c["adjusted"], c["evaluations"]) for m, c in kept["rows"]["heocr"].items()},
-                         {"P": (8.15, [6.47, 10.15], [5.5, 11.64], 38), "O": (7.17, [5.47, 9.2], [4.61, 10.86], 38)})
+                         {"P": (8.15, [6.47, 10.15], [5.5, 11.64], 39), "O": (7.17, [5.47, 9.2], [4.61, 10.86], 39)})
         self.assertNotIn("wide", self.section("modern").split("<h2>")[0].replace('id="modern" class="wrap domain"', ""))
 
     def test_short_names_the_same_in_every_table_and_the_exact_ones_behind_the_icon(self):
@@ -832,9 +848,9 @@ class FourTablesTest(unittest.TestCase):
             for docs in ("all", "office", "hard"):
                 self.assertNotIn("Gemma 4 31B", self.view(docs, "P"))
 
-    def test_old_books_and_literature_are_0_4_29s_own_with_the_kind_chosen_and_with_defaults(self):
-        # 12-24, eval (restricted-eval #4876)
-        self.assertEqual(self.print_release["version"], "0.4.29")
+    def test_old_books_and_literature_are_0_4_30s_own_with_the_kind_chosen_and_with_defaults(self):
+        # 12-24, eval (restricted-eval #4928)
+        self.assertEqual(self.print_release["version"], "0.4.30")
         cells, columns = self.config["cells"], self.combined["views"]
         kept = self.release["kept"]["literature"]["ours"][self.print_release["version"]]
         self.assertEqual(round(self.release["kept"]["literature"]["ours"]["0.4.12"]["unpointed"]["value"], 2), 3.88)    # its own entry stays
@@ -856,7 +872,7 @@ class FourTablesTest(unittest.TestCase):
             row = card.split("</summary>", 1)[0]
             self.assertIn("11.47%", row.split('class="xs-row-name"', 1)[0])
             self.assertIn("11.74%", row.split('class="xs-defaults"', 1)[1].split("</span>", 1)[0])
-            self.assertNotIn("heocr 0.4.29, ", card.split("</li>", 1)[0])              # it took the place of the row with the kind chosen
+            self.assertNotIn("heocr 0.4.30, ", card.split("</li>", 1)[0])              # it took the place of the row with the kind chosen
             pointed = next(r for r in self.rows(self.section("literature", lang)) if r[1].startswith(POINTED_MODEL))
             self.assertIn('class="star"', pointed[2])                                  # a lead over our earlier model isn't shown, both halves given
             for figure in ("−0.27", "−0.51", "+0.08", "12.37%", "12.01%"):
@@ -869,7 +885,7 @@ class FourTablesTest(unittest.TestCase):
             self.assertIn(note, self.view("official", "P", lang))
 
     def test_the_notes_that_say_why_a_table_has_no_row_for_a_single_model(self):
-        # eval 12-30, counted in 0.4.29's outputs: behind the icon of heocr's row, and never on CHURRO-DS
+        # eval 12-30, counted in 0.4.30's outputs: behind the icon of heocr's row, and never on CHURRO-DS
         single = {"en": "so there's no separate row for that model", "he": "ולכן אין שורה נפרדת למודל הזה"}
         several = {"en": "so there's no row for a single model", "he": "ולכן אין שורה למודל יחיד"}
         cards = {c["id"]: c["results"] for c in json.loads(f.EXTERNAL.read_text(encoding="utf-8")) if c.get("results")}
@@ -885,10 +901,10 @@ class FourTablesTest(unittest.TestCase):
             self.assertNotIn(single[lang], note("churro-ds", lang))
             self.assertNotIn({"en": "Letters only, no order", "he": "אותיות בלבד, בלי סדר"}[lang], self.pages[lang])    # punctuation counts there
 
-    def test_the_modern_documents_are_0_4_29s_own_in_every_view(self):
-        # 12-24, eval (restricted-eval #4876): all 30 cells; the registered figures from the score files beside it
+    def test_the_modern_documents_are_0_4_30s_own_in_every_view(self):
+        # 12-24, eval (restricted-eval #4928): all 30 cells; the registered figures from the score files beside it
         release = self.combined["heocr_release"]
-        self.assertEqual(release["version"], "0.4.29")
+        self.assertEqual(release["version"], "0.4.30")
         self.assertTrue(release["source"]["sha256"].startswith("bab4f299"))
         own = lambda docs, measure: round(100 * self.combined["views"][docs]["columns"]["all"][f.HEOCR][measure]["ratio"], 2)
         self.assertEqual([(own(d, "P"), own(d, "O")) for d in f.DOCS], [(5.84, 2.02), (0.34, 0.35), (11.34, 2.91), (3.13, 3.18)])
@@ -896,10 +912,10 @@ class FourTablesTest(unittest.TestCase):
             section = self.section("modern", lang)
             self.assertNotIn("0.4.19", section)
             self.assertIn(WHEEL, section)
-            for docs, counted in (("office", "41"), ("hard", "40"), ("official", "83"), ("all", "PH1 41, PS-v1 40, P-mod-open 83")):
+            for docs, counted in (("office", "42"), ("hard", "41"), ("official", "84"), ("all", "PH1 42, PS-v1 41, P-mod-open 84")):
                 for measure in f.MEASURES:
                     ours, = [r for r in self.rows(self.view(docs, measure, lang)) if "ours" in r[0]]
-                    self.assertTrue(ours[1].startswith("heocr 0.4.29"))
+                    self.assertTrue(ours[1].startswith("heocr 0.4.30"))
                     self.assertIn(counted, re.sub(r"<[^>]+>", "", ours[3]))
             for docs, figure in (("office", "0.32%"), ("hard", "2.80%"), ("official", "6.87%")):
                 self.assertIn(figure, self.view(docs, "P", lang).split("<table")[0])
