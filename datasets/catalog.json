@@ -59,7 +59,7 @@
     },
     {
       "id": "HeOCR/htext-pby",
-      "revision": "b22209faf6059485d7aad29289cda1f541593d9e",
+      "revision": "36f9c7c9b24c388f2db5cb504e101dcd271caaaf",
       "tag": "pby-v3.8",
       "version": "v3.8",
       "group": "text",
@@ -87,7 +87,7 @@
         "lines": 14801245,
         "words": null,
         "characters": null,
-        "bytes": 1339552638
+        "bytes": 1339552921
       },
       "partial_pages": null,
       "withdrawn_versions": [
