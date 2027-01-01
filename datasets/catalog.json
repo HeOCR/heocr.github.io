@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2027-01-01",
   "datasets": [
     {
       "id": "HeOCR/htext-knesset-laws",
@@ -59,7 +59,9 @@
     },
     {
       "id": "HeOCR/htext-pby",
-      "revision": "98b1951ed1e006b16ca9754e916f478ded1ffa56",
+      "revision": "b22209faf6059485d7aad29289cda1f541593d9e",
+      "tag": "pby-v3.8",
+      "version": "v3.8",
       "group": "text",
       "title": "htext · Project Ben-Yehuda",
       "description": {
@@ -82,12 +84,21 @@
         "documents": null,
         "pages": null,
         "images": null,
-        "lines": 14042643,
+        "lines": 14801245,
         "words": null,
         "characters": null,
-        "bytes": 1334847093
+        "bytes": 1339552638
       },
-      "partial_pages": null
+      "partial_pages": null,
+      "withdrawn_versions": [
+        {
+          "label": "pby-v3.4",
+          "reason": {
+            "en": "The replacement removes lines that are not clearly CC0 or public domain.",
+            "he": "בגרסה המחליפה הוסרו שורות שאינן בבירור CC0 או בנחלת הכלל."
+          }
+        }
+      ]
     },
     {
       "id": "HeOCR/htext-wikisource",
@@ -739,9 +750,9 @@
     },
     {
       "id": "HeOCR/htext-cc0",
-      "revision": "c75af2a34f83fbc40c8bd15cfbe8b53a1b51ab17",
-      "tag": "v1.3",
-      "version": "v1.3",
+      "revision": "0060819801afda1f0032d3265403229e811bae2a",
+      "tag": "v1.5",
+      "version": "v1.5",
       "group": "text",
       "title": "htext-cc0",
       "description": {
@@ -764,14 +775,21 @@
         "documents": null,
         "pages": null,
         "images": null,
-        "lines": 72159261,
+        "lines": 72300299,
         "words": null,
         "characters": null,
-        "bytes": 1216608302
+        "bytes": 1219614134
       },
       "partial_pages": null,
       "duplicates_sources": true,
       "withdrawn_versions": [
+        {
+          "label": "v1.3",
+          "reason": {
+            "en": "The replacement removes lines that are not clearly CC0 or public domain.",
+            "he": "בגרסה המחליפה הוסרו שורות שאינן בבירור CC0 או בנחלת הכלל."
+          }
+        },
         {
           "label": "v1.2",
           "reason": {
