@@ -109,10 +109,10 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.05843053906460152,
+              "ratio": 0.05839720663049853,
               "ci95": [
-                0.0277,
-                0.09441446439848326
+                0.02773669003619134,
+                0.0943838345941724
               ]
             },
             "capped_captures": {
@@ -120,10 +120,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.02,
+              "ratio": 0.019994000763583795,
               "ci95": [
-                0.0135,
-                0.0285
+                0.013527898089315185,
+                0.028538424881739258
               ]
             }
           },
@@ -351,10 +351,10 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.043801677708405345,
+              "ratio": 0.04375817816173056,
               "ci95": [
-                0.015631077591253883,
-                0.0776
+                0.015591508107239957,
+                0.07764659091123476
               ]
             },
             "capped_captures": {
@@ -362,10 +362,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0169,
+              "ratio": 0.016915849743267326,
               "ci95": [
-                0.0128,
-                0.0212
+                0.012760049279045883,
+                0.02123947590323993
               ]
             }
           },
@@ -593,9 +593,9 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.0591,
+              "ratio": 0.059139095326651785,
               "ci95": [
-                0.01683225960953625,
+                0.016757285850351963,
                 0.10745156377978222
               ]
             },
@@ -604,10 +604,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0154,
+              "ratio": 0.015408896849848884,
               "ci95": [
-                0.0073231261492985675,
-                0.0267
+                0.00726598329215571,
+                0.02672806575845868
               ]
             }
           },
@@ -1593,10 +1593,10 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.1133,
+              "ratio": 0.11328665544089855,
               "ci95": [
-                0.0425,
-                0.2074
+                0.04254211983899745,
+                0.2074037494420198
               ]
             },
             "capped_captures": {
@@ -1604,10 +1604,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0288,
+              "ratio": 0.02875601722184861,
               "ci95": [
-                0.0163,
-                0.0463
+                0.016304676497245933,
+                0.0462897386035916
               ]
             }
           },
@@ -1855,7 +1855,7 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.0653,
+              "ratio": 0.06530022192868673,
               "ci95": [
                 0.004168263944689924,
                 0.4202626641651032
@@ -1866,7 +1866,7 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0166,
+              "ratio": 0.016606036042169887,
               "ci95": [
                 0.005548412162259702,
                 0.03464203233256351
@@ -2117,10 +2117,10 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.1116,
+              "ratio": 0.11157612582996979,
               "ci95": [
-                0.0285,
-                0.2514
+                0.028521246367022437,
+                0.2514183234725632
               ]
             },
             "capped_captures": {
@@ -2128,10 +2128,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0258,
+              "ratio": 0.025832358295249568,
               "ci95": [
-                0.0209,
-                0.0337
+                0.020920032228572683,
+                0.03370785256548519
               ]
             }
           },
@@ -2379,9 +2379,9 @@
           },
           "heocr-0.4.12": {
             "P": {
-              "ratio": 0.1228,
+              "ratio": 0.1228454283169872,
               "ci95": [
-                0.0366,
+                0.036640677978986284,
                 0.22471939962535945
               ]
             },
@@ -2390,10 +2390,10 @@
               "O": 0
             },
             "O": {
-              "ratio": 0.0293,
+              "ratio": 0.029263982537142633,
               "ci95": [
-                0.0126,
-                0.0514
+                0.012628290682189633,
+                0.05141501599157922
               ]
             }
           },
@@ -3801,17 +3801,17 @@
       },
       "official": {
         "all": {
-          "P": 0.06869,
-          "O": 0.024169999999999997
+          "P": 0.06859,
+          "O": 0.02364
         },
         "photo": {
-          "P": 0.05959
+          "P": 0.05946
         },
         "scan": {
-          "P": 0.09002
+          "P": 0.08998
         },
         "digital": {
-          "P": 0.055
+          "P": 0.05491
         }
       }
     },
@@ -3823,7 +3823,7 @@
         "ps_v1.json": "ceaece81a11ad769b732bf4e0274621823afd5c5582b3398b8bca1f0676512a1",
         "pmod.json": "df8b263033235b70dedff8f8ee141d81221f48dd0e650a2eeb6fb4b5cdf8f198"
       },
-      "covers": "every heocr figure in this file. The key heocr-0.4.12 names the lane; the row is named after heocr_release.version. In the registered files heocr-0.4.15 is the slot of 0.4.26. PS-v1's registered figure per condition is not in them, so none is shown. The official and combined cells and the official registered figures are 0.4.28's: the cells from heocr-restricted-eval/preregistration/heocr_0428_full_read_2026-12-28/results/cells_modern.json (restricted-eval #4724, sha256 50f6b060d793fe221ec9f0693e5288c9dc19fc5d56139892d6cab93227c11dc1), the registered figures from results/pmod-figures-0428.json beside it (restricted-eval #4726, sha256 f279ac81ae228e90584baefe7536bd7ef520aa302aa0d959ea9d117c4355517a). The other cells did not change. heocr 0.4.29 gives the same figures to the last digit (restricted-eval #4876, results/cells_modern.json, sha256 3bf2de2ff89990d0481006f96fe7d4374bdc76bbcb71a0525330e9b99dc88437), so they stand for it too. heocr 0.4.30 gives the same figures (restricted-eval #4928, heocr-0430-site-rows.json, sha256 04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60), so they stand for it too. heocr 0.4.31 (restricted-eval #4953, heocr-0431-site-rows.json, sha256 38f575ecfb9fb1565f21774c3f8faddc2b86cf3f3c5838e745642e6ae21e30a4) has its own figures, to two decimals, in these cells: official P all, official P photo, official P scan, official P digital, official O all, official O photo, official O scan, official O digital, all P all, all P photo, all P scan, all O all, all O photo, all O scan. The other cells did not change."
+      "covers": "every heocr figure in this file. The key heocr-0.4.12 names the lane; the row is named after heocr_release.version. In the registered files heocr-0.4.15 is the slot of 0.4.26. PS-v1's registered figure per condition is not in them, so none is shown. The official and combined cells and the official registered figures are 0.4.28's: the cells from heocr-restricted-eval/preregistration/heocr_0428_full_read_2026-12-28/results/cells_modern.json (restricted-eval #4724, sha256 50f6b060d793fe221ec9f0693e5288c9dc19fc5d56139892d6cab93227c11dc1), the registered figures from results/pmod-figures-0428.json beside it (restricted-eval #4726, sha256 f279ac81ae228e90584baefe7536bd7ef520aa302aa0d959ea9d117c4355517a). The other cells did not change. heocr 0.4.29 gives the same figures to the last digit (restricted-eval #4876, results/cells_modern.json, sha256 3bf2de2ff89990d0481006f96fe7d4374bdc76bbcb71a0525330e9b99dc88437), so they stand for it too. heocr 0.4.30 gives the same figures (restricted-eval #4928, heocr-0430-site-rows.json, sha256 04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60), so they stand for it too. heocr 0.4.31: every heocr cell in this file is from heocr-restricted-eval/preregistration/heocr_0431_full_read_2027-01-01/results/cells-modern-0431.json (restricted-eval #4955, sha256 0f203379d9241c315d3f05b12fbfc5ceb04c19d2b01cc9d864eb4ff2eebb85b2), and the official registered figures are from pmod-figures-0431.json beside it (sha256 0a861d6cc73869287022c9af7bdcb25fcb9fb4e777374bbe6ab24d30bc2365dc). The other registered figures did not change."
     }
   }
 }

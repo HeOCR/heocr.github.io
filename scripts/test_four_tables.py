@@ -926,7 +926,7 @@ class FourTablesTest(unittest.TestCase):
                     ours, = [r for r in self.rows(self.view(docs, measure, lang)) if "ours" in r[0]]
                     self.assertTrue(ours[1].startswith("heocr 0.4.31"))
                     self.assertIn(counted, re.sub(r"<[^>]+>", "", ours[3]))
-            for docs, figure in (("office", "0.32%"), ("hard", "2.80%"), ("official", "6.87%")):
+            for docs, figure in (("office", "0.32%"), ("hard", "2.80%"), ("official", "6.86%")):
                 self.assertIn(figure, self.view(docs, "P", lang).split("<table")[0])
         ours, = [r for r in self.rows(self.view("hard", "P")) if "ours" in r[0]]
         self.assertEqual(ours[3].count("registered figure, pooled"), 1)      # per condition eval gave none: left out, not 0.4.19's

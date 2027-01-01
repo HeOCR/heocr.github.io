@@ -1931,17 +1931,17 @@
      "heocr": true,
      "paid": false,
      "values": {
-      "P": 12.28,
-      "O": 2.93
+      "P": 12.2845,
+      "O": 2.9264
      },
      "intervals": {
       "P": [
-       3.66,
+       3.6641,
        22.4719
       ],
       "O": [
-       1.26,
-       5.14
+       1.2628,
+       5.1415
       ]
      },
      "detail_he": "heocr 0.4.31 (קובץ ה־wheel שפורסם), מהריצות שלה עצמה | שגיאות תווים, כולל סדר קריאה: מרווח 3.66–22.47% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 9.00% | בלי סדר ורווחים: מרווח 1.26–5.14%",
@@ -2350,22 +2350,22 @@
      "heocr": true,
      "paid": false,
      "values": {
-      "P": 11.16,
-      "O": 2.58
+      "P": 11.1576,
+      "O": 2.5832
      },
      "intervals": {
       "P": [
-       2.85,
-       25.14
+       2.8521,
+       25.1418
       ],
       "O": [
-       2.09,
-       3.37
+       2.092,
+       3.3708
       ]
      },
-     "detail_he": "heocr 0.4.31 (קובץ ה־wheel שפורסם), מהריצות שלה עצמה | שגיאות תווים, כולל סדר קריאה: מרווח 2.85–25.14% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.96% | בלי סדר ורווחים: מרווח 2.09–3.37%",
+     "detail_he": "heocr 0.4.31 (קובץ ה־wheel שפורסם), מהריצות שלה עצמה | שגיאות תווים, כולל סדר קריאה: מרווח 2.85–25.14% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.95% | בלי סדר ורווחים: מרווח 2.09–3.37%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.31 (the published wheel), its own runs | Character errors, reading order included: interval 2.85–25.14% · the set's registered figure, pooled over all characters (errors not capped): 5.96% | Order and spaces ignored: interval 2.09–3.37%",
+     "detail_en": "heocr 0.4.31 (the published wheel), its own runs | Character errors, reading order included: interval 2.85–25.14% · the set's registered figure, pooled over all characters (errors not capped): 5.95% | Order and spaces ignored: interval 2.09–3.37%",
      "notes_en": []
     },
     {
@@ -2692,7 +2692,7 @@
      "paid": false,
      "values": {
       "P": 6.53,
-      "O": 1.66
+      "O": 1.6606
      },
      "intervals": {
       "P": [
@@ -2704,9 +2704,9 @@
        3.4642
       ]
      },
-     "detail_he": "heocr 0.4.31 (קובץ ה־wheel שפורסם), מהריצות שלה עצמה | שגיאות תווים, כולל סדר קריאה: מרווח 0.42–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.50% | בלי סדר ורווחים: מרווח 0.55–3.46%",
+     "detail_he": "heocr 0.4.31 (קובץ ה־wheel שפורסם), מהריצות שלה עצמה | שגיאות תווים, כולל סדר קריאה: מרווח 0.42–42.03% · הנתון הרשום של הקבוצה, מצטבר על כל התווים (בלי הגבלת שגיאה): 5.49% | בלי סדר ורווחים: מרווח 0.55–3.46%",
      "notes_he": [],
-     "detail_en": "heocr 0.4.31 (the published wheel), its own runs | Character errors, reading order included: interval 0.42–42.03% · the set's registered figure, pooled over all characters (errors not capped): 5.50% | Order and spaces ignored: interval 0.55–3.46%",
+     "detail_en": "heocr 0.4.31 (the published wheel), its own runs | Character errors, reading order included: interval 0.42–42.03% · the set's registered figure, pooled over all characters (errors not capped): 5.49% | Order and spaces ignored: interval 0.55–3.46%",
      "notes_en": []
     },
     {
