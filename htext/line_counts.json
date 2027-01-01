@@ -1,11 +1,11 @@
 {
   "schema": "htext_line_counts.v1",
-  "updated": "2026-12-23",
+  "updated": "2027-01-01",
   "rule": "per repository: sum over live releases (not withdrawn, not superseded) of every published file, pointed and unpointed counted separately; the Israel + US variant (a subset) is left out",
   "total": {
-    "lines": 80778618,
-    "unpointed": 77707469,
-    "pointed": 3071149
+    "lines": 80828358,
+    "unpointed": 77756857,
+    "pointed": 3071501
   },
   "repositories": {
     "HeOCR/htext-gutenberg": {
@@ -44,15 +44,17 @@
       ]
     },
     "HeOCR/htext-pby": {
-      "lines": 14751505,
-      "unpointed": 12975680,
-      "pointed": 1775825,
+      "lines": 14801245,
+      "unpointed": 13025068,
+      "pointed": 1776177,
       "by_subset": {
-        "niqqud": 1775825,
-        "plain": 12975680
+        "niqqud": 1776177,
+        "plain": 13025068
       },
       "releases": [
-        "pby-v3.4",
+        "pby-v3.8",
+        "pby-v3.7",
+        "pby-v3.6",
         "pby-v3.5"
       ]
     },

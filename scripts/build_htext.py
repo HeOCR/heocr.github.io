@@ -34,7 +34,7 @@ T = {
     "en": {
         "lede_strong": "Open Hebrew text for training OCR recognizers.",
         "lede": "htext holds {lines} lines of Hebrew text, plain and with niqqud. Every work or document carries its own rights record: its status in Israel and in the US, its licence and its credit line. htext is published as three releases, one per licence (CC0, CC BY, CC BY-SA), so you can pick the terms you need; the core release, htext-cc0, can be used without conditions.",
-        "total_note": "The total adds the line counts of the three published releases (htext-cc0 v1.3, htext-by, htext-by-sa); they are de-duplicated builds from component versions that differ slightly from today’s source repositories, so the per-source counts differ from it slightly.",
+        "total_note": "The total adds the line counts of the three published releases (htext-cc0 v1.5, htext-by, htext-by-sa); they are de-duplicated builds from component versions that differ slightly from today’s source repositories, so the per-source counts differ from it slightly.",
         "updated": "Updated {d}. Figures come from each corpus card and are rebuilt from <a href=\"{json}\">corpora.json</a>.",
         "what_h": "What htext is",
         "what_p": [
@@ -86,7 +86,7 @@ T = {
     "he": {
         "lede_strong": "טקסט עברי פתוח לאימון מנועי זיהוי תווים (OCR).",
         "lede": "htext מרכז {lines} שורות טקסט עברי, עם ניקוד ובלעדיו. לכל יצירה או מסמך יש רישום זכויות משלו: מעמדו בישראל ובארה\"ב, הרישיון שלו ושורת הקרדיט שלו. htext מתפרסם בשלוש גרסאות, אחת לכל רישיון (CC0,‏ CC BY,‏ CC BY-SA), כדי שתוכלו לבחור את התנאים שמתאימים לכם; גרסת הליבה, htext-cc0, ניתנת לשימוש בלי תנאים.",
-        "total_note": "הסכום מחבר את מספרי השורות של שלוש הגרסאות שפורסמו (htext-cc0 v1.3, htext-by, htext-by-sa); אלה בניות ללא כפילויות מגרסאות רכיבים שנבדלות מעט ממאגרי המקור של היום, ולכן סכום המספרים לפי מקור שונה ממנו מעט.",
+        "total_note": "הסכום מחבר את מספרי השורות של שלוש הגרסאות שפורסמו (htext-cc0 v1.5, htext-by, htext-by-sa); אלה בניות ללא כפילויות מגרסאות רכיבים שנבדלות מעט ממאגרי המקור של היום, ולכן סכום המספרים לפי מקור שונה ממנו מעט.",
         "updated": "עודכן ב־{d}. המספרים לקוחים מכרטיס כל מאגר ונבנים מחדש מתוך <a href=\"{json}\">corpora.json</a>.",
         "what_h": "מה זה htext",
         "what_p": [
@@ -166,6 +166,8 @@ def zenodo_item(c: dict, t: dict) -> str:
     if concept := record.get("concept_doi"):
         concept = e(concept)
         link += f' ({t["c_zenodo_all"]}: <a href="https://doi.org/{concept}"><span dir="ltr">{concept}</span></a>)'
+    if version := record.get("version"):      # the record holds an earlier version than the one shown
+        link = f'<bdi dir="ltr">{e(version)}</bdi>, {link}'
     return f'<li>{t["c_zenodo"]}: {link}</li>\n'
 
 
