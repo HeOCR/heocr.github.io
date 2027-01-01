@@ -821,5 +821,14 @@
   "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.30",
   "he": "סריקות PDF עם שכבת טקסט נסתרת שאי אפשר להשתמש בה נקראות קרוב יותר למודפס, והקריאה שלהן עלולה להימשך יותר זמן. יותר מספרים מורמים של הערות שוליים נשמרים בסריקות. בגזירות קטנות שאין בהן שום טקסט, heocr ממציא כתב יד לעיתים רחוקות יותר. יש קורא לבחירה לסריקות של דפים שמנוקדים במלואם.",
   "en": "Scanned PDFs with an unusable hidden text layer are read more closely to the print, which can take longer. More raised footnote numbers are kept on scans. On small cuts without any text, heocr makes up handwriting less often. There is an optional reader for scans of fully pointed pages."
+ },
+ "heocr:v0.4.31": {
+  "repo": "heocr",
+  "tag": "v0.4.31",
+  "date": "2027-01-01",
+  "prerelease": false,
+  "url": "https://github.com/HeOCR/heocr/releases/tag/v0.4.31",
+  "he": "אפשר לשמור עותק PDF שאפשר לחפש בו, עם הטקסט ש-heocr קרא. בייצוא ל-Word יש רוחב עמודות, כותרות עמוד והערות שוליים שאפשר לערוך, ובייצוא ל-Excel אפשר לחשב עם סכומים שזוהו. בטבלאות סרוקות, יותר תאים שבהם אולי סימן בעט נקרא כטקסט מקבלים אזהרה.",
+  "en": "You can save a searchable PDF copy with the text heocr read. Word exports keep column widths and page headers and have editable footnotes, and Excel exports let you calculate with recognized amounts. In scanned tables, more cells where a pen mark may have been read as text carry a warning."
  }
 }
