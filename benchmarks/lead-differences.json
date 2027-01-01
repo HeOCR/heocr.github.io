@@ -2,46 +2,46 @@
   "_about": "Eval's paired 95% intervals of the difference, heocr minus the best other system, on a card's primary measure and in its units (Shay 12-17: what the asterisk of 'We lead*' shows). Used only for the heocr version and runner-up named here. glance: keyed by our set's key; external: by card id.",
   "glance": {
     "office-files": {
-      "version": "0.4.30",
+      "version": "0.4.31",
       "vs": "unstructured",
       "difference": -1.97,
       "interval": [
         -3.42,
         1.64
       ],
-      "source": "restricted-eval #4436 (records/heocr_0427_release_read_2026-12-26/OFFICE_BEST_OTHER.md): docx main CER %, the card's 7 works; recomputed from 0.4.27's outputs, equal to 0.4.18's; 0.4.28 gives the same text on all 113 files, so the lead stays (restricted-eval #4726, RESULTS_3.md); 0.4.29 too (restricted-eval #4876, RESULTS_1.md); 0.4.30 too (restricted-eval #4928, heocr-0430-site-rows.json)"
+      "source": "restricted-eval #4436 (records/heocr_0427_release_read_2026-12-26/OFFICE_BEST_OTHER.md): docx main CER %, the card's 7 works; recomputed from 0.4.27's outputs, equal to 0.4.18's; 0.4.28 gives the same text on all 113 files, so the lead stays (restricted-eval #4726, RESULTS_3.md); 0.4.29 too (restricted-eval #4876, RESULTS_1.md); 0.4.30 too (restricted-eval #4928, heocr-0430-site-rows.json); 0.4.31 too (restricted-eval #4953, heocr-0431-site-rows.json)"
     },
     "table-scans": {
-      "version": "0.4.30",
+      "version": "0.4.31",
       "vs": "Rivok Full",
       "difference": 5.32,
       "interval": [
         -0.08,
         11.1
       ],
-      "source": "restricted-eval #4928, heocr-0430-site-rows.json (sha256 04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60): table-scans vs Rivok Full, values found, 40 pages; paired 95% interval"
+      "source": "restricted-eval #4953, heocr-0431-site-rows.json (sha256 38f575ecfb9fb1565f21774c3f8faddc2b86cf3f3c5838e745642e6ae21e30a4): table-scans vs Rivok Full, values found, 40 pages; paired 95% interval"
     }
   },
   "external": {
     "hazefira-historical-press": {
-      "version": "0.4.30",
+      "version": "0.4.31",
       "vs": "Rivok Paddle",
-      "difference": 14.06,
+      "difference": 14.04,
       "interval": [
-        10.36,
-        18.16
+        10.34,
+        18.15
       ],
-      "source": "restricted-eval #4928, heocr-0430-site-rows.json (sha256 04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60): hazefira-historical-press vs Rivok Paddle, word F1, defaults; paired 95% interval"
+      "source": "restricted-eval #4953, heocr-0431-site-rows.json (sha256 38f575ecfb9fb1565f21774c3f8faddc2b86cf3f3c5838e745642e6ae21e30a4): hazefira-historical-press vs Rivok Paddle, word F1, defaults; paired 95% interval"
     },
     "churro-ds": {
-      "version": "0.4.30",
+      "version": "0.4.31",
       "vs": "Rivok Paddle",
       "difference": -4.25,
       "interval": [
         -10.62,
         1.67
       ],
-      "source": "restricted-eval #4928, heocr-0430-site-rows.json (sha256 04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60): churro-ds vs Rivok Paddle, pooled character errors, 21 pages with no overlap; paired 95% interval"
+      "source": "restricted-eval #4953, heocr-0431-site-rows.json (sha256 38f575ecfb9fb1565f21774c3f8faddc2b86cf3f3c5838e745642e6ae21e30a4): churro-ds vs Rivok Paddle, pooled character errors, 21 pages with no overlap; paired 95% interval"
     }
   }
 }
