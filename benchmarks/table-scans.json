@@ -32,8 +32,8 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.29",
-     "he": "heocr 0.4.29"
+     "en": "heocr 0.4.30",
+     "he": "heocr 0.4.30"
     },
     "ours": true,
     "cells": [
@@ -43,7 +43,7 @@
        89.85,
        96.87
       ],
-      "evaluations": 20
+      "evaluations": 21
      },
      {
       "value": 99.21,
@@ -51,14 +51,14 @@
        94.39,
        99.69
       ],
-      "evaluations": 20
+      "evaluations": 21
      }
     ],
     "note": {
-     "en": "heocr 0.4.29 (the published wheel, SHA-256 3e45ff14…), default settings. heocr uses several readers together on these pages, among them heocr-reader-modern v1.1 and heocr-reader-table v1.2, so there's no row for a single model.",
-     "he": "heocr 0.4.29 (קובץ ה־wheel שפורסם, SHA-256 3e45ff14…), בהגדרות ברירת המחדל. בעמודים האלה heocr משתמש בכמה מודלים יחד, ובהם heocr-reader-modern v1.1 ו־heocr-reader-table v1.2, ולכן אין שורה למודל יחיד."
+     "en": "heocr 0.4.30 (the published wheel, SHA-256 fc33d1e6…), default settings. heocr uses several readers together on these pages, among them heocr-reader-modern v1.1 and heocr-reader-table v1.2, so there's no row for a single model.",
+     "he": "heocr 0.4.30 (קובץ ה־wheel שפורסם, SHA-256 fc33d1e6…), בהגדרות ברירת המחדל. בעמודים האלה heocr משתמש בכמה מודלים יחד, ובהם heocr-reader-modern v1.1 ו־heocr-reader-table v1.2, ולכן אין שורה למודל יחיד."
     },
-    "source_sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
+    "source_sha256": "04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60"
    },
    {
     "name": {
@@ -143,6 +143,6 @@
     }
    }
   ],
-  "release": "0.4.29"
+  "release": "0.4.30"
  }
 }

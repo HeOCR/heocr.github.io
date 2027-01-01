@@ -35,19 +35,19 @@
     "rows": [
       {
         "name": {
-          "en": "heocr 0.4.29",
-          "he": "heocr 0.4.29"
+          "en": "heocr 0.4.30",
+          "he": "heocr 0.4.30"
         },
-        "source_sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f",
+        "source_sha256": "04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60",
         "ours": true,
         "cells": [
           {
-            "value": 27.56,
+            "value": 27.61,
             "interval": [
-              20.96,
-              32.18
+              20.97,
+              32.32
             ],
-            "evaluations": 57
+            "evaluations": 63
           },
           {
             "value": 73.62,
@@ -55,12 +55,12 @@
               62.79,
               81.82
             ],
-            "evaluations": 57
+            "evaluations": 63
           }
         ],
         "note": {
-          "en": "heocr 0.4.29 (the published wheel, SHA-256 3e45ff14…), default settings. It returned no text for 5 of the 225 lines; they count as errors.",
-          "he": "heocr 0.4.29 (קובץ ה־wheel שפורסם, SHA-256 3e45ff14…), בהגדרות ברירת המחדל. ל־5 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
+          "en": "heocr 0.4.30 (the published wheel, SHA-256 fc33d1e6…), default settings. It returned no text for 6 of the 225 lines; they count as errors.",
+          "he": "heocr 0.4.30 (קובץ ה־wheel שפורסם, SHA-256 fc33d1e6…), בהגדרות ברירת המחדל. ל־6 מתוך 225 השורות לא הוחזר טקסט; הן נספרות כשגיאות."
         }
       },
       {
@@ -85,8 +85,8 @@
           }
         ],
         "note": {
-          "en": "Reader (line) figure: heocr-reader-handwriting-experimental v0.1 from Hugging Face, alone on the 225 line crops, not a whole-page system. An experimental model: it isn't inside heocr 0.4.29 or the app. Scored with the corrected order of punctuation and numbers in a line.",
-          "he": "נתון קורא (שורות): heocr-reader-handwriting-experimental v0.1 מ־Hugging Face, לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. זה מודל ניסיוני: הוא לא נמצא בתוך heocr 0.4.29 וגם לא באפליקציה. הנתון חושב עם הסדר המתוקן של סימני פיסוק ומספרים בשורה."
+          "en": "Reader (line) figure: heocr-reader-handwriting-experimental v0.1 from Hugging Face, alone on the 225 line crops, not a whole-page system. An experimental model: it isn't inside heocr 0.4.30 or the app. Scored with the corrected order of punctuation and numbers in a line.",
+          "he": "נתון קורא (שורות): heocr-reader-handwriting-experimental v0.1 מ־Hugging Face, לבדו על 225 חיתוכי השורות, לא מערכת של עמוד שלם. זה מודל ניסיוני: הוא לא נמצא בתוך heocr 0.4.30 וגם לא באפליקציה. הנתון חושב עם הסדר המתוקן של סימני פיסוק ומספרים בשורה."
         },
         "heocr_model": true
       },
@@ -102,7 +102,7 @@
               12.99,
               20.06
             ],
-            "evaluations": 57
+            "evaluations": 63
           },
           {
             "value": 53.58,
@@ -110,7 +110,7 @@
               43.51,
               61.19
             ],
-            "evaluations": 57
+            "evaluations": 63
           }
         ],
         "note": {
@@ -247,7 +247,7 @@
         "he": "הסט ברישיון ivrit.ai (CC BY 4.0, שימוש מוגבל לאימון בינה מלאכותית או למחקר אקדמי; צריך לאשר את תנאיו כדי לקרוא את הנתונים)."
       }
     ],
-    "release": "0.4.29",
+    "release": "0.4.30",
     "overlap_is_close": false
   }
 }

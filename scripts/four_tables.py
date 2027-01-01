@@ -166,10 +166,10 @@ LEGACY = {"ph1": ("modern", "office"), "psv1": ("modern", "hard"), "p-mod-open":
 OPEN_BOARD = {"he": '<p class="note"><a href="open-leaderboard.html">הלוח הפתוח</a>: ציוני קוראים על קבוצות ציבוריות, וכל אחד יכול להגיש.</p>',
               "en": '<p class="note"><a href="open-leaderboard.html">Open leaderboard</a>: scores on public sets, and anyone can submit a reader.</p>'}
 NEWEST_VERSION = {
-    "he": '<p class="note">עודכן ב־<bdi dir="ltr">30.12.2026</bdi>. בכל שורה כתובה הגרסה שנמדדה. '
-          'הגרסה החדשה ביותר היא <bdi dir="ltr">heocr 0.4.29</bdi>.</p>',
-    "en": '<p class="note">Updated 30 December 2026. Each row names the version that was measured. The newest version '
-          'is heocr 0.4.29.</p>',
+    "he": '<p class="note">עודכן ב־<bdi dir="ltr">1.1.2027</bdi>. בכל שורה כתובה הגרסה שנמדדה. '
+          'הגרסה החדשה ביותר היא <bdi dir="ltr">heocr 0.4.30</bdi>.</p>',
+    "en": '<p class="note">Updated 1 January 2027. Each row names the version that was measured. The newest version '
+          'is heocr 0.4.30.</p>',
 }
 
 
@@ -1076,6 +1076,7 @@ EXTERNAL_SHORT_DESCRIPTIONS = {
     "metatr": {"he": "מסמכים במגוון שפות", "en": "Multilingual documents"},
     "churro-ds": {"he": "עמודים מאוספים היסטוריים", "en": "Pages from historical collections"},
     "cc-ocr-mtvqa-rrc-mlt": {"he": "טקסט בתמונות ובמסמכים", "en": "Text in images and documents"},
+    "historical-hebrew-print-ocr": {"he": "ספרים ישנים בכתב רש״י ובכתב מרובע", "en": "Old books in Rashi and square script"},
 }
 # Different scoring rules for a part still count as one part.
 EXTERNAL_PART_COUNTS = {"rivok": 3, "omniparsebench": 2, "cc-ocr-mtvqa-rrc-mlt": 3}

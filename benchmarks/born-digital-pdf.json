@@ -44,10 +44,10 @@
   "rows": [
    {
     "name": {
-     "en": "heocr 0.4.29",
-     "he": "heocr 0.4.29"
+     "en": "heocr 0.4.30",
+     "he": "heocr 0.4.30"
     },
-    "source_sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f",
+    "source_sha256": "04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60",
     "cells": [
      {
       "value": 2.97,
@@ -55,7 +55,7 @@
        1.25,
        5.24
       ],
-      "evaluations": 21
+      "evaluations": 22
      },
      {
       "value": 93.77,
@@ -63,7 +63,7 @@
        83.08,
        99.17
       ],
-      "evaluations": 21
+      "evaluations": 22
      },
      {
       "value": 95.97,
@@ -71,7 +71,7 @@
        92.12,
        98.63
       ],
-      "evaluations": 21
+      "evaluations": 22
      },
      {
       "value": 76.24,
@@ -79,12 +79,12 @@
        65.58,
        85.59
       ],
-      "evaluations": 21
+      "evaluations": 22
      }
     ],
     "note": {
-     "en": "heocr 0.4.29 (the published wheel, SHA-256 3e45ff14…). Default settings, output as Markdown (--format markdown). No document gave an empty output or failed.",
-     "he": "heocr 0.4.29 (קובץ ה־wheel שפורסם, SHA-256 3e45ff14…). בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown). אף מסמך לא נתן פלט ריק או נכשל."
+     "en": "heocr 0.4.30 (the published wheel, SHA-256 fc33d1e6…). Default settings, output as Markdown (--format markdown). No document gave an empty output or failed.",
+     "he": "heocr 0.4.30 (קובץ ה־wheel שפורסם, SHA-256 fc33d1e6…). בהגדרות ברירת המחדל, פלט Markdown ‏(--format markdown). אף מסמך לא נתן פלט ריק או נכשל."
     },
     "ours": true
    },
@@ -443,6 +443,6 @@
     "he": "מספרים שנמצאו סופר כל מספר בטקסט הנכון, יחד על פני כל המסמכים."
    }
   ],
-  "release": "0.4.29"
+  "release": "0.4.30"
  }
 }

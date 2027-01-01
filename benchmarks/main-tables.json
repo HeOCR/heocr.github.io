@@ -1156,7 +1156,7 @@
       }
     },
     "p-hist-open|heocr-0.4.12|all": {
-      "evaluations": 50,
+      "evaluations": 52,
       "interval": [
         7.72,
         17.39
@@ -1176,7 +1176,7 @@
       "value": 12.83
     },
     "p-hist-open|heocr-0.4.12|filtered": {
-      "evaluations": 50,
+      "evaluations": 52,
       "interval": [
         7.79,
         17.08
@@ -1236,13 +1236,13 @@
       "value": 7.223757885037919
     },
     "pby-h-open|heocr-0.4.12|consonantal": {
-      "evaluations": 50,
+      "evaluations": 52,
       "interval": [
         1.64,
         6.76
       ],
       "source": {
-        "path": "heocr-restricted-eval/preregistration/heocr_0429_full_read_2026-12-29/results/heocr-0429-site-rows.json",
+        "path": "heocr-restricted-eval/preregistration/heocr_0430_full_read_2026-12-31/results/heocr-0430-site-rows.json",
         "pointers": {
           "interval": [
             "/sets/literature_unpointed/literature_chosen/interval/0",
@@ -1251,18 +1251,18 @@
           "scale": 1,
           "value": "/sets/literature_unpointed/literature_chosen/value"
         },
-        "sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
+        "sha256": "04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60"
       },
       "value": 3.94
     },
     "pby-h-open|heocr-0.4.12|consonantal_book": {
-      "evaluations": 50,
+      "evaluations": 52,
       "interval": [
         1.6,
         8.51
       ],
       "source": {
-        "path": "heocr-restricted-eval/preregistration/heocr_0429_full_read_2026-12-29/results/heocr-0429-site-rows.json",
+        "path": "heocr-restricted-eval/preregistration/heocr_0430_full_read_2026-12-31/results/heocr-0430-site-rows.json",
         "pointers": {
           "interval": [
             "/sets/literature_unpointed/literature_chosen_by_book/interval/0",
@@ -1271,18 +1271,18 @@
           "scale": 1,
           "value": "/sets/literature_unpointed/literature_chosen_by_book/value"
         },
-        "sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
+        "sha256": "04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60"
       },
       "value": 3.94
     },
     "pby-h-pointed|heocr-0.4.12|niqqud_kept": {
-      "evaluations": 59,
+      "evaluations": 62,
       "interval": [
         8.01,
         15.17
       ],
       "source": {
-        "path": "heocr-restricted-eval/preregistration/heocr_0429_full_read_2026-12-29/results/heocr-0429-site-rows.json",
+        "path": "heocr-restricted-eval/preregistration/heocr_0430_full_read_2026-12-31/results/heocr-0430-site-rows.json",
         "pointers": {
           "interval": [
             "/sets/literature_pointed/niqqud_kept/interval/0",
@@ -1291,7 +1291,7 @@
           "scale": 1,
           "value": "/sets/literature_pointed/niqqud_kept/value"
         },
-        "sha256": "d92214133ec9e8eddec5e3fbec09860945bf9cb4372a800d7522842d29d5051f"
+        "sha256": "04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60"
       },
       "value": 11.74
     },
