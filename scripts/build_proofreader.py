@@ -111,6 +111,7 @@ COPY = {
         "expected_file": "שם הקובץ להורדה",
         "setup": "אפשר לנסות בלי חשבון ובלי מפתח. אם מופיעה שאלת תרומה, אפשר לבחור „לא עכשיו” ולהמשיך.",
         "export_note": "הודעה על עמודים שטרם הושלמו צפויה בניסיון קצר. פתחו את הקובץ ששמרתם ובדקו את אותו עמוד. אם אין לכם תוכנה שקוראת קובצי Word, כתבו זאת בתשובה לשאלה 6.",
+        "writer_note": "כשפותחים קובץ Word ‏(DOCX) ב־LibreOffice Writer, סימן המינוס בסכום בשקלים עשוי להופיע בצד השני של המספר. לפני הדפסה או שליחה, השוו את מיקום המינוס למסמך המקורי.",
         "other_samples": "עוד קבצים לניסיון",
         "starter": "מתאים להתחלה",
         "challenging": "מאתגר",
@@ -203,6 +204,7 @@ COPY = {
         "expected_file": "Download file name",
         "setup": "You can try the app without an account or a key. If asked about donating pages, you can choose Not now and continue.",
         "export_note": "A warning about unfinished pages is expected in a short trial. Open the saved file and check the same page. If you have no app for opening Word files, say so in answer 6.",
+        "writer_note": "In a Word file (DOCX), LibreOffice Writer may show the minus sign on the other side of a shekel amount. Before printing or sending the file, compare the sign’s position with the original.",
         "other_samples": "More trial files",
         "starter": "Good for a first try",
         "challenging": "Challenging",
@@ -325,7 +327,8 @@ def page(lang: str, version: dict, samples: list[dict]) -> str:
         + section(t, "samples", f'<p>{e(t["pick"])}</p>\n' + sample_cards(lang, regular))
         + section(t, "steps", (f'<p><a class="btn" href="proofreader-guide.html">{e(t["guide"])}</a></p>\n' if "guide" in t else "")
                   + f'<p>{e(t["setup"])}</p><ol>\n{items(t["actions"])}\n</ol>'
-                  f'<p>{e(t["corrections"])}</p><p>{e(t["export_note"])}</p><div class="figures">{pictures}</div>')
+                  f'<p>{e(t["corrections"])}</p><p>{e(t["export_note"])}</p>'
+                  f'<p>{e(t["writer_note"])}</p><div class="figures">{pictures}</div>')
         + section(t, "feedback", f'<p>{e(t["reply"])}</p><ol>\n{items(t["questions"])}\n</ol>{sheet}')
         + disclosure(t["limits"], f'<p>{e(t["limits_text"])}</p>')
         + disclosure(t["privacy"], donations + privacy)

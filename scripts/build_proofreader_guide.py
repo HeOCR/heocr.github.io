@@ -8,7 +8,7 @@ import struct
 
 import cta
 import shell
-from build_proofreader import ASSETS, ROOT, items
+from build_proofreader import ASSETS, COPY, ROOT, items
 
 PAGE = "proofreader-guide"
 SHOTS = ASSETS / "guide"
@@ -43,7 +43,8 @@ STEPS = (
     ("export", "5. שומרים כקובץ Word", (), (
         "פותחים את תפריט שלוש הנקודות (…) ובוחרים „ייצוא המסמך”.",
         "לוחצים על „בחירת קובץ לשמירה”, בוחרים מקום שקל למצוא, למשל „מסמכים”, ושומרים.",
-     ), ("החלון מראה כמה עמודים עוד לא סיימתם. אפשר לשמור גם באמצע העבודה, ולשמור שוב בסוף.",),
+     ), ("החלון מראה כמה עמודים עוד לא סיימתם. אפשר לשמור גם באמצע העבודה, ולשמור שוב בסוף.",
+         COPY["he"]["writer_note"]),
      "export.webp", "חלון השמירה. אפשר להשאיר את הבחירות כמו שהן."),
     ("send", "6. שולחים הלאה", (), (
         "לוחצים על „הצגה בתיקייה” כדי למצוא את הקובץ.",
