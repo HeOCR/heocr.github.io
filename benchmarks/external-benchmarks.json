@@ -1670,8 +1670,8 @@
             }
           ],
           "overlap": {
-            "en": "About 0.4% of the words are in runs of six or more words that also occur in our print reader's training text.",
-            "he": "כ־0.4% מהמילים נמצאות ברצפים של שש מילים או יותר שמופיעים גם בטקסט האימון של קורא הדפוס שלנו."
+            "en": "Less than 0.1% of the words are in runs of six or more words that also occur in the training text of our default print reader.",
+            "he": "פחות מ־0.1% מהמילים נמצאות ברצפים של שש מילים או יותר שמופיעים גם בטקסט האימון של קורא הדפוס שלנו בברירת המחדל."
           },
           "note": {
             "en": "External set, made by others. Not our held-out set. heocr 0.4.30 (the published wheel, SHA-256 fc33d1e6…), default settings. Measured by HeOCR, one run.",
@@ -2242,8 +2242,8 @@
           "he": "31 עמודים מ־16 ספרים, הרצה אחת. עמודי רש״י מכילים כשני שלישים מהאותיות."
         },
         {
-          "en": "About 0.4% of the words are in runs of six or more words that also occur in our print reader's training text.",
-          "he": "כ־0.4% מהמילים נמצאות ברצפים של שש מילים או יותר שמופיעים גם בטקסט האימון של קורא הדפוס שלנו."
+          "en": "With old print chosen, about 0.4% of the words are in runs of six or more words that also occur in our print reader's training text; with default settings, less than 0.1%.",
+          "he": "בבחירה בדפוס ישן, כ־0.4% מהמילים נמצאות ברצפים של שש מילים או יותר שמופיעים גם בטקסט האימון של קורא הדפוס שלנו; בהגדרות ברירת המחדל, פחות מ־0.1%."
         },
         {
           "en": "On Rashi script alone, heocr with old print chosen and DictaRashi are about equal (1.56% and 1.68%).",
