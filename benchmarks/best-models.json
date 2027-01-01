@@ -5,15 +5,15 @@
     "external-glotocr-table": {
       "model": "heocr-reader-modern",
       "version": "1.1",
-      "source_sha256": "04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60",
+      "source_sha256": "38f575ecfb9fb1565f21774c3f8faddc2b86cf3f3c5838e745642e6ae21e30a4",
       "interval_places": 2,
       "name": {
-        "en": "heocr 0.4.30, modern documents chosen",
-        "he": "heocr 0.4.30, נבחרו מסמכים מודרניים"
+        "en": "heocr 0.4.31, modern documents chosen",
+        "he": "heocr 0.4.31, נבחרו מסמכים מודרניים"
       },
       "settings": {
-        "en": "heocr 0.4.30 (the published wheel, SHA-256 fc33d1e6…). From the command line only: heocr FILE --ocr-model modern-documents. In the app, \"Modern documents\" reads with the default settings, as in the other heocr row.",
-        "he": "heocr 0.4.30 (קובץ ה־wheel שפורסם, SHA-256 fc33d1e6…). רק בשורת הפקודה: heocr FILE --ocr-model modern-documents. באפליקציה, הבחירה „מסמכים מודרניים” קוראת בהגדרות ברירת המחדל, כמו בשורה האחרת של heocr."
+        "en": "heocr 0.4.31 (the published wheel, SHA-256 5d4108b2…). From the command line only: heocr FILE --ocr-model modern-documents. In the app, \"Modern documents\" reads with the default settings, as in the other heocr row.",
+        "he": "heocr 0.4.31 (קובץ ה־wheel שפורסם, SHA-256 5d4108b2…). רק בשורת הפקודה: heocr FILE --ocr-model modern-documents. באפליקציה, הבחירה „מסמכים מודרניים” קוראת בהגדרות ברירת המחדל, כמו בשורה האחרת של heocr."
       },
       "overlap": {
         "en": "3 of the 100 sentences share a run of six Hebrew words with the training data of heocr's line reader; none matches as a whole line. Several training pools and the stock Tesseract's training data were not checked.",
@@ -26,7 +26,7 @@
             15.17,
             23.14
           ],
-          "evaluations": 65
+          "evaluations": 70
         },
         "2": {
           "value": 16.06,
@@ -34,7 +34,7 @@
             12.09,
             20.34
           ],
-          "evaluations": 65
+          "evaluations": 70
         },
         "3": {
           "value": 10.74,
@@ -42,7 +42,7 @@
             7.26,
             14.44
           ],
-          "evaluations": 65
+          "evaluations": 70
         },
         "4": {
           "value": 8.58,
@@ -50,7 +50,7 @@
             5.35,
             12.39
           ],
-          "evaluations": 65
+          "evaluations": 70
         },
         "5": {
           "value": 27.42,
@@ -58,7 +58,7 @@
             21.98,
             32.87
           ],
-          "evaluations": 65
+          "evaluations": 70
         },
         "6": {
           "value": 23.54,
@@ -66,7 +66,7 @@
             18.12,
             29.24
           ],
-          "evaluations": 65
+          "evaluations": 70
         },
         "7": {
           "value": 21.95,
@@ -74,7 +74,7 @@
             17.07,
             26.94
           ],
-          "evaluations": 65
+          "evaluations": 70
         },
         "8": {
           "value": 18.06,
@@ -82,7 +82,7 @@
             13.43,
             22.98
           ],
-          "evaluations": 65
+          "evaluations": 70
         },
         "9": {
           "value": 11.3,
@@ -90,7 +90,7 @@
             7.37,
             15.35
           ],
-          "evaluations": 65
+          "evaluations": 70
         },
         "10": {
           "value": 8.93,
@@ -98,7 +98,7 @@
             5.34,
             13.38
           ],
-          "evaluations": 65
+          "evaluations": 70
         },
         "11": {
           "value": 32.61,
@@ -106,7 +106,7 @@
             25.78,
             39.36
           ],
-          "evaluations": 65
+          "evaluations": 70
         },
         "12": {
           "value": 27.19,
@@ -114,22 +114,22 @@
             20.82,
             34.01
           ],
-          "evaluations": 65
+          "evaluations": 70
         }
       }
     },
     "external-hazefira-historical-press-table": {
       "model": "heocr-reader-print",
       "version": "1.1",
-      "source_sha256": "04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60",
+      "source_sha256": "38f575ecfb9fb1565f21774c3f8faddc2b86cf3f3c5838e745642e6ae21e30a4",
       "interval_places": 2,
       "name": {
-        "en": "heocr 0.4.30, old print chosen",
-        "he": "heocr 0.4.30, נבחר דפוס ישן"
+        "en": "heocr 0.4.31, old print chosen",
+        "he": "heocr 0.4.31, נבחר דפוס ישן"
       },
       "settings": {
-        "en": "heocr 0.4.30 (the published wheel, SHA-256 fc33d1e6…). In the app: choose \"Old print\" in the model menu. Command line: heocr FILE --ocr-model old-print. Six-word sequences shared with the training text: 6 of 33,602 for the line reader and 3 of 33,305 for the Tesseract model, each on 3 of the 34 pages.",
-        "he": "heocr 0.4.30 (קובץ ה־wheel שפורסם, SHA-256 fc33d1e6…). באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr FILE --ocr-model old-print. רצפים של שש מילים שמופיעים גם בטקסט האימון: 6 מתוך 33,602 אצל קורא השורות ו־3 מתוך 33,305 אצל מודל Tesseract, בכל אחד מהם ב־3 מתוך 34 העמודים."
+        "en": "heocr 0.4.31 (the published wheel, SHA-256 5d4108b2…). In the app: choose \"Old print\" in the model menu. Command line: heocr FILE --ocr-model old-print. Six-word sequences shared with the training text: 6 of 33,602 for the line reader and 3 of 33,305 for the Tesseract model, each on 3 of the 34 pages.",
+        "he": "heocr 0.4.31 (קובץ ה־wheel שפורסם, SHA-256 5d4108b2…). באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr FILE --ocr-model old-print. רצפים של שש מילים שמופיעים גם בטקסט האימון: 6 מתוך 33,602 אצל קורא השורות ו־3 מתוך 33,305 אצל מודל Tesseract, בכל אחד מהם ב־3 מתוך 34 העמודים."
       },
       "figures": {
         "1": {
@@ -138,7 +138,7 @@
             94.99,
             96.54
           ],
-          "evaluations": 56
+          "evaluations": 61
         },
         "2": {
           "value": 16.24,
@@ -146,22 +146,22 @@
             10.69,
             22.94
           ],
-          "evaluations": 56
+          "evaluations": 61
         }
       }
     },
     "external-dictarashi-table": {
       "model": "heocr-reader-print",
       "version": "1.1",
-      "source_sha256": "04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60",
+      "source_sha256": "38f575ecfb9fb1565f21774c3f8faddc2b86cf3f3c5838e745642e6ae21e30a4",
       "interval_places": 2,
       "name": {
-        "en": "heocr 0.4.30, literature chosen",
-        "he": "heocr 0.4.30, נבחרה ספרות"
+        "en": "heocr 0.4.31, literature chosen",
+        "he": "heocr 0.4.31, נבחרה ספרות"
       },
       "settings": {
-        "en": "heocr 0.4.30 (the published wheel, SHA-256 fc33d1e6…). In the app: choose \"Literature\" in the model menu. Command line: heocr FILE --ocr-model modern-literature",
-        "he": "heocr 0.4.30 (קובץ ה־wheel שפורסם, SHA-256 fc33d1e6…). באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr FILE --ocr-model modern-literature"
+        "en": "heocr 0.4.31 (the published wheel, SHA-256 5d4108b2…). In the app: choose \"Literature\" in the model menu. Command line: heocr FILE --ocr-model modern-literature",
+        "he": "heocr 0.4.31 (קובץ ה־wheel שפורסם, SHA-256 5d4108b2…). באפליקציה: בתפריט „קריאה עם” לבחור „ספרות”. בשורת הפקודה: heocr FILE --ocr-model modern-literature"
       },
       "overlap": {
         "en": "One whole line of four or more words, of 1,086, is also in the training text of its line reader, and so are 9 of 5,136 six-word sequences. In each read, 4 to 9 of the 1,120 lines returned no text; they count as errors.",
@@ -174,7 +174,7 @@
             0.67,
             1.38
           ],
-          "evaluations": 61
+          "evaluations": 66
         },
         "2": {
           "value": 3.14,
@@ -182,7 +182,7 @@
             2.45,
             4.12
           ],
-          "evaluations": 61
+          "evaluations": 66
         },
         "3": {
           "value": 1.37,
@@ -190,7 +190,7 @@
             0.93,
             1.96
           ],
-          "evaluations": 61
+          "evaluations": 66
         },
         "4": {
           "value": 4.61,
@@ -198,7 +198,7 @@
             3.48,
             6.53
           ],
-          "evaluations": 61
+          "evaluations": 66
         },
         "5": {
           "value": 73.39,
@@ -206,22 +206,22 @@
             66.45,
             77.55
           ],
-          "evaluations": 61
+          "evaluations": 66
         }
       }
     },
     "literature-table": {
       "model": "heocr-reader-fullypointed",
       "version": "1.0",
-      "source_sha256": "04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60",
+      "source_sha256": "38f575ecfb9fb1565f21774c3f8faddc2b86cf3f3c5838e745642e6ae21e30a4",
       "interval_places": 2,
       "name": {
         "en": "heocr-reader-fullypointed v1.0",
         "he": "heocr-reader-fullypointed v1.0"
       },
       "settings": {
-        "en": "heocr 0.4.30 (the published wheel, SHA-256 fc33d1e6…) with its optional reader for fully pointed pages. Command line: heocr --download-model fullypointed ; heocr FILE --ocr-pointed fullypointed. For scans of pages that are pointed throughout. On partly pointed pages it can leave marks out. For those, and for phone photos, keep the default reader. On Hugging Face: HeOCR/heocr-reader-fullypointed (file SHA-256 e9adb829…).",
-        "he": "heocr 0.4.30 (קובץ ה־wheel שפורסם, SHA-256 fc33d1e6…) עם הקורא האופציונלי לדפים מנוקדים במלואם. בשורת הפקודה: heocr --download-model fullypointed ; heocr FILE --ocr-pointed fullypointed. לסריקות של דפים שמנוקדים כולם. בדפים שמנוקדים רק בחלקם הוא עלול להשמיט סימני ניקוד. בדפים כאלה, ובצילומי טלפון, כדאי להישאר עם הקורא הרגיל. המודל ב־Hugging Face:‏ HeOCR/heocr-reader-fullypointed (קובץ SHA-256 e9adb829…)."
+        "en": "heocr 0.4.31 (the published wheel, SHA-256 5d4108b2…) with its optional reader for fully pointed pages. Command line: heocr --download-model fullypointed ; heocr FILE --ocr-pointed fullypointed. For scans of pages that are pointed throughout. On partly pointed pages it can leave marks out. For those, and for phone photos, keep the default reader. On Hugging Face: HeOCR/heocr-reader-fullypointed (file SHA-256 e9adb829…).",
+        "he": "heocr 0.4.31 (קובץ ה־wheel שפורסם, SHA-256 5d4108b2…) עם הקורא האופציונלי לדפים מנוקדים במלואם. בשורת הפקודה: heocr --download-model fullypointed ; heocr FILE --ocr-pointed fullypointed. לסריקות של דפים שמנוקדים כולם. בדפים שמנוקדים רק בחלקם הוא עלול להשמיט סימני ניקוד. בדפים כאלה, ובצילומי טלפון, כדאי להישאר עם הקורא הרגיל. המודל ב־Hugging Face:‏ HeOCR/heocr-reader-fullypointed (קובץ SHA-256 e9adb829…)."
       },
       "difference": {
         "en": "Against heocr-reader-pointed v2.0 in the same run (11.74%): −0.27 points, 95% interval −0.51 to +0.08, so a lead isn't shown. In the letters alone it has slightly more errors: 12.37% against 12.01%.",
@@ -234,22 +234,22 @@
             7.85,
             14.74
           ],
-          "evaluations": 62
+          "evaluations": 65
         }
       }
     },
     "external-historical-hebrew-print-ocr-table": {
       "model": "heocr-reader-print",
       "version": "1.1",
-      "source_sha256": "04a01e1e7cc74ffd4102554b3687288e967d82b08ff2eca21ce8484388808d60",
+      "source_sha256": "38f575ecfb9fb1565f21774c3f8faddc2b86cf3f3c5838e745642e6ae21e30a4",
       "interval_places": 2,
       "name": {
-        "en": "heocr 0.4.30, old print chosen",
-        "he": "heocr 0.4.30, נבחר דפוס ישן"
+        "en": "heocr 0.4.31, old print chosen",
+        "he": "heocr 0.4.31, נבחר דפוס ישן"
       },
       "settings": {
-        "en": "heocr 0.4.30 (the published wheel, SHA-256 fc33d1e6…). In the app: choose \"Old print\" in the model menu. Command line: heocr FILE --ocr-model old-print.",
-        "he": "heocr 0.4.30 (קובץ ה־wheel שפורסם, SHA-256 fc33d1e6…). באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr FILE --ocr-model old-print."
+        "en": "heocr 0.4.31 (the published wheel, SHA-256 5d4108b2…). In the app: choose \"Old print\" in the model menu. Command line: heocr FILE --ocr-model old-print.",
+        "he": "heocr 0.4.31 (קובץ ה־wheel שפורסם, SHA-256 5d4108b2…). באפליקציה: בתפריט „קריאה עם” לבחור „דפוס ישן”. בשורת הפקודה: heocr FILE --ocr-model old-print."
       },
       "overlap": {
         "en": "About 0.4% of the words are in runs of six or more words that also occur in our print reader's training text.",
@@ -262,7 +262,7 @@
             1.11,
             3.14
           ],
-          "evaluations": 2
+          "evaluations": 4
         },
         "2": {
           "value": 1.56,
@@ -270,7 +270,7 @@
             0.67,
             3.29
           ],
-          "evaluations": 2
+          "evaluations": 4
         },
         "3": {
           "value": 2.78,
@@ -278,7 +278,7 @@
             1.87,
             3.65
           ],
-          "evaluations": 2
+          "evaluations": 4
         }
       }
     }

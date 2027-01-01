@@ -24,7 +24,7 @@ class TableScansTest(unittest.TestCase):
     def test_three_readers_in_both_languages(self):
         for lang in ("he", "en"):
             names = " ".join(self.rows(lang))
-            for reader in ("heocr 0.4.30", "Rivok Full", "Gemini 3.8 Flash"):
+            for reader in ("heocr 0.4.31", "Rivok Full", "Gemini 3.8 Flash"):
                 self.assertIn(reader, names, lang)
 
     def test_the_highest_recall_is_marked_per_column(self):
@@ -33,7 +33,7 @@ class TableScansTest(unittest.TestCase):
         cells = {name: re.findall(r"<td.*?</td>", value, re.S) for name, value in rows.items()}
         rivok = next(v for k, v in cells.items() if k.startswith("Rivok"))
         heocr = next(v for k, v in cells.items() if k.startswith("heocr"))
-        self.assertIn("best-mark", heocr[0])      # scanned pages: heocr 0.4.30's 94.16 is highest (Rivok Full 88.8)
+        self.assertIn("best-mark", heocr[0])      # scanned pages: heocr 0.4.31's 94.16 is highest (Rivok Full 88.8)
         self.assertNotIn("best-mark", rivok[0])
         self.assertIn("best-mark", heocr[1])      # simulated scans: heocr 99.2 is highest
         self.assertNotIn("best-mark", rivok[1])
