@@ -20,6 +20,7 @@ on:
       - "scripts/build_proofreader.py"
       - "scripts/build_proofreader_guide.py"
       - "scripts/test_build_proofreader.py"
+      - "scripts/test_proofreader_guide_help.py"
       - "scripts/models_table.py"
       - "scripts/cta.py"
       - "scripts/shell.py"
@@ -38,5 +39,5 @@ jobs:
       - run: python -B scripts/build_proofreader.py --check
       - run: python -B scripts/build_proofreader_guide.py --check
       - run: python -B scripts/build_report.py --check
-      - run: python -B -m unittest test_build_proofreader
+      - run: python -B -m unittest test_build_proofreader test_proofreader_guide_help
         working-directory: scripts
