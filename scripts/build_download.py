@@ -87,6 +87,7 @@ T = {
         "variants": "heocr-tess-oldprint or heocr-tess-oldprint-full?",
         "variants_text": "heocr-tess-oldprint is the version our published held-out numbers belong to. heocr-tess-oldprint-full was also trained on our public test-set pages, so it has no independent score.",
         "package_text": "The heocr Python package reads a whole document (PDF, Word files, scans and photos) and picks the right tool for each part. It needs Python 3.11 or later, and Tesseract 5 with its Hebrew data to read scans and photos.",
+        "intel_text": "On an Intel Mac, use Python 3.11, 3.12 or 3.13, and get Tesseract from conda-forge.", "intel_link": "Steps for Intel Macs",
         "package_install": f"The {PACKAGE_VERSION} wheel is about {PACKAGE_WHEEL_MB} MB. It includes the modern-print model, the Tesseract models of old, literary and pointed print, the photo detector, the flattener for curled photographed sheets, the line reader for ordinary scans, the line reader of old, literary and pointed print, the reader of handwritten lines, and the detector that finds tables on scans. The table reader, which reads table cells, is downloaded once on first use (16.9 MB; HF_HUB_OFFLINE=1 prevents it). Use --no-ocr-line-reader to turn the line reader off, and --no-handwriting-lines to keep handwritten-looking one-line images on the print readers.",
         "package_models": "Old, literary and pointed print need no download: their Tesseract models and line reader are in the package. To name the kind of print, use --ocr-model old-print, modern-literature or pointed. heocr --download-model pointed adds pointed print's own line reader.",
         "advanced": "Advanced: use the traineddata directly",
@@ -110,6 +111,7 @@ T = {
         "variants": "heocr-tess-oldprint או heocr-tess-oldprint-full?",
         "variants_text": "heocr-tess-oldprint היא הגרסה שאליה שייכות התוצאות שפרסמנו על מערכי המבחן. heocr-tess-oldprint-full אומנה גם על עמודים ממערכי המבחן הפומביים שלנו, ולכן אין לה ציון בלתי תלוי.",
         "package_text": "חבילת הפייתון heocr קוראת מסמך שלם (PDF, קובצי Word, סריקות וצילומים) ובוחרת את הכלי המתאים לכל חלק בו. היא דורשת Python 3.11 ומעלה, ו־Tesseract 5 עם נתוני העברית שלו לקריאת סריקות וצילומים.",
+        "intel_text": "במחשב Mac עם מעבד Intel צריך Python 3.11,‏ 3.12 או 3.13, ואת Tesseract מתקינים מ־conda-forge.", "intel_link": "השלבים ל־Mac עם Intel",
         "package_install": f"קובץ ה־wheel של גרסה {PACKAGE_VERSION} הוא כ־{PACKAGE_WHEEL_MB} MB. הוא כולל את מודל הדפוס המודרני, את מודלי ה־Tesseract של דפוס ישן, ספרות ודפוס מנוקד, את גלאי הטקסט לצילומים, את מיישר הדפים המצולמים, את קורא השורות לסריקות רגילות, את קורא השורות של דפוס ישן, ספרות ודפוס מנוקד, את קורא השורות בכתב יד ואת הגלאי שמוצא טבלאות בסריקות. קורא הטבלאות, שקורא את תאי הטבלאות, יורד פעם אחת בשימוש הראשון (‎16.9 MB; ‏HF_HUB_OFFLINE=1 מונע זאת). לכיבוי קורא השורות השתמשו ב־--no-ocr-line-reader, וכדי להשאיר תמונות של שורה אחת שנראית כתובה ביד אצל קוראי הדפוס השתמשו ב־--no-handwriting-lines.",
         "package_models": "דפוס ישן, ספרות ודפוס מנוקד לא דורשים הורדה: מודלי ה־Tesseract שלהם וקורא השורות שלהם כבר בחבילה. כדי לבחור סוג דפוס השתמשו ב־--ocr-model עם old-print, modern-literature או pointed. הפקודה heocr --download-model pointed מוסיפה את קורא השורות של דפוס מנוקד.",
         "advanced": "מתקדם: שימוש ישיר בקובצי traineddata",
@@ -317,7 +319,7 @@ def developers(lang: str) -> str:
     )
     links = "".join(f'<li><a href="{escape(url)}">{ico(icon)}{escape(label)}</a></li>'
                     for icon, label, url in t["links"])
-    quick = (f'<p>{escape(extra["package_text"])}</p><p>{escape(extra["package_install"])}</p>'
+    quick = (f'<p>{escape(extra["package_text"])}</p><p>{escape(extra["intel_text"])} <a href="https://github.com/HeOCR/heocr/blob/main/docs/guide.md#tesseract">{escape(extra["intel_link"])}</a></p><p>{escape(extra["package_install"])}</p>'
              f'<p>{escape(extra["package_models"])}</p><pre class="quick-start"><code>{escape(PACKAGE_INSTALL)}</code></pre>'
              f'<p>{html_link(PACKAGE_PYPI, "PyPI")} · '
              f'{html_link(f"{PACKAGE_REPO}/releases/tag/v{PACKAGE_VERSION}", extra["package_notes"])}</p>')
