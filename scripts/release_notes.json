@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.49": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.49",
+  "date": "2027-01-02",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.49",
+  "he": "כשבראש העמוד יש שני טורים קצרים ומתחתם טקסט ברוחב העמוד, כל טור נשאר בשורות משלו, גם כשהטור השמאלי מתחיל מעט בתוך השוליים. בחיפוש, עמוד שסיימתם ואין בו סימונים פתוחים כבר לא מציע להשוות שוב את כל העמוד, והחיפוש נפתח מחדש בראש הרשימה. כשמדלגים על בדיקת הניקוד, גם מילה שמסתיימת בפסיק יורדת מהבדיקה אם שתי הקריאות מסכימות על האותיות ועל הפסיק. בחלון צר הכפתורים עוברים לשורה נוספת במקום להסתיר זה את זה או את הסריקה.",
+  "en": "When a page starts with two short columns over text across the page, each column keeps its own lines, even when the left column starts a little inside the margin. In Find, a page you finished with no open marks no longer suggests comparing the whole page again, and Find reopens at the top of its list. When you skip vowel checks, a word ending in a comma also leaves review if both readings agree on its letters and the comma. In a narrow window the buttons wrap to another row instead of covering each other or the scan."
+ },
  "heocr-proofreader:v0.1.0-beta.48": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.48",
