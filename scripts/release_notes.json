@@ -1,4 +1,13 @@
 {
+ "heocr-proofreader:v0.1.0-beta.48": {
+  "repo": "heocr-proofreader",
+  "tag": "v0.1.0-beta.48",
+  "date": "2027-01-02",
+  "prerelease": true,
+  "url": "https://github.com/HeOCR/heocr-proofreader/releases/tag/v0.1.0-beta.48",
+  "he": "בחיפוש אפשר לקפוץ לעמוד הראשון שלא הושלם, לעמודים עם הכי הרבה סימונים שנשארו, או לעמודים עם ההערות שלכם. ‏⌘G במק או Ctrl+G בווינדוס עוברים לתוצאת החיפוש הבאה ליד הסריקה. בבדיקת קובץ מוקלד הטקסט נשאר על השורות המודפסות גם כשהסריקה עוברת בין טורים לטקסט ברוחב העמוד, ושורות באנגלית נשארות בסדר המודפס. אם הקובץ המוקלד לא מתאים לסריקה, הודעה אחת מבקשת לבדוק את כל העמוד. בספר שהוקלד בלי ניקוד אפשר לדלג על הבדלים בניקוד בלבד, ולהחזיר את הבדיקה בכל רגע.",
+  "en": "In Find you can jump to the first unfinished page, to the pages with the most marks left, or to pages with your notes. ⌘G on Mac or Ctrl+G on Windows moves to the next search result beside the scan. When you check a typed file, the text stays on its printed lines also when the scan switches between columns and full-width text, and English lines keep the printed order. If the typed file does not match the scan, a single message asks you to review the whole page. In a book typed without vowel marks you can skip differences in vowel marks alone, and turn the check back on at any time."
+ },
  "heocr-proofreader:v0.1.0-beta.47": {
   "repo": "heocr-proofreader",
   "tag": "v0.1.0-beta.47",
