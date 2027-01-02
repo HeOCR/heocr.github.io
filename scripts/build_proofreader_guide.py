@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import argparse
 from html import escape as e
+import json
+from pathlib import Path
+import re
 import struct
 
 import cta
@@ -12,6 +15,7 @@ from build_proofreader import ASSETS, COPY, ROOT, items
 
 PAGE = "proofreader-guide"
 SHOTS = ASSETS / "guide"
+HELP = ASSETS / "help.json"  # a copy of the help inside the app, taken with --sync-help
 TITLE = "מסריקה לקובץ Word: מדריך למתנדבים"
 INTRO = ("יש לכם סריקה של ספר, ואתם רוצים להפוך אותה לקובץ Word. ‏HeOCR Proofreader קוראת את הסריקה וכותבת טיוטה, "
          "ואתם מתקנים אותה לפי הדפוס. אם אתם יודעים לפתוח קובץ Word ולשלוח מייל, אתם יודעים כל מה שצריך.")
@@ -73,6 +77,29 @@ PRIVACY = (
 )
 
 
+def sync_help(checkout: Path) -> None:
+    """Copy the Hebrew help topics out of a checkout of heocr-proofreader, with the names of the buttons filled in."""
+    window = checkout / "src" / "heocr_proofreader" / "window" / "ui"
+    buttons = json.loads((window / "strings.json").read_text(encoding="utf-8"))["he"]
+
+    def named(text: str) -> str:
+        return re.sub(r"\{(\w+)\}", lambda match: buttons[match[1]], text)
+
+    topics = [{"id": topic["id"], "title": topic["he"]["title"], "lead": named(topic["he"]["lead"]),
+               "steps": [named(step) for step in topic["he"]["steps"]], "more": named(topic["he"]["more"])}
+              for topic in json.loads((window / "help.json").read_text(encoding="utf-8"))]
+    HELP.write_text(json.dumps(topics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def help_topics() -> str:
+    topics = json.loads(HELP.read_text(encoding="utf-8"))
+    return ('<section id="help"><h2>איך עושים את זה</h2>\n'
+            "<p>אותם נושאים נמצאים גם בתוך התוכנה, עם חיפוש ובלי צורך באינטרנט: בתפריט שלוש הנקודות (…) בוחרים „עזרה וקיצורי מקשים”.</p>\n"
+            + "".join(f'<details class="fold" id="help-{topic["id"]}"><summary>{e(topic["title"])}</summary>\n<p>{e(topic["lead"])}</p>\n'
+                      f'<ol>\n{items(topic["steps"])}\n</ol>\n<p>{e(topic["more"])}</p>\n</details>\n' for topic in topics)
+            + "</section>\n")
+
+
 def webp_size(name: str) -> tuple[int, int]:
     """Width and height of a lossy, lossless or extended WebP file."""
     data = (SHOTS / name).read_bytes()[:30]
@@ -129,6 +156,7 @@ def page() -> str:
         + "".join(section(*step) for step in STEPS)
         + section("review", "בודקים קובץ שכבר הוקלד", before, steps, after, "review.webp",
                   "בקובץ הוקלד „העיירה”, ובסריקה מודפס „העיר”.")
+        + help_topics()
         + f'<section id="privacy"><h2>מה יוצא מהמחשב שלכם</h2>\n<p>{e(opening)}</p>\n<ul>\n{items(choices)}\n</ul>\n<p>{e(closing)}</p>\n'
         '<p><a href="privacy.html#proofreader">עוד על כך בעמוד הפרטיות</a></p></section>\n'
         + '<p class="note">בצילומי המסך: עמוד מתוך „בימים ההם” מאת יהודה שטיינברג (1905), ספר בנחלת הכלל. '
@@ -139,7 +167,10 @@ def page() -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--sync-help", type=Path, metavar="CHECKOUT", help="first copy the help topics from this checkout of heocr-proofreader")
     args = parser.parse_args()
+    if args.sync_help:
+        sync_help(args.sync_help)
     file, content = ROOT / shell.site_path("he", PAGE), page()
     if not args.check:
         file.write_text(content, encoding="utf-8")
